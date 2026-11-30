@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-15",
+  "updated": "2026-11-30",
   "acronyms": "FACT = Future Asylum Contracts Transformation: the Home Office re-procurement of asylum accommodation and support (replacing AASC, AIRE and others), contract period 1 Sep 2029 to 31 Aug 2036; last market engagement notice 29 Sep 2026, next expected 16 Nov 2026. 'CAST' has no matching framework; the nearest is the MoJ Community Accommodation Services (CAS1-3) open framework, whose Lot 3 is the CAS3 temporary accommodation equivalent.",
   "items": [
     {
@@ -14,7 +14,7 @@
         "GLOS"
       ],
       "route": "Open framework (Procurement Act 2023 s.49, light-touch), 4 lots, call-off by competition (direct award possible)",
-      "status": "Awarded / standstill: standstill ends 21 Oct 2026, earliest signature 2 Nov 2026. Reopens at fixed points within max 8 yrs",
+      "status": "Awarded. Contract award notice (UK6) published 16 Oct 2026; standstill ended 21 Oct 2026; framework agreements from 2 Nov 2026. No reopening tender notice published as of 30 Nov 2026.",
       "start": "2026-11-02 (earliest)",
       "end": "1st agreement 2 yrs +1 yr ext; whole open framework max 8 yrs",
       "extensions": "1st +1yr; 2nd 1yr + annual up to 4yrs; 3rd 1yr + annual",
@@ -47,6 +47,11 @@
           "url": "https://www.stotles.com/tenders/2026/W19/provision-of-community-accommodation-services-open-framework",
           "date": "2026-10",
           "title": "Stotles mirror with lot values and standstill dates"
+        },
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-0585c2",
+          "title": "Find a Tender procurement record, UK6 contract award notice 2026/S 000-097997",
+          "date": "2026-10-16"
         }
       ],
       "confidence": "M",
@@ -235,11 +240,11 @@
         "GLOS"
       ],
       "route": "Competitive Flexible Procedure, Procurement Act 2023 (light touch); at preliminary market engagement",
-      "status": "Forthcoming (planning). Latest PME notice 29 Sep 2026; future notice date 16 Nov 2026",
+      "status": "Forthcoming (planning). Latest preliminary market engagement notice 29 Sep 2026 (2026/S 000-091726). The tender notice expected from about 16 Nov 2026 had not been published as of 30 Nov 2026.",
       "start": "2029-09-01",
       "end": "2036-08-31",
       "extensions": "Not stated",
-      "next_window": "Tender notice expected from ~16 Nov 2026",
+      "next_window": "Tender notice not yet published (was expected from about 16 Nov 2026). Recheck Find a Tender.",
       "value_gbp": null,
       "value_text": "Not stated (PME GBP0 placeholder). Existing AASC projected GBP15.3bn over 10 yrs (NAO)",
       "suppliers": [
@@ -535,11 +540,11 @@
         "GM"
       ],
       "route": "Find a Tender notice 092987-2026; competitive flexible procedure; tender pack on The Chest; multi-provider open framework",
-      "status": "live (tender open)",
+      "status": "Tender closed 20 Nov 2026 12:00. Award not yet published as of 30 Nov 2026.",
       "start": "2027-04-01",
       "end": "2035-03-31",
       "extensions": "not stated",
-      "next_window": "Closes 2026-11-20 12:00; clarifications to 2026-11-10",
+      "next_window": "Award expected before the 1 Apr 2027 start; no date published",
       "value_gbp": 20000000,
       "value_text": "GBP20m ex VAT (24m inc); Lot 1 12.1m, Lots 2-5 1.975m each; ~2.5m/yr",
       "suppliers": [],
@@ -570,7 +575,7 @@
       ],
       "confidence": "H",
       "notes": "Scoring 55% technical, 30% interview, 15% price. One lot per bidder. Provider-led; no property lease terms published.",
-      "status_n": "Open to join",
+      "status_n": "Live (closed to new)",
       "route_detail": "Partner-led (providers bid; owners supply buildings to awarded providers). Direct bid only if owner is a care/support provider",
       "contacts": [
         {
@@ -861,11 +866,11 @@
         "GM"
       ],
       "route": "PIN Sep 2025 (FTS 055889-2025, OCID ocds-h6vhtk-0598c6); framework",
-      "status": "forthcoming/verify tender notice",
+      "status": "Forthcoming. UK1 pipeline notice 27 May 2026 (2026/S 000-049751) for a Temporary Housing Open Framework, after the Sep 2025 preliminary market engagement. No tender notice as of 30 Nov 2026.",
       "start": "2026-04",
       "end": "2030-04",
       "extensions": "Renewals available",
-      "next_window": null,
+      "next_window": "Tender notice not yet published; pipeline notice 27 May 2026",
       "value_gbp": 10000000,
       "value_text": "est GBP0-10m, 4 yrs",
       "suppliers": [],
@@ -887,6 +892,11 @@
           "url": "https://bidstats.uk/tenders/2025/W37/854393224",
           "date": "2025-09",
           "title": "Salford PIN Temporary and Supported Accommodation Provision"
+        },
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-0598c6",
+          "title": "Find a Tender: Salford Temporary Housing Open Framework (UK1 pipeline notice 2026/S 000-049751)",
+          "date": "2026-05-27"
         }
       ],
       "confidence": "M",
@@ -1255,11 +1265,11 @@
         "GM"
       ],
       "route": "Contract Finder tender",
-      "status": "Tender open for service providers; not a direct bare-property lease. Latest notice deadline 30 October 2026 at noon; enquiry/doc-access deadline 23 October at noon.",
+      "status": "Tender closed 30 Oct 2026 12:00. Award not yet seen as of 30 Nov 2026 (not rechecked on The Chest).",
       "start": "2026-12-07",
       "end": "2031-12-07",
       "extensions": "not stated",
-      "next_window": "Tender deadline 2026-10-30 12:00; enquiries/doc access 2026-10-23 12:00",
+      "next_window": "Award pending; contract start 7 Dec 2026",
       "value_gbp": 600000,
       "value_text": "£600,000 excluding VAT (latest notice)",
       "suppliers": [],
@@ -1290,7 +1300,7 @@
       ],
       "confidence": "M",
       "notes": "Single contract, not framework. Latest 19 Oct notice supersedes earlier 12-unit / £800k requirement. Scope 5 units; confirm full timing in tender.",
-      "status_n": "Open to join",
+      "status_n": "Live (closed to new)",
       "route_detail": "Partner-led / Direct if provider",
       "contacts": [
         {
@@ -3530,8 +3540,233 @@
       ],
       "contact_gap": "All four districts have official housing-team routes. No dedicated public institutional lease intake, named TA procurement lead or acquisition lead verified for any of these districts. Do not interpret housing advice contacts as confirmed institutional tenants.",
       "contacts_checked": "2026-10-20"
+    },
+    {
+      "name": "Bristol Family Temporary Accommodation (250 self-contained family homes, 10+ years)",
+      "buyer": "Bristol City Council",
+      "accom_type": "Long-term secured self-contained family homes for temporary accommodation",
+      "geography": "Bristol",
+      "regions": [
+        "BRS"
+      ],
+      "route": "Preliminary market engagement (UK2)",
+      "status": "Forthcoming. Preliminary market engagement notice published 26 Nov 2026: the council wants views on securing around 250 self-contained family homes in Bristol for temporary accommodation, with secured access for more than ten years.",
+      "start": "2027-04-30",
+      "end": "2037-05-01",
+      "extensions": "not stated",
+      "next_window": "Market engagement open now; tender to follow (date not published)",
+      "value_gbp": null,
+      "value_text": null,
+      "suppliers": [],
+      "investor_route": "Direct bid",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-07c4d9",
+          "title": "Find a Tender: Family Temporary Accommodation - Preliminary Market Engagement",
+          "date": "2026-11-26"
+        }
+      ],
+      "confidence": "H",
+      "notes": "Most relevant new signal for Laurito: long-term (10+ year) access to self-contained family homes. Dates are the notice estimates and may change. Terms (lease vs other structure, rent basis) not published.",
+      "status_n": "Forthcoming",
+      "route_detail": "Direct (landlord or investor supplying homes on long terms) or partner-led",
+      "contacts": [],
+      "contact_gap": "Contacts not yet researched",
+      "contacts_checked": null
+    },
+    {
+      "name": "South Gloucestershire Supported Temporary Accommodation support model (RFI)",
+      "buyer": "South Gloucestershire Council",
+      "accom_type": "Supported temporary accommodation: sourcing, leasing, managing and maintaining homes with linked support",
+      "geography": "South Gloucestershire",
+      "regions": [
+        "BRS"
+      ],
+      "route": "Preliminary market engagement / request for information",
+      "status": "Forthcoming. Request for information published 27 Nov 2026 on the market ability to source, lease, manage and maintain homes and deliver accommodation-linked support.",
+      "start": "2027-04-01",
+      "end": "2030-03-31",
+      "extensions": "not stated",
+      "next_window": "RFI now; procurement to follow (date not published)",
+      "value_gbp": 1600000,
+      "value_text": "£1,600,000 estimated (notice)",
+      "suppliers": [],
+      "investor_route": "Partner-led",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-07c594",
+          "title": "Find a Tender: Request For Information for Supported Temporary Accommodation support model",
+          "date": "2026-11-27"
+        }
+      ],
+      "confidence": "H",
+      "notes": "",
+      "status_n": "Forthcoming",
+      "route_detail": "Partner-led (provider leases homes from landlords)",
+      "contacts": [],
+      "contact_gap": "Contacts not yet researched",
+      "contacts_checked": null
+    },
+    {
+      "name": "Rochdale Open Framework for Prevention Accommodation and Housing Support Services",
+      "buyer": "Rochdale Borough Council (with partners)",
+      "accom_type": "Homelessness prevention accommodation and housing support",
+      "geography": "Rochdale",
+      "regions": [
+        "GM"
+      ],
+      "route": "Open framework tender",
+      "status": "Tender open. Tender notice 23 Nov 2026; deadline 5 Jan 2027 12:00.",
+      "start": "2027-04-01",
+      "end": "2033-03-31",
+      "extensions": "not stated",
+      "next_window": "Tender deadline 2027-01-05 12:00",
+      "value_gbp": 5310000,
+      "value_text": "£5,310,000 estimated (notice)",
+      "suppliers": [],
+      "investor_route": "Partner-led",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-07c16c",
+          "title": "Find a Tender: Open Framework for Prevention Accommodation and Housing Support Services",
+          "date": "2026-11-23"
+        }
+      ],
+      "confidence": "H",
+      "notes": "Mix of accommodation and support services; lot structure and property element to confirm in the tender documents.",
+      "status_n": "Open to join",
+      "route_detail": "Partner-led / Direct if provider",
+      "contacts": [],
+      "contact_gap": "Contacts not yet researched",
+      "contacts_checked": null
+    },
+    {
+      "name": "Bury High Needs Supported Accommodation for Young People 16+ (Strategic Partner)",
+      "buyer": "Bury Council",
+      "accom_type": "High needs supported accommodation for looked after and care experienced young people 16+; partner funds, designs and builds at least five properties",
+      "geography": "Bury",
+      "regions": [
+        "GM"
+      ],
+      "route": "Tender (single strategic partner)",
+      "status": "Tender open. Tender notice 20 Nov 2026; deadline 21 Dec 2026 12:00.",
+      "start": "2027-03-01",
+      "end": "2037-03-01",
+      "extensions": "not stated",
+      "next_window": "Tender deadline 2026-12-21 12:00",
+      "value_gbp": 13000000,
+      "value_text": "£13,000,000 estimated (notice)",
+      "suppliers": [],
+      "investor_route": "Partner-led",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-07c0c6",
+          "title": "Find a Tender: High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
+          "date": "2026-11-20"
+        }
+      ],
+      "confidence": "H",
+      "notes": "Turnkey: fund, design and build a minimum of five properties plus run the service. Ofsted-regulated care element likely; not a bare lease.",
+      "status_n": "Open to join",
+      "route_detail": "Partner-led: care/support provider with capital partner for the build",
+      "contacts": [],
+      "contact_gap": "Contacts not yet researched",
+      "contacts_checked": null
+    },
+    {
+      "name": "Bristol Respite Rooms",
+      "buyer": "Bristol City Council",
+      "accom_type": "Short-stay accommodation for people at risk of homelessness, with a domestic abuse focus",
+      "geography": "Bristol",
+      "regions": [
+        "BRS"
+      ],
+      "route": "Tender",
+      "status": "Tender open. Tender notice 18 Nov 2026; deadline 16 Dec 2026.",
+      "start": "2027-04-01",
+      "end": "2029-03-31",
+      "extensions": "not stated",
+      "next_window": "Tender deadline 2026-12-16",
+      "value_gbp": 707778,
+      "value_text": "£707,778 estimated (notice)",
+      "suppliers": [],
+      "investor_route": "Monitor",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-06c3fe",
+          "title": "Find a Tender: Bristol Respite Rooms",
+          "date": "2026-11-18"
+        }
+      ],
+      "confidence": "H",
+      "notes": "Grant-funded (MHCLG Homelessness, Rough Sleeping and Domestic Abuse Grant). Service-led.",
+      "status_n": "Open to join",
+      "route_detail": "Service contract; small property element",
+      "contacts": [],
+      "contact_gap": "Contacts not yet researched",
+      "contacts_checked": null
     }
   ],
   "contact_research_checked": "2026-10-20",
-  "status_review_note": "Only explicit corrections from inspected official notices were applied on 20 Oct; other statuses retain earlier source dates. Current admission/intake needs confirmation."
+  "status_review_note": "Only explicit corrections from inspected official notices were applied on 20 Oct; other statuses retain earlier source dates. Current admission/intake needs confirmation. Refresh 30 Nov 2026: forthcoming/open items rechecked where possible and new Find a Tender notices from 6 to 30 Nov 2026 added. Find a Tender rate-limited the scan, so notices from 15 Oct to 6 Nov 2026 were not scanned in this pass."
 }
