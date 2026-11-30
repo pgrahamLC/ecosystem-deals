@@ -1,12 +1,12 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "window": {
-    "grantedFrom": "2024-11-23",
-    "fetchedFrom": "2023-11-23",
-    "to": "2026-11-23",
-    "stalledBefore": "2025-05-23",
-    "expiryFrom": "2023-11-23",
-    "expiryTo": "2024-05-23"
+    "grantedFrom": "2024-11-30",
+    "fetchedFrom": "2023-11-30",
+    "to": "2026-11-30",
+    "stalledBefore": "2025-05-30",
+    "expiryFrom": "2023-11-30",
+    "expiryTo": "2024-05-30"
   },
   "howToUpdate": "Run node scripts/refresh-pipeline.mjs. It reads PlanIt large permitted applications and the current auction file. It does not invent a start, a developer, or a works cost. Unknowns stay not yet recorded.",
   "score": "Distress adds 3 for receivership, 2 for administration or repossession, 2 for a stall, 2 for a permission near expiry, and 3 for a Gazette notice. Value-add adds 2 for refurbishment, change of use, an HMO conversion or an adapted home, and 1 when the guide is below the district median. Stage adds 1 for grant, 2 for reserved matters, 3 for a later variation or conditions, and 4 for construction. Gazette notices are not yet recorded.",
@@ -14,8 +14,8 @@
     {
       "area": "Manchester",
       "authority": "Manchester",
-      "total": 68,
-      "kept": 24,
+      "total": 71,
+      "kept": 26,
       "error": "",
       "truncated": false
     },
@@ -62,7 +62,7 @@
     {
       "area": "Manchester",
       "authority": "Rochdale",
-      "total": 4,
+      "total": 5,
       "kept": 4,
       "error": "",
       "truncated": false
@@ -70,8 +70,8 @@
     {
       "area": "Manchester",
       "authority": "Bury",
-      "total": 12,
-      "kept": 9,
+      "total": 11,
+      "kept": 8,
       "error": "",
       "truncated": false
     },
@@ -238,23 +238,23 @@
     {
       "area": "Birmingham",
       "authority": "Walsall",
-      "total": 0,
-      "kept": 0,
-      "error": "HTTP 429",
+      "total": 4,
+      "kept": 4,
+      "error": "",
       "truncated": false
     }
   ],
   "counts": {
     "Manchester": {
-      "schemes": 109,
+      "schemes": 110,
       "granted": 91,
-      "grantedUnits": 18410,
+      "grantedUnits": 18027,
       "building": 0,
       "buildingUnits": 0,
-      "reserved": 6,
+      "reserved": 5,
       "distress": 0,
       "value": 10,
-      "advancing": 26
+      "advancing": 25
     },
     "Glasgow": {
       "schemes": 2,
@@ -323,13 +323,13 @@
       "advancing": 0
     },
     "Birmingham": {
-      "schemes": 0,
-      "granted": 0,
-      "grantedUnits": 0,
+      "schemes": 5,
+      "granted": 4,
+      "grantedUnits": 2800,
       "building": 0,
       "buildingUnits": 0,
       "reserved": 0,
-      "distress": 0,
+      "distress": 1,
       "value": 0,
       "advancing": 0
     }
@@ -344,6 +344,165 @@
     }
   ],
   "items": [
+    {
+      "id": "lot:lot-d086f436b192540f",
+      "kind": "lot",
+      "area": "Birmingham",
+      "name": "77-79, Yardley Road, BIRMINGHAM, West Midlands, B27 6LL",
+      "council": "Birmingham",
+      "units": null,
+      "approvalDate": null,
+      "status": "not yet recorded",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://www.barnardmarcusauctions.co.uk/auctions/15-december-2026/741724/",
+      "planit": "",
+      "postcode": "B27 6LL",
+      "reference": "Barnard Marcus",
+      "description": "77-79, Yardley Road, BIRMINGHAM, West Midlands, B27 6LL 77-79, Yardley Road, BIRMINGHAM, West Midlands, B27 6LL Commercial Commercial Commercial Receiver d as ground floor shop premises and two self-contained flats above, Investment, By ord",
+      "newSupply": false,
+      "distress": [
+        "receivership"
+      ],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [
+        "distress"
+      ],
+      "score": {
+        "distress": 3,
+        "value": 0,
+        "stage": 1,
+        "total": 4
+      }
+    },
+    {
+      "id": "planit:Walsall/26/1148",
+      "kind": "planning",
+      "area": "Birmingham",
+      "name": "LAND AT, LICHFIELD ROAD, SANDHILLS, WALSALL, WS9 9DJ",
+      "council": "Walsall",
+      "units": 1200,
+      "approvalDate": "2026-11-17",
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://planning.walsall.gov.uk/swift/apas/run/WPHAPPDETAIL.DisplayUrl?theApnID=26/1148",
+      "planit": "https://www.planit.org.uk/planapplic/Walsall/26/1148/",
+      "postcode": "WS9 9DJ",
+      "reference": "26/1148",
+      "description": "Request for an Environmental Impact Assessment Scoping Opinion for a proposed residential development of up to 1200 dwellings.",
+      "newSupply": true,
+      "distress": [],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [],
+      "score": {
+        "distress": 0,
+        "value": 0,
+        "stage": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "planit:Walsall/26/0766",
+      "kind": "planning",
+      "area": "Birmingham",
+      "name": "LAND WEST OF CHESTER ROAD, NORTH OF LITTLE HARDWICK ROAD, STREETLY, WALSALL",
+      "council": "Walsall",
+      "units": 600,
+      "approvalDate": "2026-07-30",
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://planning.walsall.gov.uk/swift/apas/run/WPHAPPDETAIL.DisplayUrl?theApnID=26/0766",
+      "planit": "https://www.planit.org.uk/planapplic/Walsall/26/0766/",
+      "postcode": "",
+      "reference": "26/0766",
+      "description": "Environmental Impact Assessment (EIA) Screening Opinion for outline planning application for a residential development of up to 600 homes, with open space provision and land allocated for health/community use.",
+      "newSupply": true,
+      "distress": [],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [],
+      "score": {
+        "distress": 0,
+        "value": 0,
+        "stage": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "planit:Walsall/26/0522",
+      "kind": "planning",
+      "area": "Birmingham",
+      "name": "Land to the North of Yorks Bridge, Lichfield Road, Pelsall, Walsall",
+      "council": "Walsall",
+      "units": 350,
+      "approvalDate": "2026-07-24",
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://planning.walsall.gov.uk/swift/apas/run/WPHAPPDETAIL.DisplayUrl?theApnID=26/0522",
+      "planit": "https://www.planit.org.uk/planapplic/Walsall/26/0522/",
+      "postcode": "",
+      "reference": "26/0522",
+      "description": "Environmental Impact Assessment (EIA) Screening Opinion for Outline planning application for the residential development to include up to 350 residential dwellings, comprising a mix of market and affordable housing (use Class C3). with the ",
+      "newSupply": true,
+      "distress": [],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [],
+      "score": {
+        "distress": 0,
+        "value": 0,
+        "stage": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "planit:Walsall/25/0781",
+      "kind": "planning",
+      "area": "Birmingham",
+      "name": "Land South of Bosty Lane, Walsall",
+      "council": "Walsall",
+      "units": 650,
+      "approvalDate": "2025-09-05",
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://planning.walsall.gov.uk/swift/apas/run/WPHAPPDETAIL.DisplayUrl?theApnID=25/0781",
+      "planit": "https://www.planit.org.uk/planapplic/Walsall/25/0781/",
+      "postcode": "",
+      "reference": "25/0781",
+      "description": "Request for an Environmental Impact Assessment Scoping Opinion for a proposed residential development of up to 650 dwellings.",
+      "newSupply": true,
+      "distress": [],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [],
+      "score": {
+        "distress": 0,
+        "value": 0,
+        "stage": 1,
+        "total": 1
+      }
+    },
     {
       "id": "planit:Glasgow/22/03113/DOC02",
       "kind": "planning",
@@ -545,7 +704,7 @@
       ],
       "history": "not yet recorded",
       "gazette": "not yet recorded",
-      "gap": "Guide 70000. District median 260000 in 2026. Difference 190000. The gap after works is not yet recorded.",
+      "gap": "Guide 70000. District median 265000 in 2026. Difference 195000. The gap after works is not yet recorded.",
       "lenses": [
         "value"
       ],
@@ -1504,7 +1663,7 @@
       "stage": "reserved matters",
       "stageRank": 2,
       "developer": "not yet recorded",
-      "source": "https://publicaccess.tameside.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=T8E9KVPULD000",
+      "source": "https://publicaccess.tameside.gov.uk/online-applications/applicationDetails.do?keyVal=T8E9KVPULD000&activeTab=summary",
       "planit": "https://www.planit.org.uk/planapplic/Tameside/26/00004/REM/",
       "postcode": "",
       "reference": "26/00004/REM",
@@ -1526,36 +1685,65 @@
       }
     },
     {
-      "id": "planit:Bury/70284",
+      "id": "planit:Manchester/PLA-2026-001078",
       "kind": "planning",
       "area": "Manchester",
-      "name": "Former East Lancs Paper Mill & Tower Farm, Church Street East, Cross Lane, Cock Clod Street & Brook Street, Radcliffe, M26 2PG",
-      "council": "Bury",
-      "units": 400,
-      "approvalDate": "2025-03-21",
-      "status": "reserved matters discharged",
-      "stage": "reserved matters",
-      "stageRank": 2,
+      "name": "Land at the former Peacock Centre (Gorton Lane) and Land at Pipewell Avenue Manchester",
+      "council": "Manchester",
+      "units": 75,
+      "approvalDate": null,
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
       "developer": "not yet recorded",
-      "source": "https://planning.bury.gov.uk/online-applications/applicationDetails.do?keyVal=_BURY_DCAPR_61453&activeTab=summary",
-      "planit": "https://www.planit.org.uk/planapplic/Bury/70284/",
-      "postcode": "M26 2PG",
-      "reference": "70284",
-      "description": "Application for reserved matters approval (appearance, landscaping, layout and scale) for the erection of 400 dwellings, relocation of cricket pitch, including a pavilion, practice nets and scorebox and including all details required to dis",
+      "source": "https://arcusbe.manchester.gov.uk/pr/s/detail/a1DSl000008ylaXMAQ",
+      "planit": "https://www.planit.org.uk/planapplic/Manchester/PLA-2026-001078/",
+      "postcode": "",
+      "reference": "PLA-2026-001078",
+      "description": "Erection of 75 dwellings (Use Class C3), including a three-storey 25-unit apartment building and 27 dwellings on the Peacock Centre Site, and 23 dwellings on the Pipewell Avenue Site, with associated access, parking, landscaping, public ope",
       "newSupply": true,
       "distress": [],
       "value": [],
       "history": "not yet recorded",
       "gazette": "not yet recorded",
       "gap": "not yet recorded",
-      "lenses": [
-        "advancing"
-      ],
+      "lenses": [],
       "score": {
         "distress": 0,
         "value": 0,
-        "stage": 2,
-        "total": 2
+        "stage": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "planit:Manchester/145122/FO/2026",
+      "kind": "planning",
+      "area": "Manchester",
+      "name": "Lauren House 6 Beechpark Avenue Manchester M22 4BL",
+      "council": "Manchester",
+      "units": 17,
+      "approvalDate": "2026-11-26",
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://arcusbe.manchester.gov.uk/pr/s/detail/a1DSl000007GNvsMAG",
+      "planit": "https://www.planit.org.uk/planapplic/Manchester/145122/FO/2026/",
+      "postcode": "M22 4BL",
+      "reference": "145122/FO/2026",
+      "description": "Erection of two x three storey side extensions to create 5 additional apartments, forming a total of 17 apartments, erection of replacement bin and cycle stores, creation of 2 additional parking spaces and associated elevational alterations",
+      "newSupply": true,
+      "distress": [],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [],
+      "score": {
+        "distress": 0,
+        "value": 0,
+        "stage": 1,
+        "total": 1
       }
     },
     {
