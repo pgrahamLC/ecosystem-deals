@@ -80,6 +80,63 @@
     return ev.evidenced && stage.key !== 'unknown' ? 'evidenced' : 'active';
   }
 
+  // ---------- Forecast: when each contract is next open to us ----------
+  const MON3 = {jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12};
+  function monthOf(text) {
+    const t = String(text || '');
+    let m = t.match(/(20\d{2})-(\d{2})(?:-(\d{2}))?/);
+    if (m) return {y: +m[1], m: +m[2], exact: true};
+    m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})/i);
+    if (m) return {y: +m[3], m: MON3[m[2].toLowerCase()], exact: true};
+    m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})/i);
+    if (m) return {y: +m[2], m: MON3[m[1].toLowerCase()], exact: true};
+    m = t.match(/\b(early|mid|late)[\s-]+(20\d{2})/i);
+    if (m) return {y: +m[2], m: {early: 2, mid: 6, late: 10}[m[1].toLowerCase()], exact: false};
+    m = t.match(/\b(20\d{2})\b/);
+    if (m) return {y: +m[1], m: 6, exact: false};
+    return null;
+  }
+  function addMonths(d, n) { const i = d.y * 12 + (d.m - 1) + n; return {y: Math.floor(i / 12), m: i % 12 + 1}; }
+  function iso(d) { return d.y + '-' + String(d.m).padStart(2, '0'); }
+  function monthsFrom(today, d) { return (d.y * 12 + d.m) - (+today.slice(0, 4) * 12 + +today.slice(5, 7)); }
+  const BUCKETS = [['now', 'Open now'], ['soon', 'Next 6 months'], ['next', '6 to 18 months'], ['later', '18 months and beyond'], ['unknown', 'No date on file']];
+  // Stated windows win. Otherwise: a re-tender is expected 6 to 12 months before the contract ends.
+  function forecastOf(c, today) {
+    const fw = c.fw || {}, st = c.stage;
+    if (st.bucket === 'other') return null;
+    if (st.key === 'tender' || st.key === 'open') {
+      return {bucket: 'now', when: st.deadline || '', label: st.deadline ? 'Closes ' + st.deadline : 'Open to join now', basis: st.key === 'tender' ? 'Tender notice' : 'Open framework', stated: true};
+    }
+    const said = monthOf(fw.next_window);
+    if (said && monthsFrom(today, said) >= -1) {
+      const n = monthsFrom(today, said);
+      return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(said), label: (said.exact ? '' : 'About ') + iso(said), basis: 'Stated: ' + String(fw.next_window).slice(0, 120), stated: true};
+    }
+    if (st.key === 'forthcoming') {
+      const start = monthOf(fw.start);
+      if (start && monthsFrom(today, start) > 0) {
+        const t = addMonths(start, -6);
+        const raw = monthsFrom(today, t), n = Math.max(0, raw);
+        return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(t), label: raw <= 0 ? 'Due now (service starts ' + iso(start) + ')' : 'About ' + iso(t), basis: 'Estimate: service starts ' + iso(start) + '; tender usually about 6 months before.', stated: false};
+      }
+      return {bucket: 'unknown', when: '', label: 'Date not published', basis: String(fw.next_window || fw.status || '').slice(0, 120), stated: false};
+    }
+    const end = monthOf(fw.end);
+    if (end && monthsFrom(today, end) > 0) {
+      const from = addMonths(end, -12), to = addMonths(end, -6);
+      const n = monthsFrom(today, from);
+      const label = monthsFrom(today, to) < 0 ? 'Overdue: check for a notice' : n <= 0 ? 'Due now (window to ' + iso(to) + ')' : iso(from) + ' to ' + iso(to);
+      return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(from), label: label, basis: 'Estimate: ends ' + iso(end) + (fw.extensions && !/none|not stated/i.test(fw.extensions) ? ' (extensions: ' + String(fw.extensions).slice(0, 60) + ')' : '') + '; re-tender usually 6 to 12 months before.', stated: false};
+    }
+    return {bucket: 'unknown', when: '', label: 'No end date on file', basis: String(fw.next_window || 'No end date or next window recorded.').slice(0, 120), stated: false};
+  }
+  function forecast(R) {
+    const rows = (R.contracts || []).map(function (c) { const f = forecastOf(c, R.today); return f ? Object.assign({contract: c}, f) : null; }).filter(Boolean);
+    return BUCKETS.map(function (b) {
+      return {key: b[0], label: b[1], rows: rows.filter(function (r) { return r.bucket === b[0]; }).sort(function (x, y) { return String(x.when || '9').localeCompare(String(y.when || '9')) || (+y.contract.fw.value_gbp || 0) - (+x.contract.fw.value_gbp || 0); })};
+    });
+  }
+
   // Priority out of 100. Every part is shown.
   function priority(fw, req, stage, siteStats) {
     const parts = [];
@@ -642,6 +699,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, forecast: forecast, forecastOf: forecastOf, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

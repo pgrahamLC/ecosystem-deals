@@ -93,7 +93,7 @@
     const drill = state.drill;
     const matched = drill && drill.kind !== 'rent' && drill.kind !== 'comps' && drill.kind !== 'map' && drill.kind !== 'live' && drill.kind !== 'framework' ? M.matches(screen, drill) : [];
     const drillTitle = !drill ? '' : drill.kind === 'rent' ? 'Rents' : drill.kind === 'comps' ? 'Sold prices' : drill.kind === 'map' ? 'Map' : (drill.label || drill.id);
-    return '<div class="bd"><div class="bd-top"><div><p class="bd-kicker">Board</p><h1>' + esc(screen.area) + '</h1></div><label>Area <select id="bd-area">' + M.AREAS.map((area) => '<option' + (area === screen.area ? ' selected' : '') + '>' + esc(area) + '</option>').join('') + '</select></label></div>'
+    return '<div class="bd"><div class="bd-top"><div><p class="bd-kicker">Market</p><h1>' + esc(screen.area) + '</h1></div><label>Area <select id="bd-area">' + M.AREAS.map((area) => '<option' + (area === screen.area ? ' selected' : '') + '>' + esc(area) + '</option>').join('') + '</select></label></div>'
       + '<div class="bd-kpis">'
       + '<button type="button" class="bd-tile" data-kind="all" data-id="all"><span>Current lots</span><b>' + screen.lots.length + '</b></button>'
       + '<button type="button" class="bd-tile" data-kind="price" data-id=""><span>Median guide</span><b>' + esc(M.money(screen.medianGuide)) + '</b><span>' + screen.guideCount + ' published</span></button>'
@@ -102,7 +102,7 @@
       + '<button type="button" class="bd-tile" data-go="entry/agents"><span>Agents</span><b>' + ((cache && cache.agents && cache.agents.agents) ? cache.agents.agents.filter((row) => row.area === screen.area).length : 'Not yet recorded') + '</b><span>Open the register</span></button>'
       + '<button type="button" class="bd-tile" data-kind="live" data-id="live"><span>Live location</span><b class="verdict-badge ' + (liveOverall(screen.area) === 'Live' ? 'pass' : (liveOverall(screen.area) === 'Not live' ? 'fail' : 'wait')) + '">' + esc(liveOverall(screen.area)) + '</b><span>Tap for the three tests</span></button>'
       + '</div>'
-      + '<div class="bd-start"><div><b>What to buy, for which contract, at what price</b><span>Every live property underwritten against the 14 hurdles, with a max bid and a decision note.</span></div><a class="btn" href="engine/" target="_blank" rel="noopener">Open the Contract Engine ↗</a></div>'
+      + '<div class="bd-start"><div><b>Acquisitions: what to buy, for which contract, at what price</b><span>Every live property in every area, underwritten against the 14 hurdles, with a max bid and a decision note for IC.</span></div><a class="btn" href="engine/">Open Acquisitions</a></div>'
       + '<article class="bd-chart bd-keypoints"><h2>Key points</h2><ul class="bd-take">' + screen.takeaways.map((line) => '<li>' + esc(line) + '</li>').join('') + '</ul></article>'
       + (window.LiveLocation && cache && cache.live ? foldRow('live', 'Live location', esc(liveOverall(screen.area)), window.LiveLocation.cardHtml(cache.live, screen.area)) : '')
       + (window.BuyBox ? foldRow('buy', 'What we buy here', (screen.buyCounts && screen.buyCounts.match != null ? screen.buyCounts.match + ' full matches · ' : '') + (screen.buyCounts && screen.buyCounts.pipeline != null ? screen.buyCounts.pipeline + ' suitable homes' : 'Buy box'), window.BuyBox.cardHtml(screen.area, screen.buyCounts) + (screen.area === 'Glasgow' && window.BuyBox ? '<article class="bd-chart"><h2>Glasgow pipeline</h2><p class="deal-help">Suitable homes in the current feed, against an indicative 25. Accessible homes against about 13, which is 5% of 250. The share is not fixed.</p><div class="bd-buy-counts"><div class="bd-tile"><span>Suitable homes</span><b>' + (screen.buyCounts.pipeline || 0) + '</b><span>indicative 25</span></div><div class="bd-tile"><span>Accessible</span><b>' + (screen.buyCounts.accessible || 0) + '</b><span>about 13 needed</span></div><div class="bd-tile"><span>Full matches</span><b>' + (screen.buyCounts.match || 0) + '</b><span>need a 7 year lease on file</span></div></div></article>' : '') + (screen.area === 'Manchester' ? '<p class="bd-src"><a href="https://www.manchester.gov.uk/homes-and-property/help-with-empty-homes/can-i-get-information-about-how-to-buy-empty-properties-in-manchester" target="_blank" rel="noopener">Empty homes investor register</a>. Public council page on buying empty homes in Manchester.</p>' : '')) : '')
@@ -124,7 +124,7 @@
   function paint(host) {
     if (!host) return;
     if (!cache) {
-      host.innerHTML = '<div class="bd"><p class="bd-kicker">Board</p><h1>Reading the current lots</h1></div>';
+      host.innerHTML = '<div class="bd"><p class="bd-kicker">Market</p><h1>Reading the current lots</h1></div>';
       load().then((data) => { if (!data) return; if (location.hash && location.hash !== '#board') return; paint(host); });
       return;
     }

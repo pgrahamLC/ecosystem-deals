@@ -5,7 +5,7 @@
   const PARTNERS_SITE = 'https://pgraham974.github.io/ecosystem-partners/';
   const app = document.getElementById('app');
   const statusEl = document.getElementById('status');
-  const S = {view: 'buy', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}};
+  const S = {view: 'start', cview: 'status', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}};
 
   function load(key, fallback) { try { const v = localStorage.getItem('lc-engine-' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, value) { try { localStorage.setItem('lc-engine-' + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ } }
@@ -24,6 +24,11 @@
   function short(name) { return String(name || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); }
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function day(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : iso; }
+  // "2026-12-16" -> "16 Dec 2026", "2026-11" -> "Nov 2026", anywhere in a label.
+  function nice(text) {
+    return String(text || '').replace(/\b(20\d{2})-(\d{2})-(\d{2})\b/g, function (m, y, mo, d) { return +d + ' ' + MON[+mo - 1] + ' ' + y; })
+      .replace(/\b(20\d{2})-(\d{2})\b/g, function (m, y, mo) { return MON[+mo - 1] ? MON[+mo - 1] + ' ' + y : m; });
+  }
   function plain(text, n) { const t = String(text || '').trim(); if (!t || /^unknown$/i.test(t)) return 'Unknown'; if (/^not published/i.test(t)) return 'Not published'; return cut(t, n); }
   function basisLabel(b) { return {guide: 'guide', 'guide text': 'guide', asking: 'asking price', estimate: 'estimated from sold prices'}[b] || b; }
   function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
@@ -63,7 +68,7 @@
     ]).then(function (v) {
       S.data = {frameworks: v[0], partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8]};
       rebuild();
-      show((location.hash.replace('#', '') || 'buy').split('/')[0]);
+      show((location.hash.replace('#', '') || 'start').split('/')[0]);
     }).catch(function (err) {
       app.innerHTML = '<div class="card">Could not load the data: ' + esc(err.message) + '</div>';
       statusEl.textContent = 'Load failed';
@@ -101,13 +106,13 @@
   document.getElementById('tabs').addEventListener('click', function (e) { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); });
   function show(view) {
     if (!S.R) return;
-    S.view = ['buy', 'contracts', 'property'].indexOf(view) >= 0 ? view : 'buy';
+    S.view = ['start', 'buy', 'contracts', 'property'].indexOf(view) >= 0 ? view : 'start';
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
     if (location.hash !== '#' + S.view) history.replaceState(null, '', '#' + S.view);
     render();
     window.scrollTo(0, 0);
   }
-  function render() { if (S.R) app.innerHTML = {buy: buy, contracts: contracts, property: property}[S.view](); }
+  function render() { if (S.R) app.innerHTML = {start: startPage, buy: buy, contracts: contracts, property: property}[S.view](); }
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Best contract: a partner with homes placed in this town first, then any partner in town, then the higher-priority contract.
   const bestCache = new WeakMap();
@@ -148,7 +153,8 @@
     const lv = live();
     const soon = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; }).length;
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
+    let h = '<ol class="howto"><li><b>1</b> Pick a property that passes</li><li><b>2</b> Open it: max bid, income to cash, 14 hurdles, contracts</li><li><b>3</b> Add to note, then Export note for IC</li></ol>';
+    h += '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
     h += '<div class="ctl">' + Object.keys(LISTS).map(function (key) { return '<button type="button" class="chip' + (S.list === key ? ' on' : '') + '" data-list="' + key + '">' + LISTS[key][0] + ' <b>' + counts[key] + '</b></button>'; }).join('')
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
@@ -192,7 +198,10 @@
     const sortIn = function (a, b) { return (b.evidence.evidenced ? 1 : 0) - (a.evidence.evidenced ? 1 : 0) || a.stage.order - b.stage.order || (+b.fw.value_gbp || 0) - (+a.fw.value_gbp || 0); };
     const n = function (g) { return all.filter(function (c) { return c.group === g; }).length; };
     const chip = function (key, l, cnt) { return '<button type="button" class="chip' + (S.cf === key ? ' on' : '') + '" data-cf="' + key + '">' + l + ' <b>' + cnt + '</b></button>'; };
-    let h = '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
+    const view = function (key, l) { return '<button type="button" class="chip' + (S.cview === key ? ' on' : '') + '" data-cview="' + key + '">' + l + '</button>'; };
+    let h = '<div class="ctl">' + view('status', 'Where they stand') + view('forecast', 'Forecast: when they open') + '</div>';
+    if (S.cview === 'forecast') return h + forecastView();
+    h += '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
     h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage</th><th>Evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
     const list = [];
     ORDER.forEach(function (g) {
@@ -223,6 +232,55 @@
       }
     });
     return h + '</tbody></table></div>';
+  }
+
+  // ---------- Forecast ----------
+  function forecastView() {
+    const buckets = E.forecast(S.R);
+    let h = '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A stated window (from a notice or council report) is used where one exists; otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
+    h += '<div class="card scroll"><table><thead><tr><th>When</th><th>Contract</th><th>Basis</th><th class="n">Value</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    buckets.forEach(function (b) {
+      h += '<tr class="grp"><td colspan="6"><b>' + esc(b.label) + '</b> <span class="sub">' + b.rows.length + '</span></td></tr>';
+      b.rows.forEach(function (r) {
+        const c = r.contract;
+        const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
+        const good = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).length;
+        const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
+        h += '<tr class="click" data-contract="' + esc(c.id) + '" data-goc="1"><td><b>' + esc(nice(r.label)) + '</b><div class="sub">' + (r.stated ? 'Stated' : (r.when ? 'Estimate' : '')) + '</div></td>'
+          + '<td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
+          + '<td class="sub">' + esc(cut(nice(r.basis), 110)) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td><td class="n">' + (good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
+      });
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  // ---------- Start: who uses this, for what ----------
+  function startPage() {
+    const lv = live();
+    const all = pool();
+    const pass = all.filter(LISTS.pass[1]);
+    const lower = all.filter(LISTS.lower[1]);
+    const fc = E.forecast(S.R);
+    const now = fc[0].rows, soon = fc[1].rows;
+    const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
+    const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
+    const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
+    let h = '<h1 class="page">Acquisitions</h1><p class="lede">What to buy, for which contract, at what price. Every live auction lot and agent listing is matched to the contracts it could serve and underwritten against our 14 hurdles.</p>';
+    h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
+    const uc = function (n, q, where, out, go) { return '<div class="uc"><div class="ucn">' + n + '</div><div><h3>' + q + '</h3><p><b>Where:</b> ' + where + '</p><p><b>You get:</b> ' + out + '</p>' + go + '</div></div>'; };
+    h += '<div class="card"><h2>How the Board uses this</h2>'
+      + uc(1, 'What should we buy, and what is the most we pay?', 'Buy list → open a property.', 'Pass or fail on the 14 hurdles, the max bid, income to cash, and the contract and partner it serves.', '<button type="button" class="btn sm" data-go="buy">Open the Buy list</button>')
+      + uc(2, 'Which contracts can we supply, now and next?', 'Contracts → "Where they stand" and "Forecast".', 'What is open now and closing, what opens in the next 18 months, and who already holds each contract.', '<button type="button" class="btn sm" data-go="contracts" data-cv="forecast">Open the forecast</button>')
+      + uc(3, 'What goes to investment committee?', 'Property → Add to note → Export note.', 'A one-page decision note (up to three properties side by side) with the price that works, the options and next steps. Prints to PDF.', '')
+      + uc(4, 'Is a market worth entering or growing?', 'Main site → Market tab.', 'Lots, prices, rent against the allowance, and whether the location is live, for one area at a time.', '<a class="btn sec sm" href="../index.html#board">Open Market</a>')
+      + '</div>';
+    h += '<div class="two"><div class="card"><h2>This month</h2>'
+      + (top.length ? top.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '<p class="faint">No property passes yet.</p>')
+      + '</div><div class="card"><h2>Closing and opening soon</h2>'
+      + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
+      + '</div></div>';
+    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded. Not a valuation.</p>';
+    return h;
   }
 
   // ---------- Property ----------
@@ -330,9 +388,12 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    const el = e.target.closest('[data-go],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
     if (!el) return;
     const d = el.dataset;
+    if (d.go) { if (d.cv) S.cview = d.cv; show(d.go); return; }
+    if (d.cview) { S.cview = d.cview; render(); return; }
+    if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
     if (d.list) { S.list = d.list; render(); return; }
     if (d.cf) { S.cf = d.cf; render(); return; }

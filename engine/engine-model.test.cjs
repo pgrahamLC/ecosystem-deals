@@ -115,3 +115,21 @@ test('S106 stock is never offered', () => {
   const rows = E.lotSupply([{title: '1 Shared Ownership Close? no: Shared ownership flat, 50% share', postcode: 'M1 1AA', status: 'upcoming'}, {title: '3 High St, M1 1AA', postcode: 'M1 1AA', status: 'upcoming'}], null);
   assert.equal(rows.length, 1);
 });
+
+test('the forecast uses a stated window first, then estimates from the end date', () => {
+  const st = {key: 'live', bucket: 'current', order: 3};
+  const c = (fw) => ({fw, stage: st, req: {name: 'x', holders: []}, matches: []});
+  const stated = E.forecastOf(c({next_window: 'Est. next tender notice 1 Jan 2027', end: '2031-06-30'}), '2026-12-01');
+  assert.equal(stated.stated, true);
+  assert.equal(stated.when, '2027-01');
+  const est = E.forecastOf(c({end: '2029-02-23'}), '2026-12-01');
+  assert.equal(est.stated, false);
+  assert.equal(est.when, '2028-02');
+  assert.equal(est.bucket, 'next');
+  const overdue = E.forecastOf(c({end: '2027-03'}), '2026-12-01');
+  assert.match(overdue.label, /Overdue/);
+  const none = E.forecastOf(c({}), '2026-12-01');
+  assert.equal(none.bucket, 'unknown');
+  const open = E.forecastOf({fw: {}, stage: {key: 'tender', bucket: 'current', deadline: '2026-12-16'}, req: {holders: []}, matches: []}, '2026-12-01');
+  assert.equal(open.bucket, 'now');
+});
