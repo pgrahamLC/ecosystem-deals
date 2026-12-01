@@ -67,8 +67,15 @@ test('a contract term under seven years fails on gate 14', () => {
   assert.equal(u.verdict.key, 'fail');
 });
 
-test('an unconfirmed allowance area is cut and marked', () => {
+test('a Greater Manchester borough uses its own allowance area', () => {
   const u = E.underwrite(flat({address: 'Flat, Bolton BL1 1AT', postcode: 'BL1 1AT', city: 'Manchester', town: 'Bolton', region: 'GM'}), ctx, null, {});
+  assert.equal(u.lha.proxy, false);
+  assert.equal(u.lha.brma, 'Bolton and Bury');
+  assert.equal(u.contractIncome, rents.lha.areas.Bolton.monthly['2'] * 12);
+});
+
+test('a council split across allowance areas is cut and marked', () => {
+  const u = E.underwrite(flat({address: 'Flat, Sale M33 5FH', postcode: 'M33 5FH', city: 'Manchester', town: 'Trafford', region: 'GM'}), ctx, null, {});
   assert.equal(u.lha.proxy, true);
   assert.equal(u.contractIncome, rents.lha.areas.Manchester.monthly['2'] * 0.9 * 12);
   assert.notEqual(u.confidence, 'A');

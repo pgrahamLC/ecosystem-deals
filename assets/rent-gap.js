@@ -69,11 +69,12 @@
       return 'Birmingham';
     }
     if (prefix === 'EH') return 'Edinburgh';
-    if (prefix === 'BS') return 'Bristol';
-    if (prefix === 'GL') return 'Cheltenham';
+    // Open-market rents here are council averages. A postcode in another council gets no gap rather than a neighbour's figures.
+    if (prefix === 'BS') return num <= 16 ? 'Bristol' : 'other';
+    if (prefix === 'GL') return num >= 50 && num <= 53 ? 'Cheltenham' : 'other';
     if (prefix === 'G') return 'Glasgow';
-    if (prefix === 'M' || prefix === 'OL' || prefix === 'BL' || prefix === 'WN') return 'Manchester';
-    if (prefix === 'SK' || prefix === 'WA') return 'Manchester';
+    if (prefix === 'M') return [24, 25, 26, 32, 33, 34, 41, 43, 45].indexOf(num) >= 0 ? 'other' : 'Manchester';
+    if (prefix === 'OL' || prefix === 'BL' || prefix === 'WN' || prefix === 'SK' || prefix === 'WA') return 'other';
     return '';
   }
   function areaOf(lead) {

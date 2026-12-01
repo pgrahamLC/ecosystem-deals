@@ -179,31 +179,62 @@
 
   // ---------- 4. Underwrite ----------
   function outward(pc) { return (String(pc || '').toUpperCase().match(/^([A-Z]{1,2}\d{1,2}[A-Z]?)/) || [])[1] || ''; }
+  // Council-level allowance areas from the postcode district. A district is mapped only where its council sits in one area.
+  function boroughArea(prefix, n) {
+    if (prefix === 'BL') return [0, 8, 9].indexOf(n) >= 0 ? 'Bury' : 'Bolton';
+    if (prefix === 'OL') {
+      if ([1, 2, 3, 4, 8, 9].indexOf(n) >= 0) return 'Oldham';
+      if ([10, 11, 12, 15, 16].indexOf(n) >= 0) return 'Rochdale';
+      if ([5, 6, 7].indexOf(n) >= 0) return 'Tameside';
+      return '';
+    }
+    if (prefix === 'WN') return n === 8 ? '' : 'Wigan';
+    if (prefix === 'SK') {
+      if (n >= 1 && n <= 8) return 'Stockport';
+      if (n === 13) return 'Glossop';
+      if (n >= 14 && n <= 16) return 'Tameside';
+      return '';
+    }
+    if (prefix === 'M') {
+      if (n === 34 || n === 43) return 'Tameside';
+      if (n === 24) return 'Rochdale';
+      if (n === 25 || n === 26 || n === 45) return 'Bury';
+      return '';
+    }
+    if (prefix === 'GL' && n >= 1 && n <= 4) return 'Gloucester';
+    if (prefix === 'BS' && n >= 22 && n <= 24) return 'Weston-super-Mare';
+    return '';
+  }
   function lhaArea(site, rentData) {
     const lha = rentData && rentData.lha && rentData.lha.areas;
     if (!lha) return null;
     const out = outward(site.postcode);
     const prefix = out.replace(/\d.*/, '');
     const n = +(out.match(/\d+/) || [])[0];
+    const own = boroughArea(prefix, n);
+    if (own && lha[own] && lha[own].monthly) {
+      return {area: own, brma: lha[own].brma, monthly: lha[own].monthly, proxy: false, why: lha[own].brma + ' allowance area (DWP 2026/27).'};
+    }
     let area = '';
     if (root.lcRentGap && root.lcRentGap.areaOf) area = root.lcRentGap.areaOf({city: site.city, postcode: site.postcode, address: site.address});
     if (!area || area === 'other') {
       const t = site.town;
-      if (['Manchester', 'Salford', 'Bolton', 'Bury', 'Oldham', 'Rochdale', 'Stockport', 'Trafford', 'Tameside', 'Wigan'].indexOf(t) >= 0) area = 'Manchester';
-      else if (t === 'Gloucester') area = 'Cheltenham';
+      if (lha[t] && lha[t].monthly) area = t;
+      else if (['Manchester', 'Salford', 'Trafford'].indexOf(t) >= 0) area = 'Manchester';
       else if (t === 'South Gloucestershire') area = 'Bristol';
-      else if (lha[t]) area = t;
+      else if (prefix === 'GL') area = 'Cheltenham';
     }
     const row = lha[area];
     if (!row || !row.monthly) return null;
     let proxy = false;
     let why = row.brma + ' allowance area.';
-    if (['OL', 'BL', 'WN'].indexOf(prefix) >= 0 || (prefix === 'SK' && n < 9) || (prefix === 'WA' && (n === 14 || n === 15)) || (prefix === 'M' && site.town && site.town !== 'Manchester' && site.town !== 'Salford')) {
-      proxy = true; why = 'Postcode ' + out + ' is outside Central Greater Manchester. That rate is used with a haircut until its own allowance area is on file.';
+    // Districts left unmapped above sit in a council with more than one allowance area, or outside the areas on file.
+    if (['OL', 'BL', 'WN'].indexOf(prefix) >= 0 || (prefix === 'SK' && n < 17 && n !== 9 && n !== 10 && n !== 11 && n !== 12) || (prefix === 'WA' && (n === 14 || n === 15)) || (prefix === 'M' && [32, 33, 41].indexOf(n) >= 0)) {
+      proxy = true; why = 'Postcode ' + out + ' sits in a council with more than one allowance area, or one not on file. The ' + row.brma + ' rate is used with a haircut.';
     } else if (prefix === 'GL' && !(n >= 50 && n <= 53)) {
-      proxy = true; why = 'Postcode ' + out + ' is outside Cheltenham. Cheltenham rate used with a haircut.';
+      proxy = true; why = 'Postcode ' + out + ' is outside Cheltenham and Gloucester. Cheltenham rate used with a haircut.';
     } else if (prefix === 'BS' && n >= 20) {
-      proxy = true; why = 'Postcode ' + out + ' is outside Bristol city. Bristol rate used with a haircut.';
+      proxy = true; why = 'Postcode ' + out + ' is outside Bristol city and Weston-super-Mare. Bristol rate used with a haircut.';
     }
     return {area: area, brma: row.brma, monthly: row.monthly, proxy: proxy, why: why};
   }
