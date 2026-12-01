@@ -148,3 +148,10 @@ Defaults would come from a single file, so the Deal tab, the Contract Engine and
 - **Board:** six headline tiles, a "start here" strip to the Contract Engine, and key points up top. Live location, what we buy, contracts and deadlines, pipeline, the auction price screen and market detail are each a collapsible row with the answer in its header. Each viewer's open rows are remembered.
 - **Leads:** one header with A/B/C counts. The map and list sit straight under the filters and are never folded.
 - **Everywhere:** caveats moved to the foot of each page, the footer "Sources and caveats" shows as a link, there is room under the content so "Ask Deals" never covers it, and "Loading…" replaces "Not yet recorded" while data loads.
+
+## Deal tab: one set of numbers (2 Dec 2026)
+
+- `assets/deal-sync.js` links the quick model and the 14-hurdle test. Price, rent, running costs, loan %, interest, exit yield, sale costs and the hold now sync both ways. Purchase costs are not linked: the quick model's 6.8% includes stamp duty, while the hurdle test adds stamp duty itself.
+- **Same defaults across the quick model, the hurdle test and the Contract Engine:** 6.5% interest, 6% exit yield, 3% sale costs, 3-year hold, no rent growth.
+- **Same labels:** "Running costs, % of rent", "Loan, % of price", "Interest rate, %", "Exit yield, %".
+- **Still separate:** the full underwriting model under "Show detail" keeps its own extra inputs (unit mix, shared ownership, deposit and SDLT mode). Its core defaults now match the anchors.

@@ -15,7 +15,7 @@
     ratePct: null,          // null = the gate debt-cost anchor.
     exitYieldPct: null,     // null = the gate exit-yield anchor.
     holdYears: null,        // null = the gate hold anchor, so profit on cost is tested on the same hold.
-    saleCostsPct: 2,
+    saleCostsPct: 3,        // same as the Deal tab's quick model and hurdle test.
     entryMonth: '2027-01',
     flatBeds: 2,
     houseBeds: 3,

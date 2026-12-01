@@ -5,7 +5,7 @@
   const body = document.getElementById('deal_body');
   if (!body || !document.getElementById('deal_view') || !window.QuickModel) return;
   const KEY = 'ed_quick_model';
-  const DEFAULTS = {name: '', route: 'LHA', basis: 'price', price: '', niyPct: '', rent1: '', opexPct: '', growthPct: '', costsPct: '6.8', ltvPct: '50', ratePct: '6.5', loanType: 'io', termYears: '25', entryMonth: '', exitMonth: '', exitYieldPct: '6', saleCostsPct: '2', reviewEvery: '', reviewType: 'off', reviewUpliftPct: '', reviewCapPct: '', reviewCollarPct: '', rentFreeMonths: '', rentFreeOpex: 'off', headlease: 'off', headleaseRent: '', headleaseEvery: '', headleaseUpliftPct: '', headleaseTerm: '', groundBasis: 'off', groundRent: '', groundPct: '', groundEvery: '', groundUpliftPct: '', scBasis: 'off', scPsf: '', scTotal: '', scRecoverPct: '', nia: '', gia: '', capexBasis: 'amount', capexAmount: '', capexPct: '', renoPsf: '', renoArea: 'gia', capexFrom: '', capexTo: '', acqAmount: '', acqFeePct: '', acqExitFeePct: '', acqDraw: '', acqRepay: '', acqInterest: 'serviced', acqRefiMonth: '', acqRefiAmount: '', acqRefiLtvPct: '', acqRefiRatePct: '', acqRefiFeePct: '', devBasis: 'off', devAmount: '', devLtcPct: '', devRatePct: '', devFeePct: '', devExitFeePct: '', devDrawFrom: '', devDrawTo: '', devRepay: '', devInterest: 'rolled'};
+  const DEFAULTS = {name: '', route: 'LHA', basis: 'price', price: '', niyPct: '', rent1: '', opexPct: '', growthPct: '', costsPct: '6.8', ltvPct: '50', ratePct: '6.5', loanType: 'io', termYears: '25', entryMonth: '', exitMonth: '', exitYieldPct: '6', saleCostsPct: '3', reviewEvery: '', reviewType: 'off', reviewUpliftPct: '', reviewCapPct: '', reviewCollarPct: '', rentFreeMonths: '', rentFreeOpex: 'off', headlease: 'off', headleaseRent: '', headleaseEvery: '', headleaseUpliftPct: '', headleaseTerm: '', groundBasis: 'off', groundRent: '', groundPct: '', groundEvery: '', groundUpliftPct: '', scBasis: 'off', scPsf: '', scTotal: '', scRecoverPct: '', nia: '', gia: '', capexBasis: 'amount', capexAmount: '', capexPct: '', renoPsf: '', renoArea: 'gia', capexFrom: '', capexTo: '', acqAmount: '', acqFeePct: '', acqExitFeePct: '', acqDraw: '', acqRepay: '', acqInterest: 'serviced', acqRefiMonth: '', acqRefiAmount: '', acqRefiLtvPct: '', acqRefiRatePct: '', acqRefiFeePct: '', devBasis: 'off', devAmount: '', devLtcPct: '', devRatePct: '', devFeePct: '', devExitFeePct: '', devDrawFrom: '', devDrawTo: '', devRepay: '', devInterest: 'rolled'};
   const ROUTES = ['LHA', 'Council lease', 'Home Office provider', 'Mack Living', 'Office', 'Other'];
   let state = Object.assign({}, DEFAULTS);
   let holdOpen = false;
@@ -21,7 +21,7 @@
     if (!Number.isFinite(Q.monthIndex(state.entryMonth))) state.entryMonth = thisMonth();
     if (!Number.isFinite(Q.monthIndex(state.exitMonth))) {
       const years = Math.round(Q.num(state.holdYears));
-      state.exitMonth = Q.monthText(Q.monthIndex(state.entryMonth) + (years >= 1 && years <= 40 ? years : 5) * 12);
+      state.exitMonth = Q.monthText(Q.monthIndex(state.entryMonth) + (years >= 1 && years <= 40 ? years : 3) * 12);
     }
     delete state.holdYears;
   }
@@ -164,7 +164,7 @@
       field('costsPct', 'Purchase costs, % of price', 'Tax, legal and fees') +
       '<p class="qm-h">Income</p>' +
       field('rent1', 'Year one rent, £', 'Whole deal, per year') +
-      field('opexPct', 'Opex, % of rent', 'Of the rent received') +
+      field('opexPct', 'Running costs, % of rent', 'Of the rent received') +
       field('growthPct', 'Rent growth, % a year', '0 if flat') +
       '<p class="qm-h">Debt</p>' +
       field('ltvPct', 'Loan, % of price', '0 for no debt') +
@@ -310,7 +310,7 @@
   function paintResults() { const el = host.querySelector('#qm_out'); if (el) el.innerHTML = results(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (error) { /* private mode */ } }
   function paint() {
-    host.innerHTML = '<p class="qm-k">Quick model</p><h2>Price, rent, debt and exit</h2><p class="qm-sub">Works for any income deal: LHA, a council or Home Office lease, Mack Living or an office. What you type stays in this browser.</p>' +
+    host.innerHTML = '<p class="qm-k">Quick model</p><h2>Price, rent, debt and exit</h2><p class="qm-sub">Works for any income deal: LHA, a council or Home Office lease, Mack Living or an office. Price, rent, running costs, loan, interest, hold, exit yield and sale costs are shared with the 14-hurdle test below, so both use the same deal. What you type stays in this browser.</p>' +
       '<div class="qm-cols"><div>' + inputs() + '<div class="qm-bar"><button type="button" id="qm_clear">Clear</button></div></div><div id="qm_out">' + results() + '</div></div>';
     const rebuild = new Set(['basis', 'loanType', 'reviewType', 'headlease', 'groundBasis', 'scBasis', 'capexBasis', 'renoArea', 'acqInterest', 'devBasis', 'devInterest']);
     host.querySelectorAll('[data-k]').forEach((el) => {
@@ -331,12 +331,25 @@
         state[key] = year + '-' + String(month).padStart(2, '0');
         save();
         paintResults();
+        // Keep the 14-hurdle test on the same hold (see assets/deal-sync.js).
+        const held = Q.monthIndex(state.exitMonth) - Q.monthIndex(state.entryMonth);
+        const hold = document.getElementById('deal-hold-months');
+        if (hold && held >= 1 && String(hold.value) !== String(held)) { hold.value = held; hold.dispatchEvent(new Event('input', {bubbles: true})); }
       });
     });
     host.querySelector('#qm_clear').onclick = () => { state = Object.assign({}, DEFAULTS); holdOpen = false; seedDates(); save(); paint(); };
   }
 
   paint();
+  window.lcQuickModel = Object.freeze({
+    setHold: function (months) {
+      const start = Q.monthIndex(state.entryMonth);
+      if (!Number.isFinite(start) || !(months >= 1)) return;
+      state.exitMonth = Q.monthText(start + months);
+      save();
+      paint();
+    }
+  });
   fetch('data/market-entry/gates.json').then((response) => response.ok ? response.json() : null).then((data) => { config = data; paintResults(); }).catch(() => {});
   const previous = window.viewMode;
   if (typeof previous === 'function') {
