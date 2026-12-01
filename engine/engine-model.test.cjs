@@ -100,3 +100,11 @@ test('lots outside the city region are not placed in it', () => {
   assert.equal(rows[0].town, 'Todmorden');
   assert.equal(rows[0].region, '');
 });
+
+test('S106 stock is never offered', () => {
+  assert.equal(E.isS106({title: 'Flat 4, S106 affordable unit'}), true);
+  assert.equal(E.isS106({title: 'Shared ownership 2 bed'}), true);
+  assert.equal(E.isS106({title: '2 bed flat'}), false);
+  const rows = E.lotSupply([{title: '1 Shared Ownership Close? no: Shared ownership flat, 50% share', postcode: 'M1 1AA', status: 'upcoming'}, {title: '3 High St, M1 1AA', postcode: 'M1 1AA', status: 'upcoming'}], null);
+  assert.equal(rows.length, 1);
+});

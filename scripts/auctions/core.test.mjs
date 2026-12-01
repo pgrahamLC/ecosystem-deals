@@ -314,3 +314,10 @@ test('a guide given only as text becomes the guide when it is one figure', () =>
   assert.equal(lot({ guide_price: null, guide_price_text: '£45,000-£55,000' }).guide_price, null);
   assert.equal(lot({ guide_price: null, guide_price_text: '£750' }).guide_price, null);
 });
+
+test('S106 stock is flagged from the lot text', () => {
+  assert.equal(lot({ title: '2 bed flat (S106 restricted)' }).s106, true);
+  assert.equal(lot({ title: 'Shared ownership apartment, 40% share' }).s106, true);
+  assert.equal(lot({ title: '2 bed flat', description: 'Subject to a Section 106 agreement' }).s106, true);
+  assert.equal(lot({ title: '2 bed flat, vacant' }).s106, false);
+});

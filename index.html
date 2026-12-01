@@ -1385,7 +1385,7 @@ async function vaComps(){const el=$('#va_comps');el.innerHTML='<p>Loading transa
   '<select id="dm_sort" title="Order of the lead list"><option value="">Sort: band</option><option value="gap">Sort: rent gap, largest</option><option value="gap-small">Sort: rent gap, smallest</option></select>'+
   '<button class="btn sec" id="dm_csv">Download list (CSV)</button><span id="dm_status" class="foot"></span></div>'+
   '<div class="src-chips" id="dm_src"><button type="button" data-src="" class="on">All</button><button type="button" data-src="Receiver">Receiver</button><button type="button" data-src="Lender">Lender</button><button type="button" data-src="Auction">Auction</button><button type="button" data-type="homes">Homes</button><button type="button" data-type="commercial">Commercial</button><button type="button" data-type="all" class="on">All types</button></div>'+
-  '<div class="dm-kpis" id="dm_kpis"></div>'+
+  '<div class="dm-kpis" id="dm_kpis" hidden></div>'+
   '<details class="dm-key"><summary><b>What the colours mean and how we know</b></summary>'+
   '<p><b class="c" style="background:'+COL.d+'"></b><b>A · Verified insolvency</b>: the company that owns these homes is in an insolvency process that is still running (administration, liquidation, court winding-up, CVA) or a lender has appointed a receiver. An office-holder now controls the property and has to sell it. <i>Source: Companies House filing history (AM01, WU04, LIQ02/600, RM01 etc., with no closing filing).</i></p>'+
   '<p><b class="c" style="background:'+COL.lot+'"></b><b>B · Lender / receiver sale</b>: an auction lot whose listing says it is sold by receivers, administrators, a liquidator or the lender. <i>Source: auctioneer lot page, checked date shown on each lot.</i></p>'+
@@ -1393,8 +1393,8 @@ async function vaComps(){const el=$('#va_comps');el.innerHTML='<p>Loading transa
   '<p><b class="c" style="background:#fff;border:2px solid '+COL.epc+'"></b><b>EPC pressure (off by default)</b>: blocks with 5+ privately rented flats rated D-G that must reach EPC C by Oct 2030. A capital call on the owner, <i>not</i> distress. <i>Source: EPC register.</i></p>'+
   '<p><span class="dm-sq"></span><b>Square = big block</b> (5+ homes at one site by default; change with the threshold box). Number = homes the owner holds there, or homes in the sale. Small dots = 1-4 homes. The pop-up also shows the whole building size where we know it.</p><p class="foot">Ownership: HM Land Registry company-owned titles (CCOD), grouped by postcode, so a "site" is the homes one landlord owns at one postcode. Homes count = titles held there, or the whole building where the landlord holds its freehold. A filing can be historical: confirm the current position on Companies House before acting. Private (individual) landlords are not in the company file. Edinburgh has no ownership file, so it is not on this map. Every pop-up has a <b>Nimbus</b> link: it opens Nimbus in a new tab and copies the address so you can paste it into Nimbus search (Nimbus has no public deep link; your own Nimbus login is used).</p></details>'+
   '<details class="dm-key" id="dm_why" style="margin-top:6px"><summary><b>Why these signals: backtest of past landlord failures</b></summary><div id="dm_why_body" class="foot">loading...</div></details></div>'+
-  '<div id="dm_buy"></div>'+
-  '<div class="dm-grid" style="margin-top:12px"><div id="dm_map"></div><div id="dm_side" class="card" style="margin:0"><p class="foot">Loading distressed sites...</p></div></div>';
+  '<div class="dm-grid" style="margin-top:12px"><div id="dm_map"></div><div id="dm_side" class="card" style="margin:0"><p class="foot">Loading distressed sites...</p></div></div>'+
+  '<div id="dm_buy" style="margin-top:12px"></div>';
   const on=(id,ev,f)=>{const el=document.querySelector(id);if(el)el[ev]=f};
   on('#dm_scope','onchange',e=>{DM.scope=e.target.value;dmBuild().then(dmDraw)});
   on('#dm_big','onchange',e=>{DM.big=+e.target.value;dmDraw()});on('#dm_bigonly','onchange',e=>{DM.bigOnly=e.target.checked;dmDraw()});
@@ -1406,13 +1406,15 @@ async function vaComps(){const el=$('#va_comps');el.innerHTML='<p>Loading transa
  async function waitData(){for(let i=0;i<60;i++){if(typeof OW!=='undefined'&&OW.length&&D&&D.ownersByKey)return true;await new Promise(r=>setTimeout(r,500))}return false}
 
  async function dmStart(){if(!DM.started){DM.started=true;shell();
-   if(!(await waitData())){document.querySelector('#dm_side').innerHTML='<p>Landlord data did not load. Refresh the page.</p>';return}
+   // Draw the map first, so it shows even while the landlord data loads or if it fails.
    await mapLibs();
    DM.map=L.map('dm_map',{zoomControl:true});
    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:17}).addTo(DM.map);
    DM.map.createPane('dmlabels');DM.map.getPane('dmlabels').style.zIndex=450;DM.map.getPane('dmlabels').style.pointerEvents='none';
    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,pane:'dmlabels'}).addTo(DM.map);
    DM.map.setView([52.6,-2.2],7);
+   if(window.ResizeObserver)new ResizeObserver(()=>DM.map&&DM.map.invalidateSize()).observe(document.getElementById('dm_map'));
+   if(!(await waitData())){document.querySelector('#dm_side').innerHTML='<p>Landlord data did not load. Refresh the page.</p>';return}
    await dmBuild();dmDraw()}
   else setTimeout(()=>DM.map&&DM.map.invalidateSize(),60)}
 
@@ -1469,6 +1471,8 @@ async function vaComps(){const el=$('#va_comps');el.innerHTML='<p>Loading transa
   try{if(!DM.blk)DM.blk=await (await fetch('blocks_for_sale.json?v='+Date.now())).json();for(const b of (DM.blk.listings||[])){if(!b.lat||!b.lng)continue;const pcR=pcNorm(b.postcode);DM.pc['sale:'+b.id]=[+b.lat,+b.lng];out.push({kind:'sale',b,pc:'sale:'+b.id,pcReal:pcR,pcShow:b.postcode||'',city:b.city,n:b.homes,addr:b.address,why:b.homes+' homes · '+(b.price_text||'price not stated')+(b.income_pa?' · £'+fmt(b.income_pa)+' pa':'')+' · '+b.source+(b.sale_method==='auction'?' auction':'')})}}catch(e){}
   // 4. EPC pressure blocks (watch only)
   for(const b of blds){if(flaggedB.has(b))continue;if((b.subc_prs||0)>=5&&b.homes<=30){const pc=pcNorm(b.postcode);out.push({kind:'epc',b,pc,city:cityOf(pc),n:b.subc_prs,addr:tcase(b.address),why:b.subc_prs+' privately rented homes rated D-G'+(b.cannot_reach_c?' ('+b.cannot_reach_c+' cannot reach C)':'')+'; owner not flagged'})}}
+  // We only review non-S106 stock.
+  if(window.lcCurrentLot&&lcCurrentLot.isS106){for(let i=out.length-1;i>=0;i--)if(lcCurrentLot.isS106(out[i]))out.splice(i,1)}
   // scope + locate
   let scoped=out.filter(s=>scopeCities.includes(s.city));
   const miss=scoped.filter(s=>!DM.pc[s.pc]).map(s=>s.pc);if(miss.length)await geocode(miss);

@@ -131,7 +131,7 @@
     return null;
   }
   function blockSupply(file) {
-    return ((file && file.listings) || []).filter(function (b) { return b.homes > 0; }).map(function (b) {
+    return ((file && file.listings) || []).filter(function (b) { return b.homes > 0 && !isS106(b); }).map(function (b) {
       const place = root.MatchModel.placeOf({address: b.address, postcode: b.postcode, city: b.city});
       return {
         id: 'block:' + b.id, channel: 'agent', live: true, address: b.address, postcode: b.postcode || '', city: b.city || '',
@@ -145,10 +145,20 @@
   const OUTSIDE = {OL13: 'Rossendale', OL14: 'Todmorden', SK13: 'Glossop', SK17: 'High Peak', SK22: 'High Peak', SK23: 'High Peak', WA16: 'Cheshire East'};
   function outsideArea(pc) { return OUTSIDE[(String(pc || '').toUpperCase().match(/^([A-Z]{1,2}\d{1,2})/) || [])[1]] || ''; }
 
+  // We only review non-S106 stock. Same rule as assets/current-lots.js.
+  const S106 = /\bs\.?\s?106\b|section\s*106|shared[\s-]+ownership|affordable[\s-]+housing\s+(?:restriction|obligation|tenure|covenant)|discount(?:ed)?\s+market\s+(?:sale|value)/i;
+  function isS106(item) {
+    if (!item) return false;
+    if (item.s106 === true) return true;
+    return S106.test(['title', 'address', 'lot_type', 'property_type', 'residential_subtype', 'notes', 'description', 'page_text', 'verification_note', 'grade_evidence', 'sale_tag_evidence']
+      .map(function (k) { return typeof item[k] === 'string' ? item[k] : ''; }).join(' '));
+  }
+
   // One supply row per lot. Several lots share a search-page URL, so the row id carries the lot index too.
   function lotSupply(lots, isCurrent) {
     const out = [];
     (lots || []).forEach(function (lot, i) {
+      if (isS106(lot)) return;
       if (isCurrent && !isCurrent(lot)) return;
       const row = root.MatchModel.auctionSupply([lot], null)[0];
       row.id = 'lot:' + i + ':' + (lot.id || lot.source_url || '');
@@ -492,6 +502,7 @@
     };
     const lots = (data.lots && data.lots.lots) || [];
     const supplies = lotSupply(lots, isCurrent).concat(blockSupply(data.blocks));
+    const s106Excluded = lots.filter(isS106).length + (((data.blocks && data.blocks.listings) || []).filter(isS106).length);
     const ctx = {gates: data.gates, rents: data.rents, prices: data.prices, assumptions: o.assumptions || {}, skipCeiling: !!o.skipCeiling};
     const evidenceFor = o.evidenceFor || function () { return {}; };
 
@@ -530,7 +541,7 @@
       const on = contracts.filter(function (c) { return c.stage.bucket !== 'other' && c.matches.some(function (m) { return m.site.id === s.id; }); });
       return {site: s, uw: uw[s.id], contracts: on};
     });
-    return {today: today, contracts: contracts, sites: sites, supplyCount: supplies.length, residentialCount: residential.length,
+    return {today: today, contracts: contracts, sites: sites, supplyCount: supplies.length, s106Excluded: s106Excluded, residentialCount: residential.length,
       synergies: synergies(contracts, data.partners), funnel: funnel(contracts, sites), assumptions: config(data.gates, o.assumptions)};
   }
   function rankKey(m) {
@@ -599,7 +610,7 @@
 
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
-    guideFrom: guideFrom, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
+    guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
     runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -324,6 +324,8 @@
       return;
     }
     document.body.classList.remove('ios-deal');
+    // Leads has its own header with the band counts; a second title here would repeat it.
+    if (mode === 'distress') { screenHost().hidden = true; markNav(mode); return; }
     const copy = COPY[mode] || ['More', 'More', 'The rest of the book. Nothing here is a recommendation.'];
     const stats = mode === 'distress' || mode === 'sales' ? leadCounts() : [];
     const host = screenHost();
@@ -389,16 +391,11 @@
   }
 
   function foldLeads() {
-    const grid = document.getElementById('dm_map');
-    if (grid && !grid.closest('details.lc-fold')) {
-      fold(grid, 'Full map');
-      const details = grid.closest('details.lc-fold');
-      if (details && !details.dataset.map) {
-        details.dataset.map = '1';
-        details.addEventListener('toggle', function () {
-          if (details.open && window.DM && DM.map && DM.map.invalidateSize) DM.map.invalidateSize();
-        });
-      }
+    // The map stays on screen. Leaflet must be told when its box changes size, or it draws for the wrong size and vanishes on zoom.
+    const map = document.getElementById('dm_map');
+    if (map && !map.dataset.sized && window.ResizeObserver) {
+      map.dataset.sized = '1';
+      new ResizeObserver(function () { if (window.DM && DM.map && DM.map.invalidateSize) DM.map.invalidateSize(); }).observe(map);
     }
     const intro = document.querySelector('#distress_view .ctl .foot');
     if (intro && intro.parentElement) clipLong(intro.parentElement);

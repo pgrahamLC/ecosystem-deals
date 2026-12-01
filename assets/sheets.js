@@ -87,13 +87,16 @@
       ]);
     }
     if (name === 'distress') {
+      // Four counts and one line. The map and the list stay on screen below, not folded.
       const rows = [...root.querySelectorAll('.dm-row')];
-      const series = counts(rows, (row) => ((row.querySelector('.dm-tag, .lvl') || {}).textContent || 'Not stated').trim().slice(0, 24));
-      return head(title, [['Sites', String(rows.length || 'Not yet recorded')], ['Bands', String(series.length)]], 'Sites by band', series, [
-        rows.length ? rows.length + ' sites are on the list.' : 'The lead list is still loading.',
-        'A is a live insolvency. B is a lender or receiver sale. C is a watchlist.',
-        'A blank band is not proof the owner is healthy.'
-      ]);
+      const band = (letter) => rows.filter((row) => ((row.querySelector('.dm-tag') || {}).textContent || '').trim().charAt(0) === letter).length;
+      const side = (document.getElementById('dm_side') || {}).textContent || '';
+      const empty = /did not load/i.test(side) ? 'Could not load' : 'Loading…';
+      const n = (v) => rows.length ? String(v) : empty;
+      return top(title)
+        + '<div class="bd-kpis">' + [['A · Live insolvency', n(band('A'))], ['B · Lender or receiver sale', n(band('B'))], ['C · Watchlist', n(band('C'))], ['All sites', n(rows.length)]]
+          .map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
+        + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 stock is excluded.</p>';
     }
     if (name === 'deal') {
       let saved = [];
@@ -191,7 +194,7 @@
       items.forEach((item) => { item.style.display = !on || item.textContent.toLowerCase().includes(label.toLowerCase()) ? '' : 'none'; });
     });
   }
-  const FOLD = new Set(['auctions', 'assets', 'distress', 'deal', 'rentgap']);
+  const FOLD = new Set(['auctions', 'assets', 'deal', 'rentgap']);
   function apply(root, html, fold) {
     if (!root || !html) return;
     let headEl = root.querySelector(':scope > .sheet-head');
