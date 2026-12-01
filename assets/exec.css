@@ -99,3 +99,12 @@ body .tl-chip .tl-state{display:inline;margin-left:4px}
 body .bd-row-fold .live-location .bd-buy-h,body .bd-row-fold .tl>h2,body .bd-row-fold .tl>.deal-next{display:none!important}
 body .bd-row-fold>.b>.bd-chart{border:0!important;box-shadow:none!important;padding:0!important;background:none!important}
 body .tl-axis,body .tl-row{grid-template-columns:minmax(0,280px) minmax(0,1fr) 130px!important}
+
+/* Next round (forecast) on the timeline, and the contract detail panel. */
+body .tl-next{position:absolute;top:1px;height:12px;border:2px dashed #2f6f9f;border-radius:6px;background:rgba(157,200,237,.25)}
+body .tl-next.stated{border-style:solid}
+body .tl-key .k.next{width:16px;height:8px;border:2px dashed #2f6f9f;background:rgba(157,200,237,.25);border-radius:4px}
+body .tl-when small{display:block;font-size:11px!important;color:#2f6f9f}
+body .tl-detail h3{margin:14px 0 4px!important;font-size:14px!important}
+body .tl-detail .bd-take li{margin:4px 0}
+body .bd-drill{background:#fff;border:1px solid #d5dee6;border-radius:14px;padding:16px 18px;margin-top:12px}

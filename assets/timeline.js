@@ -55,7 +55,8 @@
     const match = row.frameworkMatch ? frameworks.find((item) => String(item.name || '').indexOf(row.frameworkMatch) >= 0) : null;
     const start = row.start || (match ? parseDate(match.start, 'start') : null);
     const end = row.end || (match ? parseDate(match.end, 'end') : null);
-    return {
+    // The framework record rides along hidden (not enumerable), so it never leaks into lists or exports.
+    return Object.defineProperty({
       id: row.id,
       name: clean(row.name),
       areas: row.areas || [],
@@ -80,14 +81,14 @@
       block: clean(row.block || 'Not stated') || 'Not stated',
       note: clean(row.note || ''),
       startLabel: clean(row.startLabel || '')
-    };
+    }, 'fw', {value: match || null});
   }
   function rowFromFramework(item, index) {
     const name = clean(item.name);
     if (!name) return null;
     const claimed = (book && book.rows || []).some((row) => row.frameworkMatch && name.indexOf(row.frameworkMatch) >= 0);
     if (claimed) return null;
-    return {
+    return Object.defineProperty({
       id: 'fw-' + index,
       name: name,
       areas: areasFor(item),
@@ -112,7 +113,7 @@
       block: 'Not stated',
       note: 'Dates come from the frameworks file. Prices and contacts are not shown.',
       startLabel: ''
-    };
+    }, 'fw', {value: item});
   }
   function covers(row, area) {
     if (!area) return true;
@@ -162,6 +163,32 @@
     if (row.start) return 'From ' + monthText(row.start);
     return '';
   }
+  // The next round: a stated window first (notice or council report), otherwise 6 to 12 months before the end date.
+  const MONTHS = {jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12};
+  function statedMonth(text) {
+    const t = String(text || '');
+    let m = t.match(/(20\d{2})-(\d{2})/);
+    if (m) return iso(+m[1], +m[2], 1);
+    m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})/i);
+    if (m) return iso(+m[3], MONTHS[m[2].toLowerCase()], 1);
+    m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})/i);
+    if (m) return iso(+m[2], MONTHS[m[1].toLowerCase()], 1);
+    m = t.match(/\b(early|mid|late)[\s-]+(20\d{2})/i);
+    if (m) return iso(+m[2], {early: 2, mid: 6, late: 10}[m[1].toLowerCase()], 1);
+    return null;
+  }
+  function nextRound(row, today) {
+    const fw = row.fw || {};
+    // An open tender is the current round; its deadline is not a next round.
+    if (/tender open|tender deadline/i.test(String(fw.status || '') + ' ' + String(fw.next_window || ''))) return null;
+    const said = statedMonth(fw.next_window);
+    if (said && said >= addMonths(today, -1)) return {from: said, to: addMonths(said, 3), stated: true, text: clean(fw.next_window).slice(0, 140)};
+    if (row.end && row.end > today) {
+      const from = addMonths(row.end, -12), to = addMonths(row.end, -6);
+      return {from: from < today ? today : from, to: to < today ? addMonths(today, 1) : to, stated: false, text: 'Estimate: the current contract ends ' + monthText(row.end) + '. A re-tender usually opens 6 to 12 months before.'};
+    }
+    return null;
+  }
   const ORDER = {open: 0, live: 1, bidding: 2, planned: 3};
   function stateOf(row) { return row.tone === 'live' ? (row.accepting ? 'open' : 'live') : row.tone; }
   const LABEL = {open: 'Open now', live: 'Live, closed to new', bidding: 'Bidding', planned: 'Planned'};
@@ -177,10 +204,12 @@
       const left = axis.pct(row.start);
       bar = '<span class="tl-bar ' + paint + '" style="left:' + left + '%;width:' + Math.max(1.5, axis.pct(row.end) - left) + '%"></span>';
     }
+    const nr = nextRound(row, axis.today);
+    const next = nr ? '<i class="tl-next' + (nr.stated ? ' stated' : '') + '" style="left:' + axis.pct(nr.from) + '%;width:' + Math.max(1.2, axis.pct(nr.to) - axis.pct(nr.from)) + '%" title="Next round ' + esc(monthText(nr.from)) + '"></i>' : '';
     const award = row.award ? '<i class="tl-award" style="left:' + axis.pct(row.award) + '%" title="' + esc(row.awardLabel || 'Award') + '"></i>' : '';
     const breaks = (row.breaks || []).map((day) => '<i class="tl-break" style="left:' + axis.pct(day) + '%" title="Break"></i>').join('');
     const st = stateOf(row);
-    return '<button type="button" class="tl-row" data-kind="framework" data-id="' + esc(row.id) + '" data-act="framework"><span class="tl-name">' + esc(row.name) + '<small class="tl-state ' + st + '">' + LABEL[st] + '</small></span><b class="tl-track">' + bar + award + breaks + '<i class="tl-today" style="left:' + axis.pct(axis.today) + '%"></i></b><span class="tl-when">' + esc(whenText(row, axis.today)) + '</span></button>';
+    return '<button type="button" class="tl-row" data-kind="framework" data-id="' + esc(row.id) + '" data-act="framework"><span class="tl-name">' + esc(row.name) + '<small class="tl-state ' + st + '">' + LABEL[st] + '</small></span><b class="tl-track">' + bar + next + award + breaks + '<i class="tl-today" style="left:' + axis.pct(axis.today) + '%"></i></b><span class="tl-when">' + esc(whenText(row, axis.today)) + (nr ? '<small>Next round ' + (nr.stated ? '' : '~') + esc(monthText(nr.from)) + '</small>' : '') + '</span></button>';
   }
   function yearTicks(axis, rows, today) {
     const years = [];
@@ -197,7 +226,7 @@
     const undated = view.rows.filter((row) => !row.start && !row.end);
     const axis = scale(dated, view.today);
     axis.today = view.today;
-    const key = '<p class="tl-key"><span><i class="k open"></i>Open now</span><span><i class="k live"></i>Live, closed to new</span><span><i class="k bidding"></i>Bidding</span><span><i class="k planned"></i>Planned</span><span><i class="k award"></i>Award</span><span><i class="k today"></i>Today</span></p>';
+    const key = '<p class="tl-key"><span><i class="k open"></i>Open now</span><span><i class="k live"></i>Live, closed to new</span><span><i class="k bidding"></i>Bidding</span><span><i class="k planned"></i>Planned</span><span><i class="k next"></i>Next round (forecast)</span><span><i class="k award"></i>Award</span><span><i class="k today"></i>Today</span></p>';
     const list = dated.length ? yearTicks(axis, dated, view.today) + '<div class="tl-list">' + dated.map((row) => barHtml(row, axis)).join('') + '</div>' : '<p>No dated contract is recorded for this area.</p>';
     const rest = undated.length ? '<div class="tl-undated"><p class="bd-src">No dates on file yet</p>' + undated.map((row) => '<button type="button" class="tl-chip" data-kind="framework" data-id="' + esc(row.id) + '" data-act="framework">' + esc(row.name) + ' <small class="tl-state ' + stateOf(row) + '">' + LABEL[stateOf(row)] + '</small></button>').join('') + '</div>' : '';
     return '<article class="bd-chart tl"><h2>Contracts you could use</h2><p class="deal-next">' + view.openNow + ' open for homes now · ' + view.opening + ' opening in the next 12 months</p><p class="bd-src">' + esc(view.rule) + ' Click a contract for its lease terms.</p>' + key + list + rest + '</article>';
@@ -205,19 +234,41 @@
   function find(id) {
     return build({today: '2026-11-18'}).rows.find((row) => row.id === id) || null;
   }
+  // What a contract is looking for, how to get in, and when it next opens. Public wording only: no prices or contacts.
   function detail(id, today) {
-    const row = build({today: today || '2026-11-18'}).rows.find((item) => item.id === id);
+    const day = today || '2026-11-18';
+    const row = build({today: day}).rows.find((item) => item.id === id);
     if (!row) return '';
-    const line = (label, value) => '<li><b>' + label + ':</b> ' + esc(value || 'Needs evidence') + '</li>';
-    return '<div class="tl-detail"><p class="bd-kicker">The lease</p><h2>' + esc(row.name) + '</h2><ul class="bd-take">'
-      + line('Length', row.leaseLength)
-      + line('7 year rule', row.leaseFlagText)
-      + line('Rent basis', row.rentBasis)
-      + line('Who manages', row.manager)
-      + line('Programme', row.programme)
-      + line('Homes', row.propertyType)
-      + line('Dates', row.startLabel || ((row.start || 'Date not yet recorded') + ' to ' + (row.end || 'end not yet recorded')))
-      + '</ul>' + (row.note ? '<p>' + esc(row.note) + '</p>' : '') + '</div>';
+    const fw = row.fw || {};
+    const lt = fw.lease_terms || {};
+    const val = (v, fallback) => { const c = clean(v); return c && !/^none$/i.test(c) ? c : (fallback || 'Not published'); };
+    // Our own programme notes are more specific than the framework text, so they come first.
+    const ours = (v) => row.source === 'requirements' && v && v !== 'Needs evidence' ? v : '';
+    const line = (label, value) => '<li><b>' + label + ':</b> ' + esc(value) + '</li>';
+    const nr = nextRound(row, day);
+    const src = (fw.sources || []).find((x) => x && x.url && !/@/.test(x.url));
+    const wants = '<h3>What they are looking for</h3><ul class="bd-take">'
+      + line('Homes', val(fw.accom_type, row.propertyType))
+      + line('Where', val(fw.geography, (row.areas || []).join(', ')))
+      + line('Lease length', ours(row.leaseLength) || val(lt.term))
+      + line('7 year rule', row.leaseFlagText || 'Laurito needs 7 years or more (hurdle 14).')
+      + line('Rent basis', ours(row.rentBasis) || val(lt.rent_basis))
+      + (ours(row.manager) ? line('Who manages', row.manager) : '')
+      + line('Repairs and voids', val([lt.repairs, lt.voids].filter(Boolean).join('. ')))
+      + line('Standards', val(lt.standards))
+      + line('Furnishing and bills', val([lt.furnishing, lt.utilities_ctax].filter(Boolean).join('. ')))
+      + '</ul>';
+    const getIn = '<h3>How we get in</h3><ul class="bd-take">'
+      + line('Buyer', val(fw.buyer))
+      + line('Route', val(fw.route_detail || fw.route, row.programme))
+      + line('Our route', val(fw.investor_route))
+      + line('Status', val(fw.status || row.status))
+      + line('Dates', row.startLabel || ((row.start ? monthText(row.start) : 'Start not recorded') + ' to ' + (row.end ? monthText(row.end) : 'end not recorded')))
+      + line('Next round', nr ? (nr.stated ? '' : 'About ') + monthText(nr.from) + '. ' + nr.text : val(fw.next_window, 'Not recorded'))
+      + '</ul>';
+    return '<div class="tl-detail">' + wants + getIn
+      + (row.note && !row.fw ? '<p>' + esc(row.note) + '</p>' : '')
+      + (src ? '<p><a href="' + esc(src.url) + '" target="_blank" rel="noopener">Read the source notice ↗</a></p>' : '') + '</div>';
   }
 
   root.Timeline = Object.freeze({use, build, html, detail, find, parseDate, clean, AREAS});
