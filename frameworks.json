@@ -52,6 +52,11 @@
           "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-0585c2",
           "title": "Find a Tender procurement record, UK6 contract award notice 2026/S 000-097997",
           "date": "2026-10-16"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5824204266",
+          "title": "BiP: Provision of Community Accommodation Services (UK4)",
+          "date": "2026-06-11"
         }
       ],
       "confidence": "M",
@@ -103,7 +108,29 @@
         }
       ],
       "contact_gap": "No named MoJ procurement individual or property-specific acquisition officer verified. Current 16 October 2026 award-intention notice lists Centennial Property Limited T/A The Housing Network (Contracts 1-4) and Mears Limited (Contracts 2-3), correcting the input unverified-awardee caveat; signature remains prospective. Provider landlord routes are separate commercial enquiries, not admission to or a direct lease under the framework.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP notice 5824204266 (Find a Tender 055213-2026, UK4)",
+        "procedure": "Open procedure under the light-touch regime to set up an open framework (s.49 Procurement Act 2023); reopens at fixed points with a new tender notice",
+        "lots": [
+          "Lot 1 Independent Approved Premises: 24-hour staffed residences",
+          "Lot 2 Accommodation and support for prison leavers, bail and other cohorts",
+          "Lot 3 Temporary accommodation and floating support (CAS3-type)",
+          "Lot 4 Alternative community accommodation with support"
+        ],
+        "term": "Framework 25 Oct 2026 to 24 Oct 2034 (8-year scheme): first framework 2 years plus 1, then 1-year frameworks with yearly extensions",
+        "award": "Quality 100% at framework admission; call-offs by competition, direct award where the documents allow",
+        "key_dates": [
+          "Tenders closed 15 Jun 2026 13:00",
+          "Award notice 16 Oct 2026; framework from late Oct 2026",
+          "Reopening dates not published"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: tender notice"
+      }
     },
     {
       "name": "CAS3 current regional contracts (Community Accommodation Service Tier 3)",
@@ -226,7 +253,11 @@
         }
       ],
       "contact_gap": "THN current official CAS3 page confirms South West coverage. Mears form is a multi-programme property route; current North West CAS3 provider/lease mandate not independently reverified here. Historical MoJ mailbox not verified current. Separate Manchester City Council CAS3 market-engagement notice 2026/S 000-083244 (2 September 2026) considers separate accommodation/support, but engagement closed 10 September and no contact person/email is printed; do not treat as a live lease award.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP accommodation award found (CAS3 hits were IT services). See the Manchester CAS3 entry (P-1476) for the next local procurement"
+      }
     },
     {
       "name": "FACT - Future Asylum Contracts Transformation",
@@ -273,6 +304,11 @@
           "url": "https://d3tenders.com/contract/?ocid=ocds-h6vhtk-052777",
           "date": "2026-09-29",
           "title": "D3 mirror"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/6022107632",
+          "title": "BiP: Provision of Asylum Support and Accommodation Services (UK2)",
+          "date": "2026-09-29"
         }
       ],
       "confidence": "H",
@@ -296,7 +332,21 @@
         }
       ],
       "contact_gap": "No current FACT tenant/awardee or named commercial officer verified. FACT is future procurement; existing AASC property-supply contacts belong to the separate current-contract record, not FACT winners.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP notice 6022107632 (Find a Tender 091713-2026, UK2, amended 29 Sep 2026)",
+        "scope": "Replaces AASC, AIRE, BATS and ASP. Suppliers would identify, acquire and maintain accommodation by region, plus transport, sustenance, safety and safeguarding. Service-user assistance and external assurance are procured separately",
+        "term": "Contracts 1 Sep 2029 to 31 Aug 2036, extendable to 31 Aug 2039 (estimated)",
+        "key_dates": [
+          "Engagement deadline 30 Oct 2026",
+          "Tender notice estimated 16 Nov 2026: not seen on BiP as of 1 Dec 2026"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: preliminary market engagement notice"
+      }
     },
     {
       "name": "AASC - Asylum Accommodation and Support Contracts (Serco, Mears, Clearsprings)",
@@ -400,7 +450,11 @@
         }
       ],
       "contact_gap": "Serco has the most explicit current property-specific email and telephone. Mears offers a dedicated official enquiry form; Clearsprings contact is general corporate routing supported by its landlord Let page. No named acquisition officers verified. Regional current contractor coverage must be checked before pitching, particularly Bristol/Gloucestershire, and none of these enquiries guarantees a contract-backed institutional lease.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Local Authority Housing Fund Rounds 1-4",
@@ -469,7 +523,11 @@
         }
       ],
       "contact_gap": "No national landlord-leasing route. Fund team is not a property buyer; owner seeking a tenant should not mislabel a grant/council acquisition programme as an institutional lease opportunity. No specific council acquisitions buyer was verified for this national record.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "CRS, DfE/Ofsted supported accommodation, NHS step-down",
@@ -529,7 +587,11 @@
         }
       ],
       "contact_gap": "This input combines unrelated service-led routes and is not one national framework. Only the specified live GM RCC tender has an official relevant procurement contact verified. No national CRS, DfE/Ofsted supported-accommodation landlord leasing desk or NHS step-down property purchaser verified; exact location, commissioner and specialist service operator are needed for appropriate asset-supply targeting. Ofsted/regulatory and ordinary resident/referral contacts intentionally excluded.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "GMCA 1769 Regional Care Cooperative Supported Accommodation (5 lots)",
@@ -639,6 +701,10 @@
           "Tender closed 20 Nov 2026 12:00",
           "ProContract expression of interest to 11 Jan 2027 12:00 (confirm meaning)"
         ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
       }
     },
     {
@@ -681,6 +747,11 @@
           "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-054e6f",
           "date": "2025",
           "title": "OCID ocds-h6vhtk-054e6f"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5387974786",
+          "title": "BiP: Housing Related Support - Accommodation Framework (tender, deadline 13 Nov 2025)",
+          "date": "2025-10-13"
         }
       ],
       "confidence": "H",
@@ -718,7 +789,11 @@
         }
       ],
       "contact_gap": "Named P-0816 procurement lead and provider property-acquisition contacts not publicly identified. Framework buys supported accommodation services, not a bare building lease. The Chest is the official route; [name removed] is a historical commissioning fallback only.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: tender notice; matches the site"
+      }
     },
     {
       "name": "North West Supported Accommodation (Young People) Flexible Purchasing System (TC160, Round 4)",
@@ -729,11 +804,11 @@
         "GM"
       ],
       "route": "ProContract/The Chest; DPS/FPS with rolling rounds",
-      "status": "live; rounds re-open periodically",
+      "status": "Live. Round 4 reopening (Bolton Council notice, 25 Feb 2026) closed 26 Mar 2026; the next round is not yet published.",
       "start": "2024-05-01 (Round 2 joiners)",
       "end": "2029-02-23",
       "extensions": "0 extensions listed",
-      "next_window": "Rounds periodic; check The Chest",
+      "next_window": "Next round not published; Round 4 closed 2026-03-26",
       "value_gbp": 410000000,
       "value_text": "GBP410m awarded value listed (31 Jul 2024)",
       "suppliers": [],
@@ -755,6 +830,11 @@
           "url": "https://procontract.due-north.com/ContractsRegister/ViewContractDetails?contractId=87a342c2-30b9-ee11-8127-005056b64545",
           "date": "2024-07-31",
           "title": "ProContract register TC160"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5586148097",
+          "title": "BiP: Round 4 - Supported Accommodation (Young People) Flexible Purchasing System (FPS)",
+          "date": "2026-02-25"
         }
       ],
       "confidence": "M",
@@ -792,7 +872,11 @@
         }
       ],
       "contact_gap": "No dedicated landlord building-supply officer identified. Providers require supported-accommodation capability; contact PNW for local commissioner/provider partners. Validate current round in The Chest.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: Round 4 reopening notice"
+      }
     },
     {
       "name": "Oldham nightly-paid temporary accommodation framework (new) and emergency Dynamic Market",
@@ -804,13 +888,22 @@
       ],
       "route": "Cabinet 20 Oct 2025 approved new 5-yr framework and Procurement Act 2023 Dynamic Market (unlimited members; further competitions over threshold)",
       "status": "Nightly-paid framework awarded 25 March 2026. Separate emergency Dynamic Market not verified; ask procurement about admission/reopening.",
-      "start": "2026 (award notice 25 March)",
-      "end": "Term requires confirmation",
+      "start": "2026-04-08",
+      "end": "2029-04-06",
       "extensions": null,
       "next_window": "Reopening/admission unverified; contact Commercial Procurement Unit",
       "value_gbp": 45500000,
-      "value_text": "Nightly framework GBP33m max over 5 yrs; emergency dynamic market GBP12.5m over 5 yrs (maximum, not commitment)",
-      "suppliers": [],
+      "value_text": "Nightly framework GBP33m max over 5 yrs; emergency dynamic market GBP12.5m over 5 yrs (maximum, not commitment). BiP award record: £39.6m across 8 suppliers",
+      "suppliers": [
+        "11 Group Holdings Limited",
+        "CarePoint HC Ltd",
+        "Cromwood Ltd",
+        "First Priority Healthcare Limited",
+        "Hjs Housing Ltd",
+        "Iyanla Supported Lvg Limited",
+        "Regency Hotel Group Limited",
+        "Rent Connect Housing Ltd"
+      ],
       "investor_route": "Direct bid",
       "lease_terms": {
         "term": null,
@@ -834,6 +927,11 @@
           "url": "https://www.find-tender.service.gov.uk/Notice/027541-2026",
           "title": "Temporary Accommodation Nightly Paid Framework award",
           "date": "2026-03-25"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/5661540875",
+          "title": "BiP: Temporary Accommodation Nightly Paid Framework (award)",
+          "date": "2026-03-26"
         }
       ],
       "confidence": "M",
@@ -886,7 +984,19 @@
       ],
       "contact_gap": "No verified current emergency Dynamic Market contact/notice or named property acquisitions officer found. Nightly-paid framework is awarded, not a guaranteed term lease; procurement must confirm admission. Rent Connect is a listed awarded operator, not an assumed council lease tenant.",
       "contacts_checked": "2026-10-20",
-      "status_checked": "2026-10-20"
+      "status_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP award 5661540875 (26 Mar 2026)",
+        "term": "8 Apr 2026 to 6 Apr 2029",
+        "key_dates": [
+          "Awarded 26 Mar 2026 to 8 suppliers"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: award record; term now confirmed"
+      }
     },
     {
       "name": "Salford Temporary and Supported Accommodation Provision (Lot 1 statutory, Lot 2 non-statutory)",
@@ -897,9 +1007,9 @@
         "GM"
       ],
       "route": "PIN Sep 2025 (FTS 055889-2025, OCID ocds-h6vhtk-0598c6); framework",
-      "status": "Forthcoming. UK1 pipeline notice 27 May 2026 (2026/S 000-049751) for a Temporary Housing Open Framework, after the Sep 2025 preliminary market engagement. No tender notice as of 30 Nov 2026.",
-      "start": "2026-04",
-      "end": "2030-04",
+      "status": "Forthcoming. UK1 pipeline notice 27 May 2026 (049751-2026) for a Temporary Housing Open Framework estimated a contract notice by 1 Jun 2026; none on BiP as of 1 Dec 2026, so it is overdue.",
+      "start": "2027-04-01",
+      "end": "2030-03-31",
       "extensions": "Renewals available",
       "next_window": "Tender notice not yet published; pipeline notice 27 May 2026",
       "value_gbp": 10000000,
@@ -927,6 +1037,11 @@
         {
           "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-0598c6",
           "title": "Find a Tender: Salford Temporary Housing Open Framework (UK1 pipeline notice 2026/S 000-049751)",
+          "date": "2026-05-27"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5786734817",
+          "title": "BiP: Temporary Housing Open Framework (UK1 pipeline)",
           "date": "2026-05-27"
         }
       ],
@@ -965,7 +1080,19 @@
         }
       ],
       "contact_gap": "No named S1401 procurement lead or framework-specific landlord supply officer found. Procurement mailbox is official. Salford Property Link is a separate council leasing option, not proof of acceptance under this framework.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP notice 5786734817 (Find a Tender 049751-2026, UK1)",
+        "term": "3 years, 1 Apr 2027 to 31 Mar 2030 (estimated)",
+        "key_dates": [
+          "Contract notice estimated 1 Jun 2026: not yet published"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: pipeline notice; tender overdue"
+      }
     },
     {
       "name": "GM Empty Homes and Leasing Programme (lease and repair, 400 homes)",
@@ -1058,7 +1185,11 @@
         }
       ],
       "contact_gap": "Local delivery is council-specific; Manchester and Salford landlord-supply contacts are verified, not all ten boroughs. No single GM-wide landlord application or published building acceptance terms. Programme officer is historical.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "GM Homeless Families Leasing Scheme (2023/24 precedent)",
@@ -1132,7 +1263,11 @@
         }
       ],
       "contact_gap": "Precedent/closed route: no current intake contact verified. Use successor 2026/27 programme signposting; historical contacts are not proof of a current institutional lease offer.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Manchester long-term TA leasing (10 years + 1 day)",
@@ -1225,7 +1360,11 @@
         }
       ],
       "contact_gap": "Current direct empty-property lease enquiry is verified through Empty Homes Team, but no named long-term TA acquisition lead or whole-building terms confirmed. The 10-year-plus-one-day decision is provider-specific, not an automatic landlord offer.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Wigan Council Lease Management Service (in-house ELA)",
@@ -1285,7 +1424,11 @@
         }
       ],
       "contact_gap": "Official landlord intake is an online enquiry form. No named ELA officer or direct email/phone verified on the scheme page. Confirm legal tenant, deductions, repairs and whole-building suitability before treating rent as an institutional covenant.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Bury 16-17 Accommodation and Support Service, Lot 3 (5 units)",
@@ -1327,6 +1470,11 @@
           "url": "https://www.find-tender.service.gov.uk/Notice/098254-2026",
           "title": "Neighbourhood Support Housing Services Lot 3: 16 and 17 Year olds",
           "date": "2026-10-19"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/6031213004",
+          "title": "BiP: Neighbourhood Support Housing Services Lot 3 (UK4)",
+          "date": "2026-10-19"
         }
       ],
       "confidence": "M",
@@ -1366,7 +1514,27 @@
       "contact_gap": "No named procurement lead or landlord supply desk. Owner needs a service-provider partner; PNW can signpost the local commissioning team but is not the lease tenant.",
       "contacts_checked": "2026-10-20",
       "previous_name": "Bury 16-17 Neighbourhood Support Housing (12 units, intensive support)",
-      "status_checked": "2026-10-20"
+      "status_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP notice 6031213004 (Find a Tender 098254-2026, UK4)",
+        "scope": "Five units with intensive support for 16-17 year olds at risk of homelessness, including care leavers and unaccompanied asylum seekers",
+        "procedure": "Open procedure, light-touch",
+        "term": "4 years, 7 Dec 2026 to 6 Dec 2030, plus 1 year to 6 Dec 2031",
+        "award": "Price 100%",
+        "key_dates": [
+          "Tenders closed 30 Oct 2026 12:00",
+          "Award decision estimated 30 Nov 2026"
+        ],
+        "provider_must": [
+          "Provide the five units of accommodation with support",
+          "Flex with demand (more or fewer units)"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: tender notice"
+      }
     },
     {
       "name": "Guinness Partnership / ProcurePublic Temporary Accommodation Framework",
@@ -1378,17 +1546,19 @@
       ],
       "route": "FTS 061765-2025 / 076340-2025; ranked framework, 2% supplier fee",
       "status": "live (awarded 2025)",
-      "start": "2025",
-      "end": null,
+      "start": "2025-10-14",
+      "end": "2029-10-13",
       "extensions": null,
       "next_window": null,
-      "value_gbp": null,
-      "value_text": "not stated",
+      "value_gbp": 50000000,
+      "value_text": "£50m award value (BiP award record), 6 suppliers",
       "suppliers": [
-        "INSURANCE CLAIMS ACCOMMODATION BUREAU LIMITED",
+        "Insurance Claims Accommodation Bureau Limited",
+        "Jigsaw Conferences Limited",
+        "Lambert Smith Hampton Group Limited",
+        "Rent Connect Housing Ltd",
         "THESQUA.RE LTD",
-        "UNITY HOUSING SUPPORT",
-        "(6 suppliers in Lot 1; full list on FTS)"
+        "Unity Housing Support"
       ],
       "investor_route": "Partner-led",
       "lease_terms": {
@@ -1408,6 +1578,11 @@
           "url": "https://www.find-tender.service.gov.uk/Notice/076340-2025",
           "date": "2025",
           "title": "Temporary Accommodation Framework award"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/5327315768",
+          "title": "BiP: Temporary Accommodation Framework (award)",
+          "date": "2025-10-03"
         }
       ],
       "confidence": "M",
@@ -1445,7 +1620,16 @@
         }
       ],
       "contact_gap": "No named framework procurement lead or dedicated awarded-operator acquisitions lead located. Rent Connect is an awarded operator with a verified generic business contact; GM demand and willingness to lease this building are unverified.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP award 5327315768 (3 Oct 2025)",
+        "term": "14 Oct 2025 to 13 Oct 2029",
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: award record; dates now filled"
+      }
     },
     {
       "name": "GM Integrated Provider Flexible Purchasing System (Supporting People to Live Well at Home)",
@@ -1505,7 +1689,11 @@
         }
       ],
       "contact_gap": "No named procurement lead or property-supply contact verified. Report confirms STAR procurement involvement; use The Chest to locate current provider admission. Do not treat this FPS as a guaranteed institutional property lease.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Supported and Independent Living (SaIL) Placement North West DPS DN499801",
@@ -1580,7 +1768,11 @@
       ],
       "contact_gap": "Original input identity resolved to SaIL DN499801, an older North West supported/independent living route. No current landlord property-supply lead. It may overlap/succeed into TC160; PNW must confirm before treating it as separate live property demand.",
       "contacts_checked": "2026-10-20",
-      "previous_name": "Care/support DPS with Tameside, Trafford, Wigan zone (ProContract)"
+      "previous_name": "Care/support DPS with Tameside, Trafford, Wigan zone (ProContract)",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "A Bed Every Night (ABEN)",
@@ -1617,10 +1809,15 @@
           "url": "https://democracy.greatermanchester-ca.gov.uk/documents/g6000/Public%20reports%20pack%2010th-Dec-2025%2013.00%20GMCA%20Overview%20Scrutiny%20Committee.pdf?T=10",
           "date": "2025-12-10",
           "title": "GMCA O&S pack"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5969420989",
+          "title": "BiP: Oldham Council's A Bed Every Night (ABEN) Rough Sleepers' Accommodation Service",
+          "date": "2026-08-25"
         }
       ],
       "confidence": "M",
-      "notes": "No framework found.",
+      "notes": "No framework found. Oldham ABEN recommissioned (BiP 5969420989, ProContract DN827135): up to 33 beds across three buildings with an 18-bed 24-hour hub, six NRPF spaces; expression of interest closed 7 Oct 2026; contract 1 Dec 2026 to 31 Mar 2029.",
       "status_n": "Live (closed to new)",
       "route_detail": "Monitor; partner-led",
       "contacts": [
@@ -1654,7 +1851,11 @@
         }
       ],
       "contact_gap": "No dedicated GM-wide ABEN landlord-supply mailbox or procurement lead verified. Programme operates through borough councils/operators, not an open bare-property framework. Official programme route: https://www.greatermanchester-ca.gov.uk/what-we-do/homelessness-and-migration/homelessness/key-programmes . Ask for commissioner/operator signposting rather than using rough-sleeping referral channels for commercial supply.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Programme; Oldham service tender matched"
+      }
     },
     {
       "name": "Emergency Accommodation (EA) Open Framework DN677298",
@@ -1744,10 +1945,15 @@
           "url": "https://procontract.due-north.com/ContractsRegister/ViewContractDetails?contractId=643baae0-4617-ee11-8123-005056b64545",
           "title": "Emergency Accommodation Framework DN677298",
           "date": "2023-12-01"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/4044445319",
+          "title": "BiP: G&R/HLN/Emergency Accommodation Framework",
+          "date": "2023-09-18"
         }
       ],
       "confidence": "M",
-      "notes": "Nightly rates not retrieved (check ProContract docs, democracy.bristol.gov.uk s72068). Predecessor DN112860 £80m ended Aug 2024. Official DN677298 register lists 4 Dec 2023 to 3 Dec 2027; checked 20 Oct 2026. Elim historical awardee name is not current separate counterparty after Living+ transfer.",
+      "notes": "Nightly rates not retrieved (check ProContract docs, democracy.bristol.gov.uk s72068). Predecessor DN112860 £80m ended Aug 2024. Official DN677298 register lists 4 Dec 2023 to 3 Dec 2027; checked 20 Oct 2026. Elim historical awardee name is not current separate counterparty after Living+ transfer. BiP lists the framework notice (4044445319) with a deadline of 31 Oct 2027; the council register gives 3 Dec 2027. Confirm which date ends admission.",
       "status_n": "Open to join",
       "route_detail": "Partner-led (supply stock to existing suppliers) or Direct bid as provider while window open",
       "contacts": [
@@ -1809,7 +2015,11 @@
         }
       ],
       "contact_gap": "No current named commissioner independently verified. Institutional leasing must be negotiated with an operator or separately with council; framework admission/placements do not guarantee a portfolio lease. Official register end date differs from input: 3 December 2027.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: framework notice; end date differs from the register"
+      }
     },
     {
       "name": "EA Framework block contract awards April 2026",
@@ -1917,7 +2127,11 @@
         }
       ],
       "contact_gap": "April 2026 blocks expired 30 September 2026. No successor round/renewal verified. Operator landlord intake routes are current public pages but no specific Bristol stock commitment established.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Supported Temporary Accommodation Framework (STAF) DN792893",
@@ -1934,14 +2148,14 @@
       "extensions": "3 x 12 months to 2034-06-30",
       "next_window": "Est. next tender notice 1 Jan 2027",
       "value_gbp": 32077117,
-      "value_text": "£26.7m ex VAT / £32.08m inc VAT (tender); award notice lists £106.9m",
+      "value_text": "£26.7m ex VAT / £32.08m inc VAT (tender); award notice lists £106.9m. BiP award record: £106.9m across 7 suppliers",
       "suppliers": [
-        "Ashley Community Housing",
-        "Dawson Housing",
-        "Liverty",
-        "Nest & Rest Property Rentals",
-        "Places for People Living+",
-        "Sanctuary Supported Living",
+        "Ashley Community & Housing Limited",
+        "Dawson Housing Limited",
+        "LiveWest Homes Limited",
+        "Nest & Rest Property Rentals Ltd",
+        "Places for People Living+ Limited",
+        "Sanctuary Home Care Limited",
         "YMCA North Tyneside"
       ],
       "investor_route": "Partner-led",
@@ -1982,6 +2196,11 @@
           "url": "https://thorntonandlowe.com/supported-temporary-accommodation-framework",
           "date": "2026-04-13",
           "title": "STAF summary"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/5828451523",
+          "title": "BiP: Supported Temporary Accommodation Framework (STAF) (award)",
+          "date": "2026-06-14"
         }
       ],
       "confidence": "H",
@@ -2061,7 +2280,16 @@
         }
       ],
       "contact_gap": "No named council STAF officer published in inspected tender/award. Council commissions RP supported accommodation, not an investor head-lease. Award confirms LiveWest Homes Limited, not Liverty as input states. Next January 2027 notice is estimated only.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP award 5828451523 (14 Jun 2026)",
+        "term": "1 Jul 2026 to 30 Jun 2031",
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: award record"
+      }
     },
     {
       "name": "Supported Family Accommodation Framework (SFAF) DN296077",
@@ -2155,7 +2383,11 @@
         }
       ],
       "contact_gap": "Predecessor route is reported superseded by STAF. Council webpage still names old framework, so use team to confirm successor requirements, not bid to an assumed live SFAF. Provider contacts refer to current STAF partnership routing, not a new old-framework tender.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Singles and Childless Couples Flexible Level Supported Housing Framework (SSHF) DN660314",
@@ -2250,7 +2482,11 @@
         }
       ],
       "contact_gap": "Predecessor reported closed; use successor STAF Lot 3. No independently verified current named singles commissioner. RP property leasing must be agreed separately and not assumed from a support contract.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Bristol private renting leasing scheme and AST service",
@@ -2310,7 +2546,11 @@
         }
       ],
       "contact_gap": "Direct landlord channel verified, but council-as-tenant, rent, repairs, void cover and head-lease wording require written confirmation for the leasing scheme; AST is not equivalent.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Bristol acquisition of up to 75 homes for temporary accommodation",
@@ -2389,7 +2629,11 @@
         }
       ],
       "contact_gap": "No dedicated public 75-home property-offer/acquisitions mailbox found. Council buying outright does not meet requirement for a rent-paying tenant. Target delivery date March 2026 has passed; current buying mandate and delivery remain unverified.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Bristol council-owned RP / TSH expansion",
@@ -2477,7 +2721,11 @@
         }
       ],
       "contact_gap": "Official April 2025 report identifies council-owned RP exploration and lead, not an established live institutional lessee or landlord intake. No incorporation/outcome or leasing mandate verified; strategic monitoring/routing only.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "16+ Supported Accommodation DPS DN752493",
@@ -2570,7 +2818,11 @@
         }
       ],
       "contact_gap": "No dedicated landlord/property supply desk verified for this DPS. Bare asset owner should partner with registered operator. Official lead procurement DN719003 has final deadline 31 March 2027 with periodic windows; do not treat local DN752493 as permanently closed or continuously open.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Bristol Adult Social Care Single Framework Lot 2 Supported Accommodation",
@@ -2618,6 +2870,11 @@
           "url": "https://www.bristol.gov.uk/residents/housing/new-build-affordable-homes/building-new-supported-housing",
           "title": "Delivering new supported housing (framework onboarding)",
           "date": "Checked 2026-10-20"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/4218261602",
+          "title": "BiP: Adult Social Care Providers Single Framework Agreement (open to 17 Feb 2034)",
+          "date": "2024-01-29"
         }
       ],
       "confidence": "M",
@@ -2656,7 +2913,11 @@
       ],
       "contact_gap": "No named current council Lot 2 commissioner or dedicated institutional landlord leasing desk verified. Council official page says framework accepts applications in rounds throughout year and Round 4 open, contradicting input closed-to-new label. Care commissioning contract is not itself a lease or rent guarantee.",
       "contacts_checked": "2026-10-20",
-      "status_checked": "2026-10-20"
+      "status_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: framework notice, open to 17 Feb 2034 as on the site"
+      }
     },
     {
       "name": "Bristol refugee resettlement landlord scheme",
@@ -2716,7 +2977,11 @@
         }
       ],
       "contact_gap": "Direct landlord supply channel and payment/void offer verified, but institutional tenant status is not established. Distinguish rent guarantee accompanying refugee family tenancy from council/operator head-lease.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "South Gloucestershire / North Somerset / BaNES / WECA: no dedicated framework found",
@@ -2826,7 +3091,11 @@
         }
       ],
       "contact_gap": "This is a catch-all search gap, not one framework. Regional 16+ DPS is verified for South Gloucestershire, BaNES and North Somerset, so blanket no-framework statement should be qualified. No dedicated WECA accommodation commissioning/asset leasing intake verified, nor general TA/DA/prison-leaver/NHS step-down leasing route for all listed authorities. SG Homes and North Somerset channels are qualified alternatives, not proven institutional tenants.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Community and Accommodation Based Support (CABS) framework - Homelessness and People in Vulnerable Circumstances",
@@ -2873,6 +3142,16 @@
           "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-02f206",
           "date": "2026-02-10",
           "title": "CABS procurement page incl. F20 modification"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/4288840688",
+          "title": "BiP: CABS 2022 re-opening (award, 21 suppliers, £100m framework value)",
+          "date": "2024-03-25"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/4560459957",
+          "title": "BiP: CABS (award, 4 suppliers)",
+          "date": "2024-08-13"
         }
       ],
       "confidence": "H",
@@ -2938,7 +3217,11 @@
         }
       ],
       "contact_gap": "Procurement and a genuine provider landlord intake found. No CABS-specific published property acquisitions lead or asset-specific lease requirement found.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: award records; current end date still not stated"
+      }
     },
     {
       "name": "Supported Accommodation for 16+ Young People (Gloucestershire Open Framework)",
@@ -2957,25 +3240,25 @@
       "value_gbp": 48000000,
       "value_text": "Estimated GBP48m (PIN); GBP8m incl VAT per lot in award notice (lot values shared)",
       "suppliers": [
-        "Caring for Communities and People (CCP)",
-        "Connections 2 Independence",
-        "Forest Youth Services",
-        "Step-Up Supported Living",
-        "Carbrey Housing",
-        "Gloucester Family Care",
-        "New Start Living",
+        "16 Plus Care Support Solutions Limited",
+        "A+bility Supported Living",
+        "Crescent Supported Living Limited",
+        "Carbrey Housing Ltd",
+        "Caretech Community Services Limited",
+        "Caring For Communities & People",
         "Clearsprings Ready Homes",
-        "Transitions Supported Living",
-        "Ability Supported Living",
-        "CareTech Community Services",
-        "Eclipse Properties",
-        "Ladders 2 Life",
-        "Omega X Systems",
-        "Path4You",
-        "Crescent Supported Living",
-        "SHYP",
-        "JSJP Properties",
-        "16 Plus Care Support Solutions"
+        "Connections 2 Independence Ltd",
+        "Eclipse Properties Limited",
+        "Forest Youth Services Ltd",
+        "Gloucester Family Care",
+        "JSJP Properties Limited",
+        "Ladders 2 Life Limited",
+        "New Start Living Ltd",
+        "Omegax Systems Ltd",
+        "Path4you Ltd",
+        "Shyp Limited",
+        "Step Up Supported Living Limited",
+        "Transitions Supported Living Ltd"
       ],
       "investor_route": "Partner-led",
       "lease_terms": {
@@ -3005,6 +3288,11 @@
           "url": "https://glostext.gloucestershire.gov.uk/mgIssueHistoryHome.aspx?IId=52916",
           "date": "2024-07-24",
           "title": "Cabinet decision: open framework, lapse regional DPS"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/5804301060",
+          "title": "BiP: Supported Accommodation for 16+ Young People (award)",
+          "date": "2026-06-04"
         }
       ],
       "confidence": "H",
@@ -3056,7 +3344,19 @@
         }
       ],
       "contact_gap": "Named procurement email and provider routing contacts found, but no dedicated GCC 16+ property-supply desk or confirmed lease terms. Award notice lists a central cdpactivitylog mailbox; not treated as a commercial landlord intake.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "notice_terms": {
+        "from": "BiP award 5804301060 (4 Jun 2026)",
+        "term": "1 Jul 2026 to 30 Apr 2029",
+        "key_dates": [
+          "Awarded to 19 suppliers; £8m award value"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: award record"
+      }
     },
     {
       "name": "South Gloucestershire-led regional pseudo-DPS for 16+ Supported Accommodation (High Support)",
@@ -3116,6 +3416,11 @@
           "url": "https://glostext.gloucestershire.gov.uk/mgIssueHistoryHome.aspx?IId=52916",
           "date": "2024-07-24",
           "title": "GCC Cabinet decision"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/4315770067",
+          "title": "BiP: Children's 16+ Supported Accommodation Placements DPS (open since Apr 2024; deadline 31 Mar 2027; £145m)",
+          "date": "2024-04-16"
         }
       ],
       "confidence": "M",
@@ -3167,7 +3472,11 @@
         }
       ],
       "contact_gap": "Related official regional procurement notice identifies contacts, but distinct Bristol high-support DN752493 contact not verified from an allowed contact page/FTS source. Input conflates local high-support contract register with DN719003 regional placements DPS. Not a Gloucestershire County Council commissioning route; no dedicated lease desk found. FTS says periodic usually annual openings, not continuously assessed rolling intake.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: DPS notice, open to 31 Mar 2027"
+      }
     },
     {
       "name": "Refugee Accommodation Based Support",
@@ -3206,6 +3515,11 @@
           "url": "https://www.find-tender.service.gov.uk/Notice/037566-2026",
           "date": "2026-04-24",
           "title": "Contract award notice 2026/S 000-037566"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/5490157010",
+          "title": "BiP: Refugee Accommodation Based Support (award, £198,016)",
+          "date": "2026-01-09"
         }
       ],
       "confidence": "H",
@@ -3243,7 +3557,11 @@
         }
       ],
       "contact_gap": "CCP switchboard is the practical provider route. No named refugee-contract procurement officer or dedicated CCP property leasing contact publicly verified.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: award record"
+      }
     },
     {
       "name": "Gloucestershire Health and Social Care Framework Agreement 2024 (LTR)",
@@ -3322,7 +3640,11 @@
         }
       ],
       "contact_gap": "No framework-specific procurement contact or dedicated supported-living landlord leasing contact verified within allowed source types. Provider engagement and brokerage are clearly labelled fallbacks; care/support contract is not a property lease. Existing input forthcoming status conflicts with its 2024 start; not reclassified here.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No matching BiP notice found by title search on 1 Dec 2026; the site record stands"
+      }
     },
     {
       "name": "Gloucester City Council Temporary Accommodation Acquisition Programme (TAAP)",
@@ -3387,7 +3709,11 @@
         }
       ],
       "contact_gap": "No named TAAP acquisition officer or public acquisition desk found on allowed official contact pages/Find a Tender. Central council contact provided for routing to housing and property acquisitions. TAAP is a purchase route, not a verified institutional lease route.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Cheltenham Borough Council homelessness: RP (P3) emergency accommodation and landlord incentives",
@@ -3463,7 +3789,11 @@
         }
       ],
       "contact_gap": "Genuine P3 landlord intake and council housing routing found. No named procurement lead for the claimed delegated decision, no verified specific award/lease terms; P3 intake is national, asset/location subject to acceptance.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Forest of Dean, Stroud, Tewkesbury, Cotswold district temporary accommodation",
@@ -3570,7 +3900,11 @@
         }
       ],
       "contact_gap": "All four districts have official housing-team routes. No dedicated public institutional lease intake, named TA procurement lead or acquisition lead verified for any of these districts. Do not interpret housing advice contacts as confirmed institutional tenants.",
-      "contacts_checked": "2026-10-20"
+      "contacts_checked": "2026-10-20",
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "No BiP notice expected: council programme, scheme or non-procurement route"
+      }
     },
     {
       "name": "Bristol Family Temporary Accommodation (250 self-contained family homes, 10+ years)",
@@ -3630,6 +3964,10 @@
           "Engagement responses due 14 Jan 2027 12:00",
           "Engagement window closes 30 Apr 2027"
         ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
       }
     },
     {
@@ -3641,11 +3979,11 @@
         "BRS"
       ],
       "route": "Preliminary market engagement / request for information",
-      "status": "Forthcoming. Request for information published 27 Nov 2026 on the market ability to source, lease, manage and maintain homes and deliver accommodation-linked support.",
+      "status": "Forthcoming. Request for information (UK2, 112525-2026) published 27 Nov 2026; responses due 10 Dec 2026 10:00 via Supplying the South West (DN836882); contract notice estimated 8 Jan 2027.",
       "start": "2027-04-01",
       "end": "2030-03-31",
-      "extensions": "not stated",
-      "next_window": "RFI now; procurement to follow (date not published)",
+      "extensions": "Possible extension to 31 Mar 2032 (5 years in total)",
+      "next_window": "RFI responses due 2026-12-10 10:00; contract notice estimated 2027-01-08",
       "value_gbp": 1600000,
       "value_text": "£1,600,000 estimated (notice)",
       "suppliers": [],
@@ -3667,6 +4005,11 @@
           "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-07c594",
           "title": "Find a Tender: Request For Information for Supported Temporary Accommodation support model",
           "date": "2026-11-27"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/6047600929",
+          "title": "BiP: Request For Information for Supported Temporary Accommodation support model (UK2)",
+          "date": "2026-11-27"
         }
       ],
       "confidence": "H",
@@ -3675,7 +4018,26 @@
       "route_detail": "Partner-led (provider leases homes from landlords)",
       "contacts": [],
       "contact_gap": "Contacts not yet researched",
-      "contacts_checked": null
+      "contacts_checked": null,
+      "notice_terms": {
+        "from": "BiP notice 6047600929 (Find a Tender 112525-2026)",
+        "scope": "Supported temporary accommodation for homeless households with support needs, mainly families: up to 60 two, three and four-bedroom homes in South Gloucestershire",
+        "term": "3 years, 1 Apr 2027 to 31 Mar 2030, extendable to 31 Mar 2032 (estimated)",
+        "key_dates": [
+          "RFI responses due 10 Dec 2026 10:00",
+          "Contract notice estimated 8 Jan 2027"
+        ],
+        "provider_must": [
+          "Source, lease, manage and maintain suitable local homes",
+          "Deliver accommodation-linked care, support or supervision",
+          "Address Housing Benefit considerations"
+        ],
+        "checked": "2026-12-01"
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: preliminary market engagement notice"
+      }
     },
     {
       "name": "Rochdale Open Framework for Prevention Accommodation and Housing Support Services",
@@ -3747,6 +4109,10 @@
           "Supply and manage suitable accommodation (Lots 1, 2, 4)",
           "Deliver outcome-focused support linked to prevention, tenancy sustainment and move-on"
         ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
       }
     },
     {
@@ -3815,6 +4181,10 @@
           "Repair, maintain and renew the properties",
           "Report open-book; pay the Real Living Wage"
         ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
       }
     },
     {
@@ -3852,6 +4222,11 @@
           "url": "https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-06c3fe",
           "title": "Find a Tender: Bristol Respite Rooms",
           "date": "2026-11-18"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/6043568457",
+          "title": "BiP: Bristol Respite Rooms (tender, deadline 16 Dec 2026)",
+          "date": "2026-11-18"
         }
       ],
       "confidence": "H",
@@ -3860,7 +4235,11 @@
       "route_detail": "Service contract; small property element",
       "contacts": [],
       "contact_gap": "Contacts not yet researched",
-      "contacts_checked": null
+      "contacts_checked": null,
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: tender notice; matches the site"
+      }
     },
     {
       "name": "Glasgow Accommodation Only Services for People Experiencing Homelessness - Private Rented Sector Accommodation (GCC006634SW)",
@@ -3922,7 +4301,11 @@
       },
       "contacts": [],
       "contact_gap": "Use the PCS-Tender project; named contacts are not published on this site",
-      "contacts_checked": null
+      "contacts_checked": null,
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
+      }
     },
     {
       "name": "Rochdale Temporary Accommodation and Homelessness Supported Housing Framework",
@@ -3985,7 +4368,11 @@
       },
       "contacts": [],
       "contact_gap": "Use The Chest advert",
-      "contacts_checked": null
+      "contacts_checked": null,
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
+      }
     },
     {
       "name": "Cheshire East Supported Accommodation and HMO Provision for Young People Aged 18-25",
@@ -4044,10 +4431,192 @@
       },
       "contacts": [],
       "contact_gap": "Use The Chest project DN830467",
+      "contacts_checked": null,
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched (see notice_terms)"
+      }
+    },
+    {
+      "name": "Manchester CAS3 accommodation and floating support (P-1476)",
+      "buyer": "Manchester City Council (MoJ-funded, with Greater Manchester Probation Service)",
+      "accom_type": "Short-term accommodation (up to 84 nights) and floating support for people leaving custody or approved premises",
+      "geography": "Manchester",
+      "regions": [
+        "GM"
+      ],
+      "route": "Possible separate accommodation and support contracts; preliminary market engagement only so far",
+      "status": "Forthcoming. Preliminary market engagement (UK2, 083244-2026) published 2 Sep 2026; webinar 10 Sep 2026. No tender notice on BiP as of 1 Dec 2026.",
+      "start": "2027-04-01",
+      "end": "2027-12-23",
+      "extensions": "Not stated",
+      "next_window": "Tender not yet published; notice estimate starts 2027-04-01",
+      "value_gbp": null,
+      "value_text": "Not stated",
+      "suppliers": [],
+      "investor_route": "Direct bid",
+      "lease_terms": {
+        "term": "Not stated. Placements up to 84 nights; the accommodation element could be a separate contract",
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5983363476",
+          "title": "BiP: Pre Market Engagement: Community Accommodation Service Tier 3 (CAS3) (UK2)",
+          "date": "2026-09-02"
+        }
+      ],
+      "confidence": "M",
+      "notes": "The accommodation element could need at least 66 lettable self-contained single-sex units and/or compliant single-sex shared accommodation. The engagement says it is no commitment to procure. Same procurement as forecast row with BiP id 5983363476.",
+      "status_n": "Forthcoming",
+      "route_detail": "Direct for the accommodation element if it is let separately",
+      "notice_terms": {
+        "from": "BiP notice 5983363476 (Find a Tender 083244-2026)",
+        "checked": "2026-12-01",
+        "scope": "At least 66 self-contained single-sex units and/or compliant single-sex shared accommodation for stays of up to 84 nights, with floating support",
+        "term": "1 Apr 2027 to 23 Dec 2027 (notice estimate)",
+        "key_dates": [
+          "Engagement closed 10 Sep 2026"
+        ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: preliminary market engagement notice"
+      },
+      "contacts": [],
+      "contact_gap": "Use the council procurement inbox in the notice",
+      "contacts_checked": null
+    },
+    {
+      "name": "Knowsley Open Framework for Temporary Hotel Accommodation for the Homeless (DN816453)",
+      "buyer": "Knowsley Council (via STAR Procurement)",
+      "accom_type": "Emergency hotel accommodation for homeless families, singles and couples",
+      "geography": "Knowsley / Merseyside",
+      "regions": [
+        "LIV"
+      ],
+      "route": "Light-touch open framework on The Chest",
+      "status": "Awarded or awarding: tender closed 3 Jul 2026; framework runs 27 Jul 2026 to 26 Jul 2029.",
+      "start": "2026-07-27",
+      "end": "2029-07-26",
+      "extensions": "Not stated",
+      "next_window": "Open framework: watch for reopening notices",
+      "value_gbp": 3300000,
+      "value_text": "£3.3m estimated",
+      "suppliers": [],
+      "investor_route": "Monitor",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5850939754",
+          "title": "BiP: Open Framework for Temporary Hotel Accommodation for the Homeless",
+          "date": "2026-06-25"
+        }
+      ],
+      "confidence": "M",
+      "notes": "Hotel rooms, not leased homes: a demand signal for Knowsley more than a route for owned property.",
+      "status_n": "Live (closed to new)",
+      "route_detail": "Monitor",
+      "notice_terms": {
+        "from": "BiP notice 5850939754 (ProContract DN816453)",
+        "checked": "2026-12-01",
+        "term": "27 Jul 2026 to 26 Jul 2029",
+        "key_dates": [
+          "Tenders closed 3 Jul 2026 12:00"
+        ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: framework notice"
+      },
+      "contacts": [],
+      "contact_gap": "Use The Chest advert",
+      "contacts_checked": null
+    },
+    {
+      "name": "Cheshire West and Chester Domestic Abuse Safe Accommodation (DN815719)",
+      "buyer": "Cheshire West and Chester Council",
+      "accom_type": "Safe accommodation with support for individuals and families fleeing domestic abuse",
+      "geography": "Cheshire West and Chester",
+      "regions": [
+        "CHS"
+      ],
+      "route": "Market engagement on The Chest; service contract to follow",
+      "status": "Forthcoming. Market engagement (group event, then 1-1s) to 22 Jul 2026; further engagement notice 11 Sep 2026. No tender notice on BiP as of 1 Dec 2026.",
+      "start": "2027-07-28",
+      "end": "2032-07-28",
+      "extensions": "Not stated",
+      "next_window": "Tender not yet published; notice estimate starts 2027-07-28",
+      "value_gbp": null,
+      "value_text": "Not stated",
+      "suppliers": [],
+      "investor_route": "Partner-led",
+      "lease_terms": {
+        "term": null,
+        "rent_basis": null,
+        "indexation": null,
+        "repairs": null,
+        "voids": null,
+        "utilities_ctax": null,
+        "furnishing": null,
+        "breaks": null,
+        "handback": null,
+        "standards": null
+      },
+      "sources": [
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5850939919",
+          "title": "BiP: Next Steps - Market Engagement - Domestic Abuse Accommodation",
+          "date": "2026-06-25"
+        },
+        {
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5994813788",
+          "title": "BiP: Further Market Engagement - Domestic Abuse Accommodation",
+          "date": "2026-09-11"
+        }
+      ],
+      "confidence": "M",
+      "notes": "Service-led; property would come through the appointed provider.",
+      "status_n": "Forthcoming",
+      "route_detail": "Partner-led via the appointed provider",
+      "notice_terms": {
+        "from": "BiP notices 5850939919 and 5994813788 (ProContract DN815719)",
+        "checked": "2026-12-01",
+        "term": "5 years, 28 Jul 2027 to 28 Jul 2032 (notice estimate)",
+        "key_dates": [
+          "Engagement to 22 Jul 2026",
+          "Further engagement 11 to 16 Sep 2026"
+        ]
+      },
+      "bip_checked": {
+        "date": "2026-12-01",
+        "result": "Matched: market engagement notices"
+      },
+      "contacts": [],
+      "contact_gap": "Use The Chest advert",
       "contacts_checked": null
     }
   ],
   "contact_research_checked": "2026-10-20",
   "status_review_note": "Only explicit corrections from inspected official notices were applied on 20 Oct; other statuses retain earlier source dates. Current admission/intake needs confirmation. Refresh 30 Nov 2026: forthcoming/open items rechecked where possible and new Find a Tender notices from 6 to 30 Nov 2026 added. Find a Tender rate-limited the scan, so notices from 15 Oct to 6 Nov 2026 were not scanned in this pass.",
-  "bip_refresh_note": "Checked against BiP on 1 Dec 2026: GMCA 1769, Rochdale, Bury high needs and Bristol family TA updated; Glasgow PRS, Rochdale TA framework and Cheshire East 18-25 HMO added. notice_terms holds what each notice states; blank lease fields mean the notice does not say."
+  "bip_refresh_note": "Checked against BiP on 1 Dec 2026 (notices and awards from Jun to Dec 2026 plus each framework by title). notice_terms holds what each notice or award states; bip_checked says what was found for every framework. Blank lease fields mean the notice does not say."
 }
