@@ -2,15 +2,16 @@
 (function () {
   'use strict';
 
+  // Executives start on Board and the Contract Engine. Find and Go / No-Go are analyst tools, under More.
   const PRIMARY = [
     ['board', 'Board'],
-    ['assets', 'Find'],
     ['distress', 'Leads'],
     ['deal', 'Deal'],
-    ['entry', 'Go / No-Go'],
     ['comps', 'Comps']
   ];
   const MORE = [
+    ['assets', 'Find'],
+    ['entry', 'Go / No-Go'],
     ['map', 'Map'],
     ['valuation', 'Local OMV / LHA'],
     ['accom', 'Demand']
@@ -367,7 +368,12 @@
 
   function foldStatic() {
     const aside = document.querySelector('aside.card');
-    if (aside) fold(aside, 'Caveats');
+    if (aside) {
+      fold(aside, 'Caveats');
+      // Caveats sit at the foot of the page, not above the content.
+      const box = aside.closest('details.lc-fold');
+      if (box && box.parentNode && box.parentNode.lastElementChild !== box) box.parentNode.appendChild(box);
+    }
     const legend = document.querySelector('.legend');
     if (legend) fold(legend, 'Method');
     const demand = document.getElementById('f_demand');

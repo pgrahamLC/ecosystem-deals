@@ -136,3 +136,20 @@ details.bd-fold.is-closing>:not(summary),details.lc-fold.is-closing>:not(summary
     animation:none !important;transition:none !important;transform:none
   }
 }
+
+/* Executive layout: a start strip, key points, then one collapsible row per panel with its answer in the header. */
+.bd-start{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#021726;color:#fff;border-radius:14px;padding:14px 18px;margin:12px 0}
+.bd-start b{display:block;font-size:16px}
+.bd-start span{color:#9DC8ED;font-size:13px}
+.bd-start .btn{background:#9DC8ED;color:#021726;border:0;white-space:nowrap;text-decoration:none;font-weight:700}
+.bd-keypoints{margin:0 0 12px}
+.bd-row-fold{background:var(--card,#fff);border:1px solid var(--line,#cfd8e0);border-radius:14px;margin:0 0 8px}
+.bd-row-fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;min-height:0;background:none;border:0}
+.bd-row-fold>summary::-webkit-details-marker{display:none}
+.bd-row-fold>summary .t{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.bd-row-fold>summary .t::before{content:"▸";color:var(--mut,#3d4c59);font-size:12px;width:12px}
+.bd-row-fold[open]>summary .t::before{content:"▾"}
+.bd-row-fold>summary .s{color:var(--mut,#3d4c59);font-size:14px;text-align:right}
+.bd-row-fold>.b{padding:0 18px 16px}
+.bd-row-fold>.b>.bd-chart:first-child{margin-top:0}
+@media(max-width:700px){.bd-start{flex-direction:column;align-items:flex-start}.bd-row-fold>summary{flex-direction:column;align-items:flex-start}.bd-row-fold>summary .s{text-align:left}}

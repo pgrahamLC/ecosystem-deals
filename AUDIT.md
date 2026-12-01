@@ -97,7 +97,7 @@ I clicked through every tab of `index.html` and the Contract Engine in a browser
 
 ## Model section audit (Deal tab), 2 Dec 2026
 
-The Deal tab stacks **three separate models**, each with its own inputs and defaults. Together they have **130 inputs**: about 80 on screen and 50 inside "Show the full underwriting model".
+The Deal tab stacks **three panels with 130 inputs**. The hurdle test and the full model share one set of inputs (`UW.state`), so in practice there are **two models**: the quick model and the hurdle test / full model. The quick model's advanced lease and capex block is collapsed by default.
 
 | Model | Where | Inputs |
 |---|---|---|
@@ -109,7 +109,7 @@ The Deal tab stacks **three separate models**, each with its own inputs and defa
 
 | Input | Quick model | Hurdle test | Full model | Hurdle anchors (`gates.json`) |
 |---|---|---|---|---|
-| Purchase costs | 6.8% | 3.6% | 3.6% "incl. VAT, ex SDLT" | — |
+| Purchase costs | 6.8% incl. SDLT | 3.6% fees + SDLT computed separately | same as hurdle test | — (consistent once SDLT is added; labels differ) |
 | Interest rate | 6.5% | 7% (plus a separate 6.5% "test interest rate") | 7% | 6.5% |
 | Exit yield | 6% | 6% | **4.5%** | 6% |
 | Sale costs | 2% | 3% | 3% + 8.6% "exit purchaser-cost adjustment" | — |
@@ -139,3 +139,12 @@ Five groups, every rate as a %, every amount in £, time in months from completi
 5. **Hurdle settings:** read from `data/market-entry/gates.json`. Shown, not retyped.
 
 Defaults would come from a single file, so the Deal tab, the Contract Engine and the decision note always agree. The advanced items (headlease, ground rent, service charge, refinance, construction loan, shared-ownership split) would sit in one collapsed "Advanced" section.
+
+**Fixed on 2 Dec 2026:** the hurdle test / full model defaults now match the hurdle anchors and the quick model: rent growth 0% (was 4%), exit yield 6% (was 4.5%), interest 6.5% (was 7%). Saved deals keep their own values. Still open: one input panel for both models, and consistent labels.
+
+## Dashboard redesign (2 Dec 2026)
+
+- **Nav:** Board, Leads, Deal, Comps, Contract Engine. Find and Go / No-Go move under More with Map, Local OMV / LHA and Demand.
+- **Board:** six headline tiles, a "start here" strip to the Contract Engine, and key points up top. Live location, what we buy, contracts and deadlines, pipeline, the auction price screen and market detail are each a collapsible row with the answer in its header. Each viewer's open rows are remembered.
+- **Leads:** one header with A/B/C counts. The map and list sit straight under the filters and are never folded.
+- **Everywhere:** caveats moved to the foot of each page, the footer "Sources and caveats" shows as a link, there is room under the content so "Ask Deals" never covers it, and "Loading…" replaces "Not yet recorded" while data loads.

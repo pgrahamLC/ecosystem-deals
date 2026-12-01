@@ -79,7 +79,7 @@
       const counted = series.filter((row) => row.count != null);
       const total = counted.reduce((sum, row) => sum + row.count, 0);
       const top = counted.slice().sort((a, b) => b.count - a.count)[0];
-      return head(title, [['Areas', String(cities.length || 'Not yet recorded')], ['A/B/C leads', counted.length ? String(total) : 'Not yet recorded'], ['With a price', String(cities.filter((city) => /£/.test(city.textContent)).length)]], 'A/B/C leads by area', series, [
+      return head(title, [['Areas', String(cities.length || 'Loading…')], ['A/B/C leads', counted.length ? String(total) : 'Loading…'], ['With a price', String(cities.filter((city) => /£/.test(city.textContent)).length)]], 'A/B/C leads by area', series, [
         counted.length ? total + ' A/B/C lead' + (total === 1 ? '' : 's') + ' across ' + counted.length + ' area' + (counted.length === 1 ? '' : 's') + (top && top.count ? '. ' + top.label + ' has the most, ' + top.count + '.' : '.') : 'Lead counts are still loading.',
         'Open an area to see who has to sell there.',
         'A price is shown only where a floor area or a 2025 sale median is on file.',
