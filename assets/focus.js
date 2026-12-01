@@ -83,7 +83,9 @@
       MORE.map(function (row) {
         return '<button type="button" data-v="' + row[0] + '"><b>' + row[1] + '</b><span>' + row[2] + '</span></button>';
       }).join('') +
-      '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a></div></div>';
+      '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a>' +
+      '<a href="guide/"><b>User guide</b><span>How to use every screen, the numbers and the data</span></a></div></div>' +
+      '<a class="mainb lc-guide" href="guide/" style="text-decoration:none;margin-left:auto;font-weight:500;font-size:14px">Guide</a>';
     bar.addEventListener('click', function (e) {
       const btn = e.target.closest('[data-v]');
       if (!btn || !bar.contains(btn)) return;

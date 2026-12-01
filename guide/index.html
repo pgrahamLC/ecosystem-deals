@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laurito Capital — User guide</title>
+<link rel="icon" href="../assets/laurito-mark.png">
+<style>
+:root{
+  --bg:#f4f6f8;--card:#fff;--ink:#021726;--mut:#52606d;--faint:#8a97a3;--line:#dde4ea;--grid:#eef2f5;
+  --brand:#021726;--accent:#9DC8ED;--good:#1f6b4f;--goodbg:#e3f1ea;--bad:#a33b3b;--badbg:#f7e3e3;--warn:#8a5600;--warnbg:#fbefd6;
+  --a:#c62828;--b:#6a1b9a;--c:#e69b00;--d:#5f6b77;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--card:#13222f;--ink:#e6eef5;--mut:#a9b8c5;--faint:#7d8d9b;--line:#253747;--grid:#1b2b38;--good:#6cc59c;--goodbg:#173a2c;--bad:#e48b8b;--badbg:#3d1f22;--warn:#e6ac55;--warnbg:#3a2c14}}
+:root[data-theme="dark"]{--bg:#0b1620;--card:#13222f;--ink:#e6eef5;--mut:#a9b8c5;--faint:#7d8d9b;--line:#253747;--grid:#1b2b38;--good:#6cc59c;--goodbg:#173a2c;--bad:#e48b8b;--badbg:#3d1f22;--warn:#e6ac55;--warnbg:#3a2c14}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--brand);color:#fff;padding:8px 20px;border-bottom:2px solid var(--accent)}
+.top img{height:32px;display:block}
+.product{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.product span{display:block;font-weight:400;letter-spacing:0;text-transform:none;color:var(--accent);font-size:12px}
+.top nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.top nav a{color:#c5d5e2;text-decoration:none}.top nav a:hover{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+.toc{position:sticky;top:16px;align-self:start;font-size:13.5px}
+.toc b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.toc a{display:block;padding:4px 0 4px 10px;border-left:2px solid var(--line);color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--ink);border-left-color:var(--ink)}
+.toc a.sub{padding-left:22px;font-size:12.5px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+.lede{font-size:17px;color:var(--mut);margin:0 0 24px;max-width:70ch}
+h2{font-size:22px;margin:48px 0 6px;padding-top:8px;border-top:1px solid var(--line)}
+h2 + .sub{color:var(--mut);margin:0 0 16px}
+h3{font-size:16px;margin:28px 0 6px}
+p,li{max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--grid)}
+.q:first-child{border-top:0}
+.n{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.q h4{margin:2px 0 2px;font-size:15px}
+.q p{margin:0;color:var(--mut);font-size:14px}
+.path{font-family:inherit;font-weight:600;color:var(--ink);background:var(--grid);border-radius:4px;padding:1px 6px;white-space:nowrap}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+figure{margin:14px 0 20px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.band{display:inline-block;min-width:22px;text-align:center;color:#fff;font-weight:700;border-radius:4px;padding:0 6px;font-size:13px}
+.pill{display:inline-block;border-radius:12px;padding:1px 9px;font-size:12.5px;font-weight:600}
+.pill.good{background:var(--goodbg);color:var(--good)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.rule{border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:12px 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:12px 0}
+dt{font-weight:700}dd{margin:0;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut)}
+.foot{color:var(--faint);font-size:12.5px;margin-top:48px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:16px;padding:16px 16px 48px}
+  .toc{position:static;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;columns:2;column-gap:16px;font-size:13px}
+  .toc b{column-span:all}.toc a{border-left:0;padding:3px 0}.toc a.sub{display:none}
+  .grid2{grid-template-columns:1fr}
+  .top nav{margin-left:0;width:100%}
+  dl{grid-template-columns:1fr}dt{margin-top:6px}
+  td:first-child{white-space:normal}
+}
+@media print{
+  .top nav,.toc{display:none}.wrap{display:block;padding:0}body{background:#fff;font-size:11pt}
+  h2{break-before:page;border:0}figure,table,.card{break-inside:avoid}details{border:0;padding:0}details>*{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" title="Main site"><img src="../assets/laurito-lockup.png" alt="Laurito Capital"></a>
+  <div class="product">User guide<span>How to use the acquisitions site</span></div>
+  <nav><a href="../engine/">Acquisitions</a><a href="../index.html">Main site</a><a href="javascript:window.print()">Print / PDF</a></nav>
+</header>
+
+<div class="wrap">
+<aside class="toc">
+  <b>Contents</b>
+  <a href="#purpose">What the site is for</a>
+  <a href="#quick">Five-minute route</a>
+  <a href="#acq">Acquisitions</a>
+  <a class="sub" href="#acq-buy">Buy list</a>
+  <a class="sub" href="#acq-contracts">Contracts</a>
+  <a class="sub" href="#acq-property">Property</a>
+  <a class="sub" href="#acq-note">Decision note</a>
+  <a href="#site">Main site</a>
+  <a class="sub" href="#market">Market</a>
+  <a class="sub" href="#leads">Leads</a>
+  <a class="sub" href="#deal">Deal model</a>
+  <a class="sub" href="#comps">Comps</a>
+  <a class="sub" href="#tools">Analyst tools</a>
+  <a href="#numbers">How the numbers work</a>
+  <a href="#hurdles">The 14 hurdles</a>
+  <a href="#data">Data and freshness</a>
+  <a href="#rules">House rules</a>
+  <a href="#faq">Questions</a>
+  <a href="#glossary">Glossary</a>
+</aside>
+
+<main>
+<h1>User guide</h1>
+<p class="lede">The site answers one question: <b>what should we buy, for which contract, and at what price?</b> It finds properties for sale, matches each one to the housing contracts it could serve, underwrites it against our 14 hurdles, and produces a one-page decision note for investment committee.</p>
+
+<h2 id="purpose">What the site is for</h2>
+<p class="sub">Five questions the Board asks, and where each one is answered.</p>
+<div class="card">
+  <div class="q"><span class="n">1</span><div><h4>What should we buy, and what is the most we pay?</h4><p><span class="path">Acquisitions → Buy list</span> then open a property. You get pass or fail on the 14 hurdles, the maximum bid, income to cash, and the contract and partner it serves.</p></div></div>
+  <div class="q"><span class="n">2</span><div><h4>Which contracts can we supply, now and next?</h4><p><span class="path">Acquisitions → Contracts</span>. What is open now and closing, what opens in the next 18 months, and who already holds each contract.</p></div></div>
+  <div class="q"><span class="n">3</span><div><h4>What goes to investment committee?</h4><p><span class="path">Property → Add to note → Export note</span>. A one-page decision note, up to three properties side by side, ready to print to PDF.</p></div></div>
+  <div class="q"><span class="n">4</span><div><h4>Is a market worth entering or growing?</h4><p><span class="path">Main site → Market</span>. Lots, prices, rent against the housing allowance, and whether the location is live, one area at a time.</p></div></div>
+  <div class="q"><span class="n">5</span><div><h4>Who has to sell?</h4><p><span class="path">Main site → Leads</span>. Owners in insolvency, lender and receiver sales, and a watchlist of landlords showing early warning signs, on a map.</p></div></div>
+</div>
+<p>There are two parts. <b>Acquisitions</b> (<a href="../engine/">engine/</a>) is the decision tool and the place to start. The <b>main site</b> (<a href="../index.html">index.html</a>) holds the working screens behind it: markets, leads, the deal model and sold prices.</p>
+
+<h2 id="quick">Five-minute route</h2>
+<p class="sub">From a cold start to a decision note.</p>
+<ol class="steps">
+  <li>Open <a href="../engine/"><b>Acquisitions</b></a>. The Start page shows how many properties pass and how many contracts are open or opening.</li>
+  <li>Click <b>Buy list</b>. It opens on <b>Pass</b>: properties that clear the numbers at their guide price.</li>
+  <li>Click a property. Read the green or red banner, then the four tiles: guide, max bid, rent to us, yield on cost.</li>
+  <li>Open <b>Purchase costs</b> and <b>Income to cash</b> to see every cost line, then <b>14 hurdles</b> to see which are passed, failed or still open.</li>
+  <li>Click <b>+ Add to note</b>. Repeat for up to three properties, then <b>Export note</b> and print to PDF for IC.</li>
+</ol>
+<div class="note">Every number on the site uses the same model. If you change an assumption on a property (<b>Assumptions → Apply to all</b>), every property is re-underwritten in your browser. <b>Reset</b> puts the house view back.</div>
+
+<h2 id="acq">Acquisitions</h2>
+<p class="sub">Four tabs: Start, Buy list, Contracts, Property. The header shows when lots and contracts were last updated.</p>
+<figure><img src="img/acq-start.jpg" alt="Acquisitions start page with four headline tiles and the four Board questions" loading="lazy"><figcaption>Start: the headline counts, and a button for each Board question.</figcaption></figure>
+
+<h3 id="acq-buy">Buy list</h3>
+<p>Every live auction lot and agent listing, matched to the contracts it could serve and underwritten. The filter chips sort them into:</p>
+<table>
+  <tr><th>Filter</th><th>Meaning</th></tr>
+  <tr><td><span class="pill good">Pass</span></td><td>Clears the numbers at the guide price. No hurdle fails; any open hurdles need evidence (for example a signed lease), not a better price.</td></tr>
+  <tr><td>Pass at a lower bid</td><td>Fails at the guide, but passes at a price no more than 20% below it. The max bid shows the price that works.</td></tr>
+  <tr><td><span class="pill warn">Check first</span></td><td>Passes, but the price looks wrong: the guide is flagged as unreliable, or the max bid is more than twice the guide (often a placeholder guide or a misread listing). Check the listing before relying on it.</td></tr>
+  <tr><td>All</td><td>Everything underwritten and matched to a contract, including fails.</td></tr>
+</table>
+<p>Columns: guide price, <b>max bid</b> (the highest price that still clears every hurdle), how far the max bid is above or below guide, <b>yield on cost</b> (NOI over the all-in cost), the contract it best serves and whether a partner already holds it. Use the town filter, search and <b>CSV</b> to export the list.</p>
+<figure><img src="img/acq-buy.jpg" alt="Buy list table" loading="lazy"><figcaption>Buy list: four properties pass at guide. An asterisk on the home type means the bedrooms were assumed.</figcaption></figure>
+
+<h3 id="acq-contracts">Contracts</h3>
+<p>Two views.</p>
+<ul>
+  <li><b>Where they stand</b> groups every contract and framework into <b>Evidenced</b> (live and confirmed by an official notice or a partner with homes placed), <b>Active</b>, <b>Upcoming</b> and <b>Closed</b>. Each row shows the stage and deadline, the evidence, value, rent and term where published, how many of our properties pass for it, and how many partners hold it. Click a contract name to see what it asks for.</li>
+  <li><b>Forecast: when they open</b> shows when each contract is next likely to come to market. A date published on BiP Tracker is used first, then a window stated in the notice, then an estimate (re-tender 6 to 12 months before the current term ends). Past-due windows are marked <b>Overdue</b> or <b>Due now</b>. New tenders found on BiP Tracker are listed separately.</li>
+</ul>
+<figure><img src="img/acq-contracts.jpg" alt="Contracts where they stand" loading="lazy"><figcaption>Contracts: grouped by evidence. "Unknown" means not published, never a guess.</figcaption></figure>
+
+<h3 id="acq-property">Property</h3>
+<p>One property, top to bottom. Pick it from the drop-down (✓ passes, ✕ fails). Each section opens and closes; the summary on the right of each row gives the answer without opening it.</p>
+<table>
+  <tr><th>Section</th><th>What it tells you</th></tr>
+  <tr><td>Banner</td><td>Address, home type, source, and the verdict: passes at guide, passes at a lower bid, or fails.</td></tr>
+  <tr><td>Purchase costs</td><td>Price → purchase tax for the right country → legal, survey, auction fee, LC fee → refurbishment, EPC allowance, contingency → <b>all-in cost</b>.</td></tr>
+  <tr><td>Income to cash</td><td>Provider contract income → provider share → gross rent to us → every operating cost line → <b>NOI</b> → interest → <b>net cash to equity</b>, with cash on cash.</td></tr>
+  <tr><td>Price that works</td><td>The max bid, and whether a price without works or a different contract would change the answer.</td></tr>
+  <tr><td>14 hurdles</td><td>Each hurdle with its result: pass, fail or open (open means we need evidence, not a lower price).</td></tr>
+  <tr><td>Contracts it could serve</td><td>Every live contract this home fits, and which partners operate in the town.</td></tr>
+  <tr><td>Assumptions</td><td>Every input, grouped as Rent, Acquisition, Works, Operating costs, Debt and exit. Change and <b>Apply to all</b>, or <b>Reset</b>.</td></tr>
+  <tr><td>Cash flow</td><td>Equity in, annual cash, exit value and returns over the hold.</td></tr>
+  <tr><td>Lease evidence</td><td>Whether a lease or heads of terms is on file. Without it, hurdle 14 stays open.</td></tr>
+</table>
+<figure><img src="img/acq-costs.jpg" alt="Property page with purchase costs and income to cash bridge" loading="lazy"><figcaption>Property: purchase costs to all-in, then income to NOI to net cash.</figcaption></figure>
+
+<h3 id="acq-note">Decision note</h3>
+<p>On any property click <b>+ Add to note</b> (or <b>+ Note</b> on the Buy list). Up to three properties sit side by side. <b>Export note</b> opens the one-page IC note: recommendation, price that works, income bridge, hurdles, alternatives and next steps. Print it to PDF from the browser. The note is kept in your browser until you clear it.</p>
+
+<h2 id="site">Main site</h2>
+<p class="sub">The working screens. The top bar shows live counts: landlords screened, owners in insolvency and owners on the watchlist.</p>
+
+<h3 id="market">Market</h3>
+<p>One area at a time (pick it top right). Tiles for current lots, median guide, the 3-bed rent gap (open market rent minus the housing allowance), district medians, agents on the register, and whether the location is <b>live</b>. Below: key points, then sections for the live-location tests, what we buy here, contracts you could use, and the pipeline.</p>
+<figure><img src="img/site-board.jpg" alt="Market page for Manchester" loading="lazy"><figcaption>Market: Manchester. "Needs evidence" means one of the three live-location tests is not yet met.</figcaption></figure>
+
+<h3 id="leads">Leads: who has to sell</h3>
+<p>A map and list of property owners who may have to sell, graded by how certain the reason is.</p>
+<table>
+  <tr><th>Band</th><th>Meaning</th><th>How we know</th></tr>
+  <tr><td><span class="band" style="background:var(--a)">A</span> Verified insolvency</td><td>The owning company is in administration, liquidation, court winding-up or a CVA, or a lender has appointed a receiver. An office-holder controls the property and has to sell.</td><td>Companies House filings (AM01, LIQ02, 600, WU04, RM01…) with no closing filing. Re-checked every week.</td></tr>
+  <tr><td><span class="band" style="background:var(--b)">B</span> Lender or receiver sale</td><td>An auction lot sold by receivers, administrators, a liquidator or the lender.</td><td>The auctioneer's lot page.</td></tr>
+  <tr><td><span class="band" style="background:var(--c)">C</span> Watchlist</td><td>The owner still controls the property, but its record shows the patterns that came before past landlord failures. An estimate, not a forced sale. Best route: an off-market approach.</td><td>Companies House signals scored by our backtest (see below).</td></tr>
+  <tr><td><span class="band" style="background:var(--d)">D</span> Ordinary sale</td><td>Executor, attorney or an ordinary seller.</td><td>Listing text.</td></tr>
+  <tr><td>Ungraded</td><td>Seller not stated.</td><td>Check the listing before acting.</td></tr>
+</table>
+<p>Click a count to show or hide that band. Squares are big blocks (5+ homes by default; change the threshold), dots are 1–4 homes, the number is homes at that site. Filter by receiver, lender or auction, search by owner, street or postcode, and download the list as CSV. A panel above the map lists owners with a <b>new</b> receiver, administrator, liquidator or strike-off notice since the last weekly check. <b>EPC pressure</b> (blocks that must reach EPC C by 2030) is off by default; it is a capital call, not distress.</p>
+<details><summary>How the watchlist score was tested</summary>
+<p>We compared 32 property-company landlords that entered administration, liquidation, receivership or a CVA since 2016 with 420 healthy landlords, counting Companies House signals in the two years before each failure. The strongest signals: accounts overdue, a strike-off notice, a confirmation statement 14+ months late. Weaker: registered office moved, director resigned, accounts filed late, a new bridging loan. A score of 4+ caught 34% of failures while flagging 1% of healthy landlords; roughly 1 in 8 flagged landlords entered insolvency within two years. The sample is small and the test is in-sample, so treat the score as a ranking, not a probability.</p></details>
+<figure><img src="img/site-distress.jpg" alt="Leads map and list" loading="lazy"><figcaption>Leads: counts by band, the map, and the list (A first).</figcaption></figure>
+
+<h3 id="deal">Deal model</h3>
+<p>A quick model for any income deal: LHA, a council or Home Office lease, or an office. Enter price (or a yield), purchase costs, year-one rent, running costs, debt and timing. It shows what is still needed and never fills a gap with an assumption. Purchase tax follows the postcode: SDLT in England, LBTT plus the 8% Additional Dwelling Supplement in Scotland, LTT in Wales. The Excel export carries live formulas.</p>
+<figure><img src="img/site-deal.jpg" alt="Deal model form" loading="lazy"><figcaption>Deal model: inputs grouped as Entry, Income, Debt, Timing.</figcaption></figure>
+
+<h3 id="comps">Comps</h3>
+<p>HM Land Registry sold prices since 2016 for each area, by local authority, district or sector, home type and years. A yield is shown only when the same lot states both rent and price.</p>
+<figure><img src="img/site-comps.jpg" alt="Comps sold prices" loading="lazy"><figcaption>Comps: median sold price by year, and the full table below.</figcaption></figure>
+
+<h3 id="tools">Analyst tools</h3>
+<table>
+  <tr><th>Tool</th><th>Use it for</th></tr>
+  <tr><td>Find</td><td>Lead counts by area, then who has to sell there.</td></tr>
+  <tr><td>Go / No-Go</td><td>The market-entry checklist and the agent register.</td></tr>
+  <tr><td>Map</td><td>One town at a time: sold prices and lots.</td></tr>
+  <tr><td>Local OMV / LHA</td><td>Sold evidence against the housing allowance.</td></tr>
+  <tr><td>Demand</td><td>Published temporary accommodation and asylum figures.</td></tr>
+  <tr><td>Partner site ↗</td><td>Operators, frameworks and contracts.</td></tr>
+  <tr><td>Ask Deals</td><td>The button bottom right. Ask a question in plain English; answers come only from the files on this site, never estimates.</td></tr>
+</table>
+
+<h2 id="numbers">How the numbers work</h2>
+<p class="sub">The house view. Every figure is editable under Property → Assumptions.</p>
+<div class="grid2">
+<div class="card"><h4 style="margin:0 0 6px">Rent</h4><p style="margin:0;color:var(--mut)">Contracts rarely publish what they pay owners, so rent to us is assumed at <b>80% of the Local Housing Allowance</b> for the area and home size. 80% is the most that still leaves the operator 1.25× cover (hurdle 13). Home size is read from the listing; an asterisk means it was assumed.</p></div>
+<div class="card"><h4 style="margin:0 0 6px">Purchase tax</h4><p style="margin:0;color:var(--mut)">By country, from the postcode. England: SDLT at the company higher rates, or non-residential rates for 6+ homes if lower. Scotland: LBTT plus the 8% ADS. Wales: LTT higher rates. Rates as at April 2025. Not tax advice.</p></div>
+<div class="card"><h4 style="margin:0 0 6px">Purchase and works costs</h4><p style="margin:0;color:var(--mut)">Legal and due diligence 1% (minimum £1,500), survey £600 a home, auction buyer's fee £1,800, LC acquisition fee 1%. Refurbishment £4,000 a flat, £6,000 a house, £10,000 an HMO; EPC upgrade £2,500 a home; 10% contingency.</p></div>
+<div class="card"><h4 style="margin:0 0 6px">Operating costs</h4><p style="margin:0;color:var(--mut)">Voids and bad debt 3%, LC asset fee 1.5%, repairs £500, insurance £350 (not on leasehold flats), compliance £250 (+£400 for an HMO), service charge £1,200 a leasehold flat, lifecycle £400, SPV admin £150, all per home per year. Fixed costs stay fixed in the downside test.</p></div>
+<div class="card"><h4 style="margin:0 0 6px">Debt and exit</h4><p style="margin:0;color:var(--mut)">50% loan at 6.5% interest only, 3-year hold, exit at a 6% yield with 3% sale costs. Benchmarks: gilt 5%.</p></div>
+<div class="card"><h4 style="margin:0 0 6px">Max bid</h4><p style="margin:0;color:var(--mut)">The highest price at which no hurdle fails, found by searching prices up and down from the guide. Above it, at least one hurdle fails.</p></div>
+</div>
+
+<h2 id="hurdles">The 14 hurdles</h2>
+<p class="sub">Every property is tested against all 14. Thresholds are set in <code>data/market-entry/gates.json</code>.</p>
+<div class="scroll"><table>
+  <tr><th>#</th><th>Hurdle</th><th>#</th><th>Hurdle</th></tr>
+  <tr><td>1</td><td>Return attribution</td><td>8</td><td>LTV and LTC</td></tr>
+  <tr><td>2</td><td>Unlevered IRR</td><td>9</td><td>Interest cover</td></tr>
+  <tr><td>3</td><td>Yield on cost and profit on cost</td><td>10</td><td>Refinance sensitivity</td></tr>
+  <tr><td>4</td><td>Levered IRR, equity multiple and post tax</td><td>11</td><td>Break-even exit yield</td></tr>
+  <tr><td>5</td><td>Net returns</td><td>12</td><td>Base, downside and upside</td></tr>
+  <tr><td>6</td><td>Peak equity, payback and cash on cash</td><td>13</td><td>Operator rent cover</td></tr>
+  <tr><td>7</td><td>Leverage spread</td><td>14</td><td>Unexpired term at exit (7+ years)</td></tr>
+</table></div>
+<table>
+  <tr><th>Verdict</th><th>Meaning</th></tr>
+  <tr><td><span class="pill good">Passes 14 of 14</span></td><td>Every hurdle cleared, including evidence-based ones.</td></tr>
+  <tr><td><span class="pill good">Clears the numbers</span></td><td>No hurdle fails. Some are still open because they need evidence (a lease, the contract term) or IC ratification.</td></tr>
+  <tr><td><span class="pill bad">Fails</span></td><td>At least one hurdle fails at this price. The gate number is shown.</td></tr>
+  <tr><td>Not underwritten</td><td>A required input is missing, usually rent (no allowance for the area) or price.</td></tr>
+</table>
+
+<h2 id="data">Data and freshness</h2>
+<p class="sub">Where each figure comes from and how often it updates.</p>
+<div class="scroll"><table>
+  <tr><th>Data</th><th>Source</th><th>Updated</th></tr>
+  <tr><td>Auction lots</td><td>Auction house catalogues, collected automatically</td><td>Every 6 hours</td></tr>
+  <tr><td>Insolvency (band A)</td><td>Companies House: status and insolvency filings for every property-owning company we track (about 6,700)</td><td>Weekly, Sunday night</td></tr>
+  <tr><td>Planning pipeline</td><td>Public planning applications</td><td>Weekly, Monday morning</td></tr>
+  <tr><td>Contracts and tenders</td><td>Official notices, partner records, BiP Tracker</td><td>When refreshed; date in the Acquisitions header</td></tr>
+  <tr><td>Housing allowance</td><td>Local Housing Allowance rates, gov.uk</td><td>Each April</td></tr>
+  <tr><td>Sold prices</td><td>HM Land Registry Price Paid</td><td>Retrieval date shown on Comps</td></tr>
+  <tr><td>Ownership</td><td>HM Land Registry company-owned titles (CCOD)</td><td>Periodic</td></tr>
+  <tr><td>Energy ratings</td><td>EPC register</td><td>Periodic</td></tr>
+  <tr><td>Watchlist (band C)</td><td>Companies House signals, backtested</td><td>Date on the Leads key</td></tr>
+</table></div>
+
+<h2 id="rules">House rules</h2>
+<div class="rule"><b>Non-S106 stock only.</b> Section 106 affordable housing is excluded everywhere: lots, leads and the buy list.</div>
+<div class="rule"><b>Unknown stays unknown.</b> A rent, term or value that is not published reads "Unknown" or "Not stated". The site never fills it with a guess.</div>
+<div class="rule"><b>Not a valuation, not tax advice.</b> Max bids and yields are screening figures. Confirm the price with a valuation and the tax with an adviser before exchange.</div>
+<div class="rule"><b>Watchlist is not distress.</b> Band C is a ranking from a small backtest. Only band A and B are facts.</div>
+
+<h2 id="faq">Questions</h2>
+<details><summary>A property I expected is not on the Buy list.</summary><p>Check the <b>All</b> filter. If it is there as "Not underwritten", the area has no housing allowance on file or the price is missing. If it is not there at all, it may be S106, sold, withdrawn, or outside our target areas.</p></details>
+<details><summary>The number of passes changed overnight.</summary><p>New lots arrive every 6 hours and sold or withdrawn lots drop off. A change to the house assumptions also moves every result.</p></details>
+<details><summary>The Leads map is blank.</summary><p>Refresh the page. The map needs the landlord data to load first; on a slow connection that can take 20–30 seconds.</p></details>
+<details><summary>Where are my notes and assumptions saved?</summary><p>In your browser only. Another person, or the same person on another device, will see the house view until they change it.</p></details>
+<details><summary>How do I share a screen?</summary><p>Copy the address. Links open the right tab: <code>#leads</code>, <code>#deal</code>, <code>#comps</code>, <code>#find</code> on the main site, and <code>#buy</code>, <code>#contracts</code>, <code>#property</code> in Acquisitions.</p></details>
+<details><summary>Why is a Scottish property more expensive to buy?</summary><p>A company buying any home in Scotland pays the 8% Additional Dwelling Supplement on the full price on top of LBTT. On a £200,000 flat that is £17,100, against £11,500 stamp duty in England.</p></details>
+
+<h2 id="glossary">Glossary</h2>
+<dl>
+  <dt>ADS</dt><dd>Additional Dwelling Supplement: 8% of the price, paid in Scotland by a company buying a home.</dd>
+  <dt>All-in cost</dt><dd>Price plus purchase tax, fees and works.</dd>
+  <dt>BiP Tracker</dt><dd>Public procurement notices service used for upcoming tenders.</dd>
+  <dt>CCOD</dt><dd>Land Registry list of titles owned by UK companies.</dd>
+  <dt>CVA</dt><dd>Company voluntary arrangement: a deal with creditors while the company keeps trading.</dd>
+  <dt>EPC</dt><dd>Energy Performance Certificate. Rented homes are expected to reach C by 2030.</dd>
+  <dt>Framework</dt><dd>A buyer's approved supplier list; contracts are then called off it.</dd>
+  <dt>LBTT / LTT / SDLT</dt><dd>Purchase tax in Scotland / Wales / England.</dd>
+  <dt>LHA</dt><dd>Local Housing Allowance: the housing benefit cap for an area and home size. Our rent assumption is 80% of it.</dd>
+  <dt>LTV / LTC</dt><dd>Loan as a share of price / of all-in cost.</dd>
+  <dt>Max bid</dt><dd>The highest price at which no hurdle fails.</dd>
+  <dt>NOI</dt><dd>Net operating income: gross rent less operating costs, before interest.</dd>
+  <dt>RM01</dt><dd>The Companies House form filed when a lender appoints a receiver.</dd>
+  <dt>S106</dt><dd>Affordable housing secured by a planning agreement. Excluded.</dd>
+  <dt>Yield on cost</dt><dd>NOI divided by the all-in cost.</dd>
+</dl>
+
+<p class="foot">Laurito Capital. Figures are screening estimates for internal use, not a valuation or tax advice. Contains HM Land Registry data © Crown copyright and database right; Companies House data under the Open Government Licence.</p>
+</main>
+</div>
+</body>
+</html>
