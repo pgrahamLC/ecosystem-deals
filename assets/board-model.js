@@ -131,7 +131,7 @@
       ons: market && market['4plus'] > 0 ? market['4plus'] : null,
       lha: allowance && allowance['4'] > 0 ? allowance['4'] : null,
       gap: null,
-      note: 'ONS is 4 or more bedrooms. It is not compared with the 4 bed allowance.'
+      note: 'The open market figure is 4 or more bedrooms. It is not compared with the 4 bed allowance.'
     }]);
   }
   function compsFor(summary, area, today) {
@@ -215,7 +215,7 @@
       ? lots.length + ' current lot' + (lots.length === 1 ? '' : 's') + ' in ' + area + '. ' + (guides.length ? 'Median published guide ' + money(median(guides)) + ' across ' + guides.length + ' lot' + (guides.length === 1 ? '' : 's') + '.' : 'No guide price is published.')
       : 'No current lots are loaded for ' + area + '.');
     if (area === 'Cheshire') takeaways.push('Cheshire has more than one allowance area, so no single rent gap is shown.');
-    else if (three && three.gap != null) takeaways.push('ONS 3 bed rent is ' + money(three.ons) + ' a month. The allowance is ' + money(three.lha) + '. The gap is ' + money(three.gap) + ' a month.');
+    else if (three && three.gap != null) takeaways.push('Open market 3 bed rent is ' + money(three.ons) + ' a month. The allowance is ' + money(three.lha) + '. The gap is ' + money(three.gap) + ' a month.');
     else takeaways.push('The 3 bed rent gap is not yet recorded.');
     const fit = (stated ? stated + ' current lot' + (stated === 1 ? '' : 's') + ' state 3 or 4 bed. ' : 'No current lot states a 3 or 4 bed count. ')
       + (reserved ? reserved + ' state that reserved matters have been discharged.' : 'None state that reserved matters have been discharged.')
