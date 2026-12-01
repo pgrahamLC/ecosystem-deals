@@ -122,6 +122,10 @@
       };
     });
   }
+  // Postcodes the scraper files under a city feed but which sit outside that city region's councils.
+  const OUTSIDE = {OL13: 'Rossendale', OL14: 'Todmorden', SK13: 'Glossop', SK17: 'High Peak', SK22: 'High Peak', SK23: 'High Peak', WA16: 'Cheshire East'};
+  function outsideArea(pc) { return OUTSIDE[(String(pc || '').toUpperCase().match(/^([A-Z]{1,2}\d{1,2})/) || [])[1]] || ''; }
+
   // One supply row per lot. Several lots share a search-page URL, so the row id carries the lot index too.
   function lotSupply(lots, isCurrent) {
     const out = [];
@@ -129,6 +133,8 @@
       if (isCurrent && !isCurrent(lot)) return;
       const row = root.MatchModel.auctionSupply([lot], null)[0];
       row.id = 'lot:' + i + ':' + (lot.id || lot.source_url || '');
+      const outside = outsideArea(lot.postcode);
+      if (outside) { row.town = outside; row.region = ''; }
       const g = guideFrom(lot);
       row.guide = g ? g.price : null;
       row.guideBasis = g ? g.basis : '';

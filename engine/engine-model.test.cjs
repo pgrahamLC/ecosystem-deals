@@ -94,3 +94,9 @@ test('the full build on repo data is consistent', () => {
   assert.equal(ids.size, R.sites.length, 'one row per lot, even when lots share a page URL');
   R.contracts.forEach((c) => assert.ok(c.priority.total >= 0 && c.priority.total <= 100));
 });
+
+test('lots outside the city region are not placed in it', () => {
+  const rows = E.lotSupply([{title: '27 Bacup Road, Todmorden, OL14 7PN', address: '27 Bacup Road, Todmorden, OL14 7PN', postcode: 'OL14 7PN', town: 'Manchester', city: 'Manchester', status: 'upcoming'}], null);
+  assert.equal(rows[0].town, 'Todmorden');
+  assert.equal(rows[0].region, '');
+});
