@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const AREAS = ['Manchester', 'Glasgow', 'Edinburgh', 'Bristol', 'Cheltenham', 'Liverpool', 'Cheshire', 'Birmingham'];
-  const REGION = {GM: ['Manchester'], BRS: ['Bristol'], GLOS: ['Cheltenham'], National: AREAS.slice()};
+  const REGION = {GM: ['Manchester'], BRS: ['Bristol'], GLOS: ['Cheltenham'], LIV: ['Liverpool'], CHS: ['Cheshire'], BIR: ['Birmingham'], GLA: ['Glasgow'], EDI: ['Edinburgh'], National: AREAS.slice()};
   let book = null;
   let frameworks = [];
 
@@ -266,7 +266,17 @@
       + line('Dates', row.startLabel || ((row.start ? monthText(row.start) : 'Start not recorded') + ' to ' + (row.end ? monthText(row.end) : 'end not recorded')))
       + line('Next round', nr ? (nr.stated ? '' : 'About ') + monthText(nr.from) + '. ' + nr.text : val(fw.next_window, 'Not recorded'))
       + '</ul>';
-    return '<div class="tl-detail">' + wants + getIn
+    // What the published notice itself states (procedure, lots, term, dates, provider duties). Prices and contacts stay out.
+    const nt = fw.notice_terms || null;
+    const items = (list) => (list || []).map(clean).filter(Boolean);
+    const sub = (label, list) => items(list).length ? '<li><b>' + label + ':</b><ul>' + items(list).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></li>' : '';
+    const opt = (label, value) => clean(value) ? line(label, clean(value)) : '';
+    const notice = nt ? '<h3>What the notice says</h3><ul class="bd-take">'
+      + opt('Procedure', nt.procedure) + opt('Scope', nt.scope) + opt('Term', nt.term) + opt('How bids are scored', nt.award)
+      + sub('Lots', nt.lots) + sub('The provider must', nt.provider_must) + sub('Key dates', nt.key_dates)
+      + opt('From', [nt.from, nt.checked ? 'checked ' + nt.checked : ''].filter(Boolean).join(', '))
+      + '</ul>' : '';
+    return '<div class="tl-detail">' + wants + getIn + notice
       + (row.note && !row.fw ? '<p>' + esc(row.note) + '</p>' : '')
       + (src ? '<p><a href="' + esc(src.url) + '" target="_blank" rel="noopener">Read the source notice ↗</a></p>' : '') + '</div>';
   }

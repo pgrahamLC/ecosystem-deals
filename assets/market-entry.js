@@ -777,7 +777,7 @@
       window.__liveBook = rows[6];
       window.__requirements = rows[7];
       fetch('data/market-entry/pipeline.json?v=20261118-pipe', {cache: 'no-store'}).then((response) => response.json()).then((data) => { if (window.Pipeline) window.Pipeline.use(data); if (state && state.section === 'requirements') render(); }).catch(() => {});
-      fetch('frameworks.json?v=20261118-fw', {cache: 'no-store'}).then((response) => response.json()).then((data) => { if (window.Timeline) window.Timeline.use(rows[7], data); if (state && state.section === 'requirements') render(); }).catch(() => {});
+      fetch('frameworks.json?v=20261201-bip', {cache: 'no-store'}).then((response) => response.json()).then((data) => { if (window.Timeline) window.Timeline.use(rows[7], data); if (state && state.section === 'requirements') render(); }).catch(() => {});
       const fresh = M.build(seeds);
       let stored = null;
       try { stored = localStorage.getItem(KEY); } catch (error) {}
