@@ -101,9 +101,22 @@
   function monthsFrom(today, d) { return (d.y * 12 + d.m) - (+today.slice(0, 4) * 12 + +today.slice(5, 7)); }
   const BUCKETS = [['now', 'Open now'], ['soon', 'Next 6 months'], ['next', '6 to 18 months'], ['later', '18 months and beyond'], ['unknown', 'No date on file']];
   // Stated windows win. Otherwise: a re-tender is expected 6 to 12 months before the contract ends.
-  function forecastOf(c, today) {
+  // BiP Tracker notices linked to this contract (data/tenders/bip.json, 'framework' is a name fragment).
+  function bipFor(c, bip) {
+    const list = (bip && bip.notices) || [];
+    return list.filter(function (n) { return n.framework && String(c.req.name || '').indexOf(n.framework) >= 0; });
+  }
+  function forecastOf(c, today, bip) {
     const fw = c.fw || {}, st = c.stage;
     if (st.bucket === 'other') return null;
+    // A live notice on BiP Tracker beats anything recorded or estimated.
+    const notices = bipFor(c, bip);
+    const open = notices.filter(function (n) { return n.kind === 'open' && n.deadline && n.deadline >= today; }).sort(function (a, b) { return a.deadline.localeCompare(b.deadline); })[0];
+    if (open) return {bucket: 'now', when: open.deadline, label: 'Closes ' + open.deadline, basis: 'BiP Tracker notice ' + open.id + (open.note ? '. ' + open.note : ''), stated: true, bip: open};
+    const pre = notices.filter(function (n) { return n.kind === 'pre-market'; }).sort(function (a, b) { return b.published.localeCompare(a.published); })[0];
+    const shut = notices.filter(function (n) { return n.kind === 'closed' && n.deadline && n.deadline < today; }).sort(function (a, b) { return b.deadline.localeCompare(a.deadline); })[0];
+    if (shut && !pre) return {bucket: 'soon', when: shut.deadline, label: 'Award due (tender closed ' + shut.deadline + ')', basis: 'BiP Tracker notice ' + shut.id + (shut.note ? '. ' + shut.note : ''), stated: true, bip: shut};
+    if (pre && !(st.key === 'tender' || st.key === 'open')) return {bucket: 'soon', when: pre.published, label: 'Pre-market engagement (' + pre.published + ')', basis: 'BiP Tracker notice ' + pre.id + ': ' + pre.title + (pre.note ? '. ' + pre.note : ''), stated: true, bip: pre};
     if (st.key === 'tender' || st.key === 'open') {
       return {bucket: 'now', when: st.deadline || '', label: st.deadline ? 'Closes ' + st.deadline : 'Open to join now', basis: st.key === 'tender' ? 'Tender notice' : 'Open framework', stated: true};
     }
@@ -130,11 +143,20 @@
     }
     return {bucket: 'unknown', when: '', label: 'No end date on file', basis: String(fw.next_window || 'No end date or next window recorded.').slice(0, 120), stated: false};
   }
-  function forecast(R) {
-    const rows = (R.contracts || []).map(function (c) { const f = forecastOf(c, R.today); return f ? Object.assign({contract: c}, f) : null; }).filter(Boolean);
+  function forecast(R, bip) {
+    const rows = (R.contracts || []).map(function (c) { const f = forecastOf(c, R.today, bip); return f ? Object.assign({contract: c}, f) : null; }).filter(Boolean);
     return BUCKETS.map(function (b) {
       return {key: b[0], label: b[1], rows: rows.filter(function (r) { return r.bucket === b[0]; }).sort(function (x, y) { return String(x.when || '9').localeCompare(String(y.when || '9')) || (+y.contract.fw.value_gbp || 0) - (+x.contract.fw.value_gbp || 0); })};
     });
+  }
+  // BiP notices that match no contract on the Partners site: new opportunities to add.
+  function bipNew(R, bip) {
+    const list = (bip && bip.notices) || [];
+    const names = (R.contracts || []).map(function (c) { return String(c.req.name || ''); });
+    const order = {open: 0, 'pre-market': 1, closed: 2};
+    return list.filter(function (n) { return !n.framework || !names.some(function (nm) { return nm.indexOf(n.framework) >= 0; }); })
+      .filter(function (n) { return n.kind !== 'open' || !n.deadline || n.deadline >= R.today; })
+      .sort(function (a, b) { return order[a.kind] - order[b.kind] || String(a.deadline || b.published).localeCompare(String(b.deadline || a.published)); });
   }
 
   // Priority out of 100. Every part is shown.
@@ -699,6 +721,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, forecast: forecast, forecastOf: forecastOf, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
