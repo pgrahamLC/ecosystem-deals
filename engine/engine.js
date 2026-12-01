@@ -5,7 +5,7 @@
   const PARTNERS_SITE = 'https://pgraham974.github.io/ecosystem-partners/';
   const app = document.getElementById('app');
   const statusEl = document.getElementById('status');
-  const S = {view: 'buy', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'current', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}};
+  const S = {view: 'buy', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}};
 
   function load(key, fallback) { try { const v = localStorage.getItem('lc-engine-' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, value) { try { localStorage.setItem('lc-engine-' + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ } }
@@ -184,25 +184,36 @@
   // ---------- Contracts ----------
   function contracts() {
     const all = S.R.contracts;
-    const list = all.filter(function (c) { return S.cf === 'all' ? true : c.stage.bucket === S.cf; })
-      .sort(function (a, b) { return a.stage.order - b.stage.order || (+b.fw.value_gbp || 0) - (+a.fw.value_gbp || 0); });
-    const n = function (b) { return all.filter(function (c) { return c.stage.bucket === b; }).length; };
+    const ORDER = ['evidenced', 'active', 'upcoming', 'closed'];
+    const NOTE = {evidenced: 'Live, confirmed by an official notice or a partner with homes placed', active: 'Live, not yet confirmed', upcoming: 'Notices and market engagement, not yet open', closed: 'Ended, or no procurement found'};
+    if (ORDER.indexOf(S.cf) < 0 && S.cf !== 'all') S.cf = 'all';
+    const sortIn = function (a, b) { return (b.evidence.evidenced ? 1 : 0) - (a.evidence.evidenced ? 1 : 0) || a.stage.order - b.stage.order || (+b.fw.value_gbp || 0) - (+a.fw.value_gbp || 0); };
+    const n = function (g) { return all.filter(function (c) { return c.group === g; }).length; };
     const chip = function (key, l, cnt) { return '<button type="button" class="chip' + (S.cf === key ? ' on' : '') + '" data-cf="' + key + '">' + l + ' <b>' + cnt + '</b></button>'; };
-    let h = '<div class="ctl">' + chip('current', 'Current', n('current')) + chip('upcoming', 'Upcoming', n('upcoming')) + chip('all', 'All', all.length) + '</div>';
-    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    let h = '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
+    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage</th><th>Evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    const list = [];
+    ORDER.forEach(function (g) {
+      if (S.cf !== 'all' && S.cf !== g) return;
+      const rows = all.filter(function (c) { return c.group === g; }).sort(sortIn);
+      list.push({head: g, count: rows.length});
+      rows.forEach(function (c) { list.push(c); });
+    });
     list.forEach(function (c) {
+      if (c.head) { h += '<tr class="grp"><td colspan="8"><b>' + esc(E.GROUPS[c.head]) + '</b> <span class="sub">' + c.count + ' · ' + esc(NOTE[c.head]) + '</span></td></tr>'; return; }
       const lt = c.fw.lease_terms || {};
       const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
       const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
       const good = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).length;
       h += '<tr class="click" data-contract="' + esc(c.id) + '"><td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
-        + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
+        + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '</td>'
+        + '<td class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
         + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
-        + '<td class="n">' + (good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
+        + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
       if (S.open === c.id) {
         const top = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).slice(0, 5);
         const ps = c.req.holders.slice().sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); }).slice(0, 8);
-        h += '<tr class="open"><td colspan="7"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
+        h += '<tr class="open"><td colspan="8"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
           return '<div class="line click" data-site="' + esc(m.site.id) + '" data-c="' + esc(c.id) + '"><span>' + esc(m.site.address.split(',')[0]) + ', ' + esc(m.site.town) + '</span><span>' + k(m.uw.price) + ' → max ' + k(m.uw.ceiling) + '</span></div>';
         }).join('') : '<p class="faint">None yet.</p>') + '</div><div><h3>Who to call</h3>' + (ps.length ? ps.map(function (p) { return '<div class="line"><span>' + esc(p.name) + '</span><span class="sub">' + (p.calledOff ? 'homes placed' : 'on framework') + '</span></div>'; }).join('') : '<p class="faint">No partner recorded.</p>')
           + '<p class="sub" style="margin-top:8px">Wants: ' + esc(cut(c.fw.accom_type || 'Unknown', 160)) + '</p></div></div></td></tr>';

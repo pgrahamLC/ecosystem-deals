@@ -86,3 +86,4 @@ details.how ul{margin:8px 0 0;padding-left:18px}
 .line.br-sub{font-weight:600}
 .line.br-total{font-weight:700;border-top:2px solid var(--ink)}
 .line.br-note span{color:var(--mut);font-size:12.5px}
+tr.grp td{background:var(--bg);padding-top:14px;border-bottom:1px solid var(--line)}

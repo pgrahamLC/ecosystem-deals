@@ -61,6 +61,25 @@
     return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
   }
 
+  // Evidence: an official notice checked at high confidence, or a partner with homes already placed on it.
+  function evidenceOf(fw, req) {
+    const placed = (req.holders || []).filter(function (h) { return h.calledOff; });
+    const conf = String(fw.confidence || '').toUpperCase();
+    const reasons = [];
+    if (conf === 'H') reasons.push('Official notice');
+    if (placed.length) reasons.push('Homes placed: ' + placed.slice(0, 2).map(function (h) { return h.name; }).join(', ') + (placed.length > 2 ? ' +' + (placed.length - 2) : ''));
+    const evidenced = reasons.length > 0;
+    if (!evidenced) reasons.push(conf === 'M' ? 'Medium confidence, not confirmed' : 'Low confidence, not confirmed');
+    return {evidenced: evidenced, label: reasons.join(' · '), confidence: conf || '?'};
+  }
+  const GROUPS = {evidenced: 'Evidenced', active: 'Active', upcoming: 'Upcoming', closed: 'Closed'};
+  function groupOf(stage, fw, ev) {
+    if (stage.key === 'forthcoming') return 'upcoming';
+    if (stage.key === 'closed') return 'closed';
+    if (stage.key === 'unknown' && /not found|no public procurement|historical award/i.test(String(fw.status || ''))) return 'closed';
+    return ev.evidenced && stage.key !== 'unknown' ? 'evidenced' : 'active';
+  }
+
   // Priority out of 100. Every part is shown.
   function priority(fw, req, stage, siteStats) {
     const parts = [];
@@ -500,7 +519,9 @@
         pass: matches.filter(function (m) { return m.uw.verdict.key === 'pass'; }).length,
         underwritten: matches.filter(function (m) { return m.uw.ok; }).length};
       const pr = priority(fw, req, stage, stats);
+      const evidence = evidenceOf(fw, req);
       return {id: req.id, index: i, fw: fw, req: req, stage: stage, ask: askText(req), matches: matches, stats: stats, priority: pr,
+        evidence: evidence, group: groupOf(stage, fw, evidence),
         daysLeft: stage.deadline ? daysBetween(today, stage.deadline) : null};
     });
     contracts.sort(function (a, b) { return a.stage.order - b.stage.order || b.priority.total - a.priority.total; });
@@ -577,7 +598,7 @@
   }
 
   root.EngineModel = Object.freeze({
-    DEFAULTS: DEFAULTS, STAGES: STAGES, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
+    DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
     runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
   });
