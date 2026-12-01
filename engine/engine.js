@@ -12,6 +12,8 @@
   S.assumptions = load('assumptions', {});
   S.evidence = load('evidence', {});
   S.note = load('note', []);
+  S.folds = load('folds', {});
+  S.shut = load('shut', {closed: true});
 
   // ---------- format ----------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
@@ -197,10 +199,11 @@
       if (S.cf !== 'all' && S.cf !== g) return;
       const rows = all.filter(function (c) { return c.group === g; }).sort(sortIn);
       list.push({head: g, count: rows.length});
+      if (S.cf === 'all' && S.shut[g]) return;
       rows.forEach(function (c) { list.push(c); });
     });
     list.forEach(function (c) {
-      if (c.head) { h += '<tr class="grp"><td colspan="8"><b>' + esc(E.GROUPS[c.head]) + '</b> <span class="sub">' + c.count + ' · ' + esc(NOTE[c.head]) + '</span></td></tr>'; return; }
+      if (c.head) { const shut = S.cf === 'all' && S.shut[c.head]; h += '<tr class="grp click" data-grp="' + c.head + '"><td colspan="8"><span class="caret">' + (shut ? '▸' : '▾') + '</span> <b>' + esc(E.GROUPS[c.head]) + '</b> <span class="sub">' + c.count + ' · ' + esc(NOTE[c.head]) + '</span></td></tr>'; return; }
       const lt = c.fw.lease_terms || {};
       const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
       const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
@@ -251,29 +254,37 @@
       + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
       + fig('Rent to us', money(u.rent), 'a year') + fig('Net yield', pct(netYield(u)), 'at guide') + '</div>';
     const br = E.bridge(u);
-    h += '<div class="two"><div>';
-    h += '<div class="card"><h3>Income to cash, year 1</h3>' + br.rows.map(function (x) {
-      return '<div class="line br-' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + (x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value)) + '</span></div>';
-    }).join('') + '<div class="line br-note"><span>Cash on cash, on ' + money(br.equity) + ' equity</span><span>' + pct(br.cashOnCash) + '</span></div></div>';
-    h += '<div class="card"><h3>Price that works</h3>' + tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
-      + '<div class="line"><span>10–12% gross</span><span>' + k(tg.grossBand.low) + '–' + k(tg.grossBand.high) + '</span></div></div>';
-    const altRow = function (a) {
-      return '<div class="alt"><div class="line"><span>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener"><b>' + esc(short(a.name)) + '</b> ↗</a>' : '<b>' + esc(short(a.name)) + '</b>') + '</span>' + stageTag(a.stage) + '</div>'
-        + '<div class="sub">Rent: ' + esc(plain(a.rentBasis, 70)) + ' · Term: ' + esc(plain(a.term, 40)) + (a.partners.length ? ' · ' + esc(a.partners[0].name) + (a.partners[0].calledOff ? ' ✓' : '') : '') + '</div></div>';
-    };
-    h += '<div class="card"><h3>Contracts it could serve <span class="sub">' + alts.length + '</span></h3>' + (alts.length ? alts.slice(0, 4).map(altRow).join('')
-      + (alts.length > 4 ? '<details><summary class="sub">Show all ' + alts.length + '</summary>' + alts.slice(4).map(altRow).join('') + '</details>' : '') : '<p class="faint">None live in this town.</p>') + '</div>';
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
-    h += '</div><div><div class="card"><h3>14 hurdles <span class="sub">' + g.cleared + ' pass · ' + nFail + ' fail · ' + (14 - g.cleared - nFail) + ' open</span></h3>' + g.gates.map(function (x) {
-      const st = x.status === 'pass' ? tag('pass', 'Pass') : x.status === 'fail' ? tag('fail', 'Fail') : tag('amber', x.ratify ? 'IC' : 'Evidence');
-      return '<div class="line" title="' + esc(x.valueText + ' · needs ' + x.thresholdText) + '"><span><span class="faint">' + x.n + '</span> ' + esc(x.name) + '<div class="sub">' + esc(cut(String(x.valueText).replace(/,?\s*Not testable yet LTC/, '').replace(/Not testable yet/g, 'n/a'), 60)) + '</div></span>' + st + '</div>';
-    }).join('') + '<p class="sub">IC: waiting on IC sign-off. Evidence: needs the signed lease on file.</p></div></div></div>';
-    h += '<details class="more"><summary>Assumptions</summary>' + assumptionsForm(u.assumptions) + '</details>';
-    h += '<details class="more"><summary>Cash flow</summary><div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
-      return '<tr><td>' + y.year + '</td><td class="n">' + money(y.rent) + '</td><td class="n">' + money(y.opex) + '</td><td class="n">' + money(y.noi) + '</td><td class="n">' + money(y.interest) + '</td><td class="n">' + money(y.cash) + '</td><td class="n">' + money(y.sale) + '</td></tr>';
-    }).join('') + '</tbody></table></div><p class="sub">Equity ' + money(r.equity) + ' · loan ' + money(r.debt) + ' · exit value ' + money(r.exitValue) + '</p></details>';
-    h += '<details class="more"><summary>Lease evidence</summary><label class="sub"><input type="checkbox" data-ev="term"' + (ev.term ? ' checked' : '') + '> Signed lease of 7+ years with no break is on file (clears hurdle 14)</label></details>';
+    const withPartner = alts.filter(function (a) { return a.partners.length; }).length;
+    const a = u.assumptions;
+    h += fold('income', 'Income to cash, year 1', 'Net cash <b>' + money(br.rows[7].value) + '</b> a year · ' + pct(br.cashOnCash) + ' cash on cash',
+      br.rows.map(function (x) { return '<div class="line br-' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + (x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value)) + '</span></div>'; }).join('')
+      + '<div class="line br-note"><span>Cash on cash, on ' + money(br.equity) + ' equity</span><span>' + pct(br.cashOnCash) + '</span></div>');
+    h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
+      tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
+      + '<div class="line"><span>10–12% gross</span><span>' + k(tg.grossBand.low) + '–' + k(tg.grossBand.high) + '</span></div>');
+    h += fold('hurdles', '14 hurdles', '<span class="good">' + g.cleared + ' pass</span> · <span class="' + (nFail ? 'bad' : '') + '">' + nFail + ' fail</span> · ' + (14 - g.cleared - nFail) + ' open',
+      g.gates.map(function (x) {
+        const st = x.status === 'pass' ? tag('pass', 'Pass') : x.status === 'fail' ? tag('fail', 'Fail') : tag('amber', x.ratify ? 'IC' : 'Evidence');
+        return '<div class="line" title="' + esc(x.valueText + ' · needs ' + x.thresholdText) + '"><span><span class="faint">' + x.n + '</span> ' + esc(x.name) + '<div class="sub">' + esc(cut(String(x.valueText).replace(/,?\s*Not testable yet LTC/, '').replace(/Not testable yet/g, 'n/a'), 60)) + ' · needs ' + esc(cut(x.thresholdText, 60)) + '</div></span>' + st + '</div>';
+      }).join('') + '<p class="sub">IC: waiting on IC sign-off. Evidence: needs the signed lease on file.</p>');
+    const altRow = function (x) {
+      return '<div class="alt"><div class="line"><span>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><b>' + esc(short(x.name)) + '</b> ↗</a>' : '<b>' + esc(short(x.name)) + '</b>') + '</span>' + stageTag(x.stage) + '</div>'
+        + '<div class="sub">Rent: ' + esc(plain(x.rentBasis, 70)) + ' · Term: ' + esc(plain(x.term, 40)) + (x.partners.length ? ' · ' + esc(x.partners[0].name) + (x.partners[0].calledOff ? ' ✓' : '') : '') + '</div></div>';
+    };
+    h += fold('contracts', 'Contracts it could serve', alts.length ? '<b>' + alts.length + '</b> live · ' + withPartner + ' with a partner in this town' : 'None live in this town',
+      alts.length ? alts.map(altRow).join('') : '<p class="faint">None live in this town.</p>');
+    h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · ' + a.opexPct + '% costs · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
+    h += fold('cash', 'Cash flow', 'Equity ' + k(r.equity) + ' · exit value ' + k(r.exitValue) + ' after ' + a.holdYears + ' years',
+      '<div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
+        return '<tr><td>' + y.year + '</td><td class="n">' + money(y.rent) + '</td><td class="n">' + money(y.opex) + '</td><td class="n">' + money(y.noi) + '</td><td class="n">' + money(y.interest) + '</td><td class="n">' + money(y.cash) + '</td><td class="n">' + money(y.sale) + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="sub">Loan ' + money(r.debt) + '</p>');
+    h += fold('lease', 'Lease evidence', ev.term ? '<span class="good">Signed 7+ year lease on file</span>' : 'Not on file (hurdle 14 open)',
+      '<label class="sub"><input type="checkbox" data-ev="term"' + (ev.term ? ' checked' : '') + '> Signed lease of 7+ years with no break is on file (clears hurdle 14)</label>');
     return h;
+  }
+  function fold(key, title, summary, body) {
+    return '<details class="fold" data-fold="' + key + '"' + (S.folds[key] ? ' open' : '') + '><summary><span class="ft">' + esc(title) + '</span><span class="fs">' + summary + '</span></summary><div class="fb">' + body + '</div></details>';
   }
   const FIELDS = [['ownerSharePct', 'Our share of allowance %'], ['opexPct', 'Owner costs %'], ['lcFeePct', 'LC fee %'], ['costsPct', 'Purchase costs %'], ['worksPct', 'Works %'], ['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)']];
   function assumptionsForm(a) {
@@ -319,9 +330,10 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    const el = e.target.closest('[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
     if (!el) return;
     const d = el.dataset;
+    if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
     if (d.list) { S.list = d.list; render(); return; }
     if (d.cf) { S.cf = d.cf; render(); return; }
     if (d.csv) { csv(); return; }
@@ -345,6 +357,12 @@
       render();
     }
   });
+  // Remember which sections each viewer keeps open.
+  app.addEventListener('toggle', function (e) {
+    const d = e.target;
+    if (!d.dataset || !d.dataset.fold) return;
+    S.folds[d.dataset.fold] = d.open; save('folds', S.folds);
+  }, true);
   let qTimer = null;
   app.addEventListener('input', function (e) {
     if (e.target.dataset.f !== 'q') return;
