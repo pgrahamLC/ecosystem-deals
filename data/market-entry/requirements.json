@@ -6,7 +6,9 @@
     {
       "id": "mcc",
       "name": "MCC 10 year leasing",
-      "areas": ["Manchester"],
+      "areas": [
+        "Manchester"
+      ],
       "status": "live",
       "primary": true,
       "frameworkMatch": "Manchester long-term TA leasing",
@@ -28,7 +30,9 @@
     {
       "id": "glasgow-prsa",
       "name": "Glasgow PRSA",
-      "areas": ["Glasgow"],
+      "areas": [
+        "Glasgow"
+      ],
       "status": "bidding",
       "primary": true,
       "units": 250,
@@ -52,7 +56,14 @@
     {
       "id": "national-cas",
       "name": "National CAS",
-      "areas": ["Manchester", "Bristol", "Cheltenham", "Liverpool", "Cheshire", "Birmingham"],
+      "areas": [
+        "Manchester",
+        "Bristol",
+        "Cheltenham",
+        "Liverpool",
+        "Cheshire",
+        "Birmingham"
+      ],
       "status": "bidding",
       "units": 3000,
       "unitsLabel": "Up to 3,000",
@@ -65,12 +76,15 @@
       "manager": "Needs evidence",
       "programme": "Up to 3,000 units. The call-off structure is not yet known.",
       "startLabel": "Date not yet recorded",
-      "note": "This row is the national CAS brief from the pipeline meeting. It is not given the dates of any other CAS contract."
+      "note": "This row is the national CAS brief from the pipeline meeting. It is not given the dates of any other CAS contract.",
+      "frameworkMatch": "MoJ Community Accommodation Service"
     },
     {
       "id": "edinburgh",
       "name": "Edinburgh framework",
-      "areas": ["Edinburgh"],
+      "areas": [
+        "Edinburgh"
+      ],
       "status": "live",
       "primary": true,
       "units": null,
@@ -89,7 +103,9 @@
     {
       "id": "bristol",
       "name": "Bristol framework",
-      "areas": ["Bristol"],
+      "areas": [
+        "Bristol"
+      ],
       "status": "live",
       "primary": true,
       "units": null,
@@ -108,7 +124,10 @@
     {
       "id": "clearsprings",
       "name": "Clearsprings",
-      "areas": ["Bristol", "Cheltenham"],
+      "areas": [
+        "Bristol",
+        "Cheltenham"
+      ],
       "status": "planned",
       "units": null,
       "unitsLabel": "Thousands, number not stated",
@@ -121,12 +140,22 @@
       "manager": "Needs evidence",
       "programme": "Thousands of requirements across the south of England. Not yet bidding.",
       "startLabel": "Date not yet recorded",
-      "note": "Planned. Not yet bidding."
+      "note": "Planned. Not yet bidding.",
+      "frameworkMatch": "AASC - Asylum Accommodation"
     },
     {
       "id": "serco",
       "name": "Serco",
-      "areas": ["Manchester", "Glasgow", "Edinburgh", "Bristol", "Cheltenham", "Liverpool", "Cheshire", "Birmingham"],
+      "areas": [
+        "Manchester",
+        "Glasgow",
+        "Edinburgh",
+        "Bristol",
+        "Cheltenham",
+        "Liverpool",
+        "Cheshire",
+        "Birmingham"
+      ],
       "status": "planned",
       "units": null,
       "unitsLabel": "Not stated",
@@ -139,12 +168,22 @@
       "manager": "Needs evidence",
       "programme": "Opened nationally. The size is not on file.",
       "startLabel": "Date not yet recorded",
-      "note": "Planned. Not yet bidding."
+      "note": "Planned. Not yet bidding.",
+      "frameworkMatch": "AASC - Asylum Accommodation"
     },
     {
       "id": "supported",
       "name": "Supported housing",
-      "areas": ["Manchester", "Glasgow", "Edinburgh", "Bristol", "Cheltenham", "Liverpool", "Cheshire", "Birmingham"],
+      "areas": [
+        "Manchester",
+        "Glasgow",
+        "Edinburgh",
+        "Bristol",
+        "Cheltenham",
+        "Liverpool",
+        "Cheshire",
+        "Birmingham"
+      ],
       "status": "planned",
       "units": null,
       "unitsLabel": "Not stated",

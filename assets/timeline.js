@@ -152,35 +152,55 @@
     };
     return {pct: pct};
   }
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function monthText(day) { const p = String(day || '').split('-'); return p.length >= 2 ? MON[+p[1] - 1] + ' ' + p[0] : ''; }
+  // One short line for the right-hand column.
+  function whenText(row, today) {
+    if (row.end && row.end < today) return 'Ended ' + monthText(row.end);
+    if (row.start && row.start > today) return 'Starts ' + monthText(row.start);
+    if (row.end) return 'Runs to ' + monthText(row.end);
+    if (row.start) return 'From ' + monthText(row.start);
+    return '';
+  }
+  const ORDER = {open: 0, live: 1, bidding: 2, planned: 3};
+  function stateOf(row) { return row.tone === 'live' ? (row.accepting ? 'open' : 'live') : row.tone; }
+  const LABEL = {open: 'Open now', live: 'Live, closed to new', bidding: 'Bidding', planned: 'Planned'};
   function barHtml(row, axis) {
-    const undated = !row.start && !row.end;
     const paint = row.tone + (row.tone === 'live' && !row.accepting ? ' closed' : '');
     let bar = '';
-    if (undated) bar = '<span class="tl-bar dashed ' + paint + '" style="left:0;width:100%"></span>';
-    else if (row.start && !row.end) {
+    if (row.start && !row.end) {
       const left = axis.pct(row.start);
-      const now = axis.pct(axis.today);
-      if (row.start <= axis.today) bar = '<span class="tl-bar ' + paint + '" style="left:' + left + '%;width:' + Math.max(1.5, now - left) + '%"></span><span class="tl-bar dashed ' + paint + '" style="left:' + now + '%;width:' + Math.max(2, 100 - now) + '%"></span>';
-      else bar = '<span class="tl-bar dashed ' + paint + '" style="left:' + left + '%;width:4%"></span>';
+      bar = '<span class="tl-bar ' + paint + ' open-end" style="left:' + left + '%;width:' + Math.max(2, 100 - left) + '%"></span>';
     } else if (!row.start && row.end) {
-      bar = '<span class="tl-bar dashed ' + paint + '" style="left:0;width:' + axis.pct(row.end) + '%"></span>';
+      bar = '<span class="tl-bar ' + paint + ' open-start" style="left:0;width:' + Math.max(2, axis.pct(row.end)) + '%"></span>';
     } else {
       const left = axis.pct(row.start);
-      const width = Math.max(1.5, axis.pct(row.end) - left);
-      bar = '<span class="tl-bar ' + paint + '" style="left:' + left + '%;width:' + width + '%"></span>';
+      bar = '<span class="tl-bar ' + paint + '" style="left:' + left + '%;width:' + Math.max(1.5, axis.pct(row.end) - left) + '%"></span>';
     }
     const award = row.award ? '<i class="tl-award" style="left:' + axis.pct(row.award) + '%" title="' + esc(row.awardLabel || 'Award') + '"></i>' : '';
     const breaks = (row.breaks || []).map((day) => '<i class="tl-break" style="left:' + axis.pct(day) + '%" title="Break"></i>').join('');
-    const hint = undated ? 'Date not yet recorded' : ((row.start || 'Start not recorded') + ' to ' + (row.end || 'end not yet recorded'));
-    return '<button type="button" class="tl-row" data-kind="framework" data-id="' + esc(row.id) + '" data-act="framework" title="' + esc(hint) + '"><span>' + esc(row.name) + '</span><b class="tl-track">' + bar + award + breaks + '<i class="tl-today" style="left:' + axis.pct(axis.today) + '%"></i></b></button>';
+    const st = stateOf(row);
+    return '<button type="button" class="tl-row" data-kind="framework" data-id="' + esc(row.id) + '" data-act="framework"><span class="tl-name">' + esc(row.name) + '<small class="tl-state ' + st + '">' + LABEL[st] + '</small></span><b class="tl-track">' + bar + award + breaks + '<i class="tl-today" style="left:' + axis.pct(axis.today) + '%"></i></b><span class="tl-when">' + esc(whenText(row, axis.today)) + '</span></button>';
+  }
+  function yearTicks(axis, rows, today) {
+    const years = [];
+    let lo = +today.slice(0, 4) - 2, hi = +today.slice(0, 4) + 8;
+    rows.forEach((row) => [row.start, row.end].forEach((d) => { if (d) { lo = Math.min(lo, +d.slice(0, 4)); hi = Math.max(hi, +d.slice(0, 4)); } }));
+    const step = hi - lo > 12 ? 2 : 1;
+    for (let y = lo; y <= hi; y += step) years.push('<i style="left:' + axis.pct(y + '-01-01') + '%">' + y + '</i>');
+    return '<div class="tl-axis"><span></span><b class="tl-years">' + years.join('') + '</b><span></span></div>';
   }
   function html(options) {
     const view = build(options);
-    const axis = scale(view.rows, view.today);
+    const dated = view.rows.filter((row) => row.start || row.end)
+      .sort((a, b) => ORDER[stateOf(a)] - ORDER[stateOf(b)] || String(a.end || a.start || '9').localeCompare(String(b.end || b.start || '9')));
+    const undated = view.rows.filter((row) => !row.start && !row.end);
+    const axis = scale(dated, view.today);
     axis.today = view.today;
-    const bars = view.rows.map((row) => barHtml(row, axis)).join('');
-    const empty = view.rows.length ? '' : '<p>No contract is recorded for this filter.</p>';
-    return '<article class="bd-chart tl"><h2>Contracts you could use</h2><p class="deal-next">' + view.openNow + ' contracts open for assets now, ' + view.opening + ' opening in the next 12 months.</p><p class="deal-help">' + esc(view.rule) + ' Solid green can take homes now. A hatched green bar is live but closed to new joiners, so it is not counted. Amber is bidding. Red is planned. A diamond is an award. A dashed bar means the date is not yet recorded.</p><div class="tl-list">' + bars + '</div>' + empty + '</article>';
+    const key = '<p class="tl-key"><span><i class="k open"></i>Open now</span><span><i class="k live"></i>Live, closed to new</span><span><i class="k bidding"></i>Bidding</span><span><i class="k planned"></i>Planned</span><span><i class="k award"></i>Award</span><span><i class="k today"></i>Today</span></p>';
+    const list = dated.length ? yearTicks(axis, dated, view.today) + '<div class="tl-list">' + dated.map((row) => barHtml(row, axis)).join('') + '</div>' : '<p>No dated contract is recorded for this area.</p>';
+    const rest = undated.length ? '<div class="tl-undated"><p class="bd-src">No dates on file yet</p>' + undated.map((row) => '<button type="button" class="tl-chip" data-kind="framework" data-id="' + esc(row.id) + '" data-act="framework">' + esc(row.name) + ' <small class="tl-state ' + stateOf(row) + '">' + LABEL[stateOf(row)] + '</small></button>').join('') + '</div>' : '';
+    return '<article class="bd-chart tl"><h2>Contracts you could use</h2><p class="deal-next">' + view.openNow + ' open for homes now · ' + view.opening + ' opening in the next 12 months</p><p class="bd-src">' + esc(view.rule) + ' Click a contract for its lease terms.</p>' + key + list + rest + '</article>';
   }
   function find(id) {
     return build({today: '2026-11-18'}).rows.find((row) => row.id === id) || null;

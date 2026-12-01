@@ -23,12 +23,16 @@ assert.equal(manchester.tone, 'live');
 assert.equal(manchester.start, '2024-03-01');
 assert.equal(manchester.end, null);
 const cas = all.rows.find((row) => row.id === 'national-cas');
-assert.equal(cas.start, null);
+// National CAS is linked to the MoJ CAS framework, so it takes that framework's start and the framework has no second row.
+assert.equal(cas.start, '2026-11-02');
+assert.equal(all.rows.some((row) => /MoJ Community Accommodation Service/.test(row.name)), false);
+assert.equal(all.rows.some((row) => /^AASC/.test(row.name)), false);
 assert.equal(cas.tone, 'bidding');
 const html = T.html({today, area: 'Glasgow'});
-assert.equal(html.includes('contracts open for assets now'), true);
+assert.equal(html.includes('open for homes now'), true);
 assert.equal(html.includes('Glasgow PRSA'), true);
-assert.equal(html.includes('dashed'), true);
+// Undated contracts are listed below the chart, not drawn as full-width bars.
+assert.equal(html.includes('No dates on file yet') || !T.build({today, area: 'Glasgow'}).rows.some((r) => !r.start && !r.end), true);
 const visible = html.replace(/ style="[^"]*"/g, '');
 assert.equal(visible.includes('£'), false);
 assert.equal(visible.includes('@'), false);
