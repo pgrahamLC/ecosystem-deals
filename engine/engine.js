@@ -12,6 +12,7 @@
   function load(key, fallback) { try { const v = localStorage.getItem('lc-engine-' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, value) { try { localStorage.setItem('lc-engine-' + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ } }
   S.assumptions = load('assumptions', {});
+  S.note = load('note', []);
   S.evidence = load('evidence', {});
 
   // ---------- format ----------
@@ -338,7 +339,8 @@
     let h = '<h1>Underwrite</h1><p class="lede">Automated monthly model (the Deals quick model) and the 14 hurdles (the Deals gates model, hurdles ' + esc(S.data.gates.updated) + '). Change an assumption and every site is re-underwritten.</p>';
     h += '<div class="ctl"><select data-pick="site" style="max-width:520px">' + pool.slice(0, 300).map(function (x) { return '<option value="' + esc(x.site.id) + '"' + (x === s ? ' selected' : '') + '>' + esc((cleared(x.uw) ? '✓ ' : x.uw.verdict.key === 'fail' ? '✕ ' : '') + x.site.address.slice(0, 70) + ' · ' + money(x.uw.price)) + '</option>'; }).join('') + '</select>'
       + (on.length ? '<select data-pick="contract" style="max-width:420px">' + on.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x === c ? ' selected' : '') + '>' + esc(x.stage.label + ' · ' + x.req.name.slice(0, 60)) + '</option>'; }).join('') + '</select>' : '<span class="small faint">No current or upcoming contract covers this site.</span>')
-      + (s.site.url ? '<a class="btn sec" href="' + esc(s.site.url) + '" target="_blank" rel="noopener">Listing ↗</a>' : '') + '<button type="button" class="btn sec" data-sheet="1">Open in Deals deal sheet</button></div>';
+      + (s.site.url ? '<a class="btn sec" href="' + esc(s.site.url) + '" target="_blank" rel="noopener">Listing ↗</a>' : '') + '<button type="button" class="btn sec" data-sheet="1">Open in Deals deal sheet</button>'
+      + '<span class="spacer"></span>' + noteControls(s, c) + '</div>' + noteBasket();
     if (!u.ok) return h + '<div class="verdict none">Not underwritten<small>' + esc(u.verdict.why) + '</small></div>';
     const r = u.run.result, g = u.run.gates;
     const ceil = E.bidCeiling(u.rent, a, S.data.gates, ev);
@@ -433,7 +435,7 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     const t = e.target;
-    const el = t.closest('[data-cf],[data-vf],[data-sort],[data-csv],[data-apply],[data-reset],[data-sheet],[data-sitec],[data-site],[data-contract]');
+    const el = t.closest('[data-cf],[data-vf],[data-sort],[data-csv],[data-apply],[data-reset],[data-sheet],[data-noteadd],[data-notedel],[data-note],[data-sitec],[data-site],[data-contract]');
     if (!el) return;
     if (el.dataset.cf) { S.contractFilter = el.dataset.cf; render(); return; }
     if (el.dataset.vf) { S.siteFilter.verdict = el.dataset.vf; render(); return; }
@@ -442,6 +444,9 @@
     if (el.dataset.apply) { readAssumptions(); return; }
     if (el.dataset.reset) { S.assumptions = {}; save('assumptions', {}); rebuild(); render(); return; }
     if (el.dataset.sheet) { toSheet(); return; }
+    if (el.dataset.noteadd) { toggleNote(el.dataset.noteadd, el.dataset.c || null); return; }
+    if (el.dataset.notedel) { S.note = S.note.filter(function (x) { return x.siteId !== el.dataset.notedel; }); save('note', S.note); render(); return; }
+    if (el.dataset.note) { exportNote(); return; }
     if (el.dataset.sitec) { S.siteFilter = Object.assign(S.siteFilter, {contract: el.dataset.sitec, verdict: 'all', town: '', q: ''}); show('sites'); return; }
     if (el.dataset.site) { e.preventDefault(); openSite(el.dataset.site, el.dataset.c); return; }
     if (el.dataset.contract) { if (S.view !== 'contracts') { S.contractFilter = 'all'; S.openContract = el.dataset.contract; show('contracts'); } else { S.openContract = S.openContract === el.dataset.contract ? null : el.dataset.contract; render(); } }
@@ -469,6 +474,55 @@
     statusEl.textContent = 'Re-underwriting…';
     setTimeout(function () { rebuild(); render(); }, 10);
   }
+  // ---------- decision note ----------
+  function inNote(id) { return S.note.some(function (x) { return x.siteId === id; }); }
+  function noteControls(s, c) {
+    const on = inNote(s.site.id);
+    return '<button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '"' + (!on && S.note.length >= 3 ? ' disabled title="A note holds up to 3 properties"' : '') + '>' + (on ? '✓ In note' : '+ Add to note') + '</button>'
+      + '<button type="button" class="btn" data-note="1">Export decision note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button>';
+  }
+  function noteBasket() {
+    if (!S.note.length) return '<p class="small faint" style="margin:-4px 0 12px">Export decision note exports this property. Add up to 3 to put them side by side.</p>';
+    return '<div class="row small" style="margin:-4px 0 12px"><span class="muted">In the note:</span>' + S.note.map(function (x) {
+      const r = siteRow(x.siteId);
+      return '<span class="tag t-stage">' + esc(r ? r.site.address.split(',')[0] : 'removed') + ' <a href="#" data-notedel="' + esc(x.siteId) + '" style="text-decoration:none">✕</a></span>';
+    }).join(' ') + '</div>';
+  }
+  function toggleNote(id, cid) {
+    if (inNote(id)) S.note = S.note.filter(function (x) { return x.siteId !== id; });
+    else if (S.note.length < 3) S.note.push({siteId: id, contractId: cid});
+    save('note', S.note); render();
+  }
+  function cityTown(city) { const t = String(city || ''); return /bristol/i.test(t) ? 'Bristol' : /cheltenham/i.test(t) ? 'Cheltenham' : /manchester/i.test(t) ? 'Manchester' : t; }
+  function noteItem(siteId, contractId) {
+    const row = siteRow(siteId);
+    if (!row || !row.uw.ok) return null;
+    const c = row.contracts.find(function (x) { return x.id === contractId; }) || bestContract(row);
+    const ctx = {gates: S.data.gates, rents: S.data.rents, prices: S.data.prices, assumptions: S.assumptions};
+    const ev = S.evidence[siteId] || {};
+    const u = E.underwrite(row.site, ctx, c ? c.req : null, ev);
+    if (!u.ok) return null;
+    if (u.ceiling === undefined) E.addCeiling(u, ctx, ev);
+    const holders = c ? c.req.holders.filter(function (h) { return (h.cities || []).some(function (city) { const t = cityTown(city); return t === row.site.town || (t === 'Manchester' && row.site.region === 'GM'); }); }) : [];
+    holders.sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); });
+    const m = u.mix;
+    return {site: row.site, uw: u, contract: c, partner: holders[0] || null, targets: E.priceTargets(u, ctx, ev),
+      homes: (m.units > 1 ? m.units + ' homes' : m.shared ? 'HMO, ' + m.units + ' rooms' : m.beds + '-bed ' + (row.site.form === 'unknown' ? 'home' : row.site.form)) + (m.assumed ? ' (assumed)' : '')};
+  }
+  function exportNote() {
+    const picks = S.note.length ? S.note : [{siteId: S.siteId, contractId: S.contractId}];
+    statusEl.textContent = 'Building the decision note…';
+    setTimeout(function () {
+      const items = picks.map(function (x) { return noteItem(x.siteId, x.contractId); }).filter(Boolean);
+      if (!items.length) { setStatus(0); return; }
+      const page = window.EngineNote.html(items, {today: S.R.today, gilt: S.data.gates.anchors.gilt, hurdles: S.data.gates.updated, lha: S.data.rents.lha.period});
+      const url = URL.createObjectURL(new Blob([page], {type: 'text/html'}));
+      const w = window.open(url, '_blank');
+      if (!w) { const a = document.createElement('a'); a.href = url; a.download = 'decision-note.html'; a.click(); }
+      setStatus(0);
+    }, 10);
+  }
+
   function toSheet() {
     const cu = S.currentUw;
     if (!cu || !cu.u.ok) return;

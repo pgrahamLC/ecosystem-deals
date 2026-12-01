@@ -280,6 +280,36 @@
     return u;
   }
 
+  // Highest price at which test(run) holds. Every test here gets easier as price falls.
+  function solvePrice(rent, a, gatesCfg, ev, test, hint) {
+    if (!(rent > 0)) return null;
+    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev); return u.ok && test(u); };
+    let lo = rent * 2, hi = Math.max(rent * 30, (hint || 0) * 2);
+    if (!ok(lo)) return null;
+    if (ok(hi)) return null;
+    while (hi - lo > 500) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return Math.floor(lo / 1000) * 1000;
+  }
+  // The "price that would work" lines for a decision note.
+  function priceTargets(u, ctx, evidence) {
+    if (!u || !u.ok) return null;
+    const a = u.assumptions, cfg = ctx.gates, ev = evidence || {};
+    const t = root.GatesModel.thresholds(cfg);
+    const lines = [];
+    const add = function (label, price) { lines.push({label: label, price: price, vsGuide: price != null && u.price ? price / u.price - 1 : null}); };
+    add(Math.round(t.leveredIrr * 100) + '% levered IRR', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.leveredIrr != null && x.result.leveredIrr >= t.leveredIrr; }, u.price));
+    add(t.multiple.toFixed(2) + 'x equity multiple', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.multiple != null && x.result.multiple >= t.multiple; }, u.price));
+    add((t.yoc * 100).toFixed(1) + '% yield on cost', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.yieldOnCost >= t.yoc; }, u.price));
+    add('All 14 hurdles, none failing', u.ceiling != null ? u.ceiling : bidCeiling(u.rent, a, cfg, ev));
+    const noWorks = bidCeiling(u.rent, Object.assign({}, a, {worksPct: 0}), cfg, ev);
+    return {
+      lines: lines,
+      grossBand: {low: u.rent / 0.12, high: u.rent / 0.10},
+      noWorks: noWorks,
+      median: estPrice(u.site, ctx.prices)
+    };
+  }
+
   function verdictOf(g, termFit) {
     const fails = hardFails(g);
     if (fails.length) return {key: 'fail', label: 'Fails', short: 'FAIL', why: 'Fails gate ' + fails.map(function (f) { return f.n; }).join(', ') + ': ' + fails[0].name + '.'};
@@ -486,6 +516,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
