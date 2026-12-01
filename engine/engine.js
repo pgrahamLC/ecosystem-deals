@@ -38,7 +38,7 @@
     const p = Math.round((u.ceiling / u.price - 1) * 100);
     return '<span class="' + (p >= 0 ? 'good' : 'bad') + '">' + (p >= 0 ? '+' : '') + p + '%</span>';
   }
-  function netYield(u) { const a = u.assumptions; return u.rent * (1 - (a.opexPct + a.lcFeePct) / 100) / u.price; }
+  function netYield(u) { return u.netYield != null ? u.netYield : null; }
   function passes(u) { return u.verdict.key === 'clear' || u.verdict.key === 'pass'; }
   function stageTag(st) { return tag(st.key === 'tender' || st.key === 'open' ? 'clear' : st.key === 'forthcoming' ? 'amber' : 'stage', st.key === 'live' ? 'Live' : st.label); }
   function homesText(s) { const m = s.uw.mix; if (!m) return ''; return (m.shared ? 'HMO' : m.units > 1 ? m.units + ' homes' : m.beds + '-bed ' + (s.site.form === 'unknown' ? 'home' : s.site.form)) + (m.assumed ? '*' : ''); }
@@ -160,7 +160,7 @@
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
     h += noteBar();
-    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Net yield</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
       h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + '</div></td>'
@@ -180,7 +180,7 @@
   function csv() {
     const rows = pool().filter(LISTS[S.list][1]);
     const q = function (v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Net yield', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
+    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Yield on cost', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
       return [s.site.address, s.site.town, homesText(s), Math.round(u.price), u.ceiling, (netYield(u) * 100).toFixed(1) + '%', u.verdict.label, c ? c.req.name : '', p ? p.name : '', s.site.url].map(q).join(',');
     }));
@@ -320,13 +320,18 @@
     const fig = function (l, v, sub) { return '<div class="tile"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
     h += '<div class="tiles">' + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
       + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
-      + fig('Rent to us', money(u.rent), 'a year') + fig('Net yield', pct(netYield(u)), 'at guide') + '</div>';
+      + fig('Rent to us', money(u.rent), 'a year') + fig('Yield on cost', pct(netYield(u)), 'NOI on all-in ' + k(u.allIn)) + '</div>';
     const br = E.bridge(u);
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
     const withPartner = alts.filter(function (a) { return a.partners.length; }).length;
     const a = u.assumptions;
-    h += fold('income', 'Income to cash, year 1', 'Net cash <b>' + money(br.rows[7].value) + '</b> a year · ' + pct(br.cashOnCash) + ' cash on cash',
+    const pu = E.purchase(u);
+    h += fold('purchase', 'Purchase costs', 'All-in <b>' + money(pu.rows[pu.rows.length - 1].value) + '</b> · ' + esc(pu.country) + ' purchase tax ' + money(u.costs.tax.total),
+      pu.rows.map(function (x) { return '<div class="line br-' + (x.kind === 'add' ? 'less' : x.kind === 'start' ? 'sub' : x.kind) + '"><span>' + esc(x.label) + '</span><span>' + money(x.value) + '</span></div>'; }).join('')
+      + '<p class="sub" style="margin-top:8px">' + esc(pu.taxNote) + ' Rates as at ' + esc(nice(pu.taxAsAt)) + '; confirm the current tables before exchange. Not tax advice.</p>');
+    h += fold('income', 'Income to cash, year 1', 'Net cash <b>' + money(br.netCash) + '</b> a year · ' + pct(br.cashOnCash) + ' cash on cash',
       br.rows.map(function (x) { return '<div class="line br-' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + (x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value)) + '</span></div>'; }).join('')
+      + '<div class="line br-note"><span>Operating costs as a share of rent</span><span>' + pct(br.opexRatio) + '</span></div>'
       + '<div class="line br-note"><span>Cash on cash, on ' + money(br.equity) + ' equity</span><span>' + pct(br.cashOnCash) + '</span></div>');
     h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
       tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
@@ -342,7 +347,7 @@
     };
     h += fold('contracts', 'Contracts it could serve', alts.length ? '<b>' + alts.length + '</b> live · ' + withPartner + ' with a partner in this town' : 'None live in this town',
       alts.length ? alts.map(altRow).join('') : '<p class="faint">None live in this town.</p>');
-    h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · ' + a.opexPct + '% costs · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
+    h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · costs ' + pct(br.opexRatio) + ' of rent · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
     h += fold('cash', 'Cash flow', 'Equity ' + k(r.equity) + ' · exit value ' + k(r.exitValue) + ' after ' + a.holdYears + ' years',
       '<div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
         return '<tr><td>' + y.year + '</td><td class="n">' + money(y.rent) + '</td><td class="n">' + money(y.opex) + '</td><td class="n">' + money(y.noi) + '</td><td class="n">' + money(y.interest) + '</td><td class="n">' + money(y.cash) + '</td><td class="n">' + money(y.sale) + '</td></tr>';
@@ -354,10 +359,20 @@
   function fold(key, title, summary, body) {
     return '<details class="fold" data-fold="' + key + '"' + (S.folds[key] ? ' open' : '') + '><summary><span class="ft">' + esc(title) + '</span><span class="fs">' + summary + '</span></summary><div class="fb">' + body + '</div></details>';
   }
-  const FIELDS = [['ownerSharePct', 'Our share of allowance %'], ['opexPct', 'Owner costs %'], ['lcFeePct', 'LC fee %'], ['costsPct', 'Purchase costs %'], ['worksPct', 'Works %'], ['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)']];
+  // House-view assumptions, grouped. Each is editable and applies to every property.
+  const FIELD_GROUPS = [
+    ['Rent', [['ownerSharePct', 'Our share of allowance %']]],
+    ['Acquisition', [['legalPct', 'Legal and DD % of price'], ['legalMin', 'Legal minimum £'], ['surveyPerHome', 'Survey £ per home'], ['auctionFee', 'Auction buyer fee £'], ['lcAcqFeePct', 'LC acquisition fee %']]],
+    ['Works', [['refurbFlat', 'Refurb £ per flat'], ['refurbHouse', 'Refurb £ per house'], ['refurbHmo', 'Refurb £ per HMO'], ['epcPerHome', 'EPC allowance £ per home'], ['contingencyPct', 'Contingency %']]],
+    ['Operating costs, a year', [['voidPct', 'Voids and bad debt %'], ['lcFeePct', 'LC asset fee %'], ['repairsPerHome', 'Repairs £ per home'], ['insurancePerHome', 'Insurance £ per home'], ['compliancePerHome', 'Compliance £ per home'], ['hmoCompliance', 'HMO extra £'], ['serviceChargePerFlat', 'Service charge £ per flat'], ['lifecyclePerHome', 'Lifecycle £ per home'], ['adminPerHome', 'SPV admin £ per home']]],
+    ['Debt and exit', [['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)'], ['saleCostsPct', 'Sale costs %']]]
+  ];
   function assumptionsForm(a) {
-    return '<div class="assume">' + FIELDS.map(function (f) { return '<label>' + esc(f[1]) + '<input type="number" step="any" data-as="' + f[0] + '" value="' + esc(+(+a[f[0]]).toFixed(3)) + '"></label>'; }).join('')
-      + '</div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-apply="1">Apply to all</button><button type="button" class="btn sec" data-reset="1">Reset</button></div>';
+    return FIELD_GROUPS.map(function (g) {
+      return '<p class="sub" style="margin:12px 0 4px"><b>' + esc(g[0]) + '</b></p><div class="assume">' + g[1].map(function (f) { return '<label>' + esc(f[1]) + '<input type="number" step="any" data-as="' + f[0] + '" value="' + esc(+(+a[f[0]]).toFixed(3)) + '"></label>'; }).join('') + '</div>';
+    }).join('')
+      + '<p class="sub" style="margin-top:8px">House-view defaults to confirm against your own models. Purchase tax is worked out from the country: SDLT in England, LBTT and the 8% Additional Dwelling Supplement in Scotland.</p>'
+      + '<div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-apply="1">Apply to all</button><button type="button" class="btn sec" data-reset="1">Reset</button></div>';
   }
 
   // ---------- note ----------
