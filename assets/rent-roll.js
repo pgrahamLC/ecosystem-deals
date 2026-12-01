@@ -672,8 +672,8 @@
     UW.state.rows = [{ tenure: 'Rent', units: homes, beds: '', omv: UW.state.rows && UW.state.rows[0] ? (+UW.state.rows[0].omv || 0) : 0, annualRent: homes ? revenue / homes : 0 }];
     const unknownNote = s.unknownHomes ? ' ' + s.unknownHomes + ' home' + (s.unknownHomes === 1 ? ' has' : 's have') + ' rent not stated and ' + (s.unknownHomes === 1 ? 'is' : 'are') + ' excluded from the total, not entered as £0.' : '';
     UW.state.prefill_note = (useEstimate
-      ? 'Rental revenue starts from the uploaded schedule, with vacant homes at the average passing rent. That fill-in is an estimate, not an ONS figure.'
-      : 'Rental revenue follows the uploaded tenancy schedule. Vacant homes stay at £0. Service charge is not included. Not an ONS or LHA figure.') + unknownNote + ' Where the sheet states a step, a rent-free period or an index review, that term changes the rent year by year. The single growth percentage is not applied on top.';
+      ? 'Rental revenue starts from the uploaded schedule, with vacant homes at the average passing rent. That fill-in is an estimate, not an open-market figure.'
+      : 'Rental revenue follows the uploaded tenancy schedule. Vacant homes stay at £0. Service charge is not included. Not an open-market or LHA figure.') + unknownNote + ' Where the sheet states a step, a rent-free period or an index review, that term changes the rent year by year. The single growth percentage is not applied on top.';
     UW.state.leaseDriven = true;
     UW.rentRoll = { file: roll.file, summary: s, lines: roll.lines, period: roll.period, useEstimate: !!useEstimate, indexPct: UW.rentRoll && UW.rentRoll.indexPct != null ? UW.rentRoll.indexPct : null };
     installLeaseHook();
@@ -764,7 +764,7 @@
     const s = roll.summary;
     const pc = (typeof UW !== 'undefined' && UW.state && UW.state.pc) || '';
     const model = (typeof UW !== 'undefined' && UW.result && !(UW.result.errors && UW.result.errors.length)) ? UW.result : null;
-    host.innerHTML = '<div class="card"><h3>Pricing bridge from the uploaded schedule</h3><p class="foot">File: ' + esc(roll.file) + '. Figures below the schedule line are estimates. Nothing here is an ONS average.</p>' +
+    host.innerHTML = '<div class="card"><h3>Pricing bridge from the uploaded schedule</h3><p class="foot">File: ' + esc(roll.file) + '. Figures below the schedule line are estimates. Nothing here is an open-market average.</p>' +
       '<p><span class="lc-k">Fact</span> <b>Passing rent</b> ' + money(s.passingPa) + ' a year from ' + s.letHomes + ' let home' + (s.letHomes === 1 ? '' : 's') + '. ' + s.voidHomes + ' vacant. Occupancy ' + (s.occupancy == null ? 'Unknown' : Math.round(s.occupancy * 100) + '%') + '.' + (s.unknownHomes ? ' ' + s.unknownHomes + ' home' + (s.unknownHomes === 1 ? ' has' : 's have') + ' rent not stated and ' + (s.unknownHomes === 1 ? 'is' : 'are') + ' not counted as a let at £0.' : '') + '</p>' +
       '<p><span class="lc-k">Fact</span> Service charge ' + money(s.servicePa) + ' a year and other income ' + money(s.otherPa) + ' a year are <b>not</b> in the rent the model is using.</p>' +
       '<p><span class="lc-k">' + (s.ervStabilisedPa == null ? 'Estimate' : 'Fact') + '</span> <b>Stabilised rent</b> ' + (roll.useEstimate ? money(s.estimatedStabilisedPa) + ' a year, by putting the average passing rent on vacant homes. This is an estimate, not a new letting.' : (s.ervStabilisedPa == null ? 'Unknown. The sheet has no ERV for every vacant home, and the estimate is not switched on.' : money(s.ervStabilisedPa) + ' a year, using ERV on the sheet for vacant homes and passing rent for let homes.')) + '</p>' +
@@ -949,13 +949,13 @@
     const data = api && api.current && api.current();
     if (!host) return;
     if (!api || !data || !data.omr) {
-      host.textContent = 'The schedule rent is the deal rent. An ONS average is only a benchmark and is not written into the schedule.';
+      host.textContent = 'The schedule rent is the deal rent. An open-market average is only a benchmark and is not written into the schedule.';
       return;
     }
     const state = (typeof UW !== 'undefined' && UW.state) || {};
     const area = api.areaOf(state);
     if (!area) {
-      host.textContent = 'Choose the area on the deal to see the September 2026 ONS benchmark. It is not written into the schedule.';
+      host.textContent = 'Choose the area on the deal to see the September 2026 open-market benchmark. It is not written into the schedule.';
       return;
     }
     if (area === 'Cheshire') {
@@ -966,7 +966,7 @@
     const row = data.omr.areas && data.omr.areas[area];
     const rent = row && row.monthly && beds !== '4' && beds !== 'shared' ? row.monthly[beds] : null;
     host.textContent = rent > 0
-      ? 'ONS ' + area + ' ' + beds + '-bed average is £' + Math.round(rent).toLocaleString('en-GB') + ' a month (' + (data.omr.month || 'Sep 2026') + '). That figure is a benchmark. The schedule, or the rent you type, stays the deal rent.'
+      ? 'Open market ' + area + ' ' + beds + '-bed average is £' + Math.round(rent).toLocaleString('en-GB') + ' a month (' + (data.omr.month || 'Sep 2026') + '). That figure is a benchmark. The schedule, or the rent you type, stays the deal rent.'
       : area + ' is in the September 2026 series. No average is written into this schedule.';
   }
 

@@ -2,22 +2,23 @@
 (function () {
   'use strict';
 
+  // Executives start on Board and the Contract Engine. Find and Go / No-Go are analyst tools, under More.
   const PRIMARY = [
     ['board', 'Board'],
-    ['assets', 'Find'],
     ['distress', 'Leads'],
     ['deal', 'Deal'],
-    ['entry', 'Go / No-Go'],
     ['comps', 'Comps']
   ];
   const MORE = [
+    ['assets', 'Find'],
+    ['entry', 'Go / No-Go'],
     ['map', 'Map'],
     ['valuation', 'Local OMV / LHA'],
     ['accom', 'Demand']
   ];
-  /* Pipeline, Shortlist, Overview and Rents and ONS are out of the menu. The views still exist.
+  /* Pipeline, Shortlist, Overview and Rents vs allowance are out of the menu. The views still exist.
      To bring one back, add its pair to MORE: ['pipeline', 'Pipeline'], ['shortlist', 'Shortlist'],
-     ['overview', 'Overview'], ['rentgap', 'Rents and ONS']. */
+     ['overview', 'Overview'], ['rentgap', 'Rents vs allowance']. */
   const COPY = {
     assets: ['Find', 'Where to look', 'Manchester, Liverpool, Cheshire, Birmingham, Cheltenham, Bristol and Edinburgh. Open an area, then a lead, then a deal.'],
     distress: ['Leads', 'Who has to sell', 'A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale.'],
@@ -76,6 +77,7 @@
     bar.innerHTML = PRIMARY.map(function (pair) {
       return '<button class="mainb" type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>';
     }).join('') +
+      '<a class="mainb" href="engine/" target="_blank" rel="noopener" style="text-decoration:none">Contract Engine ↗</a>' +
       '<div class="lc-more"><button class="mainb" type="button" id="lc_more_btn" aria-expanded="false">More</button>' +
       '<div class="lc-more-menu" hidden>' +
       MORE.map(function (pair) {
@@ -323,6 +325,8 @@
       return;
     }
     document.body.classList.remove('ios-deal');
+    // Leads has its own header with the band counts; a second title here would repeat it.
+    if (mode === 'distress') { screenHost().hidden = true; markNav(mode); return; }
     const copy = COPY[mode] || ['More', 'More', 'The rest of the book. Nothing here is a recommendation.'];
     const stats = mode === 'distress' || mode === 'sales' ? leadCounts() : [];
     const host = screenHost();
@@ -364,7 +368,12 @@
 
   function foldStatic() {
     const aside = document.querySelector('aside.card');
-    if (aside) fold(aside, 'Caveats');
+    if (aside) {
+      fold(aside, 'Caveats');
+      // Caveats sit at the foot of the page, not above the content.
+      const box = aside.closest('details.lc-fold');
+      if (box && box.parentNode && box.parentNode.lastElementChild !== box) box.parentNode.appendChild(box);
+    }
     const legend = document.querySelector('.legend');
     if (legend) fold(legend, 'Method');
     const demand = document.getElementById('f_demand');
@@ -388,17 +397,15 @@
   }
 
   function foldLeads() {
-    const grid = document.getElementById('dm_map');
-    if (grid && !grid.closest('details.lc-fold')) {
-      fold(grid, 'Full map');
-      const details = grid.closest('details.lc-fold');
-      if (details && !details.dataset.map) {
-        details.dataset.map = '1';
-        details.addEventListener('toggle', function () {
-          if (details.open && window.DM && DM.map && DM.map.invalidateSize) DM.map.invalidateSize();
-        });
-      }
+    // The map stays on screen. Leaflet must be told when its box changes size, or it draws for the wrong size and vanishes on zoom.
+    const map = document.getElementById('dm_map');
+    if (map && !map.dataset.sized && window.ResizeObserver) {
+      map.dataset.sized = '1';
+      new ResizeObserver(function () { if (window.DM && DM.map && DM.map.invalidateSize) DM.map.invalidateSize(); }).observe(map);
     }
+    // The explanations go under the map, so the map is on the first screen.
+    const tail = document.getElementById('dm_buy');
+    if (tail) document.querySelectorAll('#distress_view details.dm-key').forEach(function (d) { if (!d.dataset.moved) { d.dataset.moved = '1'; tail.parentNode.insertBefore(d, tail.nextSibling); } });
     const intro = document.querySelector('#distress_view .ctl .foot');
     if (intro && intro.parentElement) clipLong(intro.parentElement);
   }

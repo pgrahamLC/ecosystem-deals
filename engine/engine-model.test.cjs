@@ -1,0 +1,117 @@
+// node --test engine/engine-model.test.cjs
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+globalThis.window = globalThis;
+['assets/quick-model.js', 'assets/gates-model.js', 'assets/rent-gap.js', 'plan2/match-model.js', 'engine/engine-model.js'].forEach((f) => require(path.join(ROOT, f)));
+const E = globalThis.EngineModel;
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const gates = read('data/market-entry/gates.json');
+const rents = read('data/rent-scenarios.json');
+const prices = read('prices.json');
+const ctx = {gates, rents, prices, assumptions: {}};
+const flat = (over) => Object.assign({id: 't', channel: 'auction', live: true, address: '2 bed flat, Liverpool L4 3RT', postcode: 'L4 3RT', city: 'Liverpool', town: 'Liverpool', region: 'NW', guide: 40000, guideBasis: 'guide', form: 'flat', beds: 2}, over || {});
+
+test('stages read the status text, with tender deadlines', () => {
+  assert.deepEqual(E.stageOf({status_n: 'Forthcoming', status: 'Tender open. Tender notice 18 Nov 2026; deadline 16 Dec 2026'}).deadline, '2026-12-16');
+  assert.equal(E.stageOf({status_n: 'Forthcoming', status: 'Tender open. deadline 5 Jan 2027'}).key, 'tender');
+  assert.equal(E.stageOf({status_n: 'Forthcoming', status: 'Forthcoming. PME notice'}).bucket, 'upcoming');
+  assert.equal(E.stageOf({status_n: 'Open to join', status: 'Live'}).key, 'open');
+  assert.equal(E.stageOf({status_n: 'Closed', status: 'Ended 30 Jun 2026'}).bucket, 'other');
+});
+
+test('a guide in the text is used only when it is one figure', () => {
+  assert.deepEqual(E.guideFrom({guide_price_text: '£70,000+'}), {price: 70000, basis: 'guide text'});
+  assert.deepEqual(E.guideFrom({guide_price_text: 'Guide Price* : £85,000'}), {price: 85000, basis: 'guide text'});
+  assert.equal(E.guideFrom({guide_price_text: '£45,000-£55,000'}), null);
+  assert.equal(E.guideFrom({guide_price_text: '£750'}), null);
+  assert.equal(E.guideFrom({guide_price: 90000, guide_price_text: '£1'}).price, 90000);
+});
+
+test('rent is the allowance for the bed count times our share', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  assert.equal(u.ok, true);
+  assert.equal(u.contractIncome, rents.lha.areas.Liverpool.monthly['2'] * 12);
+  assert.equal(u.rent, u.contractIncome * 0.8);
+  assert.equal(u.confidence, 'A');
+  assert.equal(u.run.gates.gates[12].status, 'pass', 'gate 13 operator cover 1.25x at an 80% share');
+});
+
+test('a share above 80% fails operator cover', () => {
+  const u = E.underwrite(flat(), Object.assign({}, ctx, {assumptions: {ownerSharePct: 85}}), null, {});
+  assert.equal(u.run.gates.gates[12].status, 'fail');
+  assert.equal(u.verdict.key, 'fail');
+});
+
+test('the verdict follows the gates: clears means nothing fails', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  const fails = u.run.gates.gates.filter((g) => g.status === 'fail').length;
+  assert.equal(u.verdict.key === 'fail', fails > 0);
+});
+
+test('at the bid ceiling nothing fails; well above it something does', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  assert.ok(u.ceiling > 0);
+  const at = E.underwrite(flat({guide: u.ceiling}), Object.assign({}, ctx, {skipCeiling: true}), null, {});
+  assert.notEqual(at.verdict.key, 'fail');
+  const above = E.underwrite(flat({guide: u.ceiling + 2000}), Object.assign({}, ctx, {skipCeiling: true}), null, {});
+  assert.equal(above.verdict.key, 'fail');
+});
+
+test('a contract term under seven years fails on gate 14', () => {
+  const u = E.underwrite(flat({guide: 30000}), ctx, {termYears: 3, annualRent: null}, {});
+  assert.equal(u.termFit, false);
+  assert.equal(u.verdict.key, 'fail');
+});
+
+test('a Greater Manchester borough uses its own allowance area', () => {
+  const u = E.underwrite(flat({address: 'Flat, Bolton BL1 1AT', postcode: 'BL1 1AT', city: 'Manchester', town: 'Bolton', region: 'GM'}), ctx, null, {});
+  assert.equal(u.lha.proxy, false);
+  assert.equal(u.lha.brma, 'Bolton and Bury');
+  assert.equal(u.contractIncome, rents.lha.areas.Bolton.monthly['2'] * 12);
+});
+
+test('a council split across allowance areas is cut and marked', () => {
+  const u = E.underwrite(flat({address: 'Flat, Sale M33 5FH', postcode: 'M33 5FH', city: 'Manchester', town: 'Trafford', region: 'GM'}), ctx, null, {});
+  assert.equal(u.lha.proxy, true);
+  assert.equal(u.contractIncome, rents.lha.areas.Manchester.monthly['2'] * 0.9 * 12);
+  assert.notEqual(u.confidence, 'A');
+});
+
+test('no price and no sold-price district means not underwritten', () => {
+  const u = E.underwrite(flat({guide: null, guideBasis: '', postcode: 'ZZ1 1ZZ'}), ctx, null, {});
+  assert.equal(u.ok, false);
+  assert.equal(u.verdict.key, 'none');
+});
+
+test('the full build on repo data is consistent', () => {
+  const data = {frameworks: read('frameworks.json'), partners: read('partners.json'), presence: read('presence.json'), offers: read('provider_offers.json'),
+    lots: read('data/auctions/lots.json'), blocks: read('blocks_for_sale.json'), gates, rents, prices};
+  const R = E.build(data, {today: '2026-12-01', skipCeiling: true});
+  const n = R.funnel.map((f) => f.n);
+  assert.ok(n[0] >= n[1] && n[2] >= n[3] && n[3] >= n[4] && n[4] >= n[5], 'funnel narrows');
+  assert.ok(n[0] > 0 && n[2] > 0);
+  R.sites.forEach((s) => {
+    if (s.uw.verdict.key === 'clear') assert.equal(s.uw.run.gates.gates.filter((g) => g.status === 'fail').length, 0);
+  });
+  const ids = new Set(R.sites.map((s) => s.site.id));
+  assert.equal(ids.size, R.sites.length, 'one row per lot, even when lots share a page URL');
+  R.contracts.forEach((c) => assert.ok(c.priority.total >= 0 && c.priority.total <= 100));
+});
+
+test('lots outside the city region are not placed in it', () => {
+  const rows = E.lotSupply([{title: '27 Bacup Road, Todmorden, OL14 7PN', address: '27 Bacup Road, Todmorden, OL14 7PN', postcode: 'OL14 7PN', town: 'Manchester', city: 'Manchester', status: 'upcoming'}], null);
+  assert.equal(rows[0].town, 'Todmorden');
+  assert.equal(rows[0].region, '');
+});
+
+test('S106 stock is never offered', () => {
+  assert.equal(E.isS106({title: 'Flat 4, S106 affordable unit'}), true);
+  assert.equal(E.isS106({title: 'Shared ownership 2 bed'}), true);
+  assert.equal(E.isS106({title: '2 bed flat'}), false);
+  const rows = E.lotSupply([{title: '1 Shared Ownership Close? no: Shared ownership flat, 50% share', postcode: 'M1 1AA', status: 'upcoming'}, {title: '3 High St, M1 1AA', postcode: 'M1 1AA', status: 'upcoming'}], null);
+  assert.equal(rows.length, 1);
+});

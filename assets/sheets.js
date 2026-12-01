@@ -9,7 +9,7 @@
     distress: ['Leads', 'Who has to sell'],
     deal: ['Deal', 'The decision'],
     comps: ['Comps', 'Sold prices'],
-    rentgap: ['Rents and ONS', 'Allowance against market rent'],
+    rentgap: ['Rents vs allowance', 'Allowance against market rent'],
     map: ['Map', 'One town at a time'],
     valuation: ['Local OMV / LHA', 'Sold evidence'],
     accom: ['Demand', 'Published figures'],
@@ -79,7 +79,7 @@
       const counted = series.filter((row) => row.count != null);
       const total = counted.reduce((sum, row) => sum + row.count, 0);
       const top = counted.slice().sort((a, b) => b.count - a.count)[0];
-      return head(title, [['Areas', String(cities.length || 'Not yet recorded')], ['A/B/C leads', counted.length ? String(total) : 'Not yet recorded'], ['With a price', String(cities.filter((city) => /£/.test(city.textContent)).length)]], 'A/B/C leads by area', series, [
+      return head(title, [['Areas', String(cities.length || 'Loading…')], ['A/B/C leads', counted.length ? String(total) : 'Loading…'], ['With a price', String(cities.filter((city) => /£/.test(city.textContent)).length)]], 'A/B/C leads by area', series, [
         counted.length ? total + ' A/B/C lead' + (total === 1 ? '' : 's') + ' across ' + counted.length + ' area' + (counted.length === 1 ? '' : 's') + (top && top.count ? '. ' + top.label + ' has the most, ' + top.count + '.' : '.') : 'Lead counts are still loading.',
         'Open an area to see who has to sell there.',
         'A price is shown only where a floor area or a 2025 sale median is on file.',
@@ -87,13 +87,8 @@
       ]);
     }
     if (name === 'distress') {
-      const rows = [...root.querySelectorAll('.dm-row')];
-      const series = counts(rows, (row) => ((row.querySelector('.dm-tag, .lvl') || {}).textContent || 'Not stated').trim().slice(0, 24));
-      return head(title, [['Sites', String(rows.length || 'Not yet recorded')], ['Bands', String(series.length)]], 'Sites by band', series, [
-        rows.length ? rows.length + ' sites are on the list.' : 'The lead list is still loading.',
-        'A is a live insolvency. B is a lender or receiver sale. C is a watchlist.',
-        'A blank band is not proof the owner is healthy.'
-      ]);
+      // The counts row below is the view's own (every site, not just the rows drawn), so the header is the title and one line.
+      return top(title) + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 stock is excluded. Click a count to show or hide that band on the map.</p>';
     }
     if (name === 'deal') {
       let saved = [];
@@ -122,7 +117,7 @@
       const series = counts(cards, (card) => ((card.querySelector('.lc-kicker') || {}).textContent || '').split('·').pop().trim() || 'Not stated');
       return head(title, [['Comparisons', String(cards.length || 'Not yet recorded')]], 'Gaps by area', series, [
         'Open-market rent minus the Local Housing Allowance, both monthly.',
-        'September 2026 ONS rents and 2026/27 allowances.',
+        'September 2026 open-market rents and 2026/27 allowances.',
         'A missing comparison is not yet recorded. It is not zero.'
       ]);
     }
@@ -191,7 +186,7 @@
       items.forEach((item) => { item.style.display = !on || item.textContent.toLowerCase().includes(label.toLowerCase()) ? '' : 'none'; });
     });
   }
-  const FOLD = new Set(['auctions', 'assets', 'distress', 'deal', 'rentgap']);
+  const FOLD = new Set(['auctions', 'assets', 'deal', 'rentgap']);
   function apply(root, html, fold) {
     if (!root || !html) return;
     let headEl = root.querySelector(':scope > .sheet-head');

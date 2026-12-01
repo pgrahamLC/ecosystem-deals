@@ -1,0 +1,375 @@
+/* Contract Engine UI: Buy list, Contracts, Property. Figures come from EngineModel. */
+(function () {
+  'use strict';
+  const E = window.EngineModel;
+  const PARTNERS_SITE = 'https://pgraham974.github.io/ecosystem-partners/';
+  const app = document.getElementById('app');
+  const statusEl = document.getElementById('status');
+  const S = {view: 'buy', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}};
+
+  function load(key, fallback) { try { const v = localStorage.getItem('lc-engine-' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
+  function save(key, value) { try { localStorage.setItem('lc-engine-' + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ } }
+  S.assumptions = load('assumptions', {});
+  S.evidence = load('evidence', {});
+  S.note = load('note', []);
+  S.folds = load('folds', {});
+  S.shut = load('shut', {closed: true});
+
+  // ---------- format ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function money(v) { return v == null || !isFinite(v) ? '—' : '£' + Math.round(v).toLocaleString('en-GB'); }
+  function k(v) { if (v == null || !isFinite(v)) return '—'; if (v >= 1e9) return '£' + (v / 1e9).toFixed(1) + 'bn'; if (v >= 1e6) return '£' + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'm'; if (v >= 1e3) return '£' + (Math.round(v / 100) / 10).toString().replace(/\.0$/, '') + 'k'; return '£' + Math.round(v); }
+  function pct(v) { return v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%'; }
+  function tag(kind, text) { return '<span class="tag t-' + kind + '">' + esc(text) + '</span>'; }
+  function short(name) { return String(name || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); }
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function day(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : iso; }
+  function plain(text, n) { const t = String(text || '').trim(); if (!t || /^unknown$/i.test(t)) return 'Unknown'; if (/^not published/i.test(t)) return 'Not published'; return cut(t, n); }
+  function basisLabel(b) { return {guide: 'guide', 'guide text': 'guide', asking: 'asking price', estimate: 'estimated from sold prices'}[b] || b; }
+  function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function vsGuide(u) {
+    if (u.ceiling === undefined) return '<span class="faint">…</span>';
+    if (u.ceiling == null) return '<span class="bad">none</span>';
+    const p = Math.round((u.ceiling / u.price - 1) * 100);
+    return '<span class="' + (p >= 0 ? 'good' : 'bad') + '">' + (p >= 0 ? '+' : '') + p + '%</span>';
+  }
+  function netYield(u) { const a = u.assumptions; return u.rent * (1 - (a.opexPct + a.lcFeePct) / 100) / u.price; }
+  function passes(u) { return u.verdict.key === 'clear' || u.verdict.key === 'pass'; }
+  function stageTag(st) { return tag(st.key === 'tender' || st.key === 'open' ? 'clear' : st.key === 'forthcoming' ? 'amber' : 'stage', st.key === 'live' ? 'Live' : st.label); }
+  function homesText(s) { const m = s.uw.mix; if (!m) return ''; return (m.shared ? 'HMO' : m.units > 1 ? m.units + ' homes' : m.beds + '-bed ' + (s.site.form === 'unknown' ? 'home' : s.site.form)) + (m.assumed ? '*' : ''); }
+
+  // ---------- load ----------
+  function getJson(url) { return fetch(url, {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); }); }
+  function newer(liveUrl, localUrl, key) {
+    return Promise.allSettled([getJson(liveUrl), getJson(localUrl)]).then(function (res) {
+      const live = res[0].status === 'fulfilled' ? res[0].value : null;
+      const local = res[1].status === 'fulfilled' ? res[1].value : null;
+      const pick = live && (!local || String(live.updated || '') >= String(local.updated || '')) ? live : local;
+      S.sources[key] = (pick && pick.updated) || '';
+      return pick;
+    });
+  }
+  function start() {
+    Promise.all([
+      newer(PARTNERS_SITE + 'frameworks.json', '../frameworks.json', 'frameworks'),
+      newer(PARTNERS_SITE + 'partners.json', '../partners.json', 'partners'),
+      getJson('../presence.json').catch(function () { return null; }),
+      getJson('../provider_offers.json').catch(function () { return []; }),
+      getJson('../data/auctions/lots.json'),
+      getJson('../blocks_for_sale.json').catch(function () { return {listings: []}; }),
+      getJson('../data/market-entry/gates.json'),
+      getJson('../data/rent-scenarios.json'),
+      getJson('../prices.json').catch(function () { return null; })
+    ]).then(function (v) {
+      S.data = {frameworks: v[0], partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8]};
+      rebuild();
+      show((location.hash.replace('#', '') || 'buy').split('/')[0]);
+    }).catch(function (err) {
+      app.innerHTML = '<div class="card">Could not load the data: ' + esc(err.message) + '</div>';
+      statusEl.textContent = 'Load failed';
+    });
+  }
+  let timer = null;
+  function rebuild() {
+    S.R = E.build(S.data, {skipCeiling: true, assumptions: S.assumptions,
+      isCurrent: window.lcCurrentLot ? function (lot) { return window.lcCurrentLot.currentLot(lot); } : null,
+      evidenceFor: function (id) { return S.evidence[id] || {}; }});
+    // Max bids are slow to search, so work through them in small batches.
+    const seen = new Set(), queue = [];
+    const push = function (u, id) { if (u.ok && !seen.has(u)) { seen.add(u); queue.push([u, id]); } };
+    S.R.sites.forEach(function (s) { push(s.uw, s.site.id); });
+    S.R.contracts.forEach(function (c) { c.matches.forEach(function (m) { push(m.uw, m.site.id); }); });
+    queue.sort(function (a, b) { return (passes(b[0]) ? 1 : 0) - (passes(a[0]) ? 1 : 0); });
+    S.ceil = {done: 0, total: queue.length};
+    if (timer) clearTimeout(timer);
+    const ctx = {gates: S.data.gates};
+    const step = function () {
+      const until = performance.now() + 30;
+      while (queue.length && performance.now() < until) { const q = queue.shift(); E.addCeiling(q[0], ctx, S.evidence[q[1]] || {}); S.ceil.done++; }
+      setStatus();
+      if (queue.length) timer = setTimeout(step, 0); else render();
+    };
+    setStatus();
+    timer = setTimeout(step, 0);
+  }
+  function setStatus() {
+    const busy = S.ceil.done < S.ceil.total ? ' · working out max bids ' + Math.round(S.ceil.done / S.ceil.total * 100) + '%' : '';
+    statusEl.textContent = 'Lots ' + (S.data.lots.updated_at || '').slice(0, 10) + ' · contracts ' + S.sources.frameworks + busy;
+  }
+
+  // ---------- navigation ----------
+  document.getElementById('tabs').addEventListener('click', function (e) { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); });
+  function show(view) {
+    if (!S.R) return;
+    S.view = ['buy', 'contracts', 'property'].indexOf(view) >= 0 ? view : 'buy';
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
+    if (location.hash !== '#' + S.view) history.replaceState(null, '', '#' + S.view);
+    render();
+    window.scrollTo(0, 0);
+  }
+  function render() { if (S.R) app.innerHTML = {buy: buy, contracts: contracts, property: property}[S.view](); }
+  function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
+  // Best contract: a partner with homes placed in this town first, then any partner in town, then the higher-priority contract.
+  const bestCache = new WeakMap();
+  function bestContract(s) {
+    if (bestCache.has(s)) return bestCache.get(s);
+    const score = function (c) { const p = partnerFor(s, c); return (p && p.calledOff ? 2000 : p ? 1000 : 0) + c.priority.total; };
+    const best = s.contracts.slice().sort(function (a, b) { return score(b) - score(a); })[0] || null;
+    bestCache.set(s, best);
+    return best;
+  }
+  // A guide far below the area median, or a max bid over twice the guide, needs a tenure check before it is trusted.
+  function suspect(u) { return !!u.priceFlag || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  function live() { return S.R.contracts.filter(function (c) { return c.stage.bucket !== 'other'; }); }
+  function cityTown(city) { return /bristol/i.test(city) ? 'Bristol' : /cheltenham/i.test(city) ? 'Cheltenham' : /manchester/i.test(city) ? 'Manchester' : city; }
+  function partnerFor(s, c) {
+    if (!c) return null;
+    const hs = c.req.holders.filter(function (h) { return (h.cities || []).some(function (city) { const t = cityTown(city); return t === s.site.town || (t === 'Manchester' && s.site.region === 'GM'); }); });
+    return hs.sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); })[0] || null;
+  }
+
+  // ---------- Buy list ----------
+  const LISTS = {
+    pass: ['Pass', function (s) { return passes(s.uw) && !suspect(s.uw); }],
+    lower: ['Pass at a lower bid', function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; }],
+    check: ['Check first', function (s) { return passes(s.uw) && suspect(s.uw); }],
+    all: ['All', function () { return true; }]
+  };
+  function pool() { return S.R.sites.filter(function (s) { return s.uw.ok && s.contracts.length; }); }
+  function buy() {
+    const all = pool();
+    const counts = {};
+    Object.keys(LISTS).forEach(function (key) { counts[key] = all.filter(LISTS[key][1]).length; });
+    const q = S.q.toLowerCase();
+    const rows = all.filter(LISTS[S.list][1]).filter(function (s) {
+      return (!S.town || s.site.town === S.town) && (!q || (s.site.address + ' ' + s.site.town).toLowerCase().indexOf(q) >= 0);
+    }).sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); });
+    const towns = Array.from(new Set(all.map(function (s) { return s.site.town; }).filter(Boolean))).sort();
+    const lv = live();
+    const soon = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; }).length;
+    const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
+    let h = '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
+    h += '<div class="ctl">' + Object.keys(LISTS).map(function (key) { return '<button type="button" class="chip' + (S.list === key ? ' on' : '') + '" data-list="' + key + '">' + LISTS[key][0] + ' <b>' + counts[key] + '</b></button>'; }).join('')
+      + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
+      + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
+    h += noteBar();
+    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Net yield</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
+    rows.slice(0, 200).forEach(function (s) {
+      const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
+      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + '</div></td>'
+        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td>'
+        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '—') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
+        + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
+    });
+    if (!rows.length) h += '<tr><td colspan="8" class="faint">Nothing here.</td></tr>';
+    h += '</tbody></table></div>';
+    h += '<details class="how"><summary>How it works</summary><ul>'
+      + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings in the towns each contract covers.</li>'
+      + '<li>Rent to us is ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance for the bed count. Contracts do not publish the rent paid to owners.</li>'
+      + '<li>Every property runs through the Deals model and the 14 hurdles. Max bid is the highest price at which no hurdle fails.</li>'
+      + '<li>✓ after a partner: they already have homes placed on that contract. * after homes: bed count assumed.</li></ul></details>';
+    return h;
+  }
+  function csv() {
+    const rows = pool().filter(LISTS[S.list][1]);
+    const q = function (v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Net yield', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
+      const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
+      return [s.site.address, s.site.town, homesText(s), Math.round(u.price), u.ceiling, (netYield(u) * 100).toFixed(1) + '%', u.verdict.label, c ? c.req.name : '', p ? p.name : '', s.site.url].map(q).join(',');
+    }));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'}));
+    a.download = 'buy-list-' + S.R.today + '.csv';
+    a.click();
+  }
+
+  // ---------- Contracts ----------
+  function contracts() {
+    const all = S.R.contracts;
+    const ORDER = ['evidenced', 'active', 'upcoming', 'closed'];
+    const NOTE = {evidenced: 'Live, confirmed by an official notice or a partner with homes placed', active: 'Live, not yet confirmed', upcoming: 'Notices and market engagement, not yet open', closed: 'Ended, or no procurement found'};
+    if (ORDER.indexOf(S.cf) < 0 && S.cf !== 'all') S.cf = 'all';
+    const sortIn = function (a, b) { return (b.evidence.evidenced ? 1 : 0) - (a.evidence.evidenced ? 1 : 0) || a.stage.order - b.stage.order || (+b.fw.value_gbp || 0) - (+a.fw.value_gbp || 0); };
+    const n = function (g) { return all.filter(function (c) { return c.group === g; }).length; };
+    const chip = function (key, l, cnt) { return '<button type="button" class="chip' + (S.cf === key ? ' on' : '') + '" data-cf="' + key + '">' + l + ' <b>' + cnt + '</b></button>'; };
+    let h = '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
+    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage</th><th>Evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    const list = [];
+    ORDER.forEach(function (g) {
+      if (S.cf !== 'all' && S.cf !== g) return;
+      const rows = all.filter(function (c) { return c.group === g; }).sort(sortIn);
+      list.push({head: g, count: rows.length});
+      if (S.cf === 'all' && S.shut[g]) return;
+      rows.forEach(function (c) { list.push(c); });
+    });
+    list.forEach(function (c) {
+      if (c.head) { const shut = S.cf === 'all' && S.shut[c.head]; h += '<tr class="grp click" data-grp="' + c.head + '"><td colspan="8"><span class="caret">' + (shut ? '▸' : '▾') + '</span> <b>' + esc(E.GROUPS[c.head]) + '</b> <span class="sub">' + c.count + ' · ' + esc(NOTE[c.head]) + '</span></td></tr>'; return; }
+      const lt = c.fw.lease_terms || {};
+      const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
+      const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
+      const good = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).length;
+      h += '<tr class="click" data-contract="' + esc(c.id) + '"><td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
+        + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '</td>'
+        + '<td class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
+        + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
+        + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
+      if (S.open === c.id) {
+        const top = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).slice(0, 5);
+        const ps = c.req.holders.slice().sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); }).slice(0, 8);
+        h += '<tr class="open"><td colspan="8"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
+          return '<div class="line click" data-site="' + esc(m.site.id) + '" data-c="' + esc(c.id) + '"><span>' + esc(m.site.address.split(',')[0]) + ', ' + esc(m.site.town) + '</span><span>' + k(m.uw.price) + ' → max ' + k(m.uw.ceiling) + '</span></div>';
+        }).join('') : '<p class="faint">None yet.</p>') + '</div><div><h3>Who to call</h3>' + (ps.length ? ps.map(function (p) { return '<div class="line"><span>' + esc(p.name) + '</span><span class="sub">' + (p.calledOff ? 'homes placed' : 'on framework') + '</span></div>'; }).join('') : '<p class="faint">No partner recorded.</p>')
+          + '<p class="sub" style="margin-top:8px">Wants: ' + esc(cut(c.fw.accom_type || 'Unknown', 160)) + '</p></div></div></td></tr>';
+      }
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  // ---------- Property ----------
+  function property() {
+    const list = pool().sort(function (a, b) { return (passes(b.uw) ? 1 : 0) - (passes(a.uw) ? 1 : 0) || (suspect(a.uw) ? 1 : 0) - (suspect(b.uw) ? 1 : 0) || ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); });
+    if (!list.length) return '<p class="faint">No properties.</p>';
+    let s = S.siteId ? siteRow(S.siteId) : null;
+    if (!s || !s.uw.ok) { s = list[0]; S.siteId = s.site.id; }
+    const c = s.contracts.find(function (x) { return x.id === S.contractId; }) || bestContract(s);
+    const ctx = {gates: S.data.gates, rents: S.data.rents, prices: S.data.prices, assumptions: S.assumptions};
+    const ev = S.evidence[s.site.id] || {};
+    const u = E.underwrite(s.site, ctx, c ? c.req : null, ev);
+    if (!u.ok) return '<p class="faint">' + esc(u.verdict.why) + '</p>';
+    const r = u.run.result, g = u.run.gates;
+    const tg = E.priceTargets(u, ctx, ev);
+    const ceil = tg.lines[3].price;
+    const alts = E.alternatives(S.R, s.site.id);
+    const fails = g.gates.filter(function (x) { return x.status === 'fail'; }).map(function (x) { return x.n; });
+    let h = '<div class="ctl"><select data-pick="site">' + list.slice(0, 400).map(function (x) { return '<option value="' + esc(x.site.id) + '"' + (x === s ? ' selected' : '') + '>' + esc((passes(x.uw) ? '✓ ' : '✕ ') + x.site.address.split(',').slice(0, 2).join(',') + ' · ' + k(x.uw.price)) + '</option>'; }).join('') + '</select>'
+      + '<span class="spacer"></span><button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '">' + (inNote(s.site.id) ? '✓ In note' : '+ Add to note') + '</button>'
+      + '<button type="button" class="btn" data-note="1">Export note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button></div>' + noteBar();
+    const ok = u.verdict.key !== 'fail';
+    h += '<div class="banner ' + (ok ? 'ok' : 'no') + '"><div><b>' + esc(s.site.address) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : '') + '</div></div>'
+      + '<div class="verdict">' + (ok ? '✓ Passes at guide' : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term')) + '</div></div>';
+    if (u.priceFlag) h += '<p class="warn">Guide is far below the area median. Check tenure before bidding.</p>';
+    else if (ceil != null && ceil > 2 * u.price) h += '<p class="warn">Max bid is over twice the guide. A guide this low usually means a short lease, shared ownership or a part interest. Check before bidding.</p>';
+    const fig = function (l, v, sub) { return '<div class="tile"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
+    h += '<div class="tiles">' + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
+      + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
+      + fig('Rent to us', money(u.rent), 'a year') + fig('Net yield', pct(netYield(u)), 'at guide') + '</div>';
+    const br = E.bridge(u);
+    const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
+    const withPartner = alts.filter(function (a) { return a.partners.length; }).length;
+    const a = u.assumptions;
+    h += fold('income', 'Income to cash, year 1', 'Net cash <b>' + money(br.rows[7].value) + '</b> a year · ' + pct(br.cashOnCash) + ' cash on cash',
+      br.rows.map(function (x) { return '<div class="line br-' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + (x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value)) + '</span></div>'; }).join('')
+      + '<div class="line br-note"><span>Cash on cash, on ' + money(br.equity) + ' equity</span><span>' + pct(br.cashOnCash) + '</span></div>');
+    h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
+      tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
+      + '<div class="line"><span>10–12% gross</span><span>' + k(tg.grossBand.low) + '–' + k(tg.grossBand.high) + '</span></div>');
+    h += fold('hurdles', '14 hurdles', '<span class="good">' + g.cleared + ' pass</span> · <span class="' + (nFail ? 'bad' : '') + '">' + nFail + ' fail</span> · ' + (14 - g.cleared - nFail) + ' open',
+      g.gates.map(function (x) {
+        const st = x.status === 'pass' ? tag('pass', 'Pass') : x.status === 'fail' ? tag('fail', 'Fail') : tag('amber', x.ratify ? 'IC' : 'Evidence');
+        return '<div class="line" title="' + esc(x.valueText + ' · needs ' + x.thresholdText) + '"><span><span class="faint">' + x.n + '</span> ' + esc(x.name) + '<div class="sub">' + esc(cut(String(x.valueText).replace(/,?\s*Not testable yet LTC/, '').replace(/Not testable yet/g, 'n/a'), 60)) + ' · needs ' + esc(cut(x.thresholdText, 60)) + '</div></span>' + st + '</div>';
+      }).join('') + '<p class="sub">IC: waiting on IC sign-off. Evidence: needs the signed lease on file.</p>');
+    const altRow = function (x) {
+      return '<div class="alt"><div class="line"><span>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><b>' + esc(short(x.name)) + '</b> ↗</a>' : '<b>' + esc(short(x.name)) + '</b>') + '</span>' + stageTag(x.stage) + '</div>'
+        + '<div class="sub">Rent: ' + esc(plain(x.rentBasis, 70)) + ' · Term: ' + esc(plain(x.term, 40)) + (x.partners.length ? ' · ' + esc(x.partners[0].name) + (x.partners[0].calledOff ? ' ✓' : '') : '') + '</div></div>';
+    };
+    h += fold('contracts', 'Contracts it could serve', alts.length ? '<b>' + alts.length + '</b> live · ' + withPartner + ' with a partner in this town' : 'None live in this town',
+      alts.length ? alts.map(altRow).join('') : '<p class="faint">None live in this town.</p>');
+    h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · ' + a.opexPct + '% costs · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
+    h += fold('cash', 'Cash flow', 'Equity ' + k(r.equity) + ' · exit value ' + k(r.exitValue) + ' after ' + a.holdYears + ' years',
+      '<div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
+        return '<tr><td>' + y.year + '</td><td class="n">' + money(y.rent) + '</td><td class="n">' + money(y.opex) + '</td><td class="n">' + money(y.noi) + '</td><td class="n">' + money(y.interest) + '</td><td class="n">' + money(y.cash) + '</td><td class="n">' + money(y.sale) + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="sub">Loan ' + money(r.debt) + '</p>');
+    h += fold('lease', 'Lease evidence', ev.term ? '<span class="good">Signed 7+ year lease on file</span>' : 'Not on file (hurdle 14 open)',
+      '<label class="sub"><input type="checkbox" data-ev="term"' + (ev.term ? ' checked' : '') + '> Signed lease of 7+ years with no break is on file (clears hurdle 14)</label>');
+    return h;
+  }
+  function fold(key, title, summary, body) {
+    return '<details class="fold" data-fold="' + key + '"' + (S.folds[key] ? ' open' : '') + '><summary><span class="ft">' + esc(title) + '</span><span class="fs">' + summary + '</span></summary><div class="fb">' + body + '</div></details>';
+  }
+  const FIELDS = [['ownerSharePct', 'Our share of allowance %'], ['opexPct', 'Owner costs %'], ['lcFeePct', 'LC fee %'], ['costsPct', 'Purchase costs %'], ['worksPct', 'Works %'], ['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)']];
+  function assumptionsForm(a) {
+    return '<div class="assume">' + FIELDS.map(function (f) { return '<label>' + esc(f[1]) + '<input type="number" step="any" data-as="' + f[0] + '" value="' + esc(+(+a[f[0]]).toFixed(3)) + '"></label>'; }).join('')
+      + '</div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-apply="1">Apply to all</button><button type="button" class="btn sec" data-reset="1">Reset</button></div>';
+  }
+
+  // ---------- note ----------
+  function inNote(id) { return S.note.some(function (x) { return x.siteId === id; }); }
+  function noteBar() {
+    if (!S.note.length) return '';
+    return '<div class="notebar"><span>In the note:</span>' + S.note.map(function (x) { const r = siteRow(x.siteId); return '<span class="tag t-stage">' + esc(r ? r.site.address.split(',')[0] : '—') + ' <a href="#" data-notedel="' + esc(x.siteId) + '">✕</a></span>'; }).join(' ') + '<button type="button" class="btn sm" data-note="1">Export note</button></div>';
+  }
+  function toggleNote(id, cid) {
+    if (inNote(id)) S.note = S.note.filter(function (x) { return x.siteId !== id; });
+    else if (S.note.length < 3) S.note.push({siteId: id, contractId: cid || null});
+    save('note', S.note); render();
+  }
+  function noteItem(siteId, contractId) {
+    const row = siteRow(siteId);
+    if (!row || !row.uw.ok) return null;
+    const c = row.contracts.find(function (x) { return x.id === contractId; }) || bestContract(row);
+    const ctx = {gates: S.data.gates, rents: S.data.rents, prices: S.data.prices, assumptions: S.assumptions};
+    const ev = S.evidence[siteId] || {};
+    const u = E.underwrite(row.site, ctx, c ? c.req : null, ev);
+    if (!u.ok) return null;
+    if (u.ceiling === undefined) E.addCeiling(u, ctx, ev);
+    return {site: row.site, uw: u, contract: c, partner: partnerFor(row, c), targets: E.priceTargets(u, ctx, ev), alternatives: E.alternatives(S.R, siteId), homes: homesText({uw: u, site: row.site}).replace('*', ' (assumed)')};
+  }
+  function exportNote() {
+    const picks = S.note.length ? S.note : [{siteId: S.siteId, contractId: S.contractId}];
+    statusEl.textContent = 'Building the note…';
+    setTimeout(function () {
+      const items = picks.map(function (x) { return noteItem(x.siteId, x.contractId); }).filter(Boolean);
+      setStatus();
+      if (!items.length) return;
+      const page = window.EngineNote.html(items, {today: S.R.today, gilt: S.data.gates.anchors.gilt, hurdles: S.data.gates.updated, lha: S.data.rents.lha.period});
+      const url = URL.createObjectURL(new Blob([page], {type: 'text/html'}));
+      if (!window.open(url, '_blank')) { const a = document.createElement('a'); a.href = url; a.download = 'decision-note.html'; a.click(); }
+    }, 10);
+  }
+
+  // ---------- events ----------
+  app.addEventListener('click', function (e) {
+    if (e.target.closest('a[target="_blank"]')) return;
+    const el = e.target.closest('[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    if (!el) return;
+    const d = el.dataset;
+    if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
+    if (d.list) { S.list = d.list; render(); return; }
+    if (d.cf) { S.cf = d.cf; render(); return; }
+    if (d.csv) { csv(); return; }
+    if (d.apply) { const next = {}; app.querySelectorAll('[data-as]').forEach(function (i) { const v = Number(i.value); if (i.value !== '' && isFinite(v)) next[i.dataset.as] = v; }); S.assumptions = next; save('assumptions', next); rebuild(); render(); return; }
+    if (d.reset) { S.assumptions = {}; save('assumptions', {}); rebuild(); render(); return; }
+    if (d.noteadd) { e.stopPropagation(); toggleNote(d.noteadd, d.c); return; }
+    if (d.notedel) { e.preventDefault(); S.note = S.note.filter(function (x) { return x.siteId !== d.notedel; }); save('note', S.note); render(); return; }
+    if (d.note) { exportNote(); return; }
+    if (d.site) { S.siteId = d.site; S.contractId = d.c || null; show('property'); return; }
+    if (d.contract) { S.open = S.open === d.contract ? null : d.contract; render(); }
+  });
+  app.addEventListener('change', function (e) {
+    const t = e.target;
+    if (t.dataset.f === 'town') { S.town = t.value; render(); return; }
+    if (t.dataset.pick === 'site') { S.siteId = t.value; S.contractId = null; render(); return; }
+    if (t.dataset.ev) {
+      const ev = S.evidence[S.siteId] || (S.evidence[S.siteId] = {});
+      ev[t.dataset.ev] = t.checked; save('evidence', S.evidence);
+      const row = siteRow(S.siteId);
+      if (row) Object.assign(row.uw, E.underwrite(row.site, {gates: S.data.gates, rents: S.data.rents, prices: S.data.prices, assumptions: S.assumptions}, null, ev));
+      render();
+    }
+  });
+  // Remember which sections each viewer keeps open.
+  app.addEventListener('toggle', function (e) {
+    const d = e.target;
+    if (!d.dataset || !d.dataset.fold) return;
+    S.folds[d.dataset.fold] = d.open; save('folds', S.folds);
+  }, true);
+  let qTimer = null;
+  app.addEventListener('input', function (e) {
+    if (e.target.dataset.f !== 'q') return;
+    clearTimeout(qTimer);
+    const v = e.target.value;
+    qTimer = setTimeout(function () { S.q = v; render(); const i = app.querySelector('[data-f="q"]'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } }, 250);
+  });
+
+  start();
+})();

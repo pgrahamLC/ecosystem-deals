@@ -39,3 +39,4 @@ ${'<p>spacer</p>'.repeat(80)}
   assert.equal(cards[0].auction_date, '2026-11-18');
   assert.match(cards[0].address, /Lansdown Place/);
 });
+

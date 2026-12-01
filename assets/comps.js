@@ -84,7 +84,7 @@
     sec.id = 'comps_view';
     sec.className = 'hidden';
     sec.style.margin = '16px 24px';
-    sec.innerHTML = '<div class="card"><h2>Comps: what did homes sell for, and what is the rent evidence?</h2><p class="lead">HM Land Registry Price Paid extracts from 2016 cover Manchester, Cheltenham, Bristol, Liverpool, Cheshire and Birmingham. The three newer extracts use the same postcode split as the auctions. Rents are the ONS local-authority average for September 2026, not a street comp. A yield is shown only where one public auction lot states both a price and a rent. £/sq ft needs a matched EPC and stays blank where that certificate is missing. Liverpool, Cheshire and Birmingham show the 2025 median sale instead.</p><div id="comps_meta" class="foot">Loading Price Paid summary…</div><div class="ctl" style="margin-top:10px"><label>Place <select id="comp_city"></select></label><label>Cut <select id="comp_level"><option value="la">Whole local authority</option><option value="district">Postcode district</option><option value="sector">Postcode sector</option></select></label><label>Area <select id="comp_area"></select></label><label>Type <select id="comp_type"></select></label><label>From <select id="comp_from"></select></label><label>To <select id="comp_to"></select></label><input id="comp_q" placeholder="Filter area list" style="width:160px"></div><div id="comp_table"></div><div id="comp_ppsqft"></div><div class="ctl"><button class="btn" id="comp_load" type="button">Load individual sales</button><button class="btn sec" id="comp_csv" type="button">Download this filter (CSV)</button><span class="foot" id="comp_sales_note"></span></div><div id="comp_sales"></div></div><div class="card" id="comp_area_yields"><p class="foot">Loading yields by place…</p></div><div class="g2"><div class="card" id="comp_rents"></div><div class="card" id="comp_yields"></div></div>';
+    sec.innerHTML = '<div class="card"><h2>Comps: what did homes sell for, and what is the rent evidence?</h2><p class="lead">HM Land Registry Price Paid extracts from 2016 cover Manchester, Cheltenham, Bristol, Liverpool, Cheshire and Birmingham. The three newer extracts use the same postcode split as the auctions. Rents are the open-market local-authority average for September 2026, not a street comp. A yield is shown only where one public auction lot states both a price and a rent. £/sq ft needs a matched EPC and stays blank where that certificate is missing. Liverpool, Cheshire and Birmingham show the 2025 median sale instead.</p><div id="comps_meta" class="foot">Loading Price Paid summary…</div><div class="ctl" style="margin-top:10px"><label>Place <select id="comp_city"></select></label><label>Cut <select id="comp_level"><option value="la">Whole local authority</option><option value="district">Postcode district</option><option value="sector">Postcode sector</option></select></label><label>Area <select id="comp_area"></select></label><label>Type <select id="comp_type"></select></label><label>From <select id="comp_from"></select></label><label>To <select id="comp_to"></select></label><input id="comp_q" placeholder="Filter area list" style="width:160px"></div><div id="comp_table"></div><div id="comp_ppsqft"></div><div class="ctl"><button class="btn" id="comp_load" type="button">Load individual sales</button><button class="btn sec" id="comp_csv" type="button">Download this filter (CSV)</button><span class="foot" id="comp_sales_note"></span></div><div id="comp_sales"></div></div><div class="card" id="comp_area_yields"><p class="foot">Loading yields by place…</p></div><div class="g2"><div class="card" id="comp_rents"></div><div class="card" id="comp_yields"></div></div>';
     (document.getElementById('app') || document.body).appendChild(sec);
     sec.querySelector('#comp_city').onchange = function (e) { state.city = e.target.value; state.area = ''; state.lastFilter = null; fillAreas(); draw(); drawPpsqft(null); drawRents(); drawYields(); if (window.lcDrawAreaYields) window.lcDrawAreaYields(); };
     function refreshLoadedSales() {
@@ -357,7 +357,7 @@
   }
   function lhaNote(city) {
     const notes = {
-      Liverpool: 'Southport is listed because the Sefton borough contains both the Greater Liverpool allowance and the Southport allowance. The ONS rent is the whole borough, so it is not paired with one rate.',
+      Liverpool: 'Southport is listed because the Sefton borough contains both the Greater Liverpool allowance and the Southport allowance. The open-market rent is the whole borough, so it is not paired with one rate.',
       Cheshire: 'Cheshire is not given one allowance. East, South, West and North Cheshire are all published. Wirral is listed because Neston (CH64) is in the Wirral allowance.',
       Birmingham: 'Black Country is the named allowance shown beside Sandwell, Dudley and Walsall. Bromsgrove, Redditch, Tamworth, Lichfield, North Warwickshire and Stratford-on-Avon are not given an allowance here.'
     };
@@ -388,13 +388,13 @@
     const rates = (state.lha && state.lha.rates || []).filter(function (r) { return lhaNames(state.city).indexOf(r.name) >= 0; });
     const rows = areas.map(function (item) {
       const area = item.area;
-      if (!area) return '<tr><td>' + esc(item.name) + '</td><td colspan="6">Not in the 21 October 2026 ONS release loaded here.</td></tr>';
+      if (!area) return '<tr><td>' + esc(item.name) + '</td><td colspan="6">Not in the open-market rent release loaded here (21 October 2026).</td></tr>';
       const yoy = area.annual_change == null ? 'Unknown' : Number(area.annual_change).toFixed(1) + '%';
       return '<tr><td>' + esc(item.name) + '</td><td>' + money(area.all) + '</td><td>' + money(area.b1) + '</td><td>' + money(area.b2) + '</td><td>' + money(area.b3) + '</td><td>' + money(area.b4) + '</td><td>' + yoy + '</td></tr>';
     }).join('');
     host.innerHTML = '<h3>Rent benchmarks, not a rent for this street</h3><p class="foot">' + esc(state.rents.source) + '. ' + esc(state.rents.note) + ' Geography is the local authority. There is no official postcode-district private rent in this dataset. The last rent column is four or more bedrooms, not a pure 4-bedroom rent.</p>' +
-      (rows ? '<table><thead><tr><th>Council</th><th>All</th><th>1 bed</th><th>2 bed</th><th>3 bed</th><th>4 or more</th><th>Overall YoY</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p>No ONS figure loaded for this place.</p>') +
-      '<h3>LHA is a benefit cap</h3><p class="foot">Local Housing Allowance, ' + esc(state.lha && state.lha.period || '') + ', by broad rental market area. It is not bankable rent and not an ONS rent. Confirm the postcode on LHA Direct before using a rate. ' + esc(lhaNote(state.city)) + '</p>' +
+      (rows ? '<table><thead><tr><th>Council</th><th>All</th><th>1 bed</th><th>2 bed</th><th>3 bed</th><th>4 or more</th><th>Overall YoY</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p>No open-market rent loaded for this place.</p>') +
+      '<h3>LHA is a benefit cap</h3><p class="foot">Local Housing Allowance, ' + esc(state.lha && state.lha.period || '') + ', by broad rental market area. It is not bankable rent and not an open-market rent. Confirm the postcode on LHA Direct before using a rate. ' + esc(lhaNote(state.city)) + '</p>' +
       rates.map(function (r) {
         return '<p><b>' + esc(r.name) + '</b> £/month: shared ' + money(lhaAmount(r, 'shared')) + ', 1-bed ' + money(lhaAmount(r, '1')) + ', 2-bed ' + money(lhaAmount(r, '2')) + ', 3-bed ' + money(lhaAmount(r, '3')) + ', 4-bed ' + money(lhaAmount(r, '4')) + '.</p>';
       }).join('');
@@ -412,13 +412,13 @@
       return sectorOf(pc) === area;
     });
     const niy = window.lcNiy;
-    host.innerHTML = '<h3>Yield evidence: NIY on the same lot</h3><p class="foot">Where the auctioneer did not print an NIY, it is derived from the rent and price stated on that lot: rent ÷ (price + SDLT or LBTT + 1.8% fees). A missing rent is NIY unavailable and is left out of the averages. ONS rent and LHA are not used.</p>' +
+    host.innerHTML = '<h3>Yield evidence: NIY on the same lot</h3><p class="foot">Where the auctioneer did not print an NIY, it is derived from the rent and price stated on that lot: rent ÷ (price + SDLT or LBTT + 1.8% fees). A missing rent is NIY unavailable and is left out of the averages. Open-market rent and LHA are not used.</p>' +
       (matched.length ? '<div class="scroll" style="max-height:420px"><table><thead><tr><th>Sold</th><th class="l">Lot</th><th>Price</th><th>Rent / year</th><th>NIY</th><th class="l">Basis</th></tr></thead><tbody>' +
         matched.map(function (r) {
           const row = niy ? niy.fromAuction(r) : { pct: null, basis: 'unavailable', note: 'NIY unavailable.' };
           const shown = (row.pct == null ? 'NIY unavailable' : row.pct.toFixed(2) + '%' + (row.review ? ' · review' : '')) + ' <span class="foot">' + esc(niy && niy.sqftBeside ? niy.sqftBeside(r) : (window.lcNiy && window.lcNiy.sqftBeside ? window.lcNiy.sqftBeside(r) : 'no floor area')) + '</span>';
           return '<tr><td>' + esc(r.sold_date || 'Unknown') + '</td><td class="l"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.address) + '</a><div class="foot">' + esc(r.postcode || '') + ' · ' + esc(r.auctioneer || '') + ' · ' + esc(niy ? niy.assetClass(r.type) : r.type) + '</div></td><td>' + money(r.sold_price || r.guide_price) + '</td><td>' + money(r.rent_pa) + '</td><td>' + shown + '</td><td class="l">' + esc(row.basis) + '. ' + esc(row.note) + '</td></tr>';
-        }).join('') + '</tbody></table></div>' : '<p>No lot in this cut. No yield is inferred from ONS rent or from LHA.</p>');
+        }).join('') + '</tbody></table></div>' : '<p>No lot in this cut. No yield is inferred from open-market rent or from LHA.</p>');
   }
 
   async function renderComps() {

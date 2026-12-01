@@ -156,7 +156,7 @@
 
   function councilTable(names, beds) {
     const head = beds ? beds + '-bed' : 'rent';
-    let html = '<p>Cheshire is not one council and not one allowance. September 2026 open-market rents are shown for each council. No county average is applied.</p><table><thead><tr><th>Council</th><th>ONS ' + esc(head) + '</th><th>Allowance</th></tr></thead><tbody>';
+    let html = '<p>Cheshire is not one council and not one allowance. September 2026 open-market rents are shown for each council. No county average is applied.</p><table><thead><tr><th>Council</th><th>Open market ' + esc(head) + '</th><th>Allowance</th></tr></thead><tbody>';
     names.forEach(function (name) {
       const omr = omrMonthly(book, name, beds);
       const row = book.lha && book.lha.areas && book.lha.areas[name];
@@ -229,11 +229,11 @@
       const omrMeta = book.omr || {};
       const lhaMeta = book.lha || {};
       const omrArea = omrMeta.areas && omrMeta.areas[area];
-      body += '<p class="ios-source">Base is ' + (omr ? esc(omr.name) + ' (' + esc(omr.code) + '), ' + esc(omrMeta.month) : 'not in the loaded ONS series for ' + esc(area)) + '. ' + esc(omrMeta.source || '') + '. ';
+      body += '<p class="ios-source">Base is ' + (omr ? esc(omr.name) + ' (' + esc(omr.code) + '), ' + esc(omrMeta.month) : 'not in the loaded open-market series for ' + esc(area)) + '. ' + esc(omrMeta.source || '') + '. ';
       body += 'Downside is ' + (lha ? esc(lha.brma) + ' BRMA, ' + moneyExact(lha.monthly) + ' a month' : 'not loaded') + '. ' + esc(lhaMeta.period || '') + ', ' + esc(lhaMeta.valid_from || '') + ' to ' + esc(lhaMeta.valid_to || '') + '.';
       if (!(Number(units) > 0)) body += ' Shown for one home until the number of homes is entered.';
-      if (!omr && beds === '4' && omrArea && omrArea.monthly && omrArea.monthly['4plus']) body += ' The ONS 4-or-more average is ' + money(omrArea.monthly['4plus']) + ' a month. It is not used as a 4-bedroom rent, and it is not compared with the 4-bedroom allowance.';
-      else if (!omr) body += ' ' + area + ' has no open-market rent in the loaded ONS series for this bedroom count.';
+      if (!omr && beds === '4' && omrArea && omrArea.monthly && omrArea.monthly['4plus']) body += ' The open-market 4-or-more average is ' + money(omrArea.monthly['4plus']) + ' a month. It is not used as a 4-bedroom rent, and it is not compared with the 4-bedroom allowance.';
+      else if (!omr) body += ' ' + area + ' has no open-market rent in the loaded open-market series for this bedroom count.';
       const choiceRow = book.lha && book.lha.areas && book.lha.areas[area];
       if (!lha && choiceRow && choiceRow.note) body += ' ' + choiceRow.note;
       if (!lha && choiceRow && choiceRow.choices) {

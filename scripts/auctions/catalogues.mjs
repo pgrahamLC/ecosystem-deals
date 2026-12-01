@@ -29,7 +29,8 @@ function abs(href, base) {
   } catch { return ''; }
 }
 function ukDate(text) {
-  const match = String(text || '').match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(20\d{2})\b/i);
+  // "10th December 2026", or a date written into a link: "/auctions/15-december-2026/".
+  const match = String(text || '').match(/\b(\d{1,2})(?:st|nd|rd|th)?[\s-]+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s-]+(20\d{2})\b/i);
   if (!match) return null;
   const month = MONTHS[match[2].slice(0, 3).toLowerCase()];
   return month ? match[3] + '-' + month + '-' + match[1].padStart(2, '0') : null;
@@ -76,7 +77,7 @@ export function cardsFromHtml(html, pageUrl) {
       postcode: area.postcode,
       town: area.town,
       guide_price_text: guide ? guide[0] : null,
-      auction_date: ukDate(around),
+      auction_date: ukDate(around) || ukDate(href),
       status: statusFrom(around),
       source_url: href && /lot|property|product|details/i.test(href) ? href : pageUrl,
       detail: href && href !== pageUrl ? href : '',

@@ -377,3 +377,8 @@ body.ios-deal select{appearance:none;background-image:linear-gradient(45deg,tran
 .grade-legend details{flex-basis:100%}
 .grade-legend summary{cursor:pointer;color:#3d4c59;min-height:44px;display:inline-flex;align-items:center}
 .grade-legend p{margin:8px 0 0;max-width:68ch;line-height:1.45}
+
+/* Footer note: the caveats link is a plain link, not a white box. Room at the foot so Ask Deals never covers content. */
+.lc-note .lc-inline>summary{background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;color:#9DC8ED!important;display:inline!important;font-size:inherit!important}
+body{padding-bottom:72px}
+.lc-note details,.lc-note details[open]{background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;display:inline!important;border-radius:0!important}

@@ -1,0 +1,647 @@
+/* Contract-to-site engine. Contracts -> what they want -> sites found -> automated underwriting -> 14 hurdles.
+   Pure functions. Needs MatchModel (plan2/match-model.js), QuickModel and GatesModel loaded first.
+   Every assumed figure is labelled as assumed. Nothing here is a valuation. */
+(function (root) {
+  'use strict';
+
+  const DEFAULTS = Object.freeze({
+    ownerSharePct: 80,      // rent paid to us as a share of the provider's contract income. 80% is the most that clears gate 13 (1.25x).
+    opexPct: 12,            // owner costs on a provider lease: insurance, structure, compliance, voids risk.
+    lcFeePct: 1.5,          // LC asset management fee, in the NOI so gate 9 and gate 5 are after LC fees.
+    costsPct: 6.8,          // purchase costs (SDLT, legal, survey).
+    lcAcqFeePct: 1,         // LC acquisition fee, in all in cost.
+    worksPct: 5,            // works and contingency, in all in cost (gate 3 needs it).
+    ltvPct: 50,
+    ratePct: null,          // null = the gate debt-cost anchor.
+    exitYieldPct: null,     // null = the gate exit-yield anchor.
+    holdYears: null,        // null = the gate hold anchor, so profit on cost is tested on the same hold.
+    saleCostsPct: 3,        // same as the Deal tab's quick model and hurdle test.
+    entryMonth: '2027-01',
+    flatBeds: 2,
+    houseBeds: 3,
+    hmoRooms: 5,
+    blockBeds: 2,
+    proxyHaircutPct: 10     // LHA area not confirmed for this postcode: rate is cut by this much.
+  });
+
+  const STAGES = {
+    tender: {label: 'Tender open', order: 0, bucket: 'current'},
+    open: {label: 'Open to join', order: 1, bucket: 'current'},
+    forthcoming: {label: 'Upcoming', order: 2, bucket: 'upcoming'},
+    live: {label: 'Live, closed to new', order: 3, bucket: 'current'},
+    unknown: {label: 'Unknown', order: 4, bucket: 'other'},
+    closed: {label: 'Closed', order: 5, bucket: 'other'}
+  };
+  const MONTHS = {jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11};
+
+  function num(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+  function isoDay(d, m, y) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+
+  // ---------- 1. Contracts ----------
+  function deadlineOf(text) {
+    const m = String(text || '').match(/(?:deadline|closes?|closing)\s*(?:on\s*)?(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/i);
+    if (!m || MONTHS[m[2].toLowerCase()] == null) return null;
+    return isoDay(+m[1], MONTHS[m[2].toLowerCase()], +m[3]);
+  }
+  function stageOf(fw) {
+    const s = String(fw.status_n || '');
+    const t = String(fw.status || '');
+    let key = 'unknown';
+    if (/tender open/i.test(t)) key = 'tender';
+    else if (/forthcoming/i.test(s) || /^forthcoming/i.test(t)) key = 'forthcoming';
+    else if (/open to join/i.test(s)) key = 'open';
+    else if (/live/i.test(s)) key = 'live';
+    else if (/closed|ended/i.test(s) || /^ended|^closed/i.test(t)) key = 'closed';
+    else if (/not found/i.test(s)) key = 'closed';
+    const st = STAGES[key];
+    return {key: key, label: st.label, order: st.order, bucket: st.bucket, deadline: deadlineOf(t)};
+  }
+  function daysBetween(a, b) {
+    if (!a || !b) return null;
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  }
+
+  // Evidence: an official notice checked at high confidence, or a partner with homes already placed on it.
+  function evidenceOf(fw, req) {
+    const placed = (req.holders || []).filter(function (h) { return h.calledOff; });
+    const conf = String(fw.confidence || '').toUpperCase();
+    const reasons = [];
+    if (conf === 'H') reasons.push('Official notice');
+    if (placed.length) reasons.push('Homes placed: ' + placed.slice(0, 2).map(function (h) { return h.name; }).join(', ') + (placed.length > 2 ? ' +' + (placed.length - 2) : ''));
+    const evidenced = reasons.length > 0;
+    if (!evidenced) reasons.push(conf === 'M' ? 'Medium confidence, not confirmed' : 'Low confidence, not confirmed');
+    return {evidenced: evidenced, label: reasons.join(' · '), confidence: conf || '?'};
+  }
+  const GROUPS = {evidenced: 'Evidenced', active: 'Active', upcoming: 'Upcoming', closed: 'Closed'};
+  function groupOf(stage, fw, ev) {
+    if (stage.key === 'forthcoming') return 'upcoming';
+    if (stage.key === 'closed') return 'closed';
+    if (stage.key === 'unknown' && /not found|no public procurement|historical award/i.test(String(fw.status || ''))) return 'closed';
+    return ev.evidenced && stage.key !== 'unknown' ? 'evidenced' : 'active';
+  }
+
+  // Priority out of 100. Every part is shown.
+  function priority(fw, req, stage, siteStats) {
+    const parts = [];
+    const v = num(fw.value_gbp);
+    const valuePts = v ? Math.max(0, Math.min(25, Math.round((Math.log10(v) - 5) / (10 - 5) * 25))) : 0;
+    parts.push({key: 'value', label: 'Contract value', pts: valuePts, max: 25, why: v ? '£' + fmtBig(v) + ' recorded (log scale, £100k = 0, £10bn = 25).' : 'No value recorded.'});
+    const accessPts = {tender: 25, open: 25, forthcoming: 20, live: 8, unknown: 4, closed: 0}[stage.key];
+    parts.push({key: 'access', label: 'Can we get in', pts: accessPts, max: 25, why: stage.label + (stage.deadline ? ', deadline ' + stage.deadline : '') + '.'});
+    const holders = req.holders || [];
+    const called = holders.filter(function (h) { return h.calledOff; }).length;
+    const partnerPts = Math.min(20, holders.length * 3 + called * 4);
+    parts.push({key: 'partners', label: 'Partners on it', pts: partnerPts, max: 20, why: holders.length + ' partner(s) hold it, ' + called + ' with homes called off.'});
+    const clarity = (req.termYears ? 4 : 0) + (req.annualRent || req.ceiling ? 3 : 0) + (req.spec && req.spec.forms.length ? 3 : 0);
+    parts.push({key: 'clarity', label: 'Asset ask is clear', pts: clarity, max: 10, why: [req.termYears ? 'term ' + req.termYears + ' yrs' : 'no term', req.annualRent || req.ceiling ? 'rent recorded' : 'no rent', req.spec && req.spec.forms.length ? 'forms ' + req.spec.forms.join('/') : 'no form'].join(', ') + '.'});
+    const s = siteStats || {sites: 0, clear: 0};
+    const supplyPts = Math.min(20, Math.round(Math.min(10, s.sites) + Math.min(10, s.clear * 2.5)));
+    parts.push({key: 'supply', label: 'Sites we can buy', pts: supplyPts, max: 20, why: s.sites + ' live site(s) matched, ' + s.clear + ' clear the numbers.'});
+    const total = parts.reduce(function (a, p) { return a + p.pts; }, 0);
+    return {total: total, parts: parts, high: total >= 55 || (v || 0) >= 20e6};
+  }
+  function fmtBig(v) {
+    if (v >= 1e9) return (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'bn';
+    if (v >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'm';
+    if (v >= 1e3) return Math.round(v / 1e3) + 'k';
+    return String(Math.round(v));
+  }
+
+  // ---------- 2. What they want ----------
+  function askText(req) {
+    const spec = req.spec || {forms: []};
+    const bits = [];
+    bits.push(spec.forms.length ? spec.forms.map(function (f) { return f === 'hmo' ? 'shared / HMO' : f + 's'; }).join(', ') : 'residential, form not stated');
+    if (spec.bedsMin != null) bits.push(spec.bedsMin === spec.bedsMax ? spec.bedsMin + '-bed' : spec.bedsMin + '–' + spec.bedsMax + ' bed');
+    bits.push(req.towns.length ? 'in ' + req.towns.join(', ') : (req.regions.length ? 'region ' + req.regions.join(', ') : 'location not stated'));
+    if (req.termYears) bits.push(req.termYears + '-year term');
+    return bits.join(' · ');
+  }
+
+  // ---------- 3. Sites ----------
+  // Same rule as the collector: one figure (optionally "+") is a guide; a range is not collapsed to one number.
+  function guideFrom(lot) {
+    if (num(lot.guide_price) > 0) return {price: +lot.guide_price, basis: 'guide'};
+    const t = String(lot.guide_price_text || '').replace(/^.*?(?=£)/, '').trim();
+    const m = t.match(/^£\s*([0-9][0-9,]*)(?:\.\d{1,2})?\s*(?:\+|plus)?$/i);
+    if (m) {
+      const n = Number(m[1].replace(/,/g, ''));
+      if (n >= 5000) return {price: n, basis: 'guide text'};
+    }
+    return null;
+  }
+  function blockSupply(file) {
+    return ((file && file.listings) || []).filter(function (b) { return b.homes > 0 && !isS106(b); }).map(function (b) {
+      const place = root.MatchModel.placeOf({address: b.address, postcode: b.postcode, city: b.city});
+      return {
+        id: 'block:' + b.id, channel: 'agent', live: true, address: b.address, postcode: b.postcode || '', city: b.city || '',
+        town: place.town, region: place.region, guide: b.price_gbp > 0 ? b.price_gbp : null, guideBasis: b.price_gbp > 0 ? 'asking' : '',
+        url: b.url || '', date: b.checked_at || '', source: (b.source || 'Agent') + (b.agent ? ' · ' + b.agent : ''),
+        form: 'flat', beds: null, units: b.homes, band: b.distress_evidence ? 'B' : '', bandWhy: b.notes || '', company: ''
+      };
+    });
+  }
+  // Postcodes the scraper files under a city feed but which sit outside that city region's councils.
+  const OUTSIDE = {OL13: 'Rossendale', OL14: 'Todmorden', SK13: 'Glossop', SK17: 'High Peak', SK22: 'High Peak', SK23: 'High Peak', WA16: 'Cheshire East'};
+  function outsideArea(pc) { return OUTSIDE[(String(pc || '').toUpperCase().match(/^([A-Z]{1,2}\d{1,2})/) || [])[1]] || ''; }
+
+  // We only review non-S106 stock. Same rule as assets/current-lots.js.
+  const S106 = /\bs\.?\s?106\b|section\s*106|shared[\s-]+ownership|affordable[\s-]+housing\s+(?:restriction|obligation|tenure|covenant)|discount(?:ed)?\s+market\s+(?:sale|value)/i;
+  function isS106(item) {
+    if (!item) return false;
+    if (item.s106 === true) return true;
+    return S106.test(['title', 'address', 'lot_type', 'property_type', 'residential_subtype', 'notes', 'description', 'page_text', 'verification_note', 'grade_evidence', 'sale_tag_evidence']
+      .map(function (k) { return typeof item[k] === 'string' ? item[k] : ''; }).join(' '));
+  }
+
+  // One supply row per lot. Several lots share a search-page URL, so the row id carries the lot index too.
+  function lotSupply(lots, isCurrent) {
+    const out = [];
+    (lots || []).forEach(function (lot, i) {
+      if (isS106(lot)) return;
+      if (isCurrent && !isCurrent(lot)) return;
+      const row = root.MatchModel.auctionSupply([lot], null)[0];
+      row.id = 'lot:' + i + ':' + (lot.id || lot.source_url || '');
+      const outside = outsideArea(lot.postcode);
+      if (outside) { row.town = outside; row.region = ''; }
+      const g = guideFrom(lot);
+      row.guide = g ? g.price : null;
+      row.guideBasis = g ? g.basis : '';
+      row.guideText = lot.guide_price_text || '';
+      out.push(row);
+    });
+    return out;
+  }
+  function unitsFrom(text) {
+    const m = String(text || '').match(/\b(\d{1,2})\s+(?:self[- ]contained\s+)?(?:flats|apartments|units|homes)\b/i);
+    return m ? +m[1] : null;
+  }
+
+  // ---------- 4. Underwrite ----------
+  function outward(pc) { return (String(pc || '').toUpperCase().match(/^([A-Z]{1,2}\d{1,2}[A-Z]?)/) || [])[1] || ''; }
+  // Council-level allowance areas from the postcode district. A district is mapped only where its council sits in one area.
+  function boroughArea(prefix, n) {
+    if (prefix === 'BL') return [0, 8, 9].indexOf(n) >= 0 ? 'Bury' : 'Bolton';
+    if (prefix === 'OL') {
+      if ([1, 2, 3, 4, 8, 9].indexOf(n) >= 0) return 'Oldham';
+      if ([10, 11, 12, 15, 16].indexOf(n) >= 0) return 'Rochdale';
+      if ([5, 6, 7].indexOf(n) >= 0) return 'Tameside';
+      return '';
+    }
+    if (prefix === 'WN') return n === 8 ? '' : 'Wigan';
+    if (prefix === 'SK') {
+      if (n >= 1 && n <= 8) return 'Stockport';
+      if (n === 13) return 'Glossop';
+      if (n >= 14 && n <= 16) return 'Tameside';
+      return '';
+    }
+    if (prefix === 'M') {
+      if (n === 34 || n === 43) return 'Tameside';
+      if (n === 24) return 'Rochdale';
+      if (n === 25 || n === 26 || n === 45) return 'Bury';
+      return '';
+    }
+    if (prefix === 'GL' && n >= 1 && n <= 4) return 'Gloucester';
+    if (prefix === 'BS' && n >= 22 && n <= 24) return 'Weston-super-Mare';
+    return '';
+  }
+  function lhaArea(site, rentData) {
+    const lha = rentData && rentData.lha && rentData.lha.areas;
+    if (!lha) return null;
+    const out = outward(site.postcode);
+    const prefix = out.replace(/\d.*/, '');
+    const n = +(out.match(/\d+/) || [])[0];
+    const own = boroughArea(prefix, n);
+    if (own && lha[own] && lha[own].monthly) {
+      return {area: own, brma: lha[own].brma, monthly: lha[own].monthly, proxy: false, why: lha[own].brma + ' allowance area (DWP 2026/27).'};
+    }
+    let area = '';
+    if (root.lcRentGap && root.lcRentGap.areaOf) area = root.lcRentGap.areaOf({city: site.city, postcode: site.postcode, address: site.address});
+    if (!area || area === 'other') {
+      const t = site.town;
+      if (lha[t] && lha[t].monthly) area = t;
+      else if (['Manchester', 'Salford', 'Trafford'].indexOf(t) >= 0) area = 'Manchester';
+      else if (t === 'South Gloucestershire') area = 'Bristol';
+      else if (prefix === 'GL') area = 'Cheltenham';
+    }
+    const row = lha[area];
+    if (!row || !row.monthly) return null;
+    let proxy = false;
+    let why = row.brma + ' allowance area.';
+    // Districts left unmapped above sit in a council with more than one allowance area, or outside the areas on file.
+    if (['OL', 'BL', 'WN'].indexOf(prefix) >= 0 || (prefix === 'SK' && n < 17 && n !== 9 && n !== 10 && n !== 11 && n !== 12) || (prefix === 'WA' && (n === 14 || n === 15)) || (prefix === 'M' && [32, 33, 41].indexOf(n) >= 0)) {
+      proxy = true; why = 'Postcode ' + out + ' sits in a council with more than one allowance area, or one not on file. The ' + row.brma + ' rate is used with a haircut.';
+    } else if (prefix === 'GL' && !(n >= 50 && n <= 53)) {
+      proxy = true; why = 'Postcode ' + out + ' is outside Cheltenham and Gloucester. Cheltenham rate used with a haircut.';
+    } else if (prefix === 'BS' && n >= 20) {
+      proxy = true; why = 'Postcode ' + out + ' is outside Bristol city and Weston-super-Mare. Bristol rate used with a haircut.';
+    }
+    return {area: area, brma: row.brma, monthly: row.monthly, proxy: proxy, why: why};
+  }
+  function estPrice(site, prices) {
+    const row = prices && prices.districts && prices.districts[outward(site.postcode)];
+    if (!row) return null;
+    const v = site.form === 'flat' ? row.flat_med : site.form === 'house' ? row.terr_med : row.all_med;
+    return v > 0 ? {price: v, why: 'Land Registry median for ' + outward(site.postcode) + ' (' + (site.form === 'flat' ? 'flats' : site.form === 'house' ? 'terraced' : 'all') + '). Not a guide price.'} : null;
+  }
+  function unitMix(site, a) {
+    if (site.units > 1) return {units: site.units, beds: site.beds || a.blockBeds, shared: false, assumed: !site.beds, why: site.units + ' homes stated' + (site.beds ? '' : ', ' + a.blockBeds + '-bed assumed') + '.'};
+    const u = unitsFrom(site.address);
+    if (u && u > 1) return {units: u, beds: a.blockBeds, shared: false, assumed: true, why: u + ' units read from the title, ' + a.blockBeds + '-bed assumed.'};
+    if (site.form === 'hmo') return {units: a.hmoRooms, beds: 'shared', shared: true, assumed: true, why: a.hmoRooms + ' HMO rooms assumed at the shared-room rate.'};
+    if (site.beds) return {units: 1, beds: Math.min(4, site.beds), shared: false, assumed: false, why: site.beds + '-bed stated.'};
+    const beds = site.form === 'house' ? a.houseBeds : a.flatBeds;
+    return {units: 1, beds: beds, shared: false, assumed: true, why: beds + '-bed assumed for a ' + (site.form === 'unknown' ? 'home of unrecorded type' : site.form) + '.'};
+  }
+
+  function config(gatesCfg, overrides) {
+    const a = Object.assign({}, DEFAULTS, overrides || {});
+    const an = (gatesCfg && gatesCfg.anchors) || {};
+    if (a.ratePct == null) a.ratePct = (an.debtCost || 0.065) * 100;
+    if (a.exitYieldPct == null) a.exitYieldPct = (an.exitYield || 0.06) * 100;
+    if (a.holdYears == null) a.holdYears = an.holdYears || 3;
+    return a;
+  }
+
+  function modelInput(price, rent, a) {
+    const Q = root.QuickModel;
+    const start = Q.monthIndex(a.entryMonth);
+    return {
+      name: '', basis: 'price', price: String(Math.round(price)), rent1: String(Math.round(rent)),
+      opexPct: String(a.opexPct + a.lcFeePct), growthPct: '0',
+      costsPct: String(a.costsPct + a.lcAcqFeePct + a.worksPct),
+      ltvPct: String(a.ltvPct), ratePct: String(a.ratePct), loanType: 'io', termYears: '25',
+      entryMonth: a.entryMonth, exitMonth: Q.monthText(start + Math.round(a.holdYears * 12)),
+      exitYieldPct: String(a.exitYieldPct), saleCostsPct: String(a.saleCostsPct)
+    };
+  }
+
+  // One monthly model run plus the 14 gates.
+  function runGates(price, rent, a, gatesCfg, ev) {
+    const Q = root.QuickModel, G = root.GatesModel;
+    const input = modelInput(price, rent, a);
+    const r = Q.compute(input);
+    if (!r.ok) return {ok: false, missing: r.missing};
+    const cut = gatesCfg.downsideRentCut != null ? gatesCfg.downsideRentCut : 0.1;
+    const wider = (gatesCfg.spreadsBp && gatesCfg.spreadsBp.downsideExit) || 50;
+    const d = Q.compute(Object.assign({}, input, {rent1: String(Math.round(rent * (1 - cut))), exitYieldPct: String(a.exitYieldPct + wider / 100)}));
+    // Unlevered break-even exit yield: the yield at which unlevered profit is zero.
+    const income = r.flows.unlevered.slice(1).reduce(function (s, f) { return s + f; }, 0) - r.netSale;
+    const need = r.allIn - income;
+    // Income alone repays the cost: no exit yield makes it lose money, so the break-even is shown as 100%.
+    const beU = need > 0 ? r.exitNoi * (1 - a.saleCostsPct / 100) / need : 1;
+    const beL = r.breakEvenYield != null ? r.breakEvenYield : (r.multiple != null && r.multiple >= 1 && need <= 0 ? 1 : null);
+    const annualLevered = [r.flows.levered[0]];
+    r.flows.levered.slice(1).forEach(function (f, i) { const y = 1 + Math.floor(i / 12); annualLevered[y] = (annualLevered[y] || 0) + f; });
+    // Payback: years of levered income to return equity; if never inside the hold, the sale must return it.
+    const yearCash = r.noi1 - r.interest;
+    let payback = null;
+    if (r.equity > 0 && yearCash > 0 && r.equity / yearCash <= r.holdYears) payback = r.equity / yearCash;
+    else if (r.multiple != null && r.multiple >= 1) payback = r.holdYears;
+    else payback = r.holdYears + 1;
+    const share = a.ownerSharePct / 100;
+    const metrics = {
+      noi: r.noi1, annualRent: rent, annualOpex: rent * (a.opexPct + a.lcFeePct) / 100,
+      fees: r.purchaseCosts, allIn: r.allIn, price: r.price, debt: r.debt, interestRate: a.ratePct / 100,
+      annualInterest: r.interest, yieldOnCost: r.yieldOnCost, profitOnCost: r.profitOnCost,
+      unleveredIrr: r.unleveredIrr, leveredIrr: r.leveredIrr, leveredMultiple: r.multiple,
+      peakEquity: r.equity, cheque: null, paybackYears: payback, holdYears: r.holdYears,
+      cashOnCash: r.cashOnCash, ltv: r.ltv, ltc: r.ltc, dscr: r.interestCover,
+      breakEvenLev: beL, breakEvenUnlev: beU, annualLevered: annualLevered,
+      operatorCover: share > 0 ? 1 / share : null,
+      downside: d.ok ? {multiple: d.multiple, dscr: d.interestCover, unleveredIrr: d.unleveredIrr, ltv: d.ltv} : null
+    };
+    const evidence = Object.assign({attribution: true, bridge: true, fees: true, term: false, cashOut: false}, ev || {});
+    const g = G.score(metrics, evidence, gatesCfg);
+    const incomeReturn = r.allIn > 0 ? income / r.allIn : null;
+    const capitalReturn = r.allIn > 0 ? (r.netSale - r.allIn) / r.allIn : null;
+    return {ok: true, result: r, metrics: metrics, gates: g, incomeReturn: incomeReturn, capitalReturn: capitalReturn, input: input};
+  }
+  function hardFails(g) { return g.gates.filter(function (x) { return x.status === 'fail'; }); }
+
+  // The highest price at which no gate fails. Hurdles only get easier as price falls.
+  function bidCeiling(rent, a, gatesCfg, ev) {
+    if (!(rent > 0)) return null;
+    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev); return u.ok && hardFails(u.gates).length === 0; };
+    // Start at the price where yield on cost just meets its hurdle; it is usually the binding gate.
+    const t = root.GatesModel.thresholds(gatesCfg);
+    const noi = rent * (1 - (a.opexPct + a.lcFeePct) / 100);
+    const guess = noi / t.yoc / (1 + (a.costsPct + a.lcAcqFeePct + a.worksPct) / 100);
+    let lo, hi;
+    if (ok(guess)) { lo = guess; hi = guess * 1.6; if (ok(hi)) return Math.floor(hi / 500) * 500; }
+    else { hi = guess; lo = guess * 0.4; if (!ok(lo)) return null; }
+    while (hi - lo > 500) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return Math.floor(lo / 500) * 500;
+  }
+  function addCeiling(u, ctx, evidence) {
+    if (!u || !u.ok) return u;
+    u.ceiling = bidCeiling(u.rent, u.assumptions, ctx.gates, Object.assign({}, evidence || {}));
+    u.headroom = u.ceiling != null ? (u.ceiling - u.price) / u.price : null;
+    return u;
+  }
+
+  // Highest price at which test(run) holds. Every test here gets easier as price falls.
+  function solvePrice(rent, a, gatesCfg, ev, test, hint) {
+    if (!(rent > 0)) return null;
+    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev); return u.ok && test(u); };
+    let lo = rent * 2, hi = Math.max(rent * 30, (hint || 0) * 2);
+    if (!ok(lo)) return null;
+    if (ok(hi)) return null;
+    while (hi - lo > 500) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return Math.floor(lo / 1000) * 1000;
+  }
+  // The "price that would work" lines for a decision note.
+  function priceTargets(u, ctx, evidence) {
+    if (!u || !u.ok) return null;
+    const a = u.assumptions, cfg = ctx.gates, ev = evidence || {};
+    const t = root.GatesModel.thresholds(cfg);
+    const lines = [];
+    const add = function (label, price) { lines.push({label: label, price: price, vsGuide: price != null && u.price ? price / u.price - 1 : null}); };
+    add(Math.round(t.leveredIrr * 100) + '% levered IRR', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.leveredIrr != null && x.result.leveredIrr >= t.leveredIrr; }, u.price));
+    add(t.multiple.toFixed(2) + 'x equity multiple', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.multiple != null && x.result.multiple >= t.multiple; }, u.price));
+    add((t.yoc * 100).toFixed(1) + '% yield on cost', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.yieldOnCost >= t.yoc; }, u.price));
+    add('All 14 hurdles, none failing', u.ceiling != null ? u.ceiling : bidCeiling(u.rent, a, cfg, ev));
+    const noWorks = bidCeiling(u.rent, Object.assign({}, a, {worksPct: 0}), cfg, ev);
+    return {
+      lines: lines,
+      grossBand: {low: u.rent / 0.12, high: u.rent / 0.10},
+      noWorks: noWorks,
+      median: estPrice(u.site, ctx.prices)
+    };
+  }
+
+  // Year one: provider income -> our gross rent -> NOI -> net cash after interest.
+  function bridge(u) {
+    if (!u || !u.ok) return null;
+    const a = u.assumptions, r = u.run.result;
+    const gross = u.rent;
+    const opex = gross * a.opexPct / 100;
+    const fee = gross * a.lcFeePct / 100;
+    const noi = gross - opex - fee;
+    const interest = r.interest || 0;
+    const cash = noi - interest;
+    return {
+      rows: [
+        {label: 'Provider contract income', value: u.contractIncome, kind: 'start'},
+        {label: 'Provider share (' + (100 - a.ownerSharePct) + '%)', value: -(u.contractIncome - gross), kind: 'less'},
+        {label: 'Gross rent to us', value: gross, kind: 'sub'},
+        {label: 'Owner costs (' + a.opexPct + '%)', value: -opex, kind: 'less'},
+        {label: 'LC asset fee (' + a.lcFeePct + '%)', value: -fee, kind: 'less'},
+        {label: 'NOI', value: noi, kind: 'sub'},
+        {label: 'Interest (' + a.ltvPct + '% LTV at ' + (+a.ratePct).toFixed(2) + '%)', value: -interest, kind: 'less'},
+        {label: 'Net cash to equity', value: cash, kind: 'total'}
+      ],
+      equity: r.equity,
+      cashOnCash: r.equity > 0 ? cash / r.equity : null
+    };
+  }
+
+  // Every live contract a site matches, with what is known about it. Blank fields say "Unknown".
+  function alternatives(R, siteId) {
+    const out = [];
+    (R.contracts || []).forEach(function (c) {
+      if (c.stage.bucket === 'other') return;
+      const m = c.matches.find(function (x) { return x.site.id === siteId; });
+      if (!m) return;
+      const fw = c.fw || {}, lt = fw.lease_terms || {};
+      const src = (fw.sources || []).find(function (x) { return x && x.url; });
+      const partners = (c.req.holders || []).filter(function (h) {
+        return (h.cities || []).some(function (city) { const t = townOfCity(city); return t === m.site.town || (t === 'Manchester' && m.site.region === 'GM'); });
+      }).sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); });
+      const u = m.uw;
+      const rentKnown = !!c.req.annualRent;
+      const term = c.req.termYears;
+      let terms = term == null ? 'Term unknown; hurdle 14 needs 7+ years.' : term >= 7 ? 'Term ' + term + ' years meets hurdle 14.' : 'Term ' + term + ' years fails hurdle 14 (needs 7+).';
+      const who = partners.length ? 'Lease to ' + partners[0].name + (partners[0].calledOff ? ' (homes already placed)' : ' (not yet asked)') + '. ' : (c.req.holders.length ? 'Lease to a provider on it (none recorded in this town). ' : 'No partner recorded. ');
+      const rent = u.ok ? (rentKnown ? 'Contract rent £' + Math.round(u.rent).toLocaleString('en-GB') + ' a year. ' : 'Rent unknown; assumed £' + Math.round(u.rent).toLocaleString('en-GB') + ' a year (' + u.assumptions.ownerSharePct + '% of the allowance). ') : 'Rent unknown. ';
+      out.push({
+        id: c.id, name: c.req.name, buyer: c.req.buyer, url: src ? src.url : '', stage: c.stage, deadline: c.stage.deadline, value: num(fw.value_gbp),
+        rentBasis: lt.rent_basis || 'Unknown', term: lt.term || 'Unknown', repairs: lt.repairs || lt.voids || 'Unknown',
+        partners: partners.map(function (p) { return {name: p.name, calledOff: p.calledOff}; }), nHolders: c.req.holders.length,
+        verdict: u.verdict, rent: u.ok ? u.rent : null, rentKnown: rentKnown, priority: c.priority.total,
+        businessCase: who + rent + terms
+      });
+    });
+    const rank = {pass: 0, clear: 0, fail: 1, none: 2};
+    return out.sort(function (a, b) { return rank[a.verdict.key] - rank[b.verdict.key] || (b.partners.length ? 1 : 0) - (a.partners.length ? 1 : 0) || a.stage.order - b.stage.order || b.priority - a.priority; });
+  }
+  function townOfCity(city) {
+    const t = String(city || '');
+    if (/bristol/i.test(t)) return 'Bristol';
+    if (/cheltenham/i.test(t)) return 'Cheltenham';
+    if (/manchester/i.test(t)) return 'Manchester';
+    return t;
+  }
+
+  function verdictOf(g, termFit) {
+    const fails = hardFails(g);
+    if (fails.length) return {key: 'fail', label: 'Fails', short: 'FAIL', why: 'Fails gate ' + fails.map(function (f) { return f.n; }).join(', ') + ': ' + fails[0].name + '.'};
+    if (termFit === false) return {key: 'fail', label: 'Fails on term', short: 'FAIL', why: 'The contract term on file is under the 7 years gate 14 needs.'};
+    if (g.verdict === 'PASS') return {key: 'pass', label: 'Passes 14 of 14', short: 'PASS', why: 'All 14 hurdles are cleared.'};
+    const open = g.gates.filter(function (x) { return x.status !== 'pass'; }).map(function (x) { return x.n; });
+    return {key: 'clear', label: 'Clears the numbers', short: 'CLEARS', why: 'No hurdle fails. Still open: gate ' + open.join(', ') + ' (evidence or IC ratification).'};
+  }
+
+  // Underwrite one site. Contract rent, when the framework states one, replaces the allowance.
+  function underwrite(site, ctx, req, evidence) {
+    const a = config(ctx.gates, ctx.assumptions);
+    const out = {site: site, assumptions: a, notes: []};
+    const mix = unitMix(site, a);
+    out.mix = mix;
+    let price = site.guide, priceBasis = site.guideBasis || 'guide';
+    if (!(price > 0)) {
+      const e = estPrice(site, ctx.prices);
+      if (e) { price = e.price * (mix.units > 1 && !mix.shared ? mix.units : 1); priceBasis = 'estimate'; out.notes.push(e.why); }
+    }
+    out.price = price || null; out.priceBasis = price ? priceBasis : '';
+    if (price && priceBasis !== 'estimate') {
+      const e = estPrice(site, ctx.prices);
+      const per = price / (mix.units > 1 && !mix.shared ? mix.units : 1);
+      if (e && per < e.price * 0.35) out.priceFlag = 'Guide is ' + Math.round(per / e.price * 100) + '% of the area median. Check tenure: shared ownership, short lease, ground rent or a part interest.';
+    }
+    const lha = lhaArea(site, ctx.rents);
+    out.lha = lha;
+    let monthly = null, incomeWhy = '';
+    if (req && req.annualRent) { monthly = req.annualRent / 12; incomeWhy = 'Rent stated on the contract.'; }
+    else if (lha) {
+      const key = mix.shared ? 'shared' : String(mix.beds);
+      const rate = lha.monthly[key];
+      if (rate) {
+        monthly = rate * (lha.proxy ? 1 - a.proxyHaircutPct / 100 : 1);
+        incomeWhy = 'Local Housing Allowance ' + (mix.shared ? 'shared room' : mix.beds + '-bed') + ', ' + lha.brma + ', £' + rate + ' a month' + (lha.proxy ? ', less ' + a.proxyHaircutPct + '% (area not confirmed)' : '') + '.';
+      }
+    }
+    const contractIncome = monthly ? monthly * 12 * mix.units : null;
+    out.contractIncome = contractIncome; out.incomeWhy = incomeWhy;
+    out.rent = contractIncome ? contractIncome * a.ownerSharePct / 100 : null;
+    const conf = [];
+    if (priceBasis === 'estimate') conf.push('price estimated');
+    if (mix.assumed) conf.push('beds assumed');
+    if (lha && lha.proxy) conf.push('allowance area not confirmed');
+    if (out.priceFlag) conf.push('guide far below area median');
+    out.confidence = !price || !out.rent ? 'none' : conf.length === 0 ? 'A' : (priceBasis !== 'estimate' && !out.priceFlag && conf.length === 1 ? 'B' : 'C');
+    out.confidenceWhy = conf.length ? conf.join(', ') : 'Price and bedrooms are on the listing; allowance area confirmed.';
+    if (!price || !out.rent) {
+      out.ok = false;
+      out.missing = [!price ? 'price' : null, !out.rent ? 'rent (no allowance for this area or form)' : null].filter(Boolean);
+      out.verdict = {key: 'none', label: 'Not underwritten', short: '—', why: 'Missing ' + out.missing.join(' and ') + '.'};
+      return out;
+    }
+    const termFit = req && req.termYears != null ? req.termYears >= 7 : null;
+    const ev = Object.assign({}, evidence || {});
+    const run = runGates(price, out.rent, a, ctx.gates, ev);
+    if (!run.ok) { out.ok = false; out.missing = run.missing; out.verdict = {key: 'none', label: 'Not underwritten', short: '—', why: 'Model needs ' + run.missing.join(', ') + '.'}; return out; }
+    out.ok = true; out.run = run; out.termFit = termFit;
+    out.grossYield = out.rent / price;
+    out.noiYield = run.result.yieldOnCost;
+    out.cleared = run.gates.cleared;
+    out.fails = hardFails(run.gates).length;
+    out.verdict = verdictOf(run.gates, termFit);
+    out.ceiling = undefined; out.headroom = undefined;
+    if (!ctx.skipCeiling) addCeiling(out, ctx, ev);
+    return out;
+  }
+
+  // Price x rent-share grid: how many gates fail at each point.
+  function sensitivity(site, ctx, req, evidence) {
+    const base = underwrite(site, Object.assign({}, ctx, {skipCeiling: true}), req, evidence);
+    if (!base.ok) return null;
+    const prices = [-0.2, -0.1, 0, 0.1, 0.2];
+    const shares = [70, 75, 80, 85, 90];
+    const rows = shares.map(function (sh) {
+      return prices.map(function (dp) {
+        const a = Object.assign({}, ctx.assumptions || {}, {ownerSharePct: sh});
+        const u = underwrite(Object.assign({}, site, {guide: base.price * (1 + dp), guideBasis: base.priceBasis}), Object.assign({}, ctx, {assumptions: a, skipCeiling: true}), req, evidence);
+        return {share: sh, dp: dp, verdict: u.verdict.key, fails: u.fails, cleared: u.cleared};
+      });
+    });
+    return {prices: prices, shares: shares, rows: rows, basePrice: base.price};
+  }
+
+  // ---------- 5. Join everything ----------
+  function build(data, opts) {
+    const MM = root.MatchModel;
+    const o = opts || {};
+    const today = o.today || new Date().toISOString().slice(0, 10);
+    const reqs = MM.buildRequirements(data.frameworks, data.partners, data.presence, data.offers);
+    const fwItems = (data.frameworks && data.frameworks.items) || [];
+    const isCurrent = o.isCurrent || function (lot) {
+      if (!lot || lot.stale) return false;
+      if (!/^(upcoming|available)$/i.test(String(lot.status || ''))) return false;
+      const d = String(lot.auction_date || '').slice(0, 10);
+      return !(d && d < today);
+    };
+    const lots = (data.lots && data.lots.lots) || [];
+    const supplies = lotSupply(lots, isCurrent).concat(blockSupply(data.blocks));
+    const s106Excluded = lots.filter(isS106).length + (((data.blocks && data.blocks.listings) || []).filter(isS106).length);
+    const ctx = {gates: data.gates, rents: data.rents, prices: data.prices, assumptions: o.assumptions || {}, skipCeiling: !!o.skipCeiling};
+    const evidenceFor = o.evidenceFor || function () { return {}; };
+
+    // Underwrite each site once, with no contract rent. Contract-specific rent is rare and re-run on the match.
+    const uw = {};
+    const residential = supplies.filter(function (s) { return ['house', 'flat', 'hmo', 'unknown'].indexOf(s.form) >= 0; });
+    residential.forEach(function (s) { uw[s.id] = underwrite(s, ctx, null, evidenceFor(s.id)); });
+
+    const contracts = reqs.map(function (req, i) {
+      const fw = fwItems[i];
+      const stage = stageOf(fw);
+      const matches = [];
+      residential.forEach(function (s) {
+        const m = MM.score(req, s);
+        if (!m) return;
+        let u = uw[s.id];
+        if (req.annualRent) u = underwrite(s, ctx, req, evidenceFor(s.id));
+        else if (u.ok && req.termYears != null && req.termYears < 7 && u.verdict.key !== 'fail') {
+          u = Object.assign({}, u, {termFit: false, verdict: verdictOf(u.run.gates, false)});
+        }
+        matches.push({site: s, fit: m, uw: u});
+      });
+      matches.sort(function (x, y) { return rankKey(y) - rankKey(x); });
+      const stats = {sites: matches.length, clear: matches.filter(function (m) { return m.uw.verdict.key === 'clear' || m.uw.verdict.key === 'pass'; }).length,
+        pass: matches.filter(function (m) { return m.uw.verdict.key === 'pass'; }).length,
+        underwritten: matches.filter(function (m) { return m.uw.ok; }).length};
+      const pr = priority(fw, req, stage, stats);
+      const evidence = evidenceOf(fw, req);
+      return {id: req.id, index: i, fw: fw, req: req, stage: stage, ask: askText(req), matches: matches, stats: stats, priority: pr,
+        evidence: evidence, group: groupOf(stage, fw, evidence),
+        daysLeft: stage.deadline ? daysBetween(today, stage.deadline) : null};
+    });
+    contracts.sort(function (a, b) { return a.stage.order - b.stage.order || b.priority.total - a.priority.total; });
+
+    const sites = residential.map(function (s) {
+      const on = contracts.filter(function (c) { return c.stage.bucket !== 'other' && c.matches.some(function (m) { return m.site.id === s.id; }); });
+      return {site: s, uw: uw[s.id], contracts: on};
+    });
+    return {today: today, contracts: contracts, sites: sites, supplyCount: supplies.length, s106Excluded: s106Excluded, residentialCount: residential.length,
+      synergies: synergies(contracts, data.partners), funnel: funnel(contracts, sites), assumptions: config(data.gates, o.assumptions)};
+  }
+  function rankKey(m) {
+    const v = ({pass: 4, clear: 3, fail: 1, none: 0}[m.uw.verdict.key] || 0) - (m.uw.priceFlag ? 0.5 : 0);
+    return v * 1000 + (m.uw.headroom != null ? Math.max(-0.99, Math.min(2, m.uw.headroom)) * 100 : -200) + m.fit.points / 10;
+  }
+
+  function funnel(contracts, sites) {
+    const live = contracts.filter(function (c) { return c.stage.bucket !== 'other'; });
+    const withSites = live.filter(function (c) { return c.stats.sites > 0; });
+    const matched = sites.filter(function (s) { return s.contracts.length; });
+    return [
+      {label: 'Current and upcoming contracts', n: live.length},
+      {label: 'Contracts with a site we can buy', n: withSites.length},
+      {label: 'Sites matched to a contract', n: matched.length},
+      {label: 'Sites underwritten', n: matched.filter(function (s) { return s.uw.ok; }).length},
+      {label: 'Sites that clear the numbers', n: matched.filter(function (s) { return s.uw.verdict.key === 'clear' || s.uw.verdict.key === 'pass'; }).length},
+      {label: 'Sites passing all 14', n: matched.filter(function (s) { return s.uw.verdict.key === 'pass'; }).length}
+    ];
+  }
+
+  // Partner x contract x site. Who to call, with what.
+  function synergies(contracts, partnersFile) {
+    const partners = (partnersFile && partnersFile.partners) || [];
+    const byName = {};
+    partners.forEach(function (p) { byName[p.name] = p; });
+    const rows = {};
+    contracts.forEach(function (c) {
+      if (c.stage.bucket === 'other') return;
+      (c.req.holders || []).forEach(function (h) {
+        const p = byName[h.name] || {};
+        const r = rows[h.name] || (rows[h.name] = {name: h.name, no: h.no, kind: h.kind, cities: h.cities || [], calledOff: !!h.calledOff,
+          turnover: p.turnover || null, netAssets: p.net_assets != null ? p.net_assets : null, insolvency: !!p.insolvency, overdue: !!p.overdue,
+          goingConcern: p.going_concern || null, contracts: [], sites: {}, clear: {}, value: 0});
+        r.contracts.push({name: c.req.name, stage: c.stage.label, priority: c.priority.total});
+        r.value += num(c.fw.value_gbp) || 0;
+        c.matches.forEach(function (m) {
+          const inTown = (h.cities || []).some(function (city) { return town(city) === m.site.town || (town(city) === 'Manchester' && m.site.region === 'GM'); });
+          if (!inTown) return;
+          r.sites[m.site.id] = m;
+          if (m.uw.verdict.key === 'clear' || m.uw.verdict.key === 'pass') r.clear[m.site.id] = m;
+        });
+      });
+    });
+    return Object.keys(rows).map(function (k) {
+      const r = rows[k];
+      const nSites = Object.keys(r.sites).length, nClear = Object.keys(r.clear).length;
+      const risk = r.insolvency || r.overdue || (r.netAssets != null && r.netAssets < 0);
+      const score = Math.min(40, r.contracts.length * 8) + Math.min(20, nSites) + Math.min(30, nClear * 6) + (r.calledOff ? 10 : 0) - (risk ? 25 : 0);
+      const best = Object.keys(r.clear).map(function (id) { return r.clear[id]; }).filter(function (m) { return !m.uw.priceFlag; }).sort(function (a, b) { return (b.uw.headroom || 0) - (a.uw.headroom || 0); }).slice(0, 3);
+      let action = 'Monitor';
+      if (risk) action = 'Check covenant first';
+      else if (nClear && r.calledOff) action = 'Offer sites now';
+      else if (nClear) action = 'Offer sites, confirm call-off';
+      else if (nSites) action = 'Agree rent basis';
+      return Object.assign({}, r, {nSites: nSites, nClear: nClear, risk: risk, score: Math.max(0, score), best: best, action: action});
+    }).sort(function (a, b) { return b.score - a.score; });
+  }
+  function town(city) {
+    const t = String(city || '');
+    if (/bristol/i.test(t)) return 'Bristol';
+    if (/cheltenham/i.test(t)) return 'Cheltenham';
+    if (/manchester/i.test(t)) return 'Manchester';
+    return t;
+  }
+
+  root.EngineModel = Object.freeze({
+    DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
+    guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);

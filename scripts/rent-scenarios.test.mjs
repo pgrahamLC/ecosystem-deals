@@ -67,21 +67,21 @@ test('base and downside bids use the same yield and a lower allowance rent', () 
   assert.equal(base.onPrice, true);
 });
 
-test('stored Bristol and Lothian rates match the official monthly tables', () => {
+test('stored Bristol and Lothian rates match the official monthly tables (ONS Oct 2026 release)', () => {
   const book = JSON.parse(fs.readFileSync('data/rent-scenarios.json', 'utf8'));
   assert.deepEqual(book.lha.areas.Bristol.monthly, { shared: 511.33, 1: 900, 2: 1095, 3: 1300, 4: 1850 });
   assert.deepEqual(book.lha.areas.Edinburgh.monthly, { shared: 475, 1: 750, 2: 970, 3: 1375, 4: 2180 });
-  assert.equal(book.omr.areas.Bristol.monthly[2], 1551);
-  assert.equal(book.omr.areas.Edinburgh.monthly[2], 1324);
-  assert.equal(book.omr.areas.Glasgow.monthly[2], 1091);
-  assert.equal(book.omr.areas.Liverpool.monthly[2], 840);
-  assert.equal(book.omr.areas.Wirral.monthly[1], 574);
-  assert.equal(book.omr.areas['Cheshire East'].monthly[2], 905);
-  assert.equal(book.omr.areas['Cheshire West and Chester'].monthly[3], 1132);
-  assert.equal(book.omr.areas.Warrington.monthly[2], 839);
-  assert.equal(book.omr.areas.Halton.monthly[2], 690);
-  assert.equal(book.omr.areas.Birmingham.monthly[2], 1009);
-  assert.equal(book.omr.month, 'Sep 2026');
+  assert.equal(book.omr.areas.Bristol.monthly[2], 1563);
+  assert.equal(book.omr.areas.Edinburgh.monthly[2], 1325);
+  assert.equal(book.omr.areas.Glasgow.monthly[2], 1090);
+  assert.equal(book.omr.areas.Liverpool.monthly[2], 842);
+  assert.equal(book.omr.areas.Wirral.monthly[1], 575);
+  assert.equal(book.omr.areas['Cheshire East'].monthly[2], 914);
+  assert.equal(book.omr.areas['Cheshire West and Chester'].monthly[3], 1144);
+  assert.equal(book.omr.areas.Warrington.monthly[2], 844);
+  assert.equal(book.omr.areas.Halton.monthly[2], 692);
+  assert.equal(book.omr.areas.Birmingham.monthly[2], 1015);
+  assert.equal(book.omr.month, 'Oct 2026');
   assert.equal(book.lha.areas.Liverpool.monthly[2], 595);
   assert.equal(book.lha.areas.Birmingham.monthly[2], 750);
   assert.equal(book.lha.areas.Warrington.brma, 'North Cheshire');

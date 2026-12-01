@@ -416,12 +416,12 @@
       + '</div><div><h3>The rent and the loan</h3>'
       + field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.')
       + field('deal-void-months', 'Holding void, months', file.costs.holdingVoidMonths, 'Months with no rent while you hold. Used on the income route.')
-      + field('deal-ltv', 'Loan share of the price, %', engaged ? file.debt.ltvPct : state.ltv, 'How much of the price is borrowed. This is sometimes called LTV.', true)
-      + field('deal-interest', 'Interest on this loan, %', engaged ? file.debt.debtRatePct : state.interest, 'The yearly interest you expect to pay on this loan.', true)
+      + field('deal-ltv', 'Loan, % of price', engaged ? file.debt.ltvPct : state.ltv, 'How much of the price is borrowed. This is sometimes called LTV.', true)
+      + field('deal-interest', 'Interest rate, %', engaged ? file.debt.debtRatePct : state.interest, 'The yearly interest you expect to pay on this loan.', true)
       + field('deal-hold-months', 'Hold, months', holdMonths, 'How long you keep the homes. 15 means fifteen months. 36 is the three year starting point.', true)
       + field('deal-completion', 'Completion month', engaged ? file.assumptions.completionMonth : state.completionMonth, '0 means you complete now and rent can start at once. The full model starts at 18 months until you change this.')
       + '</div><div><h3>Exit and breaks</h3>'
-      + field('gate-exit', 'Sale yield, %', engaged ? file.assumptions.exitYieldPct : anchors.exitYield * 100, 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
+      + field('gate-exit', 'Exit yield, %', engaged ? file.assumptions.exitYieldPct : anchors.exitYield * 100, 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
       + field('deal-down-exit', 'Worse case sale yield, %', file.assumptions.downsideExitYieldPct, 'Leave blank to use the standard test, which is 0.5 points higher than the sale yield.')
       + field('deal-down-rent', 'Worse case rent cut, %', file.assumptions.downsideRentCutPct, 'Leave blank to use the standard test, which cuts rent by 10%.')
       + field('deal-break', 'Lease break, months', file.incomeHold.leaseBreakMonths, 'Months until a break. Hurdle 14 needs 7 years with no break. This does not by itself tick that hurdle.')

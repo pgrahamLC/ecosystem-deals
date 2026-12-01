@@ -211,7 +211,7 @@
     return '<section class="ios-buy"><p class="lc-kicker">Agent view</p><h2>' + esc(name) + '</h2><p>' + esc(verdict(info)) + '</p>' +
       (buyCards ? buyCards + moreBuys : '<p>None of the current leads is a buy on these tests.</p>' + nearestCards) +
       '<details class="ios-disc"><summary>Skip, and why</summary>' + (skipCards || '<p>No named skip.</p>') + quiet + '</details>' +
-      '<details class="ios-disc"><summary>How each scored lead was read</summary><p>A discount needs both a floor area and a price on that lead. A gap needs the bedrooms stated on that lead, and an ONS rent for this local authority. Neither is guessed.</p><ul>' + (full || '<li>No lead had a price, a floor area, or stated bedrooms.</li>') + '</ul></details></section>';
+      '<details class="ios-disc"><summary>How each scored lead was read</summary><p>A discount needs both a floor area and a price on that lead. A gap needs the bedrooms stated on that lead, and an open-market rent for this local authority. Neither is guessed.</p><ul>' + (full || '<li>No lead had a price, a floor area, or stated bedrooms.</li>') + '</ul></details></section>';
   }
 
   function paint(host) {

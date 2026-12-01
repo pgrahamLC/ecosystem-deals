@@ -259,14 +259,14 @@
     const state = (typeof UW !== 'undefined' && UW.state) || {};
     const api = window.lcRentScenarios;
     const data = api && api.current && api.current();
-    if (!api || !data || !data.omr) return '<p>The return uses the rent on this deal. It does not substitute an ONS average.</p>';
+    if (!api || !data || !data.omr) return '<p>The return uses the rent on this deal. It does not substitute an open-market average.</p>';
     const area = api.areaOf(state);
-    if (area === 'Cheshire') return '<p>Cheshire is more than one council, so no single ONS rent is applied. The return uses the rent on this deal.</p>';
+    if (area === 'Cheshire') return '<p>Cheshire is more than one council, so no single open-market rent is applied. The return uses the rent on this deal.</p>';
     const row = area && data.omr.areas && data.omr.areas[area];
     const beds = api.chosenBeds(state);
     const rent = row && row.monthly && beds && beds !== '4' && beds !== 'shared' ? row.monthly[beds] : null;
-    if (!(rent > 0)) return '<p>The return uses the rent on this deal. It does not substitute an ONS average.</p>';
-    return '<p>ONS ' + area + ' ' + beds + '-bed average is £' + Math.round(rent).toLocaleString('en-GB') + ' a month, ' + (data.omr.month || 'September 2026') + '. The return uses the rent on this deal, not that average.</p>';
+    if (!(rent > 0)) return '<p>The return uses the rent on this deal. It does not substitute an open-market average.</p>';
+    return '<p>Open market ' + area + ' ' + beds + '-bed average is £' + Math.round(rent).toLocaleString('en-GB') + ' a month, ' + (data.omr.month || 'September 2026') + '. The return uses the rent on this deal, not that average.</p>';
   }
   function resultsHtml(deal) {
     if (!deal || !(deal.buy > 0)) {

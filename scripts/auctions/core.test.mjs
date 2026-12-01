@@ -307,3 +307,23 @@ test('scraped chrome is not an address, and a real street inside it is kept', ()
   assert.equal(cleanAddress('rch Show / Hide Map Legal pack Auction Updates Register to bid Auction Dates Lot 1 Green Gardens, Brockworth, GL3 4NJ'), 'Lot 1 Green Gardens, Brockworth, GL3 4NJ');
   assert.equal(cleanAddress('section. Pre-auction Marketing 12 Modern Method Leasehold 2 bed Terraced Tottington Road, BURY , Lancashire, BL8 1ST'), '2 bed Terraced Tottington Road, BURY , Lancashire, BL8 1ST');
 });
+
+test('a guide given only as text becomes the guide when it is one figure', () => {
+  assert.equal(lot({ guide_price: null, guide_price_text: '£70,000+' }).guide_price, 70000);
+  assert.equal(lot({ guide_price: null, guide_price_text: 'Guide Price* : £85,000' }).guide_price, 85000);
+  assert.equal(lot({ guide_price: null, guide_price_text: '£45,000-£55,000' }).guide_price, null);
+  assert.equal(lot({ guide_price: null, guide_price_text: '£750' }).guide_price, null);
+});
+
+test('S106 stock is flagged from the lot text', () => {
+  assert.equal(lot({ title: '2 bed flat (S106 restricted)' }).s106, true);
+  assert.equal(lot({ title: 'Shared ownership apartment, 40% share' }).s106, true);
+  assert.equal(lot({ title: '2 bed flat', description: 'Subject to a Section 106 agreement' }).s106, true);
+  assert.equal(lot({ title: '2 bed flat, vacant' }).s106, false);
+});
+
+test('an auction date written into the lot link is used when the lot has none', () => {
+  const l = lot({ auction_date: null, status: 'available', source_url: 'https://www.barnardmarcusauctions.co.uk/auctions/15-december-2026/744585/' });
+  assert.equal(l.auction_date, '2026-12-15');
+  assert.equal(lot({ auction_date: '2026-12-20', source_url: 'https://x.test/auctions/15-december-2026/1/' }).auction_date, '2026-12-20');
+});
