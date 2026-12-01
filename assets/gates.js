@@ -197,7 +197,7 @@
     s.opexMargin = running === '' || running == null ? null : Number(running);
     const annualPct = numOr(file.costs.lauritoAnnualPct, 0);
     if (annualPct > 0 && modelledRent > 0 && typeof UW.tax === 'function') {
-      const sdlt = UW.tax(s.price, homes, s.taxMode || 'auto');
+      const sdlt = UW.tax(s.price, homes, s.taxMode || 'auto', s.pc || s.city);
       const allIn = s.price + sdlt + s.price * s.acqCostsPct / 100 + s.capex;
       s.opexMargin = (Number(s.opexMargin) || 0) + (allIn * annualPct / 100) / modelledRent * 100;
     }

@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 globalThis.window = globalThis;
-['assets/quick-model.js', 'assets/gates-model.js', 'assets/rent-gap.js', 'plan2/match-model.js', 'engine/engine-model.js'].forEach((f) => require(path.join(ROOT, f)));
+['assets/purchase-tax.js', 'assets/quick-model.js', 'assets/gates-model.js', 'assets/rent-gap.js', 'plan2/match-model.js', 'engine/engine-model.js'].forEach((f) => require(path.join(ROOT, f)));
 const E = globalThis.EngineModel;
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const gates = read('data/market-entry/gates.json');
@@ -149,4 +149,34 @@ test('a BiP Tracker notice linked to a contract sets its forecast', () => {
   assert.match(closed.label, /Award due/);
   const R = {today: '2026-12-01', contracts: [c]};
   assert.deepEqual(E.bipNew(R, bip).map((n) => n.id), [2]);
+});
+
+test('a Glasgow flat pays LBTT and ADS, an English flat pays SDLT', () => {
+  const g = E.underwrite(flat({address: 'Flat 1, Glasgow G5 9RR', postcode: 'G5 9RR', city: 'Glasgow', town: 'Glasgow', region: 'SC', guide: 80000}), ctx, null, {});
+  assert.equal(g.costs.tax.country, 'Scotland');
+  assert.equal(g.costs.tax.total, 6400); // LBTT nil band; ADS 8% of 80,000
+  const e = E.underwrite(flat({guide: 80000}), ctx, null, {});
+  assert.equal(e.costs.tax.country, 'England');
+  assert.equal(e.costs.tax.total, 4000); // 5% higher rate on the first 125,000
+});
+
+test('operating costs are itemised and fixed costs stay fixed in the downside', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  const labels = u.costs.opex.lines.map((l) => l.label).join(' | ');
+  ['Voids', 'LC asset fee', 'Repairs', 'Compliance', 'Service charge', 'Lifecycle', 'SPV admin'].forEach((w) => assert.match(labels, new RegExp(w)));
+  const fixed = u.costs.opex.fixed;
+  assert.ok(fixed > 0);
+  // At 90% of the rent the opex share is higher, because the fixed lines do not shrink.
+  assert.ok(u.costs.opexPctAt(u.rent * 0.9) > u.costs.opexPctAt(u.rent));
+  // NOI equals rent less every line.
+  assert.equal(Math.round(u.noi), Math.round(u.rent - u.costs.opex.lines.reduce((t, l) => t + l.amount, 0)));
+});
+
+test('acquisition costs and works are in the all-in cost', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  const p = E.purchase(u);
+  const allIn = p.rows[p.rows.length - 1].value;
+  assert.equal(Math.round(allIn), Math.round(u.price + u.costs.acq.total + u.costs.works.total));
+  assert.equal(Math.round(u.run.result.allIn), Math.round(allIn));
+  assert.ok(p.rows.some((r) => /EPC/.test(r.label)) && p.rows.some((r) => /Contingency/.test(r.label)));
 });
