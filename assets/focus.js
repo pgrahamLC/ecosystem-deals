@@ -356,11 +356,13 @@
       const plain = p.textContent.replace(/\s+/g, ' ').trim();
       if (plain.length < 170) return;
       const full = p.innerHTML;
-      const short = plain.slice(0, 118).replace(/\s+\S*$/, '');
-      p.textContent = short + '. ';
+      // Cut at the end of the first sentence when it is short enough, otherwise at a word with an ellipsis.
+      const first = (plain.match(/^.{40,160}?[.!?](?=\s|$)/) || [])[0];
+      const short = first || plain.slice(0, 140).replace(/\s+\S*$/, '') + '…';
+      p.textContent = short + ' ';
       const details = document.createElement('details');
       details.className = 'lc-inline';
-      details.innerHTML = '<summary>Full note</summary><div>' + full + '</div>';
+      details.innerHTML = '<summary>More</summary><div>' + full + '</div>';
       p.appendChild(details);
       p.dataset.clipped = '1';
     });

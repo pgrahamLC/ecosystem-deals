@@ -99,3 +99,6 @@ details.fold>summary .fs b{color:var(--ink)}
 details.fold>summary:hover{background:var(--grid);border-radius:10px}
 details.fold .fb{padding:0 16px 14px}
 @media (max-width:760px){details.fold>summary{flex-direction:column;align-items:flex-start}details.fold>summary .fs{text-align:left}}
+.howto{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0 0 14px;padding:0}
+.howto li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px 6px 6px;font-size:13px;color:var(--mut)}
+.howto b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px}

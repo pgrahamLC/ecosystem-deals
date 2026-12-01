@@ -148,7 +148,8 @@
     const lv = live();
     const soon = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; }).length;
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
+    let h = '<ol class="howto"><li><b>1</b> Pick a property that passes</li><li><b>2</b> Open it: max bid, income to cash, 14 hurdles, contracts</li><li><b>3</b> Add to note, then Export note for IC</li></ol>';
+    h += '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
     h += '<div class="ctl">' + Object.keys(LISTS).map(function (key) { return '<button type="button" class="chip' + (S.list === key ? ' on' : '') + '" data-list="' + key + '">' + LISTS[key][0] + ' <b>' + counts[key] + '</b></button>'; }).join('')
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';

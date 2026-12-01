@@ -1,0 +1,46 @@
+/* One type scale for every dashboard page. Loaded last so it wins over laurito.css (13px) and ios.css (17px).
+   Body 14 · small 12 · page title 26 · section 16 · tile number 22. Weights 400 / 600 / 700 only. Same scale as the Contract Engine. */
+body{font-size:14px!important;line-height:1.45}
+body button,body input,body select,body textarea{font-size:14px!important}
+body p,body li,body td,body label,body summary,body dd,body dt{font-size:14px!important}
+body th{font-size:12px!important;font-weight:600!important;letter-spacing:.03em}
+
+/* Small print: sources, footnotes, tile captions, kickers. */
+body .bd-src,body .foot,body .bd-tile>span,body .lc-stats span,body .dm-kpi span,body .bd-kicker,body .lc-kicker,body .qm-k,
+body .deal-help,body .lc-purpose,body .qm-sub,body .qm-note,body .bd-key,body small,body .src-pill,body .dm-why,body .lc-note{font-size:12px!important}
+body .bd-kicker,body .lc-kicker,body .qm-k{text-transform:uppercase;letter-spacing:.06em;color:var(--mut,#3d4c59)}
+
+/* Headings. */
+body h1{font-size:26px!important;font-weight:700!important;line-height:1.2!important;margin:2px 0 12px!important}
+body h2{font-size:16px!important;font-weight:600!important;line-height:1.3!important}
+body h3,body h4{font-size:14px!important;font-weight:600!important}
+
+/* Headline numbers. */
+body .bd-tile b,body .lc-stats b,body .kpi b,body .qm-tiles b{font-size:22px!important;font-weight:700!important;line-height:1.2}
+body .dm-kpi b{font-size:16px!important;font-weight:700!important;line-height:1.3}
+/* Headline tiles: equal width on one row, wrapping to two per row on a phone. */
+body .bd-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+body .bd-kpis>*{grid-column:auto!important}
+
+/* A status inside a tile is a pill, not a banner. */
+body .bd-tile .verdict-badge{display:inline-block!important;width:auto!important;font-size:14px!important;padding:2px 10px!important;margin:2px 0!important;border-radius:6px!important}
+
+/* No italics or extra-heavy weights for figures. */
+body .bd-bar em,body .bd-row em,body .bd-chart em{font-style:normal!important}
+body b,body strong{font-weight:700}
+
+/* Collapsible rows and section titles share one size. */
+body .bd-row-fold>summary .t{font-size:15px!important}
+body .bd-row-fold>summary .s{font-size:13px!important}
+body .lc-fold>summary,body details.bd-fold>summary,body .ios-disc>summary{font-size:14px!important;font-weight:600!important}
+
+/* Filters: normal-height controls, not large pills. */
+body .ctl select,body .ctl input,body .me-panel select,body .me-panel input{min-height:36px!important;padding:6px 10px!important}
+
+/* Stragglers from older sheets: nav buttons, 650 / 800 weights, the Leads home counts. */
+body .mainnav .mainb,body .lc-more-menu button,body .lc-more-menu a{font-size:15px!important;font-weight:600!important}
+body .dm-n,body .dm-sec{font-size:14px!important;font-weight:700!important}
+body .aq-eyebrow,body .aq-grade,body .bd-badge,body .bd-buy-tag{font-weight:600!important}
+body .deal-step label,body .deal-step label span,body .gn-add label{font-weight:600!important}
+body .bd-kpis>.bd-tile{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important}
+body .bd-tile .verdict-badge{display:table!important}
