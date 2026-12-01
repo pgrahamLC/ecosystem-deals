@@ -6,13 +6,17 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function k(v) {
     if (v == null || !isFinite(v)) return '—';
-    if (Math.abs(v) >= 1e6) return '£' + (v / 1e6).toFixed(2).replace(/0$/, '').replace(/\.$/, '') + 'm';
+    if (Math.abs(v) >= 1e9) return '£' + (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'bn';
+    if (Math.abs(v) >= 1e6) return '£' + (v / 1e6).toFixed(Math.abs(v) < 1e7 ? 2 : 1).replace(/\.?0+$/, '') + 'm';
     if (Math.abs(v) >= 1e3) return '£' + (Math.round(v / 100) / 10).toString().replace(/\.0$/, '') + 'k';
     return '£' + Math.round(v);
   }
   function money(v) { return v == null || !isFinite(v) ? '—' : '£' + Math.round(v).toLocaleString('en-GB'); }
   function pct(v) { return v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%'; }
   function rel(v) { if (v == null || !isFinite(v)) return ''; const p = Math.round(Math.abs(v) * 100); return p === 0 ? 'at guide' : p + '% ' + (v < 0 ? 'below' : 'above'); }
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function day(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : String(iso || ''); }
+  function plain(t, n) { t = String(t || '').trim(); if (!t || /^unknown$/i.test(t)) return 'unknown'; if (/^not published/i.test(t)) return 'not published'; return t.length > n ? t.slice(0, n - 1) + '…' : t; }
   function pill(kind, text) { return '<span class="pill ' + kind + '">' + esc(text) + '</span>'; }
   function list(items) { return items.map(function (x) { return '<li>' + x + '</li>'; }).join(''); }
   function join(a) { return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
@@ -55,6 +59,12 @@
     '.steps span{color:#3d3c39;font-size:14px}',
     '.foot{color:#7c7b77;font-size:13.5px}',
     '.warn{color:#8e2626}',
+    '.rows li.less{color:#6b6a66}',
+    '.rows li.sub{font-weight:600}',
+    '.rows li.total{font-weight:700;border-top:2px solid #1d1d1b;margin-top:2px}',
+    '.opt a{color:#1f4f8f;text-decoration:none}',
+    '.opt .case{color:#55544f;font-size:13.5px}',
+    '.card h2+.opt{border-top:0;padding-top:0}',
     '@media(max-width:760px){.page{padding:16px}.cols{grid-template-columns:1fr}.steps .grid{grid-template-columns:1fr}.head{flex-direction:column}.pill{white-space:normal}.rows li span:last-child{white-space:normal}}',
     '@media print{body{background:#fff}.bar{display:none}.page{padding:0}.p2{break-before:page}@page{margin:12mm;size:A4 landscape}}'
   ].join('\n');
@@ -94,6 +104,15 @@
     return '<div class="card"><h2>Why it ' + (works ? 'works' : 'fails') + ' for Laurito</h2><ul class="plain">' + list(lines) + '</ul></div>';
   }
 
+  function bridgeCard(it) {
+    const b = root.EngineModel && root.EngineModel.bridge(it.uw);
+    if (!b) return '<div class="card"><h2>Income to cash, year 1</h2><p>Not available.</p></div>';
+    return '<div class="card"><h2>Income to cash, year 1</h2><ul class="rows">' + b.rows.map(function (x) {
+      const v = x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value);
+      return '<li class="' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + v + '</span></li>';
+    }).join('') + '</ul><div class="helps">Cash on cash ' + pct(b.cashOnCash) + ' on ' + money(b.equity) + ' equity</div></div>';
+  }
+
   function priceCard(it) {
     const tg = it.targets;
     if (!tg) return '<div class="card"><h2>Price that would work</h2><p>Not available.</p></div>';
@@ -104,6 +123,19 @@
     const nofail = tg.lines[3].price;
     const helps = tg.noWorks != null && nofail != null && tg.noWorks > nofail ? 'Also helps: seller paying for works lifts the no-fail price to ' + k(tg.noWorks) : 'Also helps: a stated bed count and lease term firm up the figures';
     return '<div class="card"><h2>Price that would work</h2><ul class="rows">' + rows.join('') + '</ul><div class="helps">' + esc(helps) + '</div></div>';
+  }
+
+  function altCard(it) {
+    const alts = (it.alternatives || []).slice(0, 4);
+    if (!alts.length) return '<div class="card"><h2>Contracts and business case</h2><p>No live contract covers this town.</p></div>';
+    return '<div class="card"><h2>Contracts and business case</h2>' + alts.map(function (a) {
+      const ok = a.verdict.key === 'clear' || a.verdict.key === 'pass';
+      const name = esc(a.name.replace(/\s*\(.*?\)\s*/g, ' ').trim());
+      const p = a.partners[0];
+      return '<div class="opt"><div class="t"><span>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + name + ' ↗</a>' : name) + '</span>' + pill(ok ? 'green' : 'red', ok ? 'Works' : 'Fails') + '</div>'
+        + '<p>' + esc([a.stage.label + (a.deadline ? ', closes ' + day(a.deadline) : ''), a.value ? k(a.value) : '', 'Rent ' + plain(a.rentBasis, 50), 'Term ' + plain(a.term, 36)].filter(Boolean).join(' · ')) + '</p>'
+        + '<p class="case">' + esc((p ? p.name + (p.calledOff ? ', homes placed' : ', not yet asked') : 'No partner in this town') + ' · ' + (a.rent ? money(a.rent) + ' a year to us' + (a.rentKnown ? '' : ' (assumed)') : 'rent unknown')) + '</p></div>';
+    }).join('') + '</div>';
   }
 
   function optionsCard(it) {
@@ -140,16 +172,18 @@
     items.forEach(function (it) { it.uw.run.gates.gates.forEach(function (g) { if (g.status === 'amber') open[g.n] = 1; }); });
     const openN = Object.keys(open).map(Number).sort(function (a, b) { return a - b; });
     const title = (auction ? 'Decision needed: bid or pass' : 'Decision needed: what we offer') + (n === 1 ? ' on ' + items[0].site.address.split(',')[0] : '');
-    const sub = n + (n === 1 ? ' property' : ' properties') + ', ' + homes + (homes === 1 ? ' home' : ' homes') + ', ' + (auction ? 'guides' : 'asking') + ' ' + k(total) + (n > 1 ? ' in total' : '') + '. ' + (auction ? (dates.length ? 'Auction ' + dates[0] : 'Auction date not published') : 'Private treaty') + '.';
+    const sub = n + (n === 1 ? ' property' : ' properties') + ', ' + homes + (homes === 1 ? ' home' : ' homes') + ', ' + (auction ? 'guides' : 'asking') + ' ' + k(total) + (n > 1 ? ' in total' : '') + '. ' + (auction ? (dates.length ? 'Auction ' + day(dates[0]) : 'Auction date not published') : 'Private treaty') + '.';
     const partners = [];
     items.forEach(function (it) { if (it.partner && partners.indexOf(it.partner.name) < 0) partners.push(it.partner.name); });
     const a = items[0].uw.assumptions;
     const cols = function (f) { return '<div class="cols" style="--n:' + n + '">' + items.map(f).join('') + '</div>'; };
     const body = '<div class="page"><div class="bar"><button onclick="window.print()">Print / Save as PDF</button><button id="dl">Download HTML</button></div>'
-      + '<div class="head"><div><h1>' + esc(title) + '</h1><p>' + esc(sub) + ' Run ' + esc(meta.today) + '.</p></div>' + pill('amber', 'Draft: hurdles ' + join(openN.map(String)) + ' need evidence or IC') + '</div>'
+      + '<div class="head"><div><h1>' + esc(title) + '</h1><p>' + esc(sub) + ' Run ' + esc(day(meta.today)) + '.</p></div>' + pill('amber', 'Draft: hurdles ' + join(openN.map(String)) + ' need evidence or IC') + '</div>'
       + cols(summaryCard)
       + cols(function (it) { return whyCard(it, meta.gilt); })
+      + cols(bridgeCard)
       + cols(priceCard)
+      + cols(altCard)
       + '<div class="p2"></div>'
       + cols(optionsCard)
       + '<div class="steps"><div class="lab">Next steps</div><div class="grid">'

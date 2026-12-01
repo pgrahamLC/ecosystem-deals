@@ -5,33 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laurito Capital — Contract Engine</title>
 <link rel="icon" href="../assets/laurito-mark.png">
-<link rel="stylesheet" href="engine.css?v=20261201">
+<link rel="stylesheet" href="engine.css?v=20261202">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="../index.html"><img src="../assets/laurito-lockup.png" alt="Laurito Capital"></a>
-  <div class="product">Contract Engine<span>Contracts → what they want → sites we can buy → automated underwriting → 14 hurdles</span></div>
+  <div class="product">Contract Engine<span>What to buy, for which contract, at what price</span></div>
   <div id="status" class="status">Loading…</div>
 </header>
 <nav class="tabs" id="tabs">
-  <button type="button" data-v="overview" class="on">Overview</button>
-  <button type="button" data-v="contracts">1 · Contracts</button>
-  <button type="button" data-v="ask">2 · What they want</button>
-  <button type="button" data-v="sites">3 · Sites found</button>
-  <button type="button" data-v="underwrite">4 · Underwrite</button>
-  <button type="button" data-v="partners">Partner synergies</button>
-  <button type="button" data-v="method">Method</button>
+  <button type="button" data-v="buy" class="on">Buy list</button>
+  <button type="button" data-v="contracts">Contracts</button>
+  <button type="button" data-v="property">Property</button>
 </nav>
-<main id="app"><p class="muted pad">Loading contracts, partners, auction lots and rents…</p></main>
-<div id="tip" class="tip" role="tooltip" hidden></div>
+<main id="app"><p class="faint">Loading…</p></main>
 <script src="../assets/quick-model.js"></script>
 <script src="../assets/gates-model.js"></script>
 <script src="../assets/current-lots.js"></script>
 <script>window.lcRentGapNoAutoLoad = true;</script>
 <script src="../assets/rent-gap.js"></script>
 <script src="../plan2/match-model.js"></script>
-<script src="engine-model.js?v=20261201"></script>
-<script src="note.js?v=20261201"></script>
-<script src="engine.js?v=20261201"></script>
+<script src="engine-model.js?v=20261202"></script>
+<script src="note.js?v=20261202"></script>
+<script src="engine.js?v=20261202"></script>
 </body>
 </html>

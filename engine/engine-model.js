@@ -310,6 +310,69 @@
     };
   }
 
+  // Year one: provider income -> our gross rent -> NOI -> net cash after interest.
+  function bridge(u) {
+    if (!u || !u.ok) return null;
+    const a = u.assumptions, r = u.run.result;
+    const gross = u.rent;
+    const opex = gross * a.opexPct / 100;
+    const fee = gross * a.lcFeePct / 100;
+    const noi = gross - opex - fee;
+    const interest = r.interest || 0;
+    const cash = noi - interest;
+    return {
+      rows: [
+        {label: 'Provider contract income', value: u.contractIncome, kind: 'start'},
+        {label: 'Provider share (' + (100 - a.ownerSharePct) + '%)', value: -(u.contractIncome - gross), kind: 'less'},
+        {label: 'Gross rent to us', value: gross, kind: 'sub'},
+        {label: 'Owner costs (' + a.opexPct + '%)', value: -opex, kind: 'less'},
+        {label: 'LC asset fee (' + a.lcFeePct + '%)', value: -fee, kind: 'less'},
+        {label: 'NOI', value: noi, kind: 'sub'},
+        {label: 'Interest (' + a.ltvPct + '% LTV at ' + (+a.ratePct).toFixed(2) + '%)', value: -interest, kind: 'less'},
+        {label: 'Net cash to equity', value: cash, kind: 'total'}
+      ],
+      equity: r.equity,
+      cashOnCash: r.equity > 0 ? cash / r.equity : null
+    };
+  }
+
+  // Every live contract a site matches, with what is known about it. Blank fields say "Unknown".
+  function alternatives(R, siteId) {
+    const out = [];
+    (R.contracts || []).forEach(function (c) {
+      if (c.stage.bucket === 'other') return;
+      const m = c.matches.find(function (x) { return x.site.id === siteId; });
+      if (!m) return;
+      const fw = c.fw || {}, lt = fw.lease_terms || {};
+      const src = (fw.sources || []).find(function (x) { return x && x.url; });
+      const partners = (c.req.holders || []).filter(function (h) {
+        return (h.cities || []).some(function (city) { const t = townOfCity(city); return t === m.site.town || (t === 'Manchester' && m.site.region === 'GM'); });
+      }).sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); });
+      const u = m.uw;
+      const rentKnown = !!c.req.annualRent;
+      const term = c.req.termYears;
+      let terms = term == null ? 'Term unknown; hurdle 14 needs 7+ years.' : term >= 7 ? 'Term ' + term + ' years meets hurdle 14.' : 'Term ' + term + ' years fails hurdle 14 (needs 7+).';
+      const who = partners.length ? 'Lease to ' + partners[0].name + (partners[0].calledOff ? ' (homes already placed)' : ' (not yet asked)') + '. ' : (c.req.holders.length ? 'Lease to a provider on it (none recorded in this town). ' : 'No partner recorded. ');
+      const rent = u.ok ? (rentKnown ? 'Contract rent £' + Math.round(u.rent).toLocaleString('en-GB') + ' a year. ' : 'Rent unknown; assumed £' + Math.round(u.rent).toLocaleString('en-GB') + ' a year (' + u.assumptions.ownerSharePct + '% of the allowance). ') : 'Rent unknown. ';
+      out.push({
+        id: c.id, name: c.req.name, buyer: c.req.buyer, url: src ? src.url : '', stage: c.stage, deadline: c.stage.deadline, value: num(fw.value_gbp),
+        rentBasis: lt.rent_basis || 'Unknown', term: lt.term || 'Unknown', repairs: lt.repairs || lt.voids || 'Unknown',
+        partners: partners.map(function (p) { return {name: p.name, calledOff: p.calledOff}; }), nHolders: c.req.holders.length,
+        verdict: u.verdict, rent: u.ok ? u.rent : null, rentKnown: rentKnown, priority: c.priority.total,
+        businessCase: who + rent + terms
+      });
+    });
+    const rank = {pass: 0, clear: 0, fail: 1, none: 2};
+    return out.sort(function (a, b) { return rank[a.verdict.key] - rank[b.verdict.key] || (b.partners.length ? 1 : 0) - (a.partners.length ? 1 : 0) || a.stage.order - b.stage.order || b.priority - a.priority; });
+  }
+  function townOfCity(city) {
+    const t = String(city || '');
+    if (/bristol/i.test(t)) return 'Bristol';
+    if (/cheltenham/i.test(t)) return 'Cheltenham';
+    if (/manchester/i.test(t)) return 'Manchester';
+    return t;
+  }
+
   function verdictOf(g, termFit) {
     const fails = hardFails(g);
     if (fails.length) return {key: 'fail', label: 'Fails', short: 'FAIL', why: 'Fails gate ' + fails.map(function (f) { return f.n; }).join(', ') + ': ' + fails[0].name + '.'};
@@ -516,6 +579,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

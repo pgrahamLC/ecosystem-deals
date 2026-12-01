@@ -76,6 +76,7 @@
     bar.innerHTML = PRIMARY.map(function (pair) {
       return '<button class="mainb" type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>';
     }).join('') +
+      '<a class="mainb" href="engine/" target="_blank" rel="noopener" style="text-decoration:none">Contract Engine ↗</a>' +
       '<div class="lc-more"><button class="mainb" type="button" id="lc_more_btn" aria-expanded="false">More</button>' +
       '<div class="lc-more-menu" hidden>' +
       MORE.map(function (pair) {

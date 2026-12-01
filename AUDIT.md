@@ -73,3 +73,24 @@ Structural synergies to build on:
 - **The rent-share rule is the link between the two sites.** Gate 13 needs 1.25x operator cover, so the most we can take is 80% of what the provider is paid. Lease terms agreed with Partners-site operators should start from that figure.
 - **Contract term against gate 14.** 16 of 45 frameworks state a lease term, and only 2 state it as a single figure. Manchester long-term TA (10 years + 1 day) meets the 7 years gate 14 needs. Wigan's lease management service (usually 5 years) does not, so the engine fails Wigan matches on term. Others are short or open-ended (Bristol EA spot purchase to 6-month blocks). Ask partners for a 7-year-plus head lease, or the deal fails gate 14 even when the numbers clear.
 - **Partner towns are the scraper's search list.** Feeding partner cities and framework towns into the auction collector's coverage would raise the number of matched sites, since today 198 live residential sites match no contract.
+
+## Dashboard review from the rendered site (2 Dec 2026, executive and institutional-investor lens)
+
+I clicked through every tab of `index.html` and the Contract Engine in a browser.
+
+**Fixed now**
+
+- The header showed a raw `error: Failed to fetch` when any live source failed to load. It now says some live data could not load and that the figures are from the last saved files.
+- The Contract Engine link was dropped when `assets/focus.js` rebuilt the nav. It is now in the main bar as "Contract Engine ↗".
+- The Contract Engine is cut to three tabs: **Buy list** (what to buy and the most to pay), **Contracts** (who we are buying for, with links, rent and term), and **Property** (verdict, income-to-cash bridge, price that works, contracts it could serve, the 14 hurdles, decision-note export). The overview charts, the partner tab, the method page and most explanatory text are gone.
+- Max bids more than twice the guide, or guides under 35% of the area median, are moved to "Check first" so they cannot sit at the top of the buy list.
+
+**Still open on the Deals dashboard**
+
+1. **Too many entry points.** There are 7 top tabs and 6 more under More. An executive cannot tell where to start. Suggest the Contract Engine as the landing page, with Board and Comps kept for analysts.
+2. **"Not yet recorded" when data failed to load.** On Find, the lead counts say "Not yet recorded" when the lead database is unreachable. That reads as "there are none". It should say "Could not load".
+3. **Board repeats itself.** "Live location" appears as a tile and again as a full card directly below it.
+4. **Empty "Caveats" bars** sit at the top of Deal and Go / No-Go with nothing in them until clicked.
+5. **The "Ask Deals" floating button covers content.** It sits over status pills on Board and Go / No-Go.
+6. **The "Sources and caveats" control in the Find footer renders as a broken white box.**
+7. **The Deal tab starts blank.** "Still needed: year one rent, opex, purchase price." From a property in the Contract Engine, "Open in Deals" now fills these.
