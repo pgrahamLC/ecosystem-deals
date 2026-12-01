@@ -142,7 +142,7 @@
     const said = monthOf(fw.next_window);
     if (said && monthsFrom(today, said) >= -1) {
       const n = monthsFrom(today, said);
-      return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(said), label: (said.exact ? '' : 'About ') + iso(said), basis: 'Stated: ' + String(fw.next_window).slice(0, 120), stated: true};
+      return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(said), label: n < 0 ? 'Overdue: stated ' + iso(said) + ', check for a notice' : (said.exact ? '' : 'About ') + iso(said), basis: 'Stated: ' + String(fw.next_window).slice(0, 120), stated: true};
     }
     if (st.key === 'forthcoming') {
       const start = monthOf(fw.start);
