@@ -155,3 +155,12 @@ Defaults would come from a single file, so the Deal tab, the Contract Engine and
 - **Same defaults across the quick model, the hurdle test and the Contract Engine:** 6.5% interest, 6% exit yield, 3% sale costs, 3-year hold, no rent growth.
 - **Same labels:** "Running costs, % of rent", "Loan, % of price", "Interest rate, %", "Exit yield, %".
 - **Still separate:** the full underwriting model under "Show detail" keeps its own extra inputs (unit mix, shared ownership, deposit and SDLT mode). Its core defaults now match the anchors.
+
+## Collector: dates and lot links (2 Dec 2026)
+
+- **Fixed:** a lot with no date now takes the date written into its link (`/auctions/15-december-2026/…`). This covers Barnard Marcus's 45 live lots on the next run.
+- **Pugh (122 live lots, no dates):** checked on the live site. The lot pages carry no auction date in their HTML; it is loaded by script from Pugh's bidding platform. A parser change cannot recover it. It needs Pugh's platform data feed.
+- **Town & Country (17 lots, search-page links):** the site draws its lots with JavaScript on the EIG platform, so the plain HTML has no lot links. It needs the platform's lot feed or a browser-based collector.
+- **Countrywide:** 55 of 56 live lots already link to their own page. The missing dates have the same cause as Pugh.
+
+Until then, these lots stay in the Contract Engine with their guide price, but with no auction date.

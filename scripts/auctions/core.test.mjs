@@ -321,3 +321,9 @@ test('S106 stock is flagged from the lot text', () => {
   assert.equal(lot({ title: '2 bed flat', description: 'Subject to a Section 106 agreement' }).s106, true);
   assert.equal(lot({ title: '2 bed flat, vacant' }).s106, false);
 });
+
+test('an auction date written into the lot link is used when the lot has none', () => {
+  const l = lot({ auction_date: null, status: 'available', source_url: 'https://www.barnardmarcusauctions.co.uk/auctions/15-december-2026/744585/' });
+  assert.equal(l.auction_date, '2026-12-15');
+  assert.equal(lot({ auction_date: '2026-12-20', source_url: 'https://x.test/auctions/15-december-2026/1/' }).auction_date, '2026-12-20');
+});

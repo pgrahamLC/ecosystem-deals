@@ -234,6 +234,11 @@ function money(v) {
   const s = clean(v); if (!/^(?:£|GBP\s*)?\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:\+|plus))?$/i.test(s)) return null;
   const n = Number(s.replace(/£|GBP|,|plus|\+/gi, '').trim()); return Number.isFinite(n) && n >= 0 ? n : null;
 }
+const LINK_MONTHS = {jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'};
+function dateFromLink(url) {
+  const m = String(url || '').match(/[/-](\d{1,2})-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*-(20\d{2})(?=[/-]|$)/i);
+  return m ? m[3] + '-' + LINK_MONTHS[m[2].toLowerCase()] + '-' + m[1].padStart(2, '0') : null;
+}
 // We only review non-S106 stock. Flag it here so every page can drop it (assets/current-lots.js).
 const S106 = /\bs\.?\s?106\b|section\s*106|shared[\s-]+ownership|affordable[\s-]+housing\s+(?:restriction|obligation|tenure|covenant)|discount(?:ed)?\s+market\s+(?:sale|value)/i;
 // Some sources only fill the guide text. A single figure (optionally "+") becomes the guide; a range stays null.
@@ -305,7 +310,9 @@ export function normalizeLot(raw, { source, now = new Date() } = {}) {
   if (!town) return { lot: null, reason: 'out_of_area' };
   const subtype = subtypeOf(raw); if (subtype.reason) return { lot: null, reason: subtype.reason };
   const tagged = saleTag(raw.page_text || raw.sale_tag_evidence || raw.forced_sale_evidence || '');
-  let status = statusOf(raw.status); const auctionISO = raw.auction_date ? dateISO(raw.auction_date) : null, current = dateISO(now);
+  // No date on the card: some auctioneers write it into the lot link ("/auctions/15-december-2026/744585/").
+  const linkDate = raw.auction_date ? null : dateFromLink(raw.source_url || raw.url);
+  let status = statusOf(raw.status); const auctionISO = raw.auction_date ? dateISO(raw.auction_date) : (linkDate ? dateISO(linkDate) : null), current = dateISO(now);
   if (!current || (raw.auction_date && !auctionISO)) return { lot: null, reason: 'invalid' };
   if (status === 'available') status = auctionISO ? (auctionISO.slice(0, 10) >= current.slice(0, 10) ? 'upcoming' : 'unsold') : null;
   let outcome_unverified = false;
