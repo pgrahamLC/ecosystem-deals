@@ -25,7 +25,9 @@ function phoneFrom(html) {
   const main = html.match(/"branchMainTelephone":"([^"]*)"/);
   const letPhone = html.match(/"branchLettingsTelephone":"([^"]*)"/);
   const value = (main && main[1]) || (letPhone && letPhone[1]) || '';
-  return value.replace(/\\u0026/g, '&').trim();
+  const phone = value.replace(/\\u0026/g, '&').trim();
+  // Mobiles are often a sole agent's own number: keep them off the public site (see scripts/scrub_personal.py).
+  return /^(?:\+44(?:0)?|0)7\d{9}$/.test(phone.replace(/[\s()-]/g, '')) ? '' : phone;
 }
 
 const found = new Map();
