@@ -23,7 +23,7 @@
 
   const CSS = [
     '*{box-sizing:border-box}',
-    'body{margin:0;background:#fbfaf8;color:#1d1d1b;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}',
+    'body{margin:0;background:#fbfaf8;color:#1d1d1b;font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}',
     '.page{max-width:1280px;margin:0 auto;padding:24px 20px 40px}',
     '.bar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}',
     '.bar button{border:1px solid #d9d6d0;background:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}',

@@ -44,3 +44,10 @@ body .aq-eyebrow,body .aq-grade,body .bd-badge,body .bd-buy-tag{font-weight:600!
 body .deal-step label,body .deal-step label span,body .gn-add label{font-weight:600!important}
 body .bd-kpis>.bd-tile{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important}
 body .bd-tile .verdict-badge{display:table!important}
+
+/* Nav: Acquisitions is the executive starting point. Analyst tools menu shows what each tool is for. */
+body .mainnav .lc-acq{color:#021726!important;border-bottom-color:#9DC8ED!important}
+body .lc-more-menu{min-width:300px}
+body .lc-more-menu>button,body .lc-more-menu>a{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;text-align:left;padding:10px 14px!important}
+body .lc-more-menu b{font-size:14px!important;font-weight:600!important;color:#021726}
+body .lc-more-menu span{font-size:12px!important;font-weight:400!important;color:#52606d}

@@ -26,7 +26,7 @@ h3{font-size:14px;margin:0 0 8px}
 .warn{background:var(--warnbg);color:var(--warn);padding:8px 12px;border-radius:6px;margin:0 0 12px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.tile b{font-size:26px;line-height:1.15}
+.tile b{font-size:22px;line-height:1.2}
 .tile span{color:var(--mut);font-size:12.5px}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .spacer{flex:1}
@@ -102,3 +102,15 @@ details.fold .fb{padding:0 16px 14px}
 .howto{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0 0 14px;padding:0}
 .howto li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px 6px 6px;font-size:13px;color:var(--mut)}
 .howto b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px}
+
+/* Start page */
+h1.page{font-size:26px;margin:0 0 4px}
+.lede{color:var(--mut);margin:0 0 16px;max-width:820px}
+h2{font-size:16px;margin:0 0 10px}
+.uc{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--grid)}
+.uc:first-of-type{border-top:0}
+.uc h3{font-size:14px;margin:0 0 4px}
+.uc p{margin:2px 0;color:var(--mut);font-size:13px}
+.uc p b{color:var(--ink);font-weight:600}
+.uc .btn{margin-top:8px;display:inline-block;text-decoration:none}
+.ucn{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}

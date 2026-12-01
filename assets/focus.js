@@ -2,19 +2,20 @@
 (function () {
   'use strict';
 
-  // Executives start on Board and the Contract Engine. Find and Go / No-Go are analyst tools, under More.
+  // Executives start on Acquisitions (engine/). Market, Leads, Deal model and Comps are the working screens.
+  // Everything else is an analyst tool, each with a one-line purpose.
   const PRIMARY = [
-    ['board', 'Board'],
+    ['board', 'Market'],
     ['distress', 'Leads'],
-    ['deal', 'Deal'],
+    ['deal', 'Deal model'],
     ['comps', 'Comps']
   ];
   const MORE = [
-    ['assets', 'Find'],
-    ['entry', 'Go / No-Go'],
-    ['map', 'Map'],
-    ['valuation', 'Local OMV / LHA'],
-    ['accom', 'Demand']
+    ['assets', 'Find', 'Lead counts by area, then who has to sell'],
+    ['entry', 'Go / No-Go', 'Market-entry checklist and agent register'],
+    ['map', 'Map', 'One town at a time, sold prices and lots'],
+    ['valuation', 'Local OMV / LHA', 'Sold evidence against the housing allowance'],
+    ['accom', 'Demand', 'Temporary accommodation and asylum figures']
   ];
   /* Pipeline, Shortlist, Overview and Rents vs allowance are out of the menu. The views still exist.
      To bring one back, add its pair to MORE: ['pipeline', 'Pipeline'], ['shortlist', 'Shortlist'],
@@ -22,7 +23,7 @@
   const COPY = {
     assets: ['Find', 'Where to look', 'Manchester, Liverpool, Cheshire, Birmingham, Cheltenham, Bristol and Edinburgh. Open an area, then a lead, then a deal.'],
     distress: ['Leads', 'Who has to sell', 'A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale.'],
-    deal: ['Deal', 'The decision', 'Rent, operating income, the NIY you are using, the maximum bid, and the return.'],
+    deal: ['Deal model', 'The decision', 'Rent, operating income, the NIY you are using, the maximum bid, and the return.'],
     comps: ['Comps', 'What sold nearby', 'Land Registry prices for this town. A yield is shown only when the same lot states rent and price.'],
     map: ['Find', 'Map', 'One town at a time. Colour is a screen, not a valuation.'],
     valuation: ['Comps', 'Local sold evidence', 'Cohort medians. Local Housing Allowance here is a benefit cap, not a rent.'],
@@ -74,17 +75,15 @@
     const underwrite = document.querySelector('#nav2 a.mainb[href*="plan2"]');
     const underwriteHref = underwrite ? underwrite.href : 'plan2/';
     bar.dataset.focus = '1';
-    bar.innerHTML = PRIMARY.map(function (pair) {
+    bar.innerHTML = '<a class="mainb lc-acq" href="engine/" style="text-decoration:none">Acquisitions</a>' + PRIMARY.map(function (pair) {
       return '<button class="mainb" type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>';
     }).join('') +
-      '<a class="mainb" href="engine/" target="_blank" rel="noopener" style="text-decoration:none">Contract Engine ↗</a>' +
-      '<div class="lc-more"><button class="mainb" type="button" id="lc_more_btn" aria-expanded="false">More</button>' +
+      '<div class="lc-more"><button class="mainb" type="button" id="lc_more_btn" aria-expanded="false">Analyst tools</button>' +
       '<div class="lc-more-menu" hidden>' +
-      MORE.map(function (pair) {
-        return '<button type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>';
+      MORE.map(function (row) {
+        return '<button type="button" data-v="' + row[0] + '"><b>' + row[1] + '</b><span>' + row[2] + '</span></button>';
       }).join('') +
-      '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener">Partner site</a>' +
-      '<a href="' + esc(underwriteHref) + '" target="_blank" rel="noopener">Plan 2</a></div></div>';
+      '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a></div></div>';
     bar.addEventListener('click', function (e) {
       const btn = e.target.closest('[data-v]');
       if (!btn || !bar.contains(btn)) return;
