@@ -118,7 +118,7 @@
           country: lha && lha.country
         };
         if (!(market > 0) || !(allowance > 0)) {
-          row.reason = lha && lha.note ? lha.note : (!(market > 0) ? 'No open-market rent in the ONS series' : 'No single Local Housing Allowance is applied');
+          row.reason = lha && lha.note ? lha.note : (!(market > 0) ? 'No open-market rent published' : 'No single Local Housing Allowance is applied');
           row.choices = lha && lha.choices || [];
           missing.push(row);
           return;
@@ -191,11 +191,11 @@
     }).join('');
     const top = biggest[0];
     const low = smallest[0];
-    host.innerHTML = '<p class="lc-kicker">More</p><h1>LHA vs market rent</h1><p class="lc-purpose">Open-market rent minus the Local Housing Allowance. September 2026 ONS rents and 2026/27 allowances. ' + table.ranked.length + ' comparisons where one allowance covers the council. Nothing here is estimated.</p>' +
+    host.innerHTML = '<p class="lc-kicker">More</p><h1>LHA vs market rent</h1><p class="lc-purpose">Open-market rent minus the Local Housing Allowance. September 2026 open-market rents and 2026/27 allowances. ' + table.ranked.length + ' comparisons where one allowance covers the council. Nothing here is estimated.</p>' +
       (top && low ? '<p>Biggest is ' + esc(top.area) + ' ' + esc(top.bedLabel.toLowerCase()) + ', ' + money(top.gap) + ' a month. Smallest is ' + esc(low.area) + ' ' + esc(low.bedLabel.toLowerCase()) + ', ' + money(low.gap) + ' a month.</p>' : '') +
       section('Biggest gaps', 'Largest gap first. A wide gap is the downside if the tenant relies on the allowance.', biggest) +
       section('Smallest gaps', 'Smallest gap first. This is where the allowance is closest to the open-market rent.', smallest) +
-      '<details class="ios-disc"><summary>Sizes with no single gap (' + table.missing.length + ')</summary><p>A shared room has no ONS rent. The ONS 4-or-more figure is not compared with the 4-bedroom allowance. Cheshire East, Cheshire West and Chester, and Sefton are not given one allowance.</p><ul>' + absent + '</ul></details>' +
+      '<details class="ios-disc"><summary>Sizes with no single gap (' + table.missing.length + ')</summary><p>A shared room has no open-market rent. The open-market 4-or-more figure is not compared with the 4-bedroom allowance. Cheshire East, Cheshire West and Chester, and Sefton are not given one allowance.</p><ul>' + absent + '</ul></details>' +
       '<details class="ios-disc"><summary>Sources and dates</summary><p>' + esc(book.omr.source) + '. Month: ' + esc(book.omr.month) + '.</p><p><a href="' + esc(book.omr.url) + '" target="_blank" rel="noopener">ONS private rent series</a></p><p>' + esc(book.lha.note) + ' In force ' + esc(book.lha.valid_from) + ' to ' + esc(book.lha.valid_to) + '. Checked ' + esc(book.lha.checked) + '.</p><p><a href="' + esc(book.lha.publication) + '" target="_blank" rel="noopener">DWP LHA rates 2026/27</a></p><p><a href="' + esc(book.lha.sources.England) + '" target="_blank" rel="noopener">England rate table</a> · <a href="' + esc(book.lha.sources.Scotland) + '" target="_blank" rel="noopener">Scotland rate table</a></p><p>The percentage is the monthly gap divided by the open-market rent.</p></details>';
   }
 

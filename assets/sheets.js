@@ -9,7 +9,7 @@
     distress: ['Leads', 'Who has to sell'],
     deal: ['Deal', 'The decision'],
     comps: ['Comps', 'Sold prices'],
-    rentgap: ['Rents and ONS', 'Allowance against market rent'],
+    rentgap: ['Rents vs allowance', 'Allowance against market rent'],
     map: ['Map', 'One town at a time'],
     valuation: ['Local OMV / LHA', 'Sold evidence'],
     accom: ['Demand', 'Published figures'],
@@ -125,7 +125,7 @@
       const series = counts(cards, (card) => ((card.querySelector('.lc-kicker') || {}).textContent || '').split('·').pop().trim() || 'Not stated');
       return head(title, [['Comparisons', String(cards.length || 'Not yet recorded')]], 'Gaps by area', series, [
         'Open-market rent minus the Local Housing Allowance, both monthly.',
-        'September 2026 ONS rents and 2026/27 allowances.',
+        'September 2026 open-market rents and 2026/27 allowances.',
         'A missing comparison is not yet recorded. It is not zero.'
       ]);
     }

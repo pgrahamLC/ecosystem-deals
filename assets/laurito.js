@@ -146,7 +146,7 @@
       U: 'Check the listing or Companies House before giving this a band.'
     }[band] || 'Check the source before acting.';
 
-    const ons = 'ONS private rents on this site are local-authority (or Lothian BRMA) averages, not district or street comps. LHA is a benefit cap, not bankable rent, and is not in the lead score. Demand for temporary accommodation or asylum dispersal is not a lease guarantee.';
+    const ons = 'Open-market rents on this site are local-authority (or Lothian BRMA) averages, not district or street comps. LHA is a benefit cap, not bankable rent, and is not in the lead score. Demand for temporary accommodation or asylum dispersal is not a lease guarantee.';
 
     return '<section class="lc-deal"><h3>' + titles[band] + '</h3>' +
       '<h4>What is it?</h4>' + row('Fact', what) +
@@ -288,7 +288,7 @@
     if (document.querySelector('.lc-note')) return;
     const foot = document.createElement('footer');
     foot.className = 'lc-note';
-    foot.innerHTML = '<b>Accuracy.</b> A blank is unknown, not healthy. <details class="lc-inline"><summary>Sources and caveats</summary><p>Screening uses public registers already in this project: Companies House, HM Land Registry company ownership and Price Paid, EPC open data, ONS private rents, VOA / DWP Local Housing Allowance, and checked auction or portal listings. Each figure is a fact, an estimate or unknown. Ownership and officer names come from those published sources; this screen does not add further personal data. ONS rents are local-authority figures (Lothian and Greater Glasgow are broad rental market areas), not district comps. LHA is a benefit cap, not bankable rent. Temporary accommodation or asylum demand is not a lease guarantee. Red, amber and purple mark A, C and B only. Liverpool, Cheshire and Birmingham use the September 2026 ONS council rents and the 2025 Price Paid median for the postcode split. No £/sq ft and no NIY is inferred where the floor area or the rent on the lot is missing. Focus: Manchester, Liverpool, Cheshire, Birmingham, Cheltenham, Bristol and Edinburgh, and 5-30 existing homes offered together at one site.</p></details>';
+    foot.innerHTML = '<b>Accuracy.</b> A blank is unknown, not healthy. <details class="lc-inline"><summary>Sources and caveats</summary><p>Screening uses public registers already in this project: Companies House, HM Land Registry company ownership and Price Paid, EPC open data, ONS private rents, VOA / DWP Local Housing Allowance, and checked auction or portal listings. Each figure is a fact, an estimate or unknown. Ownership and officer names come from those published sources; this screen does not add further personal data. Open-market rents are local-authority figures (Lothian and Greater Glasgow are broad rental market areas), not district comps. LHA is a benefit cap, not bankable rent. Temporary accommodation or asylum demand is not a lease guarantee. Red, amber and purple mark A, C and B only. Liverpool, Cheshire and Birmingham use the September 2026 open-market council rents and the 2025 Price Paid median for the postcode split. No £/sq ft and no NIY is inferred where the floor area or the rent on the lot is missing. Focus: Manchester, Liverpool, Cheshire, Birmingham, Cheltenham, Bristol and Edinburgh, and 5-30 existing homes offered together at one site.</p></details>';
     document.body.appendChild(foot);
   }
 

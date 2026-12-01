@@ -125,7 +125,7 @@
     if (area) rows = rows.filter((row) => row.area === area || (area === 'Cheshire' && /^Cheshire/.test(row.area)));
     if (beds) rows = rows.filter((row) => row.beds === String(beds));
     else if (shared) rows = rows.filter((row) => row.beds === 'shared');
-    const basis = 'Gap is the ONS open market rent minus the Local Housing Allowance, per month. The allowance is a benefit cap, not an offered rent.';
+    const basis = 'Gap is the open market rent minus the Local Housing Allowance, per month. The allowance is a benefit cap, not an offered rent.';
     if (!rows.length) {
       const miss = (table.missing || []).find((row) => (!area || row.area === area) && (!beds || row.beds === String(beds)));
       return pack((area || 'That area') + (beds ? ', ' + beds + ' bed' : '') + ': no gap is calculated. ' + (miss && miss.reason ? miss.reason + '.' : 'One side of the comparison is not recorded.'), [], [], trace);
