@@ -234,6 +234,12 @@ function money(v) {
   const s = clean(v); if (!/^(?:£|GBP\s*)?\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:\+|plus))?$/i.test(s)) return null;
   const n = Number(s.replace(/£|GBP|,|plus|\+/gi, '').trim()); return Number.isFinite(n) && n >= 0 ? n : null;
 }
+// Some sources only fill the guide text. A single figure (optionally "+") becomes the guide; a range stays null.
+function guideFromText(v) {
+  const s = clean(v).replace(/^.*?(?=£|GBP)/i, '');
+  const n = money(s);
+  return n != null && n >= 5000 ? n : null;
+}
 const statusOf = value => {
   const s = clean(value).toLowerCase();
   if (/^(?:sold(?: (?:at auction|prior|post auction|after auction|before auction))?|sold prior to auction)$/.test(s)) return 'sold';
@@ -316,7 +322,7 @@ export function normalizeLot(raw, { source, now = new Date() } = {}) {
   const detail_verified = raw.detail_verified === false ? false : lotPage && !outcome_unverified;
   const verification_note = clean(raw.verification_note) || (outcome_unverified ? 'Auction date has passed. The source did not state sold or withdrawn, so this is not shown as upcoming. Outcome not verified.' : (!lotPage ? 'The stored link is not a lot or catalogue page. Details taken from scraped text are not verified.' : ''));
   const lot = { address, postcode, town, city: town, residential_subtype: subtype.type, lot_type: clean(raw.lot_type || raw.property_type || raw.type || raw.title), property_type: subtype.type, title: clean(raw.title) || address, status, auction_date: auctionISO?.slice(0, 10) || null, source: sourceName, source_url, sources: [{ name: sourceName, url: source_url }], scraped_at, stale: false, detail_verified, verification_note: verification_note || null, outcome_unverified,
-    guide_price: money(raw.guide_price) || null, guide_price_text: clean(raw.guide_price_text).slice(0, 160) || null, opening_bid: money(raw.opening_bid), current_bid: money(raw.current_bid), sold_price: money(raw.sold_price) || null, grade, grade_evidence, grade_evidence_url, grade_verified: !!grade, sale_tag: tagged.tag, sale_tag_evidence: tagged.evidence || null,
+    guide_price: money(raw.guide_price) || guideFromText(raw.guide_price_text), guide_price_text: clean(raw.guide_price_text).slice(0, 160) || null, opening_bid: money(raw.opening_bid), current_bid: money(raw.current_bid), sold_price: money(raw.sold_price) || null, grade, grade_evidence, grade_evidence_url, grade_verified: !!grade, sale_tag: tagged.tag, sale_tag_evidence: tagged.evidence || null,
     provenance: [{ source: sourceName, source_url, scraped_at, status, auction_date: auctionISO?.slice(0, 10) || null, guide_price: money(raw.guide_price) || null, opening_bid: money(raw.opening_bid), current_bid: money(raw.current_bid), sold_price: money(raw.sold_price) || null }] };
   lot.id = stableId(assetKey(lot) + '|' + (lot.auction_date || 'undated'));
   return { lot, reason: null };

@@ -1,0 +1,75 @@
+# Site audit and partner synergies — 1 December 2026
+
+Scope: the Deals site (`index.html` and `assets/`), the Plan 2 page (`plan2/`), the data files in this repo, and the copies of the Partners-site data (`frameworks.json`, `partners.json`). Everything below was checked against the files in the repo on 1 Dec 2026.
+
+## What was built
+
+**Contract Engine** (`engine/`, served at `/engine/`, linked from the Deals nav as "Contract Engine ↗"). It joins the two sites into one flow:
+
+1. **Contracts**: current (tender open, open to join, live) and upcoming frameworks, with a priority score out of 100 (value, can we get in, partners on it, how clear the ask is, sites we can buy).
+2. **What they want**: home type, beds, towns, term and rent basis read off each framework, and the search the scraper runs for it.
+3. **Sites found**: live auction lots and agent block listings matched on place and home type.
+4. **Underwrite**: every matched site is run automatically through the Deals monthly model (`assets/quick-model.js`) and the 14 hurdles (`assets/gates-model.js`). It shows a bid ceiling (the highest price with no hurdle failing), a price × rent-share sensitivity grid, and a handoff to the Deals deal sheet.
+5. **Partner synergies**: which partners hold which live contracts, which of our clearing sites are in their towns, their financial flags, and a next action.
+
+Results on today's data: 36 current or upcoming contracts, 406 live residential sites screened, 208 matched to a contract, 164 underwritten, **31 clear every numeric hurdle**. 24 of the 31 have a guide in line with their area; the other 7 are flagged as possibly too low. None pass 14 of 14 yet, because gates 4 and 6 wait on IC ratification (December 2026) and gate 14 needs a signed lease on file.
+
+How the engine fills the gaps:
+
+- Contract income is the 2026/27 Local Housing Allowance for the bed count. Rent to us is 80% of it, which is the highest share that still clears gate 13 (1.25x operator cover).
+- Owner costs are 12% plus a 1.5% LC fee. Purchase costs are 6.8%, plus a 1% LC acquisition fee and 5% for works.
+- The debt rate, exit yield and hold come from the hurdle anchors, so profit on cost is tested over the same 3 years as its threshold.
+- Every assumption can be changed on the page. Confidence A, B or C says how much of a row is assumed.
+
+Tests: `node --test engine/engine-model.test.cjs` runs 10 tests, including a full build on the repo data.
+
+## Audit findings
+
+### High: these change decisions
+
+| # | Finding | Evidence | Status |
+|---|---|---|---|
+| 1 | **Plan 2 cannot produce a verdict.** It fills rent only when a framework states the rent paid to the owner, and none of the 45 do. Opex is left blank. Even a perfect deal clears at most 6 of 14, because it never supplies unlevered break-even, payback, operator cover or the post-tax cash flow. | `MatchModel.buildRequirements`: 0 of 45 have an owner rent. A best-case run of `runUnderwrite` clears 6. | The Contract Engine replaces this flow. Plan 2 is left in place. |
+| 2 | **136 live lots have a guide price that was never turned into a number.** These come from Countrywide (55), Barnard Marcus (45), Town & Country (17), Pugh (9) and Hollis Morgan (9). That is more than the 82 live lots that do have a numeric guide, so most of the pipeline was hidden from every price-based screen. | `data/auctions/lots.json`: `guide_price` is null but `guide_price_text` holds values like "£70,000+". | **Fixed** in `scripts/auctions/core.mjs`. A single figure such as "£70,000+" now becomes the guide; ranges stay null, as before. There is a new test. The data updates on the next collector run. |
+| 3 | **127 source URLs are shared by more than one live lot.** These are search or listing pages (Town & Country, iamsold, Countrywide), not lot pages. Anything keyed on `source_url` mixes up lots: the Plan 2 supply ids and the guide lookups both do this. | Counted on lots with status `upcoming`. | The engine keys rows by lot index. The collector should store the lot page URL. |
+| 4 | **310 of 470 upcoming lots have no auction date.** Pugh accounts for 122 of them. Deadline-driven views cannot rank these lots. | `auction_date` is null. | Open. Fix in the source adapters. |
+| 5 | **The Local Housing Allowance mapping overstates rents outside Central Greater Manchester.** `assets/rent-gap.js` maps every OL, BL, WN and SK postcode to the Central Greater Manchester rate. Bolton, Wigan, Oldham and Rochdale each have their own, lower rate. GL maps to Cheltenham, and BS20+ (North Somerset) maps to Bristol. | `councilFromPostcode` in `assets/rent-gap.js`. | The engine marks these areas as proxies and cuts the rate by 10%. Fix: add those rate areas to `data/rent-scenarios.json`. |
+
+### Medium
+
+| # | Finding | Status |
+|---|---|---|
+| 6 | Four rent tests failed after the October ONS refresh, because they pinned September figures. | **Fixed.** The tests now read the open-market figures from the stored book, and the official-table test is updated to the Oct 2026 values. All 178 tests pass. |
+| 7 | Stale copies of Partners-site data: `partners.json` and `presence.json` are dated 15 Oct, `operators.json` and `demand.json` 14 Oct, `prices.json` 13 Oct and `blocks_for_sale.json` 22 Oct. `frameworks.json` is current (30 Nov). | Open. The engine reads the Partners site live and falls back to the repo copy. The status bar shows which one it used. |
+| 8 | The 30 Nov frameworks refresh says Find a Tender rate-limited the scan, so notices from 15 Oct to 6 Nov were not scanned. Tenders from that window may be missing. | Open. Re-run that window. |
+| 9 | 386 of 1,247 lots in `lots.json` are marked stale. They are filtered out, but they make the file bigger. | Open. Consider archiving them. |
+| 10 | 8 matched lots have guides implausibly low for their district. For example, Flat 87 Southmoor (M23) is guided at £37k, 14% of the M23 median. Two Shirehampton (BS11) lots are guided at £50k, 17% of the BS11 median of £298k. Guides this low usually mean shared ownership, a short lease, a ground-rent interest or a part interest. | The engine flags any guide under 35% of the district median, gives it confidence C, and keeps it out of the top lists and the headroom total. |
+| 11 | Gates 4 and 6 are hard-coded "IC to ratify". No deal can show 14 of 14 until the December 2026 IC sets the multiple scale and the cheque. | Waiting on IC. The engine shows these gates as "IC to ratify", not as fails. |
+
+### Low
+
+- `index.html` is a single 459 KB file with inline scripts, which makes it hard to review and test. New work in `engine/` is kept as separate, testable modules.
+- The Supabase anon key in `index.html` is the public key and is expected. Check that row-level security is on for the `owners` table.
+- The Partners site does not publish `presence.json` or `provider_offers.json` (they return 404), so both sites depend on the copies in this repo.
+
+## Synergies: ecosystem partners × deals
+
+Where contracts, partners and our sites line up today (current figures are on the Partner synergies tab):
+
+- **North West Supported Accommodation FPS (TC160)**: open to join, £410m, 51 partners. 22 Greater Manchester sites clear the numbers, the most of any contract.
+- **Bristol Emergency Accommodation Open Framework DN677298**: open to join, £96m, 26 suppliers. Housing Network, Ashley Community Housing and Bell Hill Housing already have homes called off, and 9 Bristol sites clear.
+- **GM Empty Homes and Leasing Programme**: open, £10.6m, 400 homes. It names every GM borough, so it covers Bolton, Salford, Oldham and Rochdale lots that the Manchester-only schemes miss.
+- **Tenders closing in the next 45 days**: Bristol Respite Rooms (16 Dec 2026), Bury High Needs 16+ (21 Dec 2026), Rochdale Prevention Accommodation (5 Jan 2027). All are partner-led. They need an operator partner with the site attached.
+
+Partners to call first (highest synergy score):
+
+1. **Housing Network**: holds 4 live contracts (CAS3 South West, EA DN677298, EA blocks, GM P-0816) with homes called off, £51.9m turnover. It covers both Bristol and Manchester, so it is the widest outlet for our clearing sites.
+2. **Clearsprings**: AASC asylum (live, £15.3bn projected) and Gloucestershire 16+, with homes called off, £1.4bn turnover. The strongest covenant. FACT will re-procure AASC, so line up stock now.
+3. **Ashley Community Housing**: EA DN677298 and STAF DN792893 in Bristol, with homes called off.
+4. **Step-Up Supported Living** (16+ frameworks in GM, South Gloucestershire and Gloucestershire) and **CCP** (Gloucestershire 16+, the South Gloucestershire DPS and refugee support). Neither has a recorded call-off, so confirm one before offering sites.
+
+Structural synergies to build on:
+
+- **The rent-share rule is the link between the two sites.** Gate 13 needs 1.25x operator cover, so the most we can take is 80% of what the provider is paid. Lease terms agreed with Partners-site operators should start from that figure.
+- **Contract term against gate 14.** 16 of 45 frameworks state a lease term, and only 2 state it as a single figure. Manchester long-term TA (10 years + 1 day) meets the 7 years gate 14 needs. Wigan's lease management service (usually 5 years) does not, so the engine fails Wigan matches on term. Others are short or open-ended (Bristol EA spot purchase to 6-month blocks). Ask partners for a 7-year-plus head lease, or the deal fails gate 14 even when the numbers clear.
+- **Partner towns are the scraper's search list.** Feeding partner cities and framework towns into the auction collector's coverage would raise the number of matched sites, since today 198 live residential sites match no contract.

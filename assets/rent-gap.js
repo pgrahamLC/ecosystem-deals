@@ -211,5 +211,6 @@
   }
 
   window.lcRentGap = { build: build, bedsFrom: bedsFrom, areaOf: areaOf, forLead: forLead, paint: paint, load: load, areas: AREAS, beds: BEDS };
-  load();
+  // Pages outside the site root (engine/) load their own rent book and only use areaOf.
+  if (!window.lcRentGapNoAutoLoad) load();
 })();
