@@ -133,3 +133,20 @@ test('the forecast uses a stated window first, then estimates from the end date'
   const open = E.forecastOf({fw: {}, stage: {key: 'tender', bucket: 'current', deadline: '2026-12-16'}, req: {holders: []}, matches: []}, '2026-12-01');
   assert.equal(open.bucket, 'now');
 });
+
+test('a BiP Tracker notice linked to a contract sets its forecast', () => {
+  const st = {key: 'live', bucket: 'current', order: 3};
+  const c = {fw: {end: '2031-06-30'}, stage: st, req: {name: 'GMCA 1769 Regional Care Cooperative Supported Accommodation', holders: []}, matches: []};
+  const bip = {notices: [
+    {id: 1, kind: 'open', framework: 'GMCA 1769', deadline: '2027-01-11', published: '2026-11-13', title: 'x'},
+    {id: 2, kind: 'pre-market', framework: 'Other', published: '2026-11-01', title: 'y'}
+  ]};
+  const f = E.forecastOf(c, '2026-12-01', bip);
+  assert.equal(f.bucket, 'now');
+  assert.equal(f.when, '2027-01-11');
+  assert.equal(f.bip.id, 1);
+  const closed = E.forecastOf(c, '2026-12-01', {notices: [{id: 3, kind: 'closed', framework: 'GMCA 1769', deadline: '2026-10-02', published: '2026-09-04', title: 'z'}]});
+  assert.match(closed.label, /Award due/);
+  const R = {today: '2026-12-01', contracts: [c]};
+  assert.deepEqual(E.bipNew(R, bip).map((n) => n.id), [2]);
+});

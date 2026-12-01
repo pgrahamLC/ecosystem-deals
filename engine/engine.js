@@ -64,9 +64,10 @@
       getJson('../blocks_for_sale.json').catch(function () { return {listings: []}; }),
       getJson('../data/market-entry/gates.json'),
       getJson('../data/rent-scenarios.json'),
-      getJson('../prices.json').catch(function () { return null; })
+      getJson('../prices.json').catch(function () { return null; }),
+      getJson('../data/tenders/bip.json').catch(function () { return null; })
     ]).then(function (v) {
-      S.data = {frameworks: v[0], partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8]};
+      S.data = {frameworks: v[0], partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9]};
       rebuild();
       show((location.hash.replace('#', '') || 'start').split('/')[0]);
     }).catch(function (err) {
@@ -236,8 +237,17 @@
 
   // ---------- Forecast ----------
   function forecastView() {
-    const buckets = E.forecast(S.R);
-    let h = '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A stated window (from a notice or council report) is used where one exists; otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
+    const buckets = E.forecast(S.R, S.data.bip);
+    const fresh = E.bipNew(S.R, S.data.bip);
+    const kindLabel = function (n) { return n.kind === 'open' ? 'Closes ' + nice(n.deadline) : n.kind === 'pre-market' ? 'Pre-market, ' + nice(n.published) : 'Closed ' + nice(n.deadline); };
+    let h = '';
+    if (fresh.length) {
+      h += '<div class="card scroll"><h2>New on BiP Tracker <span class="sub">' + fresh.length + ' notices not yet on the Partners site · checked ' + esc(nice(S.data.bip.fetched)) + '</span></h2><table><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
+        + fresh.map(function (n) {
+          return '<tr><td><b>' + esc(kindLabel(n)) + '</b><div class="sub">' + (n.kind === 'open' ? 'Open for bids' : n.kind === 'pre-market' ? 'Before the tender' : 'Watch for the award') + '</div></td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + (n.note ? ' · ' + esc(n.note) : '') + '</div></td><td>' + esc(n.area) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">BiP ↗</a></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    h += '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A live BiP Tracker notice comes first, then a stated window (from a notice or council report); otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
     h += '<div class="card scroll"><table><thead><tr><th>When</th><th>Contract</th><th>Basis</th><th class="n">Value</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
     buckets.forEach(function (b) {
       h += '<tr class="grp"><td colspan="6"><b>' + esc(b.label) + '</b> <span class="sub">' + b.rows.length + '</span></td></tr>';
@@ -260,7 +270,7 @@
     const all = pool();
     const pass = all.filter(LISTS.pass[1]);
     const lower = all.filter(LISTS.lower[1]);
-    const fc = E.forecast(S.R);
+    const fc = E.forecast(S.R, S.data.bip);
     const now = fc[0].rows, soon = fc[1].rows;
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
