@@ -87,16 +87,8 @@
       ]);
     }
     if (name === 'distress') {
-      // Four counts and one line. The map and the list stay on screen below, not folded.
-      const rows = [...root.querySelectorAll('.dm-row')];
-      const band = (letter) => rows.filter((row) => ((row.querySelector('.dm-tag') || {}).textContent || '').trim().charAt(0) === letter).length;
-      const side = (document.getElementById('dm_side') || {}).textContent || '';
-      const empty = /did not load/i.test(side) ? 'Could not load' : 'Loading…';
-      const n = (v) => rows.length ? String(v) : empty;
-      return top(title)
-        + '<div class="bd-kpis">' + [['A · Live insolvency', n(band('A'))], ['B · Lender or receiver sale', n(band('B'))], ['C · Watchlist', n(band('C'))], ['All sites', n(rows.length)]]
-          .map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
-        + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 stock is excluded.</p>';
+      // The counts row below is the view's own (every site, not just the rows drawn), so the header is the title and one line.
+      return top(title) + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 stock is excluded. Click a count to show or hide that band on the map.</p>';
     }
     if (name === 'deal') {
       let saved = [];

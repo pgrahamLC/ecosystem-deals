@@ -403,6 +403,9 @@
       map.dataset.sized = '1';
       new ResizeObserver(function () { if (window.DM && DM.map && DM.map.invalidateSize) DM.map.invalidateSize(); }).observe(map);
     }
+    // The explanations go under the map, so the map is on the first screen.
+    const tail = document.getElementById('dm_buy');
+    if (tail) document.querySelectorAll('#distress_view details.dm-key').forEach(function (d) { if (!d.dataset.moved) { d.dataset.moved = '1'; tail.parentNode.insertBefore(d, tail.nextSibling); } });
     const intro = document.querySelector('#distress_view .ctl .foot');
     if (intro && intro.parentElement) clipLong(intro.parentElement);
   }
