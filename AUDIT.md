@@ -94,3 +94,48 @@ I clicked through every tab of `index.html` and the Contract Engine in a browser
 5. **The "Ask Deals" floating button covers content.** It sits over status pills on Board and Go / No-Go.
 6. **The "Sources and caveats" control in the Find footer renders as a broken white box.**
 7. **The Deal tab starts blank.** "Still needed: year one rent, opex, purchase price." From a property in the Contract Engine, "Open in Deals" now fills these.
+
+## Model section audit (Deal tab), 2 Dec 2026
+
+The Deal tab stacks **three separate models**, each with its own inputs and defaults. Together they have **130 inputs**: about 80 on screen and 50 inside "Show the full underwriting model".
+
+| Model | Where | Inputs |
+|---|---|---|
+| Quick model: "Price, rent, debt and exit" plus "Lease, areas, capex and debt timing" | `assets/quick-deal.js` on `assets/quick-model.js` | 43 |
+| Hurdle test: "The decision" / "Test a deal" | `assets/gates.js` on `assets/gates-model.js` | 37 |
+| Full underwriting model (`uw_*`) | `index.html` | about 50 |
+
+### The same input has different defaults in each model
+
+| Input | Quick model | Hurdle test | Full model | Hurdle anchors (`gates.json`) |
+|---|---|---|---|---|
+| Purchase costs | 6.8% | 3.6% | 3.6% "incl. VAT, ex SDLT" | — |
+| Interest rate | 6.5% | 7% (plus a separate 6.5% "test interest rate") | 7% | 6.5% |
+| Exit yield | 6% | 6% | **4.5%** | 6% |
+| Sale costs | 2% | 3% | 3% + 8.6% "exit purchaser-cost adjustment" | — |
+| Hold | Dec 2026 to Dec 2031 (5 years) | 36 months | 3 years | 3 years |
+| Rent growth | 0% | none | **4% a year, stepped** | none: hurdle 1 requires no growth |
+| LC fees | none | three fields: on purchase, yearly % of all-in cost, on sale | none | — |
+
+The same deal therefore gives different answers depending on which panel you use. The 4.5% exit yield and 4% rent growth in the full model flatter returns and contradict hurdle 1.
+
+### One idea, many names and formats
+
+- **Running costs:** called "Opex, % of rent", "Running costs, % of rent" and "OPEX". One field accepts "10 or 10%".
+- **Loan:** "Loan, % of price", "Loan share of the price, %" and "Loan, % of the price".
+- **Exit:** "Exit yield" vs "Sale yield". "Purchase costs" vs "Acquisition fees". "Year one rent" vs "Total year one rent".
+- **Time is entered five ways:** month and year dropdowns (entry and exit), a month number ("Completion month 18"), "Hold, months" (36), "Operating hold years" (3), and a date picker ("Start date").
+- **Plain text boxes:** most numeric inputs are text boxes, so "£100k", "10%" or "1,000,000" behave differently from field to field.
+- **Gross or net rent:** a choice in one model, absent from the others.
+
+### Proposed fix: one model, one input panel
+
+Five groups, every rate as a %, every amount in £, time in months from completion:
+
+1. **Price:** price (or net initial yield), purchase costs incl. SDLT, LC acquisition fee, works.
+2. **Income:** rent a year, rent basis, running costs % of rent, LC asset fee, void months, lease term and break.
+3. **Debt:** LTV, rate, interest only or repaid, arrangement fee.
+4. **Exit:** hold (months), exit yield, sale costs.
+5. **Hurdle settings:** read from `data/market-entry/gates.json`. Shown, not retyped.
+
+Defaults would come from a single file, so the Deal tab, the Contract Engine and the decision note always agree. The advanced items (headlease, ground rent, service charge, refinance, construction loan, shared-ownership split) would sit in one collapsed "Advanced" section.
