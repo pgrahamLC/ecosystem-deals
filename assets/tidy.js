@@ -56,8 +56,12 @@
     const picker = bd.querySelector(':scope > .deal-scn-why') || pickers[pickers.length - 1];
     const verdict = bd.querySelector('#deal-verdict');
     const steps = [...bd.querySelectorAll(':scope > section.deal-step')];
-    const inputs = steps.find(function (s) { return s.querySelector('input, select'); });
-    const hurdles = steps.find(function (s) { return s !== inputs && s !== verdict; });
+    // The inputs step is the one headed "Inputs". Once folded it is no longer a direct child, so it is never wrapped twice
+    // (the hurdles step also holds tick boxes, so "has an input" is not a safe test).
+    const headed = function (sec) { const h = sec.querySelector(':scope > h2, :scope > h3'); return h ? h.textContent.trim() : ''; };
+    const already = bd.querySelector(':scope > details.tidy-inputs');
+    const inputs = already ? null : steps.find(function (sec) { return /^Inputs$/i.test(headed(sec)); });
+    const hurdles = steps.find(function (sec) { return sec !== inputs && sec !== verdict && !/^Inputs$/i.test(headed(sec)); });
     bd.querySelectorAll(':scope > p.deal-help, :scope > ol.deal-flow').forEach(function (n) { n.style.display = 'none'; });
     let at = picker || bd.querySelector(':scope > h1');
     [verdict, hurdles].forEach(function (n) { if (n && at) { if (at.nextElementSibling !== n) at.after(n); at = n; } });
