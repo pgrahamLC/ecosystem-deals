@@ -17,6 +17,7 @@
   let lastFigures = null;
   let entryYield = null;
   let exitSameAsEntry = false;
+  let pricedFromYield = false;
   let rentCard = null;
   const EXAMPLES = [
     {id: 'nim-example', title: 'NIM example: Manchester portfolio, 6 homes', file: 'data/deals/nim-example.json'}
@@ -126,7 +127,9 @@
         annualRent: homes && per ? Math.round(per * homes) : per || '',
         rentBasis: 'gross',
         leaseRoute: s.income_mode === 'lha' ? 'LHA' : 'Mack Living',
-        route: 'income'
+        route: 'income',
+        priceBasis: 'price',
+        entryYieldPct: Math.round((anchors.exitYield || 0.06) * 1000) / 10
       },
       incomeHold: {leaseBreakMonths: '', landlordBreakNoticeMonths: '', operatorBreakNoticeMonths: ''},
       vacantPossession: {value: '', saleMonth: '', rentMonthsBeforeSale: '', voidMonths: ''},
@@ -147,7 +150,7 @@
       },
       assumptions: {
         exitYieldPct: Math.round((anchors.exitYield || 0) * 1000) / 10,
-        exitYieldBasis: 'entry',
+        exitYieldBasis: 'house',
         downsideExitYieldPct: '',
         downsideRentCutPct: '',
         giltPct: Math.round((anchors.gilt || 0) * 1000) / 10,
@@ -208,16 +211,36 @@
       const allIn = s.price + sdlt + s.price * s.acqCostsPct / 100 + s.capex;
       s.opexMargin = (Number(s.opexMargin) || 0) + (allIn * annualPct / 100) / modelledRent * 100;
     }
-    // Same yield in and out: unless a yield is typed, the exit uses the entry net initial yield, so the model
-    // books no gain or loss from yield movement. Entry NIY = year one NOI over price plus purchaser's costs,
-    // which is how the sale price is worked back from the exit yield.
+    // House rule: buy and sell at the same yield, 6% unless the file says otherwise.
+    // Exit: sold occupied at the exit yield. Entry: either a typed price, or the price a stated entry yield implies.
+    // Entry NIY = year one NOI over price plus purchaser's costs, the same way the sale price is worked back.
+    const purchaserIn = Number(s.exitPurchaserPct) / 100 || 0;
+    const baseRunning = running === '' || running == null ? null : Number(running);
+    const marginAt = (price) => {
+      if (baseRunning == null) return null;
+      if (!(annualPct > 0 && modelledRent > 0 && typeof UW.tax === 'function')) return baseRunning;
+      const duty = UW.tax(price, homes, s.taxMode || 'auto', s.pc || s.city);
+      const cost = price + duty + price * s.acqCostsPct / 100 + s.capex;
+      return baseRunning + (cost * annualPct / 100) / modelledRent * 100;
+    };
+    pricedFromYield = false;
+    if (file.portfolio.priceBasis === 'yield' && modelledRent > 0 && baseRunning != null) {
+      const target = numOr(file.portfolio.entryYieldPct, 6) / 100;
+      let price = modelledRent * (1 - baseRunning / 100) / (target * (1 + purchaserIn));
+      for (let i = 0; i < 60 && target > 0; i += 1) {
+        const next = modelledRent * (1 - marginAt(price) / 100) / (target * (1 + purchaserIn));
+        if (!(next > 0)) { price = 0; break; }
+        if (Math.abs(next - price) < 0.5) { price = next; break; }
+        price = next;
+      }
+      if (price > 0) { s.price = Math.round(price); s.opexMargin = marginAt(s.price); file.portfolio.price = s.price; pricedFromYield = true; }
+    }
     entryYield = null;
     if (s.price > 0 && modelledRent > 0 && s.opexMargin != null) {
-      const purchaserIn = Number(s.exitPurchaserPct) / 100 || 0;
       const niy = 100 * modelledRent * (1 - s.opexMargin / 100) / (s.price * (1 + purchaserIn));
       if (Number.isFinite(niy) && niy > 0) entryYield = niy;
     }
-    exitSameAsEntry = file.assumptions.exitYieldBasis !== 'typed' && route !== 'vacant';
+    exitSameAsEntry = file.assumptions.exitYieldBasis === 'entry' && route !== 'vacant';
     if (exitSameAsEntry && entryYield != null) s.exitYield = entryYield;
     if (route === 'vacant' && numOr(file.vacantPossession.value, 0) > 0 && s.opexMargin != null) {
       const probe = UW.compute(s);
@@ -462,7 +485,9 @@
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
       + field('deal-homes', 'Number of homes', file.portfolio.homes, 'How many homes are in this purchase.')
-      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, 'What you pay for all the homes. 0 means you have not set a price yet.')
+      + (engaged ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
+      + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry yield, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at. The price below is worked out from it.') : '')
+      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry yield. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
       + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year. Use the rent after the management fee if you choose net below.')
       + choice('deal-rent-basis', 'Rent basis', file.portfolio.rentBasis === 'net' ? 'Net of management' : 'Gross', ['Gross', 'Net of management'], 'Net means the rent you typed is already after the management fee.')
       + choice('deal-lease', 'Lease route', lease, ['Mack Living', 'LHA'], 'Mack Living is a lease to Mack. LHA is demand backed by the housing allowance.')
@@ -482,7 +507,7 @@
       + field('deal-hold-months', 'Hold, months', holdMonths, 'How long you keep the homes. 15 means fifteen months. 36 is the three year starting point.', true)
       + field('deal-completion', 'Completion month', engaged ? file.assumptions.completionMonth : state.completionMonth, '0 means you complete now and rent can start at once. The full model starts at 18 months until you change this.')
       + '</div><div><h3>Exit and breaks</h3>'
-      + (engaged ? choice('deal-exit-basis', 'Exit yield', file.assumptions.exitYieldBasis === 'typed' ? 'A yield you type' : 'Same as the entry yield', ['Same as the entry yield', 'A yield you type'], 'Same as the entry yield means you sell at the yield you bought at, so no gain or loss comes from yield movement.') : '')
+      + (engaged ? choice('deal-exit-basis', 'Exit yield', file.assumptions.exitYieldBasis === 'entry' ? 'Same as the entry yield' : 'The yield below', ['The yield below', 'Same as the entry yield'], 'The house exit yield is 6%: the homes are sold occupied, with their income. Same as the entry yield sells at whatever yield you bought at.') : '')
       + field('gate-exit', 'Exit yield, %', engaged ? (exitSameAsEntry && entryYield != null ? Math.round(entryYield * 100) / 100 : file.assumptions.exitYieldPct) : anchors.exitYield * 100, engaged && exitSameAsEntry ? 'Set to the entry net initial yield. Type a figure here to use your own.' : 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
       + field('deal-down-exit', 'Worse case sale yield, %', file.assumptions.downsideExitYieldPct, 'Leave blank to use the standard test, which is 0.5 points higher than the sale yield.')
       + field('deal-down-rent', 'Worse case rent cut, %', file.assumptions.downsideRentCutPct, 'Leave blank to use the standard test, which cuts rent by 10%.')
@@ -511,7 +536,7 @@
     const cleared = result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null;
     const saved = engaged && catalogue && catalogue.scenarios ? ((catalogue.scenarios.find((x) => x.id === deal.activeScenario) || {}).result || null) : null;
     const figs = result && !result.error ? '<div class="bd-kpis deal-figs">' + fig('Hurdles cleared', cleared == null ? '—' : cleared + ' of 14')
-      + fig('Entry and exit yield', entryYield == null ? '—' : entryYield.toFixed(2) + '%', (typeof UW !== 'undefined' && UW.state && entryYield != null && Math.abs(Number(UW.state.exitYield) - entryYield) < 0.005) ? 'same in and out' : 'exit ' + (typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield).toFixed(2) + '%' : '—')) + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
+      + fig('Entry / exit yield', (entryYield == null ? '—' : entryYield.toFixed(1) + '%') + ' / ' + (typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield).toFixed(1) + '%' : '—'), pricedFromYield ? 'price set by the entry yield' : 'entry is at the price typed') + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
       + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
       + (saved && saved.maxPriceNumbersPass ? fig('Max price that passes', gbp(saved.maxPriceNumbersPass), 'numbers only, run ' + saved.run) : '') + '</div>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
@@ -576,11 +601,12 @@
   function evaluate(scenarioId, overrides) {
     if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
     const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
-      operatorIncome: operatorIncome, cheque: cheque, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry};
+      operatorIncome: operatorIncome, cheque: cheque, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
     try {
       const base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
       const o = overrides || {};
-      if (o.price != null) base.portfolio.price = Number(o.price);
+      if (o.price != null) { base.portfolio.price = Number(o.price); base.portfolio.priceBasis = 'price'; }
+      if (o.entryYieldPct != null) { base.portfolio.priceBasis = 'yield'; base.portfolio.entryYieldPct = Number(o.entryYieldPct); }
       if (o.annualRent != null) base.portfolio.annualRent = Number(o.annualRent);
       if (o.runningCostsPct != null) base.costs.runningCostsPct = Number(o.runningCostsPct);
       if (o.exitYieldPct != null) { base.assumptions.exitYieldPct = Number(o.exitYieldPct); base.assumptions.exitYieldBasis = 'typed'; }
@@ -590,20 +616,20 @@
       const result = current();
       const figures = lastFigures ? Object.assign({}, lastFigures) : null;
       const out = typeof UW.compute === 'function' ? UW.compute(UW.state) : null;
-      return {result: result, figures: figures, price: base.portfolio.price, annualRent: base.portfolio.annualRent, entryYield: entryYield, exitYield: Number(UW.state.exitYield),
+      return {result: result, figures: figures, pricedFromYield: pricedFromYield, price: base.portfolio.price, annualRent: base.portfolio.annualRent, entryYield: entryYield, exitYield: Number(UW.state.exitYield),
         noi: out && out.noi, runningCosts: out && out.annualOpex, allIn: out && out.allIn};
     } catch (error) {
       return {error: String(error && error.message || error)};
     } finally {
       deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
-      cheque = keep.cheque; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry;
+      cheque = keep.cheque; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
     }
   }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
   function loadExample(id) {
     const chosen = EXAMPLES.find((item) => item.id === id);
     if (!chosen) return false;
-    fetch(chosen.file + '?v=20261213', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
+    fetch(chosen.file + '?v=20261216', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
     return true;
   }
   function ingest(text) {
@@ -742,9 +768,10 @@
       apply(deal);
       remember();
     };
+    setDeal('deal-entry-yield', (value) => { write((file) => { file.portfolio.entryYieldPct = value; file.portfolio.priceBasis = 'yield'; }); });
     setDeal('deal-homes', (value) => { write((file) => { file.portfolio.homes = value; }); });
     setDeal('deal-price', (value) => {
-      if (engaged) write((file) => { file.portfolio.price = value; });
+      if (engaged) write((file) => { file.portfolio.price = value; file.portfolio.priceBasis = 'price'; });
       else UW.state.price = Number(value) || 0;
     });
     setDeal('deal-rent', (value) => {
@@ -798,7 +825,8 @@
     };
     bindSelect('deal-rent-basis', (file) => { file.portfolio.rentBasis = node.querySelector('#deal-rent-basis').value === 'Net of management' ? 'net' : 'gross'; });
     bindSelect('deal-lease', (file) => { file.portfolio.leaseRoute = node.querySelector('#deal-lease').value; });
-    bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'A yield you type' ? 'typed' : 'entry'; if (file.assumptions.exitYieldBasis === 'typed' && entryYield != null && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = Math.round(entryYield * 100) / 100; });
+    bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry yield' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
+    bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'Same as the entry yield' ? 'entry' : 'typed'; if (file.assumptions.exitYieldBasis === 'typed' && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = 6; });
     bindSelect('deal-route', (file) => { file.portfolio.route = node.querySelector('#deal-route').value === 'Sell vacant' ? 'vacant' : 'income'; });
     const example = node.querySelector('#deal-example');
     if (example) example.onchange = () => {

@@ -208,7 +208,7 @@
       const G = root.lcGates;
       if (!G || !G.evaluate || !G.raw || !G.raw()) return {open: false, note: 'No deal is open in the Deal model.'};
       const NUMERIC = [2, 3, 4, 6, 7, 8, 9, 10, 11, 12];
-      const over = {price: num(input.price), annualRent: num(input.annual_rent), runningCostsPct: num(input.running_costs_pct), exitYieldPct: num(input.exit_yield_pct), ltvPct: num(input.loan_pct)};
+      const over = {price: num(input.price), entryYieldPct: num(input.entry_yield_pct), annualRent: num(input.annual_rent), runningCostsPct: num(input.running_costs_pct), exitYieldPct: num(input.exit_yield_pct), ltvPct: num(input.loan_pct)};
       Object.keys(over).forEach(function (k) { if (over[k] == null) delete over[k]; });
       const scn = input.scenario_id ? String(input.scenario_id) : '';
       const run = function (o) { return G.evaluate(scn, o); };
