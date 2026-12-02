@@ -1,4 +1,4 @@
-/* Contract Engine UI: Buy list, Contracts, Property. Figures come from EngineModel. */
+/* Acquisitions UI: Buy list, Contracts, Property. Figures come from EngineModel. */
 (function () {
   'use strict';
   const E = window.EngineModel;
@@ -275,21 +275,20 @@
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<h1 class="page">Acquisitions</h1><p class="lede">What to buy, for which contract, at what price. Every live auction lot and agent listing is matched to the contracts it could serve and underwritten against our 14 hurdles.</p>';
+    let h = '<h1 class="page">Acquisitions</h1>';
     h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
-    const uc = function (n, q, where, out, go) { return '<div class="uc"><div class="ucn">' + n + '</div><div><h3>' + q + '</h3><p><b>Where:</b> ' + where + '</p><p><b>You get:</b> ' + out + '</p>' + go + '</div></div>'; };
-    h += '<div class="card"><h2>How the Board uses this</h2>'
-      + uc(1, 'What should we buy, and what is the most we pay?', 'Buy list → open a property.', 'Pass or fail on the 14 hurdles, the max bid, income to cash, and the contract and partner it serves.', '<button type="button" class="btn sm" data-go="buy">Open the Buy list</button>')
-      + uc(2, 'Which contracts can we supply, now and next?', 'Contracts → "Where they stand" and "Forecast".', 'What is open now and closing, what opens in the next 18 months, and who already holds each contract.', '<button type="button" class="btn sm" data-go="contracts" data-cv="forecast">Open the forecast</button>')
-      + uc(3, 'What goes to investment committee?', 'Property → Add to note → Export note.', 'A one-page decision note (up to three properties side by side) with the price that works, the options and next steps. Prints to PDF.', '')
-      + uc(4, 'Is a market worth entering or growing?', 'Main site → Market tab.', 'Lots, prices, rent against the allowance, and whether the location is live, for one area at a time.', '<a class="btn sec sm" href="../index.html#board">Open Market</a>')
-      + '</div>';
     h += '<div class="two"><div class="card"><h2>This month</h2>'
       + (top.length ? top.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '<p class="faint">No property passes yet.</p>')
       + '</div><div class="card"><h2>Closing and opening soon</h2>'
       + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
       + '</div></div>';
-    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded. Not a valuation.</p>';
+    h += '<div class="shortcuts"><span class="sub">Go to:</span>'
+      + '<button type="button" class="chip" data-go="buy">What to buy and the max bid</button>'
+      + '<button type="button" class="chip" data-go="contracts">Contracts, now and next</button>'
+      + '<button type="button" class="chip" data-go="property">A property and its IC note</button>'
+      + '<a class="chip" href="../index.html#leads">Who has to sell</a>'
+      + '<a class="chip" href="../index.html#board">Market by area</a></div>';
+    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded' + (S.R.s106Excluded ? ' (' + S.R.s106Excluded + ' S106 lots on file are labelled on the main site and never underwritten)' : '') + '. Not a valuation.</p>';
     return h;
   }
 

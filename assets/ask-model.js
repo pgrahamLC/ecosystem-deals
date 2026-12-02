@@ -14,16 +14,16 @@
     ['Glasgow', /\bglasgow\b/]
   ];
   const TABS = [
-    ['board', 'Board', 'One area at a time: lots, rent gap, contracts, pipeline and agents.'],
-    ['assets', 'Find', 'Where to look, area by area.'],
-    ['distress', 'Leads', 'Who has to sell, in A, B and C bands.'],
-    ['deal', 'Deal', 'Test one deal against the 14 hurdles.'],
-    ['entry', 'Go / No-Go', 'The market entry checklist for an area.'],
+    ['acq', 'Acquisitions', 'What to buy, for which contract, at what price. Buy list, contracts forecast, property pages and the IC note.'],
+    ['board', 'Market', 'One area at a time: lots, rent gap, contracts, pipeline and agents.'],
+    ['distress', 'Leads', 'Who has to sell, in A, B and C bands, with the contracts each could serve and the max offer.'],
+    ['deal', 'Deal model', 'Test one deal of your own against the 14 hurdles.'],
     ['comps', 'Comps', 'Sold prices and rent evidence.'],
+    ['assets', 'Find', 'Lead counts by area.'],
+    ['entry', 'Go / No-Go', 'The market entry checklist for an area.'],
     ['map', 'Map', 'One town at a time.'],
     ['valuation', 'Local OMV / LHA', 'Local sold evidence against the allowance.'],
-    ['accom', 'Demand', 'Published temporary accommodation and asylum figures.'],
-    ['auctions', 'Auctions', 'The live residential auction list.']
+    ['accom', 'Demand', 'Published temporary accommodation and asylum figures.']
   ];
   const HURDLES = [
     'Return attribution', 'Unlevered IRR', 'Yield on cost and profit on cost', 'Levered IRR, equity multiple and post tax',
@@ -179,7 +179,7 @@
     const low = q.toLowerCase();
     if (/\b(which tab|what tab|where (do|can|should)|what is on|tabs?\b.*\bfor)\b/.test(low) || /^(help|what can you do)\b/.test(low)) {
       trace.push('list_tabs');
-      return pack(TABS.map((tab) => tab[1] + ': ' + tab[2]).join('\n'), [], TABS.slice(0, 6).map((tab) => ({type: 'navigate', view: tab[0], label: tab[1]})), trace);
+      return pack(TABS.map((tab) => tab[1] + ': ' + tab[2]).join('\n'), [], [{type: 'link', href: 'engine/', label: 'Acquisitions'}].concat(TABS.slice(1, 5).map((tab) => ({type: 'navigate', view: tab[0], label: tab[1]}))), trace);
     }
     if (/\bhurdles?\b|\bgates?\b|\b14\b/.test(low)) {
       trace.push('list_hurdles');
@@ -192,10 +192,10 @@
     if (/\b(lots?|auctions?|guides?|guide price|cheap|for sale|listings?)\b/.test(low) || priceCap(q) != null || (bedsFrom(q) && areaFrom(q))) return answerLots(q, ctx, trace);
     if (/\b(yield|niy|irr|return|rent i|what rent|valuation|worth|should i (buy|bid))\b/.test(low)) {
       trace.push('decline_estimate');
-      return pack('I do not estimate a rent, a yield, a value or a bid. Type the rent and costs you hold into the Deal tab and it tests the 14 hurdles. Comps shows sold prices and stated yields only.', [], [{type: 'navigate', view: 'deal', label: 'Deal'}, {type: 'navigate', view: 'comps', label: 'Comps'}], trace);
+      return pack('For a property we track, ask "max bid for <street>": the engine gives the verdict, max bid and yield on cost. For a deal of your own, type the rent and costs into the Deal model and it tests the 14 hurdles. I do not make up a rent, a yield or a value.', [], [{type: 'navigate', view: 'deal', label: 'Deal'}, {type: 'navigate', view: 'comps', label: 'Comps'}], trace);
     }
     trace.push('no_match');
-    return pack('I could not match that to a file on this site, so I will not guess. I can answer from: current auction lots (by area, beds, type or guide), the rent gap against the allowance, sold price medians, contract routes, published demand and the 14 hurdles.', [], [], trace);
+    return pack('I could not match that to a file on this site, so I will not guess. Try: what should we buy, the max bid for a street, contracts opening next, who is in receivership in an area, the signs of distress, S106, current lots by area, the rent gap, sold prices or demand.', [], [], trace);
   }
 
   root.AskDealsModel = Object.freeze({answer, areaFrom, bedsFrom, priceCap, guideOf, median, HURDLES, TABS, DISCLAIMER});

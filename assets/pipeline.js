@@ -65,7 +65,9 @@
       item.developer && item.developer !== 'not yet recorded' ? item.developer : 'Developer not yet recorded'
     ];
     const flags = (item.lenses || []).join(', ') || 'no lens';
-    return '<li><b>' + esc(item.name) + '</b>. ' + esc(bits.join('. ')) + '. ' + esc(flags) + '. Score ' + ((item.score && item.score.total) || 0) + '. Buy box: ' + esc(buyTag(area, item)) + '. ' + (item.source ? '<a href="' + esc(item.source) + '" target="_blank" rel="noopener">Source</a>' : 'Source not yet recorded') + '</li>';
+    const s106 = /\bs\.?\s?106\b|section\s*106|affordable\s+(housing|homes|units|dwellings|rent)|shared[\s-]+ownership/i.test(String(item.description || '') + ' ' + String(item.name || ''));
+    const tag = s106 ? ' <span class="s106-tag" title="The scheme has an S106 or affordable-housing element. Only the open-market homes are for us.">S106 element</span>' : '';
+    return '<li><b>' + esc(item.name) + '</b>' + tag + '. ' + esc(bits.join('. ')) + '. ' + esc(flags) + '. Score ' + ((item.score && item.score.total) || 0) + '. Buy box: ' + esc(buyTag(area, item)) + '. ' + (item.source ? '<a href="' + esc(item.source) + '" target="_blank" rel="noopener">Source</a>' : 'Source not yet recorded') + '</li>';
   }
   function card(area, lens) {
     if (!book) return '';

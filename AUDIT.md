@@ -164,3 +164,35 @@ Defaults would come from a single file, so the Deal tab, the Contract Engine and
 - **Countrywide:** 55 of 56 live lots already link to their own page. The missing dates have the same cause as Pugh.
 
 Until then, these lots stay in the Contract Engine with their guide price, but with no auction date.
+
+## Executive walkthrough, 2 Dec 2026
+
+Every screen loaded with live data and checked for errors, blank panels and unclear wording.
+
+### Fixed in this pass
+- **Ask Deals** now answers the core questions from the Acquisitions engine:
+  - what to buy, and the max bid for a named street;
+  - contracts opening next and contracts by area;
+  - who is in receivership or administration, and the signs of distress;
+  - S106.
+
+  Before, these all got "I could not match that", and "which properties pass" returned the hurdle list. The "wider AI" server function is not deployed, so its button is now hidden.
+- **Leads:** an always-visible "Signs of distress" key (A/B fact, C warning signs, D not distress, S106). Each lead in the list shows its own signals as chips. Each opened lead shows the contracts it could serve and the max offer.
+- **S106:** labelled "S106 · not for us" instead of silently hidden:
+  - listings that state S106 or shared ownership;
+  - owners that are registered providers (for example a shared-ownership landlord in band A);
+  - planning schemes with an affordable element.
+
+  Never underwritten. Acquisitions states the excluded count.
+- **Naming:** the main site is now "Acquisitions platform", not "Distressed acquisition". "Contract Engine" is replaced with Acquisitions. The Market "Pipeline" row was mislabelled "Deals in progress" and is now "Planning pipeline" with scheme counts. "ONS geography" now reads "Open market rent geography".
+- **Map:** the map library loads from a pinned, allowed CDN. The error message, previously blank, now gives a reason.
+- **Insolvency status:** Leads says plainly when the weekly Companies House check has not run yet, using a placeholder file until the first run.
+
+### Recommended next
+1. **One shell:** Acquisitions and the main site have different headers and navigation. Merge them into one header with one menu.
+2. **"This week" strip on the Start page:** new passes, new insolvencies, contracts closing, new BiP notices. This needs a weekly snapshot to compare against.
+3. **Shared notes and stages:** IC notes, assumption overrides and Go/No-Go ticks live in one browser. Move them to the shared database.
+4. **Deal model:** the form runs to about 3,700px. Keep Entry, Income and Debt open and fold the rest.
+5. **Analyst tools:** Local OMV/LHA, Go/No-Go and Map are dense and jargon-heavy. They are fine for analysts but should stay out of the executive route.
+6. **Ask Deals button:** it overlaps right-aligned summaries on some screens. Make it smaller, or dock it to the header.
+7. **Wider AI:** deploy the `ask-deals` server function if open questions (beyond the site's files) are wanted.

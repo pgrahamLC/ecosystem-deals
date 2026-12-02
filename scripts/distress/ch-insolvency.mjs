@@ -141,7 +141,8 @@ export async function check(get, no) {
 }
 
 export async function run({ get, companies, prev, today, log = () => {} }) {
-  const prevCompanies = prev && prev.companies ? prev.companies : null;
+  // A placeholder file (before the first run) counts as no previous run.
+  const prevCompanies = prev && prev.companies && !prev.placeholder ? prev.companies : null;
   const kept = {};
   let checked = 0, missing = 0, failed = 0;
   for (const no of companies) {

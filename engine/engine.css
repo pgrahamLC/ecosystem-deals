@@ -116,3 +116,5 @@ h2{font-size:16px;margin:0 0 10px}
 .uc .btn{margin-top:8px;display:inline-block;text-decoration:none}
 .ucn{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 td a{white-space:nowrap}
+
+.shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.shortcuts .chip{text-decoration:none;font-size:13px}

@@ -1,0 +1,9 @@
+{
+ "placeholder": true,
+ "updated": null,
+ "source": "Companies House public data API",
+ "note": "The weekly Companies House check has not run yet. It needs the GitHub secret COMPANIES_HOUSE_API_KEY. Until then band A uses the last full scan of the landlord records.",
+ "totals": {"companies": 0, "checked": 0, "listed": 0, "newEvents": 0},
+ "newEvents": [],
+ "companies": {}
+}
