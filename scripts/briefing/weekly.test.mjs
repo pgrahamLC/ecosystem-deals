@@ -13,13 +13,26 @@ const sample = {
   distress: {new_insolvency_events: []}, seen: {shortlist: ['a']}
 };
 
-test('the facts-only briefing names the best lead, what changed and one action', () => {
+test('an unchecked property is never called a lead: it is named only as something to check', () => {
   const p = plain(sample);
-  assert.match(p.headline, /Nothing passes cleanly at guide; 4 clear the numbers/);
-  assert.match(p.points[0], /1 Test Road, Bristol, guide £50,000, max bid £80,000, passes in 90%/);
-  assert.match(p.points.join(' '), /1 new on the shortlist/);
-  assert.match(p.points.join(' '), /Bristol Rooms/);
-  assert.match(p.action, /legal pack for 1 Test Road/);
+  assert.match(p.headline, /Nothing is ready to recommend yet; 4 look good on paper but have figures still to check, 2 would work at a lower bid/);
+  const all = p.points.join(' ');
+  assert.doesNotMatch(all, /Strongest lead/);
+  assert.match(all, /Worth checking, not yet a lead: 1 Test Road, Bristol \(guide £50,000\)\. Check first: guide far below the district median/);
+  assert.match(all, /1 new on the shortlist/);
+  assert.match(all, /Bristol Rooms/);
+  assert.match(p.action, /Before any further work on 1 Test Road, check it on the auctioneer's page\. Outstanding: guide far below the district median/);
+  assert.doesNotMatch(p.action, /bidding/);
+});
+
+test('a property with every figure checked is the strongest lead', () => {
+  const ready = JSON.parse(JSON.stringify(sample));
+  ready.buy.pass_clean = 1;
+  ready.buy.top_pass = [{address: '9 Good Street', town: 'Bolton', guide: 90000, max_bid: 120000, passes_in_pct: 95, why_check: null}];
+  const p = plain(ready);
+  assert.match(p.headline, /1 property is ready to recommend/);
+  assert.match(p.points[0], /Strongest lead: 9 Good Street, Bolton, guide £90,000, most to pay £120,000, passes in 95%/);
+  assert.match(p.action, /legal pack for 9 Good Street/);
 });
 
 test('the written briefing asks for structured output on the right model and drops internal fields', async () => {

@@ -115,3 +115,22 @@ test('scenarios and sensitivity move the profit the right way', () => {
   close(g.rows[2].cells[2].profit, base, 1e-6);
   assert.ok(g.rows[4].cells[2].profit > base && g.rows[2].cells[4].profit < base);
 });
+
+test('forward-funded homes are paid at the milestones; Section 106 is a planning cost', () => {
+  const s = D.example();
+  s.units.push({plot: 7, type: 'Affordable home', sqm: 80, tenure: 'ff', value: 200000}, {plot: 8, type: 'Affordable home', sqm: 80, tenure: 'ff', value: 200000});
+  s.forwardFunding = {milestones: [{label: 'Start on site', month: 13, pct: 25}, {label: 'Roof on', month: 20, pct: 50}, {label: 'Handover', month: 24, pct: 25}]};
+  s.s106 = {amount: 50000, start: 13, end: 13, curve: 'single'};
+  const r = D.run(s);
+  close(r.forward[13], 100000, 1e-6); close(r.forward[20], 200000, 1e-6); close(r.forward[24], 100000, 1e-6);
+  close(sum(r.forward), 400000, 1e-6);
+  assert.ok(r.returns.gdv >= 400000 + sum(r.sales));
+  const l = r.lines.find((x) => x.key === 's106');
+  assert.equal(l.amount, 50000); assert.equal(l.monthly[13], 50000); assert.equal(l.group, 'Planning');
+  // Forward-funded homes still cost money to build.
+  assert.ok(r.totals.sqm >= 160 + 549);
+  s.forwardFunding.milestones[2].pct = 10;
+  assert.ok(D.run(s).warnings.some((w) => /add up to 85%/.test(w)));
+  s.forwardFunding.milestones = [];
+  assert.ok(D.run(s).warnings.some((w) => /no payment milestones/.test(w)));
+});

@@ -5,7 +5,9 @@
   'use strict';
   const D = window.DevModel;
   const KEY = 'ed_dev_draft', MODE = 'ed_deal_mode';
-  let S = null, period = 'quarter', timer = null;
+  let S = null, period = 'quarter', timer = null, view = 'summary';
+  const openSecs = new Set(['homes']);
+  try { view = localStorage.getItem('ed_dev_view') || 'summary'; } catch (e) { /* ignore */ }
 
   // ---------- formatting ----------
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -75,14 +77,14 @@
     const v = get(S, path);
     return '<label class="dlf"><small>' + esc(label) + '</small><select data-path="' + path + '">' + options.map((p) => '<option value="' + esc(p[0]) + '"' + (String(v) === String(p[0]) ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join('') + '</select></label>';
   }
-  const TIMING = {hard: 'build', design: 'fees.design', cm: 'fees.cm', statutory: 'statutory', devReturn: 'developerReturn', contingency: 'contingency', marketing: 'marketing', maintenance: 'maintenance'};
+  const TIMING = {s106: 's106', hard: 'build', design: 'fees.design', cm: 'fees.cm', statutory: 'statutory', devReturn: 'developerReturn', contingency: 'contingency', marketing: 'marketing', maintenance: 'maintenance'};
   const SINGLE = {land: 'land.month', landTax: 'land.month', landCosts: 'land.month', planning: 'planning.month'};
 
   function unitsTable() {
     const rows = S.units.map((u, i) => {
       const f = (k, w, type) => '<td><input data-u="' + i + '" data-k="' + k + '" type="' + (type || 'number') + '" value="' + esc(u[k] == null ? '' : u[k]) + '" style="width:' + w + 'px"></td>';
       return '<tr>' + f('plot', 46, 'text') + f('type', 190, 'text') + f('beds', 46) + f('sqm', 60) + f('sqft', 66) + f('psf', 60) + f('value', 88)
-        + '<td><select data-u="' + i + '" data-k="tenure"><option value="sale"' + (u.tenure !== 'rent' ? ' selected' : '') + '>Sell</option><option value="rent"' + (u.tenure === 'rent' ? ' selected' : '') + '>Keep and let</option></select></td>'
+        + '<td><select data-u="' + i + '" data-k="tenure"><option value="sale"' + (u.tenure !== 'rent' && u.tenure !== 'ff' ? ' selected' : '') + '>Sell</option><option value="rent"' + (u.tenure === 'rent' ? ' selected' : '') + '>Keep and let</option><option value="ff"' + (u.tenure === 'ff' ? ' selected' : '') + '>Forward-funded sale</option></select></td>'
         + f('monthSold', 56) + f('rentPcm', 70) + f('monthLet', 56) + f('plotPrice', 84)
         + '<td><button type="button" class="btn sec dv-mini" data-copy="' + i + '" title="Copy this home">Copy</button> <button type="button" class="btn sec dv-mini" data-del="' + i + '" title="Remove this home">✕</button></td></tr>';
     }).join('');
@@ -105,6 +107,14 @@
       }).join('') + '</tbody></table></div>';
   }
 
+  function milestoneTable() {
+    const ms = (S.forwardFunding && S.forwardFunding.milestones) || [];
+    const total = ms.reduce((a, m) => a + (Number(m.pct) || 0), 0);
+    return '<h4 style="margin:14px 0 4px">Forward funding: when the housing association pays</h4><p class="foot">For homes set to "Forward-funded sale". Each milestone releases a share of their total price in the month the build reaches it. The shares should add to 100% (now ' + (Math.round(total * 100) / 100) + '%).</p>'
+      + '<div class="dv-x"><table class="dv-in dv-ms"><thead><tr><th>Milestone</th><th>Month</th><th>% of price released</th><th></th></tr></thead><tbody>'
+      + ms.map((m, i) => '<tr><td><input data-path="forwardFunding.milestones.' + i + '.label" type="text" value="' + esc(m.label || '') + '" style="width:320px"></td><td><input data-path="forwardFunding.milestones.' + i + '.month" type="number" value="' + esc(m.month == null ? '' : m.month) + '" style="width:60px"></td><td><input data-path="forwardFunding.milestones.' + i + '.pct" type="number" step="0.5" value="' + esc(m.pct == null ? '' : m.pct) + '" style="width:70px"></td><td><button type="button" class="btn sec dv-mini" data-msdel="' + i + '">✕</button></td></tr>').join('')
+      + '</tbody></table></div><button type="button" class="btn sec" data-msadd="1" style="margin-top:6px">Add a milestone</button>';
+  }
   function trancheTable() {
     return '<div class="dv-x"><table class="dv-tr dv-in"><thead><tr><th style="text-align:left">Loan</th><th>Share of cost %<br><small>last loan: blank = the rest</small></th><th>Rate type</th><th>Fixed rate %</th><th>Margin over base %</th></tr></thead><tbody>'
       + S.finance.tranches.map((t, i) => '<tr><td style="text-align:left"><input data-path="finance.tranches.' + i + '.name" type="text" value="' + esc(t.name) + '" style="width:150px"></td>'
@@ -115,20 +125,19 @@
   }
 
   function inputsHtml(res) {
-    return '<div class="card"><h2>Development appraisal</h2><p class="lead">For a site where we build new homes. Work down the page: the homes and what they sell or let for, then what it costs and when each cost is paid, then how it is funded. The results update as you type. Costs are paid month by month; building costs follow an S-curve (slow at the start, fastest mid-build, slow at the end).</p>'
-      + '<div class="ctl"><button type="button" class="btn sec" data-act="example">Load the example</button><button type="button" class="btn sec" data-act="blank">Start blank</button><button type="button" class="btn sec" data-act="save">Save to a file</button><label class="btn sec" style="cursor:pointer">Open a saved file<input type="file" accept=".json,application/json" data-act="open" hidden></label><button type="button" class="btn" data-act="csv">Download the cash flow (opens in Excel)</button><span class="foot" id="dv_msg"></span></div>'
-      + '<p class="foot">Your inputs are kept in this browser only. Saved files stay on your computer; nothing is sent anywhere. Use files for confidential schemes.</p></div>'
-      + '<div class="card"><h3>1. The project</h3><div class="dlgrid">' + field('name', 'Scheme name', {type: 'text'}) + field('location', 'Location', {type: 'text'}) + field('start', 'Start date (month 0)', {type: 'date'})
+    const sec = (id, title, sub, inner) => '<details class="card dv-sec" data-sec="' + id + '"' + (openSecs.has(id) ? ' open' : '') + '><summary><b>' + title + '</b><span class="foot">' + sub + '</span></summary><div class="dv-secbody">' + inner + '</div></details>';
+    return '<p class="foot dv-intro">Open a section to change it; the results update as you type. Building costs follow an S-curve (slow at the start, fastest mid-build, slow at the end). Inputs stay in this browser; save a file for confidential schemes.</p>'
+      + sec('project', '1. The project', 'name, start date, targets', '<div class="dlgrid">' + field('name', 'Scheme name', {type: 'text'}) + field('location', 'Location', {type: 'text'}) + field('start', 'Start date (month 0)', {type: 'date'})
       + select('scenario', 'Scenario', [['base', 'Base case'], ['upside', 'Upside: build -10%, values +5%'], ['downside', 'Downside: build +10%, values -5%']]) + '</div>'
-      + '<p class="foot">Targets, used to mark each result as met or missed:</p><div class="dlgrid">' + field('targets.leveredProfit', 'Profit after finance £') + field('targets.leveredIrr', 'Equity IRR %', {step: 0.5}) + field('targets.unleveredIrr', 'Project IRR %', {step: 0.5}) + field('targets.multiple', 'Equity multiple', {step: 0.05}) + field('targets.profitOnGdv', 'Profit on sales value %', {step: 0.5}) + '</div></div>'
-      + '<div class="card"><h3>2. The homes</h3><p class="foot">One row per home. Value is sq ft × £ per sq ft unless you type a value. "Keep and let" homes earn rent from the month let and are valued at the end at their rent ÷ the exit yield. Months count from the start date (month 0).</p>' + unitsTable() + '</div>'
-      + '<div class="card"><h3>3. Costs</h3><div class="dlgrid">' + field('land.price', 'Land price £ (blank = sum of plots)', {placeholder: 'sum of plots'}) + select('land.tax', 'Stamp duty on land', [['nonresidential', 'Non-residential rates'], ['residential', 'Residential rates'], ['none', 'None']]) + field('land.closingPct', 'Legal and buying costs % of land', {step: 0.1})
-      + field('planning.amount', 'Planning and entitlement £') + field('build.ratePsm', 'Build cost £ per m²') + field('build.otherHardPct', 'Other hard costs % of build', {step: 0.5}) + field('fees.profPct', 'Professional fees % of build', {step: 0.5}) + field('fees.designShare', 'Of which design %')
+      + '<p class="foot">Targets, used to mark each result as met or missed:</p><div class="dlgrid">' + field('targets.leveredProfit', 'Profit after finance £') + field('targets.leveredIrr', 'Equity IRR %', {step: 0.5}) + field('targets.unleveredIrr', 'Project IRR %', {step: 0.5}) + field('targets.multiple', 'Equity multiple', {step: 0.05}) + field('targets.profitOnGdv', 'Profit on sales value %', {step: 0.5}) + '</div>')
+      + sec('homes', '2. The homes', S.units.length + ' homes', '<p class="foot">One row per home. Value is sq ft × £ per sq ft unless you type a value. "Keep and let" homes earn rent from the month let and are valued at the end at their rent ÷ the exit yield. "Forward-funded sale" homes are sold to a housing association: type the price it pays in Value, and it is received in instalments at the milestones in section 4. Months count from the start date (month 0).</p>' + unitsTable())
+      + sec('costs', '3. Costs and when they are paid', 'land, build, fees, timing', '<div class="dlgrid">' + field('land.price', 'Land price £ (blank = sum of plots)', {placeholder: 'sum of plots'}) + select('land.tax', 'Stamp duty on land', [['nonresidential', 'Non-residential rates'], ['residential', 'Residential rates'], ['none', 'None']]) + field('land.closingPct', 'Legal and buying costs % of land', {step: 0.1})
+      + field('planning.amount', 'Planning and entitlement £') + field('s106.amount', 'Section 106 and CIL £') + field('build.ratePsm', 'Build cost £ per m²') + field('build.otherHardPct', 'Other hard costs % of build', {step: 0.5}) + field('fees.profPct', 'Professional fees % of build', {step: 0.5}) + field('fees.designShare', 'Of which design %')
       + field('statutory.pct', 'Statutory fees % of build', {step: 0.5}) + field('contingency.pct', 'Contingency % of build', {step: 0.5}) + field('developerReturn.pct', 'Development management fee %', {step: 0.5}) + field('marketing.perSqft', 'Marketing £ per sq ft', {step: 0.5}) + field('maintenance.perUnitYear', 'Maintenance £ per home') + '</div>'
-      + '<h4 style="margin:14px 0 6px">When each cost is paid</h4>' + timingTable(res) + '</div>'
-      + '<div class="card"><h3>4. Sales, rent and exit</h3><div class="dlgrid">' + field('sale.agentPct', 'Estate agent % of sales', {step: 0.05}) + field('sale.legalPct', 'Legal % of sales', {step: 0.05}) + field('rent.costPct', 'Running costs % of rent (kept homes)', {step: 1}) + field('rent.exitYield', 'Exit yield % (kept homes)', {step: 0.25}) + field('rent.exitMonth', 'Month kept homes are valued (blank = 12 after letting)') + field('grant.amount', 'Grant £') + field('grant.month', 'Grant month') + '</div></div>'
-      + '<div class="card"><h3>5. Funding</h3><p class="foot">Equity pays first, up to the cap below. Then the loans fund costs in order, until each reaches its share of total cost. Interest is charged monthly on what is owed and added to the loan. Sales repay the loans in the same order, before any cash goes back to investors.</p><div class="dlgrid">' + field('finance.ltc', 'Total borrowing % of cost') + field('finance.equityFirstCap', 'Equity first, up to % of cost') + field('finance.loanFees', 'Loan fees £ (split by loan size)') + field('finance.baseRate', 'Base rate % (variable loans)', {step: 0.05}) + '</div>' + trancheTable() + '</div>'
-      + '<div class="card"><h3>6. Profit share between investors and sponsor</h3><p class="foot">Investors (LP) and sponsor (GP) share cash in proportion until investors get their money back plus the first hurdle. The sponsor then takes a bigger share of cash until investors reach the second hurdle, and its tier-3 share of everything above that.</p><div class="dlgrid">' + field('waterfall.gpStake', 'Sponsor share of equity %') + field('waterfall.hurdle1', 'Hurdle 1: investor return %', {step: 0.5}) + field('waterfall.hurdle2', 'Hurdle 2: investor return %', {step: 0.5}) + field('waterfall.gpShare2', 'Sponsor share between hurdles %') + field('waterfall.gpShare3', 'Sponsor share above hurdle 2 %') + '</div></div>';
+      + '<h4 style="margin:14px 0 6px">When each cost is paid</h4>' + timingTable(res))
+      + sec('sales', '4. Sales, rent and exit', 'sale costs, kept homes, forward funding, grant', '<div class="dlgrid">' + field('sale.agentPct', 'Estate agent % of sales', {step: 0.05}) + field('sale.legalPct', 'Legal % of sales', {step: 0.05}) + field('rent.costPct', 'Running costs % of rent (kept homes)', {step: 1}) + field('rent.exitYield', 'Exit yield % (kept homes)', {step: 0.25}) + field('rent.exitMonth', 'Month kept homes are valued (blank = 12 after letting)') + field('grant.amount', 'Grant £') + field('grant.month', 'Grant month') + '</div>' + milestoneTable())
+      + sec('funding', '5. Funding', 'equity and loans', '<p class="foot">Equity pays first, up to the cap below. Then the loans fund costs in order, until each reaches its share of total cost. Interest is charged monthly on what is owed and added to the loan. Sales repay the loans in the same order, before any cash goes back to investors.</p><div class="dlgrid">' + field('finance.ltc', 'Total borrowing % of cost') + field('finance.equityFirstCap', 'Equity first, up to % of cost') + field('finance.loanFees', 'Loan fees £ (split by loan size)') + field('finance.baseRate', 'Base rate % (variable loans)', {step: 0.05}) + '</div>' + trancheTable())
+      + sec('share', '6. Profit share', 'investors and sponsor', '<p class="foot">Investors (LP) and sponsor (GP) share cash in proportion until investors get their money back plus the first hurdle. The sponsor then takes a bigger share of cash until investors reach the second hurdle, and its tier-3 share of everything above that.</p><div class="dlgrid">' + field('waterfall.gpStake', 'Sponsor share of equity %') + field('waterfall.hurdle1', 'Hurdle 1: investor return %', {step: 0.5}) + field('waterfall.hurdle2', 'Hurdle 2: investor return %', {step: 0.5}) + field('waterfall.gpShare2', 'Sponsor share between hurdles %') + field('waterfall.gpShare3', 'Sponsor share above hurdle 2 %') + '</div>');
   }
 
   // ---------- results ----------
@@ -224,7 +233,7 @@
     h += row('Loan fees', neg(res.finFees)) + row('Interest (added to the loans)', neg(res.interest));
     h += row('Total costs including finance', neg(res.costAll), 'dv-sub');
     h += head('2. Sales and income');
-    h += row('Home sales', res.sales) + row('Agent and legal costs of sale', res.saleCosts) + row('Rent after running costs (kept homes)', res.rentNoi) + row('Value of kept homes at exit', res.capValue) + row('Grant', res.grant);
+    h += row('Home sales', res.sales) + (res.forward && res.forward.some((v) => v) ? row('Forward-funded sales (milestone payments)', res.forward) : '') + row('Agent and legal costs of sale', res.saleCosts) + row('Rent after running costs (kept homes)', res.rentNoi) + row('Value of kept homes at exit', res.capValue) + row('Grant', res.grant);
     h += row('Net proceeds', res.proceeds, 'dv-sub');
     h += head('3. Unlevered free cash flow (the project, before any borrowing)');
     h += row('Unlevered free cash flow', res.ufcf, 'dv-key') + row('Cumulative', cumul(res.ufcf), 'dv-cum', {cumulative: true});
@@ -255,25 +264,93 @@
     return '<div class="card"><h3>What if sales values or build costs change?</h3><p class="foot">Each cell shows profit after finance, with the equity IRR beneath. The middle cell is today\'s figures; a red cell is a loss.</p><div class="dv-x"><table>' + head + body + '</table></div></div>';
   }
 
-  function resultsHtml(res) {
+  function warningsHtml(res) { return res.warnings.length ? '<div class="card dv-warn">' + res.warnings.map((w) => '<p class="warn">' + esc(w) + '</p>').join('') + '</div>' : ''; }
+  // The six figures a room needs; the rest sit in "At a glance" and the other tabs.
+  function headline(res, rl) {
+    const R = res.returns, T = S.targets;
+    const t = (label, value, note, st) => '<div class="kpi dv-big"><small>' + esc(label) + '</small><b>' + value + '</b><div class="foot">' + note + '</div>' + (st || '') + '</div>';
+    return '<div class="kpis dv-kpis">'
+      + t('Profit after finance', money(R.leveredProfit), 'Left after every cost, interest and fee.', status(R.leveredProfit, T.leveredProfit))
+      + t('Profit on sales value', pct(R.profitOnGdv), 'Profit ÷ value of the homes.', status(R.profitOnGdv, T.profitOnGdv == null ? null : T.profitOnGdv / 100))
+      + t('Equity IRR', pct(R.leveredIrr), 'Yearly return on investors\' cash.', status(R.leveredIrr, T.leveredIrr == null ? null : T.leveredIrr / 100))
+      + t('Equity multiple', x(R.equityMultiple), 'Back for every £1 put in.', status(R.equityMultiple, T.multiple))
+      + t('Most equity needed', k(R.peakEquity), 'Most investors have in at once.')
+      + t('Most we could pay for land', rl ? (rl.achievable ? k(rl.price) : 'Not achievable') : '—', rl ? 'Still making ' + pct(rl.target) + ' on sales value.' : '')
+      + '</div>';
+  }
+  function glance(res) {
+    const R = res.returns, t = res.totals;
+    const firstSale = res.sales.findIndex((v) => v > 0), lastSale = res.sales.length - 1 - res.sales.slice().reverse().findIndex((v) => v > 0);
+    const b = S.build || {};
+    const rows = [
+      ['Homes', t.homes + (t.forwardFunded ? ' (' + t.forwardFunded + ' forward-funded)' : '') + (t.rented ? ' (' + t.rented + ' kept and let)' : '')],
+      ['Floor area', Math.round(t.sqft).toLocaleString('en-GB') + ' sq ft'],
+      ['Value of the homes', money(R.gdv)],
+      ['Total cost, incl. finance', money(R.totalAll)],
+      ['Interest and loan fees', money(R.finance)],
+      ['Project IRR (no borrowing)', pct(R.unleveredIrr)],
+      ['Build', 'month ' + b.start + ' to ' + b.end + ' (' + mon(res.dates[Math.min(res.n - 1, b.start)]) + ' to ' + mon(res.dates[Math.min(res.n - 1, b.end)]) + ')'],
+      ['Sales', firstSale >= 0 ? 'month ' + firstSale + ' to ' + lastSale : 'none on the open market']
+    ];
+    return '<div class="card"><h3>At a glance</h3><table class="dv-glance">' + rows.map((r) => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table></div>';
+  }
+  function leversHtml() {
+    const f = (path, label, step, ph) => { const v = get(S, path); return '<label class="dlf"><small>' + esc(label) + '</small><input data-path="' + path + '" type="number" step="' + (step || 1) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' value="' + esc(v == null ? '' : v) + '"></label>'; };
+    return '<div class="card dv-levers"><div class="ctl" style="margin:0 0 6px"><h3 style="margin:0">Quick levers</h3><span class="spacer"></span><button type="button" class="btn sec dv-mini" data-act="levers0">Reset levers</button></div>'
+      + '<p class="foot">Try a what-if without opening the inputs. Changes are saved like any other input.</p><div class="dlgrid">'
+      + f('adjust.salesPct', 'Sales values, change %', 1) + f('adjust.buildPct', 'Build cost, change %', 1) + f('land.price', 'Land price £', 1000, 'sum of plots')
+      + f('finance.ltc', 'Borrowing % of cost', 1) + f('finance.baseRate', 'Base rate %', 0.25) + f('build.end', 'Build finishes, month', 1) + '</div></div>';
+  }
+  const cumul = (a) => { let c = 0; return a.map((v) => (c += v)); };
+  function summaryHtml(res) {
     const rl = D.residualLand(S);
-    return '<h2 style="margin:6px 0">Results</h2>' + (res.warnings.length ? '<div class="card dv-warn">' + res.warnings.map((w) => '<p class="warn">' + esc(w) + '</p>').join('') + '</div>' : '')
-      + verdict(res) + tiles(res, rl) + sourcesUses(res)
-      + barChart('cost', 'Money spent each month (before finance)', res.costPre, res.dates, 'Building costs follow an S-curve: slow, then fast, then slow.')
-      + barChart('cum', 'Investors\' cash position over time (levered, cumulative)', (function () { let c = 0; return res.lfcf.map((v) => (c += v)); })(), res.dates, 'Below zero is money the investors have in. The lowest point is the most equity needed.')
-      + cashflowTable(res) + waterfallHtml(res) + sensitivityHtml();
+    return warningsHtml(res) + verdict(res) + headline(res, rl)
+      + '<div class="dv-2">' + barChart('cost', 'Money spent each month', res.costPre, res.dates, 'Building costs follow an S-curve.') + barChart('cum', 'Investors\' cash position', cumul(res.lfcf), res.dates, 'Below zero is money in; the lowest point is the most equity needed.') + '</div>';
+  }
+  function summaryLowerHtml(res) { return '<div class="dv-2">' + glance(res) + sourcesUses(res, true) + '</div>'; }
+  function analysisHtml(res) {
+    const rl = D.residualLand(S);
+    return tiles(res, rl) + sensitivityHtml() + waterfallHtml(res);
   }
 
   // ---------- page ----------
   function compute() { return D.run(S); }
   function renderResults() {
-    const out = document.getElementById('dv_results');
-    if (!out) return;
-    try { out.innerHTML = resultsHtml(compute()); } catch (e) { out.innerHTML = '<p class="warn">Could not calculate: ' + esc(e.message) + '</p>'; }
+    let res;
+    try { res = compute(); } catch (e) { const t = document.getElementById('dv_sum_top'); if (t) t.innerHTML = '<p class="warn">Could not calculate: ' + esc(e.message) + '</p>'; return; }
+    const put = (id, html) => { const n = document.getElementById(id); if (n) n.innerHTML = html; };
+    put('dv_sum_top', summaryHtml(res));
+    put('dv_sum_low', summaryLowerHtml(res));
+    if (view === 'cash') put('dv_cash', cashflowTable(res));
+    if (view === 'analysis') put('dv_an', analysisHtml(res));
+    const nm = document.getElementById('dv_name'); if (nm) nm.textContent = S.name || 'Development';
+    document.querySelectorAll('#dev_body [data-scn]').forEach((b) => b.classList.toggle('on', b.dataset.scn === (S.scenario || 'base')));
+  }
+  function toolbar() {
+    const tab = (id, label) => '<button type="button" data-view="' + id + '" class="' + (view === id ? 'on' : '') + '">' + label + '</button>';
+    const scn = (id, label) => '<button type="button" data-scn="' + id + '" class="' + ((S.scenario || 'base') === id ? 'on' : '') + '">' + label + '</button>';
+    return '<div class="dv-top"><div class="dv-title"><b id="dv_name">' + esc(S.name || 'Development') + '</b><span class="foot">' + esc(S.location || '') + '</span></div>'
+      + '<div class="dv-seg dv-scn" role="group" aria-label="Scenario">' + scn('downside', 'Downside') + scn('base', 'Base case') + scn('upside', 'Upside') + '</div>'
+      + '<div class="dv-seg dv-tabs" role="tablist">' + tab('summary', 'Summary') + tab('inputs', 'Inputs') + tab('cash', 'Cash flow') + tab('analysis', 'Analysis') + '</div>'
+      + '<span class="spacer"></span>'
+      + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
+      + '<button type="button" data-act="save">Save to a file</button><label>Open a saved file<input type="file" accept=".json,application/json" data-act="open" hidden></label>'
+      + '<button type="button" data-act="csv">Download the cash flow (Excel)</button><hr><button type="button" data-act="example">Load the example</button><button type="button" data-act="blank">Start blank</button></div></details>'
+      + '</div><p class="foot" id="dv_msg"></p>';
+  }
+  function showView(el) {
+    el.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== view; });
+    el.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === view));
+    try { localStorage.setItem('ed_dev_view', view); } catch (e) { /* ignore */ }
   }
   function renderAll(el) {
     const res = compute();
-    el.innerHTML = inputsHtml(res) + '<div id="dv_results"></div>';
+    el.innerHTML = toolbar()
+      + '<div data-pane="summary"><div id="dv_sum_top"></div>' + leversHtml() + '<div id="dv_sum_low"></div></div>'
+      + '<div data-pane="inputs">' + inputsHtml(res) + '</div>'
+      + '<div data-pane="cash"><div id="dv_cash"></div></div>'
+      + '<div data-pane="analysis"><div id="dv_an"></div></div>';
+    showView(el);
     renderResults();
   }
   function changed(el, rerenderInputs) {
@@ -296,7 +373,7 @@
     const rows = [['Development cash flow: ' + (S.name || '')], ['Scenario', res.scenario], [], ['Line'].concat(P.map((m) => 'M' + m + ' ' + res.dates[m]), ['Total'])];
     rows.push(['EXPENSES']); res.lines.forEach((l) => rows.push(line(l.label, neg(l.monthly))));
     rows.push(line('Total costs before finance', neg(res.costPre)), line('Loan fees', neg(res.finFees)), line('Interest', neg(res.interest)), line('Total costs including finance', neg(res.costAll)));
-    rows.push(['SALES AND INCOME'], line('Home sales', res.sales), line('Costs of sale', res.saleCosts), line('Rent after running costs', res.rentNoi), line('Value of kept homes at exit', res.capValue), line('Grant', res.grant), line('Net proceeds', res.proceeds));
+    rows.push(['SALES AND INCOME'], line('Home sales', res.sales), line('Forward-funded sales (milestone payments)', res.forward || []), line('Costs of sale', res.saleCosts), line('Rent after running costs', res.rentNoi), line('Value of kept homes at exit', res.capValue), line('Grant', res.grant), line('Net proceeds', res.proceeds));
     rows.push(['UNLEVERED FREE CASH FLOW'], line('Unlevered free cash flow', res.ufcf));
     rows.push(['FUNDING'], line('Equity paid in', res.equityIn));
     res.tranches.forEach((t) => { rows.push(line(t.name + ' drawn', t.drawn), line(t.name + ' repaid', neg(t.repaid)), line(t.name + ' interest', t.interest)); });
@@ -320,6 +397,8 @@
       if (t.dataset.path) {
         const v = t.type === 'number' ? (t.value === '' ? null : Number(t.value)) : t.value;
         set(S, t.dataset.path, v);
+        // The same input can appear twice (a quick lever and its section); keep both showing the same value.
+        el.querySelectorAll('[data-path="' + t.dataset.path + '"]').forEach((o) => { if (o !== t && o.tagName !== 'SELECT') o.value = t.value; });
         changed(el, t.tagName === 'SELECT');
       } else if (t.dataset.u != null) {
         const u = S.units[+t.dataset.u]; if (!u) return;
@@ -345,7 +424,12 @@
       if (b.dataset.add) { const last = S.units[S.units.length - 1]; S.units.push(last ? Object.assign({}, last, {plot: (Number(last.plot) || S.units.length) + 1}) : {plot: 1, type: 'House', beds: 3, sqm: 90, psf: 350, tenure: 'sale', monthSold: 24, plotPrice: 0}); changed(el, true); }
       else if (b.dataset.copy != null) { const u = S.units[+b.dataset.copy]; S.units.splice(+b.dataset.copy + 1, 0, Object.assign({}, u, {plot: (Number(u.plot) || 0) + 1})); changed(el, true); }
       else if (b.dataset.del != null) { S.units.splice(+b.dataset.del, 1); changed(el, true); }
+      else if (b.dataset.msadd) { S.forwardFunding = S.forwardFunding || {milestones: []}; S.forwardFunding.milestones.push({label: 'Milestone', month: 0, pct: 0}); changed(el, true); }
+      else if (b.dataset.msdel != null) { S.forwardFunding.milestones.splice(+b.dataset.msdel, 1); changed(el, true); }
       else if (b.dataset.period) { period = b.dataset.period; renderResults(); }
+      else if (b.dataset.view) { view = b.dataset.view; showView(el); renderResults(); }
+      else if (b.dataset.scn) { S.scenario = b.dataset.scn; store(); el.querySelectorAll('select[data-path="scenario"]').forEach((o) => { o.value = S.scenario; }); renderResults(); }
+      else if (b.dataset.act === 'levers0') { S.adjust = {salesPct: 0, buildPct: 0}; store(); renderAll(el); msg('Levers reset. Land, borrowing, base rate and build end keep their values.'); }
       else if (b.dataset.act === 'example') { S = D.normalise(D.example()); store(); renderAll(el); msg('Example loaded.'); }
       else if (b.dataset.act === 'blank') { S = D.normalise({name: 'New development', units: []}); store(); renderAll(el); msg('Blank appraisal started.'); }
       else if (b.dataset.act === 'save') { download(fileName() + '.json', JSON.stringify(S, null, 2), 'application/json'); msg('Saved to your downloads.'); }
@@ -360,6 +444,7 @@
       tip.style.left = Math.min(box.width - 180, Math.max(0, e.clientX - box.left + 12)) + 'px'; tip.style.top = Math.max(0, e.clientY - box.top - 34) + 'px';
     });
     el.addEventListener('mouseleave', () => el.querySelectorAll('.dv-tip').forEach((tip) => { tip.hidden = true; }));
+    el.addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.sec) { if (d.open) openSecs.add(d.dataset.sec); else openSecs.delete(d.dataset.sec); } }, true);
   }
 
   const CSS = '.dv-off{display:none!important}#deal_mode{margin:14px 24px 0}#dev_body{padding:0 24px 24px}.dm-switch{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}'
@@ -380,6 +465,14 @@
     + 'body.ios-deal #dev_body td input,body.ios-deal #dev_body td select,#dev_body td input,#dev_body td select{min-height:30px;height:30px;padding:3px 6px;font-size:13px;border-radius:6px;border:1px solid var(--line);background:#fff}'
     + 'body.ios-deal #dev_body td input:not([style*=width]){width:90px}body.ios-deal #dev_body td select{width:auto}'
     + 'body.ios-deal #dev_body .dlf input,body.ios-deal #dev_body .dlf select{min-height:36px;padding:6px 8px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px}'
+    + '.dv-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:sticky;top:0;z-index:5}'
+    + '.dv-title b{display:block;font-size:17px}.dv-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.dv-seg button{border:0;background:#fff;padding:7px 12px;cursor:pointer;font:600 13px inherit;color:var(--ink)}'
+    + '.dv-seg button+button{border-left:1px solid var(--line)}.dv-seg button.on{background:var(--acc);color:#fff}.dv-menu{position:relative}.dv-menu>summary{list-style:none;cursor:pointer}.dv-menu>summary::-webkit-details-marker{display:none}'
+    + '.dv-menubody{position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;display:grid;min-width:240px;z-index:6}'
+    + '.dv-menubody button,.dv-menubody label{border:0;background:none;text-align:left;padding:8px 10px;cursor:pointer;font:inherit;border-radius:6px}.dv-menubody button:hover,.dv-menubody label:hover{background:#f2f5fa}.dv-menubody hr{border:0;border-top:1px solid var(--line);margin:4px 0}'
+    + '#dev_body [data-pane]{display:grid;gap:14px}#dev_body [data-pane][hidden]{display:none}#dv_sum_top,#dv_sum_low{display:grid;gap:14px}'
+    + '.dv-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#dev_body .dv-big b{font-size:26px}.dv-glance td{text-align:left}.dv-glance td+td{text-align:right;font-weight:600}'
+    + '.dv-sec>summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:none}.dv-sec>summary::before{content:"▸";color:var(--mut)}.dv-sec[open]>summary::before{content:"▾"}.dv-sec>summary::-webkit-details-marker{display:none}.dv-secbody{margin-top:10px}.dv-intro{margin:0}'
     + '.dv-chartwrap{position:relative}.dv-chart{width:100%;height:auto;display:block}.dv-chart .dv-bar{fill:#257de0}.dv-chart .dv-bar.neg{fill:#257de0;opacity:.55}.dv-chart .dv-grid{stroke:#eef0f3;stroke-width:1}'
     + '.dv-chart .dv-base{stroke:#9aa3ad;stroke-width:1}.dv-chart .dv-ax{font-size:10px;fill:var(--mut)}.dv-tip{position:absolute;pointer-events:none;background:#1a1f2b;color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;white-space:nowrap}';
 

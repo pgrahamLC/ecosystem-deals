@@ -120,3 +120,5 @@ td a{white-space:nowrap}
 .shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.shortcuts .chip{text-decoration:none;font-size:13px}
 
 .brief{border-left:4px solid #b38a1d;margin-bottom:16px}.brief h2{font-size:17px;margin:2px 0 8px}.brief ul{margin:0 0 8px;padding-left:18px}.brief li{margin:3px 0}.brief-k{font-size:12px;color:#5b6472;letter-spacing:.04em;text-transform:uppercase}.brief-a{margin:6px 0;background:#fff8e6;border-radius:8px;padding:8px 10px}
+.tabs .tab-link{flex:0 0 auto;border-bottom:2px solid transparent;color:var(--mut);padding:12px 14px;font:600 14px var(--sans);text-decoration:none}.tabs .tab-link:hover,.tabs button:hover{color:var(--ink)}
+.subbar{display:inline-flex;gap:4px;margin:0 0 12px}.subbar button{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;cursor:pointer;font:600 13px var(--sans);color:var(--mut)}.subbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}

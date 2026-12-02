@@ -138,6 +138,7 @@
       units: [],
       land: {price: null, tax: 'nonresidential', closingPct: 1, month: 0},
       planning: {amount: 0, month: 0},
+      s106: {amount: 0, start: 13, end: 13, curve: 'single'},
       build: {ratePsm: 1800, otherHardPct: 2, start: 13, end: 24, curve: 's', sd: null},
       fees: {profPct: 6, designShare: 80, design: {start: 2, end: 12, curve: 's', sd: null}, cm: {start: 13, end: 24, curve: 's', sd: null}},
       statutory: {pct: 8, start: 4, end: 12, curve: 'split', share1: 60},
@@ -146,9 +147,14 @@
       marketing: {perSqft: 3, start: 24, end: 24, curve: 'single'},
       maintenance: {perUnitYear: 1200, start: 24, end: 30, curve: 'straight'},
       overrides: {},
+      // Quick levers on the summary: move every sales value or the build cost by a percentage.
+      adjust: {salesPct: 0, buildPct: 0},
       sale: {agentPct: 0.75, legalPct: 0.5},
       rent: {costPct: 25, exitYield: 5, exitMonth: null},
       grant: {amount: 0, month: 0},
+      // Homes sold to a housing association under a forward funding agreement: their prices are paid in instalments
+      // as the build reaches each milestone, not when the homes are finished.
+      forwardFunding: {milestones: []},
       finance: {
         ltc: 50, equityFirstCap: 20, loanFees: 12500, baseRate: 3.75,
         tranches: [
@@ -176,7 +182,7 @@
   function unitFacts(u, valueMult) {
     const sqm = num(u.sqm), sqft = num(u.sqft) > 0 ? num(u.sqft) : sqm * SQFT_PER_SQM;
     const value = (num(u.value) > 0 ? num(u.value) : sqft * num(u.psf)) * valueMult;
-    return {sqm, sqft, value, rentPcm: num(u.rentPcm), tenure: u.tenure === 'rent' ? 'rent' : 'sale', monthSold: Math.round(num(u.monthSold, 0)), monthLet: Math.round(num(u.monthLet, num(u.monthSold, 0))), plotPrice: num(u.plotPrice)};
+    return {sqm, sqft, value, rentPcm: num(u.rentPcm), tenure: u.tenure === 'rent' ? 'rent' : u.tenure === 'ff' ? 'ff' : 'sale', monthSold: Math.round(num(u.monthSold, 0)), monthLet: Math.round(num(u.monthLet, num(u.monthSold, 0))), plotPrice: num(u.plotPrice)};
   }
 
   // ---------- the model ----------
@@ -184,7 +190,8 @@
     const s = normalise(input);
     const o = opts || {};
     const sc = SCENARIOS[o.scenario || s.scenario] || SCENARIOS.base;
-    const buildMult = sc.build * (o.buildMult || 1), valueMult = sc.value * (o.valueMult || 1);
+    const adj = s.adjust || {};
+    const buildMult = sc.build * (o.buildMult || 1) * (1 + num(adj.buildPct) / 100), valueMult = sc.value * (o.valueMult || 1) * (1 + num(adj.salesPct) / 100);
     const units = (s.units || []).map((u) => unitFacts(u, valueMult));
     const warnings = [];
     if (!units.length) warnings.push('No homes entered yet. Add the homes to build in the unit schedule.');
@@ -192,9 +199,10 @@
     const totalSqm = sum(units.map((u) => u.sqm)), totalSqft = sum(units.map((u) => u.sqft));
     const nRent = units.filter((u) => u.tenure === 'rent').length;
     const lastSale = units.reduce((m, u) => Math.max(m, u.tenure === 'sale' ? u.monthSold : 0), 0);
+    const ffMilestones = ((s.forwardFunding && s.forwardFunding.milestones) || []).filter((x) => num(x.pct) !== 0);
     const lastLet = units.reduce((m, u) => Math.max(m, u.tenure === 'rent' ? u.monthLet : 0), 0);
     const exitMonth = nRent ? Math.max(lastLet, Math.round(num(s.rent.exitMonth, lastLet + 12))) : 0;
-    const timingEnds = [s.build.end, s.fees.design.end, s.fees.cm.end, s.statutory.end, s.contingency.end, s.developerReturn.end, s.marketing.end, s.maintenance.end, s.land.month, s.planning.month, s.grant.month].map((v) => num(v));
+    const timingEnds = [s.build.end, s.fees.design.end, s.fees.cm.end, s.statutory.end, s.contingency.end, s.developerReturn.end, s.marketing.end, s.maintenance.end, s.land.month, s.planning.month, s.grant.month, s.s106.end].concat(ffMilestones.map((x) => num(x.month))).map((v) => num(v));
     const horizon = Math.max(12, lastSale, exitMonth, Math.max.apply(null, timingEnds)) + 1;
     const n = horizon + 1;
     const dates = Array.from({length: n}, (_, m) => monthDate(s.start, m));
@@ -217,6 +225,7 @@
       {key: 'landTax', group: 'Land', label: 'Stamp duty on the land', amount: landTax, timing: {curve: 'single', start: s.land.month}, how: (s.land.tax === 'none' ? 'Not charged.' : 'Stamp duty land tax at ' + (s.land.tax === 'residential' ? 'residential' : 'non-residential') + ' rates.')},
       {key: 'landCosts', group: 'Land', label: 'Legal and other buying costs', amount: landPrice * num(s.land.closingPct) / 100, timing: {curve: 'single', start: s.land.month}, how: num(s.land.closingPct) + '% of the land price.'},
       {key: 'planning', group: 'Planning', label: 'Planning and entitlement costs', amount: num(s.planning.amount), timing: {curve: 'single', start: s.planning.month}, how: 'Application fees, consultants and planning work.'},
+      {key: 's106', group: 'Planning', label: 'Section 106 and CIL contributions', amount: num(s.s106.amount), timing: s.s106, how: 'Planning obligations and Community Infrastructure Levy, as agreed with the council.'},
       {key: 'hard', group: 'Construction', label: 'Build cost', amount: hard, timing: s.build, how: Math.round(totalSqm) + ' m² × £' + Math.round(num(s.build.ratePsm) * buildMult).toLocaleString('en-GB') + ' per m², plus ' + num(s.build.otherHardPct) + '% other hard costs.'},
       {key: 'design', group: 'Professional fees', label: 'Design fees (architects and engineers)', amount: design, timing: s.fees.design, how: num(s.fees.designShare) + '% of professional fees (' + num(s.fees.profPct) + '% of build cost).'},
       {key: 'cm', group: 'Professional fees', label: 'Construction management', amount: cm, timing: s.fees.cm, how: (100 - num(s.fees.designShare)) + '% of professional fees.'},
@@ -236,12 +245,13 @@
     const totalPre = sum(costPre);
 
     // 2. Sales and income
-    const sales = zeros(n), saleCosts = zeros(n), rentNoi = zeros(n), capValue = zeros(n), grant = zeros(n);
+    const sales = zeros(n), saleCosts = zeros(n), rentNoi = zeros(n), capValue = zeros(n), grant = zeros(n), forward = zeros(n);
     const salePct = (num(s.sale.agentPct) + num(s.sale.legalPct)) / 100;
     const keepPct = 1 - num(s.rent.costPct) / 100;
     let annualNoi = 0;
     units.forEach((u) => {
       if (u.tenure === 'sale') { if (u.monthSold < n) sales[u.monthSold] += u.value; else warnings.push('A home is sold after the end of the cash flow.'); }
+      else if (u.tenure === 'ff') { /* paid by the forward funding milestones below */ }
       else {
         for (let m = u.monthLet; m <= exitMonth && m < n; m++) rentNoi[m] += u.rentPcm * keepPct;
         annualNoi += u.rentPcm * 12 * keepPct;
@@ -251,11 +261,18 @@
       if (!(num(s.rent.exitYield) > 0)) warnings.push('Kept-and-let homes need an exit yield to value them at the end.');
       else capValue[exitMonth] = annualNoi / (num(s.rent.exitYield) / 100);
     }
+    const ffTotal = sum(units.filter((u) => u.tenure === 'ff').map((u) => u.value));
+    if (ffTotal > 0) {
+      const pctSum = sum(ffMilestones.map((x) => num(x.pct)));
+      if (!ffMilestones.length) warnings.push('Some homes are forward-funded sales but no payment milestones are set, so their price is not received.');
+      else if (Math.abs(pctSum - 100) > 0.01) warnings.push('The forward funding milestones add up to ' + Math.round(pctSum * 100) / 100 + '%, not 100%.');
+      ffMilestones.forEach((x) => { const m = Math.max(0, Math.min(n - 1, Math.round(num(x.month)))); forward[m] += ffTotal * num(x.pct) / 100; });
+    }
     for (let m = 0; m < n; m++) saleCosts[m] = -(sales[m] + capValue[m]) * salePct;
     if (num(s.grant.amount)) grant[Math.min(n - 1, Math.round(num(s.grant.month)))] = num(s.grant.amount);
     const proceeds = zeros(n);
-    for (let m = 0; m < n; m++) proceeds[m] = sales[m] + saleCosts[m] + rentNoi[m] + capValue[m] + grant[m];
-    const gdv = sum(sales) + sum(capValue);
+    for (let m = 0; m < n; m++) proceeds[m] = sales[m] + forward[m] + saleCosts[m] + rentNoi[m] + capValue[m] + grant[m];
+    const gdv = sum(sales) + sum(capValue) + sum(forward);
 
     // 3. Unlevered free cash flow: the project before any borrowing.
     const ufcf = proceeds.map((p, m) => p - costPre[m]);
@@ -317,9 +334,9 @@
     r.unleveredProfitOnCost = totalPre ? r.unleveredProfit / totalPre : null;
 
     return {
-      input: s, scenario: sc.label, n, dates, units, totals: {sqm: totalSqm, sqft: totalSqft, homes: units.length, rented: nRent, exitMonth},
+      input: s, scenario: sc.label, n, dates, units, totals: {sqm: totalSqm, sqft: totalSqft, homes: units.length, rented: nRent, forwardFunded: units.filter((u) => u.tenure === 'ff').length, exitMonth},
       lines, costPre, finFees, interest, costAll,
-      sales, saleCosts, rentNoi, capValue, grant, proceeds,
+      sales, forward, saleCosts, rentNoi, capValue, grant, proceeds,
       ufcf, tranches, equityIn, lfcf, equityFirst,
       returns: r, warnings
     };
