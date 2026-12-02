@@ -1,4 +1,4 @@
-/* Contract Engine UI: Buy list, Contracts, Property. Figures come from EngineModel. */
+/* Acquisitions UI: Buy list, Contracts, Property. Figures come from EngineModel. */
 (function () {
   'use strict';
   const E = window.EngineModel;
@@ -289,7 +289,7 @@
       + '</div><div class="card"><h2>Closing and opening soon</h2>'
       + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
       + '</div></div>';
-    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded. Not a valuation.</p>';
+    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded' + (S.R.s106Excluded ? ' (' + S.R.s106Excluded + ' S106 lots on file are labelled on the main site and never underwritten)' : '') + '. Not a valuation.</p>';
     return h;
   }
 

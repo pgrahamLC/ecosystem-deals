@@ -82,10 +82,18 @@
     });
   }
   function getJson(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  let scriptsReady = null;
+  function loadScripts() {
+    if (!scriptsReady) {
+      scriptsReady = (async function () { for (const [name, src] of SCRIPTS) if (!root[name]) await loadScript(src); })();
+      scriptsReady.catch(function () { scriptsReady = null; });
+    }
+    return scriptsReady;
+  }
   function engine() {
     if (ready) return ready;
     ready = (async function () {
-      for (const [name, src] of SCRIPTS) if (!root[name]) await loadScript(src);
+      await loadScripts();
       const v = await Promise.all(['frameworks.json', 'partners.json', 'presence.json', 'provider_offers.json',
         'data/market-entry/gates.json', 'data/rent-scenarios.json', 'prices.json'].map(getJson));
       if (!v[0] || !v[4] || !v[5]) throw new Error('Contract or rent files did not load');
@@ -134,7 +142,7 @@
     }).catch(function (e) { el.innerHTML = '<div class="lf-box foot">Contracts could not be checked: ' + esc(e.message) + '.</div>'; if (done) done(); });
   }
 
-  if (typeof document !== 'undefined' && !document.getElementById('lf-css')) {
+  if (typeof document !== 'undefined' && document.createElement && document.getElementById && !document.getElementById('lf-css')) {
     const css = document.createElement('style');
     css.id = 'lf-css';
     css.textContent = '.lf-box{margin-top:10px;padding:10px 12px;border:1px solid #dde4ea;border-radius:8px;background:#f7f9fb}.lf-list{margin:4px 0 0;padding-left:18px}.lf-list li{margin:2px 0}'
@@ -142,5 +150,5 @@
     document.head.appendChild(css);
   }
 
-  root.LCLeadFit = {supplyOf: supplyOf, prepare: prepare, compute: compute, fill: fill, html: html};
+  root.LCLeadFit = {supplyOf: supplyOf, prepare: prepare, compute: compute, fill: fill, html: html, loadScripts: loadScripts};
 })(typeof globalThis !== 'undefined' ? globalThis : this);
