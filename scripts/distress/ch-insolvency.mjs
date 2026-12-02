@@ -126,6 +126,37 @@ export function makeClient({ key, fetchImpl, gapMs = 520, wait = sleep }) {
   };
 }
 
+// Who is handling it: the insolvency practitioners and receivers Companies House lists on each live case.
+// These are the people who decide sales of the company's property, so they are introducers for us. Kept as they
+// appear on the public register (name, role, office address, appointed date); no phone or email is stored.
+export function practitionersOf(insolvency) {
+  const out = [];
+  for (const c of (insolvency && insolvency.cases) || []) {
+    for (const p of c.practitioners || []) {
+      if (!p || p.ceased_on) continue;
+      const a = p.address || {};
+      const office = [a.address_line_1, a.address_line_2, a.locality, a.postal_code].filter(Boolean).join(', ');
+      out.push({ name: String(p.name || '').trim(), role: String(p.role || '').replace(/-/g, ' '), appointed: p.appointed_on || '', office,
+        postcode: String(a.postal_code || '').toUpperCase(), case_type: String(c.type || '').replace(/-/g, ' ') });
+    }
+  }
+  return out;
+}
+// Practitioners grouped by office, with the property-owning companies each is handling.
+export function introducers(companies) {
+  const by = {};
+  for (const [no, rec] of Object.entries(companies || {})) {
+    for (const p of rec.practitioners || []) {
+      const key = (p.postcode || p.office || p.name).toUpperCase();
+      const o = by[key] || (by[key] = { office: p.office, postcode: p.postcode, practitioners: [], roles: [], companies: [] });
+      if (p.name && !o.practitioners.includes(p.name)) o.practitioners.push(p.name);
+      if (p.role && !o.roles.includes(p.role)) o.roles.push(p.role);
+      if (!o.companies.some((c) => c.company_no === no)) o.companies.push({ company_no: no, name: rec.name, status: rec.status, appointed: p.appointed });
+    }
+  }
+  return Object.values(by).sort((a, b) => b.companies.length - a.companies.length || String(a.office).localeCompare(String(b.office)));
+}
+
 export async function check(get, no) {
   const n = chNumber(no);
   const profile = await get('/company/' + encodeURIComponent(n));
@@ -137,7 +168,14 @@ export async function check(get, no) {
     items.push(...got);
     if (got.length < 100) break;
   }
-  return summarise(profile, items);
+  const rec = summarise(profile, items);
+  // Live cases only: one more request, for companies in a process or with insolvency history.
+  if (DISTRESS_STATUS.test(rec.status) || rec.insolvencyHistory) {
+    const ins = await get('/company/' + encodeURIComponent(n) + '/insolvency');
+    const people = practitionersOf(ins);
+    if (people.length) rec.practitioners = people;
+  }
+  return rec;
 }
 
 export async function run({ get, companies, prev, today, log = () => {} }) {
@@ -167,6 +205,7 @@ export async function run({ get, companies, prev, today, log = () => {} }) {
     note: 'Checked weekly for every company that owns property we track. Only companies with an insolvency or strike-off filing, a non-active status or overdue filings are listed.',
     totals: { companies: companies.length, checked, missing, failed, listed: Object.keys(kept).length, inInsolvency: live, newEvents: events.length },
     newEvents: events,
+    introducers: introducers(kept),
     companies: kept
   };
 }

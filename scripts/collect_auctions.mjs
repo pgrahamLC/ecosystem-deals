@@ -60,10 +60,14 @@ export async function run({ root = path.resolve(path.dirname(fileURLToPath(impor
   await closeBrowser().catch(() => {});
   const unique = dedupeLots(fresh);
   const retained = mergePrevious(unique, previous.lots || [], { sources }, now);
+  // Allsop lots are kept only while current: an upcoming lot whose auction date has passed is dropped rather than
+  // retained from an earlier run (the old-catalogue problem that switched the source off in November 2026).
+  const today = now.slice(0, 10);
   const kept = (Array.isArray(retained) ? retained : retained.lots || []).filter(lot => {
     const names = [lot.source, ...(lot.sources || []).map(item => item.name)].join(' ');
     const urls = [lot.source_url, ...(lot.sources || []).map(item => item.url)].join(' ');
-    return !/allsop/i.test(names + ' ' + urls);
+    if (!/allsop/i.test(names + ' ' + urls)) return true;
+    return !(lot.status === 'upcoming' && (!lot.auction_date || String(lot.auction_date).slice(0, 10) < today));
   });
   const lots = sortLotsByGrade(dedupeLots(kept));
   const success = sources.some(s => s.status === 'live' || s.status === 'partial');

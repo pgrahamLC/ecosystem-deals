@@ -1,4 +1,4 @@
-/* Parser guard only. The refresh does not call this adapter. Allsop is disabled in sources.json. */
+/* Allsop adapter: parsing, area filter, sale tags and the freshness rule. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collect } from './allsop.mjs';
@@ -49,4 +49,25 @@ test('upcoming Allsop catalogues keep in-area lots and tag commercial stock', as
   assert.equal(glasgow.lot_type, 'Commercial');
   assert.equal(glasgow.sale_tag, 'Auction');
   assert.equal(result.warnings.some(item => /written permission|commercial use/i.test(item)), false);
+});
+
+test('old Allsop lots are left out: past-dated "available" lots and results over 90 days old', async () => {
+  const rows = [
+    { allsop_lotid: 'now', version_id: 'v1', full_address: '2 High Street, Manchester', postcode: 'M1 1AB', lot_status: 'Available', auction_date: Date.parse('2026-12-17T00:00:00Z') },
+    { allsop_lotid: 'stale', version_id: 'v2', full_address: '3 High Street, Manchester', postcode: 'M1 1AC', lot_status: 'Available', auction_date: Date.parse('2025-09-10T00:00:00Z') },
+    { allsop_lotid: 'nodate', version_id: 'v3', full_address: '4 High Street, Manchester', postcode: 'M1 1AD', lot_status: 'Available' },
+    { allsop_lotid: 'sold-recent', version_id: 'v4', full_address: '5 High Street, Manchester', postcode: 'M1 1AE', lot_status: 'Sold', sale_price: 120000, auction_date: Date.parse('2026-11-12T00:00:00Z') },
+    { allsop_lotid: 'sold-old', version_id: 'v5', full_address: '6 High Street, Manchester', postcode: 'M1 1AF', lot_status: 'Sold', sale_price: 90000, auction_date: Date.parse('2026-03-01T00:00:00Z') }
+  ];
+  const fetchImpl = async (url) => {
+    if (url.includes('/api/auctions/current-and-past')) return jsonResponse({ data: {} });
+    if (url.includes('lot_type=residential&region=North%20West') && /page=1&/.test(url)) return jsonResponse({ data: { results: rows, total: rows.length } });
+    if (url.includes('/api/search')) return jsonResponse({ data: { results: [], total: 0 } });
+    if (url.includes('/api/lot/')) return jsonResponse({ data: {} });
+    throw new Error('unexpected ' + url);
+  };
+  const result = await collect({ source: { name: 'Allsop' }, now: '2026-12-02T12:00:00.000Z', fetchImpl, pauseMs: 0 });
+  assert.deepEqual(result.lots.map((lot) => lot.allsop_lotid).sort(), ['now', 'sold-recent']);
+  assert.equal(result.old_excluded, 3);
+  assert.ok(result.warnings.some((w) => /3 old Allsop lots/.test(w)));
 });

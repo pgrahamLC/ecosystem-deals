@@ -150,7 +150,11 @@
           return {name: o.name, company_no: o.company_no, titles_held: o.titles || 0, where: String(o.districts || '').slice(0, 80),
             signs: band === 'A' ? o.A.ongoing.map(function (p) { return p.name + (p.start ? ' since ' + p.start.date + ' (' + p.start.code + ')' : ''); })
               : (o.A.S || []).map(function (x) { return String(x.t).replace(/<[^>]+>/g, ''); }).slice(0, 5),
-            s106_or_registered_provider: CL && CL.isRpOwner && CL.isRpOwner(o) ? true : undefined};
+            s106_or_registered_provider: CL && CL.isRpOwner && CL.isRpOwner(o) ? true : undefined,
+            who_is_handling: (function () {
+              const rec = e.insolvency && e.insolvency.companies && e.insolvency.companies[String(o.company_no || '').replace(/^0+/, '').toUpperCase()];
+              return rec && rec.practitioners ? rec.practitioners.slice(0, 3).map(function (p) { return p.name + ' (' + p.role + ', ' + p.office + ')'; }) : undefined;
+            })()};
         }),
         more_not_shown: Math.max(0, list.length - 12),
         insolvency_last_checked: e.insolvency && e.insolvency.updated ? e.insolvency.updated : 'weekly check not running; last full scan October 2026'};

@@ -182,13 +182,12 @@
       "id": "allsop",
       "name": "Allsop",
       "url": "https://www.allsop.co.uk/auctions/residential-auctions/",
-      "enabled": false,
-      "coverage_status": "skipped",
-      "reason": "Removed on 17 Nov 2026. Allsop catalogues are old and are not collected. Do not turn this source back on.",
+      "enabled": true,
+      "reason": "Switched back on 2 Dec 2026 at the user's request, with a freshness rule: only upcoming lots with an auction date from today on, and results from the last 90 days. Old catalogue lots still marked available are dropped.",
       "policy": {
-        "reviewed_at": "2026-11-04",
+        "reviewed_at": "2026-12-02",
         "status": "public_catalogue",
-        "note": "Disabled on 17 Nov 2026. Do not read the Allsop catalogue. Old Allsop lots are not retained.",
+        "note": "Public search the Allsop site itself calls; robots.txt allows it. One request at a time, no login, no archive crawl.",
         "terms_url": "https://www.allsop.co.uk/auctions/residential-auctions/"
       },
       "adapter": "allsop",
