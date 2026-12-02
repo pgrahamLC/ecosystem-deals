@@ -225,6 +225,8 @@
     const state = JSON.parse(JSON.stringify(UW.state));
     const scn = (d.loaded.scenarios || []).find(function (s) { return s.id === d.loaded.scenario; });
     state.name = String(d.raw.title || 'Deal').replace(/[:]/g, '') + (scn ? ' - ' + scn.name.replace(/^\d+\s*·\s*/, '') : '');
+    const hold = Number(state.holdYears);
+    if (!(hold >= 1) || Math.round(hold) !== hold) { alert('The Excel model needs the hold in whole years: 12, 24, 36 months and so on. Change "Hold" under Inputs, then export again. The results dashboard exports at any hold.'); return null; }
     const result = UW.compute(state);
     if (!result || (result.errors && result.errors.length)) { alert('The model cannot be exported yet: ' + ((result && result.errors) || []).join(' ')); return null; }
     let bytes;
