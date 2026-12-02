@@ -107,13 +107,15 @@
   // A column with no value in any row is noise: hide it (the data is unknown, not zero).
   function hideEmptyColumns() {
     document.querySelectorAll('[id$="_view"] table, #app table').forEach(function (t) {
+      // The development cash flow keeps every month, even a quiet one, so its timeline never skips.
+      if (t.closest('#dev_body')) return;
       const rows = [...t.querySelectorAll('tbody tr')].filter(function (r) { return r.children.length > 1; });
       if (rows.length < 3) return;
       const sig = rows.length + ':' + t.rows.length + ':' + (t.textContent || '').length;
       if (t.dataset.tidyCols === sig) return;
       const n = Math.max.apply(null, rows.map(function (r) { return r.children.length; }));
       for (let c = 1; c < n; c++) {
-        const empty = rows.every(function (r) { const cell = r.children[c]; return !cell || /^\s*[-—–]?\s*$/.test(cell.textContent || ''); });
+        const empty = rows.every(function (r) { const cell = r.children[c]; return !cell || (!cell.querySelector('input, select, button, textarea') && /^\s*[-—–]?\s*$/.test(cell.textContent || '')); });
         [...t.rows].forEach(function (r) { const cell = r.children[c]; if (cell && !(cell.colSpan > 1)) cell.style.display = empty ? 'none' : ''; });
       }
       t.dataset.tidyCols = sig;
