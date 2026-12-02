@@ -27,7 +27,7 @@
   <a href="#site">Main site</a>
   <a class="sub" href="#market">Market</a>
   <a class="sub" href="#leads">Leads</a>
-  <a class="sub" href="#deal">Deal model</a>
+  <a class="sub" href="#deal">Deal model</a><a class="sub" href="#dev">Development model</a>
   <a class="sub" href="#comps">Comps</a>
   <a class="sub" href="#tools">Analyst tools</a>
   <a class="sub" href="#ask">Ask Deals</a>
@@ -169,6 +169,19 @@
 <p><b>Rent card.</b> The MCC landlord rent card is loaded: the monthly rent the operator can pay a landlord by scheme (MCC in borough, MCC out of borough, DH) and bedrooms (2, 3 or 4), with the postcode rule for in and out of borough. The published <b>NIM example</b> uses it; addresses and names are removed from that example.</p>
 <p>Purchase tax follows the postcode: SDLT in England, LBTT plus the 8% Additional Dwelling Supplement in Scotland, LTT in Wales. <b>Save this deal</b> downloads the deal file, so you can load it again later or send it to a colleague. A single-property <b>quick model</b> sits in a fold at the bottom.</p>
 <figure><img src="img/site-deal.jpg" alt="Deal model with an example loaded: scenarios, verdict, key figures, evidence needed and hurdles" loading="lazy"><figcaption>Deal model with the NIM example loaded: scenarios, the verdict and figures, the evidence needed, and rents home by home against the MCC rent card.</figcaption></figure>
+
+<h4 id="dev">Development model</h4>
+<p>The switch at the top of the Deal page has two models. <b>Acquisition</b> (the default) is the model above, for buying and leasing existing homes. <b>Development</b> is for a site where we build new homes to sell or keep and let. It follows the structure of our asset-level development models: costs, then sales, then unlevered free cash flow (the project before any borrowing), then the loans, then levered free cash flow (the investors' cash after borrowing).</p>
+<ol class="steps">
+  <li><b>The project.</b> Name, start date (month 0), scenario (base case; upside with build -10% and values +5%; downside with build +10% and values -5%), and the targets each result is marked against.</li>
+  <li><b>The homes.</b> One row per home: size, £ per sq ft (or a typed value), sell or keep and let, the month sold or let, the rent, and the land price per plot. Kept homes earn rent from the month let and are valued at the end at their rent after running costs ÷ the exit yield.</li>
+  <li><b>Costs.</b> Land (with stamp duty at non-residential or residential rates and buying costs), planning, build cost per m² plus other hard costs, professional fees (split into design and construction management), statutory fees, contingency, a development management fee, marketing and maintenance. <b>When each cost is paid</b> sets the timing of every line: building costs follow an <b>S-curve</b> by default (slow at the start, fastest mid-build, slow at the end). Other timings: all in one month, evenly, rising each month, or two payments. Type <b>Your figure</b> to replace any calculated amount.</li>
+  <li><b>Sales, rent and exit.</b> Agent and legal costs of sale, running costs on kept homes, exit yield and month, and any grant.</li>
+  <li><b>Funding.</b> Equity pays first, up to a cap. Then up to three loans fund costs in order, each up to its share of total cost; interest is charged monthly and added to the loan. Sales repay the loans in the same order, before any cash goes back to investors. Anything still owed at the end is flagged and repaid by the investors.</li>
+  <li><b>Profit share.</b> A three-tier waterfall between investors (LP) and sponsor (GP) with two hurdles.</li>
+</ol>
+<p><b>Results:</b> a plain-English verdict; profit after finance, profit on sales value, equity and project IRR, equity multiple, the most equity needed, total cost and the most we could pay for the land (residual land value at the target profit on sales value); where the money goes and where it comes from; a chart of monthly spend (the S-curve) and of the investors' cash position; the full cash flow (monthly, quarterly or yearly); the profit share; and a table showing profit and IRR as sales values and build costs move ±10%.</p>
+<p><b>Save to a file</b> keeps a scheme on your computer; <b>Open a saved file</b> loads it again. <b>Download the cash flow</b> gives the monthly cash flow and the returns as a CSV file that opens in Excel. Nothing is uploaded. The cost plan and S-curve timing were checked against one of our live development models: every cost line and every month matched to the penny.</p>
 
 <h3 id="comps">Comps</h3>
 <p>What homes sell for, from HM Land Registry sold prices since 2016. The screen reads top to bottom and everything on it is clickable.</p>
