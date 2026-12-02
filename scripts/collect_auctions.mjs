@@ -10,8 +10,9 @@ import { collect as renderCatalogue, closeBrowser } from './auctions/render.mjs'
 import { collect as allsopCatalogue } from './auctions/allsop.mjs';
 import { collect as savillsCatalogue } from './auctions/savills.mjs';
 import { collect as catalogue } from './auctions/catalogues.mjs';
+import { verifyLots, markUnverified, policyLookup, READABLE_POLICIES } from './auctions/verify.mjs';
 
-export async function run({ root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), fetchImpl = globalThis.fetch, now = new Date().toISOString() } = {}) {
+export async function run({ root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), fetchImpl = globalThis.fetch, now = new Date().toISOString(), verify = true } = {}) {
   const config = JSON.parse(await fs.readFile(path.join(root, 'scripts/auctions/sources.json'), 'utf8'));
   const outDir = path.join(root, 'data/auctions');
   await fs.mkdir(outDir, { recursive: true });
@@ -70,6 +71,20 @@ export async function run({ root = path.resolve(path.dirname(fileURLToPath(impor
     return !(lot.status === 'upcoming' && (!lot.auction_date || String(lot.auction_date).slice(0, 10) < today));
   });
   const lots = sortLotsByGrade(dedupeLots(kept));
+  // Check each current lot against its own page (guide, bedrooms, type, tenure, auction date). Robots rules are
+  // enforced for this pass, and only sources whose terms allow reading public pages are read; every other current
+  // lot is marked unverified so the site and the agent say so instead of presenting its figures as checked.
+  const policyOf = policyLookup(config);
+  for (const lot of lots) delete lot.page_checked;
+  let verification = { skipped: 'verification switched off for this run' };
+  if (verify) {
+    const pageClient = createClient({ fetchImpl, userAgent: config.user_agent, delayMs: 900, timeoutMs: 25000, maxRequests: 900, maxBytes: 5_000_000, enforceRobots: true,
+      onPolicy: event => robots.push(event) });
+    verification = await verifyLots(lots, { get: pageClient, today, skip: lot => !READABLE_POLICIES.has(policyOf(lot)), log: console.log });
+  }
+  verification.unverified = markUnverified(lots, policyOf, today);
+  verification.at = now;
+  console.log('Lot pages: ' + JSON.stringify({ checked: verification.checked, corrected: verification.corrected, unreadable: verification.unreadable, unverified: verification.unverified }));
   const success = sources.some(s => s.status === 'live' || s.status === 'partial');
   const lastSuccess = success ? now : previous.updated_at || null;
   const counts = Object.fromEntries(config.towns.map(town => [town, lots.filter(l => l.town === town && !l.stale).length]));
@@ -79,7 +94,7 @@ export async function run({ root = path.resolve(path.dirname(fileURLToPath(impor
     metadata_only: true, sources, robots, counts_by_town: counts, counts_by_town_and_status: statuses,
     total_fresh: lots.filter(l => !l.stale).length, total_stale: lots.filter(l => l.stale).length,
     commercial_excluded: sources.reduce((n, s) => n + s.commercial_excluded, 0),
-    duplicates_removed: fresh.length - unique.length };
+    duplicates_removed: fresh.length - unique.length, verification };
   for (const row of sources) {
     const mine = lots.filter(lot => !lot.stale && ((lot.sources || []).some(item => item.name === row.name) || lot.source === row.name));
     row.lot_count = mine.length;

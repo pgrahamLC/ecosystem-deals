@@ -26,7 +26,42 @@
   function clampInt(v, lo, hi, dflt) { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt; }
   function passes(u) { return !!(u && u.ok && (u.verdict.key === 'clear' || u.verdict.key === 'pass')); }
   function suspect(u) { return !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  // Why a property may not be put forward as a recommendation, in plain English. Empty means every figure the
+  // max bid depends on has been checked: the guide, size and date on the auctioneer's own page, the guide against
+  // local sold prices, and a stated (not assumed) bedroom count.
+  const NOT_READY = {
+    not_checked_on_auction_page: 'The guide price, bedrooms and auction date have not been checked against the auctioneer\'s own page (or the source\'s terms do not allow us to read it automatically). Open the listing and confirm them.',
+    guide_far_below_local_sold_prices: 'The guide is under 35% of what homes usually sell for in this postcode district. That usually means the listing figure is wrong, or the sale is a short lease, shared ownership or only part of the property.',
+    bedrooms_guessed: 'The number of bedrooms is not stated, so it was assumed. The rent and the max bid depend on it.',
+    no_local_sold_prices: 'There are no recent sold prices for this postcode area (Land Registry does not cover Scotland), so the guide cannot be sense-checked.',
+    max_bid_over_twice_guide: 'The max bid works out at more than twice the guide, which usually means something about the listing is wrong or unusual.'
+  };
+  function notReady(s) {
+    const u = s.uw || {}, site = s.site || {}, out = [];
+    if (site.channel === 'auction' && site.checked === false) out.push('not_checked_on_auction_page');
+    if (u.priceFlag) out.push('guide_far_below_local_sold_prices');
+    if (u.mix && u.mix.assumed) out.push('bedrooms_guessed');
+    if (u.noMedian) out.push('no_local_sold_prices');
+    if (u.ceiling != null && u.price && u.ceiling > 2 * u.price) out.push('max_bid_over_twice_guide');
+    return out;
+  }
+  function ready(s) { return passes(s.uw) && !notReady(s).length; }
 
+  // Plain-English distress signal and contract fit, so an answer never implies a property is distressed or suits a
+  // contract without saying why.
+  function distressText(s) {
+    const site = s.site || {};
+    if (site.band === 'A' || site.band === 'B') return 'Yes: ' + (site.bandWhy || 'the listing names a receiver, lender or insolvency practitioner as the seller') + '.';
+    if (site.band === 'C') return 'Possibly: ' + (site.bandWhy || 'it is on a watchlist') + '.';
+    return 'None recorded. Nothing in the listing says the seller is a lender, a receiver or an insolvent company, so treat it as an ordinary auction sale.';
+  }
+  function fitText(s) {
+    const c = (s.contracts || [])[0];
+    if (!c) return '';
+    const m = (c.matches || []).filter(function (x) { return x.site && s.site && x.site.id === s.site.id; })[0];
+    const parts = m && m.fit && m.fit.parts ? m.fit.parts.filter(function (p) { return p.key === 'location' || p.key === 'type'; }).map(function (p) { return p.reason; }) : [];
+    return parts.join(' ');
+  }
   function siteIn(s, area) {
     if (!area) return true;
     if (area === 'Manchester' && s.site.region === 'GM') return true;
@@ -38,11 +73,18 @@
       address: s.site.address, town: s.site.town || s.site.city || '', postcode: s.site.postcode || '',
       home: (u.mix && u.mix.units > 1 ? u.mix.units + ' homes' : (u.mix && u.mix.beds && u.mix.beds !== 'shared' ? u.mix.beds + '-bed ' : '') + (s.site.form || 'home')) + (u.mix && u.mix.assumed ? ' (beds assumed)' : ''),
       guide_price: round(u.price), max_bid: round(u.ceiling), verdict_at_guide: u.verdict ? u.verdict.label : 'Not underwritten',
-      yield_on_cost_pct: pct(u.netYield), rent_to_us_per_year: round(u.rent), best_contract: c ? c.req.name : null,
+      yield_on_cost_pct: pct(u.netYield), rent_to_us_per_year: round(u.rent), best_contract: c ? String(c.req.name).slice(0, 90) : null,
       contracts_it_fits: (s.contracts || []).length, price_looks_unreliable: suspect(u) || undefined,
       auction_date: s.site.date || undefined, listing: s.site.url || undefined,
-      why_check_first: u.priceFlag || (u.noMedian ? 'No sold-price data for this district (Scotland is not in Land Registry Price Paid).' : (u.ceiling != null && u.ceiling > 2 * u.price ? 'Max bid is over twice the guide.' : undefined)),
-      your_figures: s.site.edited ? s.site.edited.join(', ') : undefined
+
+      your_figures: s.site.edited ? s.site.edited.join(', ') : undefined,
+      distress_signal: distressText(s).split('.')[0],
+      why_it_matches_the_contract: fitText(s) ? fitText(s).slice(0, 110) : undefined,
+      ready_to_recommend: ready(s),
+      not_ready_because: notReady(s).length ? notReady(s) : undefined,
+      bedrooms_assumed: (u.mix && u.mix.assumed) || undefined,
+      figures_checked_on_auction_page: s.site.channel === 'auction' ? !!s.site.checked : undefined,
+      corrected_from_auction_page: s.site.corrections || undefined
     };
   }
   function findSite(query, e) {
@@ -68,17 +110,19 @@
       const limit = clampInt(input.limit, 1, 25, 10);
       const inScope = function (s) { return s.uw.ok && siteIn(s, area) && (maxPrice == null || s.uw.price <= maxPrice); };
       const pool = e.R.sites.filter(function (s) { return inScope(s) && s.contracts.length; });
-      const pick = status === 'pass' ? pool.filter(function (s) { return passes(s.uw) && !suspect(s.uw); })
+      const pick = status === 'pass' ? pool.filter(ready)
         : status === 'pass_lower_bid' ? pool.filter(function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; })
-          : status === 'check_first' ? pool.filter(function (s) { return passes(s.uw) && suspect(s.uw); })
+          : status === 'check_first' ? pool.filter(function (s) { return passes(s.uw) && !ready(s); })
             : status === 'no_contract' ? e.R.sites.filter(function (s) { return inScope(s) && !s.contracts.length; })
               : pool;
-      const checkFirst = pool.filter(function (s) { return passes(s.uw) && suspect(s.uw); }).length;
-      pick.sort(function (a, b) { return (passes(b.uw) ? 1 : 0) - (passes(a.uw) ? 1 : 0) || (b.uw.headroom || -9) - (a.uw.headroom || -9); });
+      const checkFirst = pool.filter(function (s) { return passes(s.uw) && !ready(s); }).length;
+      pick.sort(function (a, b) { return (ready(b) ? 2 : passes(b.uw) ? 1 : 0) - (ready(a) ? 2 : passes(a.uw) ? 1 : 0) || (b.uw.headroom || -9) - (a.uw.headroom || -9); });
       return {area: area || 'all areas', status: status, underwritten_in_scope: pool.length, matching: pick.length, shown: Math.min(limit, pick.length),
         properties: pick.slice(0, limit).map(siteRow), s106_excluded_from_all_lists: true,
         clear_the_numbers_but_check_price_first: status === 'pass' ? checkFirst : undefined,
-        check_first_means: (status === 'check_first' || (status === 'pass' && !pick.length && checkFirst)) ? 'Clears the numbers, but the guide is under 35% of the district sold-price median (often a short lease, shared ownership or a part interest), the max bid is over twice the guide, or there are no sold prices to compare (Scotland). Read the legal pack before bidding.' : undefined};
+        check_first_means: (status !== 'pass' || !pick.length) && checkFirst ? 'These clear the numbers on paper but are NOT recommendations: at least one figure the max bid depends on is unchecked or looks wrong. Each one lists why in not_ready_because. Never present them as recommendations.' : undefined,
+        not_ready_meanings: pick.slice(0, limit).some(function (x) { return notReady(x).length; }) ? NOT_READY : undefined,
+        rule: 'Only properties with ready_to_recommend true may be recommended. Present any other property as needing checks first, with its not_ready_because reasons.'};
     },
 
     get_property: function (input, e) {
@@ -98,7 +142,10 @@
         purchase_costs: purchase ? purchase.rows.map(function (r) { return {line: r.label, amount: round(r.value)}; }) : undefined,
         net_cash_per_year: bridge ? round(bridge.netCash) : undefined, cash_on_cash_pct: bridge ? pct(bridge.cashOnCash) : undefined,
         contracts: (s.contracts || []).slice(0, 8).map(function (c) { return {name: c.req.name, buyer: c.req.buyer, stage: c.stage.label, closes: c.stage.deadline || undefined}; }),
-        confidence_note: u.confidenceWhy || undefined
+        confidence_note: u.confidenceWhy || undefined,
+        not_ready_explained: notReady(s).map(function (k) { return NOT_READY[k]; }),
+        distress_signal: distressText(s),
+        why_it_matches_the_contract: fitText(s) || undefined
       });
     },
 
@@ -124,7 +171,7 @@
           if (when !== 'all' && bucket !== when) return;
           rows.push({name: c.req.name, buyer: c.req.buyer, stage: c.stage.label, when: bucket, timing: r.label, timing_is_estimate: !r.stated,
             value_gbp: num(c.fw.value_gbp) || undefined, term_years: c.req.termYears || undefined, rent_published: c.req.annualRent || c.req.rentNote || undefined,
-            our_properties_that_pass: c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw) && siteIn(m, area); }).length,
+            our_properties_that_pass: c.matches.filter(function (m) { return ready(m) && siteIn(m, area); }).length,
             partners_holding_it: (c.req.holders || []).length});
         });
       });

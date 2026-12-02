@@ -113,13 +113,13 @@
   document.getElementById('tabs').addEventListener('click', function (e) { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); });
   function show(view) {
     if (!S.R) return;
-    S.view = ['start', 'buy', 'contracts', 'property'].indexOf(view) >= 0 ? view : 'start';
+    S.view = ['start', 'buy', 'contracts', 'property', 'checks'].indexOf(view) >= 0 ? view : 'start';
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
     if (location.hash !== '#' + S.view) history.replaceState(null, '', '#' + S.view);
     render();
     window.scrollTo(0, 0);
   }
-  function render() { if (S.R) app.innerHTML = {start: startPage, buy: buy, contracts: contracts, property: property}[S.view](); }
+  function render() { if (S.R) app.innerHTML = {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
   let simTimer = null;
@@ -191,7 +191,7 @@
     h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
-      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + (s.site.edited ? ' · <span class="good">your figures</span>' : '') + '</div></td>'
+      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (s.site.channel === 'auction' && s.site.checked === false ? ' · <span class="bad" title="' + esc(s.site.uncheckedWhy || '') + '">figures not checked on lot page</span>' : '') + (u.mix && u.mix.assumed ? ' · <span class="bad">beds guessed</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + (s.site.edited ? ' · <span class="good">your figures</span>' : '') + '</div></td>'
         + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? '…' : '')) + '</td>'
         + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
@@ -359,6 +359,9 @@
     const ok = u.verdict.key !== 'fail';
     h += '<div class="banner ' + (ok ? 'ok' : 'no') + '"><div><b>' + esc(s.site.address) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : '') + '</div></div>'
       + '<div class="verdict">' + (ok ? '✓ Passes at guide' : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term')) + '</div></div>';
+    if (s.site.channel === 'auction' && s.site.checked === false) h += '<p class="warn"><b>Figures not checked.</b> ' + esc(s.site.uncheckedWhy || '') + ' Until then this property is not recommended, however good the numbers look.</p>';
+    else if (s.site.corrections) h += '<p class="note">Corrected from the auctioneer\'s lot page: ' + esc(s.site.corrections.join('; ')) + '.</p>';
+    if (u.mix && u.mix.assumed) h += '<p class="warn"><b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' The rent and the max bid depend on the bedroom count, so confirm it on the listing.</p>';
     if (u.priceFlag) h += '<p class="warn">Guide is far below the area median. Check tenure before bidding.</p>';
     else if (u.noMedian) h += '<p class="warn">No sold-price data for this postcode district (Land Registry Price Paid does not cover Scotland), so the guide has not been checked against recent sales. Check tenure and comparable sales before bidding.</p>';
     else if (ceil != null && ceil > 2 * u.price) h += '<p class="warn">Max bid is over twice the guide. A guide this low usually means a short lease, shared ownership or a part interest. Check before bidding.</p>';
@@ -378,6 +381,7 @@
       br.rows.map(function (x) { return '<div class="line br-' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + (x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value)) + '</span></div>'; }).join('')
       + '<div class="line br-note"><span>Operating costs as a share of rent</span><span>' + pct(br.opexRatio) + '</span></div>'
       + '<div class="line br-note"><span>Cash on cash, on ' + money(br.equity) + ' equity</span><span>' + pct(br.cashOnCash) + '</span></div>');
+    h += valueFold(s, u);
     h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
       tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
       + '<div class="line"><span>10–12% gross</span><span>' + k(tg.grossBand.low) + '–' + k(tg.grossBand.high) + '</span></div>');
@@ -406,6 +410,76 @@
   function fold(key, title, summary, body) {
     return '<details class="fold" data-fold="' + key + '"' + (S.folds[key] ? ' open' : '') + '><summary><span class="ft">' + esc(title) + '</span><span class="fs">' + summary + '</span></summary><div class="fb">' + body + '</div></details>';
   }
+  // ---------- value from comparable sales (engine/valuation-model.js) ----------
+  // The sales for one postcode area are loaded the first time a property there is opened, then kept.
+  const VAL = {areas: {}, hpi: null, loading: {}};
+  function valueData(area) {
+    if (VAL.areas[area] || VAL.loading[area]) return VAL.areas[area] || null;
+    VAL.loading[area] = true;
+    const done = function () { VAL.loading[area] = false; if (S.view === 'property') render(); };
+    Promise.all([VAL.hpi ? Promise.resolve(VAL.hpi) : getJson('../data/valuation/hpi.json'), getJson('../data/valuation/index-' + area + '.json')])
+      .then(function (v) { VAL.hpi = v[0]; VAL.areas[area] = {rows: window.ValuationModel.expand(v[1]), to: v[1].to}; VAL.areas[area].look = window.ValuationModel.lookups(VAL.areas[area].rows); done(); })
+      .catch(function () { VAL.areas[area] = {missing: true}; done(); });
+    return null;
+  }
+  function valueFold(s, u) {
+    const VM = window.ValuationModel;
+    if (!VM) return '';
+    const area = VM.areaOf(s.site.postcode);
+    if (!area) return fold('value', 'Value from comparable sales', 'No postcode on the listing', '<p class="sub">A valuation needs the full postcode.</p>');
+    if (/^(G|EH|KA|PA|ML|FK|KY|DD|AB|IV|PH|TD|DG|ZE|KW|HS)$/.test(area)) return fold('value', 'Value from comparable sales', 'Not available in Scotland', '<p class="sub">Land Registry sold prices cover England and Wales only. Registers of Scotland data is not on file.</p>');
+    const d = valueData(area);
+    if (!d) return fold('value', 'Value from comparable sales', 'Loading sales for ' + esc(area) + '…', '<p class="sub">Loading.</p>');
+    if (d.missing) return fold('value', 'Value from comparable sales', 'No sales file for ' + esc(area), '<p class="sub">Sales for this postcode area are not in the valuation index yet.</p>');
+    const key = 'v|' + s.site.id;
+    let v = VAL[key];
+    if (!v) { const subj = VM.subjectOf(s.site); v = VAL[key] = VM.value(subj, d.rows, {index: VAL.hpi && VAL.hpi.index, bySector: d.look.bySector, byDistrict: d.look.byDistrict}); v.subject = subj; }
+    if (!v.ok) return fold('value', 'Value from comparable sales', esc(v.reason), '<p class="sub">' + esc(v.reason) + '</p>');
+    const per = u.mix && u.mix.units > 1 && !u.mix.shared ? u.mix.units : 1;
+    const guideVs = u.price > 0 ? u.price / (v.value * per) : null;
+    const line = function (l, x) { return '<div class="line"><span>' + l + '</span><span>' + x + '</span></div>'; };
+    const typeWord = {D: 'detached house', S: 'semi-detached house', T: 'terraced house', F: 'flat'}[v.subject.type] || 'home, type not stated';
+    const head = '<b>' + k(v.value) + '</b> per home · ' + v.confidence + ' confidence' + (guideVs ? ' · guide is ' + Math.round(guideVs * 100) + '% of it' : '');
+    const body = line('Value of one ' + typeWord, '<b>' + k(v.value) + '</b> (likely ' + k(v.low) + ' to ' + k(v.high) + ')')
+      + (per > 1 ? line('For ' + per + ' homes', k(v.value * per)) : '')
+      + (guideVs ? line((u.priceBasis === 'asking' ? 'Asking' : 'Guide') + ' against this value', Math.round(guideVs * 100) + '%') : '')
+      + line('Confidence', esc(v.confidence) + ' · ' + v.comparables + ' sales, ' + esc(v.searched) + ', last ' + v.months + ' months')
+      + line('Method', esc(v.basis) + ', prices brought to ' + esc(v.asOf) + ' with the local price index')
+      + (v.repeat ? line('This home last sold', esc(v.repeat.when) + ' for ' + money(v.repeat.price) + ' (' + money(v.repeat.adjusted) + ' today)') : '')
+      + '<p class="sub" style="margin:10px 0 4px">Closest comparables</p><div class="scroll"><table><thead><tr><th>When</th><th>Street</th><th>Type</th><th class="n">Sold</th><th class="n">Today</th></tr></thead><tbody>'
+      + v.top.map(function (c) { return '<tr><td>' + esc(c.when) + '</td><td>' + esc(c.street || c.sector) + '</td><td>' + esc(c.type) + '</td><td class="n">' + money(c.price) + '</td><td class="n">' + money(c.adjusted) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+      + '<p class="sub">Land Registry standard sales, ' + esc(d.to ? 'to ' + d.to : '') + '. ' + (v.subject.type ? '' : 'The listing does not say what type of home it is, so all types nearby are used. ') + 'Accuracy is measured on the Model checks tab. A guide well below this value usually means a short lease, a part interest or work needed.</p>';
+    return fold('value', 'Value from comparable sales', head, body);
+  }
+
+  // ---------- model checks (data/backtest.json, rebuilt monthly) ----------
+  function checks() {
+    const b = S.backtest;
+    if (!b) { if (!S.backtestLoading) { S.backtestLoading = true; getJson('../data/backtest.json').then(function (x) { S.backtest = x; render(); }).catch(function () { S.backtest = {missing: true}; render(); }); } return '<p class="faint">Loading the model checks…</p>'; }
+    if (b.missing) return '<div class="card"><p>The model checks have not been run yet.</p></div>';
+    const v = b.valuation, m = v.overall.model, o = v.overall.old_method, a = b.auctions;
+    const pc = function (x) { return x == null ? '—' : x + '%'; };
+    const tile = function (val, lab) { return '<div class="tile"><b>' + val + '</b><span>' + lab + '</span></div>'; };
+    let h = '<h1 class="page">Model checks</h1><p class="sub">How accurate the figures are, tested against what actually happened. Rebuilt monthly from Land Registry sales; last run ' + esc(b.built) + ', ' + Number(b.sales_used).toLocaleString('en-GB') + ' sales.</p>';
+    h += '<div class="card"><h2>1. Valuation accuracy</h2><p class="sub">Every sampled sale from ' + esc(v.test_period) + ' was valued using only sales before it, then compared with the price actually paid.</p>'
+      + '<div class="tiles">' + tile(pc(m.median_abs_error_pct), 'typical error (median)') + tile(pc(m.within_10_pct), 'within 10% of the price paid') + tile(pc(m.within_20_pct), 'within 20%') + tile(pc(v.with_own_last_sale && v.with_own_last_sale.median_abs_error_pct), 'typical error where the home sold before') + '</div>'
+      + '<div class="scroll"><table><thead><tr><th>Method</th><th class="n">Typical error</th><th class="n">Within 10%</th><th class="n">Within 20%</th><th class="n">Sales tested</th></tr></thead><tbody>'
+      + '<tr><td><b>Comparable sales (this model)</b></td><td class="n"><b>' + pc(m.median_abs_error_pct) + '</b></td><td class="n">' + pc(m.within_10_pct) + '</td><td class="n">' + pc(m.within_20_pct) + '</td><td class="n">' + m.n.toLocaleString('en-GB') + '</td></tr>'
+      + '<tr><td>District median (the old method)</td><td class="n">' + pc(o.median_abs_error_pct) + '</td><td class="n">' + pc(o.within_10_pct) + '</td><td class="n">' + pc(o.within_20_pct) + '</td><td class="n">' + o.n.toLocaleString('en-GB') + '</td></tr>'
+      + '</tbody></table></div>'
+      + '<div class="two"><div><p class="sub" style="margin-top:12px"><b>By confidence grade</b> (the grade shown on each Property page)</p><table><tbody>' + Object.keys(v.by_confidence).map(function (g) { const x = v.by_confidence[g]; return '<tr><td>' + esc(g) + '</td><td class="n">' + pc(x.median_abs_error_pct) + ' typical error</td><td class="n">' + pc(x.within_10_pct) + ' within 10%</td></tr>'; }).join('') + '</tbody></table></div>'
+      + '<div><p class="sub" style="margin-top:12px"><b>By type of home</b></p><table><tbody>' + Object.keys(v.by_type).map(function (t) { const x = v.by_type[t]; return '<tr><td>' + esc(t) + '</td><td class="n">' + pc(x.median_abs_error_pct) + ' typical error</td><td class="n">' + pc(x.within_10_pct) + ' within 10%</td></tr>'; }).join('') + '</tbody></table></div></div>'
+      + '<details class="how" style="margin-top:10px"><summary>By postcode area</summary><table><thead><tr><th>Area</th><th class="n">This model</th><th class="n">Old method</th></tr></thead><tbody>' + Object.keys(v.by_area).sort().map(function (ar) { const x = v.by_area[ar]; return x.model ? '<tr><td>' + esc(ar) + '</td><td class="n">' + pc(x.model.median_abs_error_pct) + '</td><td class="n">' + pc(x.old_method && x.old_method.median_abs_error_pct) + '</td></tr>' : ''; }).join('') + '</tbody></table></details></div>';
+    h += '<div class="card"><h2>2. Auctions</h2><p class="sub">' + a.sold_lots + ' lots already sold, compared with their guide and with this model\'s value at the auction month.</p><div class="tiles">'
+      + tile(pc(a.hammer_to_guide.median_pct), 'typical hammer price, as a share of guide') + tile(pc(a.hammer_to_guide.above_guide_pct), 'sold above guide')
+      + tile(pc(a.hammer_to_valuation.median_pct), 'typical hammer price, as a share of our value') + '</div><p class="sub">' + esc(a.note) + ' So: bid against the expected hammer price, not the guide, and treat a lot\'s value as an upper bound until the legal pack is read.</p></div>';
+    const rows = b.history.by_area;
+    h += '<div class="card"><h2>3. Past markets: every 3-year hold since 2016</h2><p class="sub">' + esc(b.history.assumption) + '</p><div class="scroll"><table><thead><tr><th>Area</th><th>Homes</th><th class="n">Typical 3-year change</th><th class="n">Worst</th><th>Worst started</th><th class="n">Best</th><th class="n">Holds with a fall</th></tr></thead><tbody>'
+      + rows.map(function (x) { return '<tr><td>' + esc(x.area) + '</td><td>' + esc(x.homes) + '</td><td class="n">' + pc(x.median_3yr_change_pct) + '</td><td class="n' + (x.worst_3yr_change_pct < 0 ? ' bad' : '') + '">' + pc(x.worst_3yr_change_pct) + '</td><td>' + esc(x.worst_from) + '</td><td class="n">' + pc(x.best_3yr_change_pct) + '</td><td class="n">' + pc(x.holds_with_a_fall_pct) + '</td></tr>'; }).join('')
+      + '</tbody></table></div></div>';
+    return h;
+  }
+
   // One property's own figures. Typed here they apply to this property only; the house assumptions stay as they are.
   function ownFold(s, u) {
     const x = S.siteEdits[E.stableKey(s.site)] || {};

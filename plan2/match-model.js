@@ -129,7 +129,8 @@
   function lotKind(lot) {
     const type = [lot.property_type, lot.residential_subtype, lot.lot_type].filter(Boolean).join(' ');
     const title = lot.title || lot.address || '';
-    const beds = bedsFrom(title) || bedsFrom(type);
+    // Bedrooms read from the lot's own page come first (scripts/auctions/verify.mjs), then the title and type text.
+    const beds = (lot.bedrooms >= 1 && lot.bedrooms <= 12 ? +lot.bedrooms : null) || bedsFrom(title) || bedsFrom(type);
     const blob = type + ' ' + title;
     const house = /house|bungalow|cottage|terrace|semi-detached|detached/i.test(blob);
     const flat = /flat|maisonette|apartment|studio/i.test(blob);

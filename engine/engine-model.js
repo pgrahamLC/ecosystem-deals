@@ -267,6 +267,12 @@
       row.guide = g ? g.price : null;
       row.guideBasis = g ? g.basis : '';
       row.guideText = lot.guide_price_text || '';
+      // Whether the guide, size and date were checked against the lot's own page, and what that check changed.
+      const pc = lot.page_checked || null;
+      row.checked = !!(pc && pc.verified && !pc.unverified);
+      row.uncheckedWhy = row.checked ? '' : (pc && pc.unverified) || 'Not yet checked against the lot\'s own page. Confirm the guide price, bedrooms and auction date there before relying on them.';
+      row.corrections = pc && pc.changed ? pc.changed : null;
+      if (lot.units > 1 && !row.units) row.units = lot.units;
       out.push(row);
     });
     return out;

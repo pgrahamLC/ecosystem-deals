@@ -22,10 +22,21 @@ const run = (name, input) => { const r = A.runTool(name, input, ectx); return Ob
 
 test('find_properties returns engine figures and respects the filters', () => {
   const all = run('find_properties', {status: 'all', limit: 25});
-  assert.ok(all.underwritten_in_scope > 50);
+  assert.ok(all.underwritten_in_scope > 50, JSON.stringify(all).slice(0, 400));
   const pass = run('find_properties', {});
   assert.equal(pass.status, 'pass');
-  for (const p of pass.properties) { assert.match(p.verdict_at_guide, /Clears|Passes/); assert.ok(p.max_bid >= p.guide_price * 0.99); assert.ok(p.best_contract); }
+  for (const p of pass.properties) { assert.equal(p.ready_to_recommend, true); assert.equal(p.not_ready_because, undefined); assert.equal(p.bedrooms_assumed, undefined); assert.equal(p.figures_checked_on_auction_page, true); assert.match(p.verdict_at_guide, /Clears|Passes/); assert.ok(p.max_bid >= p.guide_price * 0.99); assert.ok(p.best_contract); }
+  const check = run('find_properties', {status: 'check_first', limit: 5});
+  for (const p of check.properties) { assert.equal(p.ready_to_recommend, false); assert.ok(p.not_ready_because.length); for (const k of p.not_ready_because) assert.ok(check.not_ready_meanings[k], k); }
+  const priory = run('get_property', {query: '131 Priory Road L4'});
+  // 131 Priory Road was once held at a £18,000 guide with no bedrooms; its lot page says £130,000+, 5-bed end terrace.
+  assert.equal(priory.found, true);
+  assert.equal(priory.guide_price, 130000);
+  assert.equal(priory.bedrooms_assumed, undefined);
+  assert.equal(priory.figures_checked_on_auction_page, true);
+  assert.equal(priory.ready_to_recommend, false);
+  assert.ok(priory.max_bid < priory.guide_price, 'fails at its real guide');
+  assert.match(priory.distress_signal, /None recorded/);
   const cheap = run('find_properties', {status: 'all', max_price: 60000, area: 'Salford'});
   assert.equal(cheap.area, 'Manchester');
   for (const p of cheap.properties) assert.ok(p.guide_price <= 60000);
@@ -118,7 +129,7 @@ test('the loop: a failed call drops the whole turn, a refusal is reported, and t
 test('new look-ups: simulation, comparison, the shortlist when nothing passes', () => {
   const shortlist = run('find_properties', {status: 'check_first', limit: 5});
   assert.ok(shortlist.matching > 0);
-  for (const p of shortlist.properties) assert.ok(p.why_check_first, 'each check-first row says why');
+  for (const p of shortlist.properties) assert.ok(p.not_ready_because && p.not_ready_because.length, 'each check-first row says why');
   const first = shortlist.properties[0], second = shortlist.properties[1];
   const sim = run('simulate_property', {query: first.address.split(',')[0] + ' ' + first.postcode});
   assert.equal(sim.found, true);

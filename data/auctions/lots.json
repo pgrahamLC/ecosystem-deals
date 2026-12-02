@@ -48685,10 +48685,10 @@
       "city": "Liverpool",
       "residential_subtype": "Unclassified",
       "lot_type": "131 Priory Road, Liverpool, Merseyside, L4 2SG",
-      "property_type": "Unclassified",
+      "property_type": "5 bedroom end terrace",
       "title": "131 Priory Road, Liverpool, Merseyside, L4 2SG",
       "status": "upcoming",
-      "auction_date": null,
+      "auction_date": "2026-12-10",
       "source": "Countrywide Property Auctions",
       "source_url": "https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378750",
       "sources": [
@@ -48703,8 +48703,8 @@
       "verification_note": null,
       "outcome_unverified": false,
       "s106": false,
-      "guide_price": 18000,
-      "guide_price_text": "£18,000+",
+      "guide_price": 130000,
+      "guide_price_text": "£130,000+",
       "opening_bid": null,
       "current_bid": null,
       "sold_price": null,
@@ -48947,7 +48947,21 @@
           "sold_price": null
         }
       ],
-      "id": "lot-7d2d8621e0675bd0"
+      "id": "lot-7d2d8621e0675bd0",
+      "guide_corrected_from": 18000,
+      "bedrooms": 5,
+      "tenure": "freehold",
+      "lot_number": "65",
+      "page_checked": {
+        "at": "2026-12-02",
+        "verified": true,
+        "by_hand": true,
+        "changed": [
+          "guide £18,000 to £130,000",
+          "type Unclassified to 5 bedroom end terrace",
+          "auction date none to 2026-12-10"
+        ]
+      }
     },
     {
       "address": "132 Lea Hall Road, Birmingham, West Midlands, B33 8JT",
