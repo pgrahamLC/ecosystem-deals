@@ -149,12 +149,15 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <li><b>Cash flow and hurdles.</b> Monthly cash flow over the hold, then the 14 hurdles, including a downside with rent cut and fixed costs held.</li>
   <li><b>Max bid.</b> Search the price at which no hurdle fails.</li>
   <li><b>Verdict.</b> Passes 14 of 14, clears the numbers (open items need evidence), fails, or not underwritten.</li>
+  <li><b>How sure.</b> 300 simulations per shortlisted property (<code>simulate</code> in the engine). Each run redraws rent, voids, works, upkeep, exit yield, interest rate and an assumed bed count from a low / most likely / high range, and re-runs the hurdles. Gives the chance of passing at guide and the bid that passes 8 runs in 10. The same draws are used every time, so a property's figures do not jump between visits.</li>
 </ol>
 <table>
   <tr><th>To change</th><th>Where</th><th>Effect</th></tr>
   <tr><td>House assumptions</td><td><code>DEFAULTS</code> at the top of <code>engine/engine-model.js</code></td><td>Every result, for everyone, after merge.</td></tr>
   <tr><td>Hurdle thresholds</td><td><code>data/market-entry/gates.json</code></td><td>Every pass/fail and max bid.</td></tr>
   <tr><td>One person's view</td><td>Property → Assumptions → Apply to all</td><td>That browser only. Reset restores the house view.</td></tr>
+  <tr><td>One property's figures</td><td>Property → This property: your figures</td><td>That property, in that browser only. Keyed by the listing link, so it survives a refresh of the lots.</td></tr>
+  <tr><td>Simulation ranges</td><td><code>SIM</code> in <code>engine/engine-model.js</code></td><td>Every "passes in" figure and confident bid, for everyone, after merge. Review against real outcomes as deals complete.</td></tr>
 </table>
 
 <h2 id="change">Changing things safely</h2>

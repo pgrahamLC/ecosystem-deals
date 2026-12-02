@@ -80,6 +80,7 @@
   <tr><td>All</td><td>Everything underwritten, including fails and properties with no contract yet.</td></tr>
 </table>
 <p><b>Which towns have contracts.</b> Greater Manchester, Bristol and Cheltenham come from the Partners site. Liverpool, Cheshire, Birmingham, Glasgow and Edinburgh are covered by the national asylum and probation contracts and by council contracts found on BiP Tracker (2 Dec 2026): Glasgow private rented accommodation (£178m, award pending), Edinburgh temporary accommodation purchasing system (£430m), Liverpool temporary and permanent accommodation (£191m) and the Birmingham open framework (£355m, 10-year leases, open to join).</p>
+<p><b>Passes in</b> is the share of 300 simulations in which no hurdle fails at the guide. It is worked out for properties that pass or nearly pass, a few seconds after the page loads. A max bid well above guide with "passes in 55%" is a weaker lead than one at 95%.</p>
 <p>Columns: guide price, <b>max bid</b> (the highest price that still clears every hurdle), how far the max bid is above or below guide, <b>yield on cost</b> (NOI over the all-in cost), the contract it best serves and whether a partner already holds it. Use the town filter, search and <b>CSV</b> to export the list.</p>
 <figure><img src="img/acq-buy.jpg" alt="Buy list table" loading="lazy"><figcaption>Buy list. An asterisk on the home type means the bedrooms were assumed.</figcaption></figure>
 
@@ -99,9 +100,11 @@
   <tr><td>Purchase costs</td><td>Price → purchase tax for the right country → legal, survey, auction fee, LC fee → refurbishment, EPC allowance, contingency → <b>all-in cost</b>.</td></tr>
   <tr><td>Income to cash</td><td>Provider contract income → provider share → gross rent to us → every operating cost line → <b>NOI</b> → interest → <b>net cash to equity</b>, with cash on cash.</td></tr>
   <tr><td>Price that works</td><td>The max bid, and whether a price without works or a different contract would change the answer.</td></tr>
+  <tr><td>How sure is the price</td><td>300 simulations of this property. Each run redraws rent, voids, works cost, upkeep, exit yield, interest rate and (where it was assumed) the bed count, then re-runs the 14 hurdles. Shows the <b>chance it passes at the guide</b>, the <b>bid that passes 8 runs in 10</b>, the low, middle and high return, and which input moves the result most. The ranges used are listed in the section. They are assumptions: the simulation shows the effect of what we do not know, it does not replace a confirmed rent or the legal pack.</td></tr>
   <tr><td>14 hurdles</td><td>Each hurdle with its result: pass, fail or open (open means we need evidence, not a lower price).</td></tr>
   <tr><td>Contracts it could serve</td><td>Every live contract this home fits, and which partners operate in the town.</td></tr>
-  <tr><td>Assumptions</td><td>Every input, grouped as Rent, Acquisition, Works, Operating costs, Debt and exit. Change and <b>Apply to all</b>, or <b>Reset</b>.</td></tr>
+  <tr><td>This property: your figures</td><td>Type in what you know about this one property: price, type, number of homes, bedrooms, rent to us a year, works cost. <b>Apply to this property</b> re-runs it; nothing else changes. A typed rent is used as it stands. The Buy list marks the row "your figures". Saved in your browser; <b>Clear my figures</b> puts the listing back.</td></tr>
+  <tr><td>Assumptions</td><td>The house view, used for every property: Rent, Acquisition, Works, Operating costs, Debt and exit. Change and <b>Apply to all</b>, or <b>Reset</b>.</td></tr>
   <tr><td>Cash flow</td><td>Equity in, annual cash, exit value and returns over the hold.</td></tr>
   <tr><td>Lease evidence</td><td>Whether a lease or heads of terms is on file. Without it, hurdle 14 stays open.</td></tr>
 </table>

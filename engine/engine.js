@@ -5,11 +5,12 @@
   const PARTNERS_SITE = 'https://pgraham974.github.io/ecosystem-partners/';
   const app = document.getElementById('app');
   const statusEl = document.getElementById('status');
-  const S = {view: 'start', cview: 'status', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}};
+  const S = {view: 'start', cview: 'status', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}, sim: {}, simRate: {}, simBusy: 0};
 
   function load(key, fallback) { try { const v = localStorage.getItem('lc-engine-' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, value) { try { localStorage.setItem('lc-engine-' + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ } }
   S.assumptions = load('assumptions', {});
+  S.siteEdits = load('site-edits', {});
   S.evidence = load('evidence', {});
   S.note = load('note', []);
   S.folds = load('folds', {});
@@ -78,7 +79,7 @@
   }
   let timer = null;
   function rebuild() {
-    S.R = E.build(S.data, {skipCeiling: true, assumptions: S.assumptions,
+    S.R = E.build(S.data, {skipCeiling: true, assumptions: S.assumptions, siteEdits: S.siteEdits,
       isCurrent: window.lcCurrentLot ? function (lot) { return window.lcCurrentLot.currentLot(lot); } : null,
       evidenceFor: function (id) { return S.evidence[id] || {}; }});
     // Max bids are slow to search, so work through them in small batches.
@@ -88,20 +89,22 @@
     S.R.contracts.forEach(function (c) { c.matches.forEach(function (m) { push(m.uw, m.site.id); }); });
     queue.sort(function (a, b) { return (passes(b[0]) ? 1 : 0) - (passes(a[0]) ? 1 : 0); });
     S.ceil = {done: 0, total: queue.length};
+    S.sim = {}; S.simRate = {}; S.simBusy = 0;
+    if (simTimer) clearTimeout(simTimer);
     if (timer) clearTimeout(timer);
     const ctx = {gates: S.data.gates};
     const step = function () {
       const until = performance.now() + 30;
       while (queue.length && performance.now() < until) { const q = queue.shift(); E.addCeiling(q[0], ctx, S.evidence[q[1]] || {}); S.ceil.done++; }
       setStatus();
-      if (queue.length) timer = setTimeout(step, 0); else render();
+      if (queue.length) timer = setTimeout(step, 0); else { render(); simQueue(); }
     };
     setStatus();
     timer = setTimeout(step, 0);
   }
   function setStatus() {
     const busy = S.ceil.done < S.ceil.total ? ' · working out max bids ' + Math.round(S.ceil.done / S.ceil.total * 100) + '%' : '';
-    statusEl.textContent = 'Lots ' + (S.data.lots.updated_at || '').slice(0, 10) + ' · contracts ' + S.sources.frameworks + busy;
+    statusEl.textContent = 'Lots ' + (S.data.lots.updated_at || '').slice(0, 10) + ' · contracts ' + S.sources.frameworks + busy + (S.simBusy ? ' · simulating ' + S.simBusy : '');
   }
 
   // ---------- navigation ----------
@@ -116,6 +119,25 @@
   }
   function render() { if (S.R) app.innerHTML = {start: startPage, buy: buy, contracts: contracts, property: property}[S.view](); }
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
+  // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
+  let simTimer = null;
+  function simQueue() {
+    const ctx = {gates: S.data.gates};
+    const todo = S.R.sites.filter(function (s) { return s.uw.ok && (passes(s.uw) || (s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8)) && S.simRate[s.site.id] === undefined; });
+    S.simBusy = todo.length;
+    const next = function () {
+      const s = todo.shift();
+      if (!s) { S.simBusy = 0; setStatus(); if (S.view === 'buy') render(); return; }
+      try { const r = E.simulate(s.uw, ctx, S.evidence[s.site.id] || {}, {}); S.simRate[s.site.id] = r ? r.passRate : null; } catch (err) { S.simRate[s.site.id] = null; }
+      S.simBusy = todo.length; setStatus();
+      if (S.view === 'buy' && todo.length % 6 === 0) render();
+      simTimer = setTimeout(next, 15);
+    };
+    simTimer = setTimeout(next, 50);
+  }
+  function simKey(siteId, contractId, ev) { return siteId + '|' + (contractId || '') + '|' + JSON.stringify(ev || {}); }
+  function chance(v) { return v == null ? '—' : Math.round(v * 100) + '%'; }
+
   // Best contract: a partner with homes placed in this town first, then any partner in town, then the higher-priority contract.
   const bestCache = new WeakMap();
   function bestContract(s) {
@@ -164,30 +186,31 @@
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
     h += noteBar();
-    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
-      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + '</div></td>'
-        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td>'
+      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + (s.site.edited ? ' · <span class="good">your figures</span>' : '') + '</div></td>'
+        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? '…' : '')) + '</td>'
         + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
     });
-    if (!rows.length) h += '<tr><td colspan="8" class="faint">Nothing here.</td></tr>';
+    if (!rows.length) h += '<tr><td colspan="9" class="faint">Nothing here.</td></tr>';
     h += '</tbody></table></div>';
     h += '<details class="how"><summary>How it works</summary><ul>'
       + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings. A property is matched to the contracts that cover its town.</li>'
       + '<li><b>No contract yet</b>: properties in a town with no contract on file. They are underwritten the same way, and cannot be a Pass until a contract is added for that town.</li>'
       + '<li>Rent to us is ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance for the bed count. Contracts do not publish the rent paid to owners.</li>'
       + '<li>Every property runs through the Deals model and the 14 hurdles. Max bid is the highest price at which no hurdle fails.</li>'
+      + '<li><b>Passes in</b>: the share of 300 simulations in which no hurdle fails at the guide, with rent, voids, works, upkeep, exit yield, interest rate and an assumed bed count each varied. Run for properties that pass or nearly pass. Open the property for the bid that passes 8 runs in 10.</li>'
       + '<li>✓ after a partner: they already have homes placed on that contract. * after homes: bed count assumed.</li></ul></details>';
     return h;
   }
   function csv() {
     const rows = pool().filter(LISTS[S.list][1]);
     const q = function (v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Yield on cost', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
+    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Yield on cost', 'Passes in (300 simulations)', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
-      return [s.site.address, s.site.town, homesText(s), Math.round(u.price), u.ceiling, (netYield(u) * 100).toFixed(1) + '%', u.verdict.label, c ? c.req.name : '', p ? p.name : '', s.site.url].map(q).join(',');
+      return [s.site.address, s.site.town, homesText(s), Math.round(u.price), u.ceiling, (netYield(u) * 100).toFixed(1) + '%', S.simRate[s.site.id] != null ? Math.round(S.simRate[s.site.id] * 100) + '%' : '', u.verdict.label, c ? c.req.name : '', p ? p.name : '', s.site.url].map(q).join(',');
     }));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'}));
@@ -343,6 +366,7 @@
     h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
       tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
       + '<div class="line"><span>10–12% gross</span><span>' + k(tg.grossBand.low) + '–' + k(tg.grossBand.high) + '</span></div>');
+    h += riskFold(s, c, u, ctx, ev, ceil);
     h += fold('hurdles', '14 hurdles', '<span class="good">' + g.cleared + ' pass</span> · <span class="' + (nFail ? 'bad' : '') + '">' + nFail + ' fail</span> · ' + (14 - g.cleared - nFail) + ' open',
       g.gates.map(function (x) {
         const st = x.status === 'pass' ? tag('pass', 'Pass') : x.status === 'fail' ? tag('fail', 'Fail') : tag('amber', x.ratify ? 'IC' : 'Evidence');
@@ -354,6 +378,7 @@
     };
     h += fold('contracts', 'Contracts it could serve', alts.length ? '<b>' + alts.length + '</b> live · ' + withPartner + ' with a partner in this town' : 'None live in this town',
       alts.length ? alts.map(altRow).join('') : '<p class="faint">None live in this town.</p>');
+    h += ownFold(s, u);
     h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · costs ' + pct(br.opexRatio) + ' of rent · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
     h += fold('cash', 'Cash flow', 'Equity ' + k(r.equity) + ' · exit value ' + k(r.exitValue) + ' after ' + a.holdYears + ' years',
       '<div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
@@ -365,6 +390,60 @@
   }
   function fold(key, title, summary, body) {
     return '<details class="fold" data-fold="' + key + '"' + (S.folds[key] ? ' open' : '') + '><summary><span class="ft">' + esc(title) + '</span><span class="fs">' + summary + '</span></summary><div class="fb">' + body + '</div></details>';
+  }
+  // One property's own figures. Typed here they apply to this property only; the house assumptions stay as they are.
+  function ownFold(s, u) {
+    const x = S.siteEdits[E.stableKey(s.site)] || {};
+    const hmo = (x.form || s.site.form) === 'hmo';
+    const inp = function (key, label, cur, step) { return '<label>' + label + '<input type="number" step="' + (step || 'any') + '" min="0" data-own="' + key + '" value="' + esc(x[key] != null ? x[key] : '') + '" placeholder="' + esc(cur) + '"></label>'; };
+    const form = x.form || '';
+    const body = '<p class="sub">Type in what you know about this property. A blank box keeps the figure shown in grey, which is what the model is using now. These apply to this property only.</p><div class="assume">'
+      + inp('price', 'Price £', Math.round(u.price), 500)
+      + '<label>Type<select data-own="form"><option value="">' + esc('As listed: ' + (s.site.form === 'unknown' ? 'not recorded' : s.site.form)) + '</option>' + [['flat', 'Flat'], ['house', 'House'], ['hmo', 'HMO']].map(function (o) { return '<option value="' + o[0] + '"' + (form === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>'
+      + inp('units', hmo ? 'Lettable rooms' : 'Homes', u.mix.units, 1)
+      + (hmo ? '' : inp('beds', 'Bedrooms per home', u.mix.beds, 1))
+      + inp('rentPa', 'Rent to us £ a year', Math.round(u.rent), 100)
+      + inp('works', 'Works cost £, total', Math.round(u.costs.works.total), 500)
+      + '</div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-ownapply="1">Apply to this property</button>' + (s.site.edited ? '<button type="button" class="btn sec" data-ownclear="1">Clear my figures</button>' : '') + '</div>'
+      + '<p class="sub" style="margin-top:6px">Saved in this browser. A typed rent is used as it stands; a typed works cost replaces the refurbishment, EPC allowance and contingency.</p>';
+    return fold('own', 'This property: your figures', s.site.edited ? 'Typed in: <b>' + esc(s.site.edited.join(', ')) + '</b>' : 'Using the listing and the house assumptions', body);
+  }
+  // Monte Carlo on one property: chance of passing at the guide, the bid that passes 8 runs in 10, and what drives it.
+  function riskFold(s, c, u, ctx, ev, ceil) {
+    const key = simKey(s.site.id, c ? c.id : '', ev);
+    const r = S.sim[key];
+    if (!r) {
+      setTimeout(function () {
+        if (S.sim[key]) return;
+        const run = Object.assign({}, u, {ceiling: ceil});
+        try { S.sim[key] = E.simulate(run, ctx, ev, {bid: true}) || {failed: true}; } catch (err) { S.sim[key] = {failed: true}; }
+        if (S.view === 'property' && S.siteId === s.site.id) render();
+      }, 40);
+      return fold('risk', 'How sure is the price', 'Running 300 simulations…', '<p class="sub">Working. This takes a few seconds the first time a property is opened.</p>');
+    }
+    if (r.failed) return fold('risk', 'How sure is the price', 'Not available', '<p class="sub">The simulation could not run on this property.</p>');
+    const o = r.ranges, a = u.assumptions, in10 = Math.round(r.confidence * 10);
+    const band = function (b) { return b ? pct(b.p10) + ' / ' + pct(b.p50) + ' / ' + pct(b.p90) : 'not measurable'; };
+    const top = r.drivers.filter(function (d) { return d.share >= 0.05; }).slice(0, 3).map(function (d) { return d.label + ' ' + Math.round(d.share * 100) + '%'; }).join(' · ');
+    const line = function (l, v) { return '<div class="line"><span>' + l + '</span><span>' + v + '</span></div>'; };
+    const sign = function (v, unit) { return (v > 0 ? '+' : '') + v + unit; };
+    const head = 'Passes in <b>' + chance(r.passRate) + '</b> of runs at ' + k(u.price) + ' · ' + (r.bid != null ? '<b>' + k(r.bid) + '</b> passes ' + in10 + ' in 10' : '<span class="bad">no price passes ' + in10 + ' in 10</span>');
+    const body = line('Chance no hurdle fails at ' + (u.priceBasis === 'asking' ? 'the asking price' : 'the guide') + ' (' + k(u.price) + ')', '<b>' + chance(r.passRate) + '</b> of ' + r.runs + ' runs')
+      + line('Bid that passes ' + in10 + ' runs in 10', r.bid != null ? '<b>' + k(r.bid) + '</b>' + (ceil ? ' · base-case max bid ' + k(ceil) : '') : 'no price found')
+      + line('Return after the loan: low / middle / high', band(r.levered))
+      + line('Yield on cost: low / middle / high', band(r.yieldOnCost))
+      + line('What moves the result most', top || 'nothing stands out')
+      + '<details class="how" style="margin-top:8px"><summary>Ranges used in each run</summary><div class="fb">'
+      + line('Rent to us', sign(o.rentPct[0], '%') + ' to ' + sign(o.rentPct[2], '%') + ' around ' + money(u.rent) + ' a year')
+      + line('Voids and bad debt', o.voidPct[0] + '% to ' + o.voidPct[2] + '% of rent, most likely ' + a.voidPct + '%')
+      + line('Works cost', sign(o.worksPct[0], '%') + ' to ' + sign(o.worksPct[2], '%') + ' on the allowance')
+      + line('Repairs and upkeep', sign(o.upkeepPct[0], '%') + ' to ' + sign(o.upkeepPct[2], '%') + ' on the allowance')
+      + line('Exit yield', (a.exitYieldPct + o.exitYieldPts[0]).toFixed(2) + '% to ' + (a.exitYieldPct + o.exitYieldPts[2]).toFixed(2) + '%')
+      + line('Interest rate', (a.ratePct + o.ratePts[0]).toFixed(2) + '% to ' + (a.ratePct + o.ratePts[2]).toFixed(2) + '%')
+      + line('Bed count', r.bedsVaried ? 'assumed, so one out in ' + Math.round(o.bedsWrong * 100) + '% of runs' : (u.mix.assumed ? 'assumed, not varied for this type' : 'stated, not varied'))
+      + '</div></details>'
+      + '<p class="sub">Low and high are the 10th and 90th percentile. The ranges are assumptions, not evidence: a confirmed rent is worth more than any number of runs. The simulation cannot see a short lease or a part interest, so a "check tenure" warning still needs the legal pack.</p>';
+    return fold('risk', 'How sure is the price', head, body);
   }
   // House-view assumptions, grouped. Each is editable and applies to every property.
   const FIELD_GROUPS = [
@@ -402,7 +481,9 @@
     const u = E.underwrite(row.site, ctx, c ? c.req : null, ev);
     if (!u.ok) return null;
     if (u.ceiling === undefined) E.addCeiling(u, ctx, ev);
-    return {site: row.site, uw: u, contract: c, partner: partnerFor(row, c), targets: E.priceTargets(u, ctx, ev), alternatives: E.alternatives(S.R, siteId), homes: homesText({uw: u, site: row.site}).replace('*', ' (assumed)')};
+    const key = simKey(siteId, c ? c.id : '', ev);
+    if (!S.sim[key]) { try { S.sim[key] = E.simulate(u, ctx, ev, {bid: true}) || {failed: true}; } catch (err) { S.sim[key] = {failed: true}; } }
+    return {sim: S.sim[key].failed ? null : S.sim[key], site: row.site, uw: u, contract: c, partner: partnerFor(row, c), targets: E.priceTargets(u, ctx, ev), alternatives: E.alternatives(S.R, siteId), homes: homesText({uw: u, site: row.site}).replace('*', ' (assumed)')};
   }
   function exportNote() {
     const picks = S.note.length ? S.note : [{siteId: S.siteId, contractId: S.contractId}];
@@ -420,7 +501,7 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-go],[data-golist],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    const el = e.target.closest('[data-go],[data-golist],[data-ownapply],[data-ownclear],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
     if (!el) return;
     const d = el.dataset;
     if (d.go) { if (d.cv) S.cview = d.cv; show(d.go); return; }
@@ -428,6 +509,19 @@
     if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
     if (d.golist) { e.preventDefault(); S.list = d.golist; show('buy'); return; }
+    if (d.ownapply || d.ownclear) {
+      const row = siteRow(S.siteId);
+      if (!row) return;
+      const key = E.stableKey(row.site);
+      if (d.ownclear) delete S.siteEdits[key];
+      else {
+        const next = {};
+        app.querySelectorAll('[data-own]').forEach(function (i) { if (i.value !== '') next[i.dataset.own] = i.tagName === 'SELECT' ? i.value : Number(i.value); });
+        if (Object.keys(next).length) S.siteEdits[key] = next; else delete S.siteEdits[key];
+      }
+      save('site-edits', S.siteEdits);
+      rebuild(); render(); return;
+    }
     if (d.list) { S.list = d.list; render(); return; }
     if (d.cf) { S.cf = d.cf; render(); return; }
     if (d.csv) { csv(); return; }

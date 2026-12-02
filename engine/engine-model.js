@@ -347,9 +347,15 @@
     return v > 0 ? {price: v, why: 'Land Registry median for ' + outward(site.postcode) + ' (' + kind + '). Not a guide price.'} : null;
   }
   function unitMix(site, a) {
+    // Typed in on the Property page: the number of homes (or HMO rooms) is taken as stated.
+    if (site.unitsTyped && site.units >= 1) {
+      if (site.form === 'hmo') return {units: site.units, beds: 'shared', shared: true, assumed: false, why: site.units + ' HMO rooms typed in.'};
+      const b = site.beds ? Math.min(4, site.beds) : (site.form === 'house' ? a.houseBeds : a.flatBeds);
+      return {units: site.units, beds: b, shared: false, assumed: !site.beds, why: site.units + (site.units > 1 ? ' homes' : ' home') + ' typed in' + (site.beds ? ', ' + site.beds + '-bed' : ', ' + b + '-bed assumed') + '.'};
+    }
     if (site.units > 1) return {units: site.units, beds: site.beds || a.blockBeds, shared: false, assumed: !site.beds, why: site.units + ' homes stated' + (site.beds ? '' : ', ' + a.blockBeds + '-bed assumed') + '.'};
     const u = unitsFrom(site.address);
-    if (u && u > 1) return {units: u, beds: a.blockBeds, shared: false, assumed: true, why: u + ' units read from the title, ' + a.blockBeds + '-bed assumed.'};
+    if (u && u > 1) return {units: u, beds: site.beds ? Math.min(4, site.beds) : a.blockBeds, shared: false, assumed: !site.beds, why: u + ' units read from the title, ' + (site.beds ? site.beds + '-bed stated.' : a.blockBeds + '-bed assumed.')};
     if (site.form === 'hmo') return {units: a.hmoRooms, beds: 'shared', shared: true, assumed: true, why: a.hmoRooms + ' HMO rooms assumed at the shared-room rate.'};
     if (site.beds) return {units: 1, beds: Math.min(4, site.beds), shared: false, assumed: false, why: site.beds + '-bed stated.'};
     const beds = site.form === 'house' ? a.houseBeds : a.flatBeds;
@@ -605,9 +611,15 @@
 
   // Underwrite one site. Contract rent, when the framework states one, replaces the allowance.
   function underwrite(site, ctx, req, evidence) {
-    const a = config(ctx.gates, ctx.assumptions);
-    const out = {site: site, assumptions: a, notes: []};
+    let a = config(ctx.gates, ctx.assumptions);
     const mix = unitMix(site, a);
+    // A works cost typed in for this property replaces the per-home allowances, the EPC allowance and the contingency.
+    if (site.worksTotal != null && isFinite(site.worksTotal) && site.worksTotal >= 0) {
+      const per = site.worksTotal / (mix.shared ? 1 : Math.max(1, mix.units));
+      a = Object.assign({}, a, {refurbFlat: per, refurbHouse: per, refurbHmo: per, refurbOther: per, epcPerHome: 0, contingencyPct: 0});
+    }
+    const out = {site: site, assumptions: a, notes: []};
+    if (site.edited && site.edited.length) out.notes.push('Typed in for this property: ' + site.edited.join(', ') + '.');
     out.mix = mix;
     let price = site.guide, priceBasis = site.guideBasis || 'guide';
     if (!(price > 0)) {
@@ -637,6 +649,8 @@
     const contractIncome = monthly ? monthly * 12 * mix.units : null;
     out.contractIncome = contractIncome; out.incomeWhy = incomeWhy;
     out.rent = contractIncome ? contractIncome * a.ownerSharePct / 100 : null;
+    // Rent to us typed in for this property: used as stated. The provider income is grossed up so hurdle 13 still reads.
+    if (site.rentPa > 0) { out.rent = site.rentPa; out.contractIncome = site.rentPa / (a.ownerSharePct / 100); out.incomeWhy = 'Rent to us typed in for this property.'; }
     const conf = [];
     if (priceBasis === 'estimate') conf.push('price estimated');
     if (mix.assumed) conf.push('beds assumed');
@@ -688,6 +702,133 @@
     return {prices: prices, shares: shares, rows: rows, basePrice: base.price};
   }
 
+  // ---------- Monte Carlo: how sure is the price? ----------
+  // Each run redraws the inputs we do not know and re-runs the 14 hurdles. Ranges are low / most likely / high
+  // around the house assumption (a triangular draw), and are assumptions themselves: they measure the effect of
+  // uncertainty, they do not remove it. The same draws are reused at every price, so results are stable.
+  const SIM = Object.freeze({
+    runs: 300,
+    confidence: 0.8,            // "a bid that passes 8 runs in 10"
+    rentPct: [-15, 0, 10],      // rent to us, % around the modelled rent. Skewed down: the 80% share is a ceiling more often than a floor.
+    voidPct: [1, null, 10],     // voids and bad debt, % of rent. Most likely = the house assumption.
+    worksPct: [-30, 0, 100],    // refurbishment and EPC allowance, % around the allowance. Overruns are larger than savings.
+    upkeepPct: [-20, 0, 50],    // repairs and lifecycle reserve, % around the allowance.
+    exitYieldPts: [-0.5, 0, 1], // exit yield, percentage points around the house yield.
+    ratePts: [-0.75, 0, 1.5],   // interest rate, percentage points around the house rate.
+    bedsWrong: 0.4              // where the bed count is assumed: chance it is one out (half down, half up).
+  });
+  const SIM_LABEL = {rent: 'Rent to us', voids: 'Voids and bad debt', works: 'Works cost', upkeep: 'Repairs and upkeep', exit: 'Exit yield', rate: 'Interest rate', beds: 'Bed count'};
+  function rng(seedText) {
+    let h = 1779033703 ^ String(seedText || '').length;
+    for (let i = 0; i < String(seedText || '').length; i++) { h = Math.imul(h ^ String(seedText).charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    let a = h >>> 0;
+    return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function tri(u, lo, mode, hi) {
+    if (!(hi > lo)) return mode;
+    const f = (mode - lo) / (hi - lo);
+    return u < f ? lo + Math.sqrt(u * (hi - lo) * (mode - lo)) : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - mode));
+  }
+  function pctile(sorted, p) { if (!sorted.length) return null; const i = (sorted.length - 1) * p, lo = Math.floor(i), hi = Math.min(lo + 1, sorted.length - 1); return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo); }
+  function simDraws(u, opts) {
+    const o = Object.assign({}, SIM, opts || {}), a = u.assumptions, next = rng((u.site && u.site.id) || 'site');
+    const beds = Number(u.mix && u.mix.beds), rates = u.lha && u.lha.monthly;
+    const canShift = !!(u.mix && u.mix.assumed && !u.mix.shared && rates && rates[String(beds)] && !/^Rent stated/.test(u.incomeWhy || ''));
+    const draws = [];
+    for (let i = 0; i < o.runs; i++) {
+      const d = {rent: tri(next(), o.rentPct[0], o.rentPct[1], o.rentPct[2]), voids: tri(next(), o.voidPct[0], o.voidPct[1] == null ? a.voidPct : o.voidPct[1], o.voidPct[2]),
+        works: tri(next(), o.worksPct[0], o.worksPct[1], o.worksPct[2]), upkeep: tri(next(), o.upkeepPct[0], o.upkeepPct[1], o.upkeepPct[2]),
+        exit: tri(next(), o.exitYieldPts[0], o.exitYieldPts[1], o.exitYieldPts[2]), rate: tri(next(), o.ratePts[0], o.ratePts[1], o.ratePts[2]), beds: 0, bedFactor: 1};
+      const b = next();
+      if (canShift && b < o.bedsWrong) {
+        const shift = b < o.bedsWrong / 2 ? -1 : 1, other = rates[String(beds + shift)];
+        if (other) { d.beds = shift; d.bedFactor = other / rates[String(beds)]; }
+      }
+      draws.push(d);
+    }
+    return {draws: draws, options: o, bedsVaried: canShift};
+  }
+  function simRun(u, cfg, ev, price, d) {
+    const a = u.assumptions, w = 1 + d.works / 100, k = 1 + d.upkeep / 100;
+    const a2 = Object.assign({}, a, {voidPct: d.voids, refurbFlat: a.refurbFlat * w, refurbHouse: a.refurbHouse * w, refurbHmo: a.refurbHmo * w, refurbOther: a.refurbOther * w,
+      epcPerHome: a.epcPerHome * w, repairsPerHome: a.repairsPerHome * k, lifecyclePerHome: a.lifecyclePerHome * k,
+      exitYieldPct: Math.max(1, a.exitYieldPct + d.exit), ratePct: Math.max(0.5, a.ratePct + d.rate)});
+    const run = runGates(price, u.rent * (1 + d.rent / 100) * d.bedFactor, a2, cfg, ev, u.deal);
+    return run.ok ? {pass: hardFails(run.gates).length === 0, lev: run.result.leveredIrr, yoc: run.result.yieldOnCost} : {pass: false, lev: null, yoc: null};
+  }
+  // opts.bid: also search for the highest price that passes in `confidence` of the runs (slower).
+  function simulate(u, ctx, evidence, opts) {
+    if (!u || !u.ok) return null;
+    const cfg = ctx.gates, ev = Object.assign({}, evidence || {}), set = simDraws(u, opts), draws = set.draws, o = set.options;
+    const at = function (price) { return draws.map(function (d) { return simRun(u, cfg, ev, price, d); }); };
+    // Does the price pass in at least `confidence` of the runs? Stops as soon as the answer is settled.
+    const enough = function (price) {
+      const need = Math.ceil(o.confidence * draws.length - 1e-9), spare = draws.length - need;
+      let pass = 0, fail = 0;
+      for (let i = 0; i < draws.length; i++) {
+        if (simRun(u, cfg, ev, price, draws[i]).pass) { if (++pass >= need) return true; } else if (++fail > spare) return false;
+      }
+      return pass >= need;
+    };
+    const base = at(u.price);
+    const passRate = base.filter(function (r) { return r.pass; }).length / base.length;
+    const band = function (key) { const v = base.map(function (r) { return r[key]; }).filter(function (x) { return x != null && isFinite(x); }).sort(function (x, y) { return x - y; }); return v.length >= base.length * 0.5 ? {p10: pctile(v, 0.1), p50: pctile(v, 0.5), p90: pctile(v, 0.9)} : null; };
+    // What moves the result most: correlation of each input with the yield on cost, as a share of the total.
+    const ys = base.map(function (r) { return r.yoc; });
+    const corr = function (key) {
+      const pts = draws.map(function (d, i) { return [d[key], ys[i]]; }).filter(function (p) { return p[1] != null && isFinite(p[1]); });
+      const n = pts.length; if (n < 10) return 0;
+      const mx = pts.reduce(function (t, p) { return t + p[0]; }, 0) / n, my = pts.reduce(function (t, p) { return t + p[1]; }, 0) / n;
+      let sxy = 0, sxx = 0, syy = 0; pts.forEach(function (p) { sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) * (p[0] - mx); syy += (p[1] - my) * (p[1] - my); });
+      return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+    };
+    // Exit yield and interest rate do not move yield on cost, so they are measured against the pass or fail instead.
+    const passCorr = function (key) {
+      const n = draws.length, my = passRate; if (my <= 0 || my >= 1) return 0;
+      const mx = draws.reduce(function (t, d) { return t + d[key]; }, 0) / n;
+      let sxy = 0, sxx = 0; draws.forEach(function (d, i) { sxy += (d[key] - mx) * ((base[i].pass ? 1 : 0) - my); sxx += (d[key] - mx) * (d[key] - mx); });
+      return sxx > 0 ? sxy / Math.sqrt(sxx * n * my * (1 - my)) : 0;
+    };
+    const mixed = passRate > 0 && passRate < 1;
+    const keys = ['rent', 'voids', 'works', 'upkeep', 'exit', 'rate'].concat(set.bedsVaried ? ['beds'] : []);
+    const raw = keys.map(function (key) { const c = mixed ? passCorr(key) : corr(key); return {key: key, label: SIM_LABEL[key], weight: c * c}; });
+    const total = raw.reduce(function (t, r) { return t + r.weight; }, 0);
+    const drivers = raw.map(function (r) { return {key: r.key, label: r.label, share: total > 0 ? r.weight / total : 0}; }).sort(function (x, y) { return y.share - x.share; });
+    const out = {runs: draws.length, confidence: o.confidence, price: u.price, passRate: passRate, levered: band('lev'), yieldOnCost: band('yoc'), drivers: drivers, driverBasis: mixed ? 'pass or fail' : 'yield on cost', bedsVaried: set.bedsVaried, ranges: o};
+    if (opts && opts.bid) {
+      // Highest price that still passes in `confidence` of the runs. The pass rate only falls as the price rises,
+      // and the answer sits at or below the base max bid, so the search starts just above that.
+      const top = (u.ceiling != null ? u.ceiling : u.price) * 1.05, step = Math.max(500, Math.round(top * 0.01 / 500) * 500);
+      let hi = top, lo = top * 0.5, bid = null;
+      if (enough(hi)) bid = hi;
+      else {
+        let found = enough(lo);
+        while (!found && lo > 2000) { hi = lo; lo = lo * 0.5; found = enough(lo); }
+        if (found) { while (hi - lo > step) { const mid = (lo + hi) / 2; if (enough(mid)) lo = mid; else hi = mid; } bid = lo; }
+      }
+      if (bid != null) bid = Math.floor(bid / 500) * 500;
+      out.bid = bid;
+    }
+    return out;
+  }
+
+  // What the user typed in for one property (Property page): price, homes, beds, type, rent to us, works cost.
+  // Keyed by the listing link, which survives a refresh of the lots, unlike the row number in the id.
+  function stableKey(site) { return (site && (site.url || String(site.id || '').replace(/^lot:\d+:/, 'lot:'))) || ''; }
+  function applySiteEdit(site, x) {
+    if (!site || !x) return site;
+    const done = [], num = function (v) { const n = Number(v); return v !== '' && v != null && isFinite(n) ? n : null; };
+    const price = num(x.price), units = num(x.units), beds = num(x.beds), rent = num(x.rentPa), works = num(x.works);
+    if (price > 0) { site.guide = price; site.guideBasis = site.guideBasis || 'guide'; done.push('price'); }
+    if (x.form === 'flat' || x.form === 'house' || x.form === 'hmo') { site.form = x.form; done.push('type'); }
+    if (units >= 1) { site.units = Math.round(units); site.unitsTyped = true; done.push(site.form === 'hmo' ? 'rooms' : 'homes'); }
+    if (beds >= 1) { site.beds = Math.round(beds); done.push('bedrooms'); }
+    if (rent > 0) { site.rentPa = rent; done.push('rent'); }
+    if (works != null && works >= 0) { site.worksTotal = works; done.push('works cost'); }
+    if (done.length) site.edited = done;
+    return site;
+  }
+
   // Coverage kept in this repository on top of the Partners-site contract list (data/contract-coverage.json):
   // extra regions for national contracts, and council contracts for areas the Partners list does not hold.
   // Returns a new list; the original is not changed. A contract already on the list by name is not added twice.
@@ -724,6 +865,8 @@
     };
     const lots = (data.lots && data.lots.lots) || [];
     const supplies = lotSupply(lots, isCurrent).concat(blockSupply(data.blocks));
+    const edits = o.siteEdits || {};
+    supplies.forEach(function (s) { const x = edits[stableKey(s)]; if (x) applySiteEdit(s, x); });
     const s106Excluded = lots.filter(isS106).length + (((data.blocks && data.blocks.listings) || []).filter(isS106).length);
     const ctx = {gates: data.gates, rents: data.rents, prices: data.prices, assumptions: o.assumptions || {}, skipCeiling: !!o.skipCeiling};
     const evidenceFor = o.evidenceFor || function () { return {}; };
@@ -833,6 +976,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, simulate: simulate, SIM: SIM, stableKey: stableKey, applySiteEdit: applySiteEdit, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

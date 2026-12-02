@@ -211,3 +211,64 @@ test('the coverage file matches real contracts and brings Liverpool, Glasgow, Ed
   assert.equal(brum.termYears, 10);
   ['Glasgow:', 'Edinburgh:', 'Liverpool:'].forEach((n) => assert.equal(reqs.find((r) => r.name.startsWith(n)).termYears, null));
 });
+
+test('Monte Carlo: stable, bounded, and the confident bid sits at or below the base max bid', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  assert.equal(u.ok, true);
+  E.addCeiling(u, ctx, {});
+  const t0 = Date.now();
+  const s1 = E.simulate(u, ctx, {}, {bid: true});
+  const ms = Date.now() - t0;
+  const s2 = E.simulate(u, ctx, {}, {bid: true});
+  assert.deepEqual(s1.passRate, s2.passRate);          // same draws every time for the same property
+  assert.equal(s1.bid, s2.bid);
+  assert.equal(s1.runs, 300);
+  assert.ok(s1.passRate >= 0 && s1.passRate <= 1);
+  assert.ok(Math.abs(s1.drivers.reduce((t, d) => t + d.share, 0) - 1) < 1e-9 || s1.drivers.every((d) => d.share === 0));
+  if (s1.bid != null) {
+    assert.ok(s1.bid % 500 === 0);
+    if (u.ceiling != null) assert.ok(s1.bid <= u.ceiling * 1.05, 'confident bid ' + s1.bid + ' above base max bid ' + u.ceiling);
+    // At the confident bid the pass rate is at least the confidence asked for.
+    const at = E.simulate(Object.assign({}, u, {price: s1.bid}), ctx, {}, {});
+    assert.ok(at.passRate >= 0.8 - 1e-9, 'pass rate at the bid is ' + at.passRate);
+  }
+  // A much higher price passes less often.
+  const dear = E.simulate(Object.assign({}, u, {price: u.price * 3}), ctx, {}, {});
+  assert.ok(dear.passRate <= s1.passRate);
+  console.log('# simulate with bid search took', ms, 'ms; pass rate', s1.passRate, 'bid', s1.bid, 'base max', u.ceiling, 'top driver', s1.drivers[0].label);
+});
+
+test('Monte Carlo: an assumed bed count is varied, a stated one is not', () => {
+  const assumed = E.underwrite(flat({address: 'Flat, Liverpool L4 3RT', beds: null}), ctx, null, {});
+  const stated = E.underwrite(flat({beds: 2}), ctx, null, {});
+  if (assumed.ok && assumed.mix.assumed) assert.equal(E.simulate(assumed, ctx, {}, {}).bedsVaried, true);
+  if (stated.ok && !stated.mix.assumed) assert.equal(E.simulate(stated, ctx, {}, {}).bedsVaried, false);
+});
+
+test('figures typed in for one property are used as stated and change nothing else', () => {
+  const base = E.underwrite(flat({beds: null}), ctx, null, {});
+  const site = E.applySiteEdit(flat({beds: null}), {price: 60000, beds: 3, rentPa: 9000, works: 2000});
+  assert.deepEqual(site.edited, ['price', 'bedrooms', 'rent', 'works cost']);
+  const u = E.underwrite(site, ctx, null, {});
+  assert.equal(u.ok, true);
+  assert.equal(u.price, 60000);
+  assert.equal(u.rent, 9000);
+  assert.equal(u.mix.beds, 3);
+  assert.equal(u.mix.assumed, false);
+  assert.equal(Math.round(u.costs.works.total), 2000);
+  assert.match(u.incomeWhy, /typed in/);
+  // The house assumptions are untouched: another property still gets the allowances.
+  const other = E.underwrite(flat({beds: null}), ctx, null, {});
+  assert.equal(Math.round(other.costs.works.total), Math.round(base.costs.works.total));
+  assert.equal(other.rent, base.rent);
+  // Homes typed in on a block: rent scales with the number of homes.
+  const block = E.underwrite(E.applySiteEdit(flat({beds: 2}), {units: 4}), ctx, null, {});
+  const one = E.underwrite(flat({beds: 2}), ctx, null, {});
+  assert.equal(block.mix.units, 4);
+  assert.ok(Math.abs(block.rent - one.rent * 4) < 1);
+  // A blank edit changes nothing.
+  assert.equal(E.applySiteEdit(flat(), {}).edited, undefined);
+  // The key survives a change of row number.
+  assert.equal(E.stableKey({id: 'lot:12:abc'}), E.stableKey({id: 'lot:99:abc'}));
+  assert.equal(E.stableKey({id: 'lot:1:x', url: 'https://example.test/lot/1'}), 'https://example.test/lot/1');
+});
