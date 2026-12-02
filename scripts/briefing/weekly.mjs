@@ -45,17 +45,26 @@ export function facts(opts) {
   const ok = R.sites.filter((s) => s.uw.ok && s.contracts.length);
   ok.forEach((s) => E.addCeiling(s.uw, ctx, {}));
   const passes = (u) => u.verdict.key === 'clear' || u.verdict.key === 'pass';
-  const suspect = (u) => !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price);
+  // The same gate as Ask Deals: a property is put forward only when every figure behind its max bid is checked.
+  const notReady = (s) => {
+    const u = s.uw, out = [];
+    if (s.site.channel === 'auction' && s.site.checked === false) out.push('figures not checked on the auctioneer\'s page');
+    if (u.priceFlag) out.push('guide far below local sold prices');
+    if (u.mix && u.mix.assumed) out.push('bedrooms guessed');
+    if (u.noMedian) out.push('no sold prices to compare');
+    if (u.ceiling != null && u.ceiling > 2 * u.price) out.push('max bid over twice the guide');
+    return out;
+  };
   const row = (s, sim) => {
     const u = s.uw, out = {id: s.site.id, address: s.site.address.split(',').slice(0, 2).join(','), town: s.site.town || s.site.city, guide: k(u.price), max_bid: k(u.ceiling),
       yield_on_cost_pct: pct(u.netYield), contract: s.contracts[0] ? s.contracts[0].req.name : null, auction_date: s.site.date || null, listing: s.site.url || null,
-      why_check: u.priceFlag ? 'guide far below the district median' : u.noMedian ? 'no sold prices to compare (Scotland)' : (u.ceiling != null && u.ceiling > 2 * u.price ? 'max bid over twice the guide' : null)};
+      why_check: notReady(s).join('; ') || null};
     if (sim) { const r = E.simulate(u, ctx, {}, {}); out.passes_in_pct = r ? Math.round(r.passRate * 100) : null; }
     return out;
   };
-  const clean = ok.filter((s) => passes(s.uw) && !suspect(s.uw)).sort((a, b) => (b.uw.headroom || 0) - (a.uw.headroom || 0));
-  const check = ok.filter((s) => passes(s.uw) && suspect(s.uw)).sort((a, b) => (b.uw.netYield || 0) - (a.uw.netYield || 0));
-  const lower = ok.filter((s) => s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8).sort((a, b) => (b.uw.ceiling / b.uw.price) - (a.uw.ceiling / a.uw.price));
+  const clean = ok.filter((s) => passes(s.uw) && !notReady(s).length).sort((a, b) => (b.uw.headroom || 0) - (a.uw.headroom || 0));
+  const check = ok.filter((s) => passes(s.uw) && notReady(s).length).sort((a, b) => (b.uw.netYield || 0) - (a.uw.netYield || 0));
+  const lower = ok.filter((s) => s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8 && !notReady(s).length).sort((a, b) => (b.uw.ceiling / b.uw.price) - (a.uw.ceiling / a.uw.price));
   const before = new Set((opts.previous && opts.previous.seen && opts.previous.seen.shortlist) || []);
   const shortlist = clean.concat(check, lower);
   const newOnes = opts.previous ? shortlist.filter((s) => !before.has(s.site.id)) : [];
@@ -87,22 +96,27 @@ export function facts(opts) {
 // ---------- writing ----------
 export function plain(f) {
   const b = f.buy, c = f.contracts;
-  const head = (b.pass_clean ? b.pass_clean + ' propert' + (b.pass_clean === 1 ? 'y passes' : 'ies pass') + ' at guide' : 'Nothing passes cleanly at guide')
-    + '; ' + b.clear_but_check_price + ' clear the numbers but need the price checked, ' + b.pass_at_lower_bid + ' pass at a lower bid.';
+  const head = (b.pass_clean ? b.pass_clean + ' propert' + (b.pass_clean === 1 ? 'y is' : 'ies are') + ' ready to recommend' : 'Nothing is ready to recommend yet')
+    + '; ' + b.clear_but_check_price + ' look good on paper but have figures still to check' + (b.pass_at_lower_bid ? ', ' + b.pass_at_lower_bid + ' would work at a lower bid' : '') + '.';
   const points = [];
-  const best = b.top_pass[0] || b.top_check[0] || b.top_lower[0];
-  if (best) points.push('Strongest lead: ' + best.address + ', ' + best.town + ', guide £' + (best.guide || 0).toLocaleString('en-GB') + ', max bid £' + (best.max_bid || 0).toLocaleString('en-GB') + (best.passes_in_pct != null ? ', passes in ' + best.passes_in_pct + '% of simulations' : '') + (best.why_check ? ' (check: ' + best.why_check + ')' : '') + '.');
+  // Only a property whose figures are all checked is a lead. An unchecked one is named only as something to check.
+  const best = b.top_pass[0] || b.top_lower[0];
+  const toCheck = b.top_check[0];
+  if (best) points.push((b.top_pass[0] ? 'Strongest lead: ' : 'Best at a lower bid: ') + best.address + ', ' + best.town + ', guide £' + (best.guide || 0).toLocaleString('en-GB') + ', most to pay £' + (best.max_bid || 0).toLocaleString('en-GB') + (best.passes_in_pct != null ? ', passes in ' + best.passes_in_pct + '% of simulations' : '') + '.');
+  if (toCheck) points.push('Worth checking, not yet a lead: ' + toCheck.address + ', ' + toCheck.town + ' (guide £' + (toCheck.guide || 0).toLocaleString('en-GB') + '). Check first: ' + (toCheck.why_check || 'the figures') + '.');
   if (Array.isArray(b.new_on_shortlist_since_last_week) && b.new_on_shortlist_since_last_week.length) points.push(b.new_on_shortlist_since_last_week.length + ' new on the shortlist since last week.');
   if (c.closing_within_45_days.length) points.push(c.closing_within_45_days.length + ' contract' + (c.closing_within_45_days.length === 1 ? '' : 's') + ' close within 45 days, first: ' + c.closing_within_45_days[0].name + ' (' + c.closing_within_45_days[0].when + ').');
   if (c.opening_next_6_months.length) points.push(c.opening_next_6_months.length + ' contracts expected to open in the next 6 months.');
   const ac = f.auction_coverage || {};
   if (ac.blocked_or_failed && ac.blocked_or_failed.length) points.push('Auction coverage: ' + ac.blocked_or_failed.length + ' houses could not be read (' + ac.blocked_or_failed.slice(0, 4).join(', ') + ').');
   if (f.distress.new_insolvency_events.length) points.push(f.distress.new_insolvency_events.length + ' new insolvency filings among property owners we track.');
-  const action = best ? 'Read the legal pack for ' + best.address + ' and confirm the rent with the contract holder before bidding.' : (c.closing_within_45_days[0] ? 'Decide whether to bid for ' + c.closing_within_45_days[0].name + ' before it closes.' : 'No action stands out this week.');
+  const action = b.top_pass[0] ? 'Read the legal pack for ' + best.address + ' and confirm the rent with the contract holder before bidding.'
+    : toCheck ? 'Before any further work on ' + toCheck.address + ', check it on the auctioneer\'s page. Outstanding: ' + (toCheck.why_check || 'the guide, bedrooms and date') + '.'
+      : (c.closing_within_45_days[0] ? 'Decide whether to bid for ' + c.closing_within_45_days[0].name + ' before it closes.' : 'No action stands out this week.');
   return {headline: head, points, action};
 }
 
-const SYSTEM = `You write the Monday briefing for Laurito Capital's acquisitions team. Laurito buys UK residential property and leases it into public-sector housing contracts. Use only the facts given: every figure must come from them, and if something is missing, leave it out. Plain UK English, no jargon, no hype. Pounds with thousands separators. "Check the price" means the property clears the numbers but the guide is far below the area's sold prices or there are none to compare, so the legal pack must be read first. Figures are screening estimates, not valuations.`;
+const SYSTEM = `You write the Monday briefing for Laurito Capital's acquisitions team. Laurito buys UK residential property and leases it into public-sector housing contracts. Use only the facts given: every figure must come from them, and if something is missing, leave it out. Plain UK English, no jargon, no hype. Pounds with thousands separators. "top_pass" properties are ready to recommend: every figure behind the max bid is checked. "top_check" properties are NOT leads or recommendations: a figure is unchecked or looks wrong (why_check says which), so only ever describe them as things to check. Never call a top_check property the strongest lead or suggest bidding on it. Figures are screening estimates, not valuations.`;
 const SCHEMA = {
   type: 'object', additionalProperties: false, required: ['headline', 'points', 'action'],
   properties: {

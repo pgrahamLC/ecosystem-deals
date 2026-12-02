@@ -114,12 +114,20 @@
   function show(view) {
     if (!S.R) return;
     S.view = ['start', 'buy', 'contracts', 'property', 'checks'].indexOf(view) >= 0 ? view : 'start';
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
+    // One menu for the site: the buy list, contracts and a property all sit under Buy; Model checks is reached from Market.
+    const tab = S.view === 'start' ? 'start' : S.view === 'checks' ? '' : 'buy';
+    document.querySelectorAll('#tabs [data-v]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === tab); });
     if (location.hash !== '#' + S.view) history.replaceState(null, '', '#' + S.view);
     render();
     window.scrollTo(0, 0);
   }
-  function render() { if (S.R) app.innerHTML = {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  // Under Buy, one small switch between the buy list and the contracts.
+  function buyBar() {
+    const b = (v, label) => '<button type="button" data-goview="' + v + '" class="' + (S.view === v ? 'on' : '') + '">' + label + '</button>';
+    return '<div class="subbar">' + b('buy', 'Properties') + b('contracts', 'Contracts') + '</div>';
+  }
+  function render() { if (S.R) app.innerHTML = (S.view === 'buy' || S.view === 'contracts' ? buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  app.addEventListener('click', function (e) { const b = e.target.closest('[data-goview]'); if (b) show(b.dataset.goview); });
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
   let simTimer = null;
@@ -151,6 +159,9 @@
   }
   // A guide far below the area median, or a max bid over twice the guide, needs a tenure check before it is trusted.
   function suspect(u) { return !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  // Not ready to recommend: the same gate as Ask Deals and the weekly brief. Anything unchecked or doubtful behind the
+  // max bid (the lot page, the guide against sold prices, a guessed bedroom count) keeps a property under Check first.
+  function unready(s) { return suspect(s.uw) || (s.site.channel === 'auction' && s.site.checked === false) || !!(s.uw.mix && s.uw.mix.assumed); }
   function live() { return S.R.contracts.filter(function (c) { return c.stage.bucket !== 'other'; }); }
   function cityTown(city) { return /bristol/i.test(city) ? 'Bristol' : /cheltenham/i.test(city) ? 'Cheltenham' : /manchester/i.test(city) ? 'Manchester' : city; }
   function partnerFor(s, c) {
@@ -161,9 +172,9 @@
 
   // ---------- Buy list ----------
   const LISTS = {
-    pass: ['Pass', function (s) { return matched(s) && passes(s.uw) && !suspect(s.uw); }],
+    pass: ['Pass', function (s) { return matched(s) && passes(s.uw) && !unready(s); }],
     lower: ['Pass at a lower bid', function (s) { return matched(s) && s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; }],
-    check: ['Check first', function (s) { return matched(s) && passes(s.uw) && suspect(s.uw); }],
+    check: ['Check first', function (s) { return matched(s) && passes(s.uw) && unready(s); }],
     nocontract: ['No contract yet', function (s) { return !matched(s); }],
     all: ['All', function () { return true; }]
   };
@@ -247,14 +258,14 @@
       const lt = c.fw.lease_terms || {};
       const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
       const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
-      const good = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).length;
+      const good = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).length;
       h += '<tr class="click" data-contract="' + esc(c.id) + '"><td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
         + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '</td>'
         + '<td class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
         + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
         + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
       if (S.open === c.id) {
-        const top = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).slice(0, 5);
+        const top = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).slice(0, 5);
         const ps = c.req.holders.slice().sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); }).slice(0, 8);
         h += '<tr class="open"><td colspan="8"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
           return '<div class="line click" data-site="' + esc(m.site.id) + '" data-c="' + esc(c.id) + '"><span>' + esc(m.site.address.split(',')[0]) + ', ' + esc(m.site.town) + '</span><span>' + k(m.uw.price) + ' → max ' + k(m.uw.ceiling) + '</span></div>';
@@ -284,7 +295,7 @@
       b.rows.forEach(function (r) {
         const c = r.contract;
         const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
-        const good = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw); }).length;
+        const good = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).length;
         const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
         h += '<tr class="click" data-contract="' + esc(c.id) + '" data-goc="1"><td><b>' + esc(nice(r.label)) + '</b><div class="sub">' + (r.stated ? 'Stated' : (r.when ? 'Estimate' : '')) + '</div></td>'
           + '<td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
@@ -339,7 +350,7 @@
 
   // ---------- Property ----------
   function property() {
-    const list = pool().sort(function (a, b) { return (passes(b.uw) ? 1 : 0) - (passes(a.uw) ? 1 : 0) || (suspect(a.uw) ? 1 : 0) - (suspect(b.uw) ? 1 : 0) || ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); });
+    const list = pool().sort(function (a, b) { return (passes(b.uw) ? 1 : 0) - (passes(a.uw) ? 1 : 0) || (unready(a) ? 1 : 0) - (unready(b) ? 1 : 0) || ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); });
     if (!list.length) return '<p class="faint">No properties.</p>';
     let s = S.siteId ? siteRow(S.siteId) : null;
     if (!s || !s.uw.ok) { s = list[0]; S.siteId = s.site.id; }

@@ -67,35 +67,49 @@
     return (Math.abs(n) <= 2 ? n * 100 : n).toFixed(1) + '%';
   }
 
+  /* One menu for the whole site, the same on every page: Home and Buy open the Acquisitions screens (engine/),
+     Leads, Model and Market open views here. Market's own screens sit in one small bar under the menu. */
+  const MARKET = [['board', 'Overview'], ['comps', 'Sold prices'], ['map', 'Map']];
+  const MARKET_MORE = [
+    ['assets', 'Find', 'Lead counts by area, then who has to sell'],
+    ['entry', 'Go / No-Go', 'Market-entry checklist and agent register'],
+    ['valuation', 'Local OMV / LHA', 'Sold evidence against the housing allowance'],
+    ['accom', 'Demand', 'Temporary accommodation and asylum figures']
+  ];
+  const MARKET_GROUP = ['board', 'comps', 'map', 'assets', 'entry', 'valuation', 'accom', 'pipeline', 'shortlist', 'overview', 'auctions'];
   function installNav() {
     const bar = document.querySelector('.mainnav');
     if (!bar || bar.dataset.focus) return;
     const partner = document.querySelector('#nav2 a.mainb');
     const partnerHref = partner ? partner.href : 'https://pgraham974.github.io/ecosystem-partners/';
-    const underwrite = document.querySelector('#nav2 a.mainb[href*="plan2"]');
-    const underwriteHref = underwrite ? underwrite.href : 'plan2/';
     bar.dataset.focus = '1';
-    bar.innerHTML = '<a class="mainb lc-acq" href="engine/" style="text-decoration:none">Acquisitions</a>' + PRIMARY.map(function (pair) {
-      return '<button class="mainb" type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>';
-    }).join('') +
-      '<div class="lc-more"><button class="mainb" type="button" id="lc_more_btn" aria-expanded="false">Analyst tools</button>' +
-      '<div class="lc-more-menu" hidden>' +
-      MORE.map(function (row) {
-        return '<button type="button" data-v="' + row[0] + '"><b>' + row[1] + '</b><span>' + row[2] + '</span></button>';
-      }).join('') +
-      '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a>' +
-      '<a href="guide/"><b>User guide</b><span>How to use every screen, the numbers and the data</span></a></div></div>' +
-      '<a class="mainb lc-guide" href="guide/" style="text-decoration:none;margin-left:auto;font-weight:500;font-size:14px">Guide</a>';
-    bar.addEventListener('click', function (e) {
+    bar.innerHTML = '<a class="mainb" href="engine/#start" style="text-decoration:none">Home</a>'
+      + '<a class="mainb" href="engine/#buy" style="text-decoration:none">Buy</a>'
+      + '<button class="mainb" type="button" data-v="distress">Leads</button>'
+      + '<button class="mainb" type="button" data-v="deal">Model</button>'
+      + '<button class="mainb" type="button" data-v="board" data-group="market">Market</button>'
+      + '<a class="mainb lc-guide" href="guide/" style="text-decoration:none;margin-left:auto;font-weight:500;font-size:14px">Guide</a>';
+    const sub = document.createElement('div');
+    sub.id = 'lc_sub';
+    sub.hidden = true;
+    sub.innerHTML = MARKET.map(function (pair) { return '<button type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>'; }).join('')
+      + '<div class="lc-more"><button type="button" id="lc_more_btn" aria-expanded="false">More ▾</button><div class="lc-more-menu" hidden>'
+      + MARKET_MORE.map(function (row) { return '<button type="button" data-v="' + row[0] + '"><b>' + row[1] + '</b><span>' + row[2] + '</span></button>'; }).join('')
+      + '<a href="engine/#checks"><b>Model checks</b><span>How accurate the valuations and bids have been</span></a>'
+      + '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a></div></div>';
+    bar.parentNode.insertBefore(sub, bar.nextSibling);
+    const go = function (e) {
       const btn = e.target.closest('[data-v]');
-      if (!btn || !bar.contains(btn)) return;
+      if (!btn) return;
       e.preventDefault();
       closeMore();
       window.lcUserNav = true;
       const next = btn.getAttribute('data-v');
       if (next !== 'auctions' && location.hash === '#auctions') history.replaceState(null, '', location.pathname + location.search);
       if (typeof viewMode === 'function') viewMode(next);
-    });
+    };
+    bar.addEventListener('click', go);
+    sub.addEventListener('click', function (e) { if (e.target.closest('#lc_more_btn')) return; go(e); });
     const more = document.getElementById('lc_more_btn');
     more.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -107,8 +121,16 @@
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.lc-more')) closeMore();
     });
-    const sub = document.getElementById('subnav');
-    if (sub) sub.hidden = true;
+    const old = document.getElementById('subnav');
+    if (old) old.hidden = true;
+    if (!document.getElementById('lc_nav_css')) {
+      const st = document.createElement('style');
+      st.id = 'lc_nav_css';
+      st.textContent = '#lc_sub{display:flex;gap:4px;align-items:center;padding:6px 24px;background:#fff;border-bottom:1px solid var(--line,#e3e7ec)}#lc_sub[hidden]{display:none}'
+        + '#lc_sub>button,#lc_sub .lc-more>button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;font:500 13px inherit;color:var(--mut,#5b6472)}'
+        + '#lc_sub>button.on,#lc_sub .lc-more>button.on{background:#e8eefb;color:var(--ink,#1a1f2b)}#lc_sub .lc-more{position:relative}';
+      document.head.appendChild(st);
+    }
   }
 
   function closeMore() {
@@ -119,12 +141,17 @@
   }
 
   function markNav(mode) {
+    const inMarket = MARKET_GROUP.indexOf(mode) >= 0;
     document.querySelectorAll('.mainnav .mainb[data-v]').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-v') === mode);
+      b.classList.toggle('on', b.getAttribute('data-group') === 'market' ? inMarket : b.getAttribute('data-v') === mode);
     });
-    const moreOn = MORE.some(function (pair) { return pair[0] === mode; });
-    const moreBtn = document.getElementById('lc_more_btn');
-    if (moreBtn) moreBtn.classList.toggle('on', moreOn);
+    const sub = document.getElementById('lc_sub');
+    if (sub) {
+      sub.hidden = !inMarket;
+      sub.querySelectorAll(':scope > button[data-v]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === mode); });
+      const moreBtn = document.getElementById('lc_more_btn');
+      if (moreBtn) moreBtn.classList.toggle('on', MARKET_MORE.some(function (r) { return r[0] === mode; }));
+    }
   }
 
   function screenHost() {
