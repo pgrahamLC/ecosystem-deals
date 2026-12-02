@@ -189,7 +189,7 @@
       if (agentReady()) { pane.querySelector('#askd-go').disabled = false; return wider_(text, true); }
       let result = null;
       if (window.AskDealsEngine) {
-        const wants = /buy|pass|max|bid|offer|contract|framework|tender|forecast|upcoming|receiv|administ|liquidat|insolven|distress|forced|s ?106|section 106|affordable|signs?|signals?|band|mean|define|what is|what's|evidence|scenario|option|deal/i.test(text);
+        const wants = /buy|pass|max|bid|offer|contract|framework|tender|forecast|upcoming|receiv|administ|liquidat|insolven|distress|forced|sell|s ?106|section 106|affordable|signs?|signals?|band|mean|define|what is|what's|evidence|scenario|option|deal|hurdle|gate/i.test(text);
         if (wants) { draw('Running the underwriting engine...'); const e = engineCtx(await ctx.engine); result = window.AskDealsEngine.answer(text, e || {}); }
       }
       if (!result) result = window.AskDealsModel.answer(text, ctx);

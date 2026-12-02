@@ -66,3 +66,23 @@ test('definitions, evidence and scenarios', () => {
   assert.match(A.answer('Does this deal pass?', e).text, /No deal is open/);
   delete globalThis.lcGates;
 });
+
+test('a hurdle asked by number gets that hurdle, its bar and what fixes it', () => {
+  const site = {uw: {ok: true, run: {gates: {gates: [{n: 13, thresholdText: '1.25x contract income over the rent'}]}}}};
+  globalThis.lcGates = {plain: {13: ['Tenant income versus rent', 'Official name: Operator rent cover.']}, need: {13: 'The tenant contract income.'}};
+  const r = A.answer('What does hurdle 13 need?', {R: {sites: [site]}});
+  assert.deepEqual(r.trace, ['one_hurdle']);
+  assert.match(r.text, /Hurdle 13 · Tenant income versus rent/);
+  assert.match(r.text, /To pass: 1\.25x/);
+  assert.match(r.text, /Evidence that closes it: The tenant contract income/);
+  const numbers = A.answer('explain gate 2', {R: {sites: [site]}});
+  assert.match(numbers.text, /tested on the numbers/);
+  assert.notDeepEqual(A.answer('hurdle 15', {R: {sites: []}}) && A.answer('hurdle 15', {R: {sites: []}}).trace, ['one_hurdle']);
+  delete globalThis.lcGates;
+});
+
+test('"who has to sell" goes to the insolvency answer', () => {
+  const r = A.answer('Who has to sell in Manchester?', {R: {}, owners: []});
+  assert.deepEqual(r.trace, ['distressed_owners']);
+  assert.deepEqual(A.answer('which owners need to sell', {R: {}, owners: []}).trace, ['distressed_owners']);
+});

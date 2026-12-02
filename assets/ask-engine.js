@@ -35,6 +35,11 @@
   function homes(s) { const m = s.uw && s.uw.mix; return m && m.units > 1 ? m.units + ' homes' : (m && m.beds && m.beds !== 'shared' ? m.beds + '-bed ' : '') + (s.site.form === 'unknown' ? 'home' : s.site.form); }
 
   // ---------- what to buy ----------
+  // pack() with the check-first line placed after the first paragraph.
+  function packCheck(line, text, cites, actions, trace) {
+    if (line) { const at = text.indexOf('\n'); text = at < 0 ? text + line : text.slice(0, at) + line + text.slice(at); }
+    return pack(text, cites, actions, trace);
+  }
   function answerBuy(q, e, trace) {
     trace.push('buy_list');
     const area = areaFrom(q);
@@ -42,13 +47,17 @@
     const pass = all.filter(function (s) { return passes(s.uw) && !suspect(s.uw); })
       .sort(function (a, b) { return (b.uw.headroom || 0) - (a.uw.headroom || 0); });
     const lower = all.filter(function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; });
+    // Clears the numbers, but the price needs checking first (guide far below the area median, or no sold prices to compare).
+    const check = all.filter(function (s) { return passes(s.uw) && suspect(s.uw); }).sort(function (a, b) { return (b.uw.netYield || 0) - (a.uw.netYield || 0); });
+    const checkLine = !check.length ? '' : '\n' + check.length + (pass.length ? ' more' : '') + ' clear the numbers but need the price checked before bidding (the guide is far below the area median, or there are no sold prices to compare, as in Scotland). Strongest: '
+      + check.slice(0, 3).map(function (s) { return s.site.address.split(',').slice(0, 2).join(',') + ' (guide ' + k(s.uw.price) + ', max ' + k(s.uw.ceiling) + ', ' + (s.uw.priceFlag ? 'check tenure' : 'no sold-price check') + ')'; }).join('; ') + '. Read the legal pack first.';
     if (!pass.length) {
-      return pack('No property ' + (area ? 'in ' + area + ' ' : '') + 'passes the hurdles at its guide price today (' + all.length + ' underwritten).' + (lower.length ? ' ' + lower.length + ' would pass at a lower bid: ' + lower.slice(0, 3).map(function (s) { return s.site.address + ' (guide ' + k(s.uw.price) + ', max ' + k(s.uw.ceiling) + ')'; }).join('; ') + '.' : ''), [], [ACQ], trace);
+      return packCheck(checkLine, 'No property ' + (area ? 'in ' + area + ' ' : '') + 'passes the hurdles at its guide price today (' + all.length + ' underwritten).' + (lower.length ? ' ' + lower.length + ' would pass at a lower bid: ' + lower.slice(0, 3).map(function (s) { return s.site.address + ' (guide ' + k(s.uw.price) + ', max ' + k(s.uw.ceiling) + ')'; }).join('; ') + '.' : ''), [], [ACQ], trace);
     }
     const lines = pass.slice(0, 6).map(function (s, i) {
       return (i + 1) + '. ' + s.site.address + ', ' + (s.site.town || s.site.city) + ' (' + homes(s) + '): guide ' + k(s.uw.price) + ', max bid ' + k(s.uw.ceiling) + ', yield on cost ' + pct(s.uw.netYield) + '. For: ' + contractOf(s) + '.';
     });
-    return pack(pass.length + ' propert' + (pass.length === 1 ? 'y passes' : 'ies pass') + ' the hurdles at guide' + (area ? ' in ' + area : '') + ', out of ' + all.length + ' underwritten.\n' + lines.join('\n')
+    return packCheck(checkLine, pass.length + ' propert' + (pass.length === 1 ? 'y passes' : 'ies pass') + ' the hurdles at guide' + (area ? ' in ' + area : '') + ', out of ' + all.length + ' underwritten.\n' + lines.join('\n')
       + (lower.length ? '\n' + lower.length + ' more pass at a lower bid.' : '') + '\nMax bid is the highest price at which no hurdle fails. Rent assumed at 80% of the housing allowance. Not a valuation.',
       pass.slice(0, 6).map(function (s) { return {label: String(s.site.address).slice(0, 40), href: s.site.url || ''}; }).filter(function (c) { return c.href; }), [ACQ], trace);
   }
@@ -242,12 +251,32 @@
       + '\nNeeds evidence is not a pass. A hurdle marked Fail needs a lower price or more rent, not paperwork.', [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
   }
 
+  // One hurdle by number: what it tests, the bar it has to clear, and what fixes it.
+  function answerHurdle(n, e, trace) {
+    trace.push('one_hurdle');
+    const G = gatesApi(), plain = (G && G.plain) || {}, need = (G && G.need) || {};
+    const name = plain[n] || ['Hurdle ' + n, ''];
+    // The bar is the same for every deal, so read it from any underwritten property; the open deal adds its own figure.
+    const any = e && e.R && e.R.sites ? e.R.sites.find(function (s) { return s.uw && s.uw.ok && s.uw.run; }) : null;
+    const row = any ? any.uw.run.gates.gates.find(function (g) { return g.n === n; }) : null;
+    const r = G && G.current && G.loaded && G.loaded() ? G.current() : null;
+    const mine = r && r.gates ? r.gates.find(function (g) { return g.n === n; }) : null;
+    const status = function (g) { return g.status === 'pass' ? 'passes' : g.status === 'fail' ? 'fails' : 'needs evidence'; };
+    return pack('Hurdle ' + n + ' · ' + name[0] + '\n' + name[1]
+      + (row && row.thresholdText ? '\nTo pass: ' + row.thresholdText : '')
+      + (need[n] ? '\nEvidence that closes it: ' + need[n] : '\nThis one is tested on the numbers. If it fails, a lower price or more rent fixes it, not paperwork.')
+      + (mine ? '\nOpen deal (' + G.loaded().title + '): ' + status(mine) + (mine.valueText && !/needs evidence/i.test(mine.valueText) ? ', at ' + mine.valueText : '') + '.' : ''),
+    [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
+  }
+
   function answer(question, e) {
     const q = String(question || '').trim();
     const low = q.toLowerCase();
     if (!q || !e) return null;
     const trace = [];
     if (/\bs ?106\b|section 106|affordable housing/.test(low)) return answerS106(q, e, trace);
+    const hn = low.match(/\b(?:hurdle|gate)\s*(?:no\.?\s*|number\s*|#\s*)?(\d{1,2})\b/);
+    if (hn && +hn[1] >= 1 && +hn[1] <= 14) return answerHurdle(+hn[1], e, trace);
     if (/what (evidence|paper|documents?)|evidence (do|does|is) (we|needed|need)|needs? evidence (hurdles?|items?)|close the (open|amber)/.test(low)) return answerEvidence(q, trace);
     if (/(what|explain|why).{0,30}(scenarios?|options|buttons)|7 options|seven options/.test(low)) { const sc = answerScenarios(q, trace); if (sc) return sc; }
     if (/(this|the open|the loaded|current|our) deal|deal model (say|result)|does (it|the deal) (pass|clear)/.test(low)) return answerLoaded(q, trace);
@@ -256,7 +285,7 @@
     if (!e.R) return null;
     if (/\b(max(imum)? bid|max offer|most (we|should we|can we) (pay|bid|offer)|how much (to|should we|can we) (bid|pay|offer))\b/.test(low) || (/\b(does|will)\b.*\bpass\b/.test(low) && findSite(q, e))) return answerProperty(q, e, trace);
     if (/what (should|do|can|could) we buy|buy list|\b(which|what) (properties|homes|lots|deals|sites)\b.*\b(pass|clear|work|buy)|\bpass(es)? (the|our)? ?hurdles\b|best deals?|top (deals|properties)|anything (to buy|pass)/.test(low)) return answerBuy(q, e, trace);
-    if (/\b(receiver|receivership|administration|administrator|liquidat|insolven|winding.up|distress(ed)?|forced sale|who (has|needs) to sell|band a)\b/.test(low)) return answerDistress(q, e, trace);
+    if (/\b(receiver|receivership|administration|administrator|liquidat|insolven|winding.up|distress(ed)?|forced sale|(has|have|needs?|must) to sell|motivated sellers?|band a)\b/.test(low)) return answerDistress(q, e, trace);
     if (/\b(upcoming|forecast|next|coming up|opening|open soon|opens|closing|deadlines?|future|pipeline of)\b/.test(low) && /\b(contracts?|frameworks?|tenders?|opportunit)/.test(low)) return answerForecast(q, e, trace);
     if (/\b(contracts?|frameworks?|tenders?|dps)\b/.test(low)) return answerContracts(q, e, trace);
     return null;
