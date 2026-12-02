@@ -7,7 +7,8 @@
  "points": [
   "Strongest lead: Flat 87, Southmoor, Manchester, guide £37,000, max bid £184,500, passes in 100% of simulations (check: guide far below the district median).",
   "3 contracts close within 45 days, first: Bristol Respite Rooms (Closes 2026-12-16).",
-  "6 contracts expected to open in the next 6 months."
+  "6 contracts expected to open in the next 6 months.",
+  "Auction coverage: 3 houses could not be read (SDL, Bradleys, Moore Allen Innocent)."
  ],
  "action": "Read the legal pack for Flat 87, Southmoor and confirm the rent with the contract holder before bidding.",
  "facts": {
@@ -106,7 +107,7 @@
      "passes_in_pct": 5
     }
    ],
-   "new_on_shortlist_since_last_week": "first briefing"
+   "new_on_shortlist_since_last_week": []
   },
   "contracts": {
    "closing_within_45_days": [
@@ -186,6 +187,24 @@
     "listed": 0,
     "newEvents": 0
    }
+  },
+  "auction_coverage": {
+   "houses_read": 25,
+   "blocked_or_failed": [
+    "SDL",
+    "Bradleys",
+    "Moore Allen Innocent"
+   ],
+   "no_lots_in_our_areas": [
+    "Braveheart Auctions (Edinburgh and Glasgow)",
+    "Savills auctions",
+    "Clive Emson",
+    "Network Auctions",
+    "iamsold",
+    "EIG",
+    "Maggs And Allen",
+    "Scotland Property Auction"
+   ]
   }
  },
  "seen": {

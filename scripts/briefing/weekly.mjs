@@ -64,6 +64,11 @@ export function facts(opts) {
   const contract = (r) => ({name: r.contract.req.name, buyer: r.contract.req.buyer, when: r.label, closes: r.contract.stage.deadline || null, days_left: r.contract.daysLeft});
   const closing = by('now').filter((r) => r.contract.daysLeft != null && r.contract.daysLeft >= 0 && r.contract.daysLeft <= 45).sort((a, b) => a.contract.daysLeft - b.contract.daysLeft);
   const ins = read('data/distress/insolvency.json', {});
+  // Auction coverage: houses that failed or returned nothing in our areas on the last collection.
+  const cov = read('data/auctions/coverage.json', {sources: []});
+  // Placeholders for businesses that closed or could not be identified are not coverage gaps.
+  const quiet = (cov.sources || []).filter((x) => !/ceased|no distinct|not verified|unresolved/i.test(String(x.reason || '') + ' ' + String(x.name || '')))
+    .filter((x) => x.status === 'failed' || (x.status === 'live' && !x.lot_count));
   return {
     today,
     data_dates: {auction_lots: String(lots.updated_at || '').slice(0, 10), sold_prices: prices.window ? prices.window.to : prices.updated, tenders: (read('data/tenders/bip.json', {}) || {}).fetched || null,
@@ -73,6 +78,8 @@ export function facts(opts) {
       new_on_shortlist_since_last_week: opts.previous ? newOnes.slice(0, 5).map((s) => row(s, false)) : 'first briefing'},
     contracts: {closing_within_45_days: closing.slice(0, 6).map(contract), opening_next_6_months: by('soon').slice(0, 6).map(contract), new_tenders_not_on_file: E.bipNew ? E.bipNew(R, read('data/tenders/bip.json', null)).length : 0},
     distress: {new_insolvency_events: (ins.newEvents || []).slice(0, 6), companies_in_insolvency: ins.totals || null},
+    auction_coverage: {houses_read: (cov.sources || []).filter((x) => x.status === 'live').length, blocked_or_failed: quiet.filter((x) => x.status === 'failed').map((x) => x.name),
+      no_lots_in_our_areas: quiet.filter((x) => x.status === 'live').map((x) => x.name)},
     seen: {shortlist: shortlist.map((s) => s.site.id)}
   };
 }
@@ -88,6 +95,8 @@ export function plain(f) {
   if (Array.isArray(b.new_on_shortlist_since_last_week) && b.new_on_shortlist_since_last_week.length) points.push(b.new_on_shortlist_since_last_week.length + ' new on the shortlist since last week.');
   if (c.closing_within_45_days.length) points.push(c.closing_within_45_days.length + ' contract' + (c.closing_within_45_days.length === 1 ? '' : 's') + ' close within 45 days, first: ' + c.closing_within_45_days[0].name + ' (' + c.closing_within_45_days[0].when + ').');
   if (c.opening_next_6_months.length) points.push(c.opening_next_6_months.length + ' contracts expected to open in the next 6 months.');
+  const ac = f.auction_coverage || {};
+  if (ac.blocked_or_failed && ac.blocked_or_failed.length) points.push('Auction coverage: ' + ac.blocked_or_failed.length + ' houses could not be read (' + ac.blocked_or_failed.slice(0, 4).join(', ') + ').');
   if (f.distress.new_insolvency_events.length) points.push(f.distress.new_insolvency_events.length + ' new insolvency filings among property owners we track.');
   const action = best ? 'Read the legal pack for ' + best.address + ' and confirm the rent with the contract holder before bidding.' : (c.closing_within_45_days[0] ? 'Decide whether to bid for ' + c.closing_within_45_days[0].name + ' before it closes.' : 'No action stands out this week.');
   return {headline: head, points, action};

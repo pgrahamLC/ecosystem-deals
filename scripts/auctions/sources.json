@@ -620,8 +620,9 @@
       "max_pages": 3,
       "max_details": 8,
       "entries": [
-        "https://www.maggsandallen.co.uk/auctions/bristol-auctioneers.html"
-      ]
+        "https://www.maggsandallen.co.uk/search-auction/?auction=1&orderby=lot_no&n=0&showsold=on&showstc=on"
+      ],
+      "note_2026_12_02": "The old entry page lists no lots; the catalogue is the search-auction page (24 Bristol lots on 2 Dec 2026)."
     },
     {
       "id": "bristol_property_auctions_identity_unresolved",
