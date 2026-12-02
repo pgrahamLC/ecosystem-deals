@@ -53,7 +53,7 @@
       if (st.bucket === 'other') return;
       const m = MM.score(req, site);
       if (!m) return;
-      contracts.push({name: req.name, buyer: req.buyer, stage: st.label, order: st.order, deadline: st.deadline,
+      contracts.push({name: req.name, buyer: req.buyer, stage: st.label, key: st.key, order: st.order, deadline: st.deadline,
         holders: (req.holders || []).length, townLevel: !!m.townLevel, points: m.points});
     });
     contracts.sort(function (a, b) { return a.order - b.order || (b.townLevel ? 1 : 0) - (a.townLevel ? 1 : 0) || b.points - a.points; });
@@ -71,6 +71,25 @@
       units: units, rent: u.rent || null, rentWhy: u.incomeWhy || '', mixWhy: (u.mix && u.mix.why) || '', formWhy: site.formWhy
     };
   }
+
+  // Contracts only (no underwriting): cheap enough for every row in the Leads list.
+  function contractsFor(lead, P) {
+    const E = root.EngineModel, MM = root.MatchModel;
+    const site = supplyOf(lead);
+    if (site.form === 'land' || site.form === 'commercial') return [];
+    const out = [];
+    P.reqs.forEach(function (req, i) {
+      const st = E.stageOf(P.items[i] || {});
+      if (st.bucket === 'other') return;
+      const m = MM.score(req, site);
+      if (m) out.push({name: req.name, key: st.key, stage: st.label, order: st.order, townLevel: !!m.townLevel, points: m.points, holders: (req.holders || []).length});
+    });
+    // Contracts we can get into now come first; within that, the best fit (town, type, rent), then partners on it.
+    const now = function (x) { return x.key === 'tender' || x.key === 'open' ? 0 : x.key === 'forthcoming' ? 1 : 2; };
+    return out.sort(function (a, b) { return now(a) - now(b) || b.points - a.points || (b.townLevel ? 1 : 0) - (a.townLevel ? 1 : 0) || b.holders - a.holders; });
+  }
+  const CHIP = {tender: ['lf-open', 'Bid now'], open: ['lf-open', 'Join now'], forthcoming: ['lf-soon', 'Opening soon'], live: ['lf-live', 'Live: via a partner']};
+  function shortName(n) { return String(n || '').replace(/\s*\([^)]*\)/g, '').replace(/\s+-\s+.*$/, '').slice(0, 46); }
 
   // ---------- browser ----------
   let ready = null;
@@ -129,6 +148,30 @@
       + '<div style="margin-top:6px"><a href="engine/#contracts" target="_blank" rel="noopener">Open contracts in Acquisitions</a></div></div>';
   }
 
+  // Leads list: one colour-coded chip per row for the best contract, plus how many more fit.
+  function chipRows(host, siteAt) {
+    if (!host) return;
+    engine().then(function (P) {
+      host.querySelectorAll('.dm-row[data-i]').forEach(function (row) {
+        if (row.querySelector('.lf-chips')) return;
+        const s = siteAt(+row.dataset.i);
+        if (!s || s.kind === 'epc') return;
+        const box = document.createElement('div');
+        box.className = 'lf-chips';
+        if (s.s106) { box.innerHTML = '<span class="foot">S106: not matched to contracts</span>'; row.appendChild(box); return; }
+        const key = 'c|' + (s.pc || '') + '|' + (s.addr || '') + '|' + (s.n || 1);
+        const memo = root.LCLeadFit._memo = root.LCLeadFit._memo || {};
+        const list = memo[key] || (memo[key] = contractsFor({addr: s.addr, pc: s.pc, city: s.city, n: s.n, commercial: s.auction && s.auction.type === 'Commercial'}, P));
+        if (!list.length) { box.innerHTML = '<span class="lf-chip lf-none">No live contract here</span>'; row.appendChild(box); return; }
+        const c = list[0], tone = CHIP[c.key] || ['lf-live', c.stage];
+        const now = list.filter(function (x) { return x.key === 'tender' || x.key === 'open'; }).length;
+        box.innerHTML = '<span class="foot">Could serve:</span> <span class="lf-chip ' + tone[0] + '" title="' + esc(c.name + ' · ' + c.stage) + '">' + esc(tone[1]) + ' · ' + esc(shortName(c.name)) + '</span>'
+          + (list.length > 1 ? ' <span class="foot">+' + (list.length - 1) + ' more' + (now > 1 || (now === 1 && !(c.key === 'tender' || c.key === 'open')) ? ' (' + now + ' open now)' : '') + '</span>' : '');
+        row.appendChild(box);
+      });
+    }).catch(function () { /* the list still works without chips */ });
+  }
+
   function fill(el, lead, done) {
     if (!el || !lead) return;
     if (lead.kind === 'epc') { el.innerHTML = ''; return; }
@@ -146,9 +189,11 @@
     const css = document.createElement('style');
     css.id = 'lf-css';
     css.textContent = '.lf-box{margin-top:10px;padding:10px 12px;border:1px solid #dde4ea;border-radius:8px;background:#f7f9fb}.lf-list{margin:4px 0 0;padding-left:18px}.lf-list li{margin:2px 0}'
+      + '.lf-chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.lf-chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:10px;padding:1px 8px;line-height:1.5;border:1px solid transparent}'
+      + '.lf-open{background:#e3f1ea;color:#1f6b4f;border-color:#bfe0cf}.lf-soon{background:#fdf2dc;color:#7a4b00;border-color:#f0d9a8}.lf-live{background:#eef1f4;color:#33414e;border-color:#d8dee5}.lf-none{background:#fff;color:#8a97a3;border-color:#e3e7ee}'
       + '.lf-offer{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}.lf-offer>div{display:flex;flex-direction:column}.lf-offer b{font-size:16px}';
     document.head.appendChild(css);
   }
 
-  root.LCLeadFit = {supplyOf: supplyOf, prepare: prepare, compute: compute, fill: fill, html: html, loadScripts: loadScripts};
+  root.LCLeadFit = {supplyOf: supplyOf, prepare: prepare, compute: compute, contractsFor: contractsFor, chipRows: chipRows, fill: fill, html: html, loadScripts: loadScripts};
 })(typeof globalThis !== 'undefined' ? globalThis : this);

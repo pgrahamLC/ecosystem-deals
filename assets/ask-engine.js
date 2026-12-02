@@ -178,12 +178,80 @@
       live.slice(0, 5).map(function (l) { return {label: String(l.address || l.title).slice(0, 40), href: l.source_url || ''}; }).filter(function (c) { return c.href; }), [], trace);
   }
 
+  // ---------- definitions ----------
+  const TERMS = [
+    [/median (auction )?guide/, 'Median guide price', 'The middle published auction guide price among current lots in the area: half of the guides are below it, half above. Only lots that publish a single guide are counted. A guide is the auctioneer\'s indication to attract bidders, not a sale price or a valuation; lots often sell above guide.'],
+    [/yield on cost/, 'Yield on cost', 'Net operating income (rent less running costs) divided by the all-in cost: price, purchase tax, fees and works. Our hurdle compares it with the cost of money.'],
+    [/max(imum)? bid|max offer|price that (works|passes)/, 'Max bid', 'The highest price at which no hurdle fails on the numbers. Pay more than this and at least one hurdle fails.'],
+    [/\bnoi\b|net operating income/, 'NOI', 'Net operating income: gross rent less running costs (voids, repairs, insurance, compliance, management, fees), before interest.'],
+    [/\blha\b|local housing allowance|allowance/, 'Local Housing Allowance', 'The housing benefit cap for an area and home size. Contracts rarely publish what owners are paid, so we assume rent to us at 80% of it.'],
+    [/interest cover|\bdscr\b|\bicr\b/, 'Interest cover', 'Net operating income divided by the year\'s interest. Below 1.0x the rent does not pay the interest.'],
+    [/\birr\b|levered|unlevered|return before|return after/, 'IRR', 'The yearly return over the hold. Unlevered (before the loan) ignores debt; levered (after the loan) is the return on our equity after interest.'],
+    [/equity multiple|\bmultiple\b/, 'Equity multiple', 'Cash back divided by cash in. 1.0x is your money back, 1.5x is 50% profit.'],
+    [/needs evidence|amber/, 'Needs evidence', 'A hurdle that cannot pass on the numbers alone: it needs a document or an IC decision (a signed lease, a fee bridge, the approved cheque). It is not a pass. Ask "what evidence do we need" for the list.'],
+    [/rent gap/, 'Rent gap', 'Open market rent minus the Local Housing Allowance, per month. A wide gap means private rents sit well above what benefit-backed tenants can pay.'],
+    [/band a|band b|band c|bands/, 'Lead bands', 'A: the owning company is in an insolvency process (fact). B: an auction lot sold by a receiver, administrator or lender (fact). C: warning signs on the owner\'s Companies House record (estimate). D: ordinary sale.'],
+    [/scenario|options|7 options|seven options/, 'Scenarios', 'The same deal run under different assumptions: price (asking or our price), rent (today\'s or repositioned), costs (Mack budget or IC paper) and exit (keep the income or sell vacant). Each button reruns the 14 hurdles.']
+  ];
+  function answerDefine(q, trace) {
+    const low = q.toLowerCase();
+    const hit = TERMS.find(function (t) { return t[0].test(low); });
+    if (!hit) return null;
+    trace.push('define');
+    return pack(hit[1] + ': ' + hit[2], [], [], trace);
+  }
+
+  // ---------- the deal open in the Deal model ----------
+  function gatesApi() { return root.lcGates || null; }
+  function answerLoaded(q, trace) {
+    trace.push('loaded_deal');
+    const G = gatesApi();
+    const d = G && G.loaded ? G.loaded() : null;
+    if (!d) return pack('No deal is open in the Deal model. Open Deal model, then pick an example or use Load a deal.', [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
+    const r = G.current ? G.current() : null, f = (G.figures && G.figures()) || {};
+    const sc = d.scenarios.find(function (x) { return x.id === d.scenario; });
+    const cleared = r && r.gates ? r.gates.filter(function (g) { return g.status === 'pass'; }).length : null;
+    const failed = r && r.gates ? r.gates.filter(function (g) { return g.status === 'fail'; }).map(function (g) { return g.n; }) : [];
+    const open = r && r.gates ? r.gates.filter(function (g) { return g.status === 'amber'; }).map(function (g) { return g.n; }) : [];
+    return pack((d.title || 'The open deal') + (sc ? ', scenario ' + sc.name : '') + '.\n'
+      + 'Verdict: ' + (r && r.verdict ? r.verdict : 'not ready') + (cleared != null ? ', ' + cleared + ' of 14 hurdles cleared' : '') + '.\n'
+      + 'Price £' + Math.round(+d.price || 0).toLocaleString('en-GB') + ', rent £' + Math.round(+d.rent || 0).toLocaleString('en-GB') + ' a year. Yield on cost ' + pct(f.yoc) + ', return before the loan ' + pct(f.unlevered) + ', after the loan ' + pct(f.levered) + ', multiple ' + (f.multiple == null ? '—' : (+f.multiple).toFixed(2) + 'x') + ', interest cover ' + (f.dscr == null ? '—' : (+f.dscr).toFixed(2) + 'x') + '.\n'
+      + (failed.length ? 'Fails on the numbers: hurdle ' + failed.join(', ') + '.\n' : '') + (open.length ? 'Needs evidence: hurdle ' + open.join(', ') + ' (ask "what evidence do we need").\n' : '')
+      + (sc && sc.result && sc.result.maxPriceNumbersPass ? 'Highest price at which the numbers pass: ' + k(sc.result.maxPriceNumbersPass) + '.' : ''), [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
+  }
+  function answerScenarios(q, trace) {
+    trace.push('scenarios');
+    const G = gatesApi();
+    const d = G && G.loaded ? G.loaded() : null;
+    if (!d || !d.scenarios.length) return null;
+    return pack('The ' + d.scenarios.length + ' buttons are the same deal under different assumptions. Each reruns the 14 hurdles:\n' + d.scenarios.map(function (x) {
+      const r = x.result;
+      return '• ' + x.name + ': ' + x.why + (r ? ' Result: ' + r.verdict + ', yield on cost ' + (r.yieldOnCostPct == null ? '—' : r.yieldOnCostPct + '%') + (r.maxPriceNumbersPass ? ', passes below ' + k(r.maxPriceNumbersPass) : '') + '.' : '');
+    }).join('\n'), [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
+  }
+  function answerEvidence(q, trace) {
+    trace.push('evidence_needed');
+    const G = gatesApi();
+    const need = (G && G.need) || {};
+    const plain = (G && G.plain) || {};
+    const r = G && G.current && G.loaded && G.loaded() ? G.current() : null;
+    const open = r && r.gates ? r.gates.filter(function (g) { return g.status === 'amber'; }) : null;
+    const list = open && open.length ? open.map(function (g) { return g.n; }) : Object.keys(need).map(Number);
+    return pack((open && open.length ? 'For the open deal, ' + open.length + ' hurdles need evidence:' : 'What each "Needs evidence" hurdle needs:') + '\n'
+      + list.map(function (n) { return '• ' + n + ' · ' + ((plain[n] || [])[0] || 'Hurdle ' + n) + ': ' + (need[n] || 'Evidence on file.'); }).join('\n')
+      + '\nNeeds evidence is not a pass. A hurdle marked Fail needs a lower price or more rent, not paperwork.', [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
+  }
+
   function answer(question, e) {
     const q = String(question || '').trim();
     const low = q.toLowerCase();
     if (!q || !e) return null;
     const trace = [];
     if (/\bs ?106\b|section 106|affordable housing/.test(low)) return answerS106(q, e, trace);
+    if (/what (evidence|paper|documents?)|evidence (do|does|is) (we|needed|need)|needs? evidence (hurdles?|items?)|close the (open|amber)/.test(low)) return answerEvidence(q, trace);
+    if (/(what|explain|why).{0,30}(scenarios?|options|buttons)|7 options|seven options/.test(low)) { const sc = answerScenarios(q, trace); if (sc) return sc; }
+    if (/(this|the open|the loaded|current|our) deal|deal model (say|result)|does (it|the deal) (pass|clear)/.test(low)) return answerLoaded(q, trace);
+    if ((/meaning|\bmean\b|define|stand for/.test(low) || (/what (does|do|is|are)|what's|explain/.test(low) && !/\bfor\b/.test(low)))) { const d = answerDefine(q, trace); if (d) return d; }
     if (/(signs?|signals?|indicators?|warning|how (do|can) (we|you) (know|tell|identify|spot)|what (makes|counts as|is)).{0,40}distress|\bbands?\b.{0,20}\b(mean|meaning)|what (do|does) (a|b|c)\b.{0,12}mean/.test(low)) return answerSigns(q, e, trace);
     if (!e.R) return null;
     if (/\b(max(imum)? bid|max offer|most (we|should we|can we) (pay|bid|offer)|how much (to|should we|can we) (bid|pay|offer))\b/.test(low) || (/\b(does|will)\b.*\bpass\b/.test(low) && findSite(q, e))) return answerProperty(q, e, trace);

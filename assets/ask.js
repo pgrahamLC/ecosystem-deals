@@ -13,7 +13,10 @@
     'What are the signs of distress?',
     'Rent gap for 3 bed in Bristol',
     'How many current lots in Manchester?',
-    'Is anything S106?'
+    'Is anything S106?',
+    'What does median guide mean?',
+    'What evidence do we need for the hurdles?',
+    'Does this deal pass?'
   ];
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (error) { history = []; }
@@ -164,7 +167,7 @@
       await ensure();
       let result = null;
       if (window.AskDealsEngine) {
-        const wants = /buy|pass|max|bid|offer|contract|framework|tender|forecast|upcoming|receiv|administ|liquidat|insolven|distress|forced|s ?106|section 106|affordable|signs?|signals?|band/i.test(text);
+        const wants = /buy|pass|max|bid|offer|contract|framework|tender|forecast|upcoming|receiv|administ|liquidat|insolven|distress|forced|s ?106|section 106|affordable|signs?|signals?|band|mean|define|what is|what's|evidence|scenario|option|deal/i.test(text);
         if (wants) { draw('Running the underwriting engine...'); const e = engineCtx(await ctx.engine); result = window.AskDealsEngine.answer(text, e || {}); }
       }
       if (!result) result = window.AskDealsModel.answer(text, ctx);

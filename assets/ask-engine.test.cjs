@@ -57,3 +57,12 @@ test('signs of distress and S106 answer without the engine', () => {
 test('other questions fall through to the file answers', () => {
   assert.equal(A.answer('How many current lots in Manchester?', e), null);
 });
+
+test('definitions, evidence and scenarios', () => {
+  assert.match(A.answer('What does median guide mean?', e).text, /middle published auction guide/);
+  assert.deepEqual(A.answer('What is yield on cost?', e).trace, ['define']);
+  globalThis.lcGates = {need: {14: 'A signed lease.'}, plain: {14: ['Years left on the lease']}, loaded: () => null};
+  assert.match(A.answer('What evidence do we need for the hurdles?', e).text, /14 · Years left on the lease: A signed lease/);
+  assert.match(A.answer('Does this deal pass?', e).text, /No deal is open/);
+  delete globalThis.lcGates;
+});

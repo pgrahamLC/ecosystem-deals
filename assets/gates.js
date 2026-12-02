@@ -296,6 +296,18 @@
     13: ['Tenant income versus rent', 'Official name: Operator rent cover. The tenant contract income compared with the rent.'],
     14: ['Years left on the lease', 'Official name: Unexpired term at exit. How long the lease still has when you sell.']
   };
+  // What each open (Needs evidence) hurdle needs before it can pass.
+  const NEED = {
+    1: 'An IC note that splits the income return from the sale gain, with a flat exit yield and no house-price growth. Then tick it below.',
+    4: 'IC to ratify the equity-multiple scale (due December 2026). The levered IRR and post-tax return must also pass on the numbers.',
+    5: 'A fee bridge showing every cost, including Laurito fees and leakage, not only third-party costs. Then tick it below.',
+    6: 'The approved cheque (the most we can invest) typed into "Most you can invest", and IC ratification of this hurdle.',
+    8: 'IC approval for a loan above 80% of the full cost.',
+    9: 'Confirmation that the rent after costs already has Laurito fees taken off. Then tick it below.',
+    13: 'The tenant contract income: what the council, Serco or the operator is paid for these homes, typed into "Tenant contract income".',
+    14: 'A signed lease with at least 7 years unbreakable left at exit, and the valuation basis. Then tick it below.'
+  };
+
   function nextStep(result) {
     if (!result || result.error) return 'Next: type the purchase price, the year one rent, and the running costs. The hurdles run after those three are filled.';
     if (result.verdict === 'PASS') return 'Next: all 14 hurdles are clear. You can take this deal to the investment committee.';
@@ -397,8 +409,10 @@
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
     const flow = '<ol class="deal-flow"><li><b>1</b> Inputs</li><li><b>2</b> Hurdles</li><li><b>3</b> Verdict</li></ol><p class="deal-help">Fill the inputs, read the 14 hurdles, then read the verdict. A pass means every hurdle is clear. One fail stops the deal.</p>';
     const exampleOptions = '<option value="">No example</option>' + EXAMPLES.map((item) => '<option value="' + item.id + '"' + (catalogue && catalogue.id === item.id ? ' selected' : '') + '>' + esc(item.title) + '</option>').join('');
+    const activeScn = catalogue && catalogue.scenarios && deal ? catalogue.scenarios.find((item) => item.id === deal.activeScenario) : null;
+    const activeWhy = activeScn && activeScn.why ? activeScn.why : '';
     const scenarioButtons = catalogue && catalogue.scenarios ? catalogue.scenarios.map((item) => '<button type="button" data-deal-scenario="' + esc(item.id) + '"' + (deal && deal.activeScenario === item.id ? ' class="on"' : '') + '>' + esc(item.name) + '</button>').join('') : '';
-    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (scenarioButtons ? '<div class="bd-auc">' + scenarioButtons + '</div>' : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
+    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (scenarioButtons ? '<div class="bd-auc deal-scenarios"><span class="deal-scn-k">Scenarios: the same deal under different price, rent, cost and exit assumptions</span>' + scenarioButtons + '</div>' + (activeWhy ? '<p class="deal-scn-why"><b>This scenario:</b> ' + esc(activeWhy) + '</p>' : '') : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
     const breakNote = engaged && numOr(file.incomeHold.leaseBreakMonths, 0) > 0 ? '<p class="bd-src">Lease break is ' + esc(file.incomeHold.leaseBreakMonths) + ' months. Hurdle 14 needs at least 7 years with no break. Tick it only when the paper shows that.</p>' : '';
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
@@ -454,7 +468,9 @@
       + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
       + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
       + (saved && saved.maxPriceNumbersPass ? fig('Max price that passes', gbp(saved.maxPriceNumbersPass), 'numbers only, run ' + saved.run) : '') + '</div>' : '';
-    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p><div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
+    const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
+    const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
+    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
     if (!result || result.error) {
       return '<div class="bd"><p class="bd-kicker">Deal</p><h1>Test a deal</h1>' + tools + flow + step1
         + '<section class="deal-step bd-chart"><p class="bd-kicker">Step 2</p><h2>Hurdles</h2><p>The 14 hurdles appear here once the purchase price, the year one rent and the running costs are filled. Until then this is not a pass.</p></section>'
@@ -774,5 +790,6 @@
     };
   }
   boot();
-  window.lcGates = {paint, current, loadExample, load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
+  window.lcGates = {paint, current, loadExample, load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN,
+    loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: deal.portfolio.price, rent: deal.portfolio.annualRent} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();

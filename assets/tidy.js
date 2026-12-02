@@ -53,7 +53,7 @@
     const bd = gates && gates.querySelector(':scope > .bd');
     if (!bd || bd.dataset.tidied === bd.innerHTML.length + '') return;
     const pickers = bd.querySelectorAll(':scope > .bd-auc');
-    const picker = pickers[pickers.length - 1];
+    const picker = bd.querySelector(':scope > .deal-scn-why') || pickers[pickers.length - 1];
     const verdict = bd.querySelector('#deal-verdict');
     const steps = [...bd.querySelectorAll(':scope > section.deal-step')];
     const inputs = steps.find(function (s) { return s.querySelector('input, select'); });
@@ -136,6 +136,8 @@
     + '[id$="_view"]>main{grid-template-columns:minmax(0,1fr)!important}[id$="_view"]>main>*{min-width:0}'
     + '.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g2>*,.kpis>*,.two>*{min-width:0}.kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#accom_view .card{overflow-x:auto}'
     + '@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}'
+    + '.deal-needs{margin:10px 0;padding:10px 14px;background:#fffaf0;border:1px solid #f0d9a8;border-radius:10px;font-size:13.5px}.deal-needs ul{margin:6px 0;padding-left:18px}.deal-needs li{margin:3px 0}'
+    + '.deal-scenarios{flex-wrap:wrap}.deal-scn-k{display:block;width:100%;font-size:12px;color:#5b6472;margin-bottom:2px}.deal-scn-why{margin:6px 0 0;font-size:13.5px;color:#33414e}'
     + '.deal-figs{margin:12px 0 4px}.deal-figs .bd-tile{grid-column:span 2;border:1px solid #e3e7ee}.deal-figs .bd-tile b{font-size:20px}';
   document.head.appendChild(css);
 
