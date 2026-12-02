@@ -21,44 +21,66 @@ export function pageText(html) {
 
 // The facts a lot page states, or null for each one it does not. Conservative: a figure is taken only from a
 // labelled phrase ("Guide Price: £...", "5 bedroom", "Auction Date: ..."), never from a stray number.
-const GUIDE = /\bGuide(?:\s+Price)?s?\s*[:\-–]?\s*(?:of\s+)?(£\s?\d{1,3}(?:,\d{3})+(?:\.\d+)?|£\s?\d+(?:\.\d+)?\s?[kKmM])\s*(\+|plus)?/gi;
+// "Guide Price*: £150,000", "Guide Price* £85,000+", "Guide: £95k", "*Guide £60,000 - £70,000" (a range).
+const GUIDE = /\bGuide(?:\s+Price)?s?\s*\*?\s*[:\-–|]?\s*(?:of\s+)?(£\s?\d{1,3}(?:,\d{3})+(?:\.\d+)?|£\s?\d+(?:\.\d+)?\s?[kKmM])\s*(\+|plus)?(\s*(?:-|–|to)\s*£\s?\d[\d,]*(?:\.\d+)?\s?[kKmM]?)?/gi;
 function guideValue(raw) {
   let v = raw.replace(/[£\s,]/g, '');
   const mult = /k$/i.test(v) ? 1000 : /m$/i.test(v) ? 1e6 : 1;
   v = Number(v.replace(/[kKmM]$/, '')) * mult;
   return v >= 1000 && v < 50e6 ? Math.round(v) : null;
 }
-// The part of the page about this lot. Lot pages often list other lots ("similar properties", the next lot), each with
-// its own guide and bedrooms, so facts are read from the text that starts where this lot's address first appears.
-// With no address match the whole page is used, but then a guide is taken only if every guide on the page agrees.
+// Where this lot's address first appears on the page. Lot pages often show other lots too ("similar properties",
+// the next lot), each with its own guide and bedrooms, so facts are read around this lot's address.
 export function lotScope(text, address) {
   const first = String(address || '').split(',')[0].trim();
   const words = first.match(/^(?:(?:flat|apartment|unit)\s+\S+,?\s+)?(\d+[a-z]?)\s+(.+)$/i);
   const needle = words ? words[1] + ' ' + words[2] : first;
-  if (needle.length < 6) return {text, scoped: false};
+  if (needle.length < 6) return {text, scoped: false, at: -1};
   const at = text.toLowerCase().indexOf(needle.toLowerCase());
-  if (at < 0) return {text, scoped: false};
-  return {text: text.slice(at, at + 4000), scoped: true};
+  if (at < 0) return {text, scoped: false, at: -1};
+  return {text: text.slice(at, at + 4000), before: text.slice(Math.max(0, at - 800), at), scoped: true, at};
+}
+// The guide for this lot. One guide on the whole page (however often repeated) is taken. With several different
+// guides, the one nearest this lot's address is taken, but only when it is clearly nearer than any other figure;
+// otherwise the page is ambiguous and the lot stays unverified. A range ("£60,000 - £70,000") is kept as a range.
+function pickGuide(full, scope) {
+  const all = [...full.matchAll(GUIDE)].map((m) => ({v: guideValue(m[1]), text: m[1].replace(/\s/g, '') + (m[2] ? '+' : ''), range: m[3] ? (m[1].replace(/\s/g, '') + ' to ' + m[3].replace(/^\s*(?:-|–|to)\s*/, '').replace(/\s/g, '')) : null, at: m.index})).filter((g) => g.v);
+  if (!all.length) return {none: true};
+  const key = (g) => g.range || String(g.v);
+  if (new Set(all.map(key)).size === 1) return all[0];
+  if (!scope.scoped) return {ambiguous: true};
+  // A lot's own details normally follow its address, so look after it first, then just before it.
+  const side = (list) => {
+    if (!list.length) return null;
+    const rival = list.find((x) => key(x.g) !== key(list[0].g));
+    return rival && rival.d - list[0].d < 300 ? {ambiguous: true} : list[0].g;
+  };
+  const after = all.filter((g) => g.at >= scope.at && g.at - scope.at <= 1500).map((g) => ({g, d: g.at - scope.at})).sort((a, b) => a.d - b.d);
+  const before = all.filter((g) => g.at < scope.at && scope.at - g.at <= 800).map((g) => ({g, d: scope.at - g.at})).sort((a, b) => a.d - b.d);
+  return side(after) || side(before) || {ambiguous: true};
 }
 export function extractFacts(html, address) {
-  const scope = lotScope(pageText(html), address);
+  const full = pageText(html);
+  const scope = lotScope(full, address);
   const t = scope.text;
-  const out = {guide: null, guideText: null, beds: null, type: null, tenure: null, auctionDate: null, units: null, scoped: scope.scoped, ambiguous: false};
-  const guides = [...t.matchAll(GUIDE)].map((m) => ({v: guideValue(m[1]), text: m[1].replace(/\s/g, '') + (m[2] ? '+' : '')})).filter((g) => g.v);
-  if (guides.length) {
-    const distinct = new Set(guides.map((g) => g.v));
-    // Unscoped and conflicting: another lot's guide could be first, so take none and leave the lot unverified.
-    if (!scope.scoped && distinct.size > 1) out.ambiguous = true;
-    else { out.guide = guides[0].v; out.guideText = guides[0].text; }
+  const out = {guide: null, guideText: null, guideRange: null, beds: null, type: null, tenure: null, auctionDate: null, units: null, scoped: scope.scoped, ambiguous: false, guideOnPage: false};
+  const g = pickGuide(full, scope);
+  if (g.ambiguous) out.ambiguous = true;
+  else if (!g.none) {
+    out.guideOnPage = true;
+    if (g.range) out.guideRange = g.range;
+    else { out.guide = g.v; out.guideText = g.text; }
   }
+  // Facts stated just before the address (a card's "2 Bed Flat" heading) are used only when nothing follows it.
+  const near = (re) => t.match(re) || (scope.before ? scope.before.match(re) : null);
   const units = t.match(/\b(?:block|portfolio|development|building|parade)\s+of\s+(\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:self[- ]contained\s+)?(?:flats|apartments|homes|houses|units)\b/i)
     || t.match(/\b(\d{1,3}|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:self[- ]contained\s+)?(?:flats|apartments)\b/i);
   if (units) { const n = NUM[units[1].toLowerCase()] || Number(units[1]); if (n >= 2 && n <= 200) out.units = n; }
   if (!out.units) {
-    const b = t.match(/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[\s-]*(?:double\s+)?bed(?:room)?(?:ed)?s?\b/i);
+    const b = near(/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[\s-]*(?:double\s+)?bed(?:room)?(?:ed)?s?\b/i);
     if (b) { const n = NUM[b[1].toLowerCase()] || Number(b[1]); if (n >= 1 && n <= 12) out.beds = n; }
   }
-  const ty = t.match(/\b(house in multiple occupation|HMO|end[- ]of[- ]terrace|end[- ]terrace|mid[- ]terrace|semi[- ]detached|detached|terraced|terrace|town ?house|bungalow|cottage|maisonette|apartment|flat|studio)\b/i);
+  const ty = near(/\b(house in multiple occupation|HMO|end[- ]of[- ]terrace|end[- ]terrace|mid[- ]terrace|semi[- ]detached|detached|terraced|terrace|town ?house|bungalow|cottage|maisonette|apartment|flat|studio)\b/i);
   if (ty) out.type = ty[1].toLowerCase().replace(/^hmo$/, 'house in multiple occupation');
   const tn = t.match(/\b(share of (?:the )?freehold|freehold|leasehold)\b/i);
   if (tn) out.tenure = tn[1].toLowerCase();
@@ -70,6 +92,11 @@ export function extractFacts(html, address) {
 // Apply what a lot page says. Returns the list of fields that changed.
 export function applyFacts(lot, facts, today) {
   const changed = [];
+  if (facts.guideRange) {
+    // The page gives a range: no single guide is taken (the engine never collapses a range to one figure).
+    if (lot.guide_price) { changed.push('guide £' + lot.guide_price.toLocaleString('en-GB') + ' to the range ' + facts.guideRange); lot.guide_corrected_from = lot.guide_price; lot.guide_price = null; }
+    lot.guide_price_text = facts.guideRange;
+  }
   if (facts.guide && (!lot.guide_price || Math.abs(facts.guide / lot.guide_price - 1) > 0.02)) {
     changed.push('guide ' + (lot.guide_price ? '£' + lot.guide_price.toLocaleString('en-GB') : 'none') + ' to £' + facts.guide.toLocaleString('en-GB'));
     lot.guide_corrected_from = lot.guide_price || null;
@@ -112,8 +139,8 @@ export async function verifyLots(lots, {get, today, skip = () => false, limit = 
         continue;
       }
       const changed = applyFacts(lot, facts, today);
-      lot.page_checked = {at: today, verified: true, guide_on_page: facts.guide != null, changed: changed.length ? changed : undefined};
-      if (facts.guide == null) lot.page_checked.unverified = 'The lot page states no guide price.';
+      lot.page_checked = {at: today, verified: true, guide_on_page: facts.guideOnPage, changed: changed.length ? changed : undefined};
+      if (!facts.guideOnPage) lot.page_checked.unverified = 'The lot page states no guide price.';
       report.checked++;
       if (changed.length) { report.corrected++; if (report.changes.length < 60) report.changes.push({address: String(lot.address || '').slice(0, 70), source: lot.source, changes: changed}); }
     } catch (err) {

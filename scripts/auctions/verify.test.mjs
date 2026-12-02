@@ -59,3 +59,25 @@ test('a page without this lot\'s address changes nothing and is marked unverifie
   assert.match(lots[0].page_checked.unverified, /not found/);
   assert.equal(r.address_not_on_page, 1);
 });
+
+test('Auction House pages: "Guide Price*:" with the guide just before the address, and ranges kept as ranges', () => {
+  const ah = '<div id="lotnav"><ul><li>For Sale By Auction</li><li>Guide Price*: £150,000</li></ul><p><b>1 High Street, Manchester, M1 1AA</b></p><p>A 2 bedroom terraced house.</p></div>';
+  const f = extractFacts(ah, '1 High Street, Manchester, M1 1AA');
+  assert.deepEqual([f.guide, f.guideOnPage, f.beds, f.type, f.ambiguous], [150000, true, 2, 'terraced', false]);
+  assert.equal(extractFacts('<p>1 High Street</p><span>Guide Price* £85,000+</span>', '1 High Street').guideText, '£85,000+');
+  const r = extractFacts('<p>1 High Street</p> *Guide £60,000 - £70,000', '1 High Street');
+  assert.deepEqual([r.guide, r.guideRange, r.guideOnPage], [null, '£60,000 to £70,000', true]);
+  const lot = {guide_price: 60000, guide_price_text: '£60,000', status: 'upcoming'};
+  const ch = applyFacts(lot, r, '2026-12-02');
+  assert.equal(lot.guide_price, null); assert.equal(lot.guide_price_text, '£60,000 to £70,000'); assert.match(ch[0], /to the range/);
+});
+
+test('another lot listed on the same page loses to the guide nearest this lot; a close call is ambiguous', () => {
+  const page = '<p>Similar: 9 Elm Road, guide price £45,000, 2 bed flat</p>' + 'x'.repeat(900) + '<li>Guide Price*: £150,000</li><p>1 High Street, Manchester</p><p>3 bedroom terrace</p>';
+  const f = extractFacts(page, '1 High Street, Manchester');
+  assert.deepEqual([f.guide, f.beds, f.ambiguous], [150000, 3, false]);
+  const after = '<p>9 Elm Road guide price £45,000</p><p>1 High Street</p><p>Guide price £150,000</p>';
+  assert.equal(extractFacts(after, '1 High Street').guide, 150000);
+  const close = '<p>1 High Street</p><p>Guide price £150,000 or lot 2 guide price £45,000</p>';
+  assert.equal(extractFacts(close, '1 High Street').ambiguous, true);
+});
