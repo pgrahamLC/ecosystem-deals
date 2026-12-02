@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T15:03:25.627Z",
-  "last_successful_refresh": "2026-12-02T15:03:25.627Z",
+  "updated_at": "2026-12-02T16:33:57.022Z",
+  "last_successful_refresh": "2026-12-02T16:33:57.022Z",
   "scope": "Target post towns only, not all properties in surrounding auction regions. Counts are fresh, deduplicated residential lots actually read; not a census. Exclusions refer to inspected records, not site-wide totals.",
   "metadata_only": true,
   "sources": [
@@ -9,9 +9,9 @@
       "id": "auction_house_manchester",
       "name": "Auction House Manchester",
       "url": "https://www.auctionhouse.co.uk/manchester",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/378196: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/375976: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371182: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366821: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366824: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364248: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/352269: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/351369: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/346474: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/343889: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/342976: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/338315: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335623: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/322218: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/322219: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/320327: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317630: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/307692: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/307592: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/307496: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/301815: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/301832: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/302646: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/300388: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295575: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295605: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/294039: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/289760: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/274976: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/270444: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/269248: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/268990: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/268758: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/268759: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/269091: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/262567: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/242958: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/237367: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/220737: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/97840: This operation was aborted",
       "lot_count": 65,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
@@ -25,7 +25,48 @@
         "terms_url": "https://www.auctionhouse.co.uk/",
         "terms_scope": "Inspected site footer and branch pages; no separate website-reuse terms located. Auction transaction conditions are not a reuse licence."
       },
-      "errors": [],
+      "errors": [
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378196: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/375976: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371182: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366821: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366824: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364248: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/352269: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/351369: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/346474: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/343889: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/342976: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/338315: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335623: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/322218: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/322219: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/320327: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317630: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/307692: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/307592: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/307496: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/301815: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/301832: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/302646: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/300388: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/295575: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/295605: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/294039: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/289760: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/274976: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/270444: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/269248: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/268990: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/268758: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/268759: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/269091: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/262567: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/242958: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/237367: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/220737: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/97840: This operation was aborted"
+      ],
       "successful_pages": 5,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
@@ -43,13 +84,13 @@
       "id": "auction_house_southwest",
       "name": "Auction House South West (Bristol and Gloucestershire)",
       "url": "https://www.auctionhouse.co.uk/southwest",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail date differs from historical result https://online.auctionhouse.co.uk/lot/redirect/367468; result event date/amount retained.",
-      "lot_count": 42,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/374715: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/379212: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382101: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/380486: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382128: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382106: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/380289: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/375871: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/376573: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/373081: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/370826: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/367468: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364499: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/362314: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359870: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/357888: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359581: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/357081: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/356021: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/353297: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/346916: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/336798: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335195: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/327578: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/323169: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/321749: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317224: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/305085: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/306882: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/300851: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/300391: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/281428: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/278731: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/274743: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/271041: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/247513: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/208578: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/203338: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/199831: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/190674: This operation was aborted",
+      "lot_count": 38,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
-      "unknown_excluded": 5,
+      "unknown_excluded": 9,
       "pages": 11,
       "policy": {
         "reviewed_at": "2026-11-03",
@@ -60,34 +101,78 @@
         "terms_scope": "Inspected site footer and branch pages; no separate website-reuse terms located. Auction transaction conditions are not a reuse licence."
       },
       "errors": [
-        "Detail date differs from historical result https://online.auctionhouse.co.uk/lot/redirect/367468; result event date/amount retained."
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/374715: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/379212: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382101: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380486: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382128: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382106: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380289: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/375871: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/376573: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373081: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/370826: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/367468: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364499: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/362314: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359870: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/357888: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359581: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/357081: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/356021: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/353297: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/346916: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/336798: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335195: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/327578: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/323169: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/321749: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317224: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/305085: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/306882: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/300851: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/300391: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/281428: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/278731: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/274743: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/271041: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/247513: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/208578: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/203338: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/199831: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/190674: This operation was aborted"
       ],
       "successful_pages": 11,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
+        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/374715",
+        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/379212",
+        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382101",
+        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380486",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382128",
-        "5 records had an unverified field and were still kept when an address and status were present."
+        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382106",
+        "9 records had an unverified field and were still kept when an address and status were present."
       ],
       "by_town": {
-        "Cheltenham": 13,
-        "Bristol": 28,
+        "Cheltenham": 12,
+        "Bristol": 25,
         "Birmingham": 1
       },
       "by_tag": {
-        "Auction": 42
+        "Auction": 38
       }
     },
     {
       "id": "auction_house_scotland",
       "name": "Auction House Scotland",
       "url": "https://www.auctionhouse.co.uk/scotland",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
-      "lot_count": 14,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/379628: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382165: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/373474: This operation was aborted",
+      "lot_count": 15,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
-      "unknown_excluded": 3,
+      "unknown_excluded": 1,
       "pages": 2,
       "policy": {
         "reviewed_at": "2026-11-03",
@@ -97,33 +182,37 @@
         "terms_url": "https://www.auctionhouse.co.uk/",
         "terms_scope": "Inspected site footer and branch pages; no separate website-reuse terms located. Auction transaction conditions are not a reuse licence."
       },
-      "errors": [],
+      "errors": [
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/379628: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382165: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373474: This operation was aborted"
+      ],
       "successful_pages": 2,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/379628",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382165",
-        "3 records had an unverified field and were still kept when an address and status were present."
+        "1 records had an unverified field and were still kept when an address and status were present."
       ],
       "by_town": {
         "Edinburgh": 4,
-        "Glasgow": 10
+        "Glasgow": 11
       },
       "by_tag": {
-        "Auction": 14
+        "Auction": 15
       }
     },
     {
       "id": "auction_house_northwest",
       "name": "Auction House North West",
       "url": "https://www.auctionhouse.co.uk/northwest",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. PARTIAL: max_details=200 reached; 24 residential/unknown candidates not detail-verified.",
-      "lot_count": 213,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/379802: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/378355: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382727: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/381791: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/381104: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/379079: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382005: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/380395: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/375947: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/376046: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/373945: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377916: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377815: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377253: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377313: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/374462: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/376837: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/376116: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/372243: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371684: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/374010: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/374790: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/374789: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/373336: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371534: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/372100: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/370697: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/370517: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371607: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/373083: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/372195: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371570: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/369441: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/369428: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364996: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/368902: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366997: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/367078: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364157: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365435: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365187: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/367132: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/368031: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365382: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365212: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365721: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364299: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364319: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/362671: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365301: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/362755: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/362356: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/361465: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364375: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364293: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/361485: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/363828: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359885: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/360005: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/358272: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/361061: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359121: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359111: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359088: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/357480: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/356101: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/355006: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/353037: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/349526: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/348837: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/352073: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/350008: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/345995: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/346473: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/346859: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/345230: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/343196: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/341948: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/343789: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/345368: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/343255: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/341367: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/338259: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335281: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328885: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/333902: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/330614: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328847: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/329123: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328839: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328051: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328300: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/324040: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/319833: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/315893: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/316848: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317188: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317614: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/313411: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/312732: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/312211: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/306032: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/310722: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/308657: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/308460: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/304534: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/304658: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/304565: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/304533: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/304437: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/302006: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/302992: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/303822: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/303790: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/303888: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/301246: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/303452: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/303262: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/300899: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/300121: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/300651: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/299394: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/299914: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/297077: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/293601: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/292744: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/288559: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/289370: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/288782: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/283986: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/282502: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/284267: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/279684: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275690: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/277149: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275623: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275641: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275052: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/274921: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275483: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/274309: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/270827: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/268279: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/262116: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/255340: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/255411: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/254657: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/252312: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/251315: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/251335: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/250862: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/251334: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/250834: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/250816: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248796: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248828: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248841: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248820: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248835: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248525: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/244339: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/239847: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/238902: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/240524: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/239647: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/100121: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/97642: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/97588: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/96182: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/94313: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/91591: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/91587: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/91662: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/91133: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/91421: This operation was aborted; PARTIAL: max_details=200 reached; 24 residential/unknown candidates not detail-verified.",
+      "lot_count": 206,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
-      "unknown_excluded": 11,
+      "unknown_excluded": 18,
       "pages": 16,
       "policy": {
         "reviewed_at": "2026-11-17",
@@ -134,30 +223,198 @@
         "terms_scope": "Same Auction House site as the Manchester branch. Inspected branch page on 17 Nov 2026. No separate website-reuse terms located."
       },
       "errors": [
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/379802: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378355: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382727: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/381791: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/381104: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/379079: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382005: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380395: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/375947: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/376046: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373945: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377916: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377815: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377253: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377313: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/374462: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/376837: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/376116: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/372243: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371684: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/374010: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/374790: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/374789: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373336: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371534: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/372100: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/370697: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/370517: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371607: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373083: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/372195: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371570: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/369441: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/369428: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364996: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/368902: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366997: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/367078: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364157: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365435: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365187: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/367132: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/368031: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365382: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365212: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365721: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364299: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364319: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/362671: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365301: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/362755: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/362356: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/361465: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364375: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364293: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/361485: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/363828: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359885: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/360005: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/358272: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/361061: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359121: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359111: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359088: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/357480: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/356101: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/355006: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/353037: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/349526: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/348837: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/352073: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/350008: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/345995: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/346473: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/346859: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/345230: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/343196: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/341948: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/343789: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/345368: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/343255: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/341367: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/338259: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335281: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328885: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/333902: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/330614: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328847: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/329123: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328839: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328051: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328300: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/324040: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/319833: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/315893: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/316848: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317188: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317614: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/313411: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/312732: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/312211: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/306032: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/310722: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/308657: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/308460: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/304534: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/304658: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/304565: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/304533: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/304437: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/302006: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/302992: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/303822: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/303790: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/303888: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/301246: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/303452: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/303262: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/300899: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/300121: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/300651: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/299394: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/299914: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/297077: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/293601: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/292744: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/288559: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/289370: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/288782: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/283986: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/282502: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/284267: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/279684: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275690: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/277149: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275623: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275641: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275052: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/274921: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275483: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/274309: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/270827: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/268279: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/262116: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/255340: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/255411: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/254657: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/252312: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/251315: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/251335: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/250862: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/251334: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/250834: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/250816: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248796: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248828: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248841: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248820: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248835: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248525: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/244339: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/239847: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/238902: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/240524: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/239647: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/100121: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/97642: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/97588: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/96182: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/94313: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/91591: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/91587: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/91662: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/91133: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/91421: This operation was aborted",
         "PARTIAL: max_details=200 reached; 24 residential/unknown candidates not detail-verified."
       ],
       "successful_pages": 16,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/379802",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/379802; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/378355",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/378355; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382727",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382727; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381791",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381791; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381104",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381104; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/379079",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/379079; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382005",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382005; auction_date left null rather than treating an opening date as the auction end.",
-        "11 records had an unverified field and were still kept when an address and status were present."
+        "18 records had an unverified field and were still kept when an address and status were present."
       ],
       "by_town": {
-        "Manchester": 101,
-        "Liverpool": 88,
+        "Manchester": 97,
+        "Liverpool": 85,
         "Birmingham": 5,
         "Bristol": 3,
         "Cheshire": 15,
@@ -165,20 +422,20 @@
       },
       "by_tag": {
         "Receiver": 1,
-        "Auction": 212
+        "Auction": 205
       }
     },
     {
       "id": "auction_house_cheshire",
       "name": "Auction House Cheshire, Staffordshire and Shropshire",
       "url": "https://www.auctionhouse.co.uk/staffordshire",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/336246: HTTP 404: https://online.auctionhouse.co.uk/lot/details/efc2b6a5-e7e4-4113-a69a-5d59fd9a1e6e; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335984: HTTP 404: https://online.auctionhouse.co.uk/lot/details/c0dd8c9a-6132-4233-bc25-a725899cd74f; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335370: HTTP 404: https://online.auctionhouse.co.uk/lot/details/ac536e87-aaa8-4795-b64f-672d76c1bc74; Detail failed https://online.auctionhouse.co.uk/lot/redirect/313399: HTTP 404: https://online.auctionhouse.co.uk/lot/details/862e1cae-4853-41c2-b70f-4b3ea17e4b89; Detail failed https://online.auctionhouse.co.uk/lot/redirect/296991: HTTP 404: https://online.auctionhouse.co.uk/lot/details/188c7f61-f3bc-435e-9eb8-2653a7986d21; Detail failed https://online.auctionhouse.co.uk/lot/redirect/297899: HTTP 404: https://online.auctionhouse.co.uk/lot/details/9fa49f01-5f39-4227-8c69-377b391e37a7; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295594: HTTP 404: https://online.auctionhouse.co.uk/lot/details/22269e3e-d032-41d7-a294-1467b5bc07cd; Detail failed https://online.auctionhouse.co.uk/lot/redirect/285504: HTTP 404: https://online.auctionhouse.co.uk/lot/details/b694fe02-1053-4d12-8d66-50a58b109421; Detail failed https://online.auctionhouse.co.uk/lot/redirect/283013: HTTP 404: https://online.auctionhouse.co.uk/lot/details/cb0f2e6e-9470-4719-a6ef-5bd0bfa6f9fb; Detail failed https://online.auctionhouse.co.uk/lot/redirect/281639: HTTP 404: https://online.auctionhouse.co.uk/lot/details/74197b3c-936c-44b2-82fc-3ef0de1eddd4",
-      "lot_count": 72,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/378952: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382294: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382282: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/380380: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/378417: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/376830: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/378898: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/381346: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/381347: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/380423: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377709: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377775: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/376701: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/375165: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/373363: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371495: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371258: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371437: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371227: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371430: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/370224: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371415: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364697: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366761: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366602: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366603: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364536: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/361745: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/358978: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359804: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/362163: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/359672: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/358975: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/360939: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/358529: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/352873: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/351710: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/351809: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/351522: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/336246: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335984: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335370: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/313485: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/313399: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/310809: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/296991: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/297899: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/297416: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295594: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/285504: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/283013: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/283736: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/281480: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/281639: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275049: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/271168: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/273566: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/269965: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/270098: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/264720: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/265809: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/266191: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/262736: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/254962: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/251528: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/251132: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/249474: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/248279: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/249895: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/245915: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/245743: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/245334: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/238193: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/236974: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/233583: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/103699: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/101735: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/91380: This operation was aborted",
+      "lot_count": 62,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
-      "unknown_excluded": 6,
+      "unknown_excluded": 16,
       "pages": 8,
       "policy": {
         "reviewed_at": "2026-11-17",
@@ -189,62 +446,120 @@
         "terms_scope": "Branch page https://www.auctionhouse.co.uk/staffordshire checked 17 Nov 2026. No separate Cheshire hostname. No separate website-reuse terms located."
       },
       "errors": [
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/336246: HTTP 404: https://online.auctionhouse.co.uk/lot/details/efc2b6a5-e7e4-4113-a69a-5d59fd9a1e6e",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335984: HTTP 404: https://online.auctionhouse.co.uk/lot/details/c0dd8c9a-6132-4233-bc25-a725899cd74f",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335370: HTTP 404: https://online.auctionhouse.co.uk/lot/details/ac536e87-aaa8-4795-b64f-672d76c1bc74",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/313399: HTTP 404: https://online.auctionhouse.co.uk/lot/details/862e1cae-4853-41c2-b70f-4b3ea17e4b89",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/296991: HTTP 404: https://online.auctionhouse.co.uk/lot/details/188c7f61-f3bc-435e-9eb8-2653a7986d21",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/297899: HTTP 404: https://online.auctionhouse.co.uk/lot/details/9fa49f01-5f39-4227-8c69-377b391e37a7",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/295594: HTTP 404: https://online.auctionhouse.co.uk/lot/details/22269e3e-d032-41d7-a294-1467b5bc07cd",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/285504: HTTP 404: https://online.auctionhouse.co.uk/lot/details/b694fe02-1053-4d12-8d66-50a58b109421",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/283013: HTTP 404: https://online.auctionhouse.co.uk/lot/details/cb0f2e6e-9470-4719-a6ef-5bd0bfa6f9fb",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/281639: HTTP 404: https://online.auctionhouse.co.uk/lot/details/74197b3c-936c-44b2-82fc-3ef0de1eddd4"
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378952: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382294: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382282: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380380: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378417: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/376830: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378898: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/381346: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/381347: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380423: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377709: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377775: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/376701: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/375165: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373363: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371495: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371258: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371437: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371227: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371430: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/370224: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371415: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364697: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366761: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366602: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366603: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364536: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/361745: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/358978: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359804: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/362163: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/359672: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/358975: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/360939: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/358529: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/352873: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/351710: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/351809: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/351522: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/336246: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335984: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/335370: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/313485: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/313399: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/310809: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/296991: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/297899: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/297416: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/295594: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/285504: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/283013: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/283736: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/281480: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/281639: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275049: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/271168: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/273566: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/269965: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/270098: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/264720: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/265809: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/266191: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/262736: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/254962: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/251528: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/251132: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/249474: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/248279: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/249895: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/245915: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/245743: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/245334: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/238193: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/236974: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/233583: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/103699: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/101735: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/91380: This operation was aborted"
       ],
       "successful_pages": 8,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/378952",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/378952; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382294",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382294; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382282",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382282; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380380",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/380380; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/378417",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/378417; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/376830",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/376830; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/378898",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/378898; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381346",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381346; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381347",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381347; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380423",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/380423; auction_date left null rather than treating an opening date as the auction end.",
-        "6 records had an unverified field and were still kept when an address and status were present."
+        "16 records had an unverified field and were still kept when an address and status were present."
       ],
       "by_town": {
-        "Cheshire": 43,
-        "Liverpool": 24,
+        "Cheshire": 36,
+        "Liverpool": 21,
         "Manchester": 5
       },
       "by_tag": {
-        "Auction": 72
+        "Auction": 62
       }
     },
     {
       "id": "auction_house_birmingham",
       "name": "Auction House Birmingham and Black Country",
       "url": "https://www.auctionhouse.co.uk/birmingham",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/95573: HTTP 404: https://online.auctionhouse.co.uk/lot/details/2c905ce6-0716-401d-9671-4ab6701178bc",
-      "lot_count": 67,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/380162: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/380615: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/381367: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382140: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382291: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/382284: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/381293: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/379219: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/378351: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377001: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/377250: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/375957: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/378483: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/378266: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/374308: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/375967: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/372575: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/371873: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/370414: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/370221: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/364313: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366591: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/368167: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365668: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/366003: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365671: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365186: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/365591: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/363582: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/363671: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/363201: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/352043: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/352514: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/353103: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/350982: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/345711: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/346691: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/347252: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/344727: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/338633: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/332520: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/330617: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328748: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/328364: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/324066: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/323214: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/324441: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317095: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317608: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/317479: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/301449: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/301061: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295591: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/294381: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295291: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/285897: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/286234: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/277010: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/277671: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275361: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/275193: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/269722: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/259694: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/243588: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/224775: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/208710: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/196787: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/172378: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/112581: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/98429: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/95573: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/93221: This operation was aborted",
+      "lot_count": 61,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
-      "unknown_excluded": 11,
+      "unknown_excluded": 17,
       "pages": 6,
       "policy": {
         "reviewed_at": "2026-11-17",
@@ -255,40 +570,104 @@
         "terms_scope": "Same Auction House site. Branch page checked 17 Nov 2026. No separate website-reuse terms located."
       },
       "errors": [
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/95573: HTTP 404: https://online.auctionhouse.co.uk/lot/details/2c905ce6-0716-401d-9671-4ab6701178bc"
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380162: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/380615: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/381367: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382140: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382291: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/382284: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/381293: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/379219: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378351: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377001: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/377250: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/375957: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378483: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/378266: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/374308: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/375967: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/372575: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/371873: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/370414: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/370221: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/364313: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366591: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/368167: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365668: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/366003: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365671: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365186: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/365591: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/363582: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/363671: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/363201: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/352043: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/352514: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/353103: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/350982: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/345711: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/346691: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/347252: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/344727: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/338633: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/332520: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/330617: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328748: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/328364: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/324066: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/323214: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/324441: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317095: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317608: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/317479: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/301449: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/301061: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/295591: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/294381: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/295291: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/285897: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/286234: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/277010: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/277671: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275361: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/275193: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/269722: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/259694: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/243588: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/224775: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/208710: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/196787: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/172378: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/112581: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/98429: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/95573: This operation was aborted",
+        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/93221: This operation was aborted"
       ],
       "successful_pages": 6,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380162",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/380162; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380615",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/380615; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381367",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381367; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382140",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382140; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382291",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382291; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382284",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382284; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381293",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381293; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/379219",
-        "11 records had an unverified field and were still kept when an address and status were present."
+        "17 records had an unverified field and were still kept when an address and status were present."
       ],
       "by_town": {
-        "Birmingham": 67
+        "Birmingham": 61
       },
       "by_tag": {
-        "Auction": 67
+        "Auction": 61
       }
     },
     {
       "id": "future",
       "name": "Future Property Auctions",
       "url": "https://www.futurepropertyauctions.co.uk/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. https://www.futurepropertyauctions.co.uk/auctions.asp: no server-rendered detail links found; JS-only catalogues require a discovered HTML alternative, no AJAX endpoints guessed.; https://www.futurepropertyauctions.co.uk/catalogue_viewall_auction_map.asp?id=10703&: no server-rendered detail links found; JS-only catalogues require a discovered HTML alternative, no AJAX endpoints guessed.; Catalogue page limit reached; collection incomplete.",
       "lot_count": 95,
@@ -326,7 +705,7 @@
       "id": "braveheart",
       "name": "Braveheart Auctions (Edinburgh and Glasgow)",
       "url": "https://braveheartauctions.co.uk/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"95 Monteith Row, Glasgow\" on https://braveheartauctions.co.uk/product/95-monteith-row-glasgow-city-of-glasgow/",
       "lot_count": 0,
@@ -353,7 +732,7 @@
       "id": "allsop",
       "name": "Allsop",
       "url": "https://www.allsop.co.uk/auctions/residential-auctions/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check: 92 Caldicot Close, Willsbridge, Bristol, Avon, BS30 6UZ from the public Allsop catalogue, page https://www.allsop.co.uk/lot-overview/999152e8-ecd2-11f1-9535-0242ac110002",
       "lot_count": 35,
@@ -392,7 +771,7 @@
       "id": "savills_auctions",
       "name": "Savills auctions",
       "url": "https://auctions.savills.co.uk/upcoming-auctions",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"Flats 1 - 10, 316 Queensbrid\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/flats-1-10-316-queensbridge-road-london-e8-3nh-25350 Spot-check found \"Old Fire Station Apartments,\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/old-fire-station-apartments-2-tunnel-avenue-london-se10-0us-25351",
       "lot_count": 0,
@@ -425,7 +804,7 @@
       "id": "clive_emson",
       "name": "Clive Emson",
       "url": "https://www.cliveemson.co.uk/properties/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
       "lot_count": 0,
@@ -455,10 +834,10 @@
       "id": "pugh",
       "name": "Pugh",
       "url": "https://www.pugh-auctions.com/property-search",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"WN3 4TJ\" on https://www.pugh-auctions.com/property/202601231232sq_gm55",
-      "lot_count": 125,
+      "lot_count": 126,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -483,18 +862,18 @@
         "Manchester": 83,
         "Cheshire": 16,
         "Glasgow": 1,
-        "Liverpool": 23,
+        "Liverpool": 24,
         "Cheltenham": 2
       },
       "by_tag": {
-        "Auction": 125
+        "Auction": 126
       }
     },
     {
       "id": "sdl",
       "name": "SDL",
       "url": "https://www.sdlauctions.co.uk/property-auctions/past-auctions/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "failed",
       "reason": "HTTP 403: https://www.sdlauctions.co.uk/property-auctions/past-auctions/; Login or captcha at https://www.sdlauctions.co.uk/property-auctions/past-auctions/ (page 1)",
       "lot_count": 0,
@@ -525,7 +904,7 @@
       "id": "bond_wolfe",
       "name": "Bond Wolfe",
       "url": "https://www.bondwolfe.com/auctions/properties/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find \"Land Adjacent, 75 Norman Str\" on https://www.bondwolfe.com/auctions/properties/ Login or bot challenge refused",
       "lot_count": 8,
@@ -562,7 +941,7 @@
       "id": "barnard_marcus",
       "name": "Barnard Marcus",
       "url": "https://www.barnardmarcusauctions.co.uk/auctions/current/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check failed: Login or bot challenge refused",
       "lot_count": 45,
@@ -603,7 +982,7 @@
       "id": "mark_jenkinson",
       "name": "Mark Jenkinson",
       "url": "https://www.markjenkinson.co.uk/property-search",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
       "lot_count": 5,
@@ -636,7 +1015,7 @@
       "id": "strettons",
       "name": "Strettons",
       "url": "https://www.strettons.co.uk/auctions/current-catalogue/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find \"Former Top Ten Bingo, 126 Di\" on https://www.strettons.co.uk/auctions/current-catalogue/ Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (page 1); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Manchester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Glasgow); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Edinburgh); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Bristol); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Cheltenham); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Gloucester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Liverpool); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Wirral)",
       "lot_count": 2,
@@ -681,7 +1060,7 @@
       "id": "network_auctions",
       "name": "Network Auctions",
       "url": "https://www.btgeddisonspropertyauctions.com/our-acquisitions/network-auctions",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Login or bot challenge refused",
       "lot_count": 0,
@@ -715,14 +1094,14 @@
       "id": "iamsold",
       "name": "iamsold",
       "url": "https://www.iamsold.co.uk/available-properties/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"OL16 5EW\" on https://www.iamsold.co.uk/available-properties/",
-      "lot_count": 3,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
+      "lot_count": 0,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
-      "pages": 1,
+      "pages": 14,
       "policy": {
         "reviewed_at": "2026-11-03",
         "status": "robots_lot_access_disallowed",
@@ -734,22 +1113,19 @@
         "robots_url": "https://www.iamsold.co.uk/robots.txt"
       },
       "errors": [],
-      "successful_pages": 1,
+      "successful_pages": 14,
       "warnings": [
-        "Spot-check found \"OL16 5EW\" on https://www.iamsold.co.uk/available-properties/"
+        "Rendered pages were read. No Manchester, Glasgow, Edinburgh, Bristol, Cheltenham, Liverpool, Cheshire or Birmingham lot was found in the visible text or the JSON those pages requested.",
+        "Public pages were read. No in-area lot with a street address or full postcode was on them."
       ],
-      "by_town": {
-        "Manchester": 3
-      },
-      "by_tag": {
-        "Auction": 3
-      }
+      "by_town": {},
+      "by_tag": {}
     },
     {
       "id": "eig",
       "name": "EIG",
       "url": "https://www.eigpropertyauctions.co.uk/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
       "lot_count": 0,
@@ -781,7 +1157,7 @@
       "id": "countrywide_property_auctions",
       "name": "Countrywide Property Auctions",
       "url": "https://www.countrywidepropertyauctions.co.uk/results.php",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"CH41 9BX\" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=377300",
       "lot_count": 64,
@@ -816,14 +1192,14 @@
       "id": "town_and_country",
       "name": "Town And Country",
       "url": "https://www.townandcountrypropertyauctions.co.uk/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
-      "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"B92 7BT\" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true",
-      "lot_count": 20,
+      "checked_at": "2026-12-02T16:33:57.022Z",
+      "status": "failed",
+      "reason": "This operation was aborted; page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.townandcountrypropertyauctions.co.uk/\", waiting until \"domcontentloaded\"\n",
+      "lot_count": 0,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
-      "pages": 20,
+      "pages": 1,
       "policy": {
         "reviewed_at": "2026-11-03",
         "status": "permission_required",
@@ -834,29 +1210,20 @@
           "You may print off one copy, and may download extracts, of any page(s) from our site for your personal use and you may draw the attention of others within your organisation to content posted on our site."
         ]
       },
-      "errors": [],
-      "successful_pages": 20,
-      "warnings": [
-        "Spot-check found \"B92 7BT\" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true"
+      "errors": [
+        "This operation was aborted",
+        "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.townandcountrypropertyauctions.co.uk/\", waiting until \"domcontentloaded\"\n"
       ],
-      "by_town": {
-        "Glasgow": 4,
-        "Cheshire": 4,
-        "Birmingham": 2,
-        "Edinburgh": 1,
-        "Manchester": 6,
-        "Liverpool": 1,
-        "Bristol": 2
-      },
-      "by_tag": {
-        "Auction": 20
-      }
+      "successful_pages": 0,
+      "warnings": [],
+      "by_town": {},
+      "by_tag": {}
     },
     {
       "id": "bradleys",
       "name": "Bradleys",
       "url": "https://www.bradleys-estate-agents.co.uk/pages/auctions",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "failed",
       "reason": "Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)",
       "lot_count": 0,
@@ -882,7 +1249,7 @@
       "id": "bruton_knowles",
       "name": "Bruton Knowles",
       "url": "https://www.brutonknowles.co.uk/industry-news/property-auction-confirmed-for-3rd-july/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
       "lot_count": 28,
@@ -914,7 +1281,7 @@
       "id": "moore_allen_innocent",
       "name": "Moore Allen Innocent",
       "url": "https://www.mooreallen.co.uk/property-auctions",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "failed",
       "reason": "HTTP 403: https://www.mooreallen.co.uk/property-auctions; Login or captcha at https://www.mooreallen.co.uk/property-auctions (page 1)",
       "lot_count": 0,
@@ -944,7 +1311,7 @@
       "id": "hollis_morgan",
       "name": "Hollis Morgan",
       "url": "https://www.hollismorgan.co.uk/auctions/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"BS11 0AW\" on https://www.hollismorgan.co.uk/property-details/35039752/bristol-city/bristol/lower-high-street-1?bid=11&showstc=on&orderby=lot_no+asc&extra_2%21=501%2C502",
       "lot_count": 9,
@@ -977,7 +1344,7 @@
       "id": "maggs_and_allen",
       "name": "Maggs And Allen",
       "url": "https://www.maggsandallen.co.uk/auctions/bristol-auctioneers.html",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"BS10 6NG\" on https://www.maggsandallen.co.uk/property-details/35039738/-/bristol/charlton-road-2",
       "lot_count": 24,
@@ -1011,7 +1378,7 @@
       "id": "bristol_property_auctions_identity_unresolved",
       "name": "Bristol Property Auctions Identity Unresolved",
       "url": null,
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "failed",
       "reason": "No distinct official domain established from searches; no invented URL or block bypass.",
       "lot_count": 0,
@@ -1034,38 +1401,33 @@
       "id": "opa",
       "name": "Online Property Auction Group / OPA Scotland",
       "url": "https://www.opagroup.co.uk/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
-      "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find \"G72 0NH\" on https://www.opagroup.co.uk/lot/details/35d42e30-1801-4b5b-be0c-739af2cd7705",
-      "lot_count": 10,
+      "checked_at": "2026-12-02T16:33:57.022Z",
+      "status": "failed",
+      "reason": "This operation was aborted; page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.opagroup.co.uk/\", waiting until \"domcontentloaded\"\n",
+      "lot_count": 0,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
-      "pages": 3,
+      "pages": 1,
       "policy": {
         "reviewed_at": "2026-11-03",
         "status": "not_enabled",
         "terms_url": "https://www.opagroup.co.uk/pages/site-terms-conditions"
       },
-      "errors": [],
-      "successful_pages": 3,
-      "warnings": [
-        "Spot-check did not find \"G72 0NH\" on https://www.opagroup.co.uk/lot/details/35d42e30-1801-4b5b-be0c-739af2cd7705"
+      "errors": [
+        "This operation was aborted",
+        "page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://www.opagroup.co.uk/\", waiting until \"domcontentloaded\"\n"
       ],
-      "by_town": {
-        "Glasgow": 8,
-        "Edinburgh": 1,
-        "Manchester": 1
-      },
-      "by_tag": {
-        "Auction": 10
-      }
+      "successful_pages": 0,
+      "warnings": [],
+      "by_town": {},
+      "by_tag": {}
     },
     {
       "id": "scotland_property_auction",
       "name": "Scotland Property Auction",
       "url": "https://scotlandpropertyauction.co.uk/",
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
       "lot_count": 0,
@@ -1091,7 +1453,7 @@
       "id": "scottish_property_auctions",
       "name": "Scottish Property Auctions (name unresolved)",
       "url": null,
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "failed",
       "reason": "No distinct official operator verified; Auction House Scotland, Future and OPA are tracked separately.",
       "lot_count": 0,
@@ -1114,7 +1476,7 @@
       "id": "sva",
       "name": "SVA Property Auctions",
       "url": null,
-      "checked_at": "2026-12-02T15:03:25.627Z",
+      "checked_at": "2026-12-02T16:33:57.022Z",
       "status": "failed",
       "reason": "Auction business ceased February 2023. The old website is not linked.",
       "lot_count": 0,
@@ -1143,9 +1505,8 @@
     },
     {
       "origin": "https://online.auctionhouse.co.uk",
-      "status": "loaded",
-      "http_status": 200,
-      "crawl_delay_ms": 5000
+      "status": "blocked",
+      "reason": 20
     },
     {
       "origin": "https://www.futurepropertyauctions.co.uk",
@@ -1226,104 +1587,8 @@
     },
     {
       "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "loaded",
-      "http_status": 200,
-      "crawl_delay_ms": 5000
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=2&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjEiIHBhZ2VTaXplPSI1MCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIj48ZmlsdGVyPjxsb3Q-PGF1Y3Rpb25PcGVuPnRydWU8L2F1Y3Rpb25PcGVuPjwvbG90PjwvZmlsdGVyPjwvY3JpdGVyaWE-0"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=3&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjIiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=4&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjMiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=5&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjQiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=6&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjUiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=7&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjYiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=8&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjciIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=9&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjgiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=10&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjkiIHBhZ2VTaXplPSIxMCIgc2hvd0FsbD0iZmFsc2UiIG9yZGVyPSIyIiB2aWV3PSIwIiAvPg2"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=11&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjEwIiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=12&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjExIiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=13&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjEyIiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=14&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjEzIiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=15&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE0IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=16&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE1IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=17&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE2IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=18&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE3IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=19&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE4IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
-    },
-    {
-      "origin": "https://www.townandcountrypropertyauctions.co.uk",
-      "status": "disallowed_but_public_page_requested",
-      "url": "https://www.townandcountrypropertyauctions.co.uk/search?page=20&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE5IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41"
+      "status": "blocked",
+      "reason": 20
     },
     {
       "origin": "https://www.bradleys-estate-agents.co.uk",
@@ -1361,9 +1626,8 @@
     },
     {
       "origin": "https://www.opagroup.co.uk",
-      "status": "loaded",
-      "http_status": 200,
-      "crawl_delay_ms": 5000
+      "status": "blocked",
+      "reason": 20
     },
     {
       "origin": "https://scotlandpropertyauction.co.uk",
@@ -1384,80 +1648,79 @@
     },
     {
       "origin": "https://online.auctionhouse.co.uk",
-      "status": "loaded",
-      "http_status": 200,
-      "crawl_delay_ms": 5000
+      "status": "blocked",
+      "reason": 20
     }
   ],
   "counts_by_town": {
-    "Manchester": 302,
-    "Glasgow": 93,
-    "Edinburgh": 24,
-    "Bristol": 76,
-    "Cheltenham": 52,
-    "Liverpool": 207,
-    "Cheshire": 87,
-    "Birmingham": 100
+    "Manchester": 288,
+    "Glasgow": 82,
+    "Edinburgh": 22,
+    "Bristol": 71,
+    "Cheltenham": 51,
+    "Liverpool": 201,
+    "Cheshire": 76,
+    "Birmingham": 92
   },
   "counts_by_town_and_status": {
     "Manchester": {
-      "upcoming": 169,
-      "sold": 120,
+      "upcoming": 158,
+      "sold": 117,
       "unsold": 9,
       "withdrawn": 4
     },
     "Glasgow": {
-      "upcoming": 91,
+      "upcoming": 79,
       "sold": 2,
       "unsold": 0,
-      "withdrawn": 0
+      "withdrawn": 1
     },
     "Edinburgh": {
-      "upcoming": 24,
+      "upcoming": 22,
       "sold": 0,
       "unsold": 0,
       "withdrawn": 0
     },
     "Bristol": {
-      "upcoming": 54,
-      "sold": 22,
+      "upcoming": 48,
+      "sold": 23,
       "unsold": 0,
       "withdrawn": 0
     },
     "Cheltenham": {
-      "upcoming": 40,
+      "upcoming": 39,
       "sold": 12,
       "unsold": 0,
       "withdrawn": 0
     },
     "Liverpool": {
-      "upcoming": 94,
+      "upcoming": 88,
       "sold": 100,
       "unsold": 13,
       "withdrawn": 0
     },
     "Cheshire": {
-      "upcoming": 36,
+      "upcoming": 25,
       "sold": 46,
       "unsold": 4,
       "withdrawn": 1
     },
     "Birmingham": {
-      "upcoming": 36,
-      "sold": 54,
+      "upcoming": 29,
+      "sold": 53,
       "unsold": 10,
       "withdrawn": 0
     }
   },
-  "total_fresh": 941,
-  "total_stale": 449,
+  "total_fresh": 883,
+  "total_stale": 507,
   "commercial_excluded": 0,
-  "duplicates_removed": 71,
+  "duplicates_removed": 61,
   "verification": {
-    "checked": 172,
-    "corrected": 172,
-    "unreadable": 0,
-    "skipped": 273,
+    "checked": 118,
+    "corrected": 118,
+    "unreadable": 28,
+    "skipped": 257,
     "changes": [
       {
         "address": "1 East Montgomery Place, Hillside, Edinburgh, City Of Edinburgh EH7 5B",
@@ -1512,13 +1775,6 @@
         ]
       },
       {
-        "address": "10 The Tower Georges Square, Bristol, Avon, BS1 6LB",
-        "source": "Auction House South West (Bristol and Gloucestershire)",
-        "changes": [
-          "type Flats to 2 bedroom maisonette"
-        ]
-      },
-      {
         "address": "102 Cambridge Street, Oldham, OL9 7BY",
         "source": "Auction House Manchester",
         "changes": [
@@ -1531,13 +1787,6 @@
         "changes": [
           "guide none to £75,000",
           "type Flats to 2 bedroom flat"
-        ]
-      },
-      {
-        "address": "114 Guild Close, Birmingham, West Midlands, B16 8DX",
-        "source": "Auction House Birmingham and Black Country",
-        "changes": [
-          "type Flats to 3 bedroom"
         ]
       },
       {
@@ -1600,13 +1849,6 @@
         ]
       },
       {
-        "address": "14 Wallfields Road, Nantwich, Cheshire, CW5 5NT",
-        "source": "Auction House Cheshire, Staffordshire and Shropshire",
-        "changes": [
-          "type Houses to 3 bedroom town house"
-        ]
-      },
-      {
         "address": "151 Gallowgate, Glasgow, G1 5AX",
         "source": "Future Property Auctions",
         "changes": [
@@ -1662,13 +1904,6 @@
         "source": "Auction House South West (Bristol and Gloucestershire)",
         "changes": [
           "type Houses to 3 bedroom semi-detached"
-        ]
-      },
-      {
-        "address": "20 Isaac Street, Liverpool, Merseyside, L8 4TJ",
-        "source": "Auction House North West",
-        "changes": [
-          "type Unclassified to 3 bedroom mid terrace"
         ]
       },
       {
@@ -1855,13 +2090,6 @@
         ]
       },
       {
-        "address": "33 Pegasus Court 29 Union Road, Solihull, West Midlands, B90 3BU",
-        "source": "Auction House Birmingham and Black Country",
-        "changes": [
-          "type Flats to 1 bedroom apartment"
-        ]
-      },
-      {
         "address": "33 Summerton Road, Flat 3-1, Glasgow, G51 2QA",
         "source": "Future Property Auctions",
         "changes": [
@@ -1902,15 +2130,51 @@
         ]
       },
       {
-        "address": "37 Agate Street, Bristol, Avon, BS3 3AQ",
-        "source": "Auction House South West (Bristol and Gloucestershire)",
+        "address": "37 St. Gregorys Road, Bristol, Avon BS7 0NF",
+        "source": "Auction House North West",
         "changes": [
-          "type Houses to 2 bedroom end-of-terrace"
+          "type Houses to 3 bedroom semi-detached"
+        ]
+      },
+      {
+        "address": "38 Hillwood Terrace, Ratho Station, Newbridge, City Of Edinburgh EH28 ",
+        "source": "Auction House Scotland",
+        "changes": [
+          "type Houses to 4 bedroom terrace"
+        ]
+      },
+      {
+        "address": "4 Cloverfoot, Edinburgh, EH16 4SH",
+        "source": "Future Property Auctions",
+        "changes": [
+          "guide none to £159,000",
+          "type Houses to 2 bedroom cottage"
+        ]
+      },
+      {
+        "address": "4 Old Hall Mill Lane, Atherton, M46 0RG",
+        "source": "Auction House Manchester",
+        "changes": [
+          "type Houses to 3 bedroom terraced"
+        ]
+      },
+      {
+        "address": "40 Brosscroft, Hadfield, Glossop, Derbyshire, SK13 1HF",
+        "source": "Auction House Manchester",
+        "changes": [
+          "type Houses to 2 bedroom terraced"
+        ]
+      },
+      {
+        "address": "40 Kingsway, Alkrington, Middleton, Manchester, M24 1LS",
+        "source": "Auction House Manchester",
+        "changes": [
+          "type Houses to 3 bedroom semi-detached"
         ]
       }
     ],
     "address_not_on_page": 7,
-    "unverified": 401,
-    "at": "2026-12-02T15:03:25.627Z"
+    "unverified": 371,
+    "at": "2026-12-02T16:33:57.022Z"
   }
 }
