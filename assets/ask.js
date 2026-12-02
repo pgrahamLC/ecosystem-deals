@@ -116,9 +116,10 @@
     return window.LCLeadFit.loadScripts().then(() => Promise.all([
       getJson('frameworks.json'), getJson('partners.json'), getJson('presence.json'), getJson('provider_offers.json'),
       getJson('blocks_for_sale.json'), getJson('data/market-entry/gates.json'), getJson('data/rent-scenarios.json'), getJson('prices.json'),
-      getJson('data/tenders/bip.json'), getJson('pre_distress.json'), getJson('data/market-entry/pipeline.json')
+      getJson('data/tenders/bip.json'), getJson('pre_distress.json'), getJson('data/market-entry/pipeline.json'), getJson('data/contract-coverage.json')
     ])).then((v) => {
       const E = window.EngineModel;
+      if (E && E.applyCoverage && v[0]) v[0] = E.applyCoverage(v[0], v[11]);
       if (!E || !v[0] || !v[5] || !v[6]) return null;
       let assumptions = {};
       try { assumptions = JSON.parse(localStorage.getItem('lc-engine-assumptions') || '{}') || {}; } catch (error) { assumptions = {}; }

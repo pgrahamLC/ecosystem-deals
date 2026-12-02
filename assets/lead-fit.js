@@ -114,7 +114,8 @@
     ready = (async function () {
       await loadScripts();
       const v = await Promise.all(['frameworks.json', 'partners.json', 'presence.json', 'provider_offers.json',
-        'data/market-entry/gates.json', 'data/rent-scenarios.json', 'prices.json'].map(getJson));
+        'data/market-entry/gates.json', 'data/rent-scenarios.json', 'prices.json', 'data/contract-coverage.json'].map(getJson));
+      if (window.EngineModel && window.EngineModel.applyCoverage) v[0] = window.EngineModel.applyCoverage(v[0], v[7]);
       if (!v[0] || !v[4] || !v[5]) throw new Error('Contract or rent files did not load');
       let assumptions = {};
       try { assumptions = JSON.parse(localStorage.getItem('lc-engine-assumptions') || '{}') || {}; } catch (e) { assumptions = {}; }

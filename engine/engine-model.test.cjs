@@ -187,3 +187,27 @@ test('a stated window that has passed reads as overdue', () => {
   assert.match(f.label, /^Overdue: stated 2026-11/);
   assert.equal(E.forecastOf(c, '2026-10-15', null).label.indexOf('Overdue'), -1);
 });
+
+test('contract coverage adds regions and new contracts without changing the source list', () => {
+  const base = {updated: 'x', items: [{name: 'AASC - Asylum Accommodation and Support Contracts (Serco, Mears, Clearsprings)', regions: ['GM']}, {name: 'Local one', regions: ['BRS']}]};
+  const cov = {extend: [{match: 'aasc - asylum', addRegions: ['NW', 'GM', 'SC']}], add: [{name: 'Glasgow: test', regions: ['SC']}, {name: 'local ONE', regions: ['WM']}]};
+  const out = E.applyCoverage(base, cov);
+  assert.deepEqual(out.items[0].regions, ['GM', 'NW', 'SC']);
+  assert.deepEqual(base.items[0].regions, ['GM']);
+  assert.equal(out.items.length, 3);
+  assert.equal(out.items[2].name, 'Glasgow: test');
+  assert.equal(E.applyCoverage(base, null), base);
+});
+
+test('the coverage file matches real contracts and brings Liverpool, Glasgow, Edinburgh and Birmingham into the contract list', () => {
+  const fw = read('frameworks.json');
+  const cov = read('data/contract-coverage.json');
+  cov.extend.forEach((x) => assert.ok(fw.items.some((i) => i.name.toLowerCase().includes(x.match.toLowerCase())), 'no contract matches ' + x.match));
+  const out = E.applyCoverage(fw, cov);
+  assert.equal(out.items.length, fw.items.length + cov.add.length);
+  const reqs = globalThis.MatchModel.buildRequirements(out, read('partners.json'), read('presence.json'), read('provider_offers.json'));
+  ['Liverpool', 'Glasgow', 'Edinburgh', 'Birmingham', 'Cheshire'].forEach((town) => assert.ok(reqs.some((r) => r.towns.indexOf(town) >= 0), town + ' has no named contract'));
+  const brum = reqs.find((r) => /^Birmingham:/.test(r.name));
+  assert.equal(brum.termYears, 10);
+  ['Glasgow:', 'Edinburgh:', 'Liverpool:'].forEach((n) => assert.equal(reqs.find((r) => r.name.startsWith(n)).termYears, null));
+});
