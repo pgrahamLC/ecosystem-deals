@@ -30,7 +30,7 @@
     return new RegExp(area, 'i').test(t);
   }
   function passes(u) { return u && u.ok && (u.verdict.key === 'clear' || u.verdict.key === 'pass'); }
-  function suspect(u) { return !!u.priceFlag || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  function suspect(u) { return !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price); }
   function contractOf(s) { const c = (s.contracts || [])[0]; return c ? c.req.name : 'no live contract'; }
   function homes(s) { const m = s.uw && s.uw.mix; return m && m.units > 1 ? m.units + ' homes' : (m && m.beds && m.beds !== 'shared' ? m.beds + '-bed ' : '') + (s.site.form === 'unknown' ? 'home' : s.site.form); }
 

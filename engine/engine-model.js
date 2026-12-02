@@ -340,8 +340,11 @@
   function estPrice(site, prices) {
     const row = prices && prices.districts && prices.districts[outward(site.postcode)];
     if (!row) return null;
-    const v = site.form === 'flat' ? row.flat_med : site.form === 'house' ? row.terr_med : row.all_med;
-    return v > 0 ? {price: v, why: 'Land Registry median for ' + outward(site.postcode) + ' (' + (site.form === 'flat' ? 'flats' : site.form === 'house' ? 'terraced' : 'all') + '). Not a guide price.'} : null;
+    // Too few sales of this form in the district: fall back to the all-homes median rather than no check at all.
+    const own = site.form === 'flat' ? row.flat_med : site.form === 'house' ? row.terr_med : null;
+    const v = own > 0 ? own : row.all_med;
+    const kind = own > 0 ? (site.form === 'flat' ? 'flats' : 'terraced') : 'all';
+    return v > 0 ? {price: v, why: 'Land Registry median for ' + outward(site.postcode) + ' (' + kind + '). Not a guide price.'} : null;
   }
   function unitMix(site, a) {
     if (site.units > 1) return {units: site.units, beds: site.beds || a.blockBeds, shared: false, assumed: !site.beds, why: site.units + ' homes stated' + (site.beds ? '' : ', ' + a.blockBeds + '-bed assumed') + '.'};
@@ -615,6 +618,8 @@
     if (price && priceBasis !== 'estimate') {
       const e = estPrice(site, ctx.prices);
       const per = price / (mix.units > 1 && !mix.shared ? mix.units : 1);
+      // No sold-price median for this district (Scotland is not in Price Paid): the guide cannot be sanity-checked.
+      if (!e) out.noMedian = true;
       if (e && per < e.price * 0.35) out.priceFlag = 'Guide is ' + Math.round(per / e.price * 100) + '% of the area median. Check tenure: shared ownership, short lease, ground rent or a part interest.';
     }
     const lha = lhaArea(site, ctx.rents);
@@ -637,6 +642,7 @@
     if (mix.assumed) conf.push('beds assumed');
     if (lha && lha.proxy) conf.push('allowance area not confirmed');
     if (out.priceFlag) conf.push('guide far below area median');
+    if (out.noMedian) conf.push('no sold-price check');
     out.confidence = !price || !out.rent ? 'none' : conf.length === 0 ? 'A' : (priceBasis !== 'estimate' && !out.priceFlag && conf.length === 1 ? 'B' : 'C');
     out.confidenceWhy = conf.length ? conf.join(', ') : 'Price and bedrooms are on the listing; allowance area confirmed.';
     if (!price || !out.rent) {

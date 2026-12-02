@@ -24,7 +24,7 @@
   function pct(v) { return v == null || !isFinite(v) ? null : Math.round(v * 1000) / 10; }
   function clampInt(v, lo, hi, dflt) { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt; }
   function passes(u) { return !!(u && u.ok && (u.verdict.key === 'clear' || u.verdict.key === 'pass')); }
-  function suspect(u) { return !!u.priceFlag || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  function suspect(u) { return !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price); }
 
   function siteIn(s, area) {
     if (!area) return true;

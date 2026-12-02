@@ -1,0 +1,61 @@
+name: Land Registry sold prices
+
+# Monthly, just after each HM Land Registry Price Paid release (published around the 20th working day).
+# Re-downloads the two latest yearly files, where sales are still being registered, and keeps older sales
+# from the files already in comps/. Then rebuilds the district medians the model reads (prices.json).
+# Open Government Licence data; no key needed.
+
+on:
+  schedule:
+    - cron: '17 5 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: land-registry-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the median builder
+        run: python3 scripts/test_build_prices.py
+      - name: Refresh sold prices for the Comps screen
+        run: python3 scripts/refresh_comps.py --recent-years 2
+      - name: Rebuild district medians for the model
+        run: python3 scripts/build_prices.py
+      - name: Commit when the data changed
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- 'comps/sales_*.csv' prices.json; then
+            echo 'No new sales since the last refresh'
+            git checkout -- comps
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git add comps/sales_*.csv comps/summary.json comps/yields.json prices.json
+          git commit -m 'Monthly Land Registry sold-price refresh'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the site when Pages publishes from the branch
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TYPE=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$TYPE" = 'legacy' ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi

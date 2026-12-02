@@ -126,7 +126,7 @@
     return best;
   }
   // A guide far below the area median, or a max bid over twice the guide, needs a tenure check before it is trusted.
-  function suspect(u) { return !!u.priceFlag || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  function suspect(u) { return !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price); }
   function live() { return S.R.contracts.filter(function (c) { return c.stage.bucket !== 'other'; }); }
   function cityTown(city) { return /bristol/i.test(city) ? 'Bristol' : /cheltenham/i.test(city) ? 'Cheltenham' : /manchester/i.test(city) ? 'Manchester' : city; }
   function partnerFor(s, c) {
@@ -167,7 +167,7 @@
     h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
-      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + '</div></td>'
+      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + '</div></td>'
         + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td>'
         + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
@@ -281,7 +281,7 @@
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
     let h = '<h1 class="page">Acquisitions</h1>';
-    h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
+    h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(all.filter(LISTS.check[1]).length, 'pass, but check first') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
     const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
     if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
     h += '<div class="two"><div class="card"><h2>This month</h2>'
@@ -322,6 +322,7 @@
     h += '<div class="banner ' + (ok ? 'ok' : 'no') + '"><div><b>' + esc(s.site.address) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : '') + '</div></div>'
       + '<div class="verdict">' + (ok ? '✓ Passes at guide' : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term')) + '</div></div>';
     if (u.priceFlag) h += '<p class="warn">Guide is far below the area median. Check tenure before bidding.</p>';
+    else if (u.noMedian) h += '<p class="warn">No sold-price data for this postcode district (Land Registry Price Paid does not cover Scotland), so the guide has not been checked against recent sales. Check tenure and comparable sales before bidding.</p>';
     else if (ceil != null && ceil > 2 * u.price) h += '<p class="warn">Max bid is over twice the guide. A guide this low usually means a short lease, shared ownership or a part interest. Check before bidding.</p>';
     const fig = function (l, v, sub) { return '<div class="tile"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
     h += '<div class="tiles">' + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')

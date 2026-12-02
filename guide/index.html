@@ -75,7 +75,7 @@
   <tr><th>Filter</th><th>Meaning</th></tr>
   <tr><td><span class="pill good">Pass</span></td><td>Clears the numbers at the guide price. No hurdle fails; any open hurdles need evidence (for example a signed lease), not a better price.</td></tr>
   <tr><td>Pass at a lower bid</td><td>Fails at the guide, but passes at a price no more than 20% below it. The max bid shows the price that works.</td></tr>
-  <tr><td><span class="pill warn">Check first</span></td><td>Passes, but the price looks wrong: the guide is flagged as unreliable, or the max bid is more than twice the guide (often a placeholder guide or a misread listing). Check the listing before relying on it.</td></tr>
+  <tr><td><span class="pill warn">Check first</span></td><td>Passes, but the price cannot be trusted yet. Either the guide is under 35% of the Land Registry median for the postcode district (often a short lease, shared ownership or a part interest), or the max bid is more than twice the guide, or there is no sold-price data to check against (all Scottish properties, tagged "no sold-price check"). Read the legal pack before relying on it.</td></tr>
   <tr><td>No contract yet</td><td>Underwritten, but in a town with no contract on file. It cannot be a Pass until a contract for that town is added. The row says "numbers pass" where the price already works.</td></tr>
   <tr><td>All</td><td>Everything underwritten, including fails and properties with no contract yet.</td></tr>
 </table>
@@ -255,7 +255,7 @@
   <tr><td>Planning pipeline</td><td>Public planning applications</td><td>Weekly, Monday morning</td></tr>
   <tr><td>Contracts and tenders</td><td>Official notices, partner records, BiP Tracker</td><td>When refreshed; date in the Acquisitions header</td></tr>
   <tr><td>Housing allowance</td><td>Local Housing Allowance rates, gov.uk</td><td>Each April</td></tr>
-  <tr><td>Sold prices</td><td>HM Land Registry Price Paid</td><td>Retrieval date shown on Comps</td></tr>
+  <tr><td>Sold prices</td><td>HM Land Registry Price Paid</td><td>Monthly, after each Land Registry release. Date shown on Comps</td></tr>
   <tr><td>Ownership</td><td>HM Land Registry company-owned titles (CCOD)</td><td>Periodic</td></tr>
   <tr><td>Energy ratings</td><td>EPC register</td><td>Periodic</td></tr>
   <tr><td>Watchlist (band C)</td><td>Companies House signals, backtested</td><td>Date on the Leads key</td></tr>

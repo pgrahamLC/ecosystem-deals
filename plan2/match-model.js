@@ -610,7 +610,7 @@
     const count = supply.form === 'flat' ? 'flat_n' : supply.form === 'house' ? 'terr_n' : 'sales';
     if (row[field] == null) return {label: 'Sold prices', value: NOT, source: 'prices.json has ' + key + ' but not this property form.'};
     const guide = supply.guide ? ' Guide on the lot is ' + money(supply.guide) + '.' : '';
-    return {label: 'Sold prices', value: money(row[field]) + ' median, n=' + row[count], source: 'prices.json. Land Registry standard sales, 1 Oct 2025 to Aug 2026, for postcode district ' + key + '.' + guide};
+    return {label: 'Sold prices', value: money(row[field]) + ' median, n=' + row[count], source: 'prices.json. Land Registry standard sales' + (prices.window ? ', ' + prices.window.from + ' to ' + prices.window.to : '') + ', for postcode district ' + key + '.' + guide};
   }
   function ppsLine(pps, supply) {
     const city = cityToTown(supply.city) || supply.town;

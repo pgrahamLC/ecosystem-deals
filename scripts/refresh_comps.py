@@ -11,12 +11,14 @@ Does not download Rightmove, Zoopla or other portal databases.
   python3 scripts/refresh_comps.py
   python3 scripts/refresh_comps.py --from-year 2016 --to-year 2026
   python3 scripts/refresh_comps.py --check-listings
+  python3 scripts/refresh_comps.py --recent-years 2    (monthly job: download only the last two years)
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import os
 import re
 import urllib.error
 import urllib.request
@@ -26,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "comps"
-CACHE = Path("/tmp/ppd-cache")
+CACHE = Path(os.environ.get("PPD_CACHE", "/tmp/ppd-cache"))
 PPD_URL = "http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-{year}.csv"
 DISTRICTS = {
     "MANCHESTER": "Manchester",
@@ -208,8 +210,24 @@ def main():
     ap.add_argument("--from-year", type=int, default=2016)
     ap.add_argument("--to-year", type=int, default=date.today().year)
     ap.add_argument("--check-listings", action="store_true")
+    ap.add_argument("--recent-years", type=int, default=0,
+                    help="Download only this many latest years. Older sales are kept from the files already in comps/.")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+
+    # Monthly runs only re-download the latest years, where Land Registry is still adding sales.
+    # Older rows are carried over unchanged from the existing files, with their excluded counts.
+    first_download = args.from_year
+    old_summary = None
+    if args.recent_years > 0:
+        try:
+            old_summary = json.loads((OUT / "summary.json").read_text())
+            if all((OUT / f"sales_{slug}.csv").exists() for _c, slug in MARKETS):
+                first_download = max(args.from_year, args.to_year - args.recent_years + 1)
+            else:
+                old_summary = None
+        except (OSError, ValueError):
+            old_summary = None
 
     # tree[city][level][geo][year][type] -> prices
     # level is la / district / sector. geo is '' for la.
@@ -230,7 +248,39 @@ def main():
     years = []
     completed = False
     try:
-        for year in range(args.from_year, args.to_year + 1):
+        if first_download > args.from_year:
+            cutoff = str(first_download)
+            for city, slug in MARKETS:
+                carried = 0
+                with (OUT / f"sales_{slug}.csv").open(newline="", encoding="utf-8") as fh:
+                    reader = csv.reader(fh)
+                    next(reader, None)
+                    for row in reader:
+                        if len(row) < 11 or row[1][:4] >= cutoff or row[1][:4] < str(args.from_year):
+                            continue
+                        try:
+                            price = int(row[2])
+                        except ValueError:
+                            continue
+                        y, ptype, pc = row[1][:4], row[5], row[3]
+                        prices[city]["la"][""][y]["all"].append(price)
+                        prices[city]["la"][""][y][ptype].append(price)
+                        dist = district_of(pc)
+                        if dist:
+                            prices[city]["district"][dist][y]["all"].append(price)
+                            prices[city]["district"][dist][y][ptype].append(price)
+                        if row[4]:
+                            prices[city]["sector"][row[4]][y]["all"].append(price)
+                            prices[city]["sector"][row[4]][y][ptype].append(price)
+                        writers[city].writerow(row)
+                        carried += 1
+                for y, c in ((old_summary.get("places", {}).get(city, {}) or {}).get("excluded", {}) or {}).items():
+                    if str(args.from_year) <= y < cutoff:
+                        for key, value in c.items():
+                            counts[city][y][key] = value
+                print(f"{city} carried {carried} sales from before {cutoff}", flush=True)
+            years.extend(range(args.from_year, first_download))
+        for year in range(first_download, args.to_year + 1):
             path = download(year)
             years.append(year)
             kept = 0
@@ -317,6 +367,13 @@ def main():
         "type_labels": TYPES,
         "places": places,
     }
+    # Hand-written notes on how each market is drawn are not produced here: keep them from the last file.
+    try:
+        notes = json.loads((OUT / "summary.json").read_text()).get("market_notes")
+        if notes:
+            summary["market_notes"] = notes
+    except (OSError, ValueError):
+        pass
     (OUT / "summary.json").write_text(json.dumps(summary, separators=(",", ":")))
     yields = load_yields()
     (OUT / "yields.json").write_text(json.dumps({
