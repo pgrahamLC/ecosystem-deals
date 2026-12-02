@@ -75,14 +75,14 @@
     const v = get(S, path);
     return '<label class="dlf"><small>' + esc(label) + '</small><select data-path="' + path + '">' + options.map((p) => '<option value="' + esc(p[0]) + '"' + (String(v) === String(p[0]) ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join('') + '</select></label>';
   }
-  const TIMING = {hard: 'build', design: 'fees.design', cm: 'fees.cm', statutory: 'statutory', devReturn: 'developerReturn', contingency: 'contingency', marketing: 'marketing', maintenance: 'maintenance'};
+  const TIMING = {s106: 's106', hard: 'build', design: 'fees.design', cm: 'fees.cm', statutory: 'statutory', devReturn: 'developerReturn', contingency: 'contingency', marketing: 'marketing', maintenance: 'maintenance'};
   const SINGLE = {land: 'land.month', landTax: 'land.month', landCosts: 'land.month', planning: 'planning.month'};
 
   function unitsTable() {
     const rows = S.units.map((u, i) => {
       const f = (k, w, type) => '<td><input data-u="' + i + '" data-k="' + k + '" type="' + (type || 'number') + '" value="' + esc(u[k] == null ? '' : u[k]) + '" style="width:' + w + 'px"></td>';
       return '<tr>' + f('plot', 46, 'text') + f('type', 190, 'text') + f('beds', 46) + f('sqm', 60) + f('sqft', 66) + f('psf', 60) + f('value', 88)
-        + '<td><select data-u="' + i + '" data-k="tenure"><option value="sale"' + (u.tenure !== 'rent' ? ' selected' : '') + '>Sell</option><option value="rent"' + (u.tenure === 'rent' ? ' selected' : '') + '>Keep and let</option></select></td>'
+        + '<td><select data-u="' + i + '" data-k="tenure"><option value="sale"' + (u.tenure !== 'rent' && u.tenure !== 'ff' ? ' selected' : '') + '>Sell</option><option value="rent"' + (u.tenure === 'rent' ? ' selected' : '') + '>Keep and let</option><option value="ff"' + (u.tenure === 'ff' ? ' selected' : '') + '>Forward-funded sale</option></select></td>'
         + f('monthSold', 56) + f('rentPcm', 70) + f('monthLet', 56) + f('plotPrice', 84)
         + '<td><button type="button" class="btn sec dv-mini" data-copy="' + i + '" title="Copy this home">Copy</button> <button type="button" class="btn sec dv-mini" data-del="' + i + '" title="Remove this home">✕</button></td></tr>';
     }).join('');
@@ -105,6 +105,14 @@
       }).join('') + '</tbody></table></div>';
   }
 
+  function milestoneTable() {
+    const ms = (S.forwardFunding && S.forwardFunding.milestones) || [];
+    const total = ms.reduce((a, m) => a + (Number(m.pct) || 0), 0);
+    return '<h4 style="margin:14px 0 4px">Forward funding: when the housing association pays</h4><p class="foot">For homes set to "Forward-funded sale". Each milestone releases a share of their total price in the month the build reaches it. The shares should add to 100% (now ' + (Math.round(total * 100) / 100) + '%).</p>'
+      + '<div class="dv-x"><table class="dv-in dv-ms"><thead><tr><th>Milestone</th><th>Month</th><th>% of price released</th><th></th></tr></thead><tbody>'
+      + ms.map((m, i) => '<tr><td><input data-path="forwardFunding.milestones.' + i + '.label" type="text" value="' + esc(m.label || '') + '" style="width:320px"></td><td><input data-path="forwardFunding.milestones.' + i + '.month" type="number" value="' + esc(m.month == null ? '' : m.month) + '" style="width:60px"></td><td><input data-path="forwardFunding.milestones.' + i + '.pct" type="number" step="0.5" value="' + esc(m.pct == null ? '' : m.pct) + '" style="width:70px"></td><td><button type="button" class="btn sec dv-mini" data-msdel="' + i + '">✕</button></td></tr>').join('')
+      + '</tbody></table></div><button type="button" class="btn sec" data-msadd="1" style="margin-top:6px">Add a milestone</button>';
+  }
   function trancheTable() {
     return '<div class="dv-x"><table class="dv-tr dv-in"><thead><tr><th style="text-align:left">Loan</th><th>Share of cost %<br><small>last loan: blank = the rest</small></th><th>Rate type</th><th>Fixed rate %</th><th>Margin over base %</th></tr></thead><tbody>'
       + S.finance.tranches.map((t, i) => '<tr><td style="text-align:left"><input data-path="finance.tranches.' + i + '.name" type="text" value="' + esc(t.name) + '" style="width:150px"></td>'
@@ -121,12 +129,12 @@
       + '<div class="card"><h3>1. The project</h3><div class="dlgrid">' + field('name', 'Scheme name', {type: 'text'}) + field('location', 'Location', {type: 'text'}) + field('start', 'Start date (month 0)', {type: 'date'})
       + select('scenario', 'Scenario', [['base', 'Base case'], ['upside', 'Upside: build -10%, values +5%'], ['downside', 'Downside: build +10%, values -5%']]) + '</div>'
       + '<p class="foot">Targets, used to mark each result as met or missed:</p><div class="dlgrid">' + field('targets.leveredProfit', 'Profit after finance £') + field('targets.leveredIrr', 'Equity IRR %', {step: 0.5}) + field('targets.unleveredIrr', 'Project IRR %', {step: 0.5}) + field('targets.multiple', 'Equity multiple', {step: 0.05}) + field('targets.profitOnGdv', 'Profit on sales value %', {step: 0.5}) + '</div></div>'
-      + '<div class="card"><h3>2. The homes</h3><p class="foot">One row per home. Value is sq ft × £ per sq ft unless you type a value. "Keep and let" homes earn rent from the month let and are valued at the end at their rent ÷ the exit yield. Months count from the start date (month 0).</p>' + unitsTable() + '</div>'
+      + '<div class="card"><h3>2. The homes</h3><p class="foot">One row per home. Value is sq ft × £ per sq ft unless you type a value. "Keep and let" homes earn rent from the month let and are valued at the end at their rent ÷ the exit yield. "Forward-funded sale" homes are sold to a housing association: type the price it pays in Value, and it is received in instalments at the milestones in section 4. Months count from the start date (month 0).</p>' + unitsTable() + '</div>'
       + '<div class="card"><h3>3. Costs</h3><div class="dlgrid">' + field('land.price', 'Land price £ (blank = sum of plots)', {placeholder: 'sum of plots'}) + select('land.tax', 'Stamp duty on land', [['nonresidential', 'Non-residential rates'], ['residential', 'Residential rates'], ['none', 'None']]) + field('land.closingPct', 'Legal and buying costs % of land', {step: 0.1})
-      + field('planning.amount', 'Planning and entitlement £') + field('build.ratePsm', 'Build cost £ per m²') + field('build.otherHardPct', 'Other hard costs % of build', {step: 0.5}) + field('fees.profPct', 'Professional fees % of build', {step: 0.5}) + field('fees.designShare', 'Of which design %')
+      + field('planning.amount', 'Planning and entitlement £') + field('s106.amount', 'Section 106 and CIL £') + field('build.ratePsm', 'Build cost £ per m²') + field('build.otherHardPct', 'Other hard costs % of build', {step: 0.5}) + field('fees.profPct', 'Professional fees % of build', {step: 0.5}) + field('fees.designShare', 'Of which design %')
       + field('statutory.pct', 'Statutory fees % of build', {step: 0.5}) + field('contingency.pct', 'Contingency % of build', {step: 0.5}) + field('developerReturn.pct', 'Development management fee %', {step: 0.5}) + field('marketing.perSqft', 'Marketing £ per sq ft', {step: 0.5}) + field('maintenance.perUnitYear', 'Maintenance £ per home') + '</div>'
       + '<h4 style="margin:14px 0 6px">When each cost is paid</h4>' + timingTable(res) + '</div>'
-      + '<div class="card"><h3>4. Sales, rent and exit</h3><div class="dlgrid">' + field('sale.agentPct', 'Estate agent % of sales', {step: 0.05}) + field('sale.legalPct', 'Legal % of sales', {step: 0.05}) + field('rent.costPct', 'Running costs % of rent (kept homes)', {step: 1}) + field('rent.exitYield', 'Exit yield % (kept homes)', {step: 0.25}) + field('rent.exitMonth', 'Month kept homes are valued (blank = 12 after letting)') + field('grant.amount', 'Grant £') + field('grant.month', 'Grant month') + '</div></div>'
+      + '<div class="card"><h3>4. Sales, rent and exit</h3><div class="dlgrid">' + field('sale.agentPct', 'Estate agent % of sales', {step: 0.05}) + field('sale.legalPct', 'Legal % of sales', {step: 0.05}) + field('rent.costPct', 'Running costs % of rent (kept homes)', {step: 1}) + field('rent.exitYield', 'Exit yield % (kept homes)', {step: 0.25}) + field('rent.exitMonth', 'Month kept homes are valued (blank = 12 after letting)') + field('grant.amount', 'Grant £') + field('grant.month', 'Grant month') + '</div>' + milestoneTable() + '</div>'
       + '<div class="card"><h3>5. Funding</h3><p class="foot">Equity pays first, up to the cap below. Then the loans fund costs in order, until each reaches its share of total cost. Interest is charged monthly on what is owed and added to the loan. Sales repay the loans in the same order, before any cash goes back to investors.</p><div class="dlgrid">' + field('finance.ltc', 'Total borrowing % of cost') + field('finance.equityFirstCap', 'Equity first, up to % of cost') + field('finance.loanFees', 'Loan fees £ (split by loan size)') + field('finance.baseRate', 'Base rate % (variable loans)', {step: 0.05}) + '</div>' + trancheTable() + '</div>'
       + '<div class="card"><h3>6. Profit share between investors and sponsor</h3><p class="foot">Investors (LP) and sponsor (GP) share cash in proportion until investors get their money back plus the first hurdle. The sponsor then takes a bigger share of cash until investors reach the second hurdle, and its tier-3 share of everything above that.</p><div class="dlgrid">' + field('waterfall.gpStake', 'Sponsor share of equity %') + field('waterfall.hurdle1', 'Hurdle 1: investor return %', {step: 0.5}) + field('waterfall.hurdle2', 'Hurdle 2: investor return %', {step: 0.5}) + field('waterfall.gpShare2', 'Sponsor share between hurdles %') + field('waterfall.gpShare3', 'Sponsor share above hurdle 2 %') + '</div></div>';
   }
@@ -224,7 +232,7 @@
     h += row('Loan fees', neg(res.finFees)) + row('Interest (added to the loans)', neg(res.interest));
     h += row('Total costs including finance', neg(res.costAll), 'dv-sub');
     h += head('2. Sales and income');
-    h += row('Home sales', res.sales) + row('Agent and legal costs of sale', res.saleCosts) + row('Rent after running costs (kept homes)', res.rentNoi) + row('Value of kept homes at exit', res.capValue) + row('Grant', res.grant);
+    h += row('Home sales', res.sales) + (res.forward && res.forward.some((v) => v) ? row('Forward-funded sales (milestone payments)', res.forward) : '') + row('Agent and legal costs of sale', res.saleCosts) + row('Rent after running costs (kept homes)', res.rentNoi) + row('Value of kept homes at exit', res.capValue) + row('Grant', res.grant);
     h += row('Net proceeds', res.proceeds, 'dv-sub');
     h += head('3. Unlevered free cash flow (the project, before any borrowing)');
     h += row('Unlevered free cash flow', res.ufcf, 'dv-key') + row('Cumulative', cumul(res.ufcf), 'dv-cum', {cumulative: true});
@@ -296,7 +304,7 @@
     const rows = [['Development cash flow: ' + (S.name || '')], ['Scenario', res.scenario], [], ['Line'].concat(P.map((m) => 'M' + m + ' ' + res.dates[m]), ['Total'])];
     rows.push(['EXPENSES']); res.lines.forEach((l) => rows.push(line(l.label, neg(l.monthly))));
     rows.push(line('Total costs before finance', neg(res.costPre)), line('Loan fees', neg(res.finFees)), line('Interest', neg(res.interest)), line('Total costs including finance', neg(res.costAll)));
-    rows.push(['SALES AND INCOME'], line('Home sales', res.sales), line('Costs of sale', res.saleCosts), line('Rent after running costs', res.rentNoi), line('Value of kept homes at exit', res.capValue), line('Grant', res.grant), line('Net proceeds', res.proceeds));
+    rows.push(['SALES AND INCOME'], line('Home sales', res.sales), line('Forward-funded sales (milestone payments)', res.forward || []), line('Costs of sale', res.saleCosts), line('Rent after running costs', res.rentNoi), line('Value of kept homes at exit', res.capValue), line('Grant', res.grant), line('Net proceeds', res.proceeds));
     rows.push(['UNLEVERED FREE CASH FLOW'], line('Unlevered free cash flow', res.ufcf));
     rows.push(['FUNDING'], line('Equity paid in', res.equityIn));
     res.tranches.forEach((t) => { rows.push(line(t.name + ' drawn', t.drawn), line(t.name + ' repaid', neg(t.repaid)), line(t.name + ' interest', t.interest)); });
@@ -345,6 +353,8 @@
       if (b.dataset.add) { const last = S.units[S.units.length - 1]; S.units.push(last ? Object.assign({}, last, {plot: (Number(last.plot) || S.units.length) + 1}) : {plot: 1, type: 'House', beds: 3, sqm: 90, psf: 350, tenure: 'sale', monthSold: 24, plotPrice: 0}); changed(el, true); }
       else if (b.dataset.copy != null) { const u = S.units[+b.dataset.copy]; S.units.splice(+b.dataset.copy + 1, 0, Object.assign({}, u, {plot: (Number(u.plot) || 0) + 1})); changed(el, true); }
       else if (b.dataset.del != null) { S.units.splice(+b.dataset.del, 1); changed(el, true); }
+      else if (b.dataset.msadd) { S.forwardFunding = S.forwardFunding || {milestones: []}; S.forwardFunding.milestones.push({label: 'Milestone', month: 0, pct: 0}); changed(el, true); }
+      else if (b.dataset.msdel != null) { S.forwardFunding.milestones.splice(+b.dataset.msdel, 1); changed(el, true); }
       else if (b.dataset.period) { period = b.dataset.period; renderResults(); }
       else if (b.dataset.act === 'example') { S = D.normalise(D.example()); store(); renderAll(el); msg('Example loaded.'); }
       else if (b.dataset.act === 'blank') { S = D.normalise({name: 'New development', units: []}); store(); renderAll(el); msg('Blank appraisal started.'); }
