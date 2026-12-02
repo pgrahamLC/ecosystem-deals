@@ -631,7 +631,7 @@
   function loadExample(id) {
     const chosen = EXAMPLES.find((item) => item.id === id);
     if (!chosen) return false;
-    fetch(chosen.file + '?v=20261218', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
+    fetch(chosen.file + '?v=20261219', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
     return true;
   }
   function ingest(text) {
