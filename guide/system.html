@@ -84,12 +84,12 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 <table>
   <tr><th>Who acts</th><th>What it does</th><th>What stops it going wrong</th></tr>
   <tr><td><span class="tag auto">Runs by itself</span></td><td>Three scheduled jobs collect data and commit it. The engine then re-matches and re-underwrites every property on each visit, grades leads, labels S106 and answers Ask Deals questions. No one prompts any of this.</td><td>Fixed rules, not judgement: the same inputs always give the same answer. Tests run before each collection. A bad key stops the job rather than writing an empty file.</td></tr>
-  <tr><td><span class="tag" style="background:#dbeafb;color:#0b4a7a">Claude agent</span></td><td>Given a goal in plain English, it plans and carries out many steps with its tools: reads email and attachments, searches BiP Tracker, edits the code, runs the tests, checks pages in a real browser, and reports what it found. This is how the platform was built and how deals such as the NIM portfolio were loaded.</td><td>It works on a branch, never the live site. Publishing needs a person to say merge. New network access and keys need approval. Confidential files are blocked from the public site.</td></tr>
+  <tr><td><span class="tag" style="background:#dbeafb;color:#0b4a7a">Claude agent</span></td><td>Given a goal in plain English, it plans and carries out many steps with its tools: reads email and attachments, searches BiP Tracker, edits the code, runs the tests, checks pages in a real browser, and reports what it found. This is how the platform was built and how deals such as the NIM portfolio were loaded. The same pattern is built into Ask Deals: once switched on, it plans its own lookups and what-ifs for each question.</td><td>It works on a branch, never the live site. Publishing needs a person to say merge. New network access and keys need approval. Confidential files are blocked from the public site.</td></tr>
   <tr><td><span class="tag man">People</span></td><td>Ask for the work, approve what is published, set the house assumptions and hurdles, and take the investment decision.</td><td>IC process. Every change is a recorded pull request that can be reverted.</td></tr>
 </table>
 <div class="grid2">
 <div class="card"><h4 style="margin:0 0 6px">Agentic today</h4><ul style="margin:0;padding-left:18px"><li>Data collection and underwriting run without anyone asking.</li><li>A Claude session completes multi-step tasks end to end, checks its own work in a browser, and stops for approval before publishing.</li></ul></div>
-<div class="card"><h4 style="margin:0 0 6px">Not agentic yet</h4><ul style="margin:0;padding-left:18px"><li>Nothing watches and acts between sessions: no alerts, no automatic tender pulls.</li><li>Ask Deals follows fixed rules; it is not an AI model.</li><li>No agent contacts owners, agents or councils. That stays with people.</li></ul></div>
+<div class="card"><h4 style="margin:0 0 6px">Not agentic yet</h4><ul style="margin:0;padding-left:18px"><li>Nothing watches and acts between sessions: no alerts, no automatic tender pulls.</li><li>The Ask Deals AI agent is built and tested with a simulated model, but is not switched on: it needs the server function deployed with an Anthropic API key and a passcode (steps in <code>supabase/functions/ask-deals/README.md</code>). Until then Ask Deals answers from fixed rules.</li><li>No agent contacts owners, agents or councils. That stays with people.</li></ul></div>
 </div>
 <p><b>Next step:</b> a scheduled weekly agent run that pulls new tenders, checks the health list below, and sends a short "this week" summary with new passes and new receivers. It would report and propose; a person would still approve anything published or sent outside.</p>
 
@@ -105,7 +105,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <tr><td>Matching</td><td><code>plan2/match-model.js</code></td><td>Reads contracts and partner records, works out what each contract asks for and which properties fit.</td></tr>
   <tr><td>Main site</td><td><code>index.html</code>, <code>assets/*.js</code></td><td>Market, Leads, Deal model, Comps and analyst tools.</td></tr>
   <tr><td>Lead fit</td><td><code>assets/lead-fit.js</code></td><td>Runs the engine on a lead when it is opened: contracts it fits and the max offer.</td></tr>
-  <tr><td>Ask Deals</td><td><code>assets/ask.js</code>, <code>assets/ask-engine.js</code>, <code>assets/ask-model.js</code></td><td>The question box. Answers come from the engine, the Leads records and the site's files: rule-based, not a language model, so it cannot invent a figure. A wider AI (a server function called <code>ask-deals</code>) is designed but not deployed.</td></tr>
+  <tr><td>Ask Deals</td><td><code>assets/ask.js</code>, <code>assets/ask-engine.js</code>, <code>assets/ask-model.js</code></td><td>The question box. Two modes. <b>Rules</b> (always available): fixed question types answered from the engine and the site's files. <b>AI agent</b> (once the server function is deployed): Claude chooses which of the site's tools to call, the browser runs them against the engine, and Claude answers from the results. Tool code and the loop are in <code>assets/ask-agent.js</code>; the key, instructions and tool definitions are in <code>supabase/functions/ask-deals/</code>.</td></tr>
   <tr><td>S106 rules</td><td><code>assets/current-lots.js</code></td><td>Decides what is S106 (listing text, registered-provider owners) and adds the "S106 · not for us" label. S106 homes are never underwritten.</td></tr>
   <tr><td>Figures-first layout</td><td><code>assets/tidy.js</code></td><td>Runs on every main-site screen: verdict and figures first, long method text folded, empty table columns hidden.</td></tr>
   <tr><td>Insolvency merge</td><td><code>assets/ch-insolvency.js</code></td><td>Adds the weekly Companies House file to owner records before Leads grades them.</td></tr>
@@ -157,7 +157,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 <h2 id="change">Changing things safely</h2>
 <ol class="steps">
   <li>Work on a branch; never edit <code>main</code> directly.</li>
-  <li>Run the tests: <code>node --test engine/*.test.cjs assets/*.test.js assets/*.test.cjs plan2/*.test.js scripts/*.test.mjs scripts/auctions/*.test.mjs scripts/distress/*.test.mjs</code>. There are 225, covering tax, costs, hurdles, matching, forecasts, the collectors and the insolvency check.</li>
+  <li>Run the tests: <code>node --test engine/*.test.cjs assets/*.test.js assets/*.test.cjs plan2/*.test.js scripts/*.test.mjs scripts/auctions/*.test.mjs scripts/distress/*.test.mjs supabase/functions/ask-deals/*.test.mjs</code>. There are over 240, covering tax, costs, hurdles, matching, forecasts, the collectors and the insolvency check.</li>
   <li>When a script or stylesheet changes, bump its <code>?v=</code> number in the page that loads it, or browsers keep the old copy.</li>
   <li>Open a pull request with what changed, why, and the effect on results (for example "passes went from 31 to 9").</li>
   <li>Merge. GitHub Pages republishes in one to two minutes.</li>
@@ -186,7 +186,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <tr><td>Contracts date</td><td>Acquisitions header</td><td>Within the last month</td></tr>
   <tr><td>Jobs</td><td>GitHub → Actions</td><td>All green; auctions ran within 6 hours</td></tr>
   <tr><td>Insolvency check</td><td>Leads, panel above the map</td><td>"Checked" within 7 days. A yellow "not running yet" notice means the key is missing.</td></tr>
-  <tr><td>Ask Deals</td><td>Any main-site screen, bottom right</td><td>"What should we buy?" returns the same count as the Buy list</td></tr>
+  <tr><td>Ask Deals</td><td>Any main-site screen, bottom right</td><td>"What should we buy?" returns the same count as the Buy list. The header reads "AI agent on" once the agent is deployed and unlocked.</td></tr>
   <tr><td>BiP Tracker</td><td>Contracts → Forecast, "checked" date</td><td>Within 30 days</td></tr>
   <tr><td>Live data</td><td>Main site header</td><td>No "could not load" message</td></tr>
 </table></div>
@@ -199,7 +199,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <tr><td>Supabase</td><td>Project URL and public key in <code>index.html</code></td><td>The public key reads owner data and writes deal stages. Confirm row-level security allows writes to the stage column only.</td></tr>
   <tr><td>EPC register token</td><td>Used locally by <code>match_epc_sales.py</code></td><td>Personal GOV.UK One Login token; do not commit.</td></tr>
   <tr><td>BiP Tracker</td><td>Claude connector</td><td>Daily results budget; pulls are manual.</td></tr>
-  <tr><td>Wider AI for Ask Deals</td><td>Supabase server function <code>ask-deals</code> (not deployed)</td><td>Would hold an AI key and a passcode on the server. Until it is deployed, Ask Deals answers only from the site's own data and the button for it is hidden.</td></tr>
+  <tr><td>Ask Deals AI agent</td><td>Supabase Edge Function <code>ask-deals</code> with secrets <code>ANTHROPIC_API_KEY</code> and <code>ASK_PASSCODE</code> (not deployed yet)</td><td>The key stays on the server. Users type the passcode once per device. Questions and the data looked up go to Anthropic's API under our key; nothing is stored. Set a monthly spend limit on the key.</td></tr>
 </table></div>
 
 <h2 id="limits">Known limits</h2>
@@ -213,7 +213,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <li><b>The watchlist rests on a small sample.</b> It is built from 32 failures and tested on the same data, so use it as a ranking only.</li>
   <li><b>Notes and personal assumptions live in the browser.</b> They are not shared and are lost if the browser is cleared.</li>
   <li><b>S106 is detected, not looked up.</b> A home is labelled S106 when the listing says so or the owner's name or business code marks it as a registered provider. There is no register check, so some S106 homes will be missed and should be confirmed in legal due diligence.</li>
-  <li><b>Ask Deals is rule-based.</b> It answers a fixed set of question types well and says so when it cannot match a question. It does not reason about new questions.</li>
+  <li><b>Ask Deals is rule-based until the agent is switched on.</b> In rules mode it answers a fixed set of question types and says so when it cannot match one. The agent can combine lookups and run what-ifs, but every figure still comes from the engine through a tool, and it can only read: it cannot publish, bid or contact anyone.</li>
   <li><b>Two headers.</b> Acquisitions and the main site still have separate headers and menus.</li>
   <li><b>Seller type is often unstated.</b> Many auction lots do not name the seller, so true lender sales can sit in "ungraded".</li>
 </ul>
@@ -223,6 +223,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 <h3>Now</h3>
 <ul>
   <li>Set the Companies House key, so band A refreshes weekly and new receivers appear on Mondays.</li>
+  <li>Switch on the Ask Deals AI agent: deploy the server function and add the two secrets.</li>
   <li>Feed three to five real IC models into the engine and reconcile costs, rent and exit, so the house view matches how we actually underwrite.</li>
   <li>Put BiP Tracker pulls on a monthly calendar, with a named owner.</li>
   <li>Confirm the shared database only lets the site's public key write the deal-stage column.</li>

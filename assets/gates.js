@@ -525,6 +525,34 @@
     if (typeof uwUpdate === 'function') uwUpdate();
     else schedulePaint();
   }
+  // Run the open deal (or one of its scenarios) with some inputs changed, without touching what is on screen.
+  // Used by Ask Deals for "what if" questions. Everything it changes is put back before it returns.
+  function evaluate(scenarioId, overrides) {
+    if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
+    const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
+      operatorIncome: operatorIncome, cheque: cheque, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures};
+    try {
+      const base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
+      const o = overrides || {};
+      if (o.price != null) base.portfolio.price = Number(o.price);
+      if (o.annualRent != null) base.portfolio.annualRent = Number(o.annualRent);
+      if (o.runningCostsPct != null) base.costs.runningCostsPct = Number(o.runningCostsPct);
+      if (o.exitYieldPct != null) base.assumptions.exitYieldPct = Number(o.exitYieldPct);
+      if (o.ltvPct != null) base.debt.ltvPct = Number(o.ltvPct);
+      base.evidence = Object.assign({}, keep.evidence);
+      deal = base;
+      const result = current();
+      const figures = lastFigures ? Object.assign({}, lastFigures) : null;
+      const out = typeof UW.compute === 'function' ? UW.compute(UW.state) : null;
+      return {result: result, figures: figures, price: base.portfolio.price, annualRent: base.portfolio.annualRent,
+        noi: out && out.noi, runningCosts: out && out.annualOpex, allIn: out && out.allIn};
+    } catch (error) {
+      return {error: String(error && error.message || error)};
+    } finally {
+      deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
+      cheque = keep.cheque; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures;
+    }
+  }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
   function loadExample(id) {
     const chosen = EXAMPLES.find((item) => item.id === id);
@@ -791,5 +819,6 @@
   }
   boot();
   window.lcGates = {paint, current, loadExample, load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN,
+    evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
     loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: deal.portfolio.price, rent: deal.portfolio.annualRent} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();
