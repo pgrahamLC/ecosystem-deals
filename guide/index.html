@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laurito Capital — User guide</title>
 <link rel="icon" href="../assets/laurito-mark.png">
-<link rel="stylesheet" href="guide.css?v=20261211">
+<link rel="stylesheet" href="guide.css?v=20261213">
 </head>
 <body>
 <header class="top">
@@ -143,13 +143,16 @@
 <ol class="steps">
   <li><b>Pick the deal.</b> Choose a published example, or <b>Load a deal</b> to open a deal file from your computer. A loaded file stays on your computer; nothing is uploaded. Confidential deals are kept as files, not on the site.</li>
   <li><b>Scenarios</b> (if the deal file has them). Each button is the same deal under different assumptions: price, rent, running costs or exit. The line underneath says what the selected one means.</li>
-  <li><b>Verdict and key figures.</b> Pass or fail, hurdles cleared, yield on cost, return before and after the loan, equity multiple and interest cover.</li>
+  <li><b>Verdict and key figures.</b> Pass or fail, hurdles cleared, the entry and exit yield, yield on cost, return before and after the loan, equity multiple, interest cover, and the highest price at which the numbers pass.</li>
+  <li><b>Rents, home by home</b> (where the deal file lists its homes). What each home pays today, the bracket the landlord rent card allows for it, whether today's rent sits inside that bracket, and any repositioned screen rent, with yearly totals.</li>
   <li><b>What the "Needs evidence" hurdles need.</b> The document or IC decision that would close each open hurdle (see the table under <a href="#hurdles">The 14 hurdles</a>).</li>
   <li><b>The 14 hurdles</b>, grouped as: does it make enough, can the loan be carried, what if it gets worse. Click one to see why. Tick boxes record evidence on file.</li>
   <li><b>Inputs</b> (folded). Open to change the price, rent, costs, loan or exit; everything above re-runs.</li>
 </ol>
+<p><b>Exit.</b> The standard exit is a sale of the homes occupied, with their income, at the same net initial yield they were bought at, so no gain or loss comes from yield movement. The worse case adds half a point to that yield and cuts rent 10%. The hurdle tests still measure against the house 6% market yield. You can type your own exit yield under Inputs.</p>
+<p><b>Rent card.</b> The MCC landlord rent card is loaded: the monthly rent the operator can pay a landlord by scheme (MCC in borough, MCC out of borough, DH) and bedrooms (2, 3 or 4), with the postcode rule for in and out of borough. The published <b>NIM example</b> uses it; addresses and names are removed from that example.</p>
 <p>Purchase tax follows the postcode: SDLT in England, LBTT plus the 8% Additional Dwelling Supplement in Scotland, LTT in Wales. <b>Save this deal</b> downloads the deal file. A single-property <b>quick model</b> with an Excel export sits in a fold at the bottom.</p>
-<figure><img src="img/site-deal.jpg" alt="Deal model with an example loaded: scenarios, verdict, key figures, evidence needed and hurdles" loading="lazy"><figcaption>Deal model with an example loaded: scenarios, the verdict and figures, the evidence needed, then the hurdles.</figcaption></figure>
+<figure><img src="img/site-deal.jpg" alt="Deal model with an example loaded: scenarios, verdict, key figures, evidence needed and hurdles" loading="lazy"><figcaption>Deal model with the NIM example loaded: scenarios, the verdict and figures, the evidence needed, and rents home by home against the MCC rent card.</figcaption></figure>
 
 <h3 id="comps">Comps</h3>
 <p>HM Land Registry sold prices since 2016 for each area, by local authority, district or sector, home type and years. A yield is shown only when the same lot states both rent and price.</p>
@@ -169,6 +172,7 @@
 
 <h3 id="ask">Ask Deals</h3>
 <p>A question box that answers from the same engine as Acquisitions and the files on this site. It gives the figure and where it comes from, and never makes one up.</p>
+<p>It has two modes. In <b>rules mode</b> (always available) it answers the question types in the table below. With the <b>AI agent</b> switched on, it can also combine lookups and answer follow-ups and what-ifs, such as "which Bristol lead is worth approaching first and what could we offer?" or "what if we paid £700k for the open deal?". The agent looks every figure up with the site's own engine and says what it looked up. The header reads "AI agent on" when it is active; the first time, choose <b>Ask the AI agent</b> and enter the passcode. If the agent is unavailable, you get the rules answer instead.</p>
 <div class="grid2">
 <div>
 <table>
