@@ -184,7 +184,7 @@
     const places = Object.keys(s.summary.places).map(function (c) { return [c, name(c)]; });
     const typeWord = {all: 'homes', F: 'flats', T: 'terraced houses', S: 'semi-detached houses', D: 'detached houses'}[s.type];
     host.innerHTML = '<div class="cx">'
-      + '<div class="cx-top"><div><p class="cx-kicker">Comps · Land Registry sold prices</p><h1>What do ' + typeWord + ' sell for in ' + esc(areaLabel()) + '?</h1></div>'
+      + '<div class="cx-top"><div><p class="cx-kicker">Market · Sold prices</p><h1>What do ' + typeWord + ' sell for in ' + esc(areaLabel()) + '?</h1></div>'
       + '<form class="cx-search" id="cx_search"><label for="cx_q">Jump to a postcode</label><div><input id="cx_q" placeholder="M14, BS5 6 or L4 3RT" autocomplete="off"><button type="submit" class="cx-go">Go</button></div>' + (ui.miss ? '<small class="cx-miss">' + esc(ui.miss) + '</small>' : '') + '</form></div>'
       + '<div class="cx-pick"><div class="cx-chips" role="group" aria-label="Place">' + chips(places, s.city, 'data-city') + '</div><div class="cx-chips" role="group" aria-label="Type of home">' + chips(TYPES, s.type, 'data-type') + '</div></div>'
       + crumb()
@@ -192,7 +192,7 @@
       + '<div class="cx-two">' + trend(years, cal, s.type) + typeBars(years, cal, s.type) + '</div>'
       + ranking(cal, s.type)
       + rentStrip()
-      + '<div class="cx-foot"><button type="button" class="cx-btn" data-sales="1">See the individual sales</button><span>Standard sales of existing homes, new-build excluded. A median is shown only with 5 or more sales. Retrieved ' + esc(s.summary.retrieved || '') + '; the latest months are still being registered. Contains HM Land Registry data © Crown copyright.</span></div>'
+      + '<div class="cx-foot"><button type="button" class="cx-btn" data-sales="1">See the individual sales</button></div>'
       + '</div>';
     wire(host);
   }

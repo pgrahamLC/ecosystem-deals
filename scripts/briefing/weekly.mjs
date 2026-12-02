@@ -145,7 +145,7 @@ export async function main(argv) {
   const today = new Date().toISOString().slice(0, 10);
   const previous = read(path.relative(ROOT, OUT), null);
   const f = facts({E: loadEngine(), today, previous});
-  let text = plain(f), by = 'rules', note = 'Facts only: add the ANTHROPIC_API_KEY secret for a written briefing.';
+  let text = plain(f), by = 'rules', note = '';
   if (process.env.ANTHROPIC_API_KEY) {
     try {
       const {default: Anthropic} = await import('@anthropic-ai/sdk');

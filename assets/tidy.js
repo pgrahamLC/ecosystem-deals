@@ -131,8 +131,52 @@
   }
 
   let timer = null;
+  // No caveats, method notes or source footnotes on the pages: they are in the Guide. A fold whose title is one of
+  // these is hidden, and so are the small grey source lines.
+  const NOTE_FOLD = /^(method and caveats|sources and caveats|caveats|method|sources|how this evidence works|why these signals.*|what the colours mean.*|how it works|details)$/i;
+  function hideNotes() {
+    document.querySelectorAll('details > summary').forEach(function (s) {
+      const d = s.parentElement;
+      if (d.closest('#dev_body, #askd-pane') || d.dataset.keep) return;
+      if (NOTE_FOLD.test((s.textContent || '').replace(/\s+/g, ' ').trim())) d.hidden = true;
+    });
+    document.querySelectorAll('p.bd-src, .bd-src, .lc-src, p.src, .foot.src').forEach(function (p) { if (!p.closest('#dev_body')) p.hidden = true; });
+    // Method sentences that sit in the page rather than in a fold.
+    document.querySelectorAll('[id$="_view"] p, #map_side p, [id$="_view"] .sub').forEach(function (p) {
+      if (p.closest('#dev_body, #askd-pane, details[open] table')) return;
+      if (/^(Medians use|HM Land Registry Price Paid extracts|Observed transactions|All-size evidence|Low and high are|Click a postcode sector|In this evidence file|Agent market views|Where the auctioneer did not print|Official monthly UC|Choose the full property postcode)/.test((p.textContent || '').trim())) p.hidden = true;
+    });
+    // The yield evidence tables are working notes for analysts (derived and unverified yields); hidden from the pages.
+    document.querySelectorAll('[id$="_view"] h2, [id$="_view"] h3').forEach(function (h) {
+      if (/\bNIY\b|^Yield evidence|yield by area and asset/i.test(h.textContent || '')) { const box = h.closest('section, article, .card, .cx-card') || h.parentElement; if (box && !box.closest('#dev_body')) box.hidden = true; }
+    });
+  }
+  // Plain words in titles, labels, table headings and menus. Figures and inputs are never touched.
+  const PLAIN = [
+    [/\s*LHA is demand backed by the housing allowance\.?/g, ''], [/\bLHA backed demand\b/g, 'housing-allowance demand'],
+    [/\bAn LHA route\b/g, 'A housing-allowance route'], [/\bMack Living, LHA, or both\b/g, 'Mack Living, the housing allowance, or both'],
+    [/\bLocal OMV \/ LHA\b/g, 'Value vs allowance'], [/\bOMV\b/g, 'market value'], [/\bNIY\b/g, 'yield'],
+    [/\bLocal Housing Allowance \(LHA\)/g, 'housing allowance'], [/\bLHA\b/g, 'housing allowance'], [/\bBRMA\b/g, 'allowance area'],
+    [/\bLTV\b/g, 'loan to value'], [/\bLTC\b/g, 'loan to cost'], [/\bEPC\b/g, 'energy rating'], [/\bGates screen\b/g, 'Price screen'],
+    [/\bFloor-area cohort\b/g, 'Size of home']
+  ];
+  function plainWords() {
+    document.querySelectorAll('#lc_screen p, #lc_screen li, #lc_screen td, #lc_screen .sub, h1, h2, h3, h4, summary, th, label, .bd-kicker, .bd-tile > span, .kpi small, .tile span, #lc_sub button, .lc-more-menu b, .lc-more-menu span').forEach(function (el) {
+      if (el.closest('#dev_body, #askd-pane, input, select, textarea')) return;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        if (n.parentElement && n.parentElement.closest('select, option, input, textarea')) continue;
+        let t = n.textContent, u = t;
+        PLAIN.forEach(function (r) { u = u.replace(r[0], r[1]); });
+        if (u !== t) n.textContent = u.replace(/^housing allowance/, 'Housing allowance').replace(/^market value/, 'Market value').replace(/^yield/, 'Yield').replace(/^energy rating/, 'Energy rating').replace(/^loan to value/, 'Loan to value');
+      }
+    });
+  }
   function run() {
     timer = null;
+    try { hideNotes(); } catch (e) { /* keep the page */ }
+    try { plainWords(); } catch (e) { /* keep the page */ }
     try { hideTakeaways(document); } catch (e) { /* keep the page */ }
     try { tidyDeal(); } catch (e) { if (window.console) console.warn('tidy deal', e && e.message); }
     try { tidyNotes(); } catch (e) { /* keep the page */ }

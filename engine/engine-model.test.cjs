@@ -178,7 +178,7 @@ test('acquisition costs and works are in the all-in cost', () => {
   const allIn = p.rows[p.rows.length - 1].value;
   assert.equal(Math.round(allIn), Math.round(u.price + u.costs.acq.total + u.costs.works.total));
   assert.equal(Math.round(u.run.result.allIn), Math.round(allIn));
-  assert.ok(p.rows.some((r) => /EPC/.test(r.label)) && p.rows.some((r) => /Contingency/.test(r.label)));
+  assert.ok(p.rows.some((r) => /Energy rating upgrade/.test(r.label)) && p.rows.some((r) => /Contingency/.test(r.label)));
 });
 
 test('a stated window that has passed reads as overdue', () => {
