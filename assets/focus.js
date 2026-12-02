@@ -398,11 +398,21 @@
 
   function foldStatic() {
     const aside = document.querySelector('aside.card');
-    if (aside) {
-      fold(aside, 'Caveats');
-      // Caveats sit at the foot of the page, not above the content.
-      const box = aside.closest('details.lc-fold');
-      if (box && box.parentNode && box.parentNode.lastElementChild !== box) box.parentNode.appendChild(box);
+    if (aside && !aside.dataset.moved) {
+      // One place for caveats: the footer's "Sources and caveats". A second Caveats fold on every page was noise.
+      const foot = document.querySelector('footer.lc-note details.lc-inline');
+      if (foot) {
+        const box = document.createElement('div');
+        box.className = 'lc-caveats';
+        while (aside.firstChild) box.appendChild(aside.firstChild);
+        foot.appendChild(box);
+        aside.dataset.moved = '1';
+        aside.hidden = true;
+      } else {
+        fold(aside, 'Caveats');
+        const fbox = aside.closest('details.lc-fold');
+        if (fbox && fbox.parentNode && fbox.parentNode.lastElementChild !== fbox) fbox.parentNode.appendChild(fbox);
+      }
     }
     const legend = document.querySelector('.legend');
     if (legend) fold(legend, 'Method');
