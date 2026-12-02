@@ -180,3 +180,10 @@ test('acquisition costs and works are in the all-in cost', () => {
   assert.equal(Math.round(u.run.result.allIn), Math.round(allIn));
   assert.ok(p.rows.some((r) => /EPC/.test(r.label)) && p.rows.some((r) => /Contingency/.test(r.label)));
 });
+
+test('a stated window that has passed reads as overdue', () => {
+  const c = {fw: {next_window: 'Nov 2026'}, stage: {bucket: 'upcoming', key: 'forthcoming'}, req: {name: 'x'}};
+  const f = E.forecastOf(c, '2026-12-01', null);
+  assert.match(f.label, /^Overdue: stated 2026-11/);
+  assert.equal(E.forecastOf(c, '2026-10-15', null).label.indexOf('Overdue'), -1);
+});
