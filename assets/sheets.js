@@ -121,7 +121,8 @@
         'A missing comparison is not yet recorded. It is not zero.'
       ]);
     }
-    if (name === 'comps') return compsHead(title, root);
+    // Comps draws its own header and charts (assets/comps-dash.js).
+    if (name === 'comps') return document.getElementById('cx_root') ? null : compsHead(title, root);
     if (name === 'pipeline') return pipelineHead(title, root);
     // Map, Local OMV / LHA, Demand, Shortlist and Overview: the widget is the picture. Title only.
     return top(title);

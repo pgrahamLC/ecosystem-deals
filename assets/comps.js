@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const TYPE_LABEL = {all: 'All existing homes', F: 'Flat', T: 'Terraced', S: 'Semi-detached', D: 'Detached'};
+  const SLUG = {Manchester: 'manchester', Cheltenham: 'cheltenham', Bristol: 'bristol', Liverpool: 'liverpool', Cheshire: 'cheshire', Birmingham: 'birmingham'};
   const state = {summary: null, city: 'Manchester', level: 'la', area: '', type: 'all', from: '2016', to: '2026', q: '', sales: {}, yields: null, rents: null, lha: null, checks: null, ppsqft: null, saleSort: {key: 'date', dir: 'desc'}};
 
   function esc(s) {
@@ -84,11 +85,11 @@
     sec.id = 'comps_view';
     sec.className = 'hidden';
     sec.style.margin = '16px 24px';
-    sec.innerHTML = '<div class="card"><h2>Comps: what did homes sell for, and what is the rent evidence?</h2><p class="lead">HM Land Registry Price Paid extracts from 2016 cover Manchester, Cheltenham, Bristol, Liverpool, Cheshire and Birmingham. The three newer extracts use the same postcode split as the auctions. Rents are the open-market local-authority average for September 2026, not a street comp. A yield is shown only where one public auction lot states both a price and a rent. £/sq ft needs a matched EPC and stays blank where that certificate is missing. Liverpool, Cheshire and Birmingham show the 2025 median sale instead.</p><div id="comps_meta" class="foot">Loading Price Paid summary…</div><div class="ctl" style="margin-top:10px"><label>Place <select id="comp_city"></select></label><label>Cut <select id="comp_level"><option value="la">Whole local authority</option><option value="district">Postcode district</option><option value="sector">Postcode sector</option></select></label><label>Area <select id="comp_area"></select></label><label>Type <select id="comp_type"></select></label><label>From <select id="comp_from"></select></label><label>To <select id="comp_to"></select></label><input id="comp_q" placeholder="Filter area list" style="width:160px"></div><div id="comp_table"></div><div id="comp_ppsqft"></div><div class="ctl"><button class="btn" id="comp_load" type="button">Load individual sales</button><button class="btn sec" id="comp_csv" type="button">Download this filter (CSV)</button><span class="foot" id="comp_sales_note"></span></div><div id="comp_sales"></div></div><div class="card" id="comp_area_yields"><p class="foot">Loading yields by place…</p></div><div class="g2"><div class="card" id="comp_rents"></div><div class="card" id="comp_yields"></div></div>';
+    sec.innerHTML = '<div id="cx_root" class="sheet-keep"></div><details id="cx_more" class="cx-more"><summary>Year-by-year table, £ per sq ft, individual sales and yield evidence</summary><div class="card"><h2>Comps: what did homes sell for, and what is the rent evidence?</h2><p class="lead">HM Land Registry Price Paid extracts from 2016 cover Manchester, Cheltenham, Bristol, Liverpool, Cheshire and Birmingham. The three newer extracts use the same postcode split as the auctions. Rents are the open-market local-authority average for September 2026, not a street comp. A yield is shown only where one public auction lot states both a price and a rent. £/sq ft needs a matched EPC and stays blank where that certificate is missing. Liverpool, Cheshire and Birmingham show the 2025 median sale instead.</p><div id="comps_meta" class="foot">Loading Price Paid summary…</div><div class="ctl" style="margin-top:10px"><label>Place <select id="comp_city"></select></label><label>Cut <select id="comp_level"><option value="la">Whole local authority</option><option value="district">Postcode district</option><option value="sector">Postcode sector</option></select></label><label>Area <select id="comp_area"></select></label><label>Type <select id="comp_type"></select></label><label>From <select id="comp_from"></select></label><label>To <select id="comp_to"></select></label><input id="comp_q" placeholder="Filter area list" style="width:160px"></div><div id="comp_table"></div><div id="comp_ppsqft"></div><div class="ctl"><button class="btn" id="comp_load" type="button">Load individual sales</button><button class="btn sec" id="comp_csv" type="button">Download this filter (CSV)</button><span class="foot" id="comp_sales_note"></span></div><div id="comp_sales"></div></div><div class="card" id="comp_area_yields"><p class="foot">Loading yields by place…</p></div><div class="g2"><div class="card" id="comp_rents"></div><div class="card" id="comp_yields"></div></div></details>';
     (document.getElementById('app') || document.body).appendChild(sec);
     sec.querySelector('#comp_city').onchange = function (e) { state.city = e.target.value; state.area = ''; state.lastFilter = null; fillAreas(); draw(); drawPpsqft(null); drawRents(); drawYields(); if (window.lcDrawAreaYields) window.lcDrawAreaYields(); };
     function refreshLoadedSales() {
-      const slug = {Manchester: 'manchester', Cheltenham: 'cheltenham', Bristol: 'bristol'}[state.city];
+      const slug = SLUG[state.city];
       if (state.sales[slug] && document.getElementById('comp_sales').querySelector('table')) loadSales(true);
       else drawPpsqft(null);
     }
@@ -165,6 +166,7 @@
   function draw() {
     const host = document.getElementById('comp_table');
     const node = currentNode();
+    if (window.lcCompsDash) { try { window.lcCompsDash.paint(); } catch (e) { console.log('comps dash', e); } }
     if (!host) return;
     if (!node) {
       host.innerHTML = '<h3>' + esc(state.city) + '</h3><p>No HM Land Registry Price Paid extract is loaded for ' + esc(state.city) + '. Nothing has been estimated. Manchester, Cheltenham and Bristol are the extracts in this copy.</p>';
@@ -289,7 +291,8 @@
     return '<th' + (left ? ' class="l"' : '') + '><button type="button" data-sort="' + key + '" class="btn sec" style="min-height:36px">' + label + mark + '</button></th>';
   }
   async function loadSales(render) {
-    const slug = {Manchester: 'manchester', Cheltenham: 'cheltenham', Bristol: 'bristol'}[state.city];
+    const slug = SLUG[state.city];
+    if (!slug) throw new Error('no sales file for ' + state.city);
     if (!state.sales[slug]) {
       document.getElementById('comp_sales_note').textContent = 'Loading ' + state.city + ' sales…';
       const res = await fetch('comps/sales_' + slug + '.csv');
@@ -454,6 +457,27 @@
     drawYields();
     if (window.lcDrawAreaYields) window.lcDrawAreaYields();
   }
+
+  // One place to change the selection, used by the dashboard chips, the district ranking and the search box.
+  function setSelection(patch) {
+    if (patch.city && patch.city !== state.city) { state.city = patch.city; state.level = 'la'; state.area = ''; state.lastFilter = null; }
+    if (patch.level) { state.level = patch.level; state.area = patch.level === 'la' ? '' : (patch.area || ''); }
+    if (patch.type) state.type = patch.type;
+    const put = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+    put('comp_city', state.city); put('comp_level', state.level); put('comp_type', state.type);
+    state.q = ''; put('comp_q', '');
+    const want = state.area;
+    fillAreas();
+    if (want) { state.area = want; put('comp_area', want); }
+    draw();
+    const slug = SLUG[state.city];
+    if (state.sales[slug] && document.getElementById('comp_sales') && document.getElementById('comp_sales').querySelector('table')) loadSales(true).catch(function () {});
+    else drawPpsqft(null);
+    drawRents(); drawYields();
+    if (window.lcDrawAreaYields) window.lcDrawAreaYields();
+  }
+  window.lcComps = {state: state, TYPE_LABEL: TYPE_LABEL, place: place, set: setSelection, sectorOf: sectorOf, rentNames: rentNames, lhaNames: lhaNames, lhaAmount: lhaAmount,
+    showSales: function () { const d = document.getElementById('cx_more'); if (d) { d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'start'}); } return loadSales(true); }};
 
   function openForPostcode(pc) {
     const city = cityForPc(pc);
