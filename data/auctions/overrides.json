@@ -1,0 +1,12 @@
+{
+  "note": "Facts read by hand from a lot's own page, re-applied after every collection so a catalogue misread cannot overwrite them. Each entry matches a current lot by the start of its address and its postcode.",
+  "overrides": [
+    {
+      "address_starts": "131 Priory Road",
+      "postcode": "L4 2SG",
+      "set": {"guide_price": 130000, "guide_price_text": "£130,000+", "property_type": "5 bedroom end terrace", "bedrooms": 5, "tenure": "freehold", "auction_date": "2026-12-10", "lot_number": "65"},
+      "checked": "2026-12-02",
+      "source": "Countrywide Property Auctions lot page, lot 65, read 2 December 2026"
+    }
+  ]
+}

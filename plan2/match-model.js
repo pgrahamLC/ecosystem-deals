@@ -322,7 +322,8 @@
         id: 'lot:' + (lot.source_url || lot.title || lot.address || out.length),
         channel: 'auction',
         live: true,
-        address: lot.title || lot.address || NOT,
+        // The address identifies the home; some auction houses title a lot "1 Bedroom Flat", which names nothing.
+        address: lot.address || lot.title || NOT,
         postcode: lot.postcode || '',
         city: lot.city || '',
         town: place.town,

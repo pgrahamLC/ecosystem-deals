@@ -90,10 +90,16 @@
   function findSite(query, e) {
     const words = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; });
     if (!words.length) return null;
+    const ql = String(query).toLowerCase();
     let best = null, bestScore = 0;
     e.R.sites.forEach(function (s) {
       const a = String(s.site.address + ' ' + (s.site.postcode || '') + ' ' + (s.site.town || '')).toLowerCase();
-      const score = words.filter(function (w) { return a.indexOf(w) >= 0; }).length / words.length;
+      let score = words.filter(function (w) { return a.indexOf(w) >= 0; }).length / words.length;
+      // Two lots on one street share most words: the one whose first address line and postcode appear in the
+      // question wins, so "12 X Street M1 1AA" never opens 14 X Street.
+      const first = String(s.site.address).split(',')[0].toLowerCase().trim();
+      if (first && ql.indexOf(first) >= 0) score += 0.5;
+      if (s.site.postcode && ql.indexOf(String(s.site.postcode).toLowerCase()) >= 0) score += 0.25;
       if (score > bestScore) { best = s; bestScore = score; }
     });
     return bestScore >= 0.6 ? best : null;

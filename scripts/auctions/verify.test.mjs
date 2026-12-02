@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractFacts, applyFacts, verifyLots } from './verify.mjs';
+import { extractFacts, applyFacts, verifyLots, applyOverrides } from './verify.mjs';
 
 const priory = `<html><body><h1>131 Priory Road, Liverpool, Merseyside, L4 2SG</h1><p>Lot 65 Guide Price: &pound;130,000+* Auction Date : Thursday 10th December 2026</p>
 <p>A substantial double fronted 5 bedroom end terrace property benefitting from double glazing. Five bedrooms, W.C. EPC Rating D Council Tax Band B Tenure Freehold. Deposit £1,500</p></body></html>`;
@@ -58,4 +58,34 @@ test('a page without this lot\'s address changes nothing and is marked unverifie
   assert.equal(lots[0].guide_price, 50000);
   assert.match(lots[0].page_checked.unverified, /not found/);
   assert.equal(r.address_not_on_page, 1);
+});
+
+test('Auction House pages: "Guide Price*:" with the guide just before the address, and ranges kept as ranges', () => {
+  const ah = '<div id="lotnav"><ul><li>For Sale By Auction</li><li>Guide Price*: £150,000</li></ul><p><b>1 High Street, Manchester, M1 1AA</b></p><p>A 2 bedroom terraced house.</p></div>';
+  const f = extractFacts(ah, '1 High Street, Manchester, M1 1AA');
+  assert.deepEqual([f.guide, f.guideOnPage, f.beds, f.type, f.ambiguous], [150000, true, 2, 'terraced', false]);
+  assert.equal(extractFacts('<p>1 High Street</p><span>Guide Price* £85,000+</span>', '1 High Street').guideText, '£85,000+');
+  const r = extractFacts('<p>1 High Street</p> *Guide £60,000 - £70,000', '1 High Street');
+  assert.deepEqual([r.guide, r.guideRange, r.guideOnPage], [null, '£60,000 to £70,000', true]);
+  const lot = {guide_price: 60000, guide_price_text: '£60,000', status: 'upcoming'};
+  const ch = applyFacts(lot, r, '2026-12-02');
+  assert.equal(lot.guide_price, null); assert.equal(lot.guide_price_text, '£60,000 to £70,000'); assert.match(ch[0], /to the range/);
+});
+
+test('another lot listed on the same page loses to the guide nearest this lot; a close call is ambiguous', () => {
+  const page = '<p>Similar: 9 Elm Road, guide price £45,000, 2 bed flat</p>' + 'x'.repeat(900) + '<li>Guide Price*: £150,000</li><p>1 High Street, Manchester</p><p>3 bedroom terrace</p>';
+  const f = extractFacts(page, '1 High Street, Manchester');
+  assert.deepEqual([f.guide, f.beds, f.ambiguous], [150000, 3, false]);
+  const after = '<p>9 Elm Road guide price £45,000</p><p>1 High Street</p><p>Guide price £150,000</p>';
+  assert.equal(extractFacts(after, '1 High Street').guide, 150000);
+  const close = '<p>1 High Street</p><p>Guide price £150,000 or lot 2 guide price £45,000</p>';
+  assert.equal(extractFacts(close, '1 High Street').ambiguous, true);
+});
+
+test('a hand-checked correction wins over the catalogue on every run', () => {
+  const lots = [{address: '131 Priory Road, Liverpool', postcode: 'L4 2SG', guide_price: 18000, property_type: 'Unclassified'}, {address: '131 Priory Road, Bootle', postcode: 'L20 1AA', guide_price: 99000}];
+  const file = {overrides: [{address_starts: '131 Priory Road', postcode: 'L4 2SG', set: {guide_price: 130000, bedrooms: 5}, checked: '2026-12-02'}]};
+  assert.equal(applyOverrides(lots, file, '2026-12-03'), 1);
+  assert.deepEqual([lots[0].guide_price, lots[0].bedrooms, lots[0].page_checked.by_hand, lots[0].page_checked.verified], [130000, 5, true, true]);
+  assert.equal(lots[1].guide_price, 99000, 'a different postcode is left alone');
 });

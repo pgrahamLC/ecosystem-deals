@@ -14,7 +14,8 @@
   S.evidence = load('evidence', {});
   S.note = load('note', []);
   S.folds = load('folds', {});
-  S.shut = load('shut', {closed: true});
+  // Open on the confirmed contracts only; the other groups are one click away.
+  S.shut = load('shut', {active: true, upcoming: true, closed: true});
 
   // ---------- format ----------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
@@ -185,6 +186,12 @@
     const all = pool();
     const counts = {};
     Object.keys(LISTS).forEach(function (key) { counts[key] = all.filter(LISTS[key][1]).length; });
+    // Open on a list that has properties: an empty "Pass" table as the first thing on the page says nothing.
+    if (!S.listChosen && !counts[S.list]) {
+      const first = ['pass', 'check', 'lower', 'all'].find(function (key) { return LISTS[key] && counts[key]; });
+      if (first && first !== S.list) { S.autoList = first; S.list = first; }
+    }
+    const auto = !S.listChosen && S.autoList && S.list === S.autoList && !counts.pass ? 'Nothing passes cleanly yet, so this shows ' + LISTS[S.list][0] + '.' : '';
     const q = S.q.toLowerCase();
     const rows = all.filter(LISTS[S.list][1]).filter(function (s) {
       return (!S.town || s.site.town === S.town) && (!q || (s.site.address + ' ' + s.site.town).toLowerCase().indexOf(q) >= 0);
@@ -193,11 +200,11 @@
     const lv = live();
     const soon = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; }).length;
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<ol class="howto"><li><b>1</b> Pick a property that passes</li><li><b>2</b> Open it: max bid, income to cash, 14 hurdles, contracts</li><li><b>3</b> Add to note, then Export note for IC</li></ol>';
-    h += '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
+    let h = '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
     h += '<div class="ctl">' + Object.keys(LISTS).map(function (key) { return '<button type="button" class="chip' + (S.list === key ? ' on' : '') + '" data-list="' + key + '">' + LISTS[key][0] + ' <b>' + counts[key] + '</b></button>'; }).join('')
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
+    if (auto) h += '<p class="sub" style="margin:-4px 0 8px">' + esc(auto) + '</p>';
     h += noteBar();
     h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
@@ -210,6 +217,7 @@
     if (!rows.length) h += '<tr><td colspan="9" class="faint">Nothing here.</td></tr>';
     h += '</tbody></table></div>';
     h += '<details class="how"><summary>How it works</summary><ul>'
+      + '<li><b>The route:</b> pick a property, open it for the max bid, income to cash, the 14 hurdles and the contracts it fits, then add it to the note and export the note for IC.</li>'
       + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings. A property is matched to the contracts that cover its town.</li>'
       + '<li><b>No contract yet</b>: properties in a town with no contract on file. They are underwritten the same way, and cannot be a Pass until a contract is added for that town.</li>'
       + '<li>Rent to us is ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance for the bed count. Contracts do not publish the rent paid to owners.</li>'
@@ -244,7 +252,7 @@
     let h = '<div class="ctl">' + view('status', 'Where they stand') + view('forecast', 'Forecast: when they open') + '</div>';
     if (S.cview === 'forecast') return h + forecastView();
     h += '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
-    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage</th><th>Evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage and evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
     const list = [];
     ORDER.forEach(function (g) {
       if (S.cf !== 'all' && S.cf !== g) return;
@@ -254,20 +262,19 @@
       rows.forEach(function (c) { list.push(c); });
     });
     list.forEach(function (c) {
-      if (c.head) { const shut = S.cf === 'all' && S.shut[c.head]; h += '<tr class="grp click" data-grp="' + c.head + '"><td colspan="8"><span class="caret">' + (shut ? '▸' : '▾') + '</span> <b>' + esc(E.GROUPS[c.head]) + '</b> <span class="sub">' + c.count + ' · ' + esc(NOTE[c.head]) + '</span></td></tr>'; return; }
+      if (c.head) { const shut = S.cf === 'all' && S.shut[c.head]; h += '<tr class="grp click" data-grp="' + c.head + '"><td colspan="7"><span class="caret">' + (shut ? '▸' : '▾') + '</span> <b>' + esc(E.GROUPS[c.head]) + '</b> <span class="sub">' + c.count + ' · ' + esc(NOTE[c.head]) + '</span></td></tr>'; return; }
       const lt = c.fw.lease_terms || {};
       const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
       const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
       const good = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).length;
       h += '<tr class="click" data-contract="' + esc(c.id) + '"><td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
-        + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '</td>'
-        + '<td class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
+        + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '<div class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</div></td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
         + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
         + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
       if (S.open === c.id) {
         const top = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).slice(0, 5);
         const ps = c.req.holders.slice().sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); }).slice(0, 8);
-        h += '<tr class="open"><td colspan="8"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
+        h += '<tr class="open"><td colspan="7"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
           return '<div class="line click" data-site="' + esc(m.site.id) + '" data-c="' + esc(c.id) + '"><span>' + esc(m.site.address.split(',')[0]) + ', ' + esc(m.site.town) + '</span><span>' + k(m.uw.price) + ' → max ' + k(m.uw.ceiling) + '</span></div>';
         }).join('') : '<p class="faint">None yet.</p>') + '</div><div><h3>Who to call</h3>' + (ps.length ? ps.map(function (p) { return '<div class="line"><span>' + esc(p.name) + '</span><span class="sub">' + (p.calledOff ? 'homes placed' : 'on framework') + '</span></div>'; }).join('') : '<p class="faint">No partner recorded.</p>')
           + '<p class="sub" style="margin-top:8px">Wants: ' + esc(cut(c.fw.accom_type || 'Unknown', 160)) + '</p></div></div></td></tr>';
@@ -368,8 +375,8 @@
       + '<span class="spacer"></span><button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '">' + (inNote(s.site.id) ? '✓ In note' : '+ Add to note') + '</button>'
       + '<button type="button" class="btn" data-note="1">Export note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button></div>' + noteBar();
     const ok = u.verdict.key !== 'fail';
-    h += '<div class="banner ' + (ok ? 'ok' : 'no') + '"><div><b>' + esc(s.site.address) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : '') + '</div></div>'
-      + '<div class="verdict">' + (ok ? '✓ Passes at guide' : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term')) + '</div></div>';
+    h += '<div class="banner ' + (ok ? (unready(s) ? 'wait' : 'ok') : 'no') + '"><div><b>' + esc(s.site.address) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : '') + '</div></div>'
+      + '<div class="verdict">' + (ok ? (unready(s) ? '⚠ Numbers pass, figures not ready' : '✓ Passes at guide') : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term')) + '</div></div>';
     if (s.site.channel === 'auction' && s.site.checked === false) h += '<p class="warn"><b>Figures not checked.</b> ' + esc(s.site.uncheckedWhy || '') + ' Until then this property is not recommended, however good the numbers look.</p>';
     else if (s.site.corrections) h += '<p class="note">Corrected from the auctioneer\'s lot page: ' + esc(s.site.corrections.join('; ')) + '.</p>';
     if (u.mix && u.mix.assumed) h += '<p class="warn"><b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' The rent and the max bid depend on the bedroom count, so confirm it on the listing.</p>';
@@ -608,7 +615,7 @@
     if (d.cview) { S.cview = d.cview; render(); return; }
     if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
-    if (d.golist) { e.preventDefault(); S.list = d.golist; show('buy'); return; }
+    if (d.golist) { e.preventDefault(); S.list = d.golist; S.listChosen = true; show('buy'); return; }
     if (d.ownapply || d.ownclear) {
       const row = siteRow(S.siteId);
       if (!row) return;
@@ -622,7 +629,7 @@
       save('site-edits', S.siteEdits);
       rebuild(); render(); return;
     }
-    if (d.list) { S.list = d.list; render(); return; }
+    if (d.list) { S.list = d.list; S.listChosen = true; render(); return; }
     if (d.cf) { S.cf = d.cf; render(); return; }
     if (d.csv) { csv(); return; }
     if (d.apply) { const next = {}; app.querySelectorAll('[data-as]').forEach(function (i) { const v = Number(i.value); if (i.value !== '' && isFinite(v)) next[i.dataset.as] = v; }); S.assumptions = next; save('assumptions', next); rebuild(); render(); return; }
