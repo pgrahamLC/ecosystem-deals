@@ -52,31 +52,56 @@
     el.textContent = agentReady() ? 'AI agent on' : (widerOn ? 'AI agent locked' : '');
     el.title = agentReady() ? 'Questions are answered by an AI agent that looks things up with the site\'s own engine.' : (widerOn ? 'Enter the passcode to switch the AI agent on.' : '');
     const foot = pane.querySelector('.askd-foot');
-    if (foot) foot.textContent = agentReady()
-      ? 'Screening research, not an investment recommendation or credit approval. With the AI agent on, your question and the data it looks up (including a deal open in the Deal model) are sent to Anthropic\'s API under Laurito\'s key.'
-      : 'Screening research, not an investment recommendation or credit approval. Answers use the underwriting engine and the files on this site.';
+    if (foot) {
+      foot.textContent = agentReady() ? 'Screening research, not advice. With the AI agent on, questions and the data it looks up go to Anthropic\'s API.' : 'Screening research, not advice.';
+      foot.title = agentReady()
+        ? 'Screening research, not an investment recommendation or credit approval. With the AI agent on, your question and the data it looks up (including a deal open in the Deal model) are sent to Anthropic\'s API under Laurito\'s key.'
+        : 'Screening research, not an investment recommendation or credit approval. Answers use the underwriting engine and the files on this site.';
+    }
   }
 
   const style = document.createElement('style');
-  style.textContent = '#askd-fab{position:fixed;right:18px;bottom:18px;z-index:80;background:#021a2b;color:#fff;border:0;border-radius:22px;padding:11px 16px;font:600 14px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(2,26,43,.25)}' +
-    '#askd-pane{position:fixed;right:18px;bottom:68px;z-index:80;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 96px));background:#fff;color:#021a2b;border:1px solid #e3e7ec;border-radius:12px;box-shadow:0 12px 32px rgba(2,26,43,.18);display:flex;flex-direction:column}' +
-    '#askd-pane.hidden{display:none}#askd-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}' +
-    '#askd-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #e3e7ec}' +
-    '#askd-hd button{border:0;background:transparent;color:#5b6472;cursor:pointer;font:inherit;font-size:13px}' +
-    '#askd-f{display:flex;gap:6px;padding:8px;border-top:1px solid #e3e7ec}' +
-    '#askd-f textarea{flex:1;resize:none;height:46px;font:inherit;padding:8px;border:1px solid #e3e7ec;border-radius:8px}' +
-    '#askd-go{background:#021a2b;color:#fff;border:0;border-radius:8px;padding:0 14px;font-weight:600;cursor:pointer}#askd-go:disabled{opacity:.5}' +
-    '.askd-m{padding:8px 10px;border-radius:8px;white-space:pre-wrap;font-size:14px;line-height:1.4;overflow-wrap:anywhere}' +
-    '.askd-u{align-self:flex-end;background:#021a2b;color:#fff;max-width:88%}.askd-a{background:#f1f3f6;max-width:100%}' +
-    '.askd-tools{font-size:11px;color:#5b6472;margin-bottom:4px}' +
-    '.askd-cite{display:inline-block;margin:6px 4px 0 0;border:1px solid #cfd8e3;background:#fff;color:#021a2b;border-radius:6px;padding:3px 8px;cursor:pointer;font:inherit;font-size:12px;text-decoration:none}' +
-    '.askd-ai{background:#fff8e6;border:1px solid #f0dca8}.askd-pass{display:flex;gap:6px;margin-top:6px}.askd-pass input{flex:1;min-width:0;font:inherit;padding:6px 8px;border:1px solid #cfd8e3;border-radius:6px}' +
-    '.askd-foot{margin:0;padding:0 12px 8px;font-size:11px;color:#5b6472}' +
-    '.askd-mission{display:block;width:100%;text-align:left;margin:6px 0 0;border:1px solid #e3c983;background:#fff;color:#021a2b;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600}.askd-mission:hover{background:#fffdf5}' +
-    '.askd-run{background:#fff8e6;border:1px solid #f0dca8;white-space:normal}.askd-step{font-size:13px;margin:3px 0}.askd-thought{font-size:12.5px;color:#5b6472;font-style:italic;margin:4px 0 6px}' +
-    '.askd-spin{display:inline-block;width:9px;height:9px;border:2px solid #b38a1d;border-right-color:transparent;border-radius:50%;animation:askdspin .8s linear infinite;vertical-align:-1px}@keyframes askdspin{to{transform:rotate(360deg)}}' +
-    '.askd-done{margin-top:8px;padding:6px 8px;background:#eef7f1;border:1px solid #cfe7d8;border-radius:6px;font-size:12.5px;white-space:normal}.askd-done b{display:block;font-size:11.5px;color:#1f6b4f;margin-bottom:2px}' +
-    '@media(max-width:700px){#askd-fab{right:12px;bottom:12px}#askd-pane{right:12px;bottom:62px}}';
+  style.textContent = [
+    '#askd-fab{position:fixed;right:18px;bottom:18px;z-index:80;background:#021a2b;color:#fff;border:0;border-radius:22px;padding:11px 18px;font:600 14px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(2,26,43,.25)}',
+    '#askd-pane{position:fixed;right:18px;bottom:70px;z-index:80;width:min(520px,calc(100vw - 24px));height:min(720px,calc(100vh - 96px));background:#f7f8fa;color:#0f2132;border:1px solid #dde3ea;border-radius:16px;box-shadow:0 18px 48px rgba(2,26,43,.22);display:flex;flex-direction:column;overflow:hidden;font-size:14px;line-height:1.5}',
+    '#askd-pane.wide{top:12px;bottom:12px;right:12px;height:auto;width:min(760px,calc(100vw - 24px))}',
+    '#askd-pane.hidden{display:none}',
+    '#askd-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff;border-bottom:1px solid #e6ebf0}',
+    '.askd-title{display:flex;align-items:center;gap:8px}.askd-title b{font-size:15px}',
+    '#askd-mode:empty{display:none}#askd-mode{font-size:11.5px;font-weight:600;color:#1f6b4f;background:#e7f4ec;border-radius:999px;padding:2px 8px}',
+    '.askd-hbtns{display:flex;gap:4px}.askd-hbtns button{border:0;background:transparent;color:#5b6472;cursor:pointer;font:inherit;font-size:13px;padding:4px 8px;border-radius:6px}.askd-hbtns button:hover{background:#f0f3f6;color:#0f2132}',
+    '#askd-log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}',
+    '#askd-f{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 6px;background:#fff;border-top:1px solid #e6ebf0}',
+    '#askd-f textarea{flex:1;resize:none;min-height:42px;max-height:140px;font:inherit;padding:10px 12px;border:1px solid #d5dde6;border-radius:12px;background:#fff;line-height:1.4}#askd-f textarea:focus{outline:none;border-color:#1d4e89;box-shadow:0 0 0 3px rgba(29,78,137,.12)}',
+    '#askd-go{background:#021a2b;color:#fff;border:0;border-radius:12px;padding:0 18px;height:42px;font-weight:600;cursor:pointer}#askd-go:disabled{opacity:.45}',
+    '.askd-foot{margin:0;padding:0 14px 8px;background:#fff;font-size:11px;color:#8a94a1}',
+    '.askd-hello h3{margin:4px 0 4px;font-size:18px}.askd-hello p{margin:0;color:#5b6472;font-size:13.5px}',
+    '.askd-group{display:grid;gap:6px}.askd-glab{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a8592}',
+    '.askd-chips{display:flex;flex-wrap:wrap;gap:6px}.askd-chip{border:1px solid #d5dde6;background:#fff;color:#0f2132;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}.askd-chip:hover{border-color:#1d4e89;background:#f4f8fc}',
+    '.askd-jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.askd-job{text-align:left;border:1px solid #ead9a8;background:#fffcf3;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;display:grid;gap:2px}.askd-job:hover{border-color:#c9a74a;background:#fff8e3}.askd-job b{font-size:13.5px}.askd-job span{font-size:12px;color:#6b6450;line-height:1.35}',
+    '@media(max-width:520px){.askd-jobs{grid-template-columns:1fr}}',
+    '.askd-u{align-self:flex-end;max-width:85%;background:#021a2b;color:#fff;border-radius:14px 14px 4px 14px;padding:9px 13px;white-space:pre-wrap;overflow-wrap:anywhere}',
+    '.askd-a{align-self:stretch;background:#fff;border:1px solid #e3e8ee;border-radius:4px 14px 14px 14px;padding:13px 15px;overflow-wrap:anywhere}.askd-a.is-ai{border-left:3px solid #c9a74a}',
+    '.askd-body p{margin:0 0 8px}.askd-body p:last-child{margin-bottom:0}.askd-body .askd-lead{font-size:15px;font-weight:600;color:#021a2b;margin-bottom:10px}',
+    '.askd-num{font-weight:650;color:#021a2b;white-space:nowrap}.askd-u .askd-num{color:inherit}',
+    '.askd-sub{margin:12px 0 4px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5b6472}',
+    '.askd-list{margin:4px 0 10px;padding-left:20px}.askd-list li{margin:4px 0;padding-left:2px}.askd-list li::marker{color:#8a94a1}',
+    '.askd-kv{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:5px 12px;margin:6px 0 10px;padding:10px 12px;background:#f7f9fb;border-radius:10px;font-size:13.5px}.askd-kv dt{color:#5b6472}.askd-kv dd{margin:0}',
+    '.askd-done,.askd-next{margin:10px 0 0;padding:9px 12px;border-radius:10px;font-size:13.5px}.askd-done{background:#eef7f1}.askd-next{background:#eef4fb}',
+    '.askd-done>span,.askd-next>span,.askd-actions>span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.askd-done>span{color:#1f6b4f}.askd-next>span{color:#1d4e89}',
+    '.askd-done p,.askd-next p{margin:0}.askd-done ul,.askd-next ul{margin:0;padding-left:18px}',
+    '.askd-actions{margin:10px 0 0;padding:9px 12px;border:1px solid #cfe7d8;border-radius:10px;font-size:13px;background:#f6fbf8}.askd-actions>span{color:#1f6b4f}',
+    '.askd-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.askd-btn{border:1px solid #cfd8e3;background:#fff;color:#021a2b;border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600}.askd-btn:hover{border-color:#1d4e89}.askd-btn-ai{border-color:#e3c983;background:#fffcf3}',
+    '.askd-srcs{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px}.askd-src{font-size:12px;color:#1d4e89;text-decoration:none}.askd-src:hover{text-decoration:underline}',
+    '.askd-link{border:0;background:none;padding:0;margin:-4px 0 8px;color:#1d4e89;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}',
+    '.askd-how{margin-top:10px;padding:0!important;border:0!important;background:none!important;font-size:11.5px;color:#8a94a1}.askd-how summary{cursor:pointer;list-style:none;display:block}.askd-how summary::-webkit-details-marker{display:none}.askd-how summary::before{content:"ⓘ ";}.askd-how div{margin-top:4px}',
+    '.askd-pass{display:flex;gap:6px;margin-top:10px}.askd-pass input{flex:1;min-width:0;font:inherit;padding:7px 10px;border:1px solid #cfd8e3;border-radius:8px}',
+    '.askd-wait{color:#5b6472;font-size:13.5px}',
+    '.askd-run{border-left:3px solid #c9a74a}.askd-run-hd{display:flex;align-items:center;gap:8px}.askd-run-n{color:#7a8592;font-size:12.5px;flex:1}.askd-thought{margin:8px 0 0;color:#5b6472;font-size:13px;font-style:italic}',
+    '.askd-steps{list-style:none;margin:8px 0 0;padding:0;font-size:13px}.askd-steps li{padding:3px 0 3px 22px;position:relative;color:#3d4c59}.askd-steps li.ok::before{content:"✓";position:absolute;left:4px;color:#1f6b4f;font-weight:700}.askd-steps li.now{color:#021a2b;font-weight:600}.askd-steps li.now::before{content:"";position:absolute;left:3px;top:8px;width:7px;height:7px;border-radius:50%;background:#c9a74a}',
+    '.askd-spin{display:inline-block;width:12px;height:12px;border:2px solid #c9a74a;border-right-color:transparent;border-radius:50%;animation:askdspin .8s linear infinite;flex:none}@keyframes askdspin{to{transform:rotate(360deg)}}',
+    '@media(max-width:700px){#askd-fab{right:12px;bottom:12px}#askd-pane{right:12px;left:12px;width:auto;bottom:62px}#askd-wide{display:none}}'
+  ].join('');
   document.head.appendChild(style);
 
   const fab = document.createElement('button');
@@ -86,7 +111,7 @@
   const pane = document.createElement('div');
   pane.id = 'askd-pane';
   pane.className = 'hidden';
-  pane.innerHTML = '<div id="askd-hd"><b>Ask Deals <span id="askd-mode" style="font-weight:600;font-size:11px;color:#1f6b4f;margin-left:6px"></span></b><span><button type="button" id="askd-clear">Clear</button> <button type="button" id="askd-x">Close</button></span></div><div id="askd-log"></div><form id="askd-f"><textarea id="askd-q" maxlength="600" placeholder="Ask what to buy, a max bid, contracts, who has to sell, lots or rents"></textarea><button type="submit" id="askd-go">Ask</button></form><p class="askd-foot">Screening research, not an investment recommendation or credit approval. Answers use the underwriting engine and the files on this site.</p>';
+  pane.innerHTML = '<div id="askd-hd"><div class="askd-title"><b>Ask Deals</b><span id="askd-mode"></span></div><div class="askd-hbtns"><button type="button" id="askd-wide" title="Make the panel larger">Expand</button><button type="button" id="askd-clear">Clear</button><button type="button" id="askd-x" aria-label="Close">✕</button></div></div><div id="askd-log"></div><form id="askd-f"><textarea id="askd-q" maxlength="600" rows="1" placeholder="Ask about deals, contracts, owners or the open deal"></textarea><button type="submit" id="askd-go">Ask</button></form><p class="askd-foot" title="Screening research, not an investment recommendation or credit approval.">Screening research, not advice.</p>';
   document.body.append(fab, pane);
   const log = pane.querySelector('#askd-log');
   const input = pane.querySelector('#askd-q');
@@ -160,50 +185,108 @@
     if (window.matchMedia && window.matchMedia('(max-width:700px)').matches) pane.classList.add('hidden');
   }
 
+  // ---------- how an answer is shown ----------
+  // Answers arrive as plain text. Turn them into a lead line, short paragraphs, lists, label/value rows and the
+  // agent's "Done:" and "Next:" lines, so the figures stand out. Everything is escaped first; no HTML from the answer is used.
+  const TRACE_NAME = {buy_list: 'Buy list', one_property: 'Property underwriting', contract_forecast: 'Contract forecast', contracts: 'Contracts', distressed_owners: 'Companies House insolvency',
+    distress_signals: 'Distress grading', s106: 'S106 check', loaded_deal: 'Deal model', scenarios: 'Deal scenarios', evidence_needed: '14 hurdles', one_hurdle: '14 hurdles', list_hurdles: '14 hurdles',
+    define: 'Glossary', lots: 'Auction lots', rent_gap: 'Rent gap', sold_prices: 'Sold prices', demand: 'Demand files', list_tabs: 'Site map'};
+  function nice(t) { return TRACE_NAME[t] || String(t).replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()); }
+  function inline(text) {
+    return esc(text).replace(/(£\s?\d{1,3}(?:,\d{3})*(?:\.\d+)?(?:\s?(?:k|m|bn)\b)?|\b\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?x\b)/g, '<b class="askd-num">$1</b>');
+  }
+  function fmt(text, opts) {
+    const skipDone = !!(opts && opts.skipDone);
+    const lines = String(text || '').replace(/\r/g, '').split('\n').map((l) => l.replace(/\s+$/, ''));
+    const out = [];
+    let list = null, kv = null, lead = true;
+    const flush = () => {
+      if (list) { const more = list.items.length > 6; out.push('<' + list.tag + ' class="askd-list">' + list.items.map((x, i) => '<li' + (more && i >= 6 ? ' class="askd-more" hidden' : '') + '>' + x + '</li>').join('') + '</' + list.tag + '>' + (more ? '<button type="button" class="askd-link" data-more="1">Show ' + (list.items.length - 6) + ' more</button>' : '')); list = null; }
+      if (kv) { out.push('<dl class="askd-kv">' + kv.join('') + '</dl>'); kv = null; }
+    };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { flush(); continue; }
+      const done = line.match(/^(Done|Next):\s*(.+)$/i);
+      if (done) {
+        flush();
+        // The verified list of actions taken replaces the model's own "Done:" line.
+        if (skipDone && /^done$/i.test(done[1])) { lead = false; continue; }
+        const items = done[2].split(/;\s+/).filter(Boolean);
+        out.push('<div class="askd-' + done[1].toLowerCase() + '"><span>' + (done[1].toLowerCase() === 'done' ? 'Done' : 'Next') + '</span>' + (items.length > 1 ? '<ul>' + items.map((x) => '<li>' + inline(x) + '</li>').join('') + '</ul>' : '<p>' + inline(done[2]) + '</p>') + '</div>');
+        lead = false; continue;
+      }
+      const bullet = line.match(/^(?:[•\-–*]|(\d{1,2})[.)])\s+(.+)$/);
+      if (bullet) {
+        if (kv) flush();
+        const tag = bullet[1] ? 'ol' : 'ul';
+        if (!list || list.tag !== tag) { flush(); list = {tag: tag, items: []}; }
+        list.items.push(inline(bullet[2])); lead = false; continue;
+      }
+      const pair = !lead && line.match(/^([A-Z][A-Za-z0-9 ,'’()/&-]{1,34}):\s+(.{1,400})$/);
+      if (pair && !/https?:$/.test(pair[1])) {
+        if (list) flush();
+        (kv = kv || []).push('<dt>' + esc(pair[1]) + '</dt><dd>' + inline(pair[2]) + '</dd>'); continue;
+      }
+      flush();
+      if (/^[A-Z][^.!?]{1,60}:$/.test(line)) { out.push('<h4 class="askd-sub">' + esc(line.slice(0, -1)) + '</h4>'); lead = false; continue; }
+      out.push('<p' + (lead ? ' class="askd-lead"' : '') + '>' + inline(line) + '</p>');
+      lead = false;
+    }
+    flush();
+    return out.join('');
+  }
+  function hookMore(node) { node.querySelectorAll('[data-more]').forEach((b) => { b.onclick = () => { const list = b.previousElementSibling; list.querySelectorAll('.askd-more').forEach((li) => { li.hidden = false; }); b.remove(); }; }); }
+
+  const GROUPS = [
+    ['Buy', ['What should we buy?', 'What is the max bid for School Road?', 'How many current lots in Manchester?']],
+    ['Contracts and leads', ['Which contracts open in the next 6 months?', 'Who has to sell in Manchester?', 'What are the signs of distress?']],
+    ['The open deal', ['Does this deal pass?', 'What evidence do we need for the hurdles?', 'What does hurdle 13 need?']]
+  ];
+  const MISSION_NOTE = ['Shortlists, compares, simulates, adds the best to the decision note', 'Scenarios and what-ifs, the most we could pay, then the dashboard', 'Insolvencies, overdue bridging loans, receiver sales, with an offer each', 'What passes, what closes, what is new, one action'];
+
   function draw(extra) {
     log.innerHTML = '';
-    if (!history.length && !extra) {
-      log.innerHTML = '<div class="askd-m askd-a"><div class="askd-tools">Uses the same underwriting engine as Acquisitions, plus the lots, Leads, rent, sold price, contract and demand files on this site.</div>Ask a question. I give the figure and where it comes from. Max bids and yields come from the engine; I do not make up a figure.</div><div>' + SUGGESTIONS.map((item) => '<button type="button" class="askd-cite askd-sug">' + esc(item) + '</button>').join('') + '</div>';
+    if (!history.length && !extra && !run) {
+      let h = '<div class="askd-hello"><h3>What do you want to know?</h3><p>Answers come from the same engine as Acquisitions and the files on this site. Every figure says where it comes from.</p></div>';
+      if (widerOn) h += '<div class="askd-group"><div class="askd-glab">Jobs for the AI agent' + (agentReady() ? '' : ' · asks for the passcode once') + '</div><div class="askd-jobs">'
+        + MISSIONS.map((m, i) => '<button type="button" class="askd-job" data-m="' + i + '"><b>' + esc(m[0]) + '</b><span>' + esc(MISSION_NOTE[i] || '') + '</span></button>').join('') + '</div></div>';
+      h += GROUPS.map((g) => '<div class="askd-group"><div class="askd-glab">' + esc(g[0]) + '</div><div class="askd-chips">' + g[1].map((q) => '<button type="button" class="askd-chip askd-sug">' + esc(q) + '</button>').join('') + '</div></div>').join('');
+      log.innerHTML = h;
       log.querySelectorAll('.askd-sug').forEach((button) => button.onclick = () => ask(button.textContent));
-      if (widerOn) {
-        const box = document.createElement('div');
-        box.className = 'askd-m askd-a askd-ai';
-        box.innerHTML = '<div class="askd-tools">Jobs for the AI agent. Each one looks things up, checks the figures, acts where it says so, and reports back.' + (agentReady() ? '' : ' Asks for the passcode once.') + '</div>'
-          + MISSIONS.map((m, i) => '<button type="button" class="askd-mission" data-m="' + i + '">' + esc(m[0]) + '</button>').join('');
-        box.querySelectorAll('[data-m]').forEach((button) => button.onclick = () => wider_(MISSIONS[+button.dataset.m][1], false, MISSIONS[+button.dataset.m][0]));
-        log.insertBefore(box, log.firstChild);
-      }
+      log.querySelectorAll('[data-m]').forEach((button) => button.onclick = () => wider_(MISSIONS[+button.dataset.m][1], false, MISSIONS[+button.dataset.m][0]));
       return;
     }
     for (const message of history) {
       const block = document.createElement('div');
-      block.className = 'askd-m ' + (message.role === 'user' ? 'askd-u' : 'askd-a') + (message.ai ? ' askd-ai' : '');
-      if (message.role === 'user') block.textContent = message.label || message.content;
-      else {
-        const cites = (message.citations || []).map((cite) => safeHref(cite.href) ? '<a class="askd-cite" target="_blank" rel="noopener" href="' + esc(safeHref(cite.href)) + '">' + esc(cite.label || 'Source') + '</a>' : '').join('');
-        const actions = (message.actions || []).map((action, index) => '<button type="button" class="askd-cite" data-a="' + index + '">Open ' + esc(action.label || action.view) + '</button>').join('');
-        const head = message.ai ? '<div class="askd-tools">' + esc(message.trace && message.trace.length ? AI_NOTE + ': ' + message.trace.join(', ') + '.' : 'AI agent.') + '</div>' : (message.trace && message.trace.length ? '<div class="askd-tools">Used: ' + esc(message.trace.join(', ')) + '</div>' : '');
-        const wider = widerOn && message.q && !message.ai && !message.needPass ? '<button type="button" class="askd-cite" data-w="1">Ask the AI agent</button>' : '';
-        const pass = message.needPass ? '<form class="askd-pass"><input type="password" autocomplete="off" maxlength="80" placeholder="Passcode" aria-label="Passcode"><button type="submit" class="askd-cite" style="margin:0">Unlock</button></form>' : '';
-        const did = (message.done || []).length ? '<div class="askd-done"><b>Actions taken</b>' + message.done.map((d) => '<div>✓ ' + esc(d) + '</div>').join('') + '</div>' : '';
-        block.innerHTML = head + esc(message.content) + did + '<div>' + cites + actions + wider + '</div>' + pass;
-        block.querySelectorAll('[data-a]').forEach((button) => button.onclick = () => go(message.actions[button.dataset.a]));
-        block.querySelectorAll('[data-w]').forEach((button) => button.onclick = () => wider_(message.q));
-        const form = block.querySelector('.askd-pass');
-        if (form) form.onsubmit = (event) => { event.preventDefault(); const value = form.querySelector('input').value.trim(); if (!value) return; setPass(value); badge(); message.needPass = false; wider_(message.q); };
-      }
+      if (message.role === 'user') { block.className = 'askd-u'; block.textContent = message.label || message.content; log.appendChild(block); continue; }
+      block.className = 'askd-a' + (message.ai ? ' is-ai' : '');
+      const cites = (message.citations || []).map((cite) => safeHref(cite.href) ? '<a class="askd-src" target="_blank" rel="noopener" href="' + esc(safeHref(cite.href)) + '">' + esc(cite.label || 'Source') + ' ↗</a>' : '').join('');
+      const actions = (message.actions || []).map((action, index) => '<button type="button" class="askd-btn" data-a="' + index + '">Open ' + esc(action.label || action.view) + '</button>').join('');
+      const wider = widerOn && message.q && !message.ai && !message.needPass ? '<button type="button" class="askd-btn askd-btn-ai" data-w="1">Ask the AI agent to go further</button>' : '';
+      const pass = message.needPass ? '<form class="askd-pass"><input type="password" autocomplete="off" maxlength="80" placeholder="Passcode" aria-label="Passcode"><button type="submit" class="askd-btn">Unlock</button></form>' : '';
+      const did = (message.done || []).length ? '<div class="askd-actions"><span>Actions taken</span>' + message.done.map((d) => '<div>✓ ' + esc(d) + '</div>').join('') + '</div>' : '';
+      const trace = (message.trace || []).filter(Boolean);
+      const how = trace.length ? '<details class="askd-how"><summary>' + (message.ai ? 'AI agent · ' + trace.length + ' look-up' + (trace.length === 1 ? '' : 's') : 'From ' + esc(nice(trace[0]))) + '</summary><div>' + (message.ai ? 'Looked up: ' + esc(trace.join(', ')) + '.' : 'Source: ' + esc(trace.map(nice).join(', ')) + '.') + '</div></details>' : '';
+      block.innerHTML = '<div class="askd-body">' + fmt(message.content, {skipDone: (message.done || []).length > 0}) + '</div>' + did
+        + (actions || wider || cites ? '<div class="askd-row">' + actions + wider + '</div>' + (cites ? '<div class="askd-srcs">' + cites + '</div>' : '') : '') + pass + how;
+      hookMore(block);
+      block.querySelectorAll('[data-a]').forEach((button) => button.onclick = () => go(message.actions[button.dataset.a]));
+      block.querySelectorAll('[data-w]').forEach((button) => button.onclick = () => wider_(message.q));
+      const form = block.querySelector('.askd-pass');
+      if (form) form.onsubmit = (event) => { event.preventDefault(); const value = form.querySelector('input').value.trim(); if (!value) return; setPass(value); badge(); message.needPass = false; wider_(message.q); };
       log.appendChild(block);
     }
     if (run) {
       const box = document.createElement('div');
-      box.className = 'askd-m askd-a askd-run';
-      box.innerHTML = '<div class="askd-tools">AI agent working · step ' + run.steps.length + ' of up to ' + ((window.AskAgent && window.AskAgent.MAX_STEPS) || 25) + '</div>'
-        + (run.thought ? '<div class="askd-thought">' + esc(run.thought.slice(0, 300)) + '</div>' : '')
-        + run.steps.map((s, i) => '<div class="askd-step">' + (i === run.steps.length - 1 ? '<span class="askd-spin"></span>' : '✓') + ' ' + esc(s) + '</div>').join('')
-        + '<button type="button" class="askd-cite askd-stop"' + (run.stop ? ' disabled' : '') + '>' + (run.stop ? 'Stopping after this step…' : 'Stop') + '</button>';
+      box.className = 'askd-a askd-run';
+      const max = (window.AskAgent && window.AskAgent.MAX_STEPS) || 25;
+      box.innerHTML = '<div class="askd-run-hd"><span class="askd-spin"></span><b>Working</b><span class="askd-run-n">step ' + run.steps.length + ' of up to ' + max + '</span><button type="button" class="askd-btn askd-stop"' + (run.stop ? ' disabled' : '') + '>' + (run.stop ? 'Stopping…' : 'Stop') + '</button></div>'
+        + (run.thought ? '<p class="askd-thought">' + esc(run.thought.slice(0, 240)) + '</p>' : '')
+        + '<ol class="askd-steps">' + run.steps.map((s, i) => '<li class="' + (i === run.steps.length - 1 ? 'now' : 'ok') + '">' + esc(s) + '</li>').join('') + '</ol>';
       box.querySelector('.askd-stop').onclick = () => { run.stop = true; draw(); };
       log.appendChild(box);
-    } else if (extra) { const wait = document.createElement('div'); wait.className = 'askd-m askd-a'; wait.textContent = extra; log.appendChild(wait); }
+    } else if (extra) { const wait = document.createElement('div'); wait.className = 'askd-a askd-wait'; wait.innerHTML = '<span class="askd-spin"></span> ' + esc(extra); log.appendChild(wait); }
     log.scrollTop = log.scrollHeight;
   }
 
@@ -296,6 +379,8 @@
 
   fab.onclick = () => { pane.classList.toggle('hidden'); if (!pane.classList.contains('hidden')) { probing = probeWider(); badge(); draw(); input.focus(); } };
   pane.querySelector('#askd-x').onclick = () => pane.classList.add('hidden');
+  pane.querySelector('#askd-wide').onclick = (event) => { const on = pane.classList.toggle('wide'); event.currentTarget.textContent = on ? 'Smaller' : 'Expand'; };
+  input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(140, input.scrollHeight) + 'px'; });
   pane.querySelector('#askd-clear').onclick = () => { if (run) return; history = []; if (agent) agent.reset(); save(); draw(); };
   pane.querySelector('#askd-f').onsubmit = (event) => { event.preventDefault(); const text = input.value; input.value = ''; ask(text); };
   input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); pane.querySelector('#askd-f').requestSubmit(); } });
