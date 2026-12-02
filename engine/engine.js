@@ -65,9 +65,10 @@
       getJson('../data/market-entry/gates.json'),
       getJson('../data/rent-scenarios.json'),
       getJson('../prices.json').catch(function () { return null; }),
-      getJson('../data/tenders/bip.json').catch(function () { return null; })
+      getJson('../data/tenders/bip.json').catch(function () { return null; }),
+      getJson('../data/contract-coverage.json').catch(function () { return null; })
     ]).then(function (v) {
-      S.data = {frameworks: v[0], partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9]};
+      S.data = {frameworks: E.applyCoverage(v[0], v[10]), partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9]};
       rebuild();
       show((location.hash.replace('#', '') || 'start').split('/')[0]);
     }).catch(function (err) {
@@ -136,12 +137,15 @@
 
   // ---------- Buy list ----------
   const LISTS = {
-    pass: ['Pass', function (s) { return passes(s.uw) && !suspect(s.uw); }],
-    lower: ['Pass at a lower bid', function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; }],
-    check: ['Check first', function (s) { return passes(s.uw) && suspect(s.uw); }],
+    pass: ['Pass', function (s) { return matched(s) && passes(s.uw) && !suspect(s.uw); }],
+    lower: ['Pass at a lower bid', function (s) { return matched(s) && s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; }],
+    check: ['Check first', function (s) { return matched(s) && passes(s.uw) && suspect(s.uw); }],
+    nocontract: ['No contract yet', function (s) { return !matched(s); }],
     all: ['All', function () { return true; }]
   };
-  function pool() { return S.R.sites.filter(function (s) { return s.uw.ok && s.contracts.length; }); }
+  // Every property that can be underwritten. One with no contract on file for its town is kept, under "No contract yet".
+  function matched(s) { return s.contracts.length > 0; }
+  function pool() { return S.R.sites.filter(function (s) { return s.uw.ok; }); }
   function buy() {
     const all = pool();
     const counts = {};
@@ -163,15 +167,16 @@
     h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
-      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + '</div></td>'
+      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + '</div></td>'
         + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td>'
-        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '—') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
+        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="8" class="faint">Nothing here.</td></tr>';
     h += '</tbody></table></div>';
     h += '<details class="how"><summary>How it works</summary><ul>'
-      + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings in the towns each contract covers.</li>'
+      + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings. A property is matched to the contracts that cover its town.</li>'
+      + '<li><b>No contract yet</b>: properties in a town with no contract on file. They are underwritten the same way, and cannot be a Pass until a contract is added for that town.</li>'
       + '<li>Rent to us is ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance for the bed count. Contracts do not publish the rent paid to owners.</li>'
       + '<li>Every property runs through the Deals model and the 14 hurdles. Max bid is the highest price at which no hurdle fails.</li>'
       + '<li>✓ after a partner: they already have homes placed on that contract. * after homes: bed count assumed.</li></ul></details>';
@@ -277,6 +282,8 @@
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
     let h = '<h1 class="page">Acquisitions</h1>';
     h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
+    const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
+    if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
     h += '<div class="two"><div class="card"><h2>This month</h2>'
       + (top.length ? top.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '<p class="faint">No property passes yet.</p>')
       + '</div><div class="card"><h2>Closing and opening soon</h2>'
@@ -412,13 +419,14 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-go],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    const el = e.target.closest('[data-go],[data-golist],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
     if (!el) return;
     const d = el.dataset;
     if (d.go) { if (d.cv) S.cview = d.cv; show(d.go); return; }
     if (d.cview) { S.cview = d.cview; render(); return; }
     if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
+    if (d.golist) { e.preventDefault(); S.list = d.golist; show('buy'); return; }
     if (d.list) { S.list = d.list; render(); return; }
     if (d.cf) { S.cf = d.cf; render(); return; }
     if (d.csv) { csv(); return; }

@@ -682,6 +682,27 @@
     return {prices: prices, shares: shares, rows: rows, basePrice: base.price};
   }
 
+  // Coverage kept in this repository on top of the Partners-site contract list (data/contract-coverage.json):
+  // extra regions for national contracts, and council contracts for areas the Partners list does not hold.
+  // Returns a new list; the original is not changed. A contract already on the list by name is not added twice.
+  function applyCoverage(frameworks, coverage) {
+    if (!frameworks || !Array.isArray(frameworks.items) || !coverage) return frameworks;
+    const low = function (v) { return String(v || '').toLowerCase(); };
+    const items = frameworks.items.map(function (item) {
+      let regions = (item.regions || []).slice(), touched = false;
+      (coverage.extend || []).forEach(function (x) {
+        if (!x.match || low(item.name).indexOf(low(x.match)) < 0) return;
+        (x.addRegions || []).forEach(function (r) { if (regions.indexOf(r) < 0) { regions.push(r); touched = true; } });
+      });
+      return touched ? Object.assign({}, item, {regions: regions}) : item;
+    });
+    (coverage.add || []).forEach(function (item) {
+      if (!item || !item.name || items.some(function (have) { return low(have.name) === low(item.name); })) return;
+      items.push(item);
+    });
+    return Object.assign({}, frameworks, {items: items});
+  }
+
   // ---------- 5. Join everything ----------
   function build(data, opts) {
     const MM = root.MatchModel;
@@ -806,6 +827,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
