@@ -46,4 +46,33 @@ assert.equal(detail.includes('What they are looking for'), true);
 assert.equal(detail.includes('How we get in'), true);
 assert.equal(detail.includes('10 years and a day'), true);
 assert.equal(detail.includes('£'), false);
+// BiP notice terms (1 Dec 2026): Glasgow links to its framework record instead of adding a second row.
+assert.equal(all.rows.some((row) => /^Glasgow Accommodation Only Services/.test(row.name)), false);
+const gDetail = T.detail('glasgow-prsa', today);
+assert.equal(gDetail.includes('What the notice says'), true);
+assert.equal(gDetail.includes('250 furnished homes'), true);
+assert.equal(gDetail.includes('council is the leaseholder'), true);
+// New region codes put Cheshire, Glasgow and other forecast areas on the timeline.
+const cheshire = all.rows.find((row) => /^Cheshire East Supported Accommodation and HMO/.test(row.name));
+assert.deepEqual(cheshire.areas, ['Cheshire']);
+const rochdale = all.rows.find((row) => /^Rochdale Open Framework/.test(row.name));
+const rDetail = T.detail(rochdale.id, today);
+assert.equal(rDetail.includes('Lot 3 Private rented accommodation access'), true);
+assert.equal(rDetail.includes('Tenders due 5 Jan 2027 12:00'), true);
+for (const html of [gDetail, rDetail]) { assert.equal(html.includes('£'), false); assert.equal(html.includes('@'), false); }
+const plain = all.rows.find((row) => row.fw && !row.fw.notice_terms);
+if (plain) assert.equal(T.detail(plain.id, today).includes('What the notice says'), false);
+const leased = all.rows.find((row) => row.fw && row.fw.lease_detail);
+if (leased) {
+  const lDetail = T.detail(leased.id, today);
+  assert.equal(lDetail.includes('Lease and rent in the notice'), true);
+  assert.equal(lDetail.includes('£'), false);
+  assert.equal(lDetail.includes('Not stated</li>') && !/Lease type:<\/b> Not stated/.test(lDetail), false);
+}
+const withProp = all.rows.find((row) => row.fw && row.fw.property_req);
+if (withProp) {
+  const pDetail = T.detail(withProp.id, today);
+  assert.equal(pDetail.includes('Property in the notice'), true);
+  assert.equal(pDetail.includes('£'), false);
+}
 console.log('timeline tests passed', all.openNow, all.opening, all.rows.length);

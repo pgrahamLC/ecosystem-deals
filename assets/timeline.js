@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const AREAS = ['Manchester', 'Glasgow', 'Edinburgh', 'Bristol', 'Cheltenham', 'Liverpool', 'Cheshire', 'Birmingham'];
-  const REGION = {GM: ['Manchester'], BRS: ['Bristol'], GLOS: ['Cheltenham'], National: AREAS.slice()};
+  const REGION = {GM: ['Manchester'], BRS: ['Bristol'], GLOS: ['Cheltenham'], LIV: ['Liverpool'], CHS: ['Cheshire'], BIR: ['Birmingham'], GLA: ['Glasgow'], EDI: ['Edinburgh'], National: AREAS.slice()};
   let book = null;
   let frameworks = [];
 
@@ -266,7 +266,32 @@
       + line('Dates', row.startLabel || ((row.start ? monthText(row.start) : 'Start not recorded') + ' to ' + (row.end ? monthText(row.end) : 'end not recorded')))
       + line('Next round', nr ? (nr.stated ? '' : 'About ') + monthText(nr.from) + '. ' + nr.text : val(fw.next_window, 'Not recorded'))
       + '</ul>';
-    return '<div class="tl-detail">' + wants + getIn
+    // What the published notice itself states (procedure, lots, term, dates, provider duties). Prices and contacts stay out.
+    const nt = fw.notice_terms || null;
+    const items = (list) => (list || []).map(clean).filter(Boolean);
+    const sub = (label, list) => items(list).length ? '<li><b>' + label + ':</b><ul>' + items(list).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></li>' : '';
+    const opt = (label, value) => clean(value) ? line(label, clean(value)) : '';
+    const notice = nt ? '<h3>What the notice says</h3><ul class="bd-take">'
+      + opt('Procedure', nt.procedure) + opt('Scope', nt.scope) + opt('Term', nt.term) + opt('How bids are scored', nt.award)
+      + sub('Lots', nt.lots) + sub('The provider must', nt.provider_must) + sub('Key dates', nt.key_dates)
+      + opt('From', [nt.from, nt.checked ? 'checked ' + nt.checked : ''].filter(Boolean).join(', '))
+      + '</ul>' : '';
+    // Lease and rent terms as the BiP notice states them (2 Dec 2026 sweep); fields it does not state are left out.
+    const ld = fw.lease_detail || null;
+    const said = (v) => clean(v) && !/^not stated/i.test(clean(v)) ? clean(v) : '';
+    const lease = ld ? '<h3>Lease and rent in the notice</h3><ul class="bd-take">'
+      + line('Lease type', clean(ld.lease_type) || 'Not stated') + opt('Who holds the lease', said(ld.lease_holder)) + opt('Term', said(ld.term))
+      + opt('Breaks and extensions', said(ld.breaks_extensions)) + opt('Rent basis', said(ld.rent_basis)) + opt('Units', said(ld.units))
+      + opt('Repairs', said(ld.repairs)) + opt('Voids', said(ld.voids)) + opt('Furnishing and bills', said(ld.furnishing_bills))
+      + opt('Where the full terms are', ld.where_terms_live) + '</ul>' : '';
+    // The property the notice asks for (2 Dec 2026 sweep): types, beds, units and places. No prices or contacts.
+    const pr = fw.property_req || null;
+    const types = pr ? (pr.property_types || []).filter((t) => t !== 'Not stated').map(clean).filter(Boolean).join(', ') : '';
+    const property = pr ? '<h3>Property in the notice</h3><ul class="bd-take">'
+      + line('Property type', types || 'Not stated') + opt('Bed sizes', said(pr.bed_sizes)) + opt('Units', said(pr.units))
+      + opt('Where', said(pr.locations)) + opt('Postcodes', said(pr.postcodes)) + opt('Who it is for', said(pr.cohort))
+      + opt('Standards', said(pr.condition_standards)) + '</ul>' : '';
+    return '<div class="tl-detail">' + wants + getIn + notice + property + lease
       + (row.note && !row.fw ? '<p>' + esc(row.note) + '</p>' : '')
       + (src ? '<p><a href="' + esc(src.url) + '" target="_blank" rel="noopener">Read the source notice ↗</a></p>' : '') + '</div>';
   }
