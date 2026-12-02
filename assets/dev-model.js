@@ -147,6 +147,8 @@
       marketing: {perSqft: 3, start: 24, end: 24, curve: 'single'},
       maintenance: {perUnitYear: 1200, start: 24, end: 30, curve: 'straight'},
       overrides: {},
+      // Quick levers on the summary: move every sales value or the build cost by a percentage.
+      adjust: {salesPct: 0, buildPct: 0},
       sale: {agentPct: 0.75, legalPct: 0.5},
       rent: {costPct: 25, exitYield: 5, exitMonth: null},
       grant: {amount: 0, month: 0},
@@ -188,7 +190,8 @@
     const s = normalise(input);
     const o = opts || {};
     const sc = SCENARIOS[o.scenario || s.scenario] || SCENARIOS.base;
-    const buildMult = sc.build * (o.buildMult || 1), valueMult = sc.value * (o.valueMult || 1);
+    const adj = s.adjust || {};
+    const buildMult = sc.build * (o.buildMult || 1) * (1 + num(adj.buildPct) / 100), valueMult = sc.value * (o.valueMult || 1) * (1 + num(adj.salesPct) / 100);
     const units = (s.units || []).map((u) => unitFacts(u, valueMult));
     const warnings = [];
     if (!units.length) warnings.push('No homes entered yet. Add the homes to build in the unit schedule.');
