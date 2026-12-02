@@ -15,7 +15,9 @@
   let deal = null;
   let catalogue = null;
   let lastFigures = null;
-  const EXAMPLES = [{id: 'tain-manchester', title: 'Tain Manchester portfolio, 6 homes', file: 'data/deals/tain-manchester.json'}];
+  const EXAMPLES = [
+    {id: 'tain-manchester', title: 'Tain Manchester portfolio, 6 homes (17 Nov screen)', file: 'data/deals/tain-manchester.json'}
+  ];
   let originalAnchors = null;
   let fileMessage = '';
   const FILEKEY = 'ed-deal-file-v1';
@@ -442,7 +444,17 @@
     const tone = verdictWord === 'PASS' ? 'pass' : (verdictWord === 'FAIL' ? 'fail' : 'wait');
     const priceShown = engaged ? file.portfolio.price : state.price;
     const loanShown = engaged ? file.debt.ltvPct : state.ltv;
-    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><p class="deal-next">' + esc(nextStep(result)) + '</p><div class="deal-strip"><span>Price £' + esc(priceShown || 0) + '</span><span>Rent £' + esc(rent || 0) + '</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
+    const gbp = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
+    const pc = (v) => v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%';
+    const fig = (label, value, sub) => '<div class="bd-tile"><span>' + esc(label) + '</span><b>' + esc(value) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
+    const lf = lastFigures || {};
+    const cleared = result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null;
+    const saved = engaged && catalogue && catalogue.scenarios ? ((catalogue.scenarios.find((x) => x.id === deal.activeScenario) || {}).result || null) : null;
+    const figs = result && !result.error ? '<div class="bd-kpis deal-figs">' + fig('Hurdles cleared', cleared == null ? '—' : cleared + ' of 14')
+      + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
+      + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
+      + (saved && saved.maxPriceNumbersPass ? fig('Max price that passes', gbp(saved.maxPriceNumbersPass), 'numbers only, run ' + saved.run) : '') + '</div>' : '';
+    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p><div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
     if (!result || result.error) {
       return '<div class="bd"><p class="bd-kicker">Deal</p><h1>Test a deal</h1>' + tools + flow + step1
         + '<section class="deal-step bd-chart"><p class="bd-kicker">Step 2</p><h2>Hurdles</h2><p>The 14 hurdles appear here once the purchase price, the year one rent and the running costs are filled. Until then this is not a pass.</p></section>'
@@ -762,5 +774,5 @@
     };
   }
   boot();
-  window.lcGates = {paint, current, loadExample, examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
+  window.lcGates = {paint, current, loadExample, load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();
