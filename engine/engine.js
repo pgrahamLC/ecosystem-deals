@@ -1,4 +1,4 @@
-/* Contract Engine UI: Buy list, Contracts, Property. Figures come from EngineModel. */
+/* Acquisitions UI: Buy list, Contracts, Property. Figures come from EngineModel. */
 (function () {
   'use strict';
   const E = window.EngineModel;
@@ -38,7 +38,7 @@
     const p = Math.round((u.ceiling / u.price - 1) * 100);
     return '<span class="' + (p >= 0 ? 'good' : 'bad') + '">' + (p >= 0 ? '+' : '') + p + '%</span>';
   }
-  function netYield(u) { const a = u.assumptions; return u.rent * (1 - (a.opexPct + a.lcFeePct) / 100) / u.price; }
+  function netYield(u) { return u.netYield != null ? u.netYield : null; }
   function passes(u) { return u.verdict.key === 'clear' || u.verdict.key === 'pass'; }
   function stageTag(st) { return tag(st.key === 'tender' || st.key === 'open' ? 'clear' : st.key === 'forthcoming' ? 'amber' : 'stage', st.key === 'live' ? 'Live' : st.label); }
   function homesText(s) { const m = s.uw.mix; if (!m) return ''; return (m.shared ? 'HMO' : m.units > 1 ? m.units + ' homes' : m.beds + '-bed ' + (s.site.form === 'unknown' ? 'home' : s.site.form)) + (m.assumed ? '*' : ''); }
@@ -64,9 +64,11 @@
       getJson('../blocks_for_sale.json').catch(function () { return {listings: []}; }),
       getJson('../data/market-entry/gates.json'),
       getJson('../data/rent-scenarios.json'),
-      getJson('../prices.json').catch(function () { return null; })
+      getJson('../prices.json').catch(function () { return null; }),
+      getJson('../data/tenders/bip.json').catch(function () { return null; }),
+      getJson('../data/contract-coverage.json').catch(function () { return null; })
     ]).then(function (v) {
-      S.data = {frameworks: v[0], partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8]};
+      S.data = {frameworks: E.applyCoverage(v[0], v[10]), partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9]};
       rebuild();
       show((location.hash.replace('#', '') || 'start').split('/')[0]);
     }).catch(function (err) {
@@ -135,12 +137,15 @@
 
   // ---------- Buy list ----------
   const LISTS = {
-    pass: ['Pass', function (s) { return passes(s.uw) && !suspect(s.uw); }],
-    lower: ['Pass at a lower bid', function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; }],
-    check: ['Check first', function (s) { return passes(s.uw) && suspect(s.uw); }],
+    pass: ['Pass', function (s) { return matched(s) && passes(s.uw) && !suspect(s.uw); }],
+    lower: ['Pass at a lower bid', function (s) { return matched(s) && s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; }],
+    check: ['Check first', function (s) { return matched(s) && passes(s.uw) && suspect(s.uw); }],
+    nocontract: ['No contract yet', function (s) { return !matched(s); }],
     all: ['All', function () { return true; }]
   };
-  function pool() { return S.R.sites.filter(function (s) { return s.uw.ok && s.contracts.length; }); }
+  // Every property that can be underwritten. One with no contract on file for its town is kept, under "No contract yet".
+  function matched(s) { return s.contracts.length > 0; }
+  function pool() { return S.R.sites.filter(function (s) { return s.uw.ok; }); }
   function buy() {
     const all = pool();
     const counts = {};
@@ -159,18 +164,19 @@
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
     h += noteBar();
-    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Net yield</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
-      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + '</div></td>'
+      h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + '</div></td>'
         + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td>'
-        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '—') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
+        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="8" class="faint">Nothing here.</td></tr>';
     h += '</tbody></table></div>';
     h += '<details class="how"><summary>How it works</summary><ul>'
-      + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings in the towns each contract covers.</li>'
+      + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings. A property is matched to the contracts that cover its town.</li>'
+      + '<li><b>No contract yet</b>: properties in a town with no contract on file. They are underwritten the same way, and cannot be a Pass until a contract is added for that town.</li>'
       + '<li>Rent to us is ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance for the bed count. Contracts do not publish the rent paid to owners.</li>'
       + '<li>Every property runs through the Deals model and the 14 hurdles. Max bid is the highest price at which no hurdle fails.</li>'
       + '<li>✓ after a partner: they already have homes placed on that contract. * after homes: bed count assumed.</li></ul></details>';
@@ -179,7 +185,7 @@
   function csv() {
     const rows = pool().filter(LISTS[S.list][1]);
     const q = function (v) { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Net yield', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
+    const lines = [['Property', 'Town', 'Homes', 'Guide', 'Max bid', 'Yield on cost', 'Result', 'Contract', 'Partner', 'Link'].join(',')].concat(rows.map(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
       return [s.site.address, s.site.town, homesText(s), Math.round(u.price), u.ceiling, (netYield(u) * 100).toFixed(1) + '%', u.verdict.label, c ? c.req.name : '', p ? p.name : '', s.site.url].map(q).join(',');
     }));
@@ -236,8 +242,17 @@
 
   // ---------- Forecast ----------
   function forecastView() {
-    const buckets = E.forecast(S.R);
-    let h = '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A stated window (from a notice or council report) is used where one exists; otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
+    const buckets = E.forecast(S.R, S.data.bip);
+    const fresh = E.bipNew(S.R, S.data.bip);
+    const kindLabel = function (n) { return n.kind === 'open' ? 'Closes ' + nice(n.deadline) : n.kind === 'pre-market' ? 'Pre-market, ' + nice(n.published) : 'Closed ' + nice(n.deadline); };
+    let h = '';
+    if (fresh.length) {
+      h += '<div class="card scroll"><h2>New on BiP Tracker <span class="sub">' + fresh.length + ' notices not yet on the Partners site · checked ' + esc(nice(S.data.bip.fetched)) + '</span></h2><table><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
+        + fresh.map(function (n) {
+          return '<tr><td><b>' + esc(kindLabel(n)) + '</b><div class="sub">' + (n.kind === 'open' ? 'Open for bids' : n.kind === 'pre-market' ? 'Before the tender' : 'Watch for the award') + '</div></td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + (n.note ? ' · ' + esc(n.note) : '') + '</div></td><td>' + esc(n.area) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">BiP ↗</a></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    h += '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A live BiP Tracker notice comes first, then a stated window (from a notice or council report); otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
     h += '<div class="card scroll"><table><thead><tr><th>When</th><th>Contract</th><th>Basis</th><th class="n">Value</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
     buckets.forEach(function (b) {
       h += '<tr class="grp"><td colspan="6"><b>' + esc(b.label) + '</b> <span class="sub">' + b.rows.length + '</span></td></tr>';
@@ -260,26 +275,27 @@
     const all = pool();
     const pass = all.filter(LISTS.pass[1]);
     const lower = all.filter(LISTS.lower[1]);
-    const fc = E.forecast(S.R);
+    const fc = E.forecast(S.R, S.data.bip);
     const now = fc[0].rows, soon = fc[1].rows;
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<h1 class="page">Acquisitions</h1><p class="lede">What to buy, for which contract, at what price. Every live auction lot and agent listing is matched to the contracts it could serve and underwritten against our 14 hurdles.</p>';
+    let h = '<h1 class="page">Acquisitions</h1>';
     h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
-    const uc = function (n, q, where, out, go) { return '<div class="uc"><div class="ucn">' + n + '</div><div><h3>' + q + '</h3><p><b>Where:</b> ' + where + '</p><p><b>You get:</b> ' + out + '</p>' + go + '</div></div>'; };
-    h += '<div class="card"><h2>How the Board uses this</h2>'
-      + uc(1, 'What should we buy, and what is the most we pay?', 'Buy list → open a property.', 'Pass or fail on the 14 hurdles, the max bid, income to cash, and the contract and partner it serves.', '<button type="button" class="btn sm" data-go="buy">Open the Buy list</button>')
-      + uc(2, 'Which contracts can we supply, now and next?', 'Contracts → "Where they stand" and "Forecast".', 'What is open now and closing, what opens in the next 18 months, and who already holds each contract.', '<button type="button" class="btn sm" data-go="contracts" data-cv="forecast">Open the forecast</button>')
-      + uc(3, 'What goes to investment committee?', 'Property → Add to note → Export note.', 'A one-page decision note (up to three properties side by side) with the price that works, the options and next steps. Prints to PDF.', '')
-      + uc(4, 'Is a market worth entering or growing?', 'Main site → Market tab.', 'Lots, prices, rent against the allowance, and whether the location is live, for one area at a time.', '<a class="btn sec sm" href="../index.html#board">Open Market</a>')
-      + '</div>';
+    const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
+    if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
     h += '<div class="two"><div class="card"><h2>This month</h2>'
       + (top.length ? top.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '<p class="faint">No property passes yet.</p>')
       + '</div><div class="card"><h2>Closing and opening soon</h2>'
       + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
       + '</div></div>';
-    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded. Not a valuation.</p>';
+    h += '<div class="shortcuts"><span class="sub">Go to:</span>'
+      + '<button type="button" class="chip" data-go="buy">What to buy and the max bid</button>'
+      + '<button type="button" class="chip" data-go="contracts">Contracts, now and next</button>'
+      + '<button type="button" class="chip" data-go="property">A property and its IC note</button>'
+      + '<a class="chip" href="../index.html#leads">Who has to sell</a>'
+      + '<a class="chip" href="../index.html#board">Market by area</a></div>';
+    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded' + (S.R.s106Excluded ? ' (' + S.R.s106Excluded + ' S106 lots on file are labelled on the main site and never underwritten)' : '') + '. Not a valuation.</p>';
     return h;
   }
 
@@ -310,13 +326,18 @@
     const fig = function (l, v, sub) { return '<div class="tile"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
     h += '<div class="tiles">' + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
       + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
-      + fig('Rent to us', money(u.rent), 'a year') + fig('Net yield', pct(netYield(u)), 'at guide') + '</div>';
+      + fig('Rent to us', money(u.rent), 'a year') + fig('Yield on cost', pct(netYield(u)), 'NOI on all-in ' + k(u.allIn)) + '</div>';
     const br = E.bridge(u);
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
     const withPartner = alts.filter(function (a) { return a.partners.length; }).length;
     const a = u.assumptions;
-    h += fold('income', 'Income to cash, year 1', 'Net cash <b>' + money(br.rows[7].value) + '</b> a year · ' + pct(br.cashOnCash) + ' cash on cash',
+    const pu = E.purchase(u);
+    h += fold('purchase', 'Purchase costs', 'All-in <b>' + money(pu.rows[pu.rows.length - 1].value) + '</b> · ' + esc(pu.country) + ' purchase tax ' + money(u.costs.tax.total),
+      pu.rows.map(function (x) { return '<div class="line br-' + (x.kind === 'add' ? 'less' : x.kind === 'start' ? 'sub' : x.kind) + '"><span>' + esc(x.label) + '</span><span>' + money(x.value) + '</span></div>'; }).join('')
+      + '<p class="sub" style="margin-top:8px">' + esc(pu.taxNote) + ' Rates as at ' + esc(nice(pu.taxAsAt)) + '; confirm the current tables before exchange. Not tax advice.</p>');
+    h += fold('income', 'Income to cash, year 1', 'Net cash <b>' + money(br.netCash) + '</b> a year · ' + pct(br.cashOnCash) + ' cash on cash',
       br.rows.map(function (x) { return '<div class="line br-' + x.kind + '"><span>' + esc(x.label) + '</span><span>' + (x.value < 0 ? '(' + money(-x.value) + ')' : money(x.value)) + '</span></div>'; }).join('')
+      + '<div class="line br-note"><span>Operating costs as a share of rent</span><span>' + pct(br.opexRatio) + '</span></div>'
       + '<div class="line br-note"><span>Cash on cash, on ' + money(br.equity) + ' equity</span><span>' + pct(br.cashOnCash) + '</span></div>');
     h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
       tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
@@ -332,7 +353,7 @@
     };
     h += fold('contracts', 'Contracts it could serve', alts.length ? '<b>' + alts.length + '</b> live · ' + withPartner + ' with a partner in this town' : 'None live in this town',
       alts.length ? alts.map(altRow).join('') : '<p class="faint">None live in this town.</p>');
-    h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · ' + a.opexPct + '% costs · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
+    h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · costs ' + pct(br.opexRatio) + ' of rent · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
     h += fold('cash', 'Cash flow', 'Equity ' + k(r.equity) + ' · exit value ' + k(r.exitValue) + ' after ' + a.holdYears + ' years',
       '<div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
         return '<tr><td>' + y.year + '</td><td class="n">' + money(y.rent) + '</td><td class="n">' + money(y.opex) + '</td><td class="n">' + money(y.noi) + '</td><td class="n">' + money(y.interest) + '</td><td class="n">' + money(y.cash) + '</td><td class="n">' + money(y.sale) + '</td></tr>';
@@ -344,10 +365,20 @@
   function fold(key, title, summary, body) {
     return '<details class="fold" data-fold="' + key + '"' + (S.folds[key] ? ' open' : '') + '><summary><span class="ft">' + esc(title) + '</span><span class="fs">' + summary + '</span></summary><div class="fb">' + body + '</div></details>';
   }
-  const FIELDS = [['ownerSharePct', 'Our share of allowance %'], ['opexPct', 'Owner costs %'], ['lcFeePct', 'LC fee %'], ['costsPct', 'Purchase costs %'], ['worksPct', 'Works %'], ['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)']];
+  // House-view assumptions, grouped. Each is editable and applies to every property.
+  const FIELD_GROUPS = [
+    ['Rent', [['ownerSharePct', 'Our share of allowance %']]],
+    ['Acquisition', [['legalPct', 'Legal and DD % of price'], ['legalMin', 'Legal minimum £'], ['surveyPerHome', 'Survey £ per home'], ['auctionFee', 'Auction buyer fee £'], ['lcAcqFeePct', 'LC acquisition fee %']]],
+    ['Works', [['refurbFlat', 'Refurb £ per flat'], ['refurbHouse', 'Refurb £ per house'], ['refurbHmo', 'Refurb £ per HMO'], ['epcPerHome', 'EPC allowance £ per home'], ['contingencyPct', 'Contingency %']]],
+    ['Operating costs, a year', [['voidPct', 'Voids and bad debt %'], ['lcFeePct', 'LC asset fee %'], ['repairsPerHome', 'Repairs £ per home'], ['insurancePerHome', 'Insurance £ per home'], ['compliancePerHome', 'Compliance £ per home'], ['hmoCompliance', 'HMO extra £'], ['serviceChargePerFlat', 'Service charge £ per flat'], ['lifecyclePerHome', 'Lifecycle £ per home'], ['adminPerHome', 'SPV admin £ per home']]],
+    ['Debt and exit', [['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)'], ['saleCostsPct', 'Sale costs %']]]
+  ];
   function assumptionsForm(a) {
-    return '<div class="assume">' + FIELDS.map(function (f) { return '<label>' + esc(f[1]) + '<input type="number" step="any" data-as="' + f[0] + '" value="' + esc(+(+a[f[0]]).toFixed(3)) + '"></label>'; }).join('')
-      + '</div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-apply="1">Apply to all</button><button type="button" class="btn sec" data-reset="1">Reset</button></div>';
+    return FIELD_GROUPS.map(function (g) {
+      return '<p class="sub" style="margin:12px 0 4px"><b>' + esc(g[0]) + '</b></p><div class="assume">' + g[1].map(function (f) { return '<label>' + esc(f[1]) + '<input type="number" step="any" data-as="' + f[0] + '" value="' + esc(+(+a[f[0]]).toFixed(3)) + '"></label>'; }).join('') + '</div>';
+    }).join('')
+      + '<p class="sub" style="margin-top:8px">House-view defaults to confirm against your own models. Purchase tax is worked out from the country: SDLT in England, LBTT and the 8% Additional Dwelling Supplement in Scotland.</p>'
+      + '<div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-apply="1">Apply to all</button><button type="button" class="btn sec" data-reset="1">Reset</button></div>';
   }
 
   // ---------- note ----------
@@ -388,13 +419,14 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-go],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    const el = e.target.closest('[data-go],[data-golist],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
     if (!el) return;
     const d = el.dataset;
     if (d.go) { if (d.cv) S.cview = d.cv; show(d.go); return; }
     if (d.cview) { S.cview = d.cview; render(); return; }
     if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
+    if (d.golist) { e.preventDefault(); S.list = d.golist; show('buy'); return; }
     if (d.list) { S.list = d.list; render(); return; }
     if (d.cf) { S.cf = d.cf; render(); return; }
     if (d.csv) { csv(); return; }

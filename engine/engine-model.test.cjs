@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 globalThis.window = globalThis;
-['assets/quick-model.js', 'assets/gates-model.js', 'assets/rent-gap.js', 'plan2/match-model.js', 'engine/engine-model.js'].forEach((f) => require(path.join(ROOT, f)));
+['assets/purchase-tax.js', 'assets/quick-model.js', 'assets/gates-model.js', 'assets/rent-gap.js', 'plan2/match-model.js', 'engine/engine-model.js'].forEach((f) => require(path.join(ROOT, f)));
 const E = globalThis.EngineModel;
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const gates = read('data/market-entry/gates.json');
@@ -132,4 +132,82 @@ test('the forecast uses a stated window first, then estimates from the end date'
   assert.equal(none.bucket, 'unknown');
   const open = E.forecastOf({fw: {}, stage: {key: 'tender', bucket: 'current', deadline: '2026-12-16'}, req: {holders: []}, matches: []}, '2026-12-01');
   assert.equal(open.bucket, 'now');
+});
+
+test('a BiP Tracker notice linked to a contract sets its forecast', () => {
+  const st = {key: 'live', bucket: 'current', order: 3};
+  const c = {fw: {end: '2031-06-30'}, stage: st, req: {name: 'GMCA 1769 Regional Care Cooperative Supported Accommodation', holders: []}, matches: []};
+  const bip = {notices: [
+    {id: 1, kind: 'open', framework: 'GMCA 1769', deadline: '2027-01-11', published: '2026-11-13', title: 'x'},
+    {id: 2, kind: 'pre-market', framework: 'Other', published: '2026-11-01', title: 'y'}
+  ]};
+  const f = E.forecastOf(c, '2026-12-01', bip);
+  assert.equal(f.bucket, 'now');
+  assert.equal(f.when, '2027-01-11');
+  assert.equal(f.bip.id, 1);
+  const closed = E.forecastOf(c, '2026-12-01', {notices: [{id: 3, kind: 'closed', framework: 'GMCA 1769', deadline: '2026-10-02', published: '2026-09-04', title: 'z'}]});
+  assert.match(closed.label, /Award due/);
+  const R = {today: '2026-12-01', contracts: [c]};
+  assert.deepEqual(E.bipNew(R, bip).map((n) => n.id), [2]);
+});
+
+test('a Glasgow flat pays LBTT and ADS, an English flat pays SDLT', () => {
+  const g = E.underwrite(flat({address: 'Flat 1, Glasgow G5 9RR', postcode: 'G5 9RR', city: 'Glasgow', town: 'Glasgow', region: 'SC', guide: 80000}), ctx, null, {});
+  assert.equal(g.costs.tax.country, 'Scotland');
+  assert.equal(g.costs.tax.total, 6400); // LBTT nil band; ADS 8% of 80,000
+  const e = E.underwrite(flat({guide: 80000}), ctx, null, {});
+  assert.equal(e.costs.tax.country, 'England');
+  assert.equal(e.costs.tax.total, 4000); // 5% higher rate on the first 125,000
+});
+
+test('operating costs are itemised and fixed costs stay fixed in the downside', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  const labels = u.costs.opex.lines.map((l) => l.label).join(' | ');
+  ['Voids', 'LC asset fee', 'Repairs', 'Compliance', 'Service charge', 'Lifecycle', 'SPV admin'].forEach((w) => assert.match(labels, new RegExp(w)));
+  const fixed = u.costs.opex.fixed;
+  assert.ok(fixed > 0);
+  // At 90% of the rent the opex share is higher, because the fixed lines do not shrink.
+  assert.ok(u.costs.opexPctAt(u.rent * 0.9) > u.costs.opexPctAt(u.rent));
+  // NOI equals rent less every line.
+  assert.equal(Math.round(u.noi), Math.round(u.rent - u.costs.opex.lines.reduce((t, l) => t + l.amount, 0)));
+});
+
+test('acquisition costs and works are in the all-in cost', () => {
+  const u = E.underwrite(flat(), ctx, null, {});
+  const p = E.purchase(u);
+  const allIn = p.rows[p.rows.length - 1].value;
+  assert.equal(Math.round(allIn), Math.round(u.price + u.costs.acq.total + u.costs.works.total));
+  assert.equal(Math.round(u.run.result.allIn), Math.round(allIn));
+  assert.ok(p.rows.some((r) => /EPC/.test(r.label)) && p.rows.some((r) => /Contingency/.test(r.label)));
+});
+
+test('a stated window that has passed reads as overdue', () => {
+  const c = {fw: {next_window: 'Nov 2026'}, stage: {bucket: 'upcoming', key: 'forthcoming'}, req: {name: 'x'}};
+  const f = E.forecastOf(c, '2026-12-01', null);
+  assert.match(f.label, /^Overdue: stated 2026-11/);
+  assert.equal(E.forecastOf(c, '2026-10-15', null).label.indexOf('Overdue'), -1);
+});
+
+test('contract coverage adds regions and new contracts without changing the source list', () => {
+  const base = {updated: 'x', items: [{name: 'AASC - Asylum Accommodation and Support Contracts (Serco, Mears, Clearsprings)', regions: ['GM']}, {name: 'Local one', regions: ['BRS']}]};
+  const cov = {extend: [{match: 'aasc - asylum', addRegions: ['NW', 'GM', 'SC']}], add: [{name: 'Glasgow: test', regions: ['SC']}, {name: 'local ONE', regions: ['WM']}]};
+  const out = E.applyCoverage(base, cov);
+  assert.deepEqual(out.items[0].regions, ['GM', 'NW', 'SC']);
+  assert.deepEqual(base.items[0].regions, ['GM']);
+  assert.equal(out.items.length, 3);
+  assert.equal(out.items[2].name, 'Glasgow: test');
+  assert.equal(E.applyCoverage(base, null), base);
+});
+
+test('the coverage file matches real contracts and brings Liverpool, Glasgow, Edinburgh and Birmingham into the contract list', () => {
+  const fw = read('frameworks.json');
+  const cov = read('data/contract-coverage.json');
+  cov.extend.forEach((x) => assert.ok(fw.items.some((i) => i.name.toLowerCase().includes(x.match.toLowerCase())), 'no contract matches ' + x.match));
+  const out = E.applyCoverage(fw, cov);
+  assert.equal(out.items.length, fw.items.length + cov.add.length);
+  const reqs = globalThis.MatchModel.buildRequirements(out, read('partners.json'), read('presence.json'), read('provider_offers.json'));
+  ['Liverpool', 'Glasgow', 'Edinburgh', 'Birmingham', 'Cheshire'].forEach((town) => assert.ok(reqs.some((r) => r.towns.indexOf(town) >= 0), town + ' has no named contract'));
+  const brum = reqs.find((r) => /^Birmingham:/.test(r.name));
+  assert.equal(brum.termYears, 10);
+  ['Glasgow:', 'Edinburgh:', 'Liverpool:'].forEach((n) => assert.equal(reqs.find((r) => r.name.startsWith(n)).termYears, null));
 });

@@ -4,24 +4,44 @@
 (function (root) {
   'use strict';
 
+  // House-view defaults. Every figure is an assumption to confirm, shown on the Property page and editable there.
   const DEFAULTS = Object.freeze({
-    ownerSharePct: 80,      // rent paid to us as a share of the provider's contract income. 80% is the most that clears gate 13 (1.25x).
-    opexPct: 12,            // owner costs on a provider lease: insurance, structure, compliance, voids risk.
-    lcFeePct: 1.5,          // LC asset management fee, in the NOI so gate 9 and gate 5 are after LC fees.
-    costsPct: 6.8,          // purchase costs (SDLT, legal, survey).
-    lcAcqFeePct: 1,         // LC acquisition fee, in all in cost.
-    worksPct: 5,            // works and contingency, in all in cost (gate 3 needs it).
+    ownerSharePct: 80,        // rent to us as a share of the provider's contract income. 80% is the most that clears gate 13 (1.25x).
+    // Acquisition (one-off, at purchase). Purchase tax comes from assets/purchase-tax.js by country.
+    legalPct: 1.0,            // legal and due diligence, % of price ...
+    legalMin: 1500,           // ... with a minimum per deal.
+    surveyPerHome: 600,       // survey and valuation, per home.
+    auctionFee: 1800,         // auction buyer's fee, per auction lot.
+    lcAcqFeePct: 1,           // LC acquisition fee, % of price.
+    nonUk: false,             // SDLT 2% non-UK resident surcharge.
+    // Works at purchase.
+    refurbFlat: 4000, refurbHouse: 6000, refurbHmo: 10000, refurbOther: 5000,   // per home (per HMO).
+    epcPerHome: 2500,         // EPC upgrade allowance per home: no energy certificate is on file.
+    contingencyPct: 10,       // on works.
+    // Operating costs, a year.
+    voidPct: 3,               // voids and bad debt, % of rent.
+    lcFeePct: 1.5,            // LC asset management fee, % of rent (so gates 5 and 9 are after LC fees).
+    repairsPerHome: 500,      // landlord repairs and maintenance (structure, roof, external), per home.
+    insurancePerHome: 350,    // buildings insurance, per home. Leasehold flats: in the service charge.
+    compliancePerHome: 250,   // gas safety, electrical (EICR), alarms, legionella, per home.
+    hmoCompliance: 400,       // extra for an HMO: licence, fire safety.
+    serviceChargePerFlat: 1200, // service charge and ground rent, per leasehold flat.
+    lifecyclePerHome: 400,    // lifecycle reserve (kitchens, bathrooms, boilers), per home.
+    adminPerHome: 150,        // SPV accounts, audit and admin, per home.
+    // Debt and exit.
     ltvPct: 50,
-    ratePct: null,          // null = the gate debt-cost anchor.
-    exitYieldPct: null,     // null = the gate exit-yield anchor.
-    holdYears: null,        // null = the gate hold anchor, so profit on cost is tested on the same hold.
-    saleCostsPct: 3,        // same as the Deal tab's quick model and hurdle test.
+    ratePct: null,            // null = the gate debt-cost anchor.
+    exitYieldPct: null,       // null = the gate exit-yield anchor.
+    exitBasis: 'anchor',      // 'anchor' = sell at exitYieldPct. 'entry' = sell occupied at the yield we bought at (NOI over price).
+    holdYears: null,          // null = the gate hold anchor, so profit on cost is tested on the same hold.
+    saleCostsPct: 3,          // same as the Deal tab's quick model and hurdle test.
     entryMonth: '2027-01',
+    // Unit mix when the listing does not say.
     flatBeds: 2,
     houseBeds: 3,
     hmoRooms: 5,
     blockBeds: 2,
-    proxyHaircutPct: 10     // LHA area not confirmed for this postcode: rate is cut by this much.
+    proxyHaircutPct: 10       // allowance area not confirmed for this postcode: rate is cut by this much.
   });
 
   const STAGES = {
@@ -101,16 +121,29 @@
   function monthsFrom(today, d) { return (d.y * 12 + d.m) - (+today.slice(0, 4) * 12 + +today.slice(5, 7)); }
   const BUCKETS = [['now', 'Open now'], ['soon', 'Next 6 months'], ['next', '6 to 18 months'], ['later', '18 months and beyond'], ['unknown', 'No date on file']];
   // Stated windows win. Otherwise: a re-tender is expected 6 to 12 months before the contract ends.
-  function forecastOf(c, today) {
+  // BiP Tracker notices linked to this contract (data/tenders/bip.json, 'framework' is a name fragment).
+  function bipFor(c, bip) {
+    const list = (bip && bip.notices) || [];
+    return list.filter(function (n) { return n.framework && String(c.req.name || '').indexOf(n.framework) >= 0; });
+  }
+  function forecastOf(c, today, bip) {
     const fw = c.fw || {}, st = c.stage;
     if (st.bucket === 'other') return null;
+    // A live notice on BiP Tracker beats anything recorded or estimated.
+    const notices = bipFor(c, bip);
+    const open = notices.filter(function (n) { return n.kind === 'open' && n.deadline && n.deadline >= today; }).sort(function (a, b) { return a.deadline.localeCompare(b.deadline); })[0];
+    if (open) return {bucket: 'now', when: open.deadline, label: 'Closes ' + open.deadline, basis: 'BiP Tracker notice ' + open.id + (open.note ? '. ' + open.note : ''), stated: true, bip: open};
+    const pre = notices.filter(function (n) { return n.kind === 'pre-market'; }).sort(function (a, b) { return b.published.localeCompare(a.published); })[0];
+    const shut = notices.filter(function (n) { return n.kind === 'closed' && n.deadline && n.deadline < today; }).sort(function (a, b) { return b.deadline.localeCompare(a.deadline); })[0];
+    if (shut && !pre) return {bucket: 'soon', when: shut.deadline, label: 'Award due (tender closed ' + shut.deadline + ')', basis: 'BiP Tracker notice ' + shut.id + (shut.note ? '. ' + shut.note : ''), stated: true, bip: shut};
+    if (pre && !(st.key === 'tender' || st.key === 'open')) return {bucket: 'soon', when: pre.published, label: 'Pre-market engagement (' + pre.published + ')', basis: 'BiP Tracker notice ' + pre.id + ': ' + pre.title + (pre.note ? '. ' + pre.note : ''), stated: true, bip: pre};
     if (st.key === 'tender' || st.key === 'open') {
       return {bucket: 'now', when: st.deadline || '', label: st.deadline ? 'Closes ' + st.deadline : 'Open to join now', basis: st.key === 'tender' ? 'Tender notice' : 'Open framework', stated: true};
     }
     const said = monthOf(fw.next_window);
     if (said && monthsFrom(today, said) >= -1) {
       const n = monthsFrom(today, said);
-      return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(said), label: (said.exact ? '' : 'About ') + iso(said), basis: 'Stated: ' + String(fw.next_window).slice(0, 120), stated: true};
+      return {bucket: n <= 6 ? 'soon' : n <= 18 ? 'next' : 'later', when: iso(said), label: n < 0 ? 'Overdue: stated ' + iso(said) + ', check for a notice' : (said.exact ? '' : 'About ') + iso(said), basis: 'Stated: ' + String(fw.next_window).slice(0, 120), stated: true};
     }
     if (st.key === 'forthcoming') {
       const start = monthOf(fw.start);
@@ -130,11 +163,20 @@
     }
     return {bucket: 'unknown', when: '', label: 'No end date on file', basis: String(fw.next_window || 'No end date or next window recorded.').slice(0, 120), stated: false};
   }
-  function forecast(R) {
-    const rows = (R.contracts || []).map(function (c) { const f = forecastOf(c, R.today); return f ? Object.assign({contract: c}, f) : null; }).filter(Boolean);
+  function forecast(R, bip) {
+    const rows = (R.contracts || []).map(function (c) { const f = forecastOf(c, R.today, bip); return f ? Object.assign({contract: c}, f) : null; }).filter(Boolean);
     return BUCKETS.map(function (b) {
       return {key: b[0], label: b[1], rows: rows.filter(function (r) { return r.bucket === b[0]; }).sort(function (x, y) { return String(x.when || '9').localeCompare(String(y.when || '9')) || (+y.contract.fw.value_gbp || 0) - (+x.contract.fw.value_gbp || 0); })};
     });
+  }
+  // BiP notices that match no contract on the Partners site: new opportunities to add.
+  function bipNew(R, bip) {
+    const list = (bip && bip.notices) || [];
+    const names = (R.contracts || []).map(function (c) { return String(c.req.name || ''); });
+    const order = {open: 0, 'pre-market': 1, closed: 2};
+    return list.filter(function (n) { return !n.framework || !names.some(function (nm) { return nm.indexOf(n.framework) >= 0; }); })
+      .filter(function (n) { return n.kind !== 'open' || !n.deadline || n.deadline >= R.today; })
+      .sort(function (a, b) { return order[a.kind] - order[b.kind] || String(a.deadline || b.published).localeCompare(String(b.deadline || a.published)); });
   }
 
   // Priority out of 100. Every part is shown.
@@ -320,28 +362,81 @@
     return a;
   }
 
-  function modelInput(price, rent, a) {
+  // The deal facts the costs depend on.
+  function dealOf(site, mix) {
+    const form = site.form === 'unknown' ? 'other' : site.form;
+    const homes = mix.shared ? 1 : Math.max(1, mix.units || 1);
+    const country = root.PurchaseTax ? root.PurchaseTax.countryOf(site.postcode, site.city) : 'England';
+    const wholeBlock = site.channel === 'agent' && homes > 1;
+    return {form: form, homes: homes, dwellings: homes, country: country, channel: site.channel || 'auction', leaseholdFlats: form === 'flat' && !wholeBlock ? homes : 0, hmo: form === 'hmo'};
+  }
+  // Every cost line for one deal at a given price and rent.
+  function costModel(price, rent, deal, a) {
+    const tax = root.PurchaseTax ? root.PurchaseTax.compute(price, deal.dwellings, deal.country, {nonUk: !!a.nonUk}) : {total: price * 0.05, lines: [{label: 'Purchase tax (estimate)', amount: price * 0.05}], note: ''};
+    const acq = tax.lines.map(function (l) { return {label: l.label, amount: l.amount}; });
+    acq.push({label: 'Legal and due diligence', amount: Math.max(a.legalMin, price * a.legalPct / 100)});
+    acq.push({label: 'Survey and valuation', amount: a.surveyPerHome * deal.homes});
+    if (deal.channel === 'auction') acq.push({label: "Auction buyer's fee", amount: a.auctionFee});
+    acq.push({label: 'LC acquisition fee (' + a.lcAcqFeePct + '%)', amount: price * a.lcAcqFeePct / 100});
+    const refurb = {flat: a.refurbFlat, house: a.refurbHouse, hmo: a.refurbHmo}[deal.form];
+    const works = [
+      {label: 'Refurbishment', amount: (refurb != null ? refurb : a.refurbOther) * deal.homes},
+      {label: 'EPC upgrade allowance', amount: a.epcPerHome * deal.homes}
+    ];
+    const worksBase = works.reduce(function (t, l) { return t + l.amount; }, 0);
+    works.push({label: 'Contingency (' + a.contingencyPct + '%)', amount: worksBase * a.contingencyPct / 100});
+    const opex = [
+      {label: 'Voids and bad debt (' + a.voidPct + '%)', amount: rent * a.voidPct / 100, variable: true},
+      {label: 'LC asset fee (' + a.lcFeePct + '%)', amount: rent * a.lcFeePct / 100, variable: true},
+      {label: 'Repairs and maintenance', amount: a.repairsPerHome * deal.homes},
+      {label: 'Buildings insurance', amount: a.insurancePerHome * (deal.homes - deal.leaseholdFlats)},
+      {label: 'Compliance and safety', amount: a.compliancePerHome * deal.homes + (deal.hmo ? a.hmoCompliance : 0)},
+      {label: 'Service charge and ground rent', amount: a.serviceChargePerFlat * deal.leaseholdFlats},
+      {label: 'Lifecycle reserve', amount: a.lifecyclePerHome * deal.homes},
+      {label: 'SPV admin and audit', amount: a.adminPerHome * deal.homes}
+    ].filter(function (l) { return l.amount > 0.5 || l.variable; });
+    const sum = function (list) { return list.reduce(function (t, l) { return t + l.amount; }, 0); };
+    const fixedOpex = sum(opex.filter(function (l) { return !l.variable; }));
+    const varPct = (a.voidPct + a.lcFeePct) / 100;
+    return {
+      tax: tax, acq: {lines: acq, total: sum(acq)}, works: {lines: works, total: sum(works)},
+      opex: {lines: opex, total: sum(opex), fixed: fixedOpex, varPct: varPct},
+      // Opex as a % of a given rent: the variable lines scale, the fixed lines do not.
+      opexPctAt: function (r) { return r > 0 ? (fixedOpex + varPct * r) / r * 100 : 0; }
+    };
+  }
+  function modelInput(price, rent, a, deal) {
     const Q = root.QuickModel;
     const start = Q.monthIndex(a.entryMonth);
+    const c = costModel(price, rent, deal, a);
+    // Same yield in and out: the sale is priced at the entry yield, so no gain or loss comes from yield movement.
+    const entryYield = price > 0 ? (rent - c.opex.total) / price * 100 : null;
+    const exitYield = a.exitBasis === 'entry' && entryYield > 0 ? entryYield : a.exitYieldPct;
     return {
       name: '', basis: 'price', price: String(Math.round(price)), rent1: String(Math.round(rent)),
-      opexPct: String(a.opexPct + a.lcFeePct), growthPct: '0',
-      costsPct: String(a.costsPct + a.lcAcqFeePct + a.worksPct),
+      opexPct: String(c.opexPctAt(rent)), growthPct: '0',
+      costsPct: String(price > 0 ? c.acq.total / price * 100 : 0),
+      capexBasis: 'amount', capexAmount: String(Math.round(c.works.total)),
       ltvPct: String(a.ltvPct), ratePct: String(a.ratePct), loanType: 'io', termYears: '25',
       entryMonth: a.entryMonth, exitMonth: Q.monthText(start + Math.round(a.holdYears * 12)),
-      exitYieldPct: String(a.exitYieldPct), saleCostsPct: String(a.saleCostsPct)
+      exitYieldPct: String(exitYield), saleCostsPct: String(a.saleCostsPct),
+      _costs: c
     };
   }
 
   // One monthly model run plus the 14 gates.
-  function runGates(price, rent, a, gatesCfg, ev) {
+  function runGates(price, rent, a, gatesCfg, ev, deal) {
     const Q = root.QuickModel, G = root.GatesModel;
-    const input = modelInput(price, rent, a);
+    const input = modelInput(price, rent, a, deal);
+    const costs = input._costs;
+    delete input._costs;
     const r = Q.compute(input);
     if (!r.ok) return {ok: false, missing: r.missing};
     const cut = gatesCfg.downsideRentCut != null ? gatesCfg.downsideRentCut : 0.1;
     const wider = (gatesCfg.spreadsBp && gatesCfg.spreadsBp.downsideExit) || 50;
-    const d = Q.compute(Object.assign({}, input, {rent1: String(Math.round(rent * (1 - cut))), exitYieldPct: String(a.exitYieldPct + wider / 100)}));
+    // Downside: rent down, exit yield out. Fixed costs stay fixed, so opex rises as a share of the lower rent.
+    const downRent = rent * (1 - cut);
+    const d = Q.compute(Object.assign({}, input, {rent1: String(Math.round(downRent)), opexPct: String(costs.opexPctAt(downRent)), exitYieldPct: String(Number(input.exitYieldPct) + wider / 100)}));
     // Unlevered break-even exit yield: the yield at which unlevered profit is zero.
     const income = r.flows.unlevered.slice(1).reduce(function (s, f) { return s + f; }, 0) - r.netSale;
     const need = r.allIn - income;
@@ -358,7 +453,7 @@
     else payback = r.holdYears + 1;
     const share = a.ownerSharePct / 100;
     const metrics = {
-      noi: r.noi1, annualRent: rent, annualOpex: rent * (a.opexPct + a.lcFeePct) / 100,
+      noi: r.noi1, annualRent: rent, annualOpex: costs.opex.total,
       fees: r.purchaseCosts, allIn: r.allIn, price: r.price, debt: r.debt, interestRate: a.ratePct / 100,
       annualInterest: r.interest, yieldOnCost: r.yieldOnCost, profitOnCost: r.profitOnCost,
       unleveredIrr: r.unleveredIrr, leveredIrr: r.leveredIrr, leveredMultiple: r.multiple,
@@ -372,18 +467,19 @@
     const g = G.score(metrics, evidence, gatesCfg);
     const incomeReturn = r.allIn > 0 ? income / r.allIn : null;
     const capitalReturn = r.allIn > 0 ? (r.netSale - r.allIn) / r.allIn : null;
-    return {ok: true, result: r, metrics: metrics, gates: g, incomeReturn: incomeReturn, capitalReturn: capitalReturn, input: input};
+    return {ok: true, result: r, metrics: metrics, gates: g, incomeReturn: incomeReturn, capitalReturn: capitalReturn, input: input, costs: costs};
   }
   function hardFails(g) { return g.gates.filter(function (x) { return x.status === 'fail'; }); }
 
   // The highest price at which no gate fails. Hurdles only get easier as price falls.
-  function bidCeiling(rent, a, gatesCfg, ev) {
+  function bidCeiling(rent, a, gatesCfg, ev, deal) {
     if (!(rent > 0)) return null;
-    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev); return u.ok && hardFails(u.gates).length === 0; };
+    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev, deal); return u.ok && hardFails(u.gates).length === 0; };
     // Start at the price where yield on cost just meets its hurdle; it is usually the binding gate.
     const t = root.GatesModel.thresholds(gatesCfg);
-    const noi = rent * (1 - (a.opexPct + a.lcFeePct) / 100);
-    const guess = noi / t.yoc / (1 + (a.costsPct + a.lcAcqFeePct + a.worksPct) / 100);
+    const c0 = costModel(rent * 10, rent, deal, a);
+    const noi = rent - c0.opex.total;
+    const guess = Math.max(rent, (noi / t.yoc - c0.works.total) / (1 + c0.acq.total / (rent * 10)));
     let lo, hi;
     if (ok(guess)) { lo = guess; hi = guess * 1.6; if (ok(hi)) return Math.floor(hi / 500) * 500; }
     else { hi = guess; lo = guess * 0.4; if (!ok(lo)) return null; }
@@ -392,15 +488,15 @@
   }
   function addCeiling(u, ctx, evidence) {
     if (!u || !u.ok) return u;
-    u.ceiling = bidCeiling(u.rent, u.assumptions, ctx.gates, Object.assign({}, evidence || {}));
+    u.ceiling = bidCeiling(u.rent, u.assumptions, ctx.gates, Object.assign({}, evidence || {}), u.deal);
     u.headroom = u.ceiling != null ? (u.ceiling - u.price) / u.price : null;
     return u;
   }
 
   // Highest price at which test(run) holds. Every test here gets easier as price falls.
-  function solvePrice(rent, a, gatesCfg, ev, test, hint) {
+  function solvePrice(rent, a, gatesCfg, ev, test, hint, deal) {
     if (!(rent > 0)) return null;
-    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev); return u.ok && test(u); };
+    const ok = function (p) { const u = runGates(p, rent, a, gatesCfg, ev, deal); return u.ok && test(u); };
     let lo = rent * 2, hi = Math.max(rent * 30, (hint || 0) * 2);
     if (!ok(lo)) return null;
     if (ok(hi)) return null;
@@ -414,11 +510,11 @@
     const t = root.GatesModel.thresholds(cfg);
     const lines = [];
     const add = function (label, price) { lines.push({label: label, price: price, vsGuide: price != null && u.price ? price / u.price - 1 : null}); };
-    add(Math.round(t.leveredIrr * 100) + '% levered IRR', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.leveredIrr != null && x.result.leveredIrr >= t.leveredIrr; }, u.price));
-    add(t.multiple.toFixed(2) + 'x equity multiple', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.multiple != null && x.result.multiple >= t.multiple; }, u.price));
-    add((t.yoc * 100).toFixed(1) + '% yield on cost', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.yieldOnCost >= t.yoc; }, u.price));
-    add('All 14 hurdles, none failing', u.ceiling != null ? u.ceiling : bidCeiling(u.rent, a, cfg, ev));
-    const noWorks = bidCeiling(u.rent, Object.assign({}, a, {worksPct: 0}), cfg, ev);
+    add(Math.round(t.leveredIrr * 100) + '% levered IRR', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.leveredIrr != null && x.result.leveredIrr >= t.leveredIrr; }, u.price, u.deal));
+    add(t.multiple.toFixed(2) + 'x equity multiple', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.multiple != null && x.result.multiple >= t.multiple; }, u.price, u.deal));
+    add((t.yoc * 100).toFixed(1) + '% yield on cost', solvePrice(u.rent, a, cfg, ev, function (x) { return x.result.yieldOnCost >= t.yoc; }, u.price, u.deal));
+    add('All 14 hurdles, none failing', u.ceiling != null ? u.ceiling : bidCeiling(u.rent, a, cfg, ev, u.deal));
+    const noWorks = bidCeiling(u.rent, Object.assign({}, a, {refurbFlat: 0, refurbHouse: 0, refurbHmo: 0, refurbOther: 0, epcPerHome: 0}), cfg, ev, u.deal);
     return {
       lines: lines,
       grossBand: {low: u.rent / 0.12, high: u.rent / 0.10},
@@ -427,30 +523,35 @@
     };
   }
 
-  // Year one: provider income -> our gross rent -> NOI -> net cash after interest.
+  // Year one: provider income -> our gross rent -> each operating cost -> NOI -> net cash after interest.
   function bridge(u) {
     if (!u || !u.ok) return null;
-    const a = u.assumptions, r = u.run.result;
+    const a = u.assumptions, r = u.run.result, c = u.costs;
     const gross = u.rent;
-    const opex = gross * a.opexPct / 100;
-    const fee = gross * a.lcFeePct / 100;
-    const noi = gross - opex - fee;
+    const noi = gross - c.opex.total;
     const interest = r.interest || 0;
     const cash = noi - interest;
-    return {
-      rows: [
-        {label: 'Provider contract income', value: u.contractIncome, kind: 'start'},
-        {label: 'Provider share (' + (100 - a.ownerSharePct) + '%)', value: -(u.contractIncome - gross), kind: 'less'},
-        {label: 'Gross rent to us', value: gross, kind: 'sub'},
-        {label: 'Owner costs (' + a.opexPct + '%)', value: -opex, kind: 'less'},
-        {label: 'LC asset fee (' + a.lcFeePct + '%)', value: -fee, kind: 'less'},
+    const rows = [
+      {label: 'Provider contract income', value: u.contractIncome, kind: 'start'},
+      {label: 'Provider share (' + (100 - a.ownerSharePct) + '%)', value: -(u.contractIncome - gross), kind: 'less'},
+      {label: 'Gross rent to us', value: gross, kind: 'sub'}
+    ].concat(c.opex.lines.map(function (l) { return {label: l.label, value: -l.amount, kind: 'less'}; }))
+      .concat([
         {label: 'NOI', value: noi, kind: 'sub'},
         {label: 'Interest (' + a.ltvPct + '% LTV at ' + (+a.ratePct).toFixed(2) + '%)', value: -interest, kind: 'less'},
         {label: 'Net cash to equity', value: cash, kind: 'total'}
-      ],
-      equity: r.equity,
-      cashOnCash: r.equity > 0 ? cash / r.equity : null
-    };
+      ]);
+    return {rows: rows, noi: noi, netCash: cash, equity: r.equity, cashOnCash: r.equity > 0 ? cash / r.equity : null, opexRatio: gross > 0 ? c.opex.total / gross : null};
+  }
+  // Price -> purchase tax and acquisition costs -> works -> all-in cost.
+  function purchase(u) {
+    if (!u || !u.ok) return null;
+    const c = u.costs;
+    const rows = [{label: 'Price', value: u.price, kind: 'start'}]
+      .concat(c.acq.lines.map(function (l) { return {label: l.label, value: l.amount, kind: 'add'}; }))
+      .concat(c.works.lines.map(function (l) { return {label: l.label, value: l.amount, kind: 'add'}; }))
+      .concat([{label: 'All-in cost', value: u.price + c.acq.total + c.works.total, kind: 'total'}]);
+    return {rows: rows, taxNote: c.tax.note, taxAsAt: c.tax.asAt, country: c.tax.country, acqTotal: c.acq.total, worksTotal: c.works.total};
   }
 
   // Every live contract a site matches, with what is known about it. Blank fields say "Unknown".
@@ -546,9 +647,15 @@
     }
     const termFit = req && req.termYears != null ? req.termYears >= 7 : null;
     const ev = Object.assign({}, evidence || {});
-    const run = runGates(price, out.rent, a, ctx.gates, ev);
+    out.deal = dealOf(site, mix);
+    const run = runGates(price, out.rent, a, ctx.gates, ev, out.deal);
     if (!run.ok) { out.ok = false; out.missing = run.missing; out.verdict = {key: 'none', label: 'Not underwritten', short: '—', why: 'Model needs ' + run.missing.join(', ') + '.'}; return out; }
     out.ok = true; out.run = run; out.termFit = termFit;
+    out.costs = run.costs;
+    out.noi = out.rent - run.costs.opex.total;
+    // Yield on cost: NOI over the all-in cost (price, purchase tax and fees, works).
+    out.allIn = run.result.allIn || price;
+    out.netYield = out.noi / out.allIn;
     out.grossYield = out.rent / price;
     out.noiYield = run.result.yieldOnCost;
     out.cleared = run.gates.cleared;
@@ -573,6 +680,27 @@
       });
     });
     return {prices: prices, shares: shares, rows: rows, basePrice: base.price};
+  }
+
+  // Coverage kept in this repository on top of the Partners-site contract list (data/contract-coverage.json):
+  // extra regions for national contracts, and council contracts for areas the Partners list does not hold.
+  // Returns a new list; the original is not changed. A contract already on the list by name is not added twice.
+  function applyCoverage(frameworks, coverage) {
+    if (!frameworks || !Array.isArray(frameworks.items) || !coverage) return frameworks;
+    const low = function (v) { return String(v || '').toLowerCase(); };
+    const items = frameworks.items.map(function (item) {
+      let regions = (item.regions || []).slice(), touched = false;
+      (coverage.extend || []).forEach(function (x) {
+        if (!x.match || low(item.name).indexOf(low(x.match)) < 0) return;
+        (x.addRegions || []).forEach(function (r) { if (regions.indexOf(r) < 0) { regions.push(r); touched = true; } });
+      });
+      return touched ? Object.assign({}, item, {regions: regions}) : item;
+    });
+    (coverage.add || []).forEach(function (item) {
+      if (!item || !item.name || items.some(function (have) { return low(have.name) === low(item.name); })) return;
+      items.push(item);
+    });
+    return Object.assign({}, frameworks, {items: items});
   }
 
   // ---------- 5. Join everything ----------
@@ -699,6 +827,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, forecast: forecast, forecastOf: forecastOf, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

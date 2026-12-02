@@ -4,19 +4,50 @@
   if (typeof document === 'undefined' || document.getElementById('askd-fab')) return;
   const KEY = 'dealsAskHistory';
   const PASS_KEY = 'dealsAskPass';
-  const AI_NOTE = 'AI answer with web search. Not from the site files. Check the sources before relying on it.';
+  const AI_NOTE = 'AI agent. It looked up';
   const SUGGESTIONS = [
-    'How many current lots in Manchester?',
-    'Cheapest flats in Liverpool under £80k',
+    'What should we buy?',
+    'What is the max bid for School Road?',
+    'Which contracts open in the next 6 months?',
+    'Who is in receivership in Bristol?',
+    'What are the signs of distress?',
     'Rent gap for 3 bed in Bristol',
-    'Which contracts are on file for Bristol?',
-    'Temporary accommodation in Manchester',
-    'What are the 14 hurdles?'
+    'How many current lots in Manchester?',
+    'Is anything S106?',
+    'What does median guide mean?',
+    'What evidence do we need for the hurdles?',
+    'Does this deal pass?'
   ];
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (error) { history = []; }
   let ready = null;
   const ctx = {};
+  // The AI agent runs through a server function that holds the key. It is offered only when that function is
+  // deployed and configured; until then every answer comes from the site's own rules, as before.
+  let widerOn = false;
+  let agentInfo = null;
+  let probing = null;
+  const agent = window.AskAgent ? window.AskAgent.create() : null;
+  function fnUrl() { const base = typeof SUPA_URL !== 'undefined' ? SUPA_URL : ''; return base ? base + '/functions/v1/ask-deals' : ''; }
+  function fnHeaders() { const anon = typeof SUPA_KEY !== 'undefined' ? SUPA_KEY : ''; return {'content-type': 'application/json', apikey: anon, Authorization: 'Bearer ' + anon}; }
+  function probeWider() {
+    if (!fnUrl() || !agent) return Promise.resolve();
+    return fetch(fnUrl(), {method: 'GET', headers: fnHeaders()})
+      .then((r) => r.ok ? r.json() : null)
+      .then((info) => { agentInfo = info; widerOn = !!(info && info.agent && info.configured); badge(); })
+      .catch(() => { widerOn = false; });
+  }
+  function agentReady() { return widerOn && !!getPass(); }
+  function badge() {
+    const el = document.getElementById('askd-mode');
+    if (!el) return;
+    el.textContent = agentReady() ? 'AI agent on' : (widerOn ? 'AI agent locked' : '');
+    el.title = agentReady() ? 'Questions are answered by an AI agent that looks things up with the site\'s own engine.' : (widerOn ? 'Enter the passcode to switch the AI agent on.' : '');
+    const foot = pane.querySelector('.askd-foot');
+    if (foot) foot.textContent = agentReady()
+      ? 'Screening research, not an investment recommendation or credit approval. With the AI agent on, your question and the data it looks up (including a deal open in the Deal model) are sent to Anthropic\'s API under Laurito\'s key.'
+      : 'Screening research, not an investment recommendation or credit approval. Answers use the underwriting engine and the files on this site.';
+  }
 
   const style = document.createElement('style');
   style.textContent = '#askd-fab{position:fixed;right:18px;bottom:18px;z-index:80;background:#021a2b;color:#fff;border:0;border-radius:22px;padding:11px 16px;font:600 14px inherit;cursor:pointer;box-shadow:0 6px 18px rgba(2,26,43,.25)}' +
@@ -43,7 +74,7 @@
   const pane = document.createElement('div');
   pane.id = 'askd-pane';
   pane.className = 'hidden';
-  pane.innerHTML = '<div id="askd-hd"><b>Ask Deals</b><span><button type="button" id="askd-clear">Clear</button> <button type="button" id="askd-x">Close</button></span></div><div id="askd-log"></div><form id="askd-f"><textarea id="askd-q" maxlength="600" placeholder="Ask about lots, the rent gap, sold prices, contracts or demand"></textarea><button type="submit" id="askd-go">Ask</button></form><p class="askd-foot">Screening research, not an investment recommendation or credit approval. Answers use the files on this site. The wider AI is marked when used.</p>';
+  pane.innerHTML = '<div id="askd-hd"><b>Ask Deals <span id="askd-mode" style="font-weight:600;font-size:11px;color:#1f6b4f;margin-left:6px"></span></b><span><button type="button" id="askd-clear">Clear</button> <button type="button" id="askd-x">Close</button></span></div><div id="askd-log"></div><form id="askd-f"><textarea id="askd-q" maxlength="600" placeholder="Ask what to buy, a max bid, contracts, who has to sell, lots or rents"></textarea><button type="submit" id="askd-go">Ask</button></form><p class="askd-foot">Screening research, not an investment recommendation or credit approval. Answers use the underwriting engine and the files on this site.</p>';
   document.body.append(fab, pane);
   const log = pane.querySelector('#askd-log');
   const input = pane.querySelector('#askd-q');
@@ -55,6 +86,7 @@
 
   function ensure() {
     if (ready) return ready;
+    probing = probeWider();
     ready = Promise.all([
       getJson('data/auctions/lots.json'),
       getJson('data/rent-scenarios.json'),
@@ -71,12 +103,45 @@
       ctx.prices = files[2];
       ctx.contracts = Array.isArray(files[3]) ? files[3] : [];
       ctx.demand = files[4];
+      ctx.engine = loadEngine(book);
       return ctx;
     });
     return ready;
   }
 
+  // The Acquisitions engine, for what to buy, max bids, the contract forecast, distress and S106.
+  // Built once, in the background; the plain file answers work while it loads.
+  function loadEngine(book) {
+    if (!window.LCLeadFit || !window.LCLeadFit.loadScripts) return Promise.resolve(null);
+    return window.LCLeadFit.loadScripts().then(() => Promise.all([
+      getJson('frameworks.json'), getJson('partners.json'), getJson('presence.json'), getJson('provider_offers.json'),
+      getJson('blocks_for_sale.json'), getJson('data/market-entry/gates.json'), getJson('data/rent-scenarios.json'), getJson('prices.json'),
+      getJson('data/tenders/bip.json'), getJson('pre_distress.json'), getJson('data/market-entry/pipeline.json'), getJson('data/contract-coverage.json')
+    ])).then((v) => {
+      const E = window.EngineModel;
+      if (E && E.applyCoverage && v[0]) v[0] = E.applyCoverage(v[0], v[11]);
+      if (!E || !v[0] || !v[5] || !v[6]) return null;
+      let assumptions = {};
+      try { assumptions = JSON.parse(localStorage.getItem('lc-engine-assumptions') || '{}') || {}; } catch (error) { assumptions = {}; }
+      const R = E.build({frameworks: v[0], partners: v[1], presence: v[2], offers: v[3] || [], lots: book, blocks: v[4] || {listings: []}, gates: v[5], rents: v[6], prices: v[7]},
+        {skipCeiling: true, assumptions: assumptions, isCurrent: window.lcCurrentLot ? (lot) => window.lcCurrentLot.currentLot(lot) : null});
+      const gctx = {gates: v[5], rents: v[6], prices: v[7], assumptions: assumptions};
+      R.sites.forEach((s) => { if (s.uw.ok && s.contracts.length) E.addCeiling(s.uw, gctx, {}); });
+      let fitPrep = null;
+      try { fitPrep = window.LCLeadFit.prepare({frameworks: v[0], partners: v[1], presence: v[2], offers: v[3] || [], gates: v[5], rents: v[6], prices: v[7], assumptions: assumptions}); } catch (error) { fitPrep = null; }
+      return {R: R, ctx: gctx, fitPrep: fitPrep, files: ctx, bip: v[8], preModel: v[9] && v[9].model, pipeline: v[10], lots: (book && book.lots) || []};
+    }).catch(() => null);
+  }
+  function engineCtx(e) {
+    if (!e) return null;
+    return Object.assign({}, e, {
+      owners: typeof OW !== 'undefined' ? OW : [],
+      insolvency: typeof D !== 'undefined' && D ? D.insolvency : null
+    });
+  }
+
   function go(action) {
+    if (action && action.type === 'link' && action.href) { window.open(action.href, '_blank', 'noopener'); return; }
     if (!action || action.type !== 'navigate' || typeof window.viewMode !== 'function') return;
     window.lcUserNav = true;
     window.viewMode(action.view);
@@ -86,7 +151,7 @@
   function draw(extra) {
     log.innerHTML = '';
     if (!history.length && !extra) {
-      log.innerHTML = '<div class="askd-m askd-a"><div class="askd-tools">Reads the auction lots, rent tables, sold prices, contracts and demand files already on this site.</div>Ask a question. I give the figure and where it comes from. I do not estimate a rent, a yield or a value.</div><div>' + SUGGESTIONS.map((item) => '<button type="button" class="askd-cite askd-sug">' + esc(item) + '</button>').join('') + '</div>';
+      log.innerHTML = '<div class="askd-m askd-a"><div class="askd-tools">Uses the same underwriting engine as Acquisitions, plus the lots, Leads, rent, sold price, contract and demand files on this site.</div>Ask a question. I give the figure and where it comes from. Max bids and yields come from the engine; I do not make up a figure.</div><div>' + SUGGESTIONS.map((item) => '<button type="button" class="askd-cite askd-sug">' + esc(item) + '</button>').join('') + '</div>';
       log.querySelectorAll('.askd-sug').forEach((button) => button.onclick = () => ask(button.textContent));
       return;
     }
@@ -97,14 +162,14 @@
       else {
         const cites = (message.citations || []).map((cite) => safeHref(cite.href) ? '<a class="askd-cite" target="_blank" rel="noopener" href="' + esc(safeHref(cite.href)) + '">' + esc(cite.label || 'Source') + '</a>' : '').join('');
         const actions = (message.actions || []).map((action, index) => '<button type="button" class="askd-cite" data-a="' + index + '">Open ' + esc(action.label || action.view) + '</button>').join('');
-        const head = message.ai ? '<div class="askd-tools">' + esc(AI_NOTE) + '</div>' : (message.trace && message.trace.length ? '<div class="askd-tools">Used: ' + esc(message.trace.join(', ')) + '</div>' : '');
-        const wider = message.q && !message.ai && !message.needPass ? '<button type="button" class="askd-cite" data-w="1">Ask the wider AI</button>' : '';
+        const head = message.ai ? '<div class="askd-tools">' + esc(message.trace && message.trace.length ? AI_NOTE + ': ' + message.trace.join(', ') + '.' : 'AI agent.') + '</div>' : (message.trace && message.trace.length ? '<div class="askd-tools">Used: ' + esc(message.trace.join(', ')) + '</div>' : '');
+        const wider = widerOn && message.q && !message.ai && !message.needPass ? '<button type="button" class="askd-cite" data-w="1">Ask the AI agent</button>' : '';
         const pass = message.needPass ? '<form class="askd-pass"><input type="password" autocomplete="off" maxlength="80" placeholder="Passcode" aria-label="Passcode"><button type="submit" class="askd-cite" style="margin:0">Unlock</button></form>' : '';
         block.innerHTML = head + esc(message.content) + '<div>' + cites + actions + wider + '</div>' + pass;
         block.querySelectorAll('[data-a]').forEach((button) => button.onclick = () => go(message.actions[button.dataset.a]));
         block.querySelectorAll('[data-w]').forEach((button) => button.onclick = () => wider_(message.q));
         const form = block.querySelector('.askd-pass');
-        if (form) form.onsubmit = (event) => { event.preventDefault(); const value = form.querySelector('input').value.trim(); if (!value) return; setPass(value); message.needPass = false; wider_(message.q); };
+        if (form) form.onsubmit = (event) => { event.preventDefault(); const value = form.querySelector('input').value.trim(); if (!value) return; setPass(value); badge(); message.needPass = false; wider_(message.q); };
       }
       log.appendChild(block);
     }
@@ -120,9 +185,15 @@
     pane.querySelector('#askd-go').disabled = true;
     try {
       await ensure();
-      const result = window.AskDealsModel.answer(text, ctx);
+      if (probing) await probing;
+      if (agentReady()) { pane.querySelector('#askd-go').disabled = false; return wider_(text, true); }
+      let result = null;
+      if (window.AskDealsEngine) {
+        const wants = /buy|pass|max|bid|offer|contract|framework|tender|forecast|upcoming|receiv|administ|liquidat|insolven|distress|forced|s ?106|section 106|affordable|signs?|signals?|band|mean|define|what is|what's|evidence|scenario|option|deal/i.test(text);
+        if (wants) { draw('Running the underwriting engine...'); const e = engineCtx(await ctx.engine); result = window.AskDealsEngine.answer(text, e || {}); }
+      }
+      if (!result) result = window.AskDealsModel.answer(text, ctx);
       const open = result.trace.indexOf('no_match') >= 0;
-      if (open && getPass()) { pane.querySelector('#askd-go').disabled = false; return wider_(text); }
       history.push({role: 'assistant', content: result.text, trace: result.trace, citations: result.citations, actions: result.actions, q: result.trace.indexOf('list_tabs') >= 0 ? '' : text});
     } catch (error) {
       history.push({role: 'assistant', content: 'The files could not be read: ' + (error && error.message ? error.message : 'unknown error'), trace: ['error'], citations: [], actions: []});
@@ -136,33 +207,54 @@
   function setPass(value) { try { if (value) localStorage.setItem(PASS_KEY, value); else localStorage.removeItem(PASS_KEY); } catch (error) {} }
   function say(content, more) { history.push(Object.assign({role: 'assistant', content: content, trace: [], citations: [], actions: []}, more || {})); save(); draw(); }
 
-  // Wider answers come from a server function that holds the AI key. Nothing secret is in this page.
-  async function wider_(question) {
-    question = String(question || '').trim();
-    if (!question) return;
-    const base = typeof SUPA_URL !== 'undefined' ? SUPA_URL : '';
-    const anon = typeof SUPA_KEY !== 'undefined' ? SUPA_KEY : '';
-    if (!base) return say('The wider AI is not switched on for this site.');
-    if (!getPass()) return say('The wider AI needs the passcode. It is asked once on this device.', {needPass: true, q: question});
-    draw('Asking the wider AI. This can take a few seconds...');
-    pane.querySelector('#askd-go').disabled = true;
-    let status = 0;
-    let body = null;
-    try {
-      const response = await fetch(base + '/functions/v1/ask-deals', {method: 'POST', headers: {'content-type': 'application/json', apikey: anon, Authorization: 'Bearer ' + anon}, body: JSON.stringify({question: question, passcode: getPass()})});
-      status = response.status;
-      body = await response.json().catch(() => null);
-    } catch (error) { status = -1; }
-    pane.querySelector('#askd-go').disabled = false;
-    if (status === 200 && body && body.text) return say(body.text, {ai: true, citations: (body.sources || []).map((source) => ({label: String(source.title || 'Source').slice(0, 48), href: source.url}))});
-    if (status === 401 && body && body.error === 'wrong_passcode') { setPass(''); return say('That passcode was not accepted. Enter it again.', {needPass: true, q: question}); }
-    if (status === 404 || status === 503 || status === -1) return say('The wider AI is not switched on yet, so I can only answer from the site files.');
-    return say('The wider AI could not answer just now. Try again in a minute.');
+  // The site's own rule-based answer, used when the agent is off or fails.
+  async function rulesAnswer(text) {
+    let result = null;
+    if (window.AskDealsEngine) { const e = engineCtx(await ctx.engine); result = window.AskDealsEngine.answer(text, e || {}); }
+    return result || window.AskDealsModel.answer(text, ctx);
   }
 
-  fab.onclick = () => { pane.classList.toggle('hidden'); if (!pane.classList.contains('hidden')) { draw(); input.focus(); } };
+  // Agent answers: Claude chooses which of the site's tools to call; the tools run in this page; the model call
+  // itself goes through the server function that holds the AI key. Nothing secret is in this page.
+  async function wider_(question, alreadyShown) {
+    question = String(question || '').trim();
+    if (!question) return;
+    if (!fnUrl() || !agent) return say('The AI agent is not switched on for this site.');
+    if (!getPass()) return say('The AI agent needs the passcode. It is asked once on this device.', {needPass: true, q: question});
+    if (!alreadyShown) history.push({role: 'user', content: question});
+    draw('Thinking...');
+    const go_ = pane.querySelector('#askd-go');
+    go_.disabled = true;
+    let status = 0, code = '';
+    const post = async (messages) => {
+      let response;
+      try { response = await fetch(fnUrl(), {method: 'POST', headers: fnHeaders(), body: JSON.stringify({passcode: getPass(), messages: messages})}); }
+      catch (error) { status = -1; throw new Error('network'); }
+      status = response.status;
+      const body = await response.json().catch(() => null);
+      if (!response.ok) { code = body && body.error || ''; throw new Error(code || 'ai_error'); }
+      return body;
+    };
+    try {
+      const out = await agent.ask(question, {post: post, ectx: async () => engineCtx(await ctx.engine) || {files: ctx}, onStep: (label) => draw('Looking up ' + label + '...')});
+      const used = Array.from(new Set(out.steps.map((name) => (window.AskAgent.LABEL[name] || name))));
+      history.push({role: 'assistant', content: out.text || 'The AI gave no answer.', ai: true, trace: used, citations: out.sources || [], actions: []});
+    } catch (error) {
+      if (status === 401 && code === 'wrong_passcode') { setPass(''); agent.reset(); badge(); go_.disabled = false; return say('That passcode was not accepted. Enter it again.', {needPass: true, q: question}); }
+      // Fall back to the site's own answer so the user is never left with nothing.
+      let fallback = null;
+      try { fallback = await rulesAnswer(question); } catch (inner) { fallback = null; }
+      const why = status === 429 ? 'The AI agent is busy.' : (status === 503 || status === 404 || status === -1) ? 'The AI agent is not available right now.' : 'The AI agent could not answer just now.';
+      history.push({role: 'assistant', content: why + ' Here is the site\'s own answer:\n' + (fallback ? fallback.text : 'No answer on file.'), trace: fallback ? fallback.trace : [], citations: fallback ? fallback.citations : [], actions: fallback ? fallback.actions : []});
+    }
+    go_.disabled = false;
+    save();
+    draw();
+  }
+
+  fab.onclick = () => { pane.classList.toggle('hidden'); if (!pane.classList.contains('hidden')) { probing = probeWider(); badge(); draw(); input.focus(); } };
   pane.querySelector('#askd-x').onclick = () => pane.classList.add('hidden');
-  pane.querySelector('#askd-clear').onclick = () => { history = []; save(); draw(); };
+  pane.querySelector('#askd-clear').onclick = () => { history = []; if (agent) agent.reset(); save(); draw(); };
   pane.querySelector('#askd-f').onsubmit = (event) => { event.preventDefault(); const text = input.value; input.value = ''; ask(text); };
   input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); pane.querySelector('#askd-f').requestSubmit(); } });
   window.AskDeals = {ask, wider: wider_, open() { pane.classList.remove('hidden'); draw(); }};

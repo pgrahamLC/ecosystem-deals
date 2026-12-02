@@ -88,7 +88,7 @@
     }
     if (name === 'distress') {
       // The counts row below is the view's own (every site, not just the rows drawn), so the header is the title and one line.
-      return top(title) + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 stock is excluded. Click a count to show or hide that band on the map.</p>';
+      return top(title) + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 homes are labelled and never underwritten. Click a count to show or hide that band on the map.</p>';
     }
     if (name === 'deal') {
       let saved = [];

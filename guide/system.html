@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laurito Capital — System guide</title>
+<link rel="icon" href="../assets/laurito-mark.png">
+<link rel="stylesheet" href="guide.css?v=20261212">
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.flow .col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.flow .col h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.flow .col ul{margin:0;padding-left:16px;font-size:13px}
+.flow .col li{margin:2px 0}
+.flow .col:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:42%;font-weight:700;color:var(--faint)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px}
+.tag.auto{background:var(--goodbg);color:var(--good)}.tag.man{background:var(--warnbg);color:var(--warn)}.tag.gap{background:var(--badbg);color:var(--bad)}
+.rhythm td:first-child{width:120px}
+.fc-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}
+svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sans)}
+.fc-lane{stroke:none}.fc-auto{fill:#e3f1ea}.fc-agent{fill:#dbeafb}.fc-people{fill:#fbefd6}
+.fc-box{fill:#fff;stroke:#b8c4cf;stroke-width:1}.fc-plan{stroke-dasharray:5 4;fill:#f4f8fc}
+.fc-lt{font-size:14px;font-weight:700;fill:#021726}.fc-ls{font-size:11px;fill:#52606d}
+.fc-st{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--faint)}
+.fc-t{font-size:13px;font-weight:700;fill:#021726}.fc-b{font-size:11.5px;fill:#33414e}
+.fc-a{fill:none;stroke:#33414e;stroke-width:1.5}.fc-head{fill:#33414e}.fc-al{font-size:10.5px;fill:#52606d;font-style:italic}
+@media print{svg.fc{min-width:0}.fc-wrap{break-inside:avoid;border:0;padding:0}#flow,#agentic{break-before:page}}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.flow .col:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" title="Main site"><img src="../assets/laurito-lockup.png" alt="Laurito Capital"></a>
+  <div class="product">System guide<span>How the platform works, is run and evolves</span></div>
+  <nav><a href="./">User guide</a><a href="../engine/">Acquisitions</a><a href="javascript:window.print()">Print / PDF</a></nav>
+</header>
+
+<div class="wrap">
+<aside class="toc">
+  <b>Contents</b>
+  <a href="#summary">Summary</a>
+  <a href="#flow">How it fits together</a>
+  <a href="#agentic">How it runs: what is agentic</a>
+  <a href="#parts">The parts</a>
+  <a href="#data">Data: what refreshes how</a>
+  <a href="#model">The model</a>
+  <a href="#change">Changing things safely</a>
+  <a href="#rhythm">Operating rhythm</a>
+  <a href="#health">Health checks</a>
+  <a href="#access">Access and secrets</a>
+  <a href="#limits">Known limits</a>
+  <a href="#evolve">How it evolves</a>
+</aside>
+
+<main>
+<h1>System guide</h1>
+<p class="lede">For the COO and whoever runs the platform day to day: what the system is made of, where every number comes from, what runs automatically and what needs a person, how to change it without breaking it, and where it goes next.</p>
+
+<h2 id="summary">Summary</h2>
+<div class="card">
+<ul style="margin:0">
+  <li><b>What it is.</b> A static website on GitHub Pages, with no servers of our own. Every page is HTML and JavaScript that reads data files from the repository and one shared database (Supabase) for landlord records.</li>
+  <li><b>What it does.</b> Collects properties for sale and owners who may have to sell, matches them to housing contracts, underwrites each one against the 14 hurdles with a single shared model, and produces a max bid and an IC decision note.</li>
+  <li><b>How it stays current.</b> Three scheduled GitHub jobs (auction lots every 6 hours, Companies House insolvency weekly, planning pipeline weekly). Everything else is refreshed by hand on a stated cadence.</li>
+  <li><b>How it changes.</b> Every change is a pull request on <code>pgrahamLC/ecosystem-deals</code>. Tests run, the change is merged to <code>main</code>, and GitHub Pages republishes in one to two minutes. Rolling back means reverting the pull request.</li>
+  <li><b>Running cost.</b> GitHub (free tier for Pages and Actions at this volume), Supabase, and staff time for the manual refreshes below.</li>
+</ul>
+</div>
+
+<h2 id="flow">How it fits together</h2>
+<p class="sub">Sources on the left, decisions on the right.</p>
+<div class="flow">
+  <div class="col"><h4>Sources</h4><ul><li>Auction houses</li><li>Companies House</li><li>HM Land Registry (Price Paid, company titles)</li><li>EPC register</li><li>gov.uk housing allowance</li><li>PlanIt planning data</li><li>BiP Tracker tenders</li><li>Partners site (frameworks, operators)</li></ul></div>
+  <div class="col"><h4>Collection</h4><ul><li>Auctions job, every 6 h</li><li>Insolvency job, weekly</li><li>Pipeline job, weekly</li><li>Manual: BiP, allowance rates, comps, EPC, ownership, watchlist</li></ul></div>
+  <div class="col"><h4>Stores</h4><ul><li>JSON files in the repository</li><li>Supabase: owners, titles, charges, councils, sub-areas, deal stages</li><li>Your browser: notes and assumption overrides</li></ul></div>
+  <div class="col"><h4>Model</h4><ul><li>Match: contract ↔ property</li><li>Costs and country tax</li><li>Cash flow</li><li>14 hurdles</li><li>Max bid and verdict</li></ul></div>
+  <div class="col"><h4>Decisions</h4><ul><li>Buy list and Property page</li><li>Leads with contracts and max offer</li><li>Contracts forecast</li><li>Deal model for off-market deals, with a results dashboard and an Excel model export</li><li>IC decision note (PDF)</li><li>Ask Deals</li><li>CSV exports</li></ul></div>
+</div>
+
+<h2 id="agentic">How it runs, and what is agentic</h2>
+<p class="sub">Three kinds of work: what runs by itself, what a Claude agent does when asked, and what people decide.</p>
+<div class="scroll fc-wrap"><svg class="fc" viewBox="0 0 946 628" role="img" aria-label="Flow chart: what runs by itself, what the Claude agent does on request, and what people decide"><defs><marker id="fc-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fc-head" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="fc-st" x="219" y="16" text-anchor="middle">1 · Collect</text><text class="fc-st" x="416" y="16" text-anchor="middle">2 · Underwrite</text><text class="fc-st" x="624" y="16" text-anchor="middle">3 · Show</text><text class="fc-st" x="834" y="16" text-anchor="middle">4 · Report and decide</text><rect class="fc-lane fc-auto" x="0" y="26" width="946" height="196" rx="12"/><text class="fc-lt" x="12" y="52">Runs by itself</text><text class="fc-ls" x="12" y="70">No one asks.</text><rect class="fc-lane fc-agent" x="0" y="232" width="946" height="186" rx="12"/><text class="fc-lt" x="12" y="258">Claude agent</text><text class="fc-ls" x="12" y="276">On request,</text><text class="fc-ls" x="12" y="291">with approval.</text><rect class="fc-lane fc-people" x="0" y="428" width="946" height="186" rx="12"/><text class="fc-lt" x="12" y="454">People</text><text class="fc-ls" x="12" y="472">Ask, approve,</text><text class="fc-ls" x="12" y="487">decide.</text><rect class="fc-box " x="134" y="44" width="170" height="76" rx="8"/><text class="fc-t" x="144" y="63">Scheduled jobs</text><text class="fc-b" x="144" y="80">Auction lots every 6 hours</text><text class="fc-b" x="144" y="94">Insolvency check weekly*</text><text class="fc-b" x="144" y="108">Planning pipeline weekly</text><rect class="fc-box " x="134" y="150" width="170" height="54" rx="8"/><text class="fc-t" x="144" y="169">Data on file</text><text class="fc-b" x="144" y="186">Files + landlord database</text><rect class="fc-box " x="324" y="44" width="185" height="104" rx="8"/><text class="fc-t" x="334" y="63">Engine, on every visit</text><text class="fc-b" x="334" y="80">Matches each property to</text><text class="fc-b" x="334" y="94">the contracts it fits; adds tax</text><text class="fc-b" x="334" y="108">and costs; runs the 14 hurdles;</text><text class="fc-b" x="334" y="122">finds the max bid. S106 out.</text><rect class="fc-box " x="529" y="44" width="190" height="104" rx="8"/><text class="fc-t" x="539" y="63">Screens</text><text class="fc-b" x="539" y="80">Buy list and Property</text><text class="fc-b" x="539" y="94">Leads: distress and contracts</text><text class="fc-b" x="539" y="108">Contracts and forecast</text><text class="fc-b" x="539" y="122">Deal model · Ask Deals</text><rect class="fc-box " x="739" y="44" width="191" height="76" rx="8"/><text class="fc-t" x="749" y="63">IC note</text><text class="fc-b" x="749" y="80">One page per decision,</text><text class="fc-b" x="749" y="94">prints to PDF</text><path class="fc-a" d="M219,120 L219,146" marker-end="url(#fc-h)"/><text class="fc-al" x="227" y="138">commits data</text><path class="fc-a" d="M304,177 L314,177 L314,96 L320,96" marker-end="url(#fc-h)"/><path class="fc-a" d="M509,96 L525,96" marker-end="url(#fc-h)"/><path class="fc-a" d="M719,82 L735,82" marker-end="url(#fc-h)"/><rect class="fc-box " x="134" y="262" width="170" height="90" rx="8"/><text class="fc-t" x="144" y="281">Hand-fed data</text><text class="fc-b" x="144" y="298">BiP Tracker tenders</text><text class="fc-b" x="144" y="312">Allowance and tax rates</text><text class="fc-b" x="144" y="326">Sold prices, ownership</text><rect class="fc-box " x="324" y="262" width="185" height="90" rx="8"/><text class="fc-t" x="334" y="281">Off-market deals</text><text class="fc-b" x="334" y="298">Reads the emails and papers,</text><text class="fc-b" x="334" y="312">builds the deal file, runs the</text><text class="fc-b" x="334" y="326">scenarios, saves the results</text><rect class="fc-box " x="529" y="262" width="190" height="90" rx="8"/><text class="fc-t" x="539" y="281">Changes to the platform</text><text class="fc-b" x="539" y="298">Audits every page, edits code,</text><text class="fc-b" x="539" y="312">runs 225 tests in a browser,</text><text class="fc-b" x="539" y="326">opens a pull request</text><rect class="fc-box fc-plan" x="739" y="262" width="191" height="90" rx="8"/><text class="fc-t" x="749" y="281">Planned, not built</text><text class="fc-b" x="749" y="298">A weekly agent run: tender</text><text class="fc-b" x="749" y="312">pull, health check and</text><text class="fc-b" x="749" y="326">alerts on new receivers</text><path class="fc-a" d="M219,262 L219,208" marker-end="url(#fc-h)"/><path class="fc-a" d="M416,262 L416,152" marker-end="url(#fc-h)"/><text class="fc-al" x="424" y="244">runs the Deal model</text><rect class="fc-box " x="134" y="456" width="585" height="92" rx="8"/><text class="fc-t" x="144" y="475">A person asks, in plain English</text><text class="fc-b" x="144" y="492">"Load Luke's deal and tell me the outputs" · "Pull the upcoming tenders"</text><text class="fc-b" x="144" y="506">"Audit every page" · "Fix the Scotland tax"</text><text class="fc-b" x="144" y="520">"Why does the Gazette feed not work?"</text><rect class="fc-box " x="739" y="444" width="191" height="62" rx="8"/><text class="fc-t" x="749" y="463">Approves</text><text class="fc-b" x="749" y="480">Merges the pull request:</text><text class="fc-b" x="749" y="494">live in 2 minutes</text><rect class="fc-box " x="739" y="524" width="191" height="62" rx="8"/><text class="fc-t" x="749" y="543">IC decides</text><text class="fc-b" x="749" y="560">Bid, pass or approach the</text><text class="fc-b" x="749" y="574">owner. Sets the assumptions.</text><path class="fc-a" d="M219,456 L219,356" marker-end="url(#fc-h)"/><path class="fc-a" d="M416,456 L416,356" marker-end="url(#fc-h)"/><path class="fc-a" d="M624,456 L624,356" marker-end="url(#fc-h)"/><path class="fc-a" d="M719,307 L729,307 L729,475 L735,475" marker-end="url(#fc-h)"/><path class="fc-a" d="M930,82 L938,82 L938,555 L934,555" marker-end="url(#fc-h)"/></svg></div>
+<p class="foot" style="margin-top:4px">* The weekly insolvency check runs once the Companies House key is set.</p>
+<table>
+  <tr><th>Who acts</th><th>What it does</th><th>What stops it going wrong</th></tr>
+  <tr><td><span class="tag auto">Runs by itself</span></td><td>Three scheduled jobs collect data and commit it. The engine then re-matches and re-underwrites every property on each visit, grades leads, labels S106 and answers Ask Deals questions. No one prompts any of this.</td><td>Fixed rules, not judgement: the same inputs always give the same answer. Tests run before each collection. A bad key stops the job rather than writing an empty file.</td></tr>
+  <tr><td><span class="tag" style="background:#dbeafb;color:#0b4a7a">Claude agent</span></td><td>Given a goal in plain English, it plans and carries out many steps with its tools: reads email and attachments, searches BiP Tracker, edits the code, runs the tests, checks pages in a real browser, and reports what it found. This is how the platform was built and how deals such as the NIM portfolio were loaded. The same pattern is built into Ask Deals: once switched on, it plans its own lookups and what-ifs for each question.</td><td>It works on a branch, never the live site. Publishing needs a person to say merge. New network access and keys need approval. Confidential files are blocked from the public site.</td></tr>
+  <tr><td><span class="tag man">People</span></td><td>Ask for the work, approve what is published, set the house assumptions and hurdles, and take the investment decision.</td><td>IC process. Every change is a recorded pull request that can be reverted.</td></tr>
+</table>
+<div class="grid2">
+<div class="card"><h4 style="margin:0 0 6px">Agentic today</h4><ul style="margin:0;padding-left:18px"><li>Data collection and underwriting run without anyone asking.</li><li>A Claude session completes multi-step tasks end to end, checks its own work in a browser, and stops for approval before publishing.</li></ul></div>
+<div class="card"><h4 style="margin:0 0 6px">Not agentic yet</h4><ul style="margin:0;padding-left:18px"><li>Nothing watches and acts between sessions: no alerts, no automatic tender pulls.</li><li>The Ask Deals AI agent is built and tested with a simulated model, but is not switched on: it needs the server function deployed with an Anthropic API key and a passcode (steps in <code>supabase/functions/ask-deals/README.md</code>). Until then Ask Deals answers from fixed rules.</li><li>No agent contacts owners, agents or councils. That stays with people.</li></ul></div>
+</div>
+<p><b>Next step:</b> a scheduled weekly agent run that pulls new tenders, checks the health list below, and sends a short "this week" summary with new passes and new receivers. It would report and propose; a person would still approve anything published or sent outside.</p>
+
+<h2 id="parts">The parts</h2>
+<p class="sub">Where each piece lives in the repository.</p>
+<div class="scroll"><table>
+  <tr><th>Part</th><th>Files</th><th>What it does</th></tr>
+  <tr><td>Acquisitions</td><td><code>engine/</code></td><td>The decision tool: Start, Buy list, Contracts, Property, decision note.</td></tr>
+  <tr><td>Engine model</td><td><code>engine/engine-model.js</code></td><td>The one model everything uses: matching, unit mix, rent, costs, cash flow, hurdles, max bid, forecast. Pure code with no page dependencies, so it is tested on its own.</td></tr>
+  <tr><td>Hurdles</td><td><code>assets/gates-model.js</code>, <code>data/market-entry/gates.json</code></td><td>The 14 hurdles. Thresholds and anchors (gilt, debt cost, exit yield, hold) live in the JSON file.</td></tr>
+  <tr><td>Cash flow</td><td><code>assets/quick-model.js</code></td><td>Monthly cash flow, IRR, multiples and interest cover.</td></tr>
+  <tr><td>Purchase tax</td><td><code>assets/purchase-tax.js</code></td><td>SDLT, LBTT plus ADS, LTT; country from the postcode.</td></tr>
+  <tr><td>Matching</td><td><code>plan2/match-model.js</code></td><td>Reads contracts and partner records, works out what each contract asks for and which properties fit.</td></tr>
+  <tr><td>Main site</td><td><code>index.html</code>, <code>assets/*.js</code></td><td>Market, Leads, Deal model, Comps and analyst tools.</td></tr>
+  <tr><td>Deal exports</td><td><code>assets/deal-export.js</code></td><td>The Deal model's two exports: the results dashboard (same layout as the Acquisitions decision note) and the Excel model with results, hurdles and rents sheets.</td></tr>
+  <tr><td>Lead fit</td><td><code>assets/lead-fit.js</code></td><td>Runs the engine on a lead when it is opened: contracts it fits and the max offer.</td></tr>
+  <tr><td>Ask Deals</td><td><code>assets/ask.js</code>, <code>assets/ask-engine.js</code>, <code>assets/ask-model.js</code></td><td>The question box. Two modes. <b>Rules</b> (always available): fixed question types answered from the engine and the site's files. <b>AI agent</b> (once the server function is deployed): Claude chooses which of the site's tools to call, the browser runs them against the engine, and Claude answers from the results. Tool code and the loop are in <code>assets/ask-agent.js</code>; the key, instructions and tool definitions are in <code>supabase/functions/ask-deals/</code>.</td></tr>
+  <tr><td>S106 rules</td><td><code>assets/current-lots.js</code></td><td>Decides what is S106 (listing text, registered-provider owners) and adds the "S106 · not for us" label. S106 homes are never underwritten.</td></tr>
+  <tr><td>Figures-first layout</td><td><code>assets/tidy.js</code></td><td>Runs on every main-site screen: verdict and figures first, long method text folded, empty table columns hidden.</td></tr>
+  <tr><td>Insolvency merge</td><td><code>assets/ch-insolvency.js</code></td><td>Adds the weekly Companies House file to owner records before Leads grades them.</td></tr>
+  <tr><td>Collectors</td><td><code>scripts/</code></td><td>Auction collector, pipeline refresh, insolvency check, comps refresh, EPC matching.</td></tr>
+  <tr><td>Jobs</td><td><code>.github/workflows/</code></td><td>The three schedules, plus test runs on pull requests.</td></tr>
+  <tr><td>Deal files</td><td><code>data/deals/</code> (published examples); <code>private/</code> (never published)</td><td>A deal is one JSON file: homes, price, rent, costs, debt, and optional scenarios. Published examples appear in the Deal model's Example list. Confidential deals stay in <code>private/</code>, which git ignores, and are opened with Load a deal.</td></tr>
+  <tr><td>Guides</td><td><code>guide/</code></td><td>This guide and the user guide.</td></tr>
+</table></div>
+
+<h2 id="data">Data: what refreshes how</h2>
+<p class="sub"><span class="tag auto">Auto</span> runs on a schedule. <span class="tag man">Manual</span> needs a person. <span class="tag gap">Gap</span> needs action.</p>
+<div class="scroll"><table>
+  <tr><th>Data</th><th>File or table</th><th>How</th><th>Cadence</th></tr>
+  <tr><td>Auction lots</td><td><code>data/auctions/lots.json</code></td><td><span class="tag auto">Auto</span> <code>auctions.yml</code> runs <code>scripts/collect_auctions.mjs</code>.</td><td>Every 6 hours</td></tr>
+  <tr><td>Insolvency</td><td><code>data/distress/insolvency.json</code></td><td><span class="tag gap">Gap</span> <code>insolvency.yml</code> is built but needs the GitHub secret <code>COMPANIES_HOUSE_API_KEY</code>. Until then the file is a placeholder, Leads shows "Weekly insolvency check not running yet", and band A relies on the October scan in Supabase.</td><td>Weekly, Sunday night</td></tr>
+  <tr><td>Planning pipeline</td><td><code>data/market-entry/pipeline.json</code></td><td><span class="tag auto">Auto</span> <code>pipeline.yml</code> runs <code>scripts/refresh-pipeline.mjs</code> (PlanIt).</td><td>Weekly, Monday</td></tr>
+  <tr><td>Contracts and frameworks</td><td><code>frameworks.json</code>, <code>partners.json</code></td><td><span class="tag man">Manual</span> Maintained on the Partners site. Acquisitions reads whichever copy is newer, the Partners site's or this repository's.</td><td>As contracts change</td></tr>
+  <tr><td>Contract coverage</td><td><code>data/contract-coverage.json</code></td><td><span class="tag man">Manual</span> Kept in this repository and applied on top of the contract list: extra regions for the national contracts (North West, West Midlands, Scotland) and council contracts for Liverpool, Birmingham, Glasgow, Edinburgh and Cheshire East, from BiP Tracker notices. Not overwritten by a Partners-site update. A property in a town with no contract shows under "No contract yet" on the Buy list.</td><td>When a new area is added, or a notice changes</td></tr>
+  <tr><td>Upcoming tenders</td><td><code>data/tenders/bip.json</code></td><td><span class="tag man">Manual</span> Pulled from BiP Tracker in a Claude session (the connector cannot be called from a GitHub job). Unrelated hits removed by hand.</td><td>Monthly, or before IC</td></tr>
+  <tr><td>Housing allowance</td><td><code>data/rent-scenarios.json</code></td><td><span class="tag man">Manual</span> From the gov.uk tables.</td><td>Each April</td></tr>
+  <tr><td>Purchase tax rates</td><td><code>assets/purchase-tax.js</code></td><td><span class="tag man">Manual</span> Rates as at April 2025.</td><td>Each Budget</td></tr>
+  <tr><td>Sold prices</td><td><code>comps/</code>, <code>prices.json</code></td><td><span class="tag man">Manual</span> <code>scripts/refresh_comps.py</code> (Land Registry Price Paid).</td><td>Quarterly</td></tr>
+  <tr><td>Floor areas</td><td>comps files</td><td><span class="tag man">Manual</span> <code>scripts/match_epc_sales.py</code>, needs an EPC register token.</td><td>Quarterly</td></tr>
+  <tr><td>Ownership and owners</td><td>Supabase <code>owners</code>, <code>titles</code>, <code>property_charges</code>; <code>buildings_*.json</code></td><td><span class="tag man">Manual</span> From Land Registry company titles (CCOD) and Companies House. The build scripts are not in this repository.</td><td>Twice a year</td></tr>
+  <tr><td>Watchlist</td><td><code>pre_distress.json</code></td><td><span class="tag man">Manual</span> Companies House signals scored by the backtest. Build script not in this repository.</td><td>Quarterly</td></tr>
+  <tr><td>Landlord rent card</td><td><code>data/rents/landlord-rent-card.json</code></td><td><span class="tag man">Manual</span> MCC scheme rent brackets by bedrooms, with the in and out of borough postcode rule. From the operator's rent matrix (30 Nov 2026). Used by the Deal model's rents table.</td><td>When the operator reissues it</td></tr>
+  <tr><td>Lease terms by partner</td><td><code>provider_offers.json</code></td><td><span class="tag man">Manual</span> From partner research. Feeds the Demand page and the contract matching.</td><td>Quarterly</td></tr>
+  <tr><td>Off-market deals</td><td><code>private/*.json</code></td><td><span class="tag man">Manual</span> Built from the deal emails and IC papers, then run through the Deal model. Results are saved in the file with the date run.</td><td>Per deal</td></tr>
+  <tr><td>Deal stages</td><td>Supabase <code>owners.stage</code></td><td>Written from the Leads pipeline by users.</td><td>Live</td></tr>
+</table></div>
+<div class="note">Two build processes (owners/titles and the watchlist) sit outside this repository. Bring them in, or document who runs them, so the platform does not depend on one person's laptop.</div>
+
+<h2 id="model">The model</h2>
+<p class="sub">One model, used by the Buy list, the Property page, the decision note and the Leads cards.</p>
+<ol class="steps">
+  <li><b>Match.</b> For each live contract, work out the towns, home types and term it asks for, and which properties fit (<code>plan2/match-model.js</code>).</li>
+  <li><b>Price and homes.</b> Use the guide price, or for an owner-held lead the Land Registry median for the postcode district. Bedrooms come from the listing; if missing they are assumed and marked.</li>
+  <li><b>Rent.</b> Contract rent if published, otherwise 80% of the Local Housing Allowance for the area and size.</li>
+  <li><b>Costs.</b> Country purchase tax, acquisition fees, works and every operating cost line (<code>costModel</code> in the engine).</li>
+  <li><b>Cash flow and hurdles.</b> Monthly cash flow over the hold, then the 14 hurdles, including a downside with rent cut and fixed costs held.</li>
+  <li><b>Max bid.</b> Search the price at which no hurdle fails.</li>
+  <li><b>Verdict.</b> Passes 14 of 14, clears the numbers (open items need evidence), fails, or not underwritten.</li>
+</ol>
+<table>
+  <tr><th>To change</th><th>Where</th><th>Effect</th></tr>
+  <tr><td>House assumptions</td><td><code>DEFAULTS</code> at the top of <code>engine/engine-model.js</code></td><td>Every result, for everyone, after merge.</td></tr>
+  <tr><td>Hurdle thresholds</td><td><code>data/market-entry/gates.json</code></td><td>Every pass/fail and max bid.</td></tr>
+  <tr><td>One person's view</td><td>Property → Assumptions → Apply to all</td><td>That browser only. Reset restores the house view.</td></tr>
+</table>
+
+<h2 id="change">Changing things safely</h2>
+<ol class="steps">
+  <li>Work on a branch; never edit <code>main</code> directly.</li>
+  <li>Run the tests: <code>node --test engine/*.test.cjs assets/*.test.js assets/*.test.cjs plan2/*.test.js scripts/*.test.mjs scripts/auctions/*.test.mjs scripts/distress/*.test.mjs supabase/functions/ask-deals/*.test.mjs</code>. There are over 240, covering tax, costs, hurdles, matching, forecasts, the collectors and the insolvency check.</li>
+  <li>When a script or stylesheet changes, bump its <code>?v=</code> number in the page that loads it, or browsers keep the old copy.</li>
+  <li>Open a pull request with what changed, why, and the effect on results (for example "passes went from 31 to 9").</li>
+  <li>Merge. GitHub Pages republishes in one to two minutes.</li>
+  <li>To undo, revert the pull request. Data files written by jobs are committed too, so any past state can be restored.</li>
+</ol>
+<div class="rule"><b>Rule of thumb:</b> a change to assumptions, hurdles or tax is a decision, not a code change. Record who approved it in the pull request.</div>
+<div class="rule"><b>The site is public.</b> Anyone with the address can read every file in the repository's published folders. Do not commit deal emails, vendor names, home addresses from off-market deals, or Mack Living's internal costs. Keep them in <code>private/</code>, or publish a version with names and addresses removed.</div>
+
+<h2 id="rhythm">Operating rhythm</h2>
+<table class="rhythm">
+  <tr><th>When</th><th>What</th></tr>
+  <tr><td>Daily</td><td>Check the Buy list for new passes. On Leads, check the "New at Companies House" panel (refreshed each Monday) and the green "bid or join now" contract chips on band A and B leads.</td></tr>
+  <tr><td>Per deal</td><td>When an off-market deal arrives: build the deal file, run the scenarios in the Deal model, save the results, then use <b>Export results (dashboard)</b> for the one-page IC note and <b>Export model (Excel)</b> for the working model.</td></tr>
+  <tr><td>Weekly</td><td>Confirm the three jobs are green (GitHub → Actions). Review contracts closing in the next 45 days. Prepare decision notes for IC.</td></tr>
+  <tr><td>Monthly</td><td>Pull BiP Tracker for new tenders and add relevant ones to the Partners site. Compare the site's max bids with prices actually achieved at auction.</td></tr>
+  <tr><td>Quarterly</td><td>Refresh sold prices and floor areas. Re-run the watchlist backtest. Review the house assumptions against real IC models and operating costs.</td></tr>
+  <tr><td>April</td><td>Load the new housing allowance rates. Check purchase tax tables after each Budget.</td></tr>
+  <tr><td>Twice a year</td><td>Refresh ownership (company titles) and the landlord records.</td></tr>
+</table>
+
+<h2 id="health">Health checks</h2>
+<p class="sub">Is the site telling the truth today?</p>
+<div class="scroll"><table>
+  <tr><th>Check</th><th>Where</th><th>Healthy</th></tr>
+  <tr><td>Lots date</td><td>Acquisitions header</td><td>Today or yesterday</td></tr>
+  <tr><td>Contracts date</td><td>Acquisitions header</td><td>Within the last month</td></tr>
+  <tr><td>Jobs</td><td>GitHub → Actions</td><td>All green; auctions ran within 6 hours</td></tr>
+  <tr><td>Insolvency check</td><td>Leads, panel above the map</td><td>"Checked" within 7 days. A yellow "not running yet" notice means the key is missing.</td></tr>
+  <tr><td>Ask Deals</td><td>Any main-site screen, bottom right</td><td>"What should we buy?" returns the same count as the Buy list. The header reads "AI agent on" once the agent is deployed and unlocked.</td></tr>
+  <tr><td>BiP Tracker</td><td>Contracts → Forecast, "checked" date</td><td>Within 30 days</td></tr>
+  <tr><td>Live data</td><td>Main site header</td><td>No "could not load" message</td></tr>
+</table></div>
+
+<h2 id="access">Access and secrets</h2>
+<div class="scroll"><table>
+  <tr><th>Item</th><th>Where it lives</th><th>Notes</th></tr>
+  <tr><td>GitHub repository</td><td>pgrahamLC/ecosystem-deals</td><td>Whoever can merge can change every result. Keep the list short.</td></tr>
+  <tr><td>Companies House API key</td><td>GitHub → Settings → Secrets and variables → Actions → <code>COMPANIES_HOUSE_API_KEY</code></td><td>Free key from developer.company-information.service.gov.uk. Not yet set.</td></tr>
+  <tr><td>Supabase</td><td>Project URL and public key in <code>index.html</code></td><td>The public key reads owner data and writes deal stages. Confirm row-level security allows writes to the stage column only.</td></tr>
+  <tr><td>EPC register token</td><td>Used locally by <code>match_epc_sales.py</code></td><td>Personal GOV.UK One Login token; do not commit.</td></tr>
+  <tr><td>BiP Tracker</td><td>Claude connector</td><td>Daily results budget; pulls are manual.</td></tr>
+  <tr><td>Ask Deals AI agent</td><td>Supabase Edge Function <code>ask-deals</code> with secrets <code>ANTHROPIC_API_KEY</code> and <code>ASK_PASSCODE</code> (not deployed yet)</td><td>The key stays on the server. Users type the passcode once per device. Questions and the data looked up go to Anthropic's API under our key; nothing is stored. Set a monthly spend limit on the key.</td></tr>
+</table></div>
+
+<h2 id="limits">Known limits</h2>
+<ul>
+  <li><b>Rent is an assumption.</b> Contracts rarely publish what owners are paid, so 80% of the allowance stands in. A signed lease or heads of terms replaces it (hurdle 14 stays open until then).</li>
+  <li><b>Costs are a house view.</b> Refurbishment, repairs, insurance and the rest are defaults, not quotes. Calibrate them against real IC models.</li>
+  <li><b>One house yield: 6%.</b> The Buy list and the Deal model both sell occupied at a 6% net initial yield. The Deal model can also price the entry at 6%. Area-specific yields would sharpen both.</li>
+  <li><b>Owner-held leads have no price.</b> Their value is a district median, so treat the max offer as a ceiling for an approach, not a valuation.</li>
+  <li><b>Distress covers companies only.</b> Individual landlords, who own most rented homes, are not visible.</li>
+  <li><b>The Gazette cannot be read automatically.</b> Its site blocks automated access, and lender-appointed receivers are not gazetted anyway. Companies House is the source.</li>
+  <li><b>The watchlist rests on a small sample.</b> It is built from 32 failures and tested on the same data, so use it as a ranking only.</li>
+  <li><b>Notes and personal assumptions live in the browser.</b> They are not shared and are lost if the browser is cleared.</li>
+  <li><b>S106 is detected, not looked up.</b> A home is labelled S106 when the listing says so or the owner's name or business code marks it as a registered provider. There is no register check, so some S106 homes will be missed and should be confirmed in legal due diligence.</li>
+  <li><b>Ask Deals is rule-based until the agent is switched on.</b> In rules mode it answers a fixed set of question types and says so when it cannot match one. The agent can combine lookups and run what-ifs, but every figure still comes from the engine through a tool, and it can only read: it cannot publish, bid or contact anyone.</li>
+  <li><b>Two headers.</b> Acquisitions and the main site still have separate headers and menus.</li>
+  <li><b>Seller type is often unstated.</b> Many auction lots do not name the seller, so true lender sales can sit in "ungraded".</li>
+</ul>
+
+<h2 id="evolve">How it evolves</h2>
+<p class="sub">In order of value for effort.</p>
+<h3>Now</h3>
+<ul>
+  <li>Set the Companies House key, so band A refreshes weekly and new receivers appear on Mondays.</li>
+  <li>Switch on the Ask Deals AI agent: deploy the server function and add the two secrets.</li>
+  <li>Feed three to five real IC models into the engine and reconcile costs, rent and exit, so the house view matches how we actually underwrite.</li>
+  <li>Put BiP Tracker pulls on a monthly calendar, with a named owner.</li>
+  <li>Confirm the shared database only lets the site's public key write the deal-stage column.</li>
+</ul>
+<h3>Next</h3>
+<ul>
+  <li>One header and one menu across Acquisitions and the main site.</li>
+  <li>A "this week" strip on the Start page: new passes, new insolvencies, contracts closing, new tenders.</li>
+  <li>Exit yields by area and home type from sold evidence.</li>
+  <li>Capture lease and heads-of-terms evidence on the Property page, so hurdle 14 can close.</li>
+  <li>Move decision notes and assumption overrides into the shared database, so the team sees one view.</li>
+  <li>Bring the owners and watchlist build scripts into the repository and schedule them.</li>
+  <li>Alerts: email or Slack when a new receiver appears on a tracked owner, or a property starts to pass.</li>
+</ul>
+<h3>Later</h3>
+<ul>
+  <li>A feedback loop: record bids, wins and losses, and tune the model on outcomes.</li>
+  <li>A portfolio view after purchase: actual rent, costs and operator performance against the underwriting.</li>
+  <li>Wider distress signals for individual landlords (for example repossession claims and probate), where lawful and proportionate.</li>
+</ul>
+
+<p class="foot">Laurito Capital. Internal. Figures on the platform are screening estimates, not a valuation or tax advice.</p>
+</main>
+</div>
+</body>
+</html>

@@ -71,7 +71,7 @@
 
   function summaryCard(it) {
     const u = it.uw, a = u.assumptions;
-    const noi = u.rent * (1 - (a.opexPct + a.lcFeePct) / 100);
+    const noi = u.noi;
     const target = it.targets && it.targets.lines[3].price;
     const basis = u.priceBasis === 'asking' ? 'asked' : u.priceBasis === 'estimate' ? 'estimated' : 'guide';
     let route;
@@ -94,7 +94,7 @@
     lines.push(esc((u.priceBasis === 'asking' ? 'Asked ' : u.priceBasis === 'estimate' ? 'No guide; estimated at ' : 'Guide ') + k(u.price) + (med && u.priceBasis !== 'estimate' ? ', area median ' + k(med.price) : '')));
     lines.push(esc('Yield on cost ' + pct(r.yieldOnCost) + '. Hurdle ' + pct(t.yoc)));
     lines.push(esc('Levered IRR ' + pct(r.leveredIrr) + ', ' + (r.multiple != null ? r.multiple.toFixed(2) + 'x' : '—') + '. Hurdle ' + pct(t.leveredIrr) + ', ' + t.multiple.toFixed(2) + 'x'));
-    lines.push(esc(pct(u.rent * (1 - (u.assumptions.opexPct + u.assumptions.lcFeePct) / 100) / u.price) + ' net at ' + (u.priceBasis === 'asking' ? 'ask' : 'guide') + '. Gilts pay ' + pct(gilt)));
+    lines.push(esc(pct(u.noi / u.price) + ' net at ' + (u.priceBasis === 'asking' ? 'ask' : 'guide') + '. Gilts pay ' + pct(gilt)));
     const fails = g.gates.filter(function (x) { return x.status === 'fail'; });
     if (fails.length) lines.push(esc('Fails hurdle ' + join(fails.map(function (x) { return x.n + ' (' + x.name.toLowerCase() + ')'; }))));
     else if (u.termFit === false) lines.push(esc('Contract term under the 7 years hurdle 14 needs'));
@@ -142,7 +142,7 @@
     const u = it.uw, a = u.assumptions;
     const tg = it.targets;
     const ceil = tg ? tg.lines[3].price : null;
-    const netAt = function (p) { return p ? pct(u.rent * (1 - (a.opexPct + a.lcFeePct) / 100) / p) : '—'; };
+    const netAt = function (p) { return p ? pct(u.noi / p) : '—'; };
     const fails = u.run.gates.gates.filter(function (x) { return x.status === 'fail'; }).map(function (x) { return x.n; });
     const clearsAtGuide = u.verdict.key !== 'fail';
     const opts = [];
@@ -191,10 +191,10 @@
       + '<div><b>' + esc(partners.length ? 'Speak to ' + join(partners.slice(0, 2)) : 'Find an operator partner') + '</b><span>Confirm call-off, rent basis and a 7-year lease. [Owner, date]</span></div>'
       + '<div><b>' + (auction ? 'Set the maximum bid' : 'Make our offer') + '</b><span>' + esc(auction ? 'At the no-fail price above, after the legal pack. ' : 'At the no-fail price above. ') + '[Date]</span></div>'
       + '</div></div>'
-      + '<div class="foot">IRR, multiple and no-fail prices are Laurito model outputs (quick model and the 14 hurdles, ' + esc(meta.hurdles) + '). Yield prices are arithmetic on the rents shown. Gross rent is ' + a.ownerSharePct + '% of the Local Housing Allowance ' + esc(meta.lha) + ' for the bed count; net rent is after ' + a.opexPct + '% owner costs and a ' + a.lcFeePct + '% LC fee. Not a valuation, survey or legal advice.</div></div>';
+      + '<div class="foot">IRR, multiple and no-fail prices are Laurito model outputs (quick model and the 14 hurdles, ' + esc(meta.hurdles) + '). Yield prices are arithmetic on the rents shown. Gross rent is ' + a.ownerSharePct + '% of the Local Housing Allowance ' + esc(meta.lha) + ' for the bed count; net rent is after itemised operating costs (voids and bad debt, LC fee, repairs, insurance, compliance, service charge, lifecycle reserve, SPV admin). All-in cost includes purchase tax for the country (SDLT, or LBTT and ADS in Scotland), fees, works and an EPC allowance. Not a valuation, survey, tax or legal advice.</div></div>';
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + CSS + '</style></head><body>' + body
       + '<script>document.getElementById("dl").onclick=function(){var b=new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="decision-note.html";a.click();};<\/script></body></html>';
   }
 
-  root.EngineNote = Object.freeze({html: html});
+  root.EngineNote = Object.freeze({html: html, css: CSS});
 })(typeof globalThis !== 'undefined' ? globalThis : this);

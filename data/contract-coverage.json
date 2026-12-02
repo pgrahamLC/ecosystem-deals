@@ -1,0 +1,336 @@
+{
+ "updated": "2026-12-02",
+ "note": "Coverage added in this repository on top of the contract list from the Partners site: extra regions for national contracts, and council contracts for areas the Partners list does not cover. Applied by the engine after it picks the newer contract list, so a Partners-site update does not remove it. A contract here is skipped if the Partners list already has one with the same name.",
+ "regions": {
+  "NW": "Liverpool and Cheshire",
+  "WM": "Birmingham",
+  "SC": "Glasgow and Edinburgh"
+ },
+ "extend": [
+  {
+   "match": "MoJ Community Accommodation Service (CAS) Open Framework",
+   "addRegions": [
+    "NW",
+    "WM"
+   ],
+   "why": "The framework covers England and Wales."
+  },
+  {
+   "match": "CAS3 current regional contracts",
+   "addRegions": [
+    "NW",
+    "WM"
+   ],
+   "why": "CAS3 runs in every probation region, including the North West and the West Midlands."
+  },
+  {
+   "match": "FACT - Future Asylum Contracts Transformation",
+   "addRegions": [
+    "NW",
+    "WM",
+    "SC"
+   ],
+   "why": "The re-procurement is UK-wide."
+  },
+  {
+   "match": "AASC - Asylum Accommodation and Support Contracts",
+   "addRegions": [
+    "NW",
+    "WM",
+    "SC"
+   ],
+   "why": "Seven regions UK-wide. Serco holds the North West and the Midlands and East of England; Mears holds Scotland."
+  },
+  {
+   "match": "Local Authority Housing Fund",
+   "addRegions": [
+    "NW",
+    "WM"
+   ],
+   "why": "Open to all English councils."
+  }
+ ],
+ "add": [
+  {
+   "name": "Glasgow: Accommodation Only Services for People Experiencing Homelessness, Private Rented Sector Accommodation (GCC006634SW)",
+   "buyer": "Glasgow City Council (Glasgow City HSCP)",
+   "accom_type": "Private rented sector homes used as temporary furnished accommodation for homeless single people, couples and families, with full property management. Flats, maisonettes and houses, including converted buildings and homes above business premises",
+   "geography": "Glasgow",
+   "regions": [
+    "SC"
+   ],
+   "route": "Open procedure (Public Contracts (Scotland) Regulations 2015). Up to four contracts, each to supply and keep 250 homes. 70% price, 30% quality",
+   "status": "Forthcoming. Tender closed 20 Nov 2026; award not yet published. Up to four suppliers, 250 homes each by the end of year 1.",
+   "start": "Not published (award pending)",
+   "end": "4 years from start, with a 3-year extension option",
+   "extensions": "3 years at the Council's option",
+   "next_window": "Award expected after the 120-day tender validity from 20 Nov 2026. The Council may add capacity through the awarded suppliers.",
+   "value_gbp": 177706635,
+   "value_text": "£177.7m ex VAT estimated total",
+   "suppliers": [
+    "Awardees not yet published"
+   ],
+   "investor_route": "Partner-led",
+   "lease_terms": {
+    "term": "Contract term 4 years, extendable to up to 7. Lease term per property not published; the Council is the leaseholder and sets the lease.",
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": "Fully furnished",
+    "breaks": null,
+    "handback": null,
+    "standards": "Supplier must be on the Scottish Letting Agent Register. Homes must be safe, warm and meet all statutory standards; a share must suit mobility or sensory impairments"
+   },
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6032361434",
+     "date": "2026-10-21",
+     "title": "Contract notice GCC006634SW (BiP Tracker)"
+    }
+   ],
+   "confidence": "H",
+   "status_n": "Forthcoming",
+   "notes": "Read in full from the contract notice on 2 Dec 2026. Each awarded supplier needs 250 private rented homes in year 1, so the route for an owner is to supply homes to an awarded supplier once named. Rent to the owner is not published.",
+   "route_detail": "Partner-led: supply homes to one of the (up to four) awarded suppliers. A direct bid is closed.",
+   "contacts": [
+    {
+     "name": "Pete Dumayne",
+     "role": "Contact on the contract notice",
+     "organisation": "Glasgow City Council",
+     "email": "gchscp_procurement@glasgow.gov.uk",
+     "phone": "+44 1412876516",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6032361434"
+    }
+   ]
+  },
+  {
+   "name": "Edinburgh: CT0627 Temporary Accommodation and Associated Services Flexible Purchasing System",
+   "buyer": "The City of Edinburgh Council",
+   "accom_type": "Temporary accommodation for homeless households with access to visiting support. Category 1a private rented accommodation (flats and houses), 1b home share, 1c shared house (self-contained flats in a block preferred; HMO licence where required)",
+   "geography": "Edinburgh",
+   "regions": [
+    "SC"
+   ],
+   "route": "Flexible purchasing system under the light-touch regime; suppliers join in re-opening rounds and are called off. Category 1: 80% cost, 20% quality",
+   "status": "Live. Awarded October 2022 for 10 years. Re-opened for Category 1 in 2025 (closed 31 Mar 2026) and for Category 2a in Jan 2026 (closed 9 Feb 2026).",
+   "start": "2022-10",
+   "end": "2032-10 (10 years from award)",
+   "extensions": null,
+   "next_window": "Re-opens in rounds; the next date is not published. The Council asks providers with capacity to email it ahead of a round.",
+   "value_gbp": 430000000,
+   "value_text": "£430m original estimate for the 10-year term",
+   "suppliers": [
+    "Supplier list not retrieved"
+   ],
+   "investor_route": "Partner-led",
+   "lease_terms": {
+    "term": "Purchasing system runs to 2032 (ten years from October 2022). Call-off term per property not published.",
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": "Employers' liability £5m, public liability £10m, buildings insurance, HMO licence if required, staff disclosure checks, financial probity assessment"
+   },
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5003621567",
+     "date": "2025-05-07",
+     "title": "CT0627 re-opening 2025, Category 1 (BiP Tracker)"
+    },
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5490822681",
+     "date": "2026-01-11",
+     "title": "CT2907 re-opening of CT0627 Category 2a, Jan 2026 (BiP Tracker)"
+    }
+   ],
+   "confidence": "H",
+   "status_n": "Live (closed to new)",
+   "notes": "The 2025 notice read in full on 2 Dec 2026. A provider does not need a property available to apply. Rent to the owner is not published.",
+   "route_detail": "Partner-led now (supply homes to a supplier already on the system); direct application as a provider at the next re-opening.",
+   "contacts": [
+    {
+     "name": "Named contact removed from the public site; see the linked source",
+     "role": "Contact on the 2025 re-opening notice",
+     "organisation": "The City of Edinburgh Council",
+     "email": "",
+     "phone": null,
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5003621567"
+    }
+   ]
+  },
+  {
+   "name": "Liverpool: Temporary and Permanent Accommodation (DN781727)",
+   "buyer": "Liverpool City Council",
+   "accom_type": "Temporary accommodation for homeless households, with a guaranteed share becoming permanent accommodation. Six lots by size: 1-bed, 2-bed, 3-bed, 4-bed, 5 to 6-bed homes (houses and flats) and HMOs",
+   "geography": "Liverpool",
+   "regions": [
+    "NW"
+   ],
+   "route": "Service contract tendered on ProContract (The Chest), six lots by property size",
+   "status": "Live (award not verified). Tender closed 10 Dec 2025; estimated start 9 Feb 2026. No award notice seen, so the suppliers are not confirmed.",
+   "start": "2026-02-09 (estimated)",
+   "end": "2029-02-08 (estimated dates on the notice; the description says five years)",
+   "extensions": "Up to 2 years",
+   "next_window": "Not published. Aim is to cut hotel and bed and breakfast use.",
+   "value_gbp": 191114000,
+   "value_text": "£191.1m estimated",
+   "suppliers": [
+    "Awardees not verified"
+   ],
+   "investor_route": "Partner-led",
+   "lease_terms": {
+    "term": "Five-year contract with extension of up to 2 years. Term per property not published.",
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": null
+   },
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5406989180",
+     "date": "2025-11-17",
+     "title": "Contract notice DN781727 (BiP Tracker)"
+    },
+    {
+     "url": "https://procontract.due-north.com/Advert?advertId=a252ff1d-92c0-f011-813a-005056b64545",
+     "date": "2025-11-17",
+     "title": "ProContract advert"
+    }
+   ],
+   "confidence": "M",
+   "status_n": "Live (closed to new)",
+   "notes": "Contract notice read in full on 2 Dec 2026. The notice gives a five-year term in the description and three-year estimated dates; check the tender documents. Award and suppliers need confirming before relying on this.",
+   "route_detail": "Partner-led: supply homes to an awarded provider once the award is confirmed.",
+   "contacts": [
+    {
+     "name": "Named contact removed from the public site; see the linked source",
+     "role": "Contact on the contract notice",
+     "organisation": "Liverpool City Council",
+     "email": "",
+     "phone": "01513512940",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5406989180"
+    }
+   ]
+  },
+  {
+   "name": "Birmingham: Open Framework for Temporary Accommodation Solutions with the Private Sector and Private Registered Providers (P2269)",
+   "buyer": "Birmingham City Council",
+   "accom_type": "Temporary accommodation for homeless households from private landlords and private registered providers. One to six-bedroom homes (houses and flats). Homes may be outside the city, within an hour of the centre by public transport",
+   "geography": "Birmingham",
+   "regions": [
+    "WM"
+   ],
+   "route": "Open framework under the light-touch regime (PCR 2015). No limit on the number of providers; applications accepted at any time and assessed at fixed points in the year",
+   "status": "Live. Open framework for 3 years with two 1-year extensions; first applications closed 28 Mar 2025. Start date and current provider list not verified.",
+   "start": "2025 (date not verified)",
+   "end": "3 years from start",
+   "extensions": "2 years, in yearly steps",
+   "next_window": "Open to new applicants throughout the framework; applications are assessed at fixed periods of the year (dates not published in the notice).",
+   "value_gbp": 355176724,
+   "value_text": "£355.2m ex VAT estimated",
+   "suppliers": [
+    "Provider list not retrieved"
+   ],
+   "investor_route": "Direct bid",
+   "lease_terms": {
+    "term": "10 years + 1 day lease per property expected for most call-offs. Alternative: a licence of 2 years, extendable four times by 2 years.",
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": "Lease registered at the Land Registry. Homes must meet current health and safety standards for the property type"
+   },
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/4853416804",
+     "date": "2025-02-20",
+     "title": "Contract notice P2269 (BiP Tracker)"
+    },
+    {
+     "url": "http://www.in-tendhost.co.uk/birminghamcc",
+     "date": "2025-02-20",
+     "title": "Birmingham In-Tend portal"
+    }
+   ],
+   "confidence": "M",
+   "status_n": "Open to join",
+   "notes": "Contract notice read in full on 2 Dec 2026. The 10 years and 1 day lease is the longest published term of any council contract on file. Rent to the owner is not published. Confirm the framework started and when the next assessment point falls.",
+   "route_detail": "Direct: a landlord or provider can apply to join. Or partner-led through a provider already on the framework.",
+   "contacts": [
+    {
+     "name": "Commercial and Procurement Services",
+     "role": "Contact on the contract notice",
+     "organisation": "Birmingham City Council",
+     "email": "etendering@birmingham.gov.uk",
+     "phone": null,
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/4853416804"
+    }
+   ]
+  },
+  {
+   "name": "Cheshire East: Supported Accommodation for 16 to 25 Year Olds",
+   "buyer": "Cheshire East Council",
+   "accom_type": "Supported accommodation for young people aged 16 to 25, including children in care and care leavers; a Sept 2026 notice also covers HMO provision for 18 to 25 year olds",
+   "geography": "Cheshire East",
+   "regions": [
+    "NW"
+   ],
+   "route": "Tendered service contract (details not retrieved)",
+   "status": "Live (award not verified). Tender published 14 Jan 2026 and closed 13 Feb 2026. A further notice on supported accommodation and HMO provision for 18 to 25 year olds was published 23 Sep 2026.",
+   "start": "Not retrieved",
+   "end": "Not retrieved",
+   "extensions": null,
+   "next_window": "Not published. The Sept 2026 notice suggests more provision is being sought.",
+   "value_gbp": 24649185,
+   "value_text": "£24.6m estimated",
+   "suppliers": [
+    "Awardees not verified"
+   ],
+   "investor_route": "Monitor",
+   "lease_terms": {
+    "term": "Not published",
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": null
+   },
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5496611591",
+     "date": "2026-01-14",
+     "title": "Supported Accommodation 16-25 year olds (BiP Tracker)"
+    },
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6015262670",
+     "date": "2026-09-23",
+     "title": "Supported Accommodation and HMO Provision for Young People Aged 18-25 (BiP Tracker)"
+    }
+   ],
+   "confidence": "L",
+   "status_n": "Live (closed to new)",
+   "notes": "From notice titles, values and dates only; the notices were not read in full. This is a care-led service, so an owner would lease to a support provider. No general temporary accommodation tender for Cheshire East or Cheshire West and Chester was found in the search on 2 Dec 2026.",
+   "route_detail": "Monitor: lease to a support provider if one is identified.",
+   "contacts": []
+  }
+ ]
+}

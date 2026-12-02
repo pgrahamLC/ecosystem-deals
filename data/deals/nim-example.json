@@ -1,0 +1,467 @@
+{
+ "schema": "ed-deal-1",
+ "id": "nim-example",
+ "noteScenarios": [
+  "ask-today",
+  "890-today",
+  "six-today"
+ ],
+ "title": "NIM example: Manchester portfolio, 6 homes",
+ "caution": "Example deal from a desktop review. Addresses and names removed. Not a valuation, tax or legal advice.",
+ "source": "Deal pack and decision board, December 2026",
+ "homes": [
+  {
+   "label": "12-bed HMO, Oldham",
+   "district": "OL4",
+   "type": "12-bed HMO",
+   "beds": 12,
+   "paidBy": "Serco",
+   "todayPcm": 2666.9,
+   "screenPcm": 3300,
+   "askShare": 450000,
+   "note": "Rent is net. Serco lease, 6 months' notice. The HMO route needs about £100k of works and proof of lawful use."
+  },
+  {
+   "label": "3-bed house A, Salford",
+   "district": "M6",
+   "type": "3-bed house",
+   "beds": 3,
+   "paidBy": "Serco",
+   "todayPcm": 765.26,
+   "screenPcm": 1300,
+   "askShare": 175000
+  },
+  {
+   "label": "3-bed house B, Salford",
+   "district": "M6",
+   "type": "3-bed house",
+   "beds": 3,
+   "paidBy": "Serco",
+   "todayPcm": 765.26,
+   "screenPcm": 1300,
+   "askShare": 175000
+  },
+  {
+   "label": "3-bed house C, Salford",
+   "district": "M6",
+   "type": "3-bed house",
+   "beds": 3,
+   "paidBy": "Serco",
+   "todayPcm": 765.26,
+   "screenPcm": 1200,
+   "askShare": 175000,
+   "note": "The three Serco houses are priced at £525k together."
+  },
+  {
+   "label": "2-bed, Salford",
+   "district": "M7",
+   "type": "2-bed",
+   "beds": 2,
+   "paidBy": "Council, through the operator",
+   "todayPcm": 725,
+   "screenPcm": 1050,
+   "askShare": 175000,
+   "note": "The council pays the operator £12,628 a year; the owner receives £8,700."
+  },
+  {
+   "label": "2-bed flat, east Manchester",
+   "district": "M18",
+   "type": "2-bed flat",
+   "beds": 2,
+   "paidBy": "MCC, through the operator",
+   "todayPcm": 725,
+   "screenPcm": 1310.57,
+   "askShare": 110000,
+   "note": "MCC pays the operator £12,578 a year; the owner receives £8,700. 28 days' notice."
+  }
+ ],
+ "rentCard": "data/rents/landlord-rent-card.json",
+ "notes": [
+  "Six homes offered as one portfolio, asking £1,260,000. Rent to the owner today is £76,952 a year, 6.1% gross at the asking price.",
+  "The HMO and the three houses are let to Serco on 6 months' notice. The two 2-beds are on the MCC scheme through the operator, on 28 days' notice. No home has 7 years unbreakable, so hurdle 14 cannot pass on an income hold.",
+  "MCC rent card: every 2 and 3-bed already sits inside its bracket. At the top of every bracket the portfolio would earn £80,903 a year, 5% more than today.",
+  "The repositioned screen rents (£1,050 to £1,310 a month for the 2 and 3-beds) are well above the MCC landlord brackets (£700 to £900) and are not contracted. Home by home they add up to £113,527 a year; the IC paper states £100,927, and that lower figure is used here.",
+  "House basis: bought and sold at a 6% net initial yield, the homes sold occupied with their income. The worse case sells at 6.5% and cuts rent 10%.",
+  "Running costs are set at 15% of rent, all in, including the Laurito annual fee. The operator's own budget is higher: £24,720 a year across the six homes plus a 10% management fee, about 42% of today's rent.",
+  "Stamp duty is added by the site at the non-residential rates, because six dwellings are bought together.",
+  "Laurito control price from the IC review: about £890,000, 29% below the asking price.",
+  "In the repositioned scenario the higher rent is treated as in place from day one, and the £100k of works is a cost."
+ ],
+ "portfolio": {
+  "homes": 6,
+  "price": 1260000,
+  "annualRent": 76952,
+  "rentBasis": "gross",
+  "leaseRoute": "Mack Living",
+  "route": "income",
+  "priceBasis": "yield",
+  "entryYieldPct": 6
+ },
+ "incomeHold": {
+  "leaseBreakMonths": 6,
+  "landlordBreakNoticeMonths": 6,
+  "operatorBreakNoticeMonths": 6,
+  "councilBreakDays": 28
+ },
+ "costs": {
+  "purchaseCostsPct": 1.5,
+  "lauritoAcquisitionPct": 1,
+  "lauritoAnnualPct": 0,
+  "lauritoDisposalPct": 0.5,
+  "saleCostsPct": 1.5,
+  "handbackCapex": 0,
+  "holdingVoidMonths": 0,
+  "runningCostsPct": 15
+ },
+ "debt": {
+  "ltvPct": 50,
+  "debtRatePct": 6.5,
+  "holdMonths": 36
+ },
+ "assumptions": {
+  "downsideExitYieldPct": "",
+  "downsideRentCutPct": 10,
+  "completionMonth": 0,
+  "giltPct": 5,
+  "testDebtRatePct": 6.5,
+  "tenantIncome": "",
+  "cheque": "",
+  "exitYieldBasis": "typed",
+  "exitYieldPct": 6
+ },
+ "scenario": "base",
+ "evidence": {
+  "attribution": false,
+  "bridge": false,
+  "fees": false,
+  "term": false,
+  "cashOut": false
+ },
+ "scenarios": [
+  {
+   "id": "six-today",
+   "name": "1 · Bought at 6%, today's rent",
+   "why": "Priced at a 6% entry yield on the rent paid today (£76,952 a year), and sold at 6%. The house basis.",
+   "portfolio": {
+    "annualRent": 76952,
+    "route": "income",
+    "priceBasis": "yield",
+    "entryYieldPct": 6
+   },
+   "costs": {
+    "purchaseCostsPct": 1.5,
+    "lauritoAcquisitionPct": 1,
+    "lauritoAnnualPct": 0,
+    "lauritoDisposalPct": 0.5,
+    "saleCostsPct": 1.5,
+    "handbackCapex": 0,
+    "holdingVoidMonths": 0,
+    "runningCostsPct": 15
+   },
+   "debt": {
+    "holdMonths": 36
+   },
+   "assumptions": {
+    "exitYieldBasis": "typed",
+    "exitYieldPct": 6,
+    "downsideExitYieldPct": "",
+    "downsideRentCutPct": 10,
+    "completionMonth": 0
+   },
+   "result": {
+    "run": "2026-12-02",
+    "verdict": "FAIL",
+    "price": 1003824,
+    "entryYieldPct": 6,
+    "exitYieldPct": 6,
+    "yieldOnCostPct": 6.1,
+    "unleveredIrrPct": 3.7,
+    "leveredIrrPct": 0.5,
+    "equityMultiple": 1.01,
+    "interestCover": 2,
+    "noiPa": 65409,
+    "runningCostsPa": 11543,
+    "allInCost": 1068611,
+    "hurdlesCleared": 2,
+    "hurdlesFailed": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     11,
+     12
+    ],
+    "hurdlesOpen": [
+     1,
+     5,
+     9,
+     13,
+     14
+    ],
+    "maxPriceNumbersPass": 765000
+   }
+  },
+  {
+   "id": "six-scheme",
+   "name": "2 · Bought at 6%, MCC top-of-bracket rents",
+   "why": "Priced at a 6% entry yield with every 2 and 3-bed at the top of its MCC landlord bracket (£80,903 a year), and sold at 6%.",
+   "portfolio": {
+    "annualRent": 80903,
+    "route": "income",
+    "priceBasis": "yield",
+    "entryYieldPct": 6
+   },
+   "costs": {
+    "purchaseCostsPct": 1.5,
+    "lauritoAcquisitionPct": 1,
+    "lauritoAnnualPct": 0,
+    "lauritoDisposalPct": 0.5,
+    "saleCostsPct": 1.5,
+    "handbackCapex": 0,
+    "holdingVoidMonths": 0,
+    "runningCostsPct": 15
+   },
+   "debt": {
+    "holdMonths": 36
+   },
+   "assumptions": {
+    "exitYieldBasis": "typed",
+    "exitYieldPct": 6,
+    "downsideExitYieldPct": "",
+    "downsideRentCutPct": 10,
+    "completionMonth": 0
+   },
+   "result": {
+    "run": "2026-12-02",
+    "verdict": "FAIL",
+    "price": 1055364,
+    "entryYieldPct": 6,
+    "exitYieldPct": 6,
+    "yieldOnCostPct": 6.1,
+    "unleveredIrrPct": 3.6,
+    "leveredIrrPct": 0.5,
+    "equityMultiple": 1.01,
+    "interestCover": 2,
+    "noiPa": 68768,
+    "runningCostsPa": 12135,
+    "allInCost": 1124016,
+    "hurdlesCleared": 2,
+    "hurdlesFailed": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     11,
+     12
+    ],
+    "hurdlesOpen": [
+     1,
+     5,
+     9,
+     13,
+     14
+    ],
+    "maxPriceNumbersPass": 805000
+   }
+  },
+  {
+   "id": "six-screen",
+   "name": "3 · Bought at 6%, repositioned rents",
+   "why": "Priced at a 6% entry yield on the repositioned rent (£100,927 a year, not contracted) with £100k of HMO works, and sold at 6%.",
+   "portfolio": {
+    "annualRent": 100927,
+    "route": "income",
+    "priceBasis": "yield",
+    "entryYieldPct": 6
+   },
+   "costs": {
+    "purchaseCostsPct": 1.5,
+    "lauritoAcquisitionPct": 1,
+    "lauritoAnnualPct": 0,
+    "lauritoDisposalPct": 0.5,
+    "saleCostsPct": 1.5,
+    "handbackCapex": 100000,
+    "holdingVoidMonths": 0,
+    "runningCostsPct": 15
+   },
+   "debt": {
+    "holdMonths": 36
+   },
+   "assumptions": {
+    "exitYieldBasis": "typed",
+    "exitYieldPct": 6,
+    "downsideExitYieldPct": "",
+    "downsideRentCutPct": 10,
+    "completionMonth": 0
+   },
+   "result": {
+    "run": "2026-12-02",
+    "verdict": "FAIL",
+    "price": 1316574,
+    "entryYieldPct": 6,
+    "exitYieldPct": 6,
+    "yieldOnCostPct": 5.7,
+    "unleveredIrrPct": 1,
+    "leveredIrrPct": -4.1,
+    "equityMultiple": 0.89,
+    "interestCover": 2,
+    "noiPa": 85788,
+    "runningCostsPa": 15139,
+    "allInCost": 1504817,
+    "hurdlesCleared": 2,
+    "hurdlesFailed": [
+     2,
+     3,
+     4,
+     7,
+     11,
+     12
+    ],
+    "hurdlesOpen": [
+     1,
+     5,
+     6,
+     9,
+     13,
+     14
+    ],
+    "maxPriceNumbersPass": 895000
+   }
+  },
+  {
+   "id": "ask-today",
+   "name": "4 · As offered at £1.26m",
+   "why": "The asking price with today's rent. The entry yield is what that price implies; the sale is at 6%.",
+   "portfolio": {
+    "annualRent": 76952,
+    "route": "income",
+    "price": 1260000,
+    "priceBasis": "price"
+   },
+   "costs": {
+    "purchaseCostsPct": 1.5,
+    "lauritoAcquisitionPct": 1,
+    "lauritoAnnualPct": 0,
+    "lauritoDisposalPct": 0.5,
+    "saleCostsPct": 1.5,
+    "handbackCapex": 0,
+    "holdingVoidMonths": 0,
+    "runningCostsPct": 15
+   },
+   "debt": {
+    "holdMonths": 36
+   },
+   "assumptions": {
+    "exitYieldBasis": "typed",
+    "exitYieldPct": 6,
+    "downsideExitYieldPct": "",
+    "downsideRentCutPct": 10,
+    "completionMonth": 0
+   },
+   "result": {
+    "run": "2026-12-02",
+    "verdict": "FAIL",
+    "price": 1260000,
+    "entryYieldPct": 4.78,
+    "exitYieldPct": 6,
+    "yieldOnCostPct": 4.9,
+    "unleveredIrrPct": -4.6,
+    "leveredIrrPct": -17.1,
+    "equityMultiple": 0.59,
+    "interestCover": 1.6,
+    "noiPa": 65409,
+    "runningCostsPa": 11543,
+    "allInCost": 1344000,
+    "hurdlesCleared": 2,
+    "hurdlesFailed": [
+     2,
+     3,
+     4,
+     7,
+     11,
+     12
+    ],
+    "hurdlesOpen": [
+     1,
+     5,
+     6,
+     9,
+     13,
+     14
+    ],
+    "maxPriceNumbersPass": 765000
+   }
+  },
+  {
+   "id": "890-today",
+   "name": "5 · At £890k",
+   "why": "The IC control price with today's rent. The sale is at 6%.",
+   "portfolio": {
+    "annualRent": 76952,
+    "route": "income",
+    "price": 890000,
+    "priceBasis": "price"
+   },
+   "costs": {
+    "purchaseCostsPct": 1.5,
+    "lauritoAcquisitionPct": 1,
+    "lauritoAnnualPct": 0,
+    "lauritoDisposalPct": 0.5,
+    "saleCostsPct": 1.5,
+    "handbackCapex": 0,
+    "holdingVoidMonths": 0,
+    "runningCostsPct": 15
+   },
+   "debt": {
+    "holdMonths": 36
+   },
+   "assumptions": {
+    "exitYieldBasis": "typed",
+    "exitYieldPct": 6,
+    "downsideExitYieldPct": "",
+    "downsideRentCutPct": 10,
+    "completionMonth": 0
+   },
+   "result": {
+    "run": "2026-12-02",
+    "verdict": "FAIL",
+    "price": 890000,
+    "entryYieldPct": 6.77,
+    "exitYieldPct": 6,
+    "yieldOnCostPct": 6.9,
+    "unleveredIrrPct": 8.4,
+    "leveredIrrPct": 9.5,
+    "equityMultiple": 1.28,
+    "interestCover": 2.26,
+    "noiPa": 65409,
+    "runningCostsPa": 11543,
+    "allInCost": 946250,
+    "hurdlesCleared": 3,
+    "hurdlesFailed": [
+     2,
+     3,
+     4,
+     7,
+     12
+    ],
+    "hurdlesOpen": [
+     1,
+     5,
+     6,
+     9,
+     13,
+     14
+    ],
+    "maxPriceNumbersPass": 765000
+   }
+  }
+ ],
+ "results": {
+  "run": "2026-12-02",
+  "by": "Deal model, 14 hurdles",
+  "basis": "Bought and sold at a 6% net initial yield, sold occupied.",
+  "decision": "With running costs at 15% of rent, a 6% entry yield prices the portfolio at about £1.0m on today's rent, against £1.26m asked. Bought and sold at 6% it still fails on returns. The numbers pass at £765,000 or below on today's rent."
+ }
+}

@@ -15,7 +15,13 @@
   let deal = null;
   let catalogue = null;
   let lastFigures = null;
-  const EXAMPLES = [{id: 'tain-manchester', title: 'Tain Manchester portfolio, 6 homes', file: 'data/deals/tain-manchester.json'}];
+  let entryYield = null;
+  let exitSameAsEntry = false;
+  let pricedFromYield = false;
+  let rentCard = null;
+  const EXAMPLES = [
+    {id: 'nim-example', title: 'NIM example: Manchester portfolio, 6 homes', file: 'data/deals/nim-example.json'}
+  ];
   let originalAnchors = null;
   let fileMessage = '';
   const FILEKEY = 'ed-deal-file-v1';
@@ -121,7 +127,9 @@
         annualRent: homes && per ? Math.round(per * homes) : per || '',
         rentBasis: 'gross',
         leaseRoute: s.income_mode === 'lha' ? 'LHA' : 'Mack Living',
-        route: 'income'
+        route: 'income',
+        priceBasis: 'price',
+        entryYieldPct: Math.round((anchors.exitYield || 0.06) * 1000) / 10
       },
       incomeHold: {leaseBreakMonths: '', landlordBreakNoticeMonths: '', operatorBreakNoticeMonths: ''},
       vacantPossession: {value: '', saleMonth: '', rentMonthsBeforeSale: '', voidMonths: ''},
@@ -142,6 +150,7 @@
       },
       assumptions: {
         exitYieldPct: Math.round((anchors.exitYield || 0) * 1000) / 10,
+        exitYieldBasis: 'house',
         downsideExitYieldPct: '',
         downsideRentCutPct: '',
         giltPct: Math.round((anchors.gilt || 0) * 1000) / 10,
@@ -161,6 +170,7 @@
       if (raw[group] && typeof raw[group] === 'object') base[group] = Object.assign(base[group], raw[group]);
     });
     if (raw.scenario === 'down' || raw.scenario === 'base') base.scenario = raw.scenario;
+    if (Array.isArray(raw.homes)) base.homes = raw.homes;
     base.schema = 'ed-deal-1';
     return base;
   }
@@ -197,10 +207,41 @@
     s.opexMargin = running === '' || running == null ? null : Number(running);
     const annualPct = numOr(file.costs.lauritoAnnualPct, 0);
     if (annualPct > 0 && modelledRent > 0 && typeof UW.tax === 'function') {
-      const sdlt = UW.tax(s.price, homes, s.taxMode || 'auto');
+      const sdlt = UW.tax(s.price, homes, s.taxMode || 'auto', s.pc || s.city);
       const allIn = s.price + sdlt + s.price * s.acqCostsPct / 100 + s.capex;
       s.opexMargin = (Number(s.opexMargin) || 0) + (allIn * annualPct / 100) / modelledRent * 100;
     }
+    // House rule: buy and sell at the same yield, 6% unless the file says otherwise.
+    // Exit: sold occupied at the exit yield. Entry: either a typed price, or the price a stated entry yield implies.
+    // Entry NIY = year one NOI over price plus purchaser's costs, the same way the sale price is worked back.
+    const purchaserIn = Number(s.exitPurchaserPct) / 100 || 0;
+    const baseRunning = running === '' || running == null ? null : Number(running);
+    const marginAt = (price) => {
+      if (baseRunning == null) return null;
+      if (!(annualPct > 0 && modelledRent > 0 && typeof UW.tax === 'function')) return baseRunning;
+      const duty = UW.tax(price, homes, s.taxMode || 'auto', s.pc || s.city);
+      const cost = price + duty + price * s.acqCostsPct / 100 + s.capex;
+      return baseRunning + (cost * annualPct / 100) / modelledRent * 100;
+    };
+    pricedFromYield = false;
+    if (file.portfolio.priceBasis === 'yield' && modelledRent > 0 && baseRunning != null) {
+      const target = numOr(file.portfolio.entryYieldPct, 6) / 100;
+      let price = modelledRent * (1 - baseRunning / 100) / (target * (1 + purchaserIn));
+      for (let i = 0; i < 60 && target > 0; i += 1) {
+        const next = modelledRent * (1 - marginAt(price) / 100) / (target * (1 + purchaserIn));
+        if (!(next > 0)) { price = 0; break; }
+        if (Math.abs(next - price) < 0.5) { price = next; break; }
+        price = next;
+      }
+      if (price > 0) { s.price = Math.round(price); s.opexMargin = marginAt(s.price); file.portfolio.price = s.price; pricedFromYield = true; }
+    }
+    entryYield = null;
+    if (s.price > 0 && modelledRent > 0 && s.opexMargin != null) {
+      const niy = 100 * modelledRent * (1 - s.opexMargin / 100) / (s.price * (1 + purchaserIn));
+      if (Number.isFinite(niy) && niy > 0) entryYield = niy;
+    }
+    exitSameAsEntry = file.assumptions.exitYieldBasis === 'entry' && route !== 'vacant';
+    if (exitSameAsEntry && entryYield != null) s.exitYield = entryYield;
     if (route === 'vacant' && numOr(file.vacantPossession.value, 0) > 0 && s.opexMargin != null) {
       const probe = UW.compute(s);
       if (probe && probe.exitNoi > 0) {
@@ -212,7 +253,11 @@
     if (config && config.anchors) {
       config.anchors.gilt = numOr(file.assumptions.giltPct, config.anchors.gilt * 100) / 100;
       config.anchors.debtCost = numOr(file.assumptions.testDebtRatePct, config.anchors.debtCost * 100) / 100;
-      config.anchors.exitYield = numOr(file.assumptions.exitYieldPct, config.anchors.exitYield * 100) / 100;
+      // The sale price uses the entry yield. The hurdle tests (yield on cost, break-even yield) still measure against the
+      // house market yield, otherwise "exit yield plus a margin" could never be met at any price.
+      config.anchors.exitYield = exitSameAsEntry
+        ? (originalAnchors && originalAnchors.exitYield) || config.anchors.exitYield
+        : numOr(file.assumptions.exitYieldPct, config.anchors.exitYield * 100) / 100;
       config.anchors.holdYears = operatingMonths / 12;
     }
     operatorIncome = file.assumptions.tenantIncome == null ? '' : String(file.assumptions.tenantIncome);
@@ -221,7 +266,8 @@
     evidence = Object.assign({attribution: false, bridge: false, fees: false, term: false, cashOut: false}, file.evidence || {});
   }
   function downsideExit(state) {
-    if (engaged && deal && deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null) return numOr(deal.assumptions.downsideExitYieldPct, state.exitYield);
+    // With the exit tied to the entry yield, the worse case is always the standard step above it.
+    if (engaged && deal && !exitSameAsEntry && deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null) return numOr(deal.assumptions.downsideExitYieldPct, state.exitYield);
     return Number(state.exitYield) + (config.spreadsBp.downsideExit / 100);
   }
   function downsideCut() {
@@ -294,6 +340,42 @@
     13: ['Tenant income versus rent', 'Official name: Operator rent cover. The tenant contract income compared with the rent.'],
     14: ['Years left on the lease', 'Official name: Unexpired term at exit. How long the lease still has when you sell.']
   };
+  // What each open (Needs evidence) hurdle needs before it can pass.
+  const NEED = {
+    1: 'An IC note that splits the income return from the sale gain, with a flat exit yield and no house-price growth. Then tick it below.',
+    4: 'IC to ratify the equity-multiple scale (due December 2026). The levered IRR and post-tax return must also pass on the numbers.',
+    5: 'A fee bridge showing every cost, including Laurito fees and leakage, not only third-party costs. Then tick it below.',
+    6: 'The approved cheque (the most we can invest) typed into "Most you can invest", and IC ratification of this hurdle.',
+    8: 'IC approval for a loan above 80% of the full cost.',
+    9: 'Confirmation that the rent after costs already has Laurito fees taken off. Then tick it below.',
+    13: 'The tenant contract income: what the council, Serco or the operator is paid for these homes, typed into "Tenant contract income".',
+    14: 'A signed lease with at least 7 years unbreakable left at exit, and the valuation basis. Then tick it below.'
+  };
+
+  // Rents, home by home: what is paid today, the scheme bracket from the landlord rent card, and any repositioned screen rent.
+  function rentsHtml() {
+    const src = engaged ? ((catalogue && catalogue.homes) || (deal && deal.homes)) : null;
+    if (!Array.isArray(src) || !src.length || !window.RentCard) return '';
+    const homes = src.map((h) => ({
+      label: h.label || h.address || 'Home', type: h.type || '', beds: h.beds, paidBy: h.paidBy || '',
+      district: h.district || (String(h.address || '').match(/\b([A-Z]{1,2}\d{1,2})\s?\d[A-Z]{2}\b/) || [])[1] || '',
+      todayPcm: h.todayPcm != null ? h.todayPcm : (h.currentRentPa != null ? h.currentRentPa / 12 : null),
+      screenPcm: h.screenPcm != null ? h.screenPcm : (h.repositionedRentPa != null ? h.repositionedRentPa / 12 : null)
+    }));
+    const t = window.RentCard.table(rentCard, homes);
+    const pm = (v) => v == null ? '—' : '£' + (Math.round(v * 100) / 100).toLocaleString('en-GB', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
+    const pa = (v) => v == null ? '—' : '£' + Math.round(v).toLocaleString('en-GB');
+    const tone = {'inside bracket': 'pass', 'below bracket': 'wait', 'above bracket': 'fail'};
+    const rows = t.rows.map((r) => '<tr><td class="l"><b>' + esc(r.label) + '</b></td><td class="l">' + esc(r.paidBy) + '</td><td>' + pm(r.today) + '</td><td>'
+      + (r.bracket ? pm(r.bracket.lower) + ' to ' + pm(r.bracket.upper) + '<div class="bd-src">' + esc(r.bracket.scheme) + (r.bracket.check ? ', check the postcode' : '') + '</div>' : '<span class="bd-src">No bracket for this home</span>') + '</td><td>'
+      + (r.position ? '<b class="verdict-badge ' + tone[r.position] + '">' + esc(r.position) + '</b>' : '—') + '</td><td>' + pm(r.screen) + '</td></tr>').join('');
+    const has = t.rows.some((r) => r.bracket);
+    const sum = 'Today ' + pa(t.totals.todayPa) + (has ? ' · scheme brackets ' + pa(t.totals.lowerPa) + ' to ' + pa(t.totals.upperPa) : '') + (t.totals.screenPa ? ' · screen ' + pa(t.totals.screenPa) : '') + ' a year';
+    return '<details class="deal-rents"><summary><b>Rents, home by home</b> <span class="bd-src">' + esc(sum) + '</span></summary><div class="scroll"><table class="mt"><thead><tr><th class="l">Home</th><th class="l">Paid by</th><th>Today, a month</th><th>'
+      + esc(rentCard && has ? 'Scheme bracket, a month' : 'Scheme bracket') + '</th><th>Position</th><th>Repositioned screen, a month</th></tr></thead><tbody>' + rows
+      + '<tr><td class="l"><b>Total a year</b></td><td></td><td><b>' + pa(t.totals.todayPa) + '</b></td><td><b>' + (has ? pa(t.totals.lowerPa) + ' to ' + pa(t.totals.upperPa) : '—') + '</b></td><td></td><td><b>' + pa(t.totals.screenPa) + '</b></td></tr></tbody></table></div>'
+      + (rentCard && has ? '<p class="bd-src">' + esc(rentCard.title) + ', ' + esc(rentCard.unit) + '. ' + esc(rentCard.note) + ' A home with no bracket keeps today\'s rent in the bracket totals. The screen rents are not contracted.</p>' : '') + '</details>';
+  }
   function nextStep(result) {
     if (!result || result.error) return 'Next: type the purchase price, the year one rent, and the running costs. The hurdles run after those three are filled.';
     if (result.verdict === 'PASS') return 'Next: all 14 hurdles are clear. You can take this deal to the investment committee.';
@@ -395,17 +477,21 @@
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
     const flow = '<ol class="deal-flow"><li><b>1</b> Inputs</li><li><b>2</b> Hurdles</li><li><b>3</b> Verdict</li></ol><p class="deal-help">Fill the inputs, read the 14 hurdles, then read the verdict. A pass means every hurdle is clear. One fail stops the deal.</p>';
     const exampleOptions = '<option value="">No example</option>' + EXAMPLES.map((item) => '<option value="' + item.id + '"' + (catalogue && catalogue.id === item.id ? ' selected' : '') + '>' + esc(item.title) + '</option>').join('');
+    const activeScn = catalogue && catalogue.scenarios && deal ? catalogue.scenarios.find((item) => item.id === deal.activeScenario) : null;
+    const activeWhy = activeScn && activeScn.why ? activeScn.why : '';
     const scenarioButtons = catalogue && catalogue.scenarios ? catalogue.scenarios.map((item) => '<button type="button" data-deal-scenario="' + esc(item.id) + '"' + (deal && deal.activeScenario === item.id ? ' class="on"' : '') + '>' + esc(item.name) + '</button>').join('') : '';
-    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (scenarioButtons ? '<div class="bd-auc">' + scenarioButtons + '</div>' : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
+    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button>' + '<button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (engaged ? '<div class="bd-auc deal-export"><span class="deal-scn-k">Export this deal</span><button type="button" id="deal-note" class="deal-export-btn">Export results (dashboard)</button><button type="button" id="deal-xlsx" class="deal-export-btn">Export model (Excel)</button><span id="deal-export-msg" class="bd-src"></span></div>' : '') + (scenarioButtons ? '<div class="bd-auc deal-scenarios"><span class="deal-scn-k">Scenarios: the same deal under different price, rent, cost and exit assumptions</span>' + scenarioButtons + '</div>' + (activeWhy ? '<p class="deal-scn-why"><b>This scenario:</b> ' + esc(activeWhy) + '</p>' : '') : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
     const breakNote = engaged && numOr(file.incomeHold.leaseBreakMonths, 0) > 0 ? '<p class="bd-src">Lease break is ' + esc(file.incomeHold.leaseBreakMonths) + ' months. Hurdle 14 needs at least 7 years with no break. Tick it only when the paper shows that.</p>' : '';
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
       + field('deal-homes', 'Number of homes', file.portfolio.homes, 'How many homes are in this purchase.')
-      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, 'What you pay for all the homes. 0 means you have not set a price yet.')
+      + (engaged ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
+      + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry yield, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at. The price below is worked out from it.') : '')
+      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry yield. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
       + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year. Use the rent after the management fee if you choose net below.')
       + choice('deal-rent-basis', 'Rent basis', file.portfolio.rentBasis === 'net' ? 'Net of management' : 'Gross', ['Gross', 'Net of management'], 'Net means the rent you typed is already after the management fee.')
       + choice('deal-lease', 'Lease route', lease, ['Mack Living', 'LHA'], 'Mack Living is a lease to Mack. LHA is demand backed by the housing allowance.')
-      + choice('deal-route', 'How you exit', file.portfolio.route === 'vacant' ? 'Sell vacant' : 'Keep the income', ['Keep the income', 'Sell vacant'], 'Keep the income holds the lease. Sell vacant uses a vacant possession price.')
+      + choice('deal-route', 'How you exit', file.portfolio.route === 'vacant' ? 'Sell vacant' : 'Sell occupied, with the income', ['Sell occupied, with the income', 'Sell vacant'], 'The standard exit is a sale of the building occupied, with its income. Sell vacant uses a vacant possession price instead.')
       + '</div><div><h3>What you pay</h3>'
       + field('deal-fees', 'Purchase costs, %', engaged ? file.costs.purchaseCostsPct : state.acqCostsPct, 'Legal and agent costs, as a share of the price. Stamp duty is worked out from the price. You do not type it.', true)
       + field('deal-laurito-acq', 'Laurito fee on purchase, %', file.costs.lauritoAcquisitionPct, 'Laurito acquisition fee, as a share of the price. Added to the purchase costs.')
@@ -421,17 +507,18 @@
       + field('deal-hold-months', 'Hold, months', holdMonths, 'How long you keep the homes. 15 means fifteen months. 36 is the three year starting point.', true)
       + field('deal-completion', 'Completion month', engaged ? file.assumptions.completionMonth : state.completionMonth, '0 means you complete now and rent can start at once. The full model starts at 18 months until you change this.')
       + '</div><div><h3>Exit and breaks</h3>'
-      + field('gate-exit', 'Exit yield, %', engaged ? file.assumptions.exitYieldPct : anchors.exitYield * 100, 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
+      + (engaged ? choice('deal-exit-basis', 'Exit yield', file.assumptions.exitYieldBasis === 'entry' ? 'Same as the entry yield' : 'The yield below', ['The yield below', 'Same as the entry yield'], 'The house exit yield is 6%: the homes are sold occupied, with their income. Same as the entry yield sells at whatever yield you bought at.') : '')
+      + field('gate-exit', 'Exit yield, %', engaged ? (exitSameAsEntry && entryYield != null ? Math.round(entryYield * 100) / 100 : file.assumptions.exitYieldPct) : anchors.exitYield * 100, engaged && exitSameAsEntry ? 'Set to the entry net initial yield. Type a figure here to use your own.' : 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
       + field('deal-down-exit', 'Worse case sale yield, %', file.assumptions.downsideExitYieldPct, 'Leave blank to use the standard test, which is 0.5 points higher than the sale yield.')
       + field('deal-down-rent', 'Worse case rent cut, %', file.assumptions.downsideRentCutPct, 'Leave blank to use the standard test, which cuts rent by 10%.')
       + field('deal-break', 'Lease break, months', file.incomeHold.leaseBreakMonths, 'Months until a break. Hurdle 14 needs 7 years with no break. This does not by itself tick that hurdle.')
       + field('deal-landlord-notice', 'Landlord break notice, months', file.incomeHold.landlordBreakNoticeMonths, 'Notice the landlord must give. Recorded on the deal file.')
       + field('deal-operator-notice', 'Operator break notice, months', file.incomeHold.operatorBreakNoticeMonths, 'Notice the operator must give. Recorded on the deal file.')
-      + '</div><div><h3>Sell vacant</h3>'
+      + (file.portfolio.route === 'vacant' ? '</div><div><h3>Sell vacant</h3>'
       + field('deal-vp', 'Vacant possession value, £', file.vacantPossession.value, 'Used only when the exit is Sell vacant. The sale yield is set so the model matches this price.')
       + field('deal-sale-month', 'Sale month', file.vacantPossession.saleMonth, 'The month you sell, counting from completion.')
       + field('deal-rent-months', 'Months of rent before sale', file.vacantPossession.rentMonthsBeforeSale, 'How many months of rent you collect before the vacant sale.')
-      + field('deal-vp-void', 'Void months before sale', file.vacantPossession.voidMonths, 'Empty months on the vacant sale route.')
+      + field('deal-vp-void', 'Void months before sale', file.vacantPossession.voidMonths, 'Empty months on the vacant sale route.') : '')
       + '</div><div><h3>The test settings</h3>'
       + field('gate-gilt', 'Government bond yield, %', engaged ? file.assumptions.giltPct : anchors.gilt * 100, 'The starting point for the return hurdles. A gilt is a UK government bond.', true)
       + field('gate-debt', 'Test interest rate, %', engaged ? file.assumptions.testDebtRatePct : anchors.debtCost * 100, 'The hurdles use this rate. It is separate from the interest on this loan.', true)
@@ -442,7 +529,19 @@
     const tone = verdictWord === 'PASS' ? 'pass' : (verdictWord === 'FAIL' ? 'fail' : 'wait');
     const priceShown = engaged ? file.portfolio.price : state.price;
     const loanShown = engaged ? file.debt.ltvPct : state.ltv;
-    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><p class="deal-next">' + esc(nextStep(result)) + '</p><div class="deal-strip"><span>Price £' + esc(priceShown || 0) + '</span><span>Rent £' + esc(rent || 0) + '</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
+    const gbp = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
+    const pc = (v) => v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%';
+    const fig = (label, value, sub) => '<div class="bd-tile"><span>' + esc(label) + '</span><b>' + esc(value) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
+    const lf = lastFigures || {};
+    const cleared = result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null;
+    const saved = engaged && catalogue && catalogue.scenarios ? ((catalogue.scenarios.find((x) => x.id === deal.activeScenario) || {}).result || null) : null;
+    const figs = result && !result.error ? '<div class="bd-kpis deal-figs">' + fig('Hurdles cleared', cleared == null ? '—' : cleared + ' of 14')
+      + fig('Entry / exit yield', (entryYield == null ? '—' : entryYield.toFixed(1) + '%') + ' / ' + (typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield).toFixed(1) + '%' : '—'), pricedFromYield ? 'price set by the entry yield' : 'entry is at the price typed') + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
+      + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
+      + (saved && saved.maxPriceNumbersPass ? fig('Max price that passes', gbp(saved.maxPriceNumbersPass), 'numbers only, run ' + saved.run) : '') + '</div>' : '';
+    const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
+    const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
+    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
     if (!result || result.error) {
       return '<div class="bd"><p class="bd-kicker">Deal</p><h1>Test a deal</h1>' + tools + flow + step1
         + '<section class="deal-step bd-chart"><p class="bd-kicker">Step 2</p><h2>Hurdles</h2><p>The 14 hurdles appear here once the purchase price, the year one rent and the running costs are filled. Until then this is not a pass.</p></section>'
@@ -497,11 +596,42 @@
     if (typeof uwUpdate === 'function') uwUpdate();
     else schedulePaint();
   }
+  // Run the open deal (or one of its scenarios) with some inputs changed, without touching what is on screen.
+  // Used by Ask Deals for "what if" questions. Everything it changes is put back before it returns.
+  function evaluate(scenarioId, overrides) {
+    if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
+    const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
+      operatorIncome: operatorIncome, cheque: cheque, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
+    try {
+      const base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
+      const o = overrides || {};
+      if (o.price != null) { base.portfolio.price = Number(o.price); base.portfolio.priceBasis = 'price'; }
+      if (o.entryYieldPct != null) { base.portfolio.priceBasis = 'yield'; base.portfolio.entryYieldPct = Number(o.entryYieldPct); }
+      if (o.annualRent != null) base.portfolio.annualRent = Number(o.annualRent);
+      if (o.runningCostsPct != null) base.costs.runningCostsPct = Number(o.runningCostsPct);
+      if (o.exitYieldPct != null) { base.assumptions.exitYieldPct = Number(o.exitYieldPct); base.assumptions.exitYieldBasis = 'typed'; }
+      if (o.ltvPct != null) base.debt.ltvPct = Number(o.ltvPct);
+      base.evidence = Object.assign({}, keep.evidence);
+      deal = base;
+      const result = current();
+      const figures = lastFigures ? Object.assign({}, lastFigures) : null;
+      const out = typeof UW.compute === 'function' ? UW.compute(UW.state) : null;
+      return {result: result, figures: figures, pricedFromYield: pricedFromYield, price: base.portfolio.price, annualRent: base.portfolio.annualRent, entryYield: entryYield, exitYield: Number(UW.state.exitYield),
+        noi: out && out.noi, runningCosts: out && out.annualOpex, allIn: out && out.allIn, interest: out && out.annualInterest, debt: out && out.debt,
+        duty: out && out.sdlt, rent: out && out.annualRent, equity: out && out.levered ? out.levered.peakEquity : null, homes: base.portfolio.homes,
+        loanPct: base.debt.ltvPct, ratePct: base.debt.debtRatePct, runningPct: base.costs.runningCostsPct};
+    } catch (error) {
+      return {error: String(error && error.message || error)};
+    } finally {
+      deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
+      cheque = keep.cheque; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
+    }
+  }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
   function loadExample(id) {
     const chosen = EXAMPLES.find((item) => item.id === id);
     if (!chosen) return false;
-    fetch(chosen.file + '?v=20261118-tain', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
+    fetch(chosen.file + '?v=20261219', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
     return true;
   }
   function ingest(text) {
@@ -597,7 +727,7 @@
         if (engaged && deal) {
           if (key === 'gilt') deal.assumptions.giltPct = value;
           if (key === 'debtCost') deal.assumptions.testDebtRatePct = value;
-          if (key === 'exitYield') deal.assumptions.exitYieldPct = value;
+          if (key === 'exitYield') { deal.assumptions.exitYieldPct = value; deal.assumptions.exitYieldBasis = 'typed'; }
           remember();
         }
         saveLocal();
@@ -640,9 +770,10 @@
       apply(deal);
       remember();
     };
+    setDeal('deal-entry-yield', (value) => { write((file) => { file.portfolio.entryYieldPct = value; file.portfolio.priceBasis = 'yield'; }); });
     setDeal('deal-homes', (value) => { write((file) => { file.portfolio.homes = value; }); });
     setDeal('deal-price', (value) => {
-      if (engaged) write((file) => { file.portfolio.price = value; });
+      if (engaged) write((file) => { file.portfolio.price = value; file.portfolio.priceBasis = 'price'; });
       else UW.state.price = Number(value) || 0;
     });
     setDeal('deal-rent', (value) => {
@@ -696,6 +827,8 @@
     };
     bindSelect('deal-rent-basis', (file) => { file.portfolio.rentBasis = node.querySelector('#deal-rent-basis').value === 'Net of management' ? 'net' : 'gross'; });
     bindSelect('deal-lease', (file) => { file.portfolio.leaseRoute = node.querySelector('#deal-lease').value; });
+    bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry yield' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
+    bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'Same as the entry yield' ? 'entry' : 'typed'; if (file.assumptions.exitYieldBasis === 'typed' && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = 6; });
     bindSelect('deal-route', (file) => { file.portfolio.route = node.querySelector('#deal-route').value === 'Sell vacant' ? 'vacant' : 'income'; });
     const example = node.querySelector('#deal-example');
     if (example) example.onchange = () => {
@@ -720,6 +853,16 @@
       reader.onload = () => ingest(String(reader.result || ''));
       reader.readAsText(picked);
     };
+    const noteBtn = node.querySelector('#deal-note');
+    if (noteBtn) noteBtn.onclick = () => { if (window.DealNote) window.DealNote.open(); };
+    const xlsxBtn = node.querySelector('#deal-xlsx');
+    if (xlsxBtn) xlsxBtn.onclick = () => {
+      if (!window.DealNote) return;
+      const msg = node.querySelector('#deal-export-msg');
+      xlsxBtn.disabled = true;
+      if (msg) msg.textContent = 'Building the workbook…';
+      Promise.resolve(window.DealNote.exportModel()).then((out) => { if (msg) msg.textContent = out ? 'Downloaded ' + out.name : ''; }).catch((error) => { if (msg) msg.textContent = 'Export failed: ' + (error && error.message || error); }).then(() => { xlsxBtn.disabled = false; });
+    };
     const saveBtn = node.querySelector('#deal-save');
     if (saveBtn) saveBtn.onclick = () => downloadDeal();
     const clearBtn = node.querySelector('#deal-clear');
@@ -736,6 +879,7 @@
     }
   }
   function boot() {
+    fetch('data/rents/landlord-rent-card.json?v=20261213', {cache: 'no-store'}).then((response) => response.ok ? response.json() : null).then((card) => { rentCard = card; schedulePaint(); }).catch(() => { rentCard = null; });
     fetch('data/market-entry/gates.json?v=20261117-gates', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
       config = data;
       originalAnchors = JSON.parse(JSON.stringify(config.anchors));
@@ -762,5 +906,7 @@
     };
   }
   boot();
-  window.lcGates = {paint, current, loadExample, examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
+  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
+    evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
+    loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: deal.portfolio.price, rent: deal.portfolio.annualRent} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();
