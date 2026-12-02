@@ -143,6 +143,7 @@
     + '.deal-needs{margin:10px 0;padding:10px 14px;background:#fffaf0;border:1px solid #f0d9a8;border-radius:10px;font-size:13.5px}.deal-needs ul{margin:6px 0;padding-left:18px}.deal-needs li{margin:3px 0}'
     + '.deal-scenarios{flex-wrap:wrap}.deal-scn-k{display:block;width:100%;font-size:12px;color:#5b6472;margin-bottom:2px}.deal-scn-why{margin:6px 0 0;font-size:13.5px;color:#33414e}'
     + '.deal-rents{margin:10px 0;border:1px solid #e3e7ee;border-radius:10px;padding:10px 14px}.deal-rents>summary{cursor:pointer}.deal-rents table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}.deal-rents th,.deal-rents td{padding:7px 8px;border-bottom:1px solid #eef2f5;text-align:right;vertical-align:top}.deal-rents .l{text-align:left}.deal-rents th{font-size:11.5px;color:#5b6472;font-weight:600}'
+    + '.deal-export{flex-wrap:wrap;align-items:center}.deal-export .deal-export-btn{background:#12355b!important;color:#fff!important;border-color:#12355b!important;font-weight:600}.deal-export .deal-export-btn:disabled{opacity:.6}'
     + '.deal-figs{margin:12px 0 4px}#gates_root #deal-verdict .deal-figs{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))!important;gap:10px!important}#gates_root #deal-verdict .deal-figs .bd-tile{grid-column:auto!important;border:1px solid #e3e7ee;padding:10px 12px}.deal-figs .bd-tile b{font-size:20px}';
   document.head.appendChild(css);
 

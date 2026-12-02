@@ -1,6 +1,7 @@
 {
  "schema": "ed-deal-1",
  "id": "nim-example",
+ "noteScenarios": ["ask-today", "890-today", "six-today"],
  "title": "NIM example: Manchester portfolio, 6 homes",
  "caution": "Example deal from a desktop review. Addresses and names removed. Not a valuation, tax or legal advice.",
  "source": "Deal pack and decision board, December 2026",

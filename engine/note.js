@@ -196,5 +196,5 @@
       + '<script>document.getElementById("dl").onclick=function(){var b=new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="decision-note.html";a.click();};<\/script></body></html>';
   }
 
-  root.EngineNote = Object.freeze({html: html});
+  root.EngineNote = Object.freeze({html: html, css: CSS});
 })(typeof globalThis !== 'undefined' ? globalThis : this);

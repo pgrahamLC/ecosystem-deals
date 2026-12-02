@@ -74,7 +74,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <div class="col"><h4>Collection</h4><ul><li>Auctions job, every 6 h</li><li>Insolvency job, weekly</li><li>Pipeline job, weekly</li><li>Manual: BiP, allowance rates, comps, EPC, ownership, watchlist</li></ul></div>
   <div class="col"><h4>Stores</h4><ul><li>JSON files in the repository</li><li>Supabase: owners, titles, charges, councils, sub-areas, deal stages</li><li>Your browser: notes and assumption overrides</li></ul></div>
   <div class="col"><h4>Model</h4><ul><li>Match: contract ↔ property</li><li>Costs and country tax</li><li>Cash flow</li><li>14 hurdles</li><li>Max bid and verdict</li></ul></div>
-  <div class="col"><h4>Decisions</h4><ul><li>Buy list and Property page</li><li>Leads with contracts and max offer</li><li>Contracts forecast</li><li>Deal model for off-market deals</li><li>IC decision note (PDF)</li><li>Ask Deals</li><li>CSV exports</li></ul></div>
+  <div class="col"><h4>Decisions</h4><ul><li>Buy list and Property page</li><li>Leads with contracts and max offer</li><li>Contracts forecast</li><li>Deal model for off-market deals, with a results dashboard and an Excel model export</li><li>IC decision note (PDF)</li><li>Ask Deals</li><li>CSV exports</li></ul></div>
 </div>
 
 <h2 id="agentic">How it runs, and what is agentic</h2>
@@ -104,6 +104,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <tr><td>Purchase tax</td><td><code>assets/purchase-tax.js</code></td><td>SDLT, LBTT plus ADS, LTT; country from the postcode.</td></tr>
   <tr><td>Matching</td><td><code>plan2/match-model.js</code></td><td>Reads contracts and partner records, works out what each contract asks for and which properties fit.</td></tr>
   <tr><td>Main site</td><td><code>index.html</code>, <code>assets/*.js</code></td><td>Market, Leads, Deal model, Comps and analyst tools.</td></tr>
+  <tr><td>Deal exports</td><td><code>assets/deal-export.js</code></td><td>The Deal model's two exports: the results dashboard (same layout as the Acquisitions decision note) and the Excel model with results, hurdles and rents sheets.</td></tr>
   <tr><td>Lead fit</td><td><code>assets/lead-fit.js</code></td><td>Runs the engine on a lead when it is opened: contracts it fits and the max offer.</td></tr>
   <tr><td>Ask Deals</td><td><code>assets/ask.js</code>, <code>assets/ask-engine.js</code>, <code>assets/ask-model.js</code></td><td>The question box. Two modes. <b>Rules</b> (always available): fixed question types answered from the engine and the site's files. <b>AI agent</b> (once the server function is deployed): Claude chooses which of the site's tools to call, the browser runs them against the engine, and Claude answers from the results. Tool code and the loop are in <code>assets/ask-agent.js</code>; the key, instructions and tool definitions are in <code>supabase/functions/ask-deals/</code>.</td></tr>
   <tr><td>S106 rules</td><td><code>assets/current-lots.js</code></td><td>Decides what is S106 (listing text, registered-provider owners) and adds the "S106 · not for us" label. S106 homes are never underwritten.</td></tr>
@@ -171,7 +172,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 <table class="rhythm">
   <tr><th>When</th><th>What</th></tr>
   <tr><td>Daily</td><td>Check the Buy list for new passes. On Leads, check the "New at Companies House" panel (refreshed each Monday) and the green "bid or join now" contract chips on band A and B leads.</td></tr>
-  <tr><td>Per deal</td><td>When an off-market deal arrives: build the deal file, run the scenarios in the Deal model, save the results, and take the one-page summary to IC.</td></tr>
+  <tr><td>Per deal</td><td>When an off-market deal arrives: build the deal file, run the scenarios in the Deal model, save the results, then use <b>Export results (dashboard)</b> for the one-page IC note and <b>Export model (Excel)</b> for the working model.</td></tr>
   <tr><td>Weekly</td><td>Confirm the three jobs are green (GitHub → Actions). Review contracts closing in the next 45 days. Prepare decision notes for IC.</td></tr>
   <tr><td>Monthly</td><td>Pull BiP Tracker for new tenders and add relevant ones to the Partners site. Compare the site's max bids with prices actually achieved at auction.</td></tr>
   <tr><td>Quarterly</td><td>Refresh sold prices and floor areas. Re-run the watchlist backtest. Review the house assumptions against real IC models and operating costs.</td></tr>
