@@ -108,3 +108,9 @@ body .tl-when small{display:block;font-size:11px!important;color:#2f6f9f}
 body .tl-detail h3{margin:14px 0 4px!important;font-size:14px!important}
 body .tl-detail .bd-take li{margin:4px 0}
 body .bd-drill{background:#fff;border:1px solid #d5dee6;border-radius:14px;padding:16px 18px;margin-top:12px}
+/* Checkboxes and radios in a control row keep their own size: the min-height and padding above are for text inputs
+   and selects, and stretched every tick box into a tall bar (the Map layer switches). */
+body .ctl input[type=checkbox],body .ctl input[type=radio],body .me-panel input[type=checkbox],body .me-panel input[type=radio]{min-height:18px!important;height:18px!important;width:18px!important;padding:0!important;margin:0 6px 0 0}
+/* Map layer switches: one tidy row of chips. */
+#map_view .ctl{row-gap:6px}
+#map_view .ctl>label{display:inline-flex;align-items:center;gap:2px;padding:3px 10px 3px 6px;border:1px solid var(--line,#e3e7ec);border-radius:999px;background:#fff;font-size:12px;white-space:nowrap}

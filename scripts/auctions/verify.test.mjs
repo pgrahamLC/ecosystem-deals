@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractFacts, applyFacts, verifyLots } from './verify.mjs';
+import { extractFacts, applyFacts, verifyLots, applyOverrides } from './verify.mjs';
 
 const priory = `<html><body><h1>131 Priory Road, Liverpool, Merseyside, L4 2SG</h1><p>Lot 65 Guide Price: &pound;130,000+* Auction Date : Thursday 10th December 2026</p>
 <p>A substantial double fronted 5 bedroom end terrace property benefitting from double glazing. Five bedrooms, W.C. EPC Rating D Council Tax Band B Tenure Freehold. Deposit £1,500</p></body></html>`;
@@ -80,4 +80,12 @@ test('another lot listed on the same page loses to the guide nearest this lot; a
   assert.equal(extractFacts(after, '1 High Street').guide, 150000);
   const close = '<p>1 High Street</p><p>Guide price £150,000 or lot 2 guide price £45,000</p>';
   assert.equal(extractFacts(close, '1 High Street').ambiguous, true);
+});
+
+test('a hand-checked correction wins over the catalogue on every run', () => {
+  const lots = [{address: '131 Priory Road, Liverpool', postcode: 'L4 2SG', guide_price: 18000, property_type: 'Unclassified'}, {address: '131 Priory Road, Bootle', postcode: 'L20 1AA', guide_price: 99000}];
+  const file = {overrides: [{address_starts: '131 Priory Road', postcode: 'L4 2SG', set: {guide_price: 130000, bedrooms: 5}, checked: '2026-12-02'}]};
+  assert.equal(applyOverrides(lots, file, '2026-12-03'), 1);
+  assert.deepEqual([lots[0].guide_price, lots[0].bedrooms, lots[0].page_checked.by_hand, lots[0].page_checked.verified], [130000, 5, true, true]);
+  assert.equal(lots[1].guide_price, 99000, 'a different postcode is left alone');
 });

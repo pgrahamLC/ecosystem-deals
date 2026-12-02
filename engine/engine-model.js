@@ -220,7 +220,8 @@
   // ---------- 3. Sites ----------
   // Same rule as the collector: one figure (optionally "+") is a guide; a range is not collapsed to one number.
   function guideFrom(lot) {
-    if (num(lot.guide_price) > 0) return {price: +lot.guide_price, basis: 'guide'};
+    // Under £5,000 is not a guide for a home (a fee, a weekly rent or a parsing slip, e.g. a "£225" guide); treat it as none.
+    if (num(lot.guide_price) >= 5000) return {price: +lot.guide_price, basis: 'guide'};
     const t = String(lot.guide_price_text || '').replace(/^.*?(?=£)/, '').trim();
     const m = t.match(/^£\s*([0-9][0-9,]*)(?:\.\d{1,2})?\s*(?:\+|plus)?$/i);
     if (m) {

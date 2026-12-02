@@ -88,29 +88,13 @@
     }
     if (name === 'distress') {
       // The counts row below is the view's own (every site, not just the rows drawn), so the header is the title and one line.
-      return top(title) + '<p class="bd-src">A is a live insolvency. B is a lender or receiver sale. C is a watchlist, not a forced sale. S106 homes are labelled and never underwritten. Click a count to show or hide that band on the map.</p>';
+      // The "Signs of distress" legend under the filters explains A, B, C and S106, so the header is the title only.
+      return top(title);
     }
     if (name === 'deal') {
-      let saved = [];
-      try { saved = JSON.parse(localStorage.getItem('ed_uw_deals') || '[]'); } catch (error) { saved = []; }
-      if (!Array.isArray(saved)) saved = [];
-      const examples = window.lcGates && window.lcGates.examples ? window.lcGates.examples() : [];
-      const loaded = window.lcGates && window.lcGates.exampleId ? window.lcGates.exampleId() : '';
-      // The example and the saved models open from here, so neither is hidden in a list or a fold further down.
-      const pick = (attr, id, label, note, on) => '<button type="button" class="bd-row' + (on ? ' on' : '') + '" ' + attr + '="' + esc(id) + '"><span style="max-width:none;white-space:normal">' + esc(label) + '</span><i style="background:none"></i><em>' + esc(note) + '</em></button>';
-      const shown = saved.filter((row) => row && row.state).slice(0, 8);
-      const list = examples.map((item) => pick('data-deal-example', item.id, item.title, item.id === loaded ? 'Example, loaded' : 'Example, open', item.id === loaded)).join('')
-        + shown.map((row) => pick('data-deal-saved', row.id, (row.state.name || row.state.pc || 'Unnamed deal'), 'Saved ' + (row.date || 'date not recorded') + ', open', false)).join('')
-        + (saved.length > shown.length ? '<p class="bd-src">' + (saved.length - shown.length) + ' more saved in the full underwriting model below.</p>' : '')
-        + (!examples.length && !saved.length ? '<p>Not yet recorded</p>' : '');
-      return '<div class="bd-top"><div><p class="bd-kicker">' + esc(title[0]) + '</p><h1>' + esc(title[1]) + '</h1></div></div>'
-        + '<div class="bd-kpis">' + [['Examples', String(examples.length)], ['Saved models', String(saved.length)]].map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
-        + '<div class="bd-charts"><article class="bd-chart"><h2>Examples and saved models</h2>' + list + '</article><article class="bd-chart"><h2>Takeaways</h2><ul class="bd-take">' + [
-          saved.length ? saved.length + ' underwriting model' + (saved.length === 1 ? ' is' : 's are') + ' saved in this browser.' : 'No underwriting model is saved yet.',
-          examples.length ? 'An example is a published illustration, not advice.' : 'No example is published.',
-          'Enter rent and costs yourself. A public contract is not a rent offer.',
-          'Download the workbook if you need the figures outside this browser.'
-        ].map((line) => '<li>' + esc(line) + '</li>').join('') + '</ul></article></div>';
+      // The Model page has its own title, example picker and saved deals (assets/gates.js). A second "The decision"
+      // header listing the same examples was a duplicate, so this page gets no board header, only the fold below.
+      return '<span hidden></span>';
     }
     if (name === 'rentgap') {
       const cards = [...root.querySelectorAll('.ios-gap')];
@@ -187,7 +171,9 @@
       items.forEach((item) => { item.style.display = !on || item.textContent.toLowerCase().includes(label.toLowerCase()) ? '' : 'none'; });
     });
   }
-  const FOLD = new Set(['auctions', 'assets', 'deal', 'rentgap']);
+  // The Model page folds its own full model ("Show the full underwriting model"), so it gets no second fold here.
+  const FOLD = new Set(['auctions', 'assets', 'rentgap']);
+  const FOLD_LABEL = {};
   function apply(root, html, fold) {
     if (!root || !html) return;
     let headEl = root.querySelector(':scope > .sheet-head');
@@ -206,7 +192,7 @@
     const detail = document.createElement('details');
     detail.className = 'bd-fold sheet-detail';
     const summary = document.createElement('summary');
-    summary.textContent = 'Show detail';
+    summary.textContent = FOLD_LABEL[mode] || 'Show detail';
     detail.appendChild(summary);
     const kids = [...root.children].filter((node) => node !== headEl && !node.classList.contains('sheet-keep'));
     root.appendChild(detail);

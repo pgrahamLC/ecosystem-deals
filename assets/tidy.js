@@ -10,6 +10,9 @@
   function fold(el, label, open) {
     if (!el || !el.parentNode || el.closest('details.tidy-fold') || el.dataset.tidy) return;
     el.dataset.tidy = '1';
+    // A second long note in the same panel joins the fold already there, so a panel never shows two folds of one name.
+    const twin = [...el.parentNode.children].find(function (n) { return n.tagName === 'DETAILS' && n.classList.contains('tidy-fold') && n.firstElementChild && n.firstElementChild.textContent === label; });
+    if (twin) { twin.appendChild(el); return; }
     const d = document.createElement('details');
     d.className = 'tidy-fold';
     if (open) d.open = true;
@@ -101,6 +104,11 @@
       const t = (el.textContent || '').trim();
       if (t.length < 300) return;
       fold(el, 'Method and caveats');
+    });
+    // One "Method and caveats" per panel: later ones join the first.
+    document.querySelectorAll('#map_side, [id$="_view"] .card').forEach(function (panel) {
+      const folds = [...panel.querySelectorAll('details.tidy-fold')].filter(function (d) { return d.firstElementChild && d.firstElementChild.textContent === 'Method and caveats'; });
+      folds.slice(1).forEach(function (d) { [...d.children].slice(1).forEach(function (n) { folds[0].appendChild(n); }); d.remove(); });
     });
   }
 

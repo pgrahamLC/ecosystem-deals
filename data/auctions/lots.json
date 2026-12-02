@@ -50603,10 +50603,10 @@
       "city": "Liverpool",
       "residential_subtype": "Unclassified",
       "lot_type": "131 Priory Road, Liverpool, Merseyside, L4 2SG",
-      "property_type": "Unclassified",
+      "property_type": "5 bedroom end terrace",
       "title": "131 Priory Road, Liverpool, Merseyside, L4 2SG",
       "status": "upcoming",
-      "auction_date": null,
+      "auction_date": "2026-12-10",
       "source": "Countrywide Property Auctions",
       "source_url": "https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378750",
       "sources": [
@@ -50621,8 +50621,8 @@
       "verification_note": null,
       "outcome_unverified": false,
       "s106": false,
-      "guide_price": 18000,
-      "guide_price_text": "£18,000+",
+      "guide_price": 130000,
+      "guide_price_text": "£130,000+",
       "opening_bid": null,
       "current_bid": null,
       "sold_price": null,
@@ -50648,8 +50648,22 @@
       "id": "lot-7d2d8621e0675bd0",
       "page_checked": {
         "at": "2026-12-02",
-        "unverified": "Lot page not re-read: permission_required. Check the guide, size and date on the auctioneer's page before relying on them."
-      }
+        "verified": true,
+        "by_hand": true,
+        "source": "Countrywide Property Auctions lot page, lot 65, read 2 December 2026",
+        "changed": [
+          "guide_price 18000 to 130000",
+          "guide_price_text £18,000+ to £130,000+",
+          "property_type Unclassified to 5 bedroom end terrace",
+          "bedrooms none to 5",
+          "tenure none to freehold",
+          "auction_date none to 2026-12-10",
+          "lot_number none to 65"
+        ]
+      },
+      "bedrooms": 5,
+      "tenure": "freehold",
+      "lot_number": "65"
     },
     {
       "address": "131 Priory Road, Liverpool, Merseyside, L4 2SG",
@@ -50926,7 +50940,13 @@
       "tenure": "freehold",
       "lot_number": "65",
       "stale_reason": "missing_from_successful_crawl",
-      "stale_checked_at": "2026-12-02T15:03:25.627Z"
+      "stale_checked_at": "2026-12-02T15:03:25.627Z",
+      "page_checked": {
+        "at": "2026-12-02",
+        "verified": true,
+        "by_hand": true,
+        "source": "Countrywide Property Auctions lot page, lot 65, read 2 December 2026"
+      }
     },
     {
       "address": "132 Lea Hall Road, Birmingham, West Midlands, B33 8JT",

@@ -10,7 +10,7 @@ import { collect as renderCatalogue, closeBrowser } from './auctions/render.mjs'
 import { collect as allsopCatalogue } from './auctions/allsop.mjs';
 import { collect as savillsCatalogue } from './auctions/savills.mjs';
 import { collect as catalogue } from './auctions/catalogues.mjs';
-import { verifyLots, markUnverified, policyLookup, READABLE_POLICIES } from './auctions/verify.mjs';
+import { verifyLots, markUnverified, policyLookup, READABLE_POLICIES, applyOverrides } from './auctions/verify.mjs';
 
 export async function run({ root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), fetchImpl = globalThis.fetch, now = new Date().toISOString(), verify = true } = {}) {
   const config = JSON.parse(await fs.readFile(path.join(root, 'scripts/auctions/sources.json'), 'utf8'));
@@ -82,6 +82,10 @@ export async function run({ root = path.resolve(path.dirname(fileURLToPath(impor
       onPolicy: event => robots.push(event) });
     verification = await verifyLots(lots, { get: pageClient, today, skip: lot => !READABLE_POLICIES.has(policyOf(lot)), log: console.log });
   }
+  // Facts read by hand from a lot's page win over anything collected above.
+  let overrides = { overrides: [] };
+  try { overrides = JSON.parse(await fs.readFile(path.join(root, 'data/auctions/overrides.json'), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  verification.by_hand = applyOverrides(lots, overrides, today);
   verification.unverified = markUnverified(lots, policyOf, today);
   verification.at = now;
   console.log('Lot pages: ' + JSON.stringify({ checked: verification.checked, corrected: verification.corrected, unreadable: verification.unreadable, unverified: verification.unverified }));

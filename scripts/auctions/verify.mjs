@@ -27,7 +27,7 @@ function guideValue(raw) {
   let v = raw.replace(/[£\s,]/g, '');
   const mult = /k$/i.test(v) ? 1000 : /m$/i.test(v) ? 1e6 : 1;
   v = Number(v.replace(/[kKmM]$/, '')) * mult;
-  return v >= 1000 && v < 50e6 ? Math.round(v) : null;
+  return v >= 5000 && v < 50e6 ? Math.round(v) : null;
 }
 // Where this lot's address first appears on the page. Lot pages often show other lots too ("similar properties",
 // the next lot), each with its own guide and bedrooms, so facts are read around this lot's address.
@@ -191,4 +191,25 @@ if (process.argv[1] && process.argv[1].endsWith('verify.mjs')) {
   await fs.writeFile(file, JSON.stringify(data, null, 2) + '\n');
   await fs.writeFile('data/auctions/verification.json', JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({checked: report.checked, corrected: report.corrected, unreadable: report.unreadable, unverified: report.unverified}));
+}
+
+// Hand-checked facts (data/auctions/overrides.json) win over the catalogue. Returns how many lots were set.
+export function applyOverrides(lots, file, today) {
+  const list = (file && file.overrides) || [];
+  let n = 0;
+  for (const o of list) {
+    const pc = String(o.postcode || '').toUpperCase().replace(/\s+/g, '');
+    const start = String(o.address_starts || '').toLowerCase();
+    if (!start) continue;
+    for (const lot of lots) {
+      const addr = String(lot.address || lot.title || '').toLowerCase();
+      const lpc = String(lot.postcode || '').toUpperCase().replace(/\s+/g, '');
+      if (!addr.startsWith(start) || (pc && lpc && lpc !== pc)) continue;
+      const changed = [];
+      for (const [k, v] of Object.entries(o.set || {})) { if (lot[k] !== v) { changed.push(k + ' ' + (lot[k] == null ? 'none' : lot[k]) + ' to ' + v); lot[k] = v; } }
+      lot.page_checked = {at: o.checked || today, verified: true, by_hand: true, source: o.source || undefined, changed: changed.length ? changed : undefined};
+      n++;
+    }
+  }
+  return n;
 }
