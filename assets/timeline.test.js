@@ -62,4 +62,11 @@ assert.equal(rDetail.includes('Tenders due 5 Jan 2027 12:00'), true);
 for (const html of [gDetail, rDetail]) { assert.equal(html.includes('£'), false); assert.equal(html.includes('@'), false); }
 const plain = all.rows.find((row) => row.fw && !row.fw.notice_terms);
 if (plain) assert.equal(T.detail(plain.id, today).includes('What the notice says'), false);
+const leased = all.rows.find((row) => row.fw && row.fw.lease_detail);
+if (leased) {
+  const lDetail = T.detail(leased.id, today);
+  assert.equal(lDetail.includes('Lease and rent in the notice'), true);
+  assert.equal(lDetail.includes('£'), false);
+  assert.equal(lDetail.includes('Not stated</li>') && !/Lease type:<\/b> Not stated/.test(lDetail), false);
+}
 console.log('timeline tests passed', all.openNow, all.opening, all.rows.length);

@@ -276,7 +276,15 @@
       + sub('Lots', nt.lots) + sub('The provider must', nt.provider_must) + sub('Key dates', nt.key_dates)
       + opt('From', [nt.from, nt.checked ? 'checked ' + nt.checked : ''].filter(Boolean).join(', '))
       + '</ul>' : '';
-    return '<div class="tl-detail">' + wants + getIn + notice
+    // Lease and rent terms as the BiP notice states them (2 Dec 2026 sweep); fields it does not state are left out.
+    const ld = fw.lease_detail || null;
+    const said = (v) => clean(v) && !/^not stated/i.test(clean(v)) ? clean(v) : '';
+    const lease = ld ? '<h3>Lease and rent in the notice</h3><ul class="bd-take">'
+      + line('Lease type', clean(ld.lease_type) || 'Not stated') + opt('Who holds the lease', said(ld.lease_holder)) + opt('Term', said(ld.term))
+      + opt('Breaks and extensions', said(ld.breaks_extensions)) + opt('Rent basis', said(ld.rent_basis)) + opt('Units', said(ld.units))
+      + opt('Repairs', said(ld.repairs)) + opt('Voids', said(ld.voids)) + opt('Furnishing and bills', said(ld.furnishing_bills))
+      + opt('Where the full terms are', ld.where_terms_live) + '</ul>' : '';
+    return '<div class="tl-detail">' + wants + getIn + notice + lease
       + (row.note && !row.fw ? '<p>' + esc(row.note) + '</p>' : '')
       + (src ? '<p><a href="' + esc(src.url) + '" target="_blank" rel="noopener">Read the source notice ↗</a></p>' : '') + '</div>';
   }
