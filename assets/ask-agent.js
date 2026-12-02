@@ -219,7 +219,7 @@
           hurdles_failed: x.result.gates.filter(function (g) { return g.status === 'fail'; }).map(function (g) { return g.n; }),
           hurdles_needing_evidence: x.result.gates.filter(function (g) { return g.status === 'amber'; }).map(function (g) { return g.n; }),
           yield_on_cost_pct: pct(f.yoc), unlevered_irr_pct: pct(f.unlevered), levered_irr_pct: pct(f.levered), equity_multiple: f.multiple == null ? null : Math.round(f.multiple * 100) / 100,
-          interest_cover: f.dscr == null ? null : Math.round(f.dscr * 100) / 100, noi_per_year: round(x.noi), running_costs_per_year: round(x.runningCosts), all_in_cost: round(x.allIn)};
+          interest_cover: f.dscr == null ? null : Math.round(f.dscr * 100) / 100, entry_yield_pct: x.entryYield == null ? null : Math.round(x.entryYield * 100) / 100, exit_yield_pct: x.exitYield == null ? null : Math.round(x.exitYield * 100) / 100, noi_per_year: round(x.noi), running_costs_per_year: round(x.runningCosts), all_in_cost: round(x.allIn)};
       };
       const out = {scenario: scn || 'the scenario on screen', changed: over, result: shape(run(over)), nothing_on_screen_was_changed: true};
       if (input.find_max_price) {

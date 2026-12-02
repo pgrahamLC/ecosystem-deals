@@ -130,6 +130,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <tr><td>Floor areas</td><td>comps files</td><td><span class="tag man">Manual</span> <code>scripts/match_epc_sales.py</code>, needs an EPC register token.</td><td>Quarterly</td></tr>
   <tr><td>Ownership and owners</td><td>Supabase <code>owners</code>, <code>titles</code>, <code>property_charges</code>; <code>buildings_*.json</code></td><td><span class="tag man">Manual</span> From Land Registry company titles (CCOD) and Companies House. The build scripts are not in this repository.</td><td>Twice a year</td></tr>
   <tr><td>Watchlist</td><td><code>pre_distress.json</code></td><td><span class="tag man">Manual</span> Companies House signals scored by the backtest. Build script not in this repository.</td><td>Quarterly</td></tr>
+  <tr><td>Landlord rent card</td><td><code>data/rents/landlord-rent-card.json</code></td><td><span class="tag man">Manual</span> MCC scheme rent brackets by bedrooms, with the in and out of borough postcode rule. From the operator's rent matrix (30 Nov 2026). Used by the Deal model's rents table.</td><td>When the operator reissues it</td></tr>
   <tr><td>Lease terms by partner</td><td><code>provider_offers.json</code></td><td><span class="tag man">Manual</span> From partner research. Feeds the Demand page and the contract matching.</td><td>Quarterly</td></tr>
   <tr><td>Off-market deals</td><td><code>private/*.json</code></td><td><span class="tag man">Manual</span> Built from the deal emails and IC papers, then run through the Deal model. Results are saved in the file with the date run.</td><td>Per deal</td></tr>
   <tr><td>Deal stages</td><td>Supabase <code>owners.stage</code></td><td>Written from the Leads pipeline by users.</td><td>Live</td></tr>
@@ -206,7 +207,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 <ul>
   <li><b>Rent is an assumption.</b> Contracts rarely publish what owners are paid, so 80% of the allowance stands in. A signed lease or heads of terms replaces it (hurdle 14 stays open until then).</li>
   <li><b>Costs are a house view.</b> Refurbishment, repairs, insurance and the rest are defaults, not quotes. Calibrate them against real IC models.</li>
-  <li><b>Exit yield is one number.</b> 6% everywhere; area-specific yields would sharpen the max bid.</li>
+  <li><b>Two exit rules are in use.</b> The Deal model sells occupied at the entry yield (no gain from yield movement). The Acquisitions Buy list still sells at a fixed 6%, which credits a gain when a property is bought at a higher yield. Switching the Buy list to the entry-yield rule is built as an option (<code>exitBasis: 'entry'</code>) but not turned on: on today's data nothing would pass, because fees and works on small lots are not recovered at exit. This needs a decision.</li>
   <li><b>Owner-held leads have no price.</b> Their value is a district median, so treat the max offer as a ceiling for an approach, not a valuation.</li>
   <li><b>Distress covers companies only.</b> Individual landlords, who own most rented homes, are not visible.</li>
   <li><b>The Gazette cannot be read automatically.</b> Its site blocks automated access, and lender-appointed receivers are not gazetted anyway. Companies House is the source.</li>

@@ -1,0 +1,126 @@
+{
+ "id": "mcc-landlord-rents",
+ "title": "Manchester City Council schemes: rent to landlords",
+ "unit": "pounds per calendar month",
+ "source": "Operator landlord rent matrix, received 30 Nov 2026",
+ "asAt": "2026-11-30",
+ "note": "What the operator can pay a new or existing landlord under each scheme, by bedrooms. One-bed homes are not taken. A bracket is a range, not an offer.",
+ "schemes": [
+  {
+   "id": "mcc-in",
+   "name": "MCC in borough",
+   "rooms": {
+    "2": [
+     700,
+     800
+    ],
+    "3": [
+     700,
+     900
+    ],
+    "4": [
+     775,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "mcc-out",
+   "name": "MCC out of borough",
+   "rooms": {
+    "2": [
+     700,
+     800
+    ],
+    "3": [
+     750,
+     825
+    ],
+    "4": [
+     775,
+     875
+    ]
+   }
+  },
+  {
+   "id": "dh-in",
+   "name": "DH (in-borough areas only)",
+   "rooms": {
+    "2": [
+     775,
+     825
+    ],
+    "3": [
+     750,
+     925
+    ],
+    "4": [
+     850,
+     1100
+    ]
+   }
+  }
+ ],
+ "postcodes": {
+  "rule": "In borough: M postcodes inside Manchester City Council. Out of borough: all BL, OL and SK postcodes, and the M districts listed here.",
+  "outOfBoroughAreas": [
+   "BL",
+   "OL",
+   "SK"
+  ],
+  "outOfBoroughDistricts": {
+   "Salford": [
+    "M3",
+    "M5",
+    "M6",
+    "M7",
+    "M27",
+    "M28",
+    "M30",
+    "M38",
+    "M44",
+    "M50"
+   ],
+   "Trafford": [
+    "M15",
+    "M16",
+    "M17",
+    "M31",
+    "M32",
+    "M33",
+    "M41"
+   ],
+   "Rochdale / Oldham": [
+    "M24"
+   ],
+   "Oldham": [
+    "M35"
+   ],
+   "Bury": [
+    "M25",
+    "M45"
+   ],
+   "Bury / Bolton": [
+    "M26"
+   ],
+   "Wigan / Bolton": [
+    "M46"
+   ],
+   "Wigan": [
+    "M29",
+    "M28"
+   ],
+   "Tameside": [
+    "M34",
+    "M43"
+   ]
+  },
+  "partDistricts": [
+   "M15",
+   "M16",
+   "M27",
+   "M28",
+   "M33"
+  ]
+ }
+}

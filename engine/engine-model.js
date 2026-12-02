@@ -32,6 +32,7 @@
     ltvPct: 50,
     ratePct: null,            // null = the gate debt-cost anchor.
     exitYieldPct: null,       // null = the gate exit-yield anchor.
+    exitBasis: 'anchor',      // 'anchor' = sell at exitYieldPct. 'entry' = sell occupied at the yield we bought at (NOI over price).
     holdYears: null,          // null = the gate hold anchor, so profit on cost is tested on the same hold.
     saleCostsPct: 3,          // same as the Deal tab's quick model and hurdle test.
     entryMonth: '2027-01',
@@ -408,6 +409,9 @@
     const Q = root.QuickModel;
     const start = Q.monthIndex(a.entryMonth);
     const c = costModel(price, rent, deal, a);
+    // Same yield in and out: the sale is priced at the entry yield, so no gain or loss comes from yield movement.
+    const entryYield = price > 0 ? (rent - c.opex.total) / price * 100 : null;
+    const exitYield = a.exitBasis === 'entry' && entryYield > 0 ? entryYield : a.exitYieldPct;
     return {
       name: '', basis: 'price', price: String(Math.round(price)), rent1: String(Math.round(rent)),
       opexPct: String(c.opexPctAt(rent)), growthPct: '0',
@@ -415,7 +419,7 @@
       capexBasis: 'amount', capexAmount: String(Math.round(c.works.total)),
       ltvPct: String(a.ltvPct), ratePct: String(a.ratePct), loanType: 'io', termYears: '25',
       entryMonth: a.entryMonth, exitMonth: Q.monthText(start + Math.round(a.holdYears * 12)),
-      exitYieldPct: String(a.exitYieldPct), saleCostsPct: String(a.saleCostsPct),
+      exitYieldPct: String(exitYield), saleCostsPct: String(a.saleCostsPct),
       _costs: c
     };
   }
@@ -432,7 +436,7 @@
     const wider = (gatesCfg.spreadsBp && gatesCfg.spreadsBp.downsideExit) || 50;
     // Downside: rent down, exit yield out. Fixed costs stay fixed, so opex rises as a share of the lower rent.
     const downRent = rent * (1 - cut);
-    const d = Q.compute(Object.assign({}, input, {rent1: String(Math.round(downRent)), opexPct: String(costs.opexPctAt(downRent)), exitYieldPct: String(a.exitYieldPct + wider / 100)}));
+    const d = Q.compute(Object.assign({}, input, {rent1: String(Math.round(downRent)), opexPct: String(costs.opexPctAt(downRent)), exitYieldPct: String(Number(input.exitYieldPct) + wider / 100)}));
     // Unlevered break-even exit yield: the yield at which unlevered profit is zero.
     const income = r.flows.unlevered.slice(1).reduce(function (s, f) { return s + f; }, 0) - r.netSale;
     const need = r.allIn - income;
