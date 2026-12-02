@@ -480,7 +480,7 @@
     const activeScn = catalogue && catalogue.scenarios && deal ? catalogue.scenarios.find((item) => item.id === deal.activeScenario) : null;
     const activeWhy = activeScn && activeScn.why ? activeScn.why : '';
     const scenarioButtons = catalogue && catalogue.scenarios ? catalogue.scenarios.map((item) => '<button type="button" data-deal-scenario="' + esc(item.id) + '"' + (deal && deal.activeScenario === item.id ? ' class="on"' : '') + '>' + esc(item.name) + '</button>').join('') : '';
-    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (scenarioButtons ? '<div class="bd-auc deal-scenarios"><span class="deal-scn-k">Scenarios: the same deal under different price, rent, cost and exit assumptions</span>' + scenarioButtons + '</div>' + (activeWhy ? '<p class="deal-scn-why"><b>This scenario:</b> ' + esc(activeWhy) + '</p>' : '') : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
+    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button>' + '<button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (engaged ? '<div class="bd-auc deal-export"><span class="deal-scn-k">Export this deal</span><button type="button" id="deal-note" class="deal-export-btn">Export results (dashboard)</button><button type="button" id="deal-xlsx" class="deal-export-btn">Export model (Excel)</button><span id="deal-export-msg" class="bd-src"></span></div>' : '') + (scenarioButtons ? '<div class="bd-auc deal-scenarios"><span class="deal-scn-k">Scenarios: the same deal under different price, rent, cost and exit assumptions</span>' + scenarioButtons + '</div>' + (activeWhy ? '<p class="deal-scn-why"><b>This scenario:</b> ' + esc(activeWhy) + '</p>' : '') : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
     const breakNote = engaged && numOr(file.incomeHold.leaseBreakMonths, 0) > 0 ? '<p class="bd-src">Lease break is ' + esc(file.incomeHold.leaseBreakMonths) + ' months. Hurdle 14 needs at least 7 years with no break. Tick it only when the paper shows that.</p>' : '';
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
@@ -617,7 +617,9 @@
       const figures = lastFigures ? Object.assign({}, lastFigures) : null;
       const out = typeof UW.compute === 'function' ? UW.compute(UW.state) : null;
       return {result: result, figures: figures, pricedFromYield: pricedFromYield, price: base.portfolio.price, annualRent: base.portfolio.annualRent, entryYield: entryYield, exitYield: Number(UW.state.exitYield),
-        noi: out && out.noi, runningCosts: out && out.annualOpex, allIn: out && out.allIn};
+        noi: out && out.noi, runningCosts: out && out.annualOpex, allIn: out && out.allIn, interest: out && out.annualInterest, debt: out && out.debt,
+        duty: out && out.sdlt, rent: out && out.annualRent, equity: out && out.levered ? out.levered.peakEquity : null, homes: base.portfolio.homes,
+        loanPct: base.debt.ltvPct, ratePct: base.debt.debtRatePct, runningPct: base.costs.runningCostsPct};
     } catch (error) {
       return {error: String(error && error.message || error)};
     } finally {
@@ -629,7 +631,7 @@
   function loadExample(id) {
     const chosen = EXAMPLES.find((item) => item.id === id);
     if (!chosen) return false;
-    fetch(chosen.file + '?v=20261216', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
+    fetch(chosen.file + '?v=20261218', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
     return true;
   }
   function ingest(text) {
@@ -851,6 +853,16 @@
       reader.onload = () => ingest(String(reader.result || ''));
       reader.readAsText(picked);
     };
+    const noteBtn = node.querySelector('#deal-note');
+    if (noteBtn) noteBtn.onclick = () => { if (window.DealNote) window.DealNote.open(); };
+    const xlsxBtn = node.querySelector('#deal-xlsx');
+    if (xlsxBtn) xlsxBtn.onclick = () => {
+      if (!window.DealNote) return;
+      const msg = node.querySelector('#deal-export-msg');
+      xlsxBtn.disabled = true;
+      if (msg) msg.textContent = 'Building the workbook…';
+      Promise.resolve(window.DealNote.exportModel()).then((out) => { if (msg) msg.textContent = out ? 'Downloaded ' + out.name : ''; }).catch((error) => { if (msg) msg.textContent = 'Export failed: ' + (error && error.message || error); }).then(() => { xlsxBtn.disabled = false; });
+    };
     const saveBtn = node.querySelector('#deal-save');
     if (saveBtn) saveBtn.onclick = () => downloadDeal();
     const clearBtn = node.querySelector('#deal-clear');
@@ -894,7 +906,7 @@
     };
   }
   boot();
-  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN,
+  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
     evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
     loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: deal.portfolio.price, rent: deal.portfolio.annualRent} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();
