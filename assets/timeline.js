@@ -284,7 +284,14 @@
       + opt('Breaks and extensions', said(ld.breaks_extensions)) + opt('Rent basis', said(ld.rent_basis)) + opt('Units', said(ld.units))
       + opt('Repairs', said(ld.repairs)) + opt('Voids', said(ld.voids)) + opt('Furnishing and bills', said(ld.furnishing_bills))
       + opt('Where the full terms are', ld.where_terms_live) + '</ul>' : '';
-    return '<div class="tl-detail">' + wants + getIn + notice + lease
+    // The property the notice asks for (2 Dec 2026 sweep): types, beds, units and places. No prices or contacts.
+    const pr = fw.property_req || null;
+    const types = pr ? (pr.property_types || []).filter((t) => t !== 'Not stated').map(clean).filter(Boolean).join(', ') : '';
+    const property = pr ? '<h3>Property in the notice</h3><ul class="bd-take">'
+      + line('Property type', types || 'Not stated') + opt('Bed sizes', said(pr.bed_sizes)) + opt('Units', said(pr.units))
+      + opt('Where', said(pr.locations)) + opt('Postcodes', said(pr.postcodes)) + opt('Who it is for', said(pr.cohort))
+      + opt('Standards', said(pr.condition_standards)) + '</ul>' : '';
+    return '<div class="tl-detail">' + wants + getIn + notice + property + lease
       + (row.note && !row.fw ? '<p>' + esc(row.note) + '</p>' : '')
       + (src ? '<p><a href="' + esc(src.url) + '" target="_blank" rel="noopener">Read the source notice ↗</a></p>' : '') + '</div>';
   }

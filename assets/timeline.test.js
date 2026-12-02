@@ -69,4 +69,10 @@ if (leased) {
   assert.equal(lDetail.includes('£'), false);
   assert.equal(lDetail.includes('Not stated</li>') && !/Lease type:<\/b> Not stated/.test(lDetail), false);
 }
+const withProp = all.rows.find((row) => row.fw && row.fw.property_req);
+if (withProp) {
+  const pDetail = T.detail(withProp.id, today);
+  assert.equal(pDetail.includes('Property in the notice'), true);
+  assert.equal(pDetail.includes('£'), false);
+}
 console.log('timeline tests passed', all.openNow, all.opening, all.rows.length);

@@ -279,6 +279,25 @@
         "evidence": "\"The service is intended to provide accommodation to Prison Leavers at risk of being homeless\" \"up to 84 days, providing provision from the first night of release\"",
         "where_terms_live": "MoJ tender tender_295407 (Jaggaer/MoJ eSourcing). Regional contracts",
         "notes": "20 'CAS3 National Roll Out' awards in BiP. Only the first 5 were listed. They include South Central (Housing Network), London North Central/North East (Housing Action Management), all ending Apr 2028. That conflicts with the row's 'others ~2027'."
+      },
+      "property_req": {
+        "from": "BiP: award 3842169000",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Accommodation for prison leavers for up to 84 days from the first night of release, with 30 minutes of low-level support per week (South West region award read)",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "South West region (this award). CAS3 is let by region",
+        "postcodes": "Not stated",
+        "cohort": "Prison leavers at risk of homelessness, including people moving on from Approved Premises (CAS-1) or BASS (CAS-2)",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "MoJ tender_295407/1210907",
+        "public_documents": [],
+        "evidence": "\"The provision of accommodation for an individual SU is intended to be up to 84 days, providing provision from the first night of release.\""
       }
     },
     {
@@ -498,6 +517,25 @@
         "evidence": "",
         "where_terms_live": "Home Office AASC contracts (2019 award). NAO report and Home Affairs Committee report. Provider landlord terms (e.g. Mears property partnerships)",
         "notes": "Award searches for 'Asylum Accommodation and Support' (Home Office) and 'Asylum Accommodation and Support Contract' returned no results in BiP."
+      },
+      "property_req": {
+        "from": "No matching BiP notice found",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Not stated",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Not stated",
+        "postcodes": "Not stated",
+        "cohort": "Not stated",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "Not stated",
+        "public_documents": [],
+        "evidence": "No clear BiP match (title search returned only an unrelated NHS Wethersfield notice)."
       }
     },
     {
@@ -859,6 +897,25 @@
         "evidence": "\"People accessing these accommodation-based support services will not be charged, other that rent and service charges, and utility bills as agreed in the accommodation provider's occupancy agreement.\"",
         "where_terms_live": "Tender documents on The Chest/ProContract (advert e2b16b06), ref P-0816",
         "notes": "Open framework that re-opens for each new framework period."
+      },
+      "property_req": {
+        "from": "BiP: notice 5387974786",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Open framework for short-term housing related support accommodation for vulnerable people. Residents charged rent, service charges and utilities per the accommodation provider's occupancy agreement.",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Manchester (NUTS UKD33)",
+        "postcodes": "Not stated",
+        "cohort": "Vulnerable adults 18+, occasionally 16-17 year olds",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "The Chest / ProContract P-0816",
+        "public_documents": [],
+        "evidence": "\"provision of short-term accommodation service to support vulnerable people, aged 18 or above\"; \"occupancy agreement\""
       }
     },
     {
@@ -964,6 +1021,25 @@
         "evidence": "\"A Flexible Purchasing System is, in effect, an open Purchasing System to which new providers can apply to be appointed to during its life.\"",
         "where_terms_live": "Tender package on The Chest/ProContract, DN707936 (TC160), advert 72e2cb7b-6d11-f111-813c-005056b64545",
         "notes": "Used by 24 North West local authorities, led by Bolton Council. Expression of interest closed 26 Mar 2026."
+      },
+      "property_req": {
+        "from": "BiP: notice 5586148097",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Supported accommodation placements for young people under a Flexible Purchasing System. The keywords listed are leaving care, looked after, placement, supported and independent.",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "North West England (24 NW local authorities). NUTS UKD, UKD3, UKD36",
+        "postcodes": "Not stated",
+        "cohort": "Young people: looked after children and care leavers",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "ProContract DN707936 (TC160)",
+        "public_documents": [],
+        "evidence": "\"this Flexible Purchasing System is open to, and will be used by the 24 North West Local Authorities\""
       }
     },
     {
@@ -1803,6 +1879,25 @@
         "evidence": "\"This specification is for the inclusion in a Framework Agreement to deliver care and support to people in the specified location.\"",
         "where_terms_live": "ProContract DN754322 (Rochdale MBC via STAR Procurement): framework terms and specification. Rochdale democracy report on the GM Integrated Provider FPS",
         "notes": "Notice covers care and support only and does not mention accommodation. Current round's expression of interest closes 18 Dec 2026. Earlier notices 4738486876, 4788322051 and 5021128024 (£2.4bn) were not read."
+      },
+      "property_req": {
+        "from": "BiP: notice 6046198160",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Care and support to help people live well at home. No accommodation specified",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Greater Manchester (NUTS UKD, UKD3, UKD34)",
+        "postcodes": "Not stated",
+        "cohort": "People with learning disabilities, neurodivergence, complex lives, complex mental health, complex dementia. Preparing for adulthood",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "ProContract DN754322 (EOI end 18 Dec 2026)",
+        "public_documents": [],
+        "evidence": "\"This framework is intended to be used to commission specialist provision to support people to live well at home.\""
       }
     },
     {
@@ -1904,6 +1999,25 @@
         "evidence": "",
         "where_terms_live": "ProContract (The Chest) DN499801 DPS documents and contract register entry",
         "notes": "BiP notice search returned nothing. Award search returned only Manchester City Council's TC1090 SaILS preferred provider award (3039722292), a different procurement, so not accepted."
+      },
+      "property_req": {
+        "from": "No matching BiP notice found",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Not stated",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Not stated",
+        "postcodes": "Not stated",
+        "cohort": "Not stated",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "ProContract DN499801",
+        "public_documents": [],
+        "evidence": "No BiP match found"
       }
     },
     {
@@ -2009,6 +2123,26 @@
         "evidence": "\"The service delivers support and housing management across three buildings, with the main 18-bed building operating as a 24-hour central hub.\"",
         "where_terms_live": "ProContract DN827135 (Oldham Council advert). ITT and specification",
         "notes": "Buyer on the notice is Oldham Council (ABEN), one borough's ABEN service, not GMCA. Provider does housing management, but who owns or leases the buildings is not stated. EOI deadline 7 Oct 2026."
+      },
+      "property_req": {
+        "from": "BiP: notice 5969420989",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Hostel / communal building",
+          "Shared rooms / bedspaces"
+        ],
+        "property_wording": "Oldham ABEN: accommodation for up to 33 people (including one emergency bed) across three buildings, main 18-bed building a 24-hour central hub. 6 spaces for NRPF.",
+        "bed_sizes": "Not stated",
+        "units": "Up to 33 people (incl. 1 emergency bed). Main building 18 beds. 6 NRPF spaces",
+        "locations": "Oldham (NUTS UKD37, Greater Manchester)",
+        "postcodes": "Not stated",
+        "cohort": "Rough sleepers, including people with No Recourse to Public Funds",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "ProContract DN827135",
+        "public_documents": [],
+        "evidence": "\"ABEN provides accommodation for up to 33 people (including one emergency bed)\"; \"across three buildings, with the main 18-bed building operating as a 24-hour central hub\""
       }
     },
     {
@@ -2195,6 +2329,25 @@
         "evidence": "\"place orders directly with the suppliers on the Open Framework through spot purchase based on the service requirement and price per household size / type\"; \"responsibility for repairs and maintenance\"",
         "where_terms_live": "ProContract DN677298 (framework ITT, pricing schedule, call-off terms)",
         "notes": "Estimated value £96m (header shows £9.6m). Stays can last from one day to several months. The row's April 2026 block contracts are not in this notice."
+      },
+      "property_req": {
+        "from": "BiP: notice 4044445319",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Emergency accommodation for households owed a statutory duty, one day to several months. Spot purchase by price per household size/type, with block contracts possible",
+        "bed_sizes": "Not stated (priced per household size/type. Mostly families with children, also singles and couples)",
+        "units": "Not stated",
+        "locations": "Bristol and South Gloucestershire (UKK11)",
+        "postcodes": "Not stated",
+        "cohort": "Homeless households, mostly with children, plus singles and couples",
+        "accessibility": "Requirements for better accessibility and availability to clients (no physical standard stated)",
+        "furnishing": "Not stated",
+        "condition_standards": "Gas and electricity safety certification. Council inspection before use. Safeguarding and DBS checks",
+        "portal_reference": "ProContract DN677298",
+        "public_documents": [],
+        "evidence": "\"accommodation can last for periods of one day to several months\"; \"responsibility for repairs and maintenance\""
       }
     },
     {
@@ -2329,6 +2482,25 @@
         "evidence": "",
         "where_terms_live": "Bristol G&R/HLN Emergency Accommodation Framework call-off documents on ProContract. Contracts Finder award",
         "notes": "No 2026 Bristol emergency accommodation award in BiP. Related parent framework awards found: 4675245690 / 4321635411 (G&R/HLN/Emergency Accommodation Framework, 1 Nov 2023 to 31 Oct 2027, £96m, up to 19 suppliers) and 3494685290 (2022 block contract to Sep 2025). These were not read in full."
+      },
+      "property_req": {
+        "from": "BiP: notice 4042157555, notice 5772376568",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Emergency accommodation for households the councils have a statutory duty to house, for one day to several months. Lot 1 is spot purchase. Lot 2 is block contracts by mini-competition. Prices are set per household size or type.",
+        "bed_sizes": "Not stated (mostly households with children, plus single people and couples)",
+        "units": "Not stated",
+        "locations": "Bristol and South Gloucestershire. NUTS UKK1 (2026 pipeline notice)",
+        "postcodes": "Not stated",
+        "cohort": "Statutorily homeless households, mostly families with children, plus single people and couples without dependent children",
+        "accessibility": "'requirements for better accessibility and availability to clients' (no detail given)",
+        "furnishing": "Not stated",
+        "condition_standards": "Landlords must meet high standards: repairs and maintenance, safeguarding and DBS checks, gas and electricity safety certificates, and BCC inspection before properties are used",
+        "portal_reference": "ProContract DN677298",
+        "public_documents": [],
+        "evidence": "\"most of the households will contain children, but there will also be single people and couples without dependent children\" | \"gas and electricity safety certification, and inspections to be carried out by BCC prior to use of the properties\""
       }
     },
     {
@@ -2607,6 +2779,25 @@
         "evidence": "\"The contracts require both accommodation and low level support that meets the standard set out in the specification.\"",
         "where_terms_live": "Specification and framework terms on ProContract DN296077. Bristol recommissioning plan (STAF)",
         "notes": "Notice gives an end date of 31 Mar 2026. The row says it ended 30 Jun 2026."
+      },
+      "property_req": {
+        "from": "BiP: notice 3110836134",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Housing and low-level support for homeless families. Accommodation must meet standard in specification",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Bristol",
+        "postcodes": "Not stated",
+        "cohort": "Homeless families",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Standard set out in the specification (not detailed in notice)",
+        "portal_reference": "ProContract DN296077",
+        "public_documents": [],
+        "evidence": "\"This framework is for the provision of housing and support for homeless families in Bristol.\""
       }
     },
     {
@@ -2728,6 +2919,25 @@
         "evidence": "\"commissioning Registered Providers to provide housing related support at units of accommodation they bring to the framework\" / \"The RPs will deliver the housing, and BCC will commission the RPs to deliver a housing related support service\"",
         "where_terms_live": "ProContract DN660314 (advert 31c4245e) tender documents. The Bristol recommissioning plan (cabinet appendix)",
         "notes": "Open framework under the Light Touch regime. Only the support service is procured. Registered Providers supply the housing. The row says it ended 30 Jun 2026."
+      },
+      "property_req": {
+        "from": "BiP: notice 4005582797",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Registered Providers provide housing related support at units of accommodation they bring to the framework. RPs deliver the housing, BCC commissions the support.",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Bristol",
+        "postcodes": "Not stated",
+        "cohort": "Homeless single people and childless couples, low to high support need",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Providers must be Registered Providers",
+        "portal_reference": "ProContract DN660314",
+        "public_documents": [],
+        "evidence": "\"housing related support at units of accommodation they bring to the framework for childless couples and single people\""
       }
     },
     {
@@ -3086,6 +3296,26 @@
         "evidence": "\"the Councils intend to use the Pseudo-DPS to call off 'mini competitions' and also if needed to use the DPS to arrange block contracts\"",
         "where_terms_live": "Supplying the South West / ProContract DN719003, Framework Agreement Schedule 7 (Call Off Procedure). Bristol's local call-off register DN752493",
         "notes": "Matched to the lead regional DPS DN719003 (South Gloucestershire Council, with B&NES, Bristol, North Somerset and Wiltshire). The Bristol-specific DN752493 record was not found on BiP. The mix is call-offs plus block contracts."
+      },
+      "property_req": {
+        "from": "BiP: notice 4315770067",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Self-contained units",
+          "Shared rooms / bedspaces"
+        ],
+        "property_wording": "16+ supported accommodation in four lots: Lot 1 single occupancy, Lot 2 ringfenced shared, Lot 3 shared (not ringfenced), Lot 4 block contract.",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "South West England: South Gloucestershire, Bath and North East Somerset, Bristol, North Somerset, Wiltshire",
+        "postcodes": "Not stated",
+        "cohort": "Looked after children aged 16+",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "\"Providers must have registered with Ofsted to apply.\"",
+        "portal_reference": "ProContract DN719003 (lead regional DPS). Local DN752493",
+        "public_documents": [],
+        "evidence": "\"Lot 1 Single Occupancy accommodation Lot 2 Ringfenced Shared accommodation Lot 3 Shared accommodation (non ringfenced)\""
       }
     },
     {
@@ -3203,6 +3433,25 @@
         "evidence": "\"This new framework aims to capture the majority of new Adult Social Care long term care services going forward, including 'spot' and 'block' purchasing\"",
         "where_terms_live": "ProContract DN671282 (Bristol City Council): framework agreement, Lot 2 specification and pricing documents",
         "notes": "Notice is for the whole ASC Single Framework. Lot 2 Supported Accommodation is not described separately. Usable by BNSSG ICB commissioners and Bristol Children's Commissioning."
+      },
+      "property_req": {
+        "from": "BiP: notice 4218261602",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Open framework for adult social care services and placements including residential and nursing care. Lot 2 supported accommodation not described in notice",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Bristol, North Somerset and South Gloucestershire (NUTS UKK, UKK1, UKK11)",
+        "postcodes": "Not stated",
+        "cohort": "Adult social care users (Children's Commissioning may also use)",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "ProContract DN671282",
+        "public_documents": [],
+        "evidence": "\"open framework with a range of different providers and care homes to deliver a wide variety of adult care services and placements\""
       }
     },
     {
@@ -3529,6 +3778,25 @@
         "evidence": "\"6ii Emergency/Temporary Accommodation\"; \"The procurement involves the establishment of a framework agreement\"",
         "where_terms_live": "ProContract (Supplying the South West) DN376732 framework documents. Find a Tender 025394-2024 and modification notice of 10 Feb 2026",
         "notes": "Lots 4ii, 4iii and 5ii not awarded in 2024. 2022 award notice said that would be the final re-opening, yet a 2024 re-opening followed."
+      },
+      "property_req": {
+        "from": "BiP: award 4560459957, award 4288840688",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Framework lots include accommodation based support (18+, mental health, 16+, young parents, crash pads, care leavers, low support, emergency/temporary accommodation) and Somewhere Safe to Stay hubs",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Gloucestershire (NUTS UKK13)",
+        "postcodes": "Not stated",
+        "cohort": "Homeless and vulnerable people: adults with complex needs, rough sleepers, 16+ young people, young parents, care leavers, refugees and asylum seekers",
+        "accessibility": "Lot 2i specialist community support e.g. sensory impairment (support lot, not property)",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "ProContract DN376732",
+        "public_documents": [],
+        "evidence": "\"5i 16+ Accommodation Based Support ... 5iii Crash Pads ... 6ii Emergency/Temporary Accommodation\""
       }
     },
     {
@@ -3806,6 +4074,26 @@
         "evidence": "\"the Councils intend to use the Pseudo-DPS to call off 'mini competitions' and also if needed to use the DPS to arrange block contracts\"",
         "where_terms_live": "Supplying the South West / ProContract DN719003. Framework Agreement Schedule 7 (Call Off Procedure) and tender documents",
         "notes": "Estimated £145m. Consortium: South Gloucestershire (lead), B&NES, Bristol, North Somerset, Wiltshire. The notice covers all 16+ supported accommodation, not only high support. It does not list Gloucestershire CC."
+      },
+      "property_req": {
+        "from": "BiP: notice 4315770067",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Self-contained units",
+          "Shared rooms / bedspaces"
+        ],
+        "property_wording": "16+ Supported Accommodation pseudo-DPS: Lot 1 Single Occupancy accommodation. Lot 2 Ringfenced Shared accommodation. Lot 3 Shared accommodation (non ringfenced). Lot 4 Block Contract.",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "South Gloucestershire, Bath and North East Somerset, Bristol, North Somerset, Wiltshire (Southwest Regional Consortia)",
+        "postcodes": "Not stated",
+        "cohort": "Looked after children / care leavers aged 16+",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "\"Providers must have registered with Ofsted to apply.\"",
+        "portal_reference": "ProContract DN719003 (Supplying the Southwest portal)",
+        "public_documents": [],
+        "evidence": "\"Lot 1 Single Occupancy accommodation Lot 2 Ringfenced Shared accommodation Lot 3 Shared accommodation (non ringfenced) Lot 4 Block Contract\""
       }
     },
     {
@@ -3913,6 +4201,25 @@
         "evidence": "\"deliver good quality low support for refugees who were previously resident at a Home Office Contingency Hotel\"",
         "where_terms_live": "Contracts Finder notice GLOSCC001-DN703369-99207971. Gloucestershire contract documents. Find a Tender 037566-2026 for the 2026 award",
         "notes": "This is the earlier award (lots 6i, 5i and 4ii, £198,016, signed 2024). The 2026-27 contract starting 1 Jul 2026 is award 5721656607 (see FC-070)."
+      },
+      "property_req": {
+        "from": "BiP: award 5490157010",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Low support accommodation-based support. Lots 6i Low Support, 5i 16+ ABS, 4ii 18+ ABS",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Gloucestershire (UKK13)",
+        "postcodes": "Not stated",
+        "cohort": "Refugees granted leave to remain, ex Home Office contingency hotel/dispersal accommodation, no priority need, at risk of rough sleeping",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "DN703369",
+        "public_documents": [],
+        "evidence": "\"good quality low support for refugees who were previously resident at a Home Office Contingency Hotel\""
       }
     },
     {
@@ -4018,6 +4325,25 @@
         "evidence": "",
         "where_terms_live": "Gloucestershire cabinet report (Frameworks 2024 onwards, Jul 2023). Framework ITT on ProContract (Gloucestershire)",
         "notes": "Two BiP notice searches on the title returned nothing."
+      },
+      "property_req": {
+        "from": "No matching BiP notice found",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Not stated"
+        ],
+        "property_wording": "Not stated",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Not stated",
+        "postcodes": "Not stated",
+        "cohort": "Not stated",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Not stated",
+        "portal_reference": "Not stated",
+        "public_documents": [],
+        "evidence": "No BiP match found"
       }
     },
     {
@@ -4635,6 +4961,25 @@
         "evidence": "\"you must have a suitable building from which to deliver the Respite Room Service.\" / \"the premises must already be secured and ready for occupation\"",
         "where_terms_live": "ITT, specification and pricing schedule on ProContract DN832372",
         "notes": "Tender open. Deadline 16 Dec 2026 12:00. Funded from the MHCLG Homelessness, Rough Sleeping and Domestic Abuse Grant."
+      },
+      "property_req": {
+        "from": "BiP: notice 6043568457",
+        "checked": "2026-12-02",
+        "property_types": [
+          "Hostel / communal building"
+        ],
+        "property_wording": "Suitable building for short-stay respite accommodation, staffed 24/7. Premises must be secured and ready at tender submission",
+        "bed_sizes": "Not stated",
+        "units": "Not stated",
+        "locations": "Bristol (NUTS UKK South West)",
+        "postcodes": "Not stated",
+        "cohort": "Vulnerable women with experience of rough sleeping and domestic abuse / VAWG",
+        "accessibility": "Not stated",
+        "furnishing": "Not stated",
+        "condition_standards": "Council may verify suitability of premises. Full address required",
+        "portal_reference": "ProContract DN832372",
+        "public_documents": [],
+        "evidence": "\"you must have a suitable building from which to deliver the Respite Room Service\" \"the premises must already be secured and ready for occupation\""
       }
     },
     {
