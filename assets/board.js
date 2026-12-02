@@ -122,7 +122,7 @@
   function paint(host) {
     if (!host) return;
     if (!cache) {
-      host.innerHTML = '<div class="bd"><p class="bd-kicker">Market</p><h1>Reading the current lots</h1></div>';
+      host.innerHTML = '<div class="bd"><p class="bd-kicker">Market</p><h1>Market</h1><p class="bd-src">Loading the current lots, sold prices and contracts for this area…</p></div>';
       load().then((data) => { if (!data) return; if (location.hash && location.hash !== '#board') return; paint(host); });
       return;
     }

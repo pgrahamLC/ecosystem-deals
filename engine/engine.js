@@ -122,12 +122,16 @@
     render();
     window.scrollTo(0, 0);
   }
+  // Every page opens the same way: a small section label, the title, one line on what it is for.
+  function pageHead(kicker, title, line) {
+    return '<p class="bd-kicker">' + esc(kicker) + '</p><h1 class="page">' + esc(title) + '</h1>' + (line ? '<p class="sub lede">' + esc(line) + '</p>' : '');
+  }
   // Under Buy, one small switch between the buy list and the contracts.
   function buyBar() {
     const b = (v, label) => '<button type="button" data-goview="' + v + '" class="' + (S.view === v ? 'on' : '') + '">' + label + '</button>';
     return '<div class="subbar">' + b('buy', 'Properties') + b('contracts', 'Contracts') + '</div>';
   }
-  function render() { if (S.R) app.innerHTML = (S.view === 'buy' || S.view === 'contracts' ? buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  function render() { if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.') + buyBar() : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.') + buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
   app.addEventListener('click', function (e) { const b = e.target.closest('[data-goview]'); if (b) show(b.dataset.goview); });
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
@@ -335,7 +339,7 @@
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<h1 class="page">Acquisitions</h1>';
+    let h = pageHead('Home', 'This week', 'What is ready to buy, what needs checking, and which contracts open or close soon.');
     h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(all.filter(LISTS.check[1]).length, 'pass, but check first') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
     h += briefCard();
     const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
@@ -478,7 +482,7 @@
     const v = b.valuation, m = v.overall.model, o = v.overall.old_method, a = b.auctions;
     const pc = function (x) { return x == null ? '—' : x + '%'; };
     const tile = function (val, lab) { return '<div class="tile"><b>' + val + '</b><span>' + lab + '</span></div>'; };
-    let h = '<h1 class="page">Model checks</h1><p class="sub">How accurate the figures are, tested against what actually happened. Rebuilt monthly from Land Registry sales; last run ' + esc(b.built) + ', ' + Number(b.sales_used).toLocaleString('en-GB') + ' sales.</p>';
+    let h = pageHead('Market', 'Model checks', '') + '<p class="sub">How accurate the figures are, tested against what actually happened. Rebuilt monthly from Land Registry sales; last run ' + esc(b.built) + ', ' + Number(b.sales_used).toLocaleString('en-GB') + ' sales.</p>';
     h += '<div class="card"><h2>1. Valuation accuracy</h2><p class="sub">Every sampled sale from ' + esc(v.test_period) + ' was valued using only sales before it, then compared with the price actually paid.</p>'
       + '<div class="tiles">' + tile(pc(m.median_abs_error_pct), 'typical error (median)') + tile(pc(m.within_10_pct), 'within 10% of the price paid') + tile(pc(m.within_20_pct), 'within 20%') + tile(pc(v.with_own_last_sale && v.with_own_last_sale.median_abs_error_pct), 'typical error where the home sold before') + '</div>'
       + '<div class="scroll"><table><thead><tr><th>Method</th><th class="n">Typical error</th><th class="n">Within 10%</th><th class="n">Within 20%</th><th class="n">Sales tested</th></tr></thead><tbody>'
