@@ -70,5 +70,8 @@ details p{margin:8px 0 0;color:var(--mut)}
 }
 @media print{
   .top nav,.toc{display:none}.wrap{display:block;padding:0}body{background:#fff;font-size:11pt}
-  h2{break-before:page;border:0}figure,table,.card{break-inside:avoid}details{border:0;padding:0}details>*{display:block}
+  h2{break-before:auto;break-after:avoid;border:0;margin-top:26px}h3,h4{break-after:avoid}figure,table,.card{break-inside:avoid}details{border:0;padding:0}details>*{display:block}
 }
+
+@media print{details>summary{font-weight:700}figure img{max-height:8.2in;width:auto;max-width:100%}.grid2{display:block}a{text-decoration:none}}
+@media print{tr,.q,.rule,.note,ol.steps li,.flow .col,dl>dt{break-inside:avoid}.flow{grid-template-columns:repeat(5,minmax(0,1fr))!important;break-inside:avoid}.flow .col{font-size:11px}figure{margin:10px 0}figure img{max-height:6.3in}.card{padding:10px 14px}body{line-height:1.45}}
