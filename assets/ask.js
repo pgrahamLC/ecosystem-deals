@@ -18,6 +18,14 @@
     'What evidence do we need for the hurdles?',
     'Does this deal pass?'
   ];
+  // One-click jobs for the AI agent. Each is a full piece of work: it looks things up, checks them, acts and reports.
+  const MISSIONS = [
+    ['Best deals, ready for IC', 'Find the strongest properties to buy right now. If nothing passes cleanly at guide, use the check-first and lower-bid lists too. Rank the top five with compare_properties, run simulate_property on the top three, and add the best (up to three) to the decision note. For each, tell me why it made the list, the bid that passes 8 runs in 10, and what to check in the legal pack.'],
+    ['Stress-test the open deal', 'Stress-test the deal open in the Deal model. Look at its scenarios, then test price, rent, running costs, exit yield and loan, and find the most we could pay. Tell me the two or three things that decide it, then export the results dashboard.'],
+    ['Who to call this week', 'Who should we approach this week? Look at owners in a live insolvency, private lenders with bridging loans 12 months old or more and their borrowers, and lots sold by receivers or lenders. For the five best approaches give the owner, why now, the most we could offer (lead_offer) and which contract it would serve.'],
+    ['Weekly brief', 'Give me a short weekly brief: what passes or nearly passes now and in which areas, contracts closing in the next 45 days and opening soon, new insolvencies, and the one thing I should do this week.']
+  ];
+  let run = null;   // the agent job in progress: {steps, thought, stop}
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (error) { history = []; }
   let ready = null;
@@ -34,7 +42,7 @@
     if (!fnUrl() || !agent) return Promise.resolve();
     return fetch(fnUrl(), {method: 'GET', headers: fnHeaders()})
       .then((r) => r.ok ? r.json() : null)
-      .then((info) => { agentInfo = info; widerOn = !!(info && info.agent && info.configured); badge(); })
+      .then((info) => { const was = widerOn; agentInfo = info; widerOn = !!(info && info.agent && info.configured); badge(); if (widerOn !== was && !history.length && !run && !pane.classList.contains('hidden')) draw(); })
       .catch(() => { widerOn = false; });
   }
   function agentReady() { return widerOn && !!getPass(); }
@@ -64,6 +72,10 @@
     '.askd-cite{display:inline-block;margin:6px 4px 0 0;border:1px solid #cfd8e3;background:#fff;color:#021a2b;border-radius:6px;padding:3px 8px;cursor:pointer;font:inherit;font-size:12px;text-decoration:none}' +
     '.askd-ai{background:#fff8e6;border:1px solid #f0dca8}.askd-pass{display:flex;gap:6px;margin-top:6px}.askd-pass input{flex:1;min-width:0;font:inherit;padding:6px 8px;border:1px solid #cfd8e3;border-radius:6px}' +
     '.askd-foot{margin:0;padding:0 12px 8px;font-size:11px;color:#5b6472}' +
+    '.askd-mission{display:block;width:100%;text-align:left;margin:6px 0 0;border:1px solid #e3c983;background:#fff;color:#021a2b;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600}.askd-mission:hover{background:#fffdf5}' +
+    '.askd-run{background:#fff8e6;border:1px solid #f0dca8;white-space:normal}.askd-step{font-size:13px;margin:3px 0}.askd-thought{font-size:12.5px;color:#5b6472;font-style:italic;margin:4px 0 6px}' +
+    '.askd-spin{display:inline-block;width:9px;height:9px;border:2px solid #b38a1d;border-right-color:transparent;border-radius:50%;animation:askdspin .8s linear infinite;vertical-align:-1px}@keyframes askdspin{to{transform:rotate(360deg)}}' +
+    '.askd-done{margin-top:8px;padding:6px 8px;background:#eef7f1;border:1px solid #cfe7d8;border-radius:6px;font-size:12.5px;white-space:normal}.askd-done b{display:block;font-size:11.5px;color:#1f6b4f;margin-bottom:2px}' +
     '@media(max-width:700px){#askd-fab{right:12px;bottom:12px}#askd-pane{right:12px;bottom:62px}}';
   document.head.appendChild(style);
 
@@ -153,19 +165,28 @@
     if (!history.length && !extra) {
       log.innerHTML = '<div class="askd-m askd-a"><div class="askd-tools">Uses the same underwriting engine as Acquisitions, plus the lots, Leads, rent, sold price, contract and demand files on this site.</div>Ask a question. I give the figure and where it comes from. Max bids and yields come from the engine; I do not make up a figure.</div><div>' + SUGGESTIONS.map((item) => '<button type="button" class="askd-cite askd-sug">' + esc(item) + '</button>').join('') + '</div>';
       log.querySelectorAll('.askd-sug').forEach((button) => button.onclick = () => ask(button.textContent));
+      if (widerOn) {
+        const box = document.createElement('div');
+        box.className = 'askd-m askd-a askd-ai';
+        box.innerHTML = '<div class="askd-tools">Jobs for the AI agent. Each one looks things up, checks the figures, acts where it says so, and reports back.' + (agentReady() ? '' : ' Asks for the passcode once.') + '</div>'
+          + MISSIONS.map((m, i) => '<button type="button" class="askd-mission" data-m="' + i + '">' + esc(m[0]) + '</button>').join('');
+        box.querySelectorAll('[data-m]').forEach((button) => button.onclick = () => wider_(MISSIONS[+button.dataset.m][1], false, MISSIONS[+button.dataset.m][0]));
+        log.insertBefore(box, log.firstChild);
+      }
       return;
     }
     for (const message of history) {
       const block = document.createElement('div');
       block.className = 'askd-m ' + (message.role === 'user' ? 'askd-u' : 'askd-a') + (message.ai ? ' askd-ai' : '');
-      if (message.role === 'user') block.textContent = message.content;
+      if (message.role === 'user') block.textContent = message.label || message.content;
       else {
         const cites = (message.citations || []).map((cite) => safeHref(cite.href) ? '<a class="askd-cite" target="_blank" rel="noopener" href="' + esc(safeHref(cite.href)) + '">' + esc(cite.label || 'Source') + '</a>' : '').join('');
         const actions = (message.actions || []).map((action, index) => '<button type="button" class="askd-cite" data-a="' + index + '">Open ' + esc(action.label || action.view) + '</button>').join('');
         const head = message.ai ? '<div class="askd-tools">' + esc(message.trace && message.trace.length ? AI_NOTE + ': ' + message.trace.join(', ') + '.' : 'AI agent.') + '</div>' : (message.trace && message.trace.length ? '<div class="askd-tools">Used: ' + esc(message.trace.join(', ')) + '</div>' : '');
         const wider = widerOn && message.q && !message.ai && !message.needPass ? '<button type="button" class="askd-cite" data-w="1">Ask the AI agent</button>' : '';
         const pass = message.needPass ? '<form class="askd-pass"><input type="password" autocomplete="off" maxlength="80" placeholder="Passcode" aria-label="Passcode"><button type="submit" class="askd-cite" style="margin:0">Unlock</button></form>' : '';
-        block.innerHTML = head + esc(message.content) + '<div>' + cites + actions + wider + '</div>' + pass;
+        const did = (message.done || []).length ? '<div class="askd-done"><b>Actions taken</b>' + message.done.map((d) => '<div>✓ ' + esc(d) + '</div>').join('') + '</div>' : '';
+        block.innerHTML = head + esc(message.content) + did + '<div>' + cites + actions + wider + '</div>' + pass;
         block.querySelectorAll('[data-a]').forEach((button) => button.onclick = () => go(message.actions[button.dataset.a]));
         block.querySelectorAll('[data-w]').forEach((button) => button.onclick = () => wider_(message.q));
         const form = block.querySelector('.askd-pass');
@@ -173,13 +194,22 @@
       }
       log.appendChild(block);
     }
-    if (extra) { const wait = document.createElement('div'); wait.className = 'askd-m askd-a'; wait.textContent = extra; log.appendChild(wait); }
+    if (run) {
+      const box = document.createElement('div');
+      box.className = 'askd-m askd-a askd-run';
+      box.innerHTML = '<div class="askd-tools">AI agent working · step ' + run.steps.length + ' of up to ' + ((window.AskAgent && window.AskAgent.MAX_STEPS) || 25) + '</div>'
+        + (run.thought ? '<div class="askd-thought">' + esc(run.thought.slice(0, 300)) + '</div>' : '')
+        + run.steps.map((s, i) => '<div class="askd-step">' + (i === run.steps.length - 1 ? '<span class="askd-spin"></span>' : '✓') + ' ' + esc(s) + '</div>').join('')
+        + '<button type="button" class="askd-cite askd-stop"' + (run.stop ? ' disabled' : '') + '>' + (run.stop ? 'Stopping after this step…' : 'Stop') + '</button>';
+      box.querySelector('.askd-stop').onclick = () => { run.stop = true; draw(); };
+      log.appendChild(box);
+    } else if (extra) { const wait = document.createElement('div'); wait.className = 'askd-m askd-a'; wait.textContent = extra; log.appendChild(wait); }
     log.scrollTop = log.scrollHeight;
   }
 
   async function ask(text) {
     text = String(text || '').trim();
-    if (!text) return;
+    if (!text || run) return;
     history.push({role: 'user', content: text});
     draw('Checking the files on this site...');
     pane.querySelector('#askd-go').disabled = true;
@@ -216,12 +246,13 @@
 
   // Agent answers: Claude chooses which of the site's tools to call; the tools run in this page; the model call
   // itself goes through the server function that holds the AI key. Nothing secret is in this page.
-  async function wider_(question, alreadyShown) {
+  async function wider_(question, alreadyShown, label) {
     question = String(question || '').trim();
     if (!question) return;
+    if (run) return;
     if (!fnUrl() || !agent) return say('The AI agent is not switched on for this site.');
-    if (!getPass()) return say('The AI agent needs the passcode. It is asked once on this device.', {needPass: true, q: question});
-    if (!alreadyShown) history.push({role: 'user', content: question});
+    if (!getPass()) { if (label) history.push({role: 'user', content: question, label: label}); return say('The AI agent needs the passcode. It is asked once on this device.', {needPass: true, q: question}); }
+    if (!alreadyShown) history.push(Object.assign({role: 'user', content: question}, label ? {label: label} : {}));
     draw('Thinking...');
     const go_ = pane.querySelector('#askd-go');
     go_.disabled = true;
@@ -236,10 +267,21 @@
       return body;
     };
     try {
-      const out = await agent.ask(question, {post: post, ectx: async () => engineCtx(await ctx.engine) || {files: ctx}, onStep: (label) => draw('Looking up ' + label + '...')});
+      run = {steps: ['Loading the underwriting engine'], thought: '', stop: false};
+      draw();
+      await ensure();          // a job started from a button has not loaded the engine yet
+      await ctx.engine;
+      run.steps.push('Reading the question');
+      draw();
+      const out = await agent.ask(question, {post: post, ectx: async () => engineCtx(await ctx.engine) || {files: ctx},
+        onStep: (what) => { run.steps.push(what.charAt(0).toUpperCase() + what.slice(1)); draw(); },
+        onThought: (text) => { run.thought = text; draw(); },
+        shouldStop: () => !!(run && run.stop)});
+      run = null;
       const used = Array.from(new Set(out.steps.map((name) => (window.AskAgent.LABEL[name] || name))));
-      history.push({role: 'assistant', content: out.text || 'The AI gave no answer.', ai: true, trace: used, citations: out.sources || [], actions: []});
+      history.push({role: 'assistant', content: out.text || 'The AI gave no answer.', ai: true, trace: used, citations: out.sources || [], actions: [], done: out.actions || []});
     } catch (error) {
+      run = null;
       if (status === 401 && code === 'wrong_passcode') { setPass(''); agent.reset(); badge(); go_.disabled = false; return say('That passcode was not accepted. Enter it again.', {needPass: true, q: question}); }
       // Fall back to the site's own answer so the user is never left with nothing.
       let fallback = null;
@@ -254,8 +296,8 @@
 
   fab.onclick = () => { pane.classList.toggle('hidden'); if (!pane.classList.contains('hidden')) { probing = probeWider(); badge(); draw(); input.focus(); } };
   pane.querySelector('#askd-x').onclick = () => pane.classList.add('hidden');
-  pane.querySelector('#askd-clear').onclick = () => { history = []; if (agent) agent.reset(); save(); draw(); };
+  pane.querySelector('#askd-clear').onclick = () => { if (run) return; history = []; if (agent) agent.reset(); save(); draw(); };
   pane.querySelector('#askd-f').onsubmit = (event) => { event.preventDefault(); const text = input.value; input.value = ''; ask(text); };
   input.addEventListener('keydown', (event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); pane.querySelector('#askd-f').requestSubmit(); } });
-  window.AskDeals = {ask, wider: wider_, open() { pane.classList.remove('hidden'); draw(); }};
+  window.AskDeals = {ask, wider: wider_, missions: MISSIONS, open() { pane.classList.remove('hidden'); draw(); }};
 })();

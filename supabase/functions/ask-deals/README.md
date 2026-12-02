@@ -34,13 +34,25 @@ The AI key lives only in Supabase. It is never in this repository or on the publ
 - The function stores nothing. The conversation lives in the browser tab and is dropped on Clear or reload.
 - If the main model declines a request on safety grounds, the API retries it on a fallback model automatically.
 
+## What it can do
+
+21 tools. Look-ups: the buy list (including check-first and no-contract), one property, a 300-run simulation, a
+side-by-side comparison, contracts, distressed owners, private lenders, a lead's offer, a hypothetical underwrite,
+sold prices, market facts, the 14 hurdles, the open deal and what-ifs on it. Actions, all inside the user's
+browser and reversible: build a deal in the Deal model, switch its scenario, export the dashboard or Excel model,
+add a property to the decision note, save a property's figures, filter Leads to a lender, open a screen.
+
+A job can take up to 25 model calls. The pane shows each step live, has a Stop button, and lists the actions
+taken under the answer. Four one-click jobs appear when the box is empty.
+
 ## Safety rails
 
 - Passcode checked before any model call; only the live site's address is allowed to call the function.
 - The page can send only user and assistant turns. The instructions and the tool list are fixed in `index.ts`.
-- Every tool is read-only except `open_screen`, which only changes which screen is showing. No tool can
-  publish, email, bid or contact anyone.
-- Each question is capped at 8 model calls. If the function is down or busy, Ask Deals falls back to the
+- Look-up tools are read-only. Action tools change only the user's own screen or browser storage, report
+  what they changed and how to undo it, and are listed back to the user. No tool can publish, email, bid or
+  contact anyone.
+- Each question is capped at 25 model calls, and the user can stop it at any step. If the function is down or busy, Ask Deals falls back to the
   site's own rule-based answer.
 
 ## Tests

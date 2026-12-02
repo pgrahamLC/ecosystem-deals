@@ -1,0 +1,218 @@
+{
+ "schema": 1,
+ "generated": "2026-12-02",
+ "by": "rules",
+ "note": "Facts only: add the ANTHROPIC_API_KEY secret for a written briefing.",
+ "headline": "Nothing passes cleanly at guide; 17 clear the numbers but need the price checked, 6 pass at a lower bid.",
+ "points": [
+  "Strongest lead: Flat 87, Southmoor, Manchester, guide £37,000, max bid £184,500, passes in 100% of simulations (check: guide far below the district median).",
+  "3 contracts close within 45 days, first: Bristol Respite Rooms (Closes 2026-12-16).",
+  "6 contracts expected to open in the next 6 months."
+ ],
+ "action": "Read the legal pack for Flat 87, Southmoor and confirm the rent with the contract holder before bidding.",
+ "facts": {
+  "today": "2026-12-02",
+  "data_dates": {
+   "auction_lots": "2026-12-02",
+   "sold_prices": "2026-10-30",
+   "tenders": "2026-12-01",
+   "insolvency_check": "not running yet (needs the Companies House key)"
+  },
+  "buy": {
+   "underwritten": 314,
+   "pass_clean": 0,
+   "clear_but_check_price": 17,
+   "pass_at_lower_bid": 6,
+   "top_pass": [],
+   "top_check": [
+    {
+     "id": "lot:1136:lot-60528f7a6fe400f7",
+     "address": "Flat 87, Southmoor",
+     "town": "Manchester",
+     "guide": 37000,
+     "max_bid": 184500,
+     "yield_on_cost_pct": 29.6,
+     "contract": "North West Supported Accommodation (Young People) Flexible Purchasing System (TC160, Round 4)",
+     "auction_date": "2026-12-15",
+     "listing": "https://www.barnardmarcusauctions.co.uk/auctions/15-december-2026/743737/",
+     "why_check": "guide far below the district median",
+     "passes_in_pct": 100
+    },
+    {
+     "id": "lot:1127:lot-abdb25e9678d3686",
+     "address": "Flat 7, 10 Riverview Place",
+     "town": "Glasgow",
+     "guide": 15600,
+     "max_bid": 50500,
+     "yield_on_cost_pct": 19.7,
+     "contract": "Glasgow: Accommodation Only Services for People Experiencing Homelessness, Private Rented Sector Accommodation (GCC006634SW)",
+     "auction_date": null,
+     "listing": "https://www.townandcountrypropertyauctions.co.uk/search?page=17&view=List&order=2&token=PGNyaXRlcmlhIHBhZ2U9IjE2IiBwYWdlU2l6ZT0iMTAiIHNob3dBbGw9ImZhbHNlIiBvcmRlcj0iMiIgdmlldz0iMCIgLz41",
+     "why_check": "no sold prices to compare (Scotland)",
+     "passes_in_pct": 100
+    },
+    {
+     "id": "lot:1121:lot-353c9c5a49f9c38b",
+     "address": "Flat 65 Southmoor, Manchester",
+     "town": "Manchester",
+     "guide": 70000,
+     "max_bid": 184500,
+     "yield_on_cost_pct": 18.3,
+     "contract": "North West Supported Accommodation (Young People) Flexible Purchasing System (TC160, Round 4)",
+     "auction_date": null,
+     "listing": "https://online.auctionhouse.co.uk/lot/redirect/379079",
+     "why_check": "guide far below the district median",
+     "passes_in_pct": 100
+    }
+   ],
+   "top_lower": [
+    {
+     "id": "lot:1074:lot-a71efe098ff9b033",
+     "address": "Flat 2, 77 Victoria Street",
+     "town": "Manchester",
+     "guide": 25000,
+     "max_bid": 24000,
+     "yield_on_cost_pct": 8,
+     "contract": "North West Supported Accommodation (Young People) Flexible Purchasing System (TC160, Round 4)",
+     "auction_date": null,
+     "listing": "https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true",
+     "why_check": "guide far below the district median",
+     "passes_in_pct": 26
+    },
+    {
+     "id": "lot:205:lot-b6432d14bd966734",
+     "address": "163 Mab Lane, Liverpool",
+     "town": "Liverpool",
+     "guide": 38000,
+     "max_bid": 33000,
+     "yield_on_cost_pct": 7.3,
+     "contract": "FACT - Future Asylum Contracts Transformation",
+     "auction_date": null,
+     "listing": "https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=374792",
+     "why_check": "guide far below the district median",
+     "passes_in_pct": 4
+    },
+    {
+     "id": "lot:1235:lot-654f4664922ff95c",
+     "address": "Liverpool Studio 102 Pembroke Studios, Liverpool",
+     "town": "Liverpool",
+     "guide": 15000,
+     "max_bid": 13000,
+     "yield_on_cost_pct": 7.7,
+     "contract": "FACT - Future Asylum Contracts Transformation",
+     "auction_date": null,
+     "listing": "https://online.auctionhouse.co.uk/lot/redirect/381346",
+     "why_check": "guide far below the district median",
+     "passes_in_pct": 5
+    }
+   ],
+   "new_on_shortlist_since_last_week": "first briefing"
+  },
+  "contracts": {
+   "closing_within_45_days": [
+    {
+     "name": "Bristol Respite Rooms",
+     "buyer": "Bristol City Council",
+     "when": "Closes 2026-12-16",
+     "closes": "2026-12-16",
+     "days_left": 14
+    },
+    {
+     "name": "Bury High Needs Supported Accommodation for Young People 16+ (Strategic Partner)",
+     "buyer": "Bury Council",
+     "when": "Closes 2026-12-21",
+     "closes": "2026-12-21",
+     "days_left": 19
+    },
+    {
+     "name": "Rochdale Open Framework for Prevention Accommodation and Housing Support Services",
+     "buyer": "Rochdale Borough Council (with partners)",
+     "when": "Closes 2027-01-05",
+     "closes": "2027-01-05",
+     "days_left": 34
+    }
+   ],
+   "opening_next_6_months": [
+    {
+     "name": "Local Authority Housing Fund Rounds 1-4",
+     "buyer": "MHCLG",
+     "when": "Due now (window to 2026-12)",
+     "closes": null,
+     "days_left": null
+    },
+    {
+     "name": "CAS3 current regional contracts (Community Accommodation Service Tier 3)",
+     "buyer": "Ministry of Justice / HMPPS",
+     "when": "Pre-market engagement (2026-09-03)",
+     "closes": null,
+     "days_left": null
+    },
+    {
+     "name": "A Bed Every Night (ABEN)",
+     "buyer": "GMCA",
+     "when": "Award due (tender closed 2026-10-02)",
+     "closes": null,
+     "days_left": null
+    },
+    {
+     "name": "Glasgow: Accommodation Only Services for People Experiencing Homelessness, Private Rented Sector Accommodation (GCC006634SW)",
+     "buyer": "Glasgow City Council (Glasgow City HSCP)",
+     "when": "Overdue: stated 2026-11, check for a notice",
+     "closes": null,
+     "days_left": null
+    },
+    {
+     "name": "FACT - Future Asylum Contracts Transformation",
+     "buyer": "Home Office",
+     "when": "Overdue: stated 2026-11, check for a notice",
+     "closes": null,
+     "days_left": null
+    },
+    {
+     "name": "Bristol Family Temporary Accommodation (250 self-contained family homes, 10+ years)",
+     "buyer": "Bristol City Council",
+     "when": "Pre-market engagement (2026-11-26)",
+     "closes": null,
+     "days_left": null
+    }
+   ],
+   "new_tenders_not_on_file": 11
+  },
+  "distress": {
+   "new_insolvency_events": [],
+   "companies_in_insolvency": {
+    "companies": 0,
+    "checked": 0,
+    "listed": 0,
+    "newEvents": 0
+   }
+  }
+ },
+ "seen": {
+  "shortlist": [
+   "lot:1136:lot-60528f7a6fe400f7",
+   "lot:1127:lot-abdb25e9678d3686",
+   "lot:1121:lot-353c9c5a49f9c38b",
+   "lot:270:lot-da2a58d01998a122",
+   "lot:231:lot-17fe0984b8fbd497",
+   "lot:1162:lot-ed1d1e867ee356ae",
+   "lot:1243:lot-98d5d6f82eb1d551",
+   "lot:139:lot-7d2d8621e0675bd0",
+   "lot:4:lot-8ba94d613415710c",
+   "lot:1288:lot-9d7e65444b163450",
+   "lot:1303:lot-495cb71941b3ead2",
+   "lot:523:lot-5dafc9fe11fb2d79",
+   "lot:1115:lot-daa2358a1c5b4de5",
+   "lot:844:lot-279b6daefc8af2b1",
+   "lot:957:lot-646c8db50f2589c9",
+   "lot:360:lot-31acde6709ea198d",
+   "lot:486:lot-3e1e505de0bcd8da",
+   "lot:1074:lot-a71efe098ff9b033",
+   "lot:205:lot-b6432d14bd966734",
+   "lot:1235:lot-654f4664922ff95c",
+   "lot:1236:lot-7bbf6b05642fd316",
+   "lot:578:lot-1039005c646aa634",
+   "lot:968:lot-7c58c03305492103"
+  ]
+ }
+}

@@ -71,7 +71,28 @@
   css.textContent = '.dm-lender-table th,.dm-lender-table td{padding:6px 8px;border-bottom:1px solid #eef2f5;text-align:right;vertical-align:top}.dm-lender-table .l{text-align:left}.dm-lender-table th{font-size:11.5px;color:#5b6472;font-weight:600}';
   document.head.appendChild(css);
 
+  // For Ask Deals: load the lender summary without the Leads screen, and pick a lender from outside the panel.
+  function ensure() {
+    if (state.data) return Promise.resolve(state.data);
+    const qall = typeof window.qall === 'function' ? window.qall : (typeof globalThis.qall === 'function' ? globalThis.qall : null);
+    let owners = state.opts && state.opts.owners;
+    if (!owners) { try { owners = typeof D !== 'undefined' && D && D.ownersByKey ? D.ownersByKey : null; } catch (e) { owners = null; } }
+    if (!qall || !window.LendersModel) return Promise.reject(new Error('The loan records are not available on this page.'));
+    return load({qall: qall, owners: owners || {}});
+  }
   window.LCLenders = {
+    ensure: ensure,
+    data: function () { return state.data; },
+    pick: function (key) {
+      const d = state.data, r = d && d.rows.find(function (x) { return x.key === key; });
+      if (!r) return false;
+      state.picked = key;
+      if (state.opts && state.opts.onPick) state.opts.onPick(new Set(r.ownerKeys), r.name);
+      paint();
+      const host = state.opts && document.querySelector(state.opts.host);
+      if (host && host.querySelector('details')) { host.querySelector('details').open = true; host.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+      return true;
+    },
     mount: function (opts) {
       state.opts = opts;
       if (!window.LendersModel || !opts || !opts.qall) return Promise.resolve(null);

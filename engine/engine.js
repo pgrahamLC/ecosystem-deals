@@ -67,8 +67,10 @@
       getJson('../data/rent-scenarios.json'),
       getJson('../prices.json').catch(function () { return null; }),
       getJson('../data/tenders/bip.json').catch(function () { return null; }),
-      getJson('../data/contract-coverage.json').catch(function () { return null; })
+      getJson('../data/contract-coverage.json').catch(function () { return null; }),
+      getJson('../data/briefing.json').catch(function () { return null; })
     ]).then(function (v) {
+      S.briefing = v[11];
       S.data = {frameworks: E.applyCoverage(v[0], v[10]), partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9]};
       rebuild();
       show((location.hash.replace('#', '') || 'start').split('/')[0]);
@@ -292,6 +294,18 @@
     return h + '</tbody></table></div>';
   }
 
+  // The Monday briefing (scripts/briefing/weekly.mjs): written by Claude from the engine's facts, or facts only.
+  function briefCard() {
+    const b = S.briefing;
+    if (!b || !b.headline) return '';
+    const age = Math.round((Date.parse(S.R.today + 'T00:00:00Z') - Date.parse(String(b.generated) + 'T00:00:00Z')) / 86400000);
+    return '<div class="card brief"><div class="brief-k">This week · ' + esc(b.generated) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
+      + '<h2>' + esc(b.headline) + '</h2>'
+      + (b.points && b.points.length ? '<ul>' + b.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '')
+      + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(b.action) + '</p>' : '')
+      + '<p class="sub">' + esc(b.note || '') + ' Ask Deals → Weekly brief gives a live version.</p></div>';
+  }
+
   // ---------- Start: who uses this, for what ----------
   function startPage() {
     const lv = live();
@@ -305,6 +319,7 @@
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
     let h = '<h1 class="page">Acquisitions</h1>';
     h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(all.filter(LISTS.check[1]).length, 'pass, but check first') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
+    h += briefCard();
     const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
     if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
     h += '<div class="two"><div class="card"><h2>This month</h2>'
