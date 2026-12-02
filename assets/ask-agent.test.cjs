@@ -22,10 +22,21 @@ const run = (name, input) => { const r = A.runTool(name, input, ectx); return Ob
 
 test('find_properties returns engine figures and respects the filters', () => {
   const all = run('find_properties', {status: 'all', limit: 25});
-  assert.ok(all.underwritten_in_scope > 50);
+  assert.ok(all.underwritten_in_scope > 50, JSON.stringify(all).slice(0, 400));
   const pass = run('find_properties', {});
   assert.equal(pass.status, 'pass');
-  for (const p of pass.properties) { assert.match(p.verdict_at_guide, /Clears|Passes/); assert.ok(p.max_bid >= p.guide_price * 0.99); assert.ok(p.best_contract); }
+  for (const p of pass.properties) { assert.equal(p.ready_to_recommend, true); assert.equal(p.not_ready_because, undefined); assert.equal(p.bedrooms_assumed, undefined); assert.equal(p.figures_checked_on_auction_page, true); assert.match(p.verdict_at_guide, /Clears|Passes/); assert.ok(p.max_bid >= p.guide_price * 0.99); assert.ok(p.best_contract); }
+  const check = run('find_properties', {status: 'check_first', limit: 5});
+  for (const p of check.properties) { assert.equal(p.ready_to_recommend, false); assert.ok(p.not_ready_because.length); for (const k of p.not_ready_because) assert.ok(check.not_ready_meanings[k], k); }
+  const priory = run('get_property', {query: '131 Priory Road L4'});
+  // 131 Priory Road was once held at a £18,000 guide with no bedrooms; its lot page says £130,000+, 5-bed end terrace.
+  assert.equal(priory.found, true);
+  assert.equal(priory.guide_price, 130000);
+  assert.equal(priory.bedrooms_assumed, undefined);
+  assert.equal(priory.figures_checked_on_auction_page, true);
+  assert.equal(priory.ready_to_recommend, false);
+  assert.ok(priory.max_bid < priory.guide_price, 'fails at its real guide');
+  assert.match(priory.distress_signal, /None recorded/);
   const cheap = run('find_properties', {status: 'all', max_price: 60000, area: 'Salford'});
   assert.equal(cheap.area, 'Manchester');
   for (const p of cheap.properties) assert.ok(p.guide_price <= 60000);
@@ -112,5 +123,64 @@ test('the loop: a failed call drops the whole turn, a refusal is reported, and t
   assert.equal(refused.stop, 'refusal');
   const loop = await A.create().ask('x', {post: async () => ({stop_reason: 'tool_use', content: [{type: 'tool_use', id: 'a', name: 'get_hurdles', input: {}}]}), ectx: async () => ectx});
   assert.equal(loop.stop, 'step_limit');
-  assert.equal(loop.steps.length, 8);
+  assert.equal(loop.steps.length, A.MAX_STEPS);
+});
+
+test('new look-ups: simulation, comparison, the shortlist when nothing passes', () => {
+  const shortlist = run('find_properties', {status: 'check_first', limit: 5});
+  assert.ok(shortlist.matching > 0);
+  for (const p of shortlist.properties) assert.ok(p.not_ready_because && p.not_ready_because.length, 'each check-first row says why');
+  const first = shortlist.properties[0], second = shortlist.properties[1];
+  const sim = run('simulate_property', {query: first.address.split(',')[0] + ' ' + first.postcode});
+  assert.equal(sim.found, true);
+  assert.equal(sim.runs, 300);
+  assert.ok(sim.chance_no_hurdle_fails_at_guide_pct >= 0 && sim.chance_no_hurdle_fails_at_guide_pct <= 100);
+  assert.ok(Array.isArray(sim.what_moves_it_most));
+  const cmp = run('compare_properties', {queries: [first.address.split(',')[0] + ' ' + first.postcode, second.address.split(',')[0] + ' ' + second.postcode]});
+  assert.equal(cmp.properties.length, 2);
+  assert.ok(cmp.properties.every((p) => p.found && p.passes_in_pct_of_300_simulations != null));
+  assert.equal(run('compare_properties', {queries: ['one']})._error, true);
+  assert.equal(run('sold_prices', {postcode: 'EH1 1AA'}).found, false);
+  assert.match(run('sold_prices', {postcode: 'EH1 1AA'}).note, /Scotland/);
+  const district = run('sold_prices', {postcode: 'M14 5AA'});
+  assert.ok(district.median_all > 0 || district.median > 0);
+});
+
+test('actions say when they cannot run, and never claim to have acted', async () => {
+  for (const name of ['build_deal', 'switch_deal_scenario', 'export_deal']) {
+    const r = run(name, {annual_rent: 10000, price: 100000, scenario_id: 'x'});
+    assert.equal(r.done, false, name);
+  }
+  const store = {};
+  globalThis.localStorage = {getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }};
+  const first = run('find_properties', {status: 'check_first', limit: 1}).properties[0];
+  const q = first.address.split(',')[0] + ' ' + first.postcode;
+  const added = run('add_to_ic_note', {query: q});
+  assert.equal(added.done, true);
+  assert.equal(JSON.parse(store['lc-engine-note']).length, 1);
+  assert.match(run('add_to_ic_note', {query: q}).what_changed, /Already/);
+  const fig = run('set_property_figures', {query: q, rent_per_year: 3000});
+  assert.equal(fig.done, true);
+  assert.equal(fig.result_with_your_figures.rent_to_us_per_year, 3000);
+  assert.equal(run('set_property_figures', {query: q}).done, false);
+  const lenders = await A.runTool('find_lenders', {}, ectx);
+  assert.equal(JSON.parse(lenders.content).loaded, false);
+  delete globalThis.localStorage;
+});
+
+test('the loop: reports actions taken, runs async tools, and stops when asked', async () => {
+  globalThis.LCLenders = {ensure: async () => ({rows: [{key: 'Hope', name: 'Hope Capital', kind: 'bridging', borrowers: 2, homes: 9, loans: 3, overdue: 1, oldestMonths: 20, insolvent: 0, owners: []}], totals: {borrowers: 2, overdue: 1}})};
+  let calls = 0;
+  const replies = [
+    {stop_reason: 'tool_use', content: [{type: 'tool_use', id: 'l', name: 'find_lenders', input: {}}, {type: 'tool_use', id: 'o', name: 'open_screen', input: {screen: 'nowhere'}}]},
+    {stop_reason: 'end_turn', content: [{type: 'text', text: 'Hope Capital has 1 overdue bridging loan.'}]}
+  ];
+  const out = await A.create().ask('who lends?', {post: async (m) => { const r = replies[calls++]; if (calls === 2) { const res = m[m.length - 1].content; assert.equal(res.length, 2); assert.match(res[0].content, /Hope Capital/); } return r; }, ectx: async () => ectx});
+  assert.match(out.text, /Hope Capital/);
+  assert.deepEqual(out.actions, []);           // an open_screen that failed is not reported as done
+  delete globalThis.LCLenders;
+  let n = 0;
+  const stopped = await A.create().ask('long job', {post: async () => ({stop_reason: 'tool_use', content: [{type: 'tool_use', id: 'h' + n, name: 'get_hurdles', input: {}}]}), ectx: async () => ectx, shouldStop: () => ++n >= 2});
+  assert.equal(stopped.stop, 'stopped');
+  assert.equal(stopped.steps.length, 2);
 });

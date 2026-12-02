@@ -99,7 +99,9 @@
     if (fails.length) lines.push(esc('Fails hurdle ' + join(fails.map(function (x) { return x.n + ' (' + x.name.toLowerCase() + ')'; }))));
     else if (u.termFit === false) lines.push(esc('Contract term under the 7 years hurdle 14 needs'));
     else lines.push(esc('No hurdle fails. Open: 4 and 6 (IC to ratify), 14 (signed lease)'));
+    if (it.sim) lines.push(esc('Passes in ' + Math.round(it.sim.passRate * 100) + '% of ' + it.sim.runs + ' simulations at this price'));
     if (u.priceFlag) lines.push('<span class="warn">' + esc(u.priceFlag) + '</span>');
+    else if (u.noMedian) lines.push('<span class="warn">' + esc('No sold-price data for this district: the guide is not checked against recent sales') + '</span>');
     if (u.confidence === 'C' || u.mix.assumed) lines.push('<span class="warn">' + esc('Assumed: ' + u.confidenceWhy) + '</span>');
     return '<div class="card"><h2>Why it ' + (works ? 'works' : 'fails') + ' for Laurito</h2><ul class="plain">' + list(lines) + '</ul></div>';
   }
@@ -119,6 +121,7 @@
     const rows = tg.lines.map(function (l) {
       return '<li><span>' + esc(l.label) + '</span><span>' + (l.price == null ? 'no price works' : 'c.' + k(l.price) + ', ' + rel(l.vsGuide)) + '</span></li>';
     });
+    if (it.sim) rows.push('<li><span>Passes ' + Math.round(it.sim.confidence * 10) + ' simulations in 10</span><span>' + (it.sim.bid == null ? 'no price works' : 'c.' + k(it.sim.bid) + ', ' + rel(it.sim.bid / it.uw.price - 1)) + '</span></li>');
     rows.push('<li><span>10% to 12% gross</span><span>' + k(tg.grossBand.low) + ' to ' + k(tg.grossBand.high) + '</span></li>');
     const nofail = tg.lines[3].price;
     const helps = tg.noWorks != null && nofail != null && tg.noWorks > nofail ? 'Also helps: seller paying for works lifts the no-fail price to ' + k(tg.noWorks) : 'Also helps: a stated bed count and lease term firm up the figures';

@@ -1,5 +1,9 @@
 /* Upcoming Allsop catalogues, from the public search the website itself calls.
-   One request at a time. No login, no challenge bypass, no historical archive crawl. */
+   One request at a time. No login, no challenge bypass, no historical archive crawl.
+
+   Why it was switched off in November 2026, and the fix: the region search returns old lots still marked
+   "available" from auctions that have already happened (some over a year old). A lot is now kept only if it is
+   upcoming with an auction date from today on, or a result (sold or unsold) from the last 90 days. */
 import { areaMatch, saleTag } from './core.mjs';
 
 const PAUSE_MS = 600;
@@ -71,6 +75,13 @@ export async function collect({ source, now, fetchImpl = globalThis.fetch, pause
     if (/text\/html/i.test(type)) throw new Error('HTML page instead of catalogue JSON');
     return response.json();
   }
+  // Upcoming lots need an auction date from today on; results are kept for 90 days for comparables.
+  const resultsFrom = new Date(Date.parse(today + 'T00:00:00Z') - 90 * 86400000).toISOString().slice(0, 10);
+  function fresh(status, when) {
+    if (status === 'upcoming') return !!when && when >= today;
+    if (status === 'sold' || status === 'unsold') return !!when && when >= resultsFrom;
+    return false;
+  }
   function add(row, auction) {
     if (!row || seen.has(row.allsop_lotid)) return;
     const address = row.full_address || row.allsop_address || '';
@@ -82,18 +93,20 @@ export async function collect({ source, now, fetchImpl = globalThis.fetch, pause
     const words = [row.property_byline, row.allsop_propertybyline, row.main_byline, featureText, row.live_addendum, row.rent_notes].filter(Boolean).join(' ');
     const tag = saleTag(words);
     const status = statusOf(row.lot_status || row.allsop_lotstatus || row.lotStatus);
+    const when = day(row.auction_date, auction && auction.date);
+    if (!fresh(status, when)) { result.old_excluded = (result.old_excluded || 0) + 1; return; }
     const commercial = commercialLot(row, auction);
     const version = row.website_allsop_lot_version_id || row.version_id || row.allsop_lotid;
     result.lots.push({
       title: address,
       address,
       postcode: area.postcode || postcode,
-      lot_type: commercial ? 'Commercial' : (row.property_class || row.type || row.allsop_propertytype || ''),
+      lot_type: commercial ? 'Commercial' : [].concat(row.property_class || row.type || row.allsop_propertytype || '').filter(Boolean).join(', '),
       residential_subtype: commercial ? 'Commercial' : '',
       guide_price: Number(row.guide_price_lower) || null,
       guide_price_text: row.guide_price_text || row.price || null,
       sold_price: status === 'sold' ? Number(row.sale_price) || null : null,
-      auction_date: day(row.auction_date, auction && auction.date),
+      auction_date: when,
       status,
       source_url: 'https://www.allsop.co.uk/lot-overview/' + version,
       allsop_lotid: row.allsop_lotid,
@@ -169,5 +182,6 @@ export async function collect({ source, now, fetchImpl = globalThis.fetch, pause
     if (area && Object.prototype.hasOwnProperty.call(counts, area.town)) counts[area.town]++;
   }
   result.warnings.unshift('Upcoming Allsop catalogues read from the public search. In-area upcoming lots: ' + towns.map(town => town + ' ' + counts[town]).join(', ') + '.');
+  if (result.old_excluded) result.warnings.push(result.old_excluded + ' old Allsop lots (past auction dates still marked available, or results over 90 days old) were left out.');
   return result;
 }

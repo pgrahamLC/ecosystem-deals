@@ -129,7 +129,8 @@
   function lotKind(lot) {
     const type = [lot.property_type, lot.residential_subtype, lot.lot_type].filter(Boolean).join(' ');
     const title = lot.title || lot.address || '';
-    const beds = bedsFrom(title) || bedsFrom(type);
+    // Bedrooms read from the lot's own page come first (scripts/auctions/verify.mjs), then the title and type text.
+    const beds = (lot.bedrooms >= 1 && lot.bedrooms <= 12 ? +lot.bedrooms : null) || bedsFrom(title) || bedsFrom(type);
     const blob = type + ' ' + title;
     const house = /house|bungalow|cottage|terrace|semi-detached|detached/i.test(blob);
     const flat = /flat|maisonette|apartment|studio/i.test(blob);
@@ -610,7 +611,7 @@
     const count = supply.form === 'flat' ? 'flat_n' : supply.form === 'house' ? 'terr_n' : 'sales';
     if (row[field] == null) return {label: 'Sold prices', value: NOT, source: 'prices.json has ' + key + ' but not this property form.'};
     const guide = supply.guide ? ' Guide on the lot is ' + money(supply.guide) + '.' : '';
-    return {label: 'Sold prices', value: money(row[field]) + ' median, n=' + row[count], source: 'prices.json. Land Registry standard sales, 1 Oct 2025 to Aug 2026, for postcode district ' + key + '.' + guide};
+    return {label: 'Sold prices', value: money(row[field]) + ' median, n=' + row[count], source: 'prices.json. Land Registry standard sales' + (prices.window ? ', ' + prices.window.from + ' to ' + prices.window.to : '') + ', for postcode district ' + key + '.' + guide};
   }
   function ppsLine(pps, supply) {
     const city = cityToTown(supply.city) || supply.town;

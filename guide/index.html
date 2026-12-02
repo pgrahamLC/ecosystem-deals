@@ -75,13 +75,14 @@
   <tr><th>Filter</th><th>Meaning</th></tr>
   <tr><td><span class="pill good">Pass</span></td><td>Clears the numbers at the guide price. No hurdle fails; any open hurdles need evidence (for example a signed lease), not a better price.</td></tr>
   <tr><td>Pass at a lower bid</td><td>Fails at the guide, but passes at a price no more than 20% below it. The max bid shows the price that works.</td></tr>
-  <tr><td><span class="pill warn">Check first</span></td><td>Passes, but the price looks wrong: the guide is flagged as unreliable, or the max bid is more than twice the guide (often a placeholder guide or a misread listing). Check the listing before relying on it.</td></tr>
+  <tr><td><span class="pill warn">Check first</span></td><td>Passes, but the price cannot be trusted yet. Either the guide is under 35% of the Land Registry median for the postcode district (often a short lease, shared ownership or a part interest), or the max bid is more than twice the guide, or there is no sold-price data to check against (all Scottish properties, tagged "no sold-price check"). Read the legal pack before relying on it.</td></tr>
   <tr><td>No contract yet</td><td>Underwritten, but in a town with no contract on file. It cannot be a Pass until a contract for that town is added. The row says "numbers pass" where the price already works.</td></tr>
   <tr><td>All</td><td>Everything underwritten, including fails and properties with no contract yet.</td></tr>
 </table>
 <p><b>Which towns have contracts.</b> Greater Manchester, Bristol and Cheltenham come from the Partners site. Liverpool, Cheshire, Birmingham, Glasgow and Edinburgh are covered by the national asylum and probation contracts and by council contracts found on BiP Tracker (2 Dec 2026): Glasgow private rented accommodation (£178m, award pending), Edinburgh temporary accommodation purchasing system (£430m), Liverpool temporary and permanent accommodation (£191m) and the Birmingham open framework (£355m, 10-year leases, open to join).</p>
+<p><b>Passes in</b> is the share of 300 simulations in which no hurdle fails at the guide. It is worked out for properties that pass or nearly pass, a few seconds after the page loads. A max bid well above guide with "passes in 55%" is a weaker lead than one at 95%.</p>
 <p>Columns: guide price, <b>max bid</b> (the highest price that still clears every hurdle), how far the max bid is above or below guide, <b>yield on cost</b> (NOI over the all-in cost), the contract it best serves and whether a partner already holds it. Use the town filter, search and <b>CSV</b> to export the list.</p>
-<figure><img src="img/acq-buy.jpg" alt="Buy list table" loading="lazy"><figcaption>Buy list. An asterisk on the home type means the bedrooms were assumed.</figcaption></figure>
+<figure><img src="img/acq-buy.jpg" alt="Buy list table" loading="lazy"><figcaption>Buy list, Check first. "Passes in" is the share of 300 simulations that pass at the guide. An asterisk on the home type means the bedrooms were assumed.</figcaption></figure>
 
 <h3 id="acq-contracts">Contracts</h3>
 <p>Two views.</p>
@@ -99,9 +100,11 @@
   <tr><td>Purchase costs</td><td>Price → purchase tax for the right country → legal, survey, auction fee, LC fee → refurbishment, EPC allowance, contingency → <b>all-in cost</b>.</td></tr>
   <tr><td>Income to cash</td><td>Provider contract income → provider share → gross rent to us → every operating cost line → <b>NOI</b> → interest → <b>net cash to equity</b>, with cash on cash.</td></tr>
   <tr><td>Price that works</td><td>The max bid, and whether a price without works or a different contract would change the answer.</td></tr>
+  <tr><td>How sure is the price</td><td>300 simulations of this property. Each run redraws rent, voids, works cost, upkeep, exit yield, interest rate and (where it was assumed) the bed count, then re-runs the 14 hurdles. Shows the <b>chance it passes at the guide</b>, the <b>bid that passes 8 runs in 10</b>, the low, middle and high return, and which input moves the result most. The ranges used are listed in the section. They are assumptions: the simulation shows the effect of what we do not know, it does not replace a confirmed rent or the legal pack.</td></tr>
   <tr><td>14 hurdles</td><td>Each hurdle with its result: pass, fail or open (open means we need evidence, not a lower price).</td></tr>
   <tr><td>Contracts it could serve</td><td>Every live contract this home fits, and which partners operate in the town.</td></tr>
-  <tr><td>Assumptions</td><td>Every input, grouped as Rent, Acquisition, Works, Operating costs, Debt and exit. Change and <b>Apply to all</b>, or <b>Reset</b>.</td></tr>
+  <tr><td>This property: your figures</td><td>Type in what you know about this one property: price, type, number of homes, bedrooms, rent to us a year, works cost. <b>Apply to this property</b> re-runs it; nothing else changes. A typed rent is used as it stands. The Buy list marks the row "your figures". Saved in your browser; <b>Clear my figures</b> puts the listing back.</td></tr>
+  <tr><td>Assumptions</td><td>The house view, used for every property: Rent, Acquisition, Works, Operating costs, Debt and exit. Change and <b>Apply to all</b>, or <b>Reset</b>.</td></tr>
   <tr><td>Cash flow</td><td>Equity in, annual cash, exit value and returns over the hold.</td></tr>
   <tr><td>Lease evidence</td><td>Whether a lease or heads of terms is on file. Without it, hurdle 14 stays open.</td></tr>
 </table>
@@ -128,6 +131,8 @@
   <tr><td>Ungraded</td><td>Seller not stated.</td><td>Check the listing before acting.</td></tr>
 </table>
 <p>Click a count to show or hide that band. Squares are big blocks (5+ homes by default; change the threshold), dots are 1–4 homes, the number is homes at that site. Filter by receiver, lender or auction, search by owner, street or postcode, and download the list as CSV. A panel above the map lists owners with a <b>new</b> receiver, administrator, liquidator or strike-off notice since the last weekly check. <b>EPC pressure</b> (blocks that must reach EPC C by 2030) is off by default; it is a capital call, not distress.</p>
+<p><b>Who is handling them</b> appears once the weekly Companies House check is running: the insolvency practitioners and receivers on each live case, grouped by office, with the property-owning companies each is handling. They decide when the company's property is sold, so they are the people to introduce Laurito to.</p>
+<p><b>Private lenders behind these owners</b> is a panel above the map. It groups owners by who has lent to them, for three kinds of lender: bridging lenders, second-charge lenders and private individuals (counted together, not named). For each lender it shows the owners, the homes they hold, live loans, bridging loans 12 or more months old, the oldest loan, and how many of its borrowers are already in insolvency. <b>Show borrowers</b> lists that lender's borrowers, with a link to each one's charges at Companies House, and filters the map and list to them. A bridging loan usually runs about 12 months, so one still registered after that suggests an owner who has not refinanced or sold. A charge does not show the loan size, its term or a default, so treat loan age as a prompt to look, not a fact.</p>
 <p><b>Each row in the list</b> shows three things at a glance:</p>
 <ul>
   <li><b>Signs of distress</b> as chips: red for facts (for example "Lender-appointed receiver since 17 Nov 2026 (RM01)"), amber for warning signs (for example "Accounts overdue", "Director resigned"). The key above the map explains each band.</li>
@@ -166,8 +171,20 @@
 <figure><img src="img/site-deal.jpg" alt="Deal model with an example loaded: scenarios, verdict, key figures, evidence needed and hurdles" loading="lazy"><figcaption>Deal model with the NIM example loaded: scenarios, the verdict and figures, the evidence needed, and rents home by home against the MCC rent card.</figcaption></figure>
 
 <h3 id="comps">Comps</h3>
-<p>HM Land Registry sold prices since 2016 for each area, by local authority, district or sector, home type and years. A yield is shown only when the same lot states both rent and price.</p>
-<figure><img src="img/site-comps.jpg" alt="Comps sold prices" loading="lazy"><figcaption>Comps: median sold price by year, and the full table below.</figcaption></figure>
+<p>What homes sell for, from HM Land Registry sold prices since 2016. The screen reads top to bottom and everything on it is clickable.</p>
+<table>
+  <tr><th>Part</th><th>What it does</th></tr>
+  <tr><td>Place and type</td><td>Pick one of the six areas (Greater Manchester, Bristol, Cheltenham, Liverpool, Cheshire, Birmingham) and a type of home. The heading rewrites itself to the question being answered.</td></tr>
+  <tr><td>Jump to a postcode</td><td>Type a district (M14), a sector (BS5 6) or a full postcode. It opens the tightest area we hold for it.</td></tr>
+  <tr><td>Headline figures</td><td>Median sold price for the last complete year, with the current year so far beneath it; the change on the year before and since 2016; the middle half of sales; the number of sales; and £ per sq ft where floor areas are matched.</td></tr>
+  <tr><td>Price by year</td><td>The median each year, with a shaded band for the middle half of sales. Hover a year for its figures. The current year is drawn lighter because sales are still being registered.</td></tr>
+  <tr><td>By type of home</td><td>Flats, terraced, semi-detached and detached side by side. Click one to filter the whole screen.</td></tr>
+  <tr><td>Districts ranked</td><td>Every postcode district in the area, ordered by Cheapest, Dearest, Rising fastest or Most sales, each with its change on the year and a small trend line. Click a district to open it; it then shows its sectors (groups of streets) the same way. The trail above the figures takes you back up.</td></tr>
+  <tr><td>Rent on a 2-bed</td><td>The open-market rent and the housing allowance for the area, and how much of the market rent the allowance covers.</td></tr>
+  <tr><td>See the individual sales</td><td>Opens the detail fold and loads every sale in the cut, sortable, with a CSV download. The fold also holds the year-by-year table, £ per sq ft by type and the auction yield evidence.</td></tr>
+</table>
+<p>A median is shown only with 5 or more sales; areas below that are counted but not ranked. Sold prices refresh monthly. Scotland is not covered.</p>
+<figure><img src="img/site-comps.jpg" alt="Comps: headline figures, price by year, by type of home and districts ranked" loading="lazy"><figcaption>Comps for one district: headline figures, the price trend with a year hovered, home types, and the sectors within it.</figcaption></figure>
 
 <h3 id="tools">Analyst tools</h3>
 <table>
@@ -184,6 +201,8 @@
 <h3 id="ask">Ask Deals</h3>
 <p>A question box that answers from the same engine as Acquisitions and the files on this site. It gives the figure and where it comes from, and never makes one up.</p>
 <p>It has two modes. In <b>rules mode</b> (always available) it answers the question types in the table below. With the <b>AI agent</b> switched on, it can also combine lookups and answer follow-ups and what-ifs, such as "which Bristol lead is worth approaching first and what could we offer?" or "what if we paid £700k for the open deal?". The agent looks every figure up with the site's own engine and says what it looked up. The header reads "AI agent on" when it is active; the first time, choose <b>Ask the AI agent</b> and enter the passcode. If the agent is unavailable, you get the rules answer instead.</p>
+<p><b>Jobs for the AI agent.</b> With the agent on, Ask Deals takes whole pieces of work, not just questions. Four are one click away when the box is empty: <b>Best deals, ready for IC</b> (shortlists, compares, runs the simulations and adds the best to the decision note), <b>Stress-test the open deal</b> (scenarios and what-ifs, the most we could pay, then the dashboard export), <b>Who to call this week</b> (insolvencies, overdue bridging loans and receiver sales, with an offer for each) and <b>Weekly brief</b>. You can also type a job, such as "set up an 8-flat block in Salford at £600k with £60k rent in the deal model and export it".</p>
+<p>While it works you see each step, and <b>Stop</b> ends the job after the current step. It can act only inside your browser: build or switch a deal in the Deal model, export the dashboard or the Excel model, add properties to the decision note, save a property's figures, filter Leads to a lender, or open a screen. Everything it did is listed under <b>Actions taken</b>, and each can be undone where it happened. It cannot publish, email, bid or contact anyone.</p>
 <div class="grid2">
 <div>
 <table>
@@ -255,7 +274,7 @@
   <tr><td>Planning pipeline</td><td>Public planning applications</td><td>Weekly, Monday morning</td></tr>
   <tr><td>Contracts and tenders</td><td>Official notices, partner records, BiP Tracker</td><td>When refreshed; date in the Acquisitions header</td></tr>
   <tr><td>Housing allowance</td><td>Local Housing Allowance rates, gov.uk</td><td>Each April</td></tr>
-  <tr><td>Sold prices</td><td>HM Land Registry Price Paid</td><td>Retrieval date shown on Comps</td></tr>
+  <tr><td>Sold prices</td><td>HM Land Registry Price Paid</td><td>Monthly, after each Land Registry release. Date shown on Comps</td></tr>
   <tr><td>Ownership</td><td>HM Land Registry company-owned titles (CCOD)</td><td>Periodic</td></tr>
   <tr><td>Energy ratings</td><td>EPC register</td><td>Periodic</td></tr>
   <tr><td>Watchlist (band C)</td><td>Companies House signals, backtested</td><td>Date on the Leads key</td></tr>

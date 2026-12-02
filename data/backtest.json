@@ -1,0 +1,763 @@
+{
+ "built": "2026-12-02",
+ "sales_used": 1215729,
+ "valuation": {
+  "test_period": "2025-11 to 2026-10",
+  "overall": {
+   "model": {
+    "n": 14399,
+    "median_abs_error_pct": 13.5,
+    "within_10_pct": 40.1,
+    "within_20_pct": 65.1,
+    "median_bias_pct": -0.8
+   },
+   "old_method": {
+    "n": 14399,
+    "median_abs_error_pct": 17.2,
+    "within_10_pct": 31.2,
+    "within_20_pct": 56.6,
+    "median_bias_pct": -1.4
+   }
+  },
+  "coverage_pct": 100,
+  "by_area": {
+   "BS": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 10.5,
+     "within_10_pct": 48.9,
+     "within_20_pct": 74.3,
+     "median_bias_pct": -2.4
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 15.8,
+     "within_10_pct": 36.1,
+     "within_20_pct": 61.9,
+     "median_bias_pct": -2.5
+    }
+   },
+   "BA": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 15.8,
+     "within_10_pct": 35.4,
+     "within_20_pct": 60.1,
+     "median_bias_pct": 1.8
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 19.1,
+     "within_10_pct": 27.3,
+     "within_20_pct": 52.3,
+     "median_bias_pct": 0.6
+    }
+   },
+   "CW": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13.6,
+     "within_10_pct": 39.9,
+     "within_20_pct": 62,
+     "median_bias_pct": -1.1
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 18.6,
+     "within_10_pct": 29.1,
+     "within_20_pct": 53.8,
+     "median_bias_pct": -3.3
+    }
+   },
+   "WA": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 14.7,
+     "within_10_pct": 37.8,
+     "within_20_pct": 62.8,
+     "median_bias_pct": -1.5
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 19,
+     "within_10_pct": 25.9,
+     "within_20_pct": 53,
+     "median_bias_pct": -0.9
+    }
+   },
+   "CH": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 14.8,
+     "within_10_pct": 37.1,
+     "within_20_pct": 61.3,
+     "median_bias_pct": -0.8
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 19.3,
+     "within_10_pct": 27.8,
+     "within_20_pct": 52.1,
+     "median_bias_pct": -1.7
+    }
+   },
+   "SK": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 14.5,
+     "within_10_pct": 38.4,
+     "within_20_pct": 63.4,
+     "median_bias_pct": -0.5
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 17.9,
+     "within_10_pct": 31.1,
+     "within_20_pct": 53.6,
+     "median_bias_pct": -1
+    }
+   },
+   "OL": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13.5,
+     "within_10_pct": 39.9,
+     "within_20_pct": 65.3,
+     "median_bias_pct": 0
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 17.2,
+     "within_10_pct": 31.8,
+     "within_20_pct": 56.9,
+     "median_bias_pct": -3
+    }
+   },
+   "BL": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 12.4,
+     "within_10_pct": 41.1,
+     "within_20_pct": 66.8,
+     "median_bias_pct": -1.7
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 16.1,
+     "within_10_pct": 31.9,
+     "within_20_pct": 61.5,
+     "median_bias_pct": -0.7
+    }
+   },
+   "M": {
+    "model": {
+     "n": 799,
+     "median_abs_error_pct": 11.4,
+     "within_10_pct": 44.9,
+     "within_20_pct": 68.8,
+     "median_bias_pct": -0.2
+    },
+    "old_method": {
+     "n": 799,
+     "median_abs_error_pct": 16.7,
+     "within_10_pct": 33.4,
+     "within_20_pct": 57.7,
+     "median_bias_pct": -1.4
+    }
+   },
+   "WN": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13.5,
+     "within_10_pct": 40.5,
+     "within_20_pct": 66.8,
+     "median_bias_pct": -1.3
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 16.7,
+     "within_10_pct": 32.8,
+     "within_20_pct": 59.5,
+     "median_bias_pct": -1
+    }
+   },
+   "GL": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13,
+     "within_10_pct": 42.3,
+     "within_20_pct": 63.3,
+     "median_bias_pct": -0.2
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 16.7,
+     "within_10_pct": 32.4,
+     "within_20_pct": 55,
+     "median_bias_pct": 0.9
+    }
+   },
+   "DY": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 12.5,
+     "within_10_pct": 42.6,
+     "within_20_pct": 67,
+     "median_bias_pct": -1.3
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 16.1,
+     "within_10_pct": 32.9,
+     "within_20_pct": 59.8,
+     "median_bias_pct": -2.2
+    }
+   },
+   "B": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13.2,
+     "within_10_pct": 39.9,
+     "within_20_pct": 68,
+     "median_bias_pct": -0.8
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 14.8,
+     "within_10_pct": 35.1,
+     "within_20_pct": 61.8,
+     "median_bias_pct": -0.2
+    }
+   },
+   "WV": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13,
+     "within_10_pct": 40.3,
+     "within_20_pct": 67.3,
+     "median_bias_pct": -0.9
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 15.5,
+     "within_10_pct": 35,
+     "within_20_pct": 59.9,
+     "median_bias_pct": -2.2
+    }
+   },
+   "PR": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 15,
+     "within_10_pct": 36.5,
+     "within_20_pct": 62.3,
+     "median_bias_pct": -2.4
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 19.3,
+     "within_10_pct": 27.6,
+     "within_20_pct": 52.4,
+     "median_bias_pct": -2.5
+    }
+   },
+   "L": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13.8,
+     "within_10_pct": 39.1,
+     "within_20_pct": 62.8,
+     "median_bias_pct": 0.8
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 18.8,
+     "within_10_pct": 28.9,
+     "within_20_pct": 53,
+     "median_bias_pct": -0.3
+    }
+   },
+   "WS": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 14,
+     "within_10_pct": 37.9,
+     "within_20_pct": 66.1,
+     "median_bias_pct": -0.8
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 15.9,
+     "within_10_pct": 32.4,
+     "within_20_pct": 58.8,
+     "median_bias_pct": -0.7
+    }
+   },
+   "CV": {
+    "model": {
+     "n": 800,
+     "median_abs_error_pct": 13.4,
+     "within_10_pct": 39.9,
+     "within_20_pct": 64.5,
+     "median_bias_pct": -0.3
+    },
+    "old_method": {
+     "n": 800,
+     "median_abs_error_pct": 17.3,
+     "within_10_pct": 30.3,
+     "within_20_pct": 56.1,
+     "median_bias_pct": -2
+    }
+   }
+  },
+  "by_type": {
+   "flat": {
+    "n": 1568,
+    "median_abs_error_pct": 13.6,
+    "within_10_pct": 40.4,
+    "within_20_pct": 62.6,
+    "median_bias_pct": 0.7
+   },
+   "semi-detached": {
+    "n": 5207,
+    "median_abs_error_pct": 12.6,
+    "within_10_pct": 42.3,
+    "within_20_pct": 68.3,
+    "median_bias_pct": -1.2
+   },
+   "detached": {
+    "n": 3329,
+    "median_abs_error_pct": 17.1,
+    "within_10_pct": 32.2,
+    "within_20_pct": 56.2,
+    "median_bias_pct": 0
+   },
+   "terraced": {
+    "n": 4295,
+    "median_abs_error_pct": 12,
+    "within_10_pct": 43.5,
+    "within_20_pct": 69.2,
+    "median_bias_pct": -1.7
+   }
+  },
+  "with_own_last_sale": {
+   "n": 2203,
+   "median_abs_error_pct": 7.2,
+   "within_10_pct": 63.2,
+   "within_20_pct": 85.5,
+   "median_bias_pct": -3.6
+  },
+  "comparables_only": {
+   "n": 12196,
+   "median_abs_error_pct": 15,
+   "within_10_pct": 36,
+   "within_20_pct": 61.5,
+   "median_bias_pct": 0
+  },
+  "by_confidence": {
+   "high": {
+    "n": 10352,
+    "median_abs_error_pct": 11.6,
+    "within_10_pct": 44.7,
+    "within_20_pct": 70.9,
+    "median_bias_pct": -1
+   },
+   "medium": {
+    "n": 3424,
+    "median_abs_error_pct": 19.4,
+    "within_10_pct": 28.9,
+    "within_20_pct": 51.6,
+    "median_bias_pct": 0.1
+   },
+   "low": {
+    "n": 623,
+    "median_abs_error_pct": 23.9,
+    "within_10_pct": 26.2,
+    "within_20_pct": 43,
+    "median_bias_pct": -1
+   }
+  }
+ },
+ "auctions": {
+  "sold_lots": 259,
+  "hammer_to_guide": {
+   "n": 259,
+   "median_pct": 115,
+   "p25_pct": 108.7,
+   "p75_pct": 134.7,
+   "above_guide_pct": 95
+  },
+  "hammer_to_valuation": {
+   "n": 257,
+   "median_pct": 57.8,
+   "p25_pct": 44.5,
+   "p75_pct": 76.8
+  },
+  "note": "Hammer price as a share of the guide and of our comparable-sales valuation at the auction month. Auction lots often need work or have tenure issues, so they sell below the open-market value of a typical home."
+ },
+ "history": {
+  "assumption": "The model sells at the same 6% yield it buys at, with no growth in rent or price. A positive change here is upside the model does not count; a fall is a risk it does not price.",
+  "by_area": [
+   {
+    "area": "B",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 3.9,
+    "worst_3yr_change_pct": -3.3,
+    "worst_from": "2017 Q3",
+    "best_3yr_change_pct": 11.8,
+    "holds_with_a_fall_pct": 18.8
+   },
+   {
+    "area": "B",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 15.7,
+    "worst_3yr_change_pct": 3.3,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 28.2,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "BA",
+    "homes": "flats",
+    "holds": 12,
+    "median_3yr_change_pct": 2.85,
+    "worst_3yr_change_pct": -9.3,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 11.7,
+    "holds_with_a_fall_pct": 16.7
+   },
+   {
+    "area": "BA",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": -1.1,
+    "worst_3yr_change_pct": -4.1,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 7.8,
+    "holds_with_a_fall_pct": 58.3
+   },
+   {
+    "area": "BL",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 6.3,
+    "worst_3yr_change_pct": 0.8,
+    "worst_from": "2022 Q4",
+    "best_3yr_change_pct": 15.4,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "BL",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 15.25,
+    "worst_3yr_change_pct": 6.8,
+    "worst_from": "2023 Q4",
+    "best_3yr_change_pct": 23.8,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "BS",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 0.30000000000000004,
+    "worst_3yr_change_pct": -7.8,
+    "worst_from": "2018 Q4",
+    "best_3yr_change_pct": 13.2,
+    "holds_with_a_fall_pct": 46.9
+   },
+   {
+    "area": "BS",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 12.2,
+    "worst_3yr_change_pct": -1.6,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 28.9,
+    "holds_with_a_fall_pct": 6.3
+   },
+   {
+    "area": "CH",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 6.5,
+    "worst_3yr_change_pct": -12.2,
+    "worst_from": "2017 Q2",
+    "best_3yr_change_pct": 29.4,
+    "holds_with_a_fall_pct": 12.5
+   },
+   {
+    "area": "CH",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 11,
+    "worst_3yr_change_pct": 3.1,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 22.2,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "CV",
+    "homes": "flats",
+    "holds": 12,
+    "median_3yr_change_pct": 4.7,
+    "worst_3yr_change_pct": 1.4,
+    "worst_from": "2023 Q2",
+    "best_3yr_change_pct": 7.9,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "CV",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 5.5,
+    "worst_3yr_change_pct": 0.2,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 15.2,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "CW",
+    "homes": "flats",
+    "holds": 31,
+    "median_3yr_change_pct": 4.5,
+    "worst_3yr_change_pct": -9.4,
+    "worst_from": "2016 Q3",
+    "best_3yr_change_pct": 15.3,
+    "holds_with_a_fall_pct": 22.6
+   },
+   {
+    "area": "CW",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 12.25,
+    "worst_3yr_change_pct": 0.6,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 28.2,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "DY",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 7.3,
+    "worst_3yr_change_pct": 3.4,
+    "worst_from": "2023 Q2",
+    "best_3yr_change_pct": 9.7,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "DY",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 9.35,
+    "worst_3yr_change_pct": 5.8,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 15.9,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "GL",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": -1.7,
+    "worst_3yr_change_pct": -10.5,
+    "worst_from": "2018 Q3",
+    "best_3yr_change_pct": 10.6,
+    "holds_with_a_fall_pct": 59.4
+   },
+   {
+    "area": "GL",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 5.95,
+    "worst_3yr_change_pct": -2.6,
+    "worst_from": "2018 Q4",
+    "best_3yr_change_pct": 16.6,
+    "holds_with_a_fall_pct": 12.5
+   },
+   {
+    "area": "L",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 7.199999999999999,
+    "worst_3yr_change_pct": -7.8,
+    "worst_from": "2017 Q2",
+    "best_3yr_change_pct": 18.7,
+    "holds_with_a_fall_pct": 12.5
+   },
+   {
+    "area": "L",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 18.3,
+    "worst_3yr_change_pct": 5.3,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 27.8,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "M",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 2.75,
+    "worst_3yr_change_pct": -4.6,
+    "worst_from": "2020 Q2",
+    "best_3yr_change_pct": 17.2,
+    "holds_with_a_fall_pct": 28.1
+   },
+   {
+    "area": "M",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 21.85,
+    "worst_3yr_change_pct": 6.5,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 41.4,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "OL",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 6.1,
+    "worst_3yr_change_pct": 0.6,
+    "worst_from": "2023 Q2",
+    "best_3yr_change_pct": 16.1,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "OL",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 17.15,
+    "worst_3yr_change_pct": 9.9,
+    "worst_from": "2021 Q1",
+    "best_3yr_change_pct": 21.8,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "PR",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 6.5,
+    "worst_3yr_change_pct": 0.1,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 12.7,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "PR",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 9.7,
+    "worst_3yr_change_pct": 6.2,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 18.5,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "SK",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 4.550000000000001,
+    "worst_3yr_change_pct": -8.6,
+    "worst_from": "2018 Q2",
+    "best_3yr_change_pct": 15.6,
+    "holds_with_a_fall_pct": 28.1
+   },
+   {
+    "area": "SK",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 5.9,
+    "worst_3yr_change_pct": -9.9,
+    "worst_from": "2018 Q4",
+    "best_3yr_change_pct": 19.8,
+    "holds_with_a_fall_pct": 31.3
+   },
+   {
+    "area": "WA",
+    "homes": "flats",
+    "holds": 32,
+    "median_3yr_change_pct": 14.25,
+    "worst_3yr_change_pct": -10.5,
+    "worst_from": "2023 Q3",
+    "best_3yr_change_pct": 48.7,
+    "holds_with_a_fall_pct": 12.5
+   },
+   {
+    "area": "WA",
+    "homes": "houses",
+    "holds": 32,
+    "median_3yr_change_pct": 15.8,
+    "worst_3yr_change_pct": 5,
+    "worst_from": "2021 Q2",
+    "best_3yr_change_pct": 45.4,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "WN",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 13.7,
+    "worst_3yr_change_pct": 2.5,
+    "worst_from": "2021 Q2",
+    "best_3yr_change_pct": 25.4,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "WN",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 14.850000000000001,
+    "worst_3yr_change_pct": 10,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 19.2,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "WS",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 8.8,
+    "worst_3yr_change_pct": -0.7,
+    "worst_from": "2023 Q1",
+    "best_3yr_change_pct": 13.4,
+    "holds_with_a_fall_pct": 9.1
+   },
+   {
+    "area": "WS",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 9,
+    "worst_3yr_change_pct": 5.9,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 18.6,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "WV",
+    "homes": "flats",
+    "holds": 11,
+    "median_3yr_change_pct": 7.3,
+    "worst_3yr_change_pct": 3.8,
+    "worst_from": "2022 Q3",
+    "best_3yr_change_pct": 13.1,
+    "holds_with_a_fall_pct": 0
+   },
+   {
+    "area": "WV",
+    "homes": "houses",
+    "holds": 12,
+    "median_3yr_change_pct": 13.05,
+    "worst_3yr_change_pct": 9.1,
+    "worst_from": "2022 Q4",
+    "best_3yr_change_pct": 21.3,
+    "holds_with_a_fall_pct": 0
+   }
+  ]
+ }
+}

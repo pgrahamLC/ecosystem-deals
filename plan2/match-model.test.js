@@ -68,8 +68,12 @@ test('a commercial lot is not offered against a houses requirement', () => {
 test('sold prices for the Bristol example are the recorded district median', () => {
   const bristol = named('bristol-ea');
   const line = M.soldLine(prices, bristol.supply);
-  assert.match(line.value, /£355,000/);
-  assert.match(line.value, /n=365/);
+  const row = prices.districts[String(bristol.supply.postcode).split(' ')[0]];
+  const field = bristol.supply.form === 'flat' ? ['flat_med', 'flat_n'] : bristol.supply.form === 'house' ? ['terr_med', 'terr_n'] : ['all_med', 'sales'];
+  assert.ok(row[field[0]] > 0);
+  assert.ok(line.value.includes('£' + row[field[0]].toLocaleString('en-GB')));
+  assert.ok(line.value.includes('n=' + row[field[1]]));
+  assert.match(line.source, /\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}/);
 });
 
 test('rent and term parsers do not invent a landlord rent', () => {

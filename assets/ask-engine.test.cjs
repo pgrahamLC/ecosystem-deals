@@ -19,8 +19,31 @@ const e = {R, bip: read('data/tenders/bip.json'), owners, preModel: read('pre_di
 test('what should we buy: lists passes with a max bid and a contract', () => {
   const r = A.answer('What should we buy?', e);
   assert.deepEqual(r.trace, ['buy_list']);
-  assert.match(r.text, /pass the hurdles|passes the hurdles|No property/);
-  if (/max bid/.test(r.text)) assert.match(r.text, /For: /);
+  assert.match(r.text, /worth bidding on|no property .*I can recommend/);
+  if (/Most we should pay/.test(r.text)) assert.match(r.text, /Who would rent it/);
+});
+
+test('a property with an unchecked, suspicious or guessed figure is never recommended, and says why in plain words', () => {
+  const contract = {req: {name: 'FACT - Future Asylum Contracts Transformation'}, matches: []};
+  const site = (over, uw) => ({site: Object.assign({id: over.address, channel: 'auction', town: 'Liverpool', city: 'Liverpool', form: 'house', checked: true}, over),
+    uw: Object.assign({ok: true, verdict: {key: 'clear', label: 'Clears the numbers'}, price: 90000, ceiling: 120000, netYield: 0.09, headroom: 0.2, mix: {units: 1, beds: 3, assumed: false}}, uw || {}), contracts: [contract]});
+  const priory = site({address: '131 Priory Road, Liverpool L4 2SG', form: 'unknown', checked: false, uncheckedWhy: 'not checked'},
+    {price: 18000, ceiling: 33000, netYield: 0.122, priceFlag: 'Guide is 14% of the area median. Check tenure.', mix: {units: 1, beds: 2, assumed: true, why: '2-bed assumed.'}});
+  const good = site({address: '9 Good Street, Liverpool L4 1AA', band: 'B', bandWhy: 'The listing records a receiver or mortgagee sale'});
+  const r = A.answer('What should we buy?', {R: {sites: [priory, good]}, owners: [], lots: []});
+  const [recommended, rest] = r.text.split('more look good on paper');
+  assert.match(recommended, /1 property look worth bidding on/);
+  assert.match(recommended, /9 Good Street/);
+  assert.doesNotMatch(recommended, /Priory Road/);
+  assert.match(recommended, /a 3-bedroom house/);
+  assert.match(recommended, /Most we should pay: £120,000\. This is for buying the property/);
+  assert.match(recommended, /Is the seller in trouble\? Yes: The listing records a receiver/);
+  assert.match(rest, /Priory Road/);
+  assert.match(rest, /not been checked on the auctioneer's own page/);
+  assert.match(rest, /far below what homes usually sell for/);
+  assert.match(rest, /bedrooms is not stated/);
+  const none = A.answer('What should we buy?', {R: {sites: [priory]}, owners: [], lots: []});
+  assert.match(none.text, /no property I can recommend/);
 });
 
 test('which properties pass the hurdles goes to the buy list, not the hurdle list', () => {
@@ -65,4 +88,24 @@ test('definitions, evidence and scenarios', () => {
   assert.match(A.answer('What evidence do we need for the hurdles?', e).text, /14 · Years left on the lease: A signed lease/);
   assert.match(A.answer('Does this deal pass?', e).text, /No deal is open/);
   delete globalThis.lcGates;
+});
+
+test('a hurdle asked by number gets that hurdle, its bar and what fixes it', () => {
+  const site = {uw: {ok: true, run: {gates: {gates: [{n: 13, thresholdText: '1.25x contract income over the rent'}]}}}};
+  globalThis.lcGates = {plain: {13: ['Tenant income versus rent', 'Official name: Operator rent cover.']}, need: {13: 'The tenant contract income.'}};
+  const r = A.answer('What does hurdle 13 need?', {R: {sites: [site]}});
+  assert.deepEqual(r.trace, ['one_hurdle']);
+  assert.match(r.text, /Hurdle 13 · Tenant income versus rent/);
+  assert.match(r.text, /To pass: 1\.25x/);
+  assert.match(r.text, /Evidence that closes it: The tenant contract income/);
+  const numbers = A.answer('explain gate 2', {R: {sites: [site]}});
+  assert.match(numbers.text, /tested on the numbers/);
+  assert.notDeepEqual(A.answer('hurdle 15', {R: {sites: []}}) && A.answer('hurdle 15', {R: {sites: []}}).trace, ['one_hurdle']);
+  delete globalThis.lcGates;
+});
+
+test('"who has to sell" goes to the insolvency answer', () => {
+  const r = A.answer('Who has to sell in Manchester?', {R: {}, owners: []});
+  assert.deepEqual(r.trace, ['distressed_owners']);
+  assert.deepEqual(A.answer('which owners need to sell', {R: {}, owners: []}).trace, ['distressed_owners']);
 });

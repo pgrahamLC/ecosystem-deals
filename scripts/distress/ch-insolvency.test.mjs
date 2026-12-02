@@ -91,3 +91,28 @@ test('site merge: new filings join the old ones, status updates, unknown owners 
   assert.equal(owners[0].distress_class, 'checked');
   assert.equal(owners[1].ch_checked, undefined);
 });
+
+test('practitioners on live cases are kept, ceased ones dropped, and grouped by office as introducers', async () => {
+  const { practitionersOf, introducers } = await import('./ch-insolvency.mjs');
+  const ins = { cases: [{ type: 'in-administration', practitioners: [
+    { name: 'A Person', role: 'practitioner', appointed_on: '2026-10-01', address: { address_line_1: '1 Office Street', locality: 'Manchester', postal_code: 'm2 1aa' } },
+    { name: 'Old Person', role: 'practitioner', appointed_on: '2024-01-01', ceased_on: '2025-01-01', address: { postal_code: 'X1 1XX' } }] }] };
+  const people = practitionersOf(ins);
+  assert.equal(people.length, 1);
+  assert.deepEqual([people[0].postcode, people[0].case_type, people[0].role], ['M2 1AA', 'in administration', 'practitioner']);
+  assert.deepEqual(practitionersOf(null), []);
+  const list = introducers({ '1': { name: 'ONE LTD', status: 'administration', practitioners: people }, '2': { name: 'TWO LTD', status: 'liquidation', practitioners: [Object.assign({}, people[0], { name: 'B Person' })] }, '3': { name: 'THREE LTD' } });
+  assert.equal(list.length, 1);
+  assert.equal(list[0].companies.length, 2);
+  assert.deepEqual(list[0].practitioners, ['A Person', 'B Person']);
+});
+
+test('the insolvency endpoint is only called for companies in a process', async () => {
+  const { check } = await import('./ch-insolvency.mjs');
+  const calls = [];
+  const get = async (p) => { calls.push(p); if (/insolvency$/.test(p)) return { cases: [] }; if (/filing-history/.test(p)) return { items: [] }; return /00000001$/.test(p) ? { company_name: 'A', company_status: 'active' } : { company_name: 'B', company_status: 'administration' }; };
+  await check(get, '1');
+  assert.ok(!calls.some((p) => /insolvency$/.test(p)));
+  await check(get, '2');
+  assert.ok(calls.some((p) => /00000002\/insolvency$/.test(p)));
+});

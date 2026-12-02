@@ -30,27 +30,79 @@
     return new RegExp(area, 'i').test(t);
   }
   function passes(u) { return u && u.ok && (u.verdict.key === 'clear' || u.verdict.key === 'pass'); }
-  function suspect(u) { return !!u.priceFlag || (u.ceiling != null && u.ceiling > 2 * u.price); }
+  function suspect(u) { return !!u.priceFlag || !!u.noMedian || (u.ceiling != null && u.ceiling > 2 * u.price); }
   function contractOf(s) { const c = (s.contracts || [])[0]; return c ? c.req.name : 'no live contract'; }
   function homes(s) { const m = s.uw && s.uw.mix; return m && m.units > 1 ? m.units + ' homes' : (m && m.beds && m.beds !== 'shared' ? m.beds + '-bed ' : '') + (s.site.form === 'unknown' ? 'home' : s.site.form); }
 
   // ---------- what to buy ----------
+  // pack() with the check-first line placed after the first paragraph.
+  function packCheck(line, text, cites, actions, trace) {
+    if (line) { const at = text.indexOf('\n'); text = at < 0 ? text + line : text.slice(0, at) + line + text.slice(at); }
+    return pack(text, cites, actions, trace);
+  }
+  // Plain-English distress signal and contract fit, so an answer never implies a property is distressed or suits a
+  // contract without saying why.
+  function distressText(s) {
+    const site = s.site || {};
+    if (site.band === 'A' || site.band === 'B') return 'Yes: ' + (site.bandWhy || 'the listing names a receiver, lender or insolvency practitioner as the seller') + '.';
+    if (site.band === 'C') return 'Possibly: ' + (site.bandWhy || 'it is on a watchlist') + '.';
+    return 'None recorded. Nothing in the listing says the seller is a lender, a receiver or an insolvent company, so treat it as an ordinary auction sale.';
+  }
+  function fitText(s) {
+    const c = (s.contracts || [])[0];
+    if (!c) return '';
+    const m = (c.matches || []).filter(function (x) { return x.site && s.site && x.site.id === s.site.id; })[0];
+    const parts = m && m.fit && m.fit.parts ? m.fit.parts.filter(function (p) { return p.key === 'location' || p.key === 'type'; }).map(function (p) { return p.reason; }) : [];
+    return parts.join(' ');
+  }
+  // Why a property cannot be recommended yet, in plain words. Empty means every figure behind the max bid is checked.
+  function notReady(s) {
+    const u = s.uw || {}, site = s.site || {}, out = [];
+    if (site.channel === 'auction' && site.checked === false) out.push('the price, bedrooms and auction date have not been checked on the auctioneer\'s own page');
+    if (u.priceFlag) out.push('the guide price is far below what homes usually sell for in this postcode, so the listing may be wrong or the sale may be a short lease, shared ownership or part of a property');
+    if (u.mix && u.mix.assumed) out.push('the number of bedrooms is not stated, so it was guessed');
+    if (u.noMedian) out.push('there are no recent sold prices nearby to compare the guide with');
+    if (u.ceiling != null && u.price && u.ceiling > 2 * u.price) out.push('the most we could pay works out at more than twice the guide, which usually means something in the listing is wrong');
+    return out;
+  }
+  function ready(s) { return passes(s.uw) && !notReady(s).length; }
+  function money(v) { return v == null || !isFinite(v) ? 'unknown' : '£' + Math.round(v).toLocaleString('en-GB'); }
+  function bedsText(s) {
+    const m = s.uw && s.uw.mix;
+    if (m && m.units > 1) return m.units + ' homes';
+    if (m && m.beds === 'shared') return 'a shared house (HMO)';
+    const form = s.site.form === 'unknown' ? 'home' : s.site.form;
+    return m && m.beds ? (m.assumed ? 'a ' + form + ' (bedrooms not stated)' : 'a ' + m.beds + '-bedroom ' + form) : 'a ' + form;
+  }
   function answerBuy(q, e, trace) {
     trace.push('buy_list');
     const area = areaFrom(q);
     const all = e.R.sites.filter(function (s) { return s.uw.ok && s.contracts.length && siteIn(s, area); });
-    const pass = all.filter(function (s) { return passes(s.uw) && !suspect(s.uw); })
-      .sort(function (a, b) { return (b.uw.headroom || 0) - (a.uw.headroom || 0); });
-    const lower = all.filter(function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8; });
+    const pass = all.filter(ready).sort(function (a, b) { return (b.uw.headroom || 0) - (a.uw.headroom || 0); });
+    const check = all.filter(function (s) { return passes(s.uw) && !ready(s); }).sort(function (a, b) { return (b.uw.netYield || 0) - (a.uw.netYield || 0); });
+    const lower = all.filter(function (s) { return s.uw.verdict.key === 'fail' && s.uw.ceiling != null && s.uw.ceiling >= s.uw.price * 0.8 && !notReady(s).length; });
+    const where = area ? ' in ' + area : '';
+    let text;
     if (!pass.length) {
-      return pack('No property ' + (area ? 'in ' + area + ' ' : '') + 'passes the hurdles at its guide price today (' + all.length + ' underwritten).' + (lower.length ? ' ' + lower.length + ' would pass at a lower bid: ' + lower.slice(0, 3).map(function (s) { return s.site.address + ' (guide ' + k(s.uw.price) + ', max ' + k(s.uw.ceiling) + ')'; }).join('; ') + '.' : ''), [], [ACQ], trace);
+      text = 'Right now there is no property' + where + ' I can recommend. I priced ' + all.length + ' auction properties that could be leased under a contract, and none has all of its figures checked and still works at the auctioneer\'s guide price.';
+      if (lower.length) text += '\n\n' + lower.length + ' would work if bought below the guide price. For example: ' + lower.slice(0, 3).map(function (s) { return s.site.address.split(',').slice(0, 2).join(',') + ' (guide ' + money(s.uw.price) + '; most we should pay ' + money(s.uw.ceiling) + ')'; }).join('; ') + '.';
+    } else {
+      text = pass.length + ' propert' + (pass.length === 1 ? 'y' : 'ies') + where + ' look worth bidding on, out of ' + all.length + ' I priced.\n\n' + pass.slice(0, 6).map(function (s, i) {
+        return (i + 1) + '. ' + s.site.address + ': ' + bedsText(s) + '.'
+          + '\n   • Guide price: ' + money(s.uw.price) + '. This is the auctioneer\'s rough idea of the selling price, not what it will actually sell for.'
+          + '\n   • Most we should pay: ' + money(s.uw.ceiling) + '. This is for buying the property. Pay more than this and the deal stops meeting our investment rules.'
+          + '\n   • Return: at the guide price, the yearly rent we would collect is about ' + pct(s.uw.netYield) + ' of everything it costs to buy and get ready (this is called yield on cost).'
+          + '\n   • Who would rent it: it could be leased to a housing provider under "' + contractOf(s) + '". That is a public contract that pays for homes like this one.' + (fitText(s) ? ' Why it matches: ' + fitText(s) : '')
+          + '\n   • Is the seller in trouble? ' + distressText(s);
+      }).join('\n\n');
     }
-    const lines = pass.slice(0, 6).map(function (s, i) {
-      return (i + 1) + '. ' + s.site.address + ', ' + (s.site.town || s.site.city) + ' (' + homes(s) + '): guide ' + k(s.uw.price) + ', max bid ' + k(s.uw.ceiling) + ', yield on cost ' + pct(s.uw.netYield) + '. For: ' + contractOf(s) + '.';
-    });
-    return pack(pass.length + ' propert' + (pass.length === 1 ? 'y passes' : 'ies pass') + ' the hurdles at guide' + (area ? ' in ' + area : '') + ', out of ' + all.length + ' underwritten.\n' + lines.join('\n')
-      + (lower.length ? '\n' + lower.length + ' more pass at a lower bid.' : '') + '\nMax bid is the highest price at which no hurdle fails. Rent assumed at 80% of the housing allowance. Not a valuation.',
-      pass.slice(0, 6).map(function (s) { return {label: String(s.site.address).slice(0, 40), href: s.site.url || ''}; }).filter(function (c) { return c.href; }), [ACQ], trace);
+    if (check.length) {
+      text += '\n\n' + check.length + ' more look good on paper, but I am not recommending them yet because a key figure is unchecked or looks wrong:\n' + check.slice(0, 3).map(function (s) {
+        return '• ' + s.site.address.split(',').slice(0, 2).join(',') + ' (guide ' + money(s.uw.price) + '): ' + notReady(s).join('; ') + '.';
+      }).join('\n') + '\nOpen the listing and check these before relying on any figure.';
+    }
+    text += '\n\nHow this works: the rent is assumed to be 80% of the government housing allowance for the area and the number of bedrooms. These are not valuations. Always check the auctioneer\'s page and the legal pack before bidding.';
+    return pack(text, pass.concat(check).slice(0, 6).map(function (s) { return {label: String(s.site.address).slice(0, 40), href: s.site.url || ''}; }).filter(function (c) { return c.href; }), [ACQ], trace);
   }
 
   // ---------- one property ----------
@@ -113,7 +165,7 @@
     const rows = e.R.contracts.filter(function (c) { return c.stage.bucket !== 'other' && contractIn(c, area); });
     if (!rows.length) return pack('No live contract is on file' + (area ? ' for ' + area : '') + '. A blank is unknown, not a no.', [], [CONTRACTS], trace);
     return pack(rows.length + ' live or upcoming contracts' + (area ? ' cover ' + area : ' on file') + '.\n' + rows.slice(0, 8).map(function (c) {
-      const ok = c.matches.filter(function (m) { return passes(m.uw) && !suspect(m.uw) && siteIn(m, area); }).length;
+      const ok = c.matches.filter(function (m) { return ready(m) && siteIn(m, area); }).length;
       return '• ' + c.req.name + ' (' + c.req.buyer + '): ' + c.stage.label + (c.stage.deadline ? ', closes ' + day(c.stage.deadline) : '') + '. ' + ok + ' of our properties ' + (area ? 'in ' + area + ' ' : '') + 'pass for it' + (c.req.holders.length ? '; ' + c.req.holders.length + ' partner(s) hold it' : '') + '.';
     }).join('\n') + (rows.length > 8 ? '\n' + (rows.length - 8) + ' more in Acquisitions → Contracts.' : ''), [], [CONTRACTS], trace);
   }
@@ -242,12 +294,32 @@
       + '\nNeeds evidence is not a pass. A hurdle marked Fail needs a lower price or more rent, not paperwork.', [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
   }
 
+  // One hurdle by number: what it tests, the bar it has to clear, and what fixes it.
+  function answerHurdle(n, e, trace) {
+    trace.push('one_hurdle');
+    const G = gatesApi(), plain = (G && G.plain) || {}, need = (G && G.need) || {};
+    const name = plain[n] || ['Hurdle ' + n, ''];
+    // The bar is the same for every deal, so read it from any underwritten property; the open deal adds its own figure.
+    const any = e && e.R && e.R.sites ? e.R.sites.find(function (s) { return s.uw && s.uw.ok && s.uw.run; }) : null;
+    const row = any ? any.uw.run.gates.gates.find(function (g) { return g.n === n; }) : null;
+    const r = G && G.current && G.loaded && G.loaded() ? G.current() : null;
+    const mine = r && r.gates ? r.gates.find(function (g) { return g.n === n; }) : null;
+    const status = function (g) { return g.status === 'pass' ? 'passes' : g.status === 'fail' ? 'fails' : 'needs evidence'; };
+    return pack('Hurdle ' + n + ' · ' + name[0] + '\n' + name[1]
+      + (row && row.thresholdText ? '\nTo pass: ' + row.thresholdText : '')
+      + (need[n] ? '\nEvidence that closes it: ' + need[n] : '\nThis one is tested on the numbers. If it fails, a lower price or more rent fixes it, not paperwork.')
+      + (mine ? '\nOpen deal (' + G.loaded().title + '): ' + status(mine) + (mine.valueText && !/needs evidence/i.test(mine.valueText) ? ', at ' + mine.valueText : '') + '.' : ''),
+    [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);
+  }
+
   function answer(question, e) {
     const q = String(question || '').trim();
     const low = q.toLowerCase();
     if (!q || !e) return null;
     const trace = [];
     if (/\bs ?106\b|section 106|affordable housing/.test(low)) return answerS106(q, e, trace);
+    const hn = low.match(/\b(?:hurdle|gate)\s*(?:no\.?\s*|number\s*|#\s*)?(\d{1,2})\b/);
+    if (hn && +hn[1] >= 1 && +hn[1] <= 14) return answerHurdle(+hn[1], e, trace);
     if (/what (evidence|paper|documents?)|evidence (do|does|is) (we|needed|need)|needs? evidence (hurdles?|items?)|close the (open|amber)/.test(low)) return answerEvidence(q, trace);
     if (/(what|explain|why).{0,30}(scenarios?|options|buttons)|7 options|seven options/.test(low)) { const sc = answerScenarios(q, trace); if (sc) return sc; }
     if (/(this|the open|the loaded|current|our) deal|deal model (say|result)|does (it|the deal) (pass|clear)/.test(low)) return answerLoaded(q, trace);
@@ -256,7 +328,7 @@
     if (!e.R) return null;
     if (/\b(max(imum)? bid|max offer|most (we|should we|can we) (pay|bid|offer)|how much (to|should we|can we) (bid|pay|offer))\b/.test(low) || (/\b(does|will)\b.*\bpass\b/.test(low) && findSite(q, e))) return answerProperty(q, e, trace);
     if (/what (should|do|can|could) we buy|buy list|\b(which|what) (properties|homes|lots|deals|sites)\b.*\b(pass|clear|work|buy)|\bpass(es)? (the|our)? ?hurdles\b|best deals?|top (deals|properties)|anything (to buy|pass)/.test(low)) return answerBuy(q, e, trace);
-    if (/\b(receiver|receivership|administration|administrator|liquidat|insolven|winding.up|distress(ed)?|forced sale|who (has|needs) to sell|band a)\b/.test(low)) return answerDistress(q, e, trace);
+    if (/\b(receiver|receivership|administration|administrator|liquidat|insolven|winding.up|distress(ed)?|forced sale|(has|have|needs?|must) to sell|motivated sellers?|band a)\b/.test(low)) return answerDistress(q, e, trace);
     if (/\b(upcoming|forecast|next|coming up|opening|open soon|opens|closing|deadlines?|future|pipeline of)\b/.test(low) && /\b(contracts?|frameworks?|tenders?|opportunit)/.test(low)) return answerForecast(q, e, trace);
     if (/\b(contracts?|frameworks?|tenders?|dps)\b/.test(low)) return answerContracts(q, e, trace);
     return null;

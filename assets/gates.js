@@ -171,6 +171,10 @@
     });
     if (raw.scenario === 'down' || raw.scenario === 'base') base.scenario = raw.scenario;
     if (Array.isArray(raw.homes)) base.homes = raw.homes;
+    // A name and notes travel with a deal built by hand or by Ask Deals, so the exports carry them.
+    if (raw.title) base.title = String(raw.title).slice(0, 140);
+    if (Array.isArray(raw.notes)) base.notes = raw.notes.slice(0, 12).map(function (n) { return String(n).slice(0, 400); });
+    if (raw.source) base.source = String(raw.source).slice(0, 200);
     base.schema = 'ed-deal-1';
     return base;
   }
