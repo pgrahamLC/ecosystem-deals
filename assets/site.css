@@ -118,3 +118,22 @@ html body #distress_view .dm-row2 .dm-lab:first-child{margin-left:0}
 html body #distress_view .dm-row2 #dm_status{margin-left:auto}
 html body #distress_view details.dm-signs-key{border:0;background:none;padding:0}
 html body #distress_view details.dm-signs-key > summary{padding:2px 0;font-weight:400}
+
+/* Model inputs: blue on pale yellow, the same colour code as the appraisal tool. */
+html body .deal-v2 .deal-field input,
+html body .deal-v2 input.hurdle-in { background: #fff8db; color: #1f4fd1; font-weight: 600; border: 1px solid #e6d58a; }
+html body .deal-v2 .deal-field input:focus,
+html body .deal-v2 input.hurdle-in:focus { outline: 2px solid #1f4fd1; outline-offset: 1px; background: #fffbe8; }
+html body .deal-hurdle-settings .hurdle-table { width: 100%; border-collapse: collapse; }
+html body .deal-hurdle-settings .hurdle-table th,
+html body .deal-hurdle-settings .hurdle-table td { padding: 6px 8px; border-bottom: 1px solid var(--line, #e5e7eb); vertical-align: middle; text-align: left; font-size: 13px; }
+html body .deal-hurdle-settings .hurdle-table td:first-child { width: 56px; color: var(--muted, #6b7280); font-variant-numeric: tabular-nums; }
+html body .deal-hurdle-settings .hurdle-cell { white-space: nowrap; width: 150px; }
+html body .deal-hurdle-settings input.hurdle-in { width: 96px; height: 30px; min-height: 0; padding: 2px 8px; line-height: 1.2; box-sizing: border-box; border-radius: 4px; text-align: right; font-variant-numeric: tabular-nums; }
+html body .deal-hurdle-settings .hurdle-unit { display: inline-block; min-width: 26px; margin-left: 6px; color: var(--muted, #6b7280); font-size: 12px; }
+html body .deal-hurdle-settings tr.hurdle-changed td { background: #fffdf2; }
+html body .deal-hurdle-settings .hurdle-plan { margin-left: 6px; padding: 1px 6px; border-radius: 10px; background: #fde7c7; color: #8a4b00; font-size: 11px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) {
+  html body .deal-hurdle-settings .hurdle-table td:nth-child(4) { display: none; }
+  html body .deal-hurdle-settings .hurdle-table th:nth-child(4) { display: none; }
+}

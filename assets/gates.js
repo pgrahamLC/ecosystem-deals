@@ -5,6 +5,12 @@
   if (!G) return;
   const KEY = 'ed-gates-evidence-v1';
   const CFG = 'ed-gates-config-v1';
+  const HKEY = 'ed-gates-hurdles-v1';
+  // The hurdle settings you can type, kept apart from the deal. Same list as the Hurdles sheet of the appraisal tool.
+  const HURDLE_FIELDS = ['spreadsBp', 'multiples', 'profitOnCostMin', 'concentrationMax', 'phase1Equity', 'ltvMax', 'ltcFlag', 'dscrMin',
+    'downsideRentCut', 'downsideMultipleMin', 'downsideDscrMin', 'operatorCoverMin', 'leaseTermMin', 'taxRate'];
+  let originalHurdles = null;
+  let leaseTerm = '';
   let config = null;
   let evidence = {attribution: false, bridge: false, fees: false, term: false, cashOut: false};
   let scenario = 'base';
@@ -35,10 +41,42 @@
       const saved = JSON.parse(localStorage.getItem(CFG) || 'null');
       if (saved && config) config.anchors = Object.assign({}, config.anchors, saved);
     } catch (error) { /* keep the file */ }
+    try { applyHurdles(JSON.parse(localStorage.getItem(HKEY) || 'null')); } catch (error) { /* keep the file */ }
+  }
+  function hurdlesNow() {
+    const out = {};
+    if (!config) return out;
+    HURDLE_FIELDS.forEach((key) => { if (config[key] !== undefined) out[key] = JSON.parse(JSON.stringify(config[key])); });
+    return out;
+  }
+  function applyHurdles(saved) {
+    if (!saved || typeof saved !== 'object' || !config) return false;
+    let changed = false;
+    HURDLE_FIELDS.forEach((key) => {
+      if (saved[key] === undefined) return;
+      if (key === 'spreadsBp' && saved.spreadsBp && typeof saved.spreadsBp === 'object') {
+        Object.keys(saved.spreadsBp).forEach((k) => { const n = Number(saved.spreadsBp[k]); if (Number.isFinite(n)) { config.spreadsBp[k] = n; changed = true; } });
+      } else if (key === 'multiples' && Array.isArray(saved.multiples)) {
+        saved.multiples.forEach((row, i) => { const n = Number(row && row.multiple); if (config.multiples[i] && Number.isFinite(n) && n > 0) { config.multiples[i].multiple = n; changed = true; } });
+      } else if (saved[key] === null || saved[key] === '') {
+        if (key === 'profitOnCostMin' || key === 'phase1Equity') { config[key] = null; changed = true; }
+      } else {
+        const n = Number(saved[key]);
+        if (Number.isFinite(n)) { config[key] = n; changed = true; }
+      }
+    });
+    return changed;
+  }
+  function hurdlesDiffer(a, b) {
+    return JSON.stringify(a || {}) !== JSON.stringify(b || {});
   }
   function saveLocal() {
     try { localStorage.setItem(KEY, JSON.stringify(evidence)); } catch (error) { /* private mode */ }
     try { localStorage.setItem(CFG, JSON.stringify(config.anchors)); } catch (error) { /* private mode */ }
+    try {
+      if (hurdlesDiffer(hurdlesNow(), originalHurdles)) localStorage.setItem(HKEY, JSON.stringify(hurdlesNow()));
+      else localStorage.removeItem(HKEY);
+    } catch (error) { /* private mode */ }
   }
   function host() {
     const view = document.getElementById('deal_view');
@@ -106,6 +144,7 @@
       breakEvenUnlev: breakEven(result.exitNoi, result.exitNet, result.unlevered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       breakEvenLev: breakEven(result.exitNoi, result.exitNet, result.levered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       operatorCover: operatorIncome === '' || !(result.annualRent > 0) ? null : Number(operatorIncome) / result.annualRent,
+      leaseRemaining: leaseTerm === '' || !Number.isFinite(Number(leaseTerm)) ? null : Number(leaseTerm) - (Number(s.holdYears) || config.anchors.holdYears),
       annualLevered: annual.length ? annual : null
     };
   }
@@ -159,6 +198,7 @@
         testDebtRatePct: Math.round((anchors.debtCost || 0) * 1000) / 10,
         tenantIncome: operatorIncome,
         cheque: cheque,
+        leaseTermYears: leaseTerm,
         completionMonth: s.completionMonth == null ? 0 : s.completionMonth
       },
       scenario: scenario,
@@ -177,6 +217,7 @@
     if (raw.title) base.title = String(raw.title).slice(0, 140);
     if (Array.isArray(raw.notes)) base.notes = raw.notes.slice(0, 12).map(function (n) { return String(n).slice(0, 400); });
     if (raw.source) base.source = String(raw.source).slice(0, 200);
+    if (raw.hurdles && typeof raw.hurdles === 'object' && !Array.isArray(raw.hurdles)) base.hurdles = raw.hurdles;
     base.schema = 'ed-deal-1';
     return base;
   }
@@ -270,6 +311,7 @@
     }
     operatorIncome = file.assumptions.tenantIncome == null ? '' : String(file.assumptions.tenantIncome);
     cheque = file.assumptions.cheque == null ? '' : String(file.assumptions.cheque);
+    leaseTerm = file.assumptions.leaseTermYears == null ? '' : String(file.assumptions.leaseTermYears);
     scenario = file.scenario === 'down' ? 'down' : 'base';
     evidence = Object.assign({attribution: false, bridge: false, fees: false, term: false, cashOut: false}, file.evidence || {});
   }
@@ -418,6 +460,92 @@
   }
   function field(id, label, value, help, isDefault) {
     return '<label class="deal-field"><span>' + label + (isDefault ? ' <em class="deal-default">Default, you can change it</em>' : '') + '</span><input id="' + id + '" inputmode="decimal" value="' + esc(value == null ? '' : value) + '"><small class="deal-help">' + help + '</small></label>';
+  }
+  function pathGet(obj, path) {
+    return path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+  }
+  function pathSet(obj, path, value) {
+    const keys = path.split('.');
+    let at = obj;
+    keys.slice(0, -1).forEach((key) => { at = at[key]; });
+    at[keys[keys.length - 1]] = value;
+  }
+  function shown(value, unit) {
+    if (value == null || value === '') return '';
+    const n = Number(value);
+    if (!Number.isFinite(n)) return '';
+    return unit === '%' ? Math.round(n * 10000) / 100 : n;
+  }
+  // One row per blue input cell on the Hurdles sheet of the appraisal tool, in the same order.
+  // [gate, label, path in the gate file or the id of a deal field, unit, basis, blank allowed]
+  const HURDLE_ROWS = [
+    ['', 'Ten-year gilt', '#gate-gilt', '%', 'Anchor for every return hurdle. The CFO restates it monthly.'],
+    ['2', 'Unlevered IRR premium over gilts', 'spreadsBp.unleveredIrr', 'bp', 'Hurdle = gilt + premium.'],
+    ['3', 'Yield on cost margin over the exit yield', 'spreadsBp.yocOverExit', 'bp', 'Yield on cost must beat the exit yield by this much.'],
+    ['3', 'Yield on cost margin over the test interest rate', 'spreadsBp.yocOverDebt', 'bp', 'Yield on cost must also beat the test rate by this much.'],
+    ['3', 'Profit on cost, minimum', 'profitOnCostMin', '%', 'Blank = gilts compounded over the hold. Not set in the plan.', true],
+    ['4', 'Levered IRR premium over gilts', 'spreadsBp.leveredIrr', 'bp', 'Hurdle = gilt + premium.'],
+    ['4', 'Post-tax levered IRR premium over gilts', 'spreadsBp.postTax', 'bp', 'Hurdle = gilt + premium.'],
+    ['4', 'Corporation tax rate', 'taxRate', '%', 'Main rate, stand alone, no group relief.'],
+    ['4', 'Equity multiple, hold up to 3 years', 'multiples.0.multiple', 'x', 'Minimum. IC to ratify, December 2026.'],
+    ['4', 'Equity multiple, hold 3 to 5 years', 'multiples.1.multiple', 'x', 'Minimum. IC to ratify, December 2026.'],
+    ['4', 'Equity multiple, hold 5 years or more', 'multiples.2.multiple', 'x', 'Minimum. IC to ratify, December 2026.'],
+    ['6', 'Cash-on-cash premium over gilts', 'spreadsBp.cashOnCash', 'bp', 'Floor = gilt + premium. IC to ratify, December 2026.'],
+    ['6', 'Concentration limit, share of Phase 1 equity', 'concentrationMax', '%', 'Peak equity can be at most this share of Phase 1 equity.'],
+    ['6', 'Phase 1 equity, £', 'phase1Equity', '£', 'Blank = the concentration limit is not tested.', true],
+    ['6', 'Approved cheque for this deal, £', '#gate-cheque', '£', 'Blank = concentration limit only.'],
+    ['7', 'Test interest rate', '#gate-debt', '%', 'The hurdles use this rate. It is separate from the interest on this loan.'],
+    ['7', 'Leverage spread over the test rate', 'spreadsBp.leverageSpread', 'bp', 'Yield on cost must beat the test rate by this much.'],
+    ['8', 'Loan-to-value, maximum', 'ltvMax', '%', 'At all times.'],
+    ['8', 'Loan-to-cost cash-out trigger', 'ltcFlag', '%', 'Above this needs IC approval.'],
+    ['9', 'Interest cover (DSCR), minimum', 'dscrMin', 'x', 'Year one stabilised income, after LC fees.'],
+    ['10', 'Refinance rate stress', 'spreadsBp.refiStress', 'bp', 'DSCR must still clear with the rate this much higher.'],
+    ['11', 'Break-even exit yield headroom', 'spreadsBp.breakEven', 'bp', 'Minimum gap over the exit yield.'],
+    ['12', 'Worse case: exit yield moved out', 'spreadsBp.downsideExit', 'bp', 'Worse case definition.'],
+    ['12', 'Worse case: rent cut', 'downsideRentCut', '%', 'Worse case definition.'],
+    ['12', 'Worse case: equity multiple, minimum', 'downsideMultipleMin', 'x', 'Equity returned in full.'],
+    ['12', 'Worse case: DSCR, minimum', 'downsideDscrMin', 'x', 'Debt still covered.'],
+    ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Tenant contract income over the rent.'],
+    ['13', "Tenant's contract income, £ a year", '#gate-income', '£', 'Blank = hurdle 13 needs evidence. A blank is not a pass.'],
+    ['14', 'Lease left at sale for a long income price, years', 'leaseTermMin', 'yrs', 'Less than this and the exit is valued on vacant possession or short income.'],
+    ['14', 'Lease length from rent start, years (this deal)', '#deal-lease-term', 'yrs', 'Years left at sale = this minus the hold.']
+  ];
+  function hurdleSettingsHtml(file) {
+    const anchors = config.anchors;
+    const own = {
+      'gate-gilt': [engaged ? file.assumptions.giltPct : shown(anchors.gilt, '%'), originalAnchors && shown(originalAnchors.gilt, '%')],
+      'gate-debt': [engaged ? file.assumptions.testDebtRatePct : shown(anchors.debtCost, '%'), originalAnchors && shown(originalAnchors.debtCost, '%')],
+      'gate-cheque': [cheque, null],
+      'gate-income': [operatorIncome, null],
+      'deal-lease-term': [leaseTerm, null]
+    };
+    const fileDown = engaged && deal && ((deal.assumptions.downsideRentCutPct !== '' && deal.assumptions.downsideRentCutPct != null) || (deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null));
+    let changed = 0;
+    const rows = HURDLE_ROWS.map(([gate, label, path, unit, basis, blankOk]) => {
+      let value;
+      let plan;
+      let input;
+      if (path[0] === '#') {
+        const id = path.slice(1);
+        value = own[id][0];
+        plan = own[id][1];
+        input = '<input id="' + id + '" class="hurdle-in" inputmode="decimal" value="' + esc(value == null ? '' : value) + '" aria-label="' + esc(label) + '">';
+      } else {
+        value = shown(pathGet(config, path), unit);
+        plan = shown(pathGet({spreadsBp: {}, multiples: [], ...originalHurdles}, path), unit);
+        if (path === 'spreadsBp.refiStress' && value === '') value = shown(config.spreadsBp.leverageSpread, unit);
+        input = '<input class="hurdle-in" data-hurdle="' + path + '" data-unit="' + unit + '"' + (blankOk ? ' data-blank="1"' : '') + ' inputmode="decimal" value="' + esc(value) + '" aria-label="' + esc(label) + '">';
+      }
+      const differs = plan != null && String(plan) !== String(value);
+      if (differs) changed += 1;
+      let note = basis;
+      if (gate === '12' && fileDown && /exit yield moved|rent cut/.test(label)) note = 'This deal file sets its own worse case, so this row is not used for it.';
+      return '<tr' + (differs ? ' class="hurdle-changed"' : '') + '><td>' + esc(gate) + '</td><td>' + esc(label) + '</td><td class="hurdle-cell">' + input + '<span class="hurdle-unit">' + esc(unit) + '</span></td><td>' + esc(note) + (differs ? ' <b class="hurdle-plan">Plan: ' + esc(plan === '' ? 'blank' : plan) + '</b>' : '') + '</td></tr>';
+    }).join('');
+    return '<section class="bd-chart deal-hurdle-settings"><div class="deal-hurdles-head"><h2>Hurdle settings</h2>'
+      + (changed ? '<button type="button" class="btn sec" id="hurdle-reset">Reset to the plan (' + changed + ' changed)</button>' : '')
+      + '</div><p class="foot">Blue cells are inputs, as in the appraisal tool. A change re-runs all 14 hurdles straight away, stays on this computer and travels in the deal file when you save it.</p>'
+      + '<div class="scroll"><table class="hurdle-table"><thead><tr><th>Hurdle</th><th>Setting</th><th>Value</th><th>Basis</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
   function bar(row) {
     const width = row.status === 'pass' ? 100 : (row.status === 'fail' ? 70 : 36);
@@ -583,7 +711,7 @@
     if (dealTab === 'inputs') {
       pane = step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
     } else if (dealTab === 'hurdles') {
-      if (!ready) pane = '<section class="bd-chart"><h2>Hurdles</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
+      if (!ready) pane = '<section class="bd-chart"><h2>Hurdles</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>' + hurdleSettingsHtml(file);
       else {
         const tight = PLAIN[result.binding.n] ? PLAIN[result.binding.n][0] : result.binding.name;
         const tiles = [['Cleared', result.cleared + ' of 14'], ['Tightest hurdle', result.binding.n + ' ' + tight], ['Worse case', result.downside === 'PASS' ? 'Holds' : 'Fails']];
@@ -611,7 +739,8 @@
           + screenHtml(result)
           + '<details class="bd-fold"><summary>Official hurdle names</summary><div class="scroll"><table><thead><tr><th>Hurdle</th><th>Status</th><th>Value</th><th>Test</th></tr></thead><tbody>'
           + result.gates.map((gate) => '<tr><td>' + gate.n + ' ' + esc(gate.name) + '</td><td>' + gate.status + '</td><td>' + esc(gate.valueText) + '</td><td>' + esc(gate.thresholdText) + '</td></tr>').join('')
-          + '</tbody></table></div></details>';
+          + '</tbody></table></div></details>'
+          + hurdleSettingsHtml(file);
       }
     } else if (!ready) {
       // Summary before anything is filled: say what is needed and ask for the three figures right here.
@@ -641,6 +770,11 @@
     deal = parsed && parsed.scenarios ? mergeScenario(parsed, scenarioId || parsed.activeScenario) : normaliseDeal(parsed);
     engaged = true;
     fileMessage = catalogue ? 'Example loaded. The hurdles have been run again.' : 'Deal loaded on this computer. The hurdles have been run again.';
+    const carried = (deal && deal.hurdles) || (parsed && parsed.hurdles);
+    if (carried && hurdlesDiffer(carried, hurdlesNow()) && applyHurdles(carried)) {
+      saveLocal();
+      fileMessage += ' This file carries its own hurdle settings, and they are now in use. Change or reset them on the Hurdles tab.';
+    }
     remember();
     if (typeof uwUpdate === 'function') uwUpdate();
     else schedulePaint();
@@ -650,7 +784,7 @@
   function evaluate(scenarioId, overrides) {
     if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
     const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
-      operatorIncome: operatorIncome, cheque: cheque, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
+      operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
     try {
       const base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
       const o = overrides || {};
@@ -673,7 +807,7 @@
       return {error: String(error && error.message || error)};
     } finally {
       deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
-      cheque = keep.cheque; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
+      cheque = keep.cheque; leaseTerm = keep.leaseTerm; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
     }
   }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
@@ -696,6 +830,7 @@
   function downloadDeal() {
     const payload = engaged && deal ? deal : blankDeal();
     payload.schema = 'ed-deal-1';
+    payload.hurdles = hurdlesNow();
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -716,6 +851,7 @@
     evidence = {attribution: false, bridge: false, fees: false, term: false, cashOut: false};
     operatorIncome = '';
     cheque = '';
+    leaseTerm = '';
     scenario = 'base';
     if (originalAnchors && config) config.anchors = JSON.parse(JSON.stringify(originalAnchors));
     if (typeof UW !== 'undefined' && UW.defaults) UW.state = UW.defaults();
@@ -803,6 +939,50 @@
         schedulePaint();
       };
     });
+    node.querySelectorAll('[data-hurdle]').forEach((input) => {
+      input.onchange = () => {
+        const path = input.dataset.hurdle;
+        const unit = input.dataset.unit;
+        const raw = input.value.trim().replace(/[£,%\s]/g, '');
+        let value;
+        if (raw === '' && input.dataset.blank) value = null;
+        else {
+          const n = Number(raw);
+          if (raw === '' || !Number.isFinite(n) || n < 0 || (unit === '%' && n > 100) || (unit === 'x' && n <= 0)) { schedulePaint(); return; }
+          value = unit === '%' ? n / 100 : n;
+        }
+        pathSet(config, path, value);
+        saveLocal();
+        if (engaged && deal) { deal.hurdles = hurdlesNow(); remember(); }
+        if (typeof uwUpdate === 'function') uwUpdate();
+        else schedulePaint();
+      };
+    });
+    const leaseInput = node.querySelector('#deal-lease-term');
+    if (leaseInput) leaseInput.onchange = () => {
+      const raw = leaseInput.value.trim();
+      if (raw !== '' && !(Number(raw) >= 0)) { schedulePaint(); return; }
+      leaseTerm = raw;
+      if (engaged && deal) { deal.assumptions.leaseTermYears = raw; remember(); }
+      schedulePaint();
+    };
+    const hurdleReset = node.querySelector('#hurdle-reset');
+    if (hurdleReset) hurdleReset.onclick = () => {
+      applyHurdles(originalHurdles);
+      if (!originalHurdles.spreadsBp || originalHurdles.spreadsBp.refiStress == null) delete config.spreadsBp.refiStress;
+      if (originalAnchors) {
+        config.anchors.gilt = originalAnchors.gilt;
+        config.anchors.debtCost = originalAnchors.debtCost;
+        if (engaged && deal) {
+          deal.assumptions.giltPct = Math.round(originalAnchors.gilt * 100000) / 1000;
+          deal.assumptions.testDebtRatePct = Math.round(originalAnchors.debtCost * 100000) / 1000;
+        }
+      }
+      if (engaged && deal) { delete deal.hurdles; remember(); }
+      saveLocal();
+      if (typeof uwUpdate === 'function') uwUpdate();
+      else schedulePaint();
+    };
     const setDeal = (id, apply) => {
       const input = node.querySelector('#' + id);
       if (!input) return;
@@ -943,9 +1123,10 @@
   }
   function boot() {
     fetch('data/rents/landlord-rent-card.json?v=20261213', {cache: 'no-store'}).then((response) => response.ok ? response.json() : null).then((card) => { rentCard = card; schedulePaint(); }).catch(() => { rentCard = null; });
-    fetch('data/market-entry/gates.json?v=20261117-gates', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
+    fetch('data/market-entry/gates.json?v=20261203-hurdles', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
       config = data;
       originalAnchors = JSON.parse(JSON.stringify(config.anchors));
+      originalHurdles = hurdlesNow();
       loadLocal();
       restoreDeal();
       paint();

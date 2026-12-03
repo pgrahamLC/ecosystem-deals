@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-17",
-  "howToUpdate": "Change the anchors and every threshold recalculates. Gilts and the debt cost are implied by the published today figures and are to be confirmed by the CFO. Do not waive a gate here.",
+  "howToUpdate": "Change the anchors and every threshold recalculates. Gilts and the debt cost are implied by the published today figures and are to be confirmed by the CFO. Do not waive a gate here. Every threshold here can also be typed on the Model Hurdles tab; that change stays on the computer it was typed on.",
   "anchors": {
     "gilt": 0.05,
     "debtCost": 0.065,
@@ -16,7 +16,8 @@
     "cashOnCash": 200,
     "leverageSpread": 100,
     "breakEven": 100,
-    "downsideExit": 50
+    "downsideExit": 50,
+    "refiStress": 100
   },
   "downsideRentCut": 0.1,
   "taxRate": 0.25,
@@ -28,8 +29,20 @@
   "operatorCoverMin": 1.25,
   "concentrationMax": 0.4,
   "multiples": [
-    {"maxYears": 3, "multiple": 1.5},
-    {"maxYears": 5, "multiple": 1.6},
-    {"maxYears": 99, "multiple": 1.7}
-  ]
+    {
+      "maxYears": 3,
+      "multiple": 1.5
+    },
+    {
+      "maxYears": 5,
+      "multiple": 1.6
+    },
+    {
+      "maxYears": 99,
+      "multiple": 1.7
+    }
+  ],
+  "profitOnCostMin": null,
+  "phase1Equity": null,
+  "leaseTermMin": 15
 }
