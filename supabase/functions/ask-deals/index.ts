@@ -231,7 +231,12 @@ async function dealsAction(input, store, json) {
   }
 }
 
-// callAI(params) resolves to the model's message, or throws an error carrying a numeric .status.
+function cleanDetail(value, max) {
+  return String(value == null ? '' : value).replace(/sk-ant-[A-Za-z0-9_-]+/g, '[key]').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+// callAI(params) resolves to the model's message, or throws an error carrying a numeric .status, and where known
+// a .type and a .detail message from the AI provider.
 // store is the team deal store, or null when it is not available.
 export async function handle(req, env, callAI, store) {
   const cors = corsFor(req.headers.get('origin') || '', env);
@@ -259,10 +264,14 @@ export async function handle(req, env, callAI, store) {
     message = await callAI(buildParams(input.messages, env));
   } catch (error) {
     const status = error && typeof error.status === 'number' ? error.status : 0;
-    if (status === 429) return json(429, {error: 'busy'});
-    if (status === 401 || status === 403) return json(503, {error: 'not_configured'});
-    if (status === 400) return json(400, {error: 'ai_rejected'});
-    return json(502, {error: status ? 'ai_error' : 'ai_unreachable'});
+    // The reason goes back to the page, which has already passed the passcode check. It is the AI provider's own
+    // error type and message (for example, no credit on the account); it never contains the key.
+    const detail = {status, type: cleanDetail(error && error.type, 60), message: cleanDetail(error && error.detail, 300)};
+    if (typeof console !== 'undefined') console.error('ask-deals: AI call failed', JSON.stringify(detail));
+    if (status === 429) return json(429, {error: 'busy', detail});
+    if (status === 401 || status === 403) return json(503, {error: 'not_configured', detail});
+    if (status === 400) return json(400, {error: 'ai_rejected', detail});
+    return json(502, {error: status ? 'ai_error' : 'ai_unreachable', detail});
   }
   if (!message || !Array.isArray(message.content)) return json(502, {error: 'empty_answer'});
   // The content goes back whole: the page must return assistant turns exactly as they arrived.
@@ -285,8 +294,11 @@ if (typeof Deno !== 'undefined') {
       // The beta endpoint carries the refusal fallback; without betas the plain endpoint is used.
       return params.betas ? await client.beta.messages.create(params) : await client.messages.create(params);
     } catch (error) {
-      if (error instanceof Anthropic.APIError) throw Object.assign(new Error('ai'), {status: error.status || 500});
-      throw Object.assign(new Error('network'), {status: 0});
+      if (error instanceof Anthropic.APIError) {
+        const body = error.error && error.error.error ? error.error.error : null;
+        throw Object.assign(new Error('ai'), {status: error.status || 500, type: (body && body.type) || error.type || '', detail: (body && body.message) || error.message || ''});
+      }
+      throw Object.assign(new Error('network'), {status: 0, type: 'network', detail: error && error.message || ''});
     }
   };
   // Team deals: one private file per deal, in a bucket only the service key can read.

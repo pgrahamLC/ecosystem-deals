@@ -316,6 +316,20 @@
     draw();
   }
 
+  // One plain sentence on why the AI call failed, so the fix is obvious. The provider's own message is shown as it came.
+  function whyDetail(status, code, detail, error) {
+    const type = detail && detail.type || '';
+    const said = detail && detail.message ? ' Anthropic said: "' + String(detail.message).slice(0, 300) + '"' : '';
+    if (status === -1) return ' Reason: the server function could not be reached from this browser.';
+    if (status === 200 || status === 0) return ' Reason: ' + String(error && error.message || 'an error on this page').slice(0, 200).replace(/\.+$/, '') + '.';
+    if (code === 'not_configured') return ' Reason: the Anthropic key in Supabase was not accepted' + (detail ? '.' + said : ', or is not set.');
+    if (type === 'not_found_error') return ' Reason: the AI model name is not available to this Anthropic key.' + said;
+    if (type === 'overloaded_error' || status === 429) return ' Reason: Anthropic is busy. Try again in a minute.' + said;
+    if (code === 'ai_unreachable') return ' Reason: the server function could not reach Anthropic, or the call timed out.' + said;
+    if (status === 504 || status === 546) return ' Reason: the answer took longer than the server allows. Ask a narrower question.';
+    if (said) return ' Reason:' + said;
+    return ' Reason: the server returned error ' + status + (code ? ' (' + code + ')' : '') + '.';
+  }
   function getPass() { try { return localStorage.getItem(PASS_KEY) || ''; } catch (error) { return ''; } }
   function setPass(value) { try { if (value) localStorage.setItem(PASS_KEY, value); else localStorage.removeItem(PASS_KEY); } catch (error) {} }
   function say(content, more) { history.push(Object.assign({role: 'assistant', content: content, trace: [], citations: [], actions: []}, more || {})); save(); draw(); }
@@ -339,14 +353,14 @@
     draw('Thinking...');
     const go_ = pane.querySelector('#askd-go');
     go_.disabled = true;
-    let status = 0, code = '';
+    let status = 0, code = '', detail = null;
     const post = async (messages) => {
       let response;
       try { response = await fetch(fnUrl(), {method: 'POST', headers: fnHeaders(), body: JSON.stringify({passcode: getPass(), messages: messages})}); }
       catch (error) { status = -1; throw new Error('network'); }
       status = response.status;
       const body = await response.json().catch(() => null);
-      if (!response.ok) { code = body && body.error || ''; throw new Error(code || 'ai_error'); }
+      if (!response.ok) { code = body && body.error || ''; detail = body && body.detail || null; throw new Error(code || 'ai_error'); }
       return body;
     };
     try {
@@ -370,7 +384,7 @@
       let fallback = null;
       try { fallback = await rulesAnswer(question); } catch (inner) { fallback = null; }
       const why = status === 429 ? 'The AI agent is busy.' : (status === 503 || status === 404 || status === -1) ? 'The AI agent is not available right now.' : 'The AI agent could not answer just now.';
-      history.push({role: 'assistant', content: why + ' Here is the site\'s own answer:\n' + (fallback ? fallback.text : 'No answer on file.'), trace: fallback ? fallback.trace : [], citations: fallback ? fallback.citations : [], actions: fallback ? fallback.actions : []});
+      history.push({role: 'assistant', content: why + whyDetail(status, code, detail, error) + ' Here is the site\'s own answer:\n' + (fallback ? fallback.text : 'No answer on file.'), trace: fallback ? fallback.trace : [], citations: fallback ? fallback.citations : [], actions: fallback ? fallback.actions : []});
     }
     go_.disabled = false;
     save();

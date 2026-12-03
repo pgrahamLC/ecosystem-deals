@@ -177,3 +177,22 @@ test('team deals: a name and who saved it round-trip through the file name, and 
   assert.equal(parseDealKey('notes.txt'), null);
   assert.equal(parseDealKey('d-!!!.json'), null);
 });
+
+test('an AI failure goes back with the provider reason, and never with a key', async () => {
+  const failing = (status, type, detail) => async () => { throw Object.assign(new Error('ai'), {status, type, detail}); };
+  const run = async (callAI) => { const res = await handle(post({messages: ask, passcode: 'open-sesame'}), env, callAI); return {status: res.status, body: await res.json()}; };
+  const credit = await run(failing(400, 'invalid_request_error', 'Your credit balance is too low to access the Anthropic API.'));
+  assert.equal(credit.status, 400);
+  assert.equal(credit.body.error, 'ai_rejected');
+  assert.deepEqual(credit.body.detail, {status: 400, type: 'invalid_request_error', message: 'Your credit balance is too low to access the Anthropic API.'});
+  const key = await run(failing(401, 'authentication_error', 'invalid x-api-key sk-ant-api03-SECRETsecret_123'));
+  assert.equal(key.status, 503);
+  assert.equal(key.body.detail.type, 'authentication_error');
+  assert.doesNotMatch(JSON.stringify(key.body), /SECRET|test-key|open-sesame/);
+  const down = await run(async () => { throw Object.assign(new Error('network'), {status: 0, type: 'network', detail: 'x'.repeat(900)}); });
+  assert.equal(down.status, 502);
+  assert.equal(down.body.error, 'ai_unreachable');
+  assert.equal(down.body.detail.message.length, 300);
+  const bare = await run(async () => { throw new Error('boom'); });
+  assert.deepEqual(bare.body.detail, {status: 0, type: '', message: ''});
+});
