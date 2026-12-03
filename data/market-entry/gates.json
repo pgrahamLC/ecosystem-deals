@@ -44,5 +44,10 @@
   ],
   "profitOnCostMin": null,
   "phase1Equity": null,
-  "leaseTermMin": 15
+  "leaseTermMin": 15,
+  "lenderIcr": null,
+  "lenderLtv": null,
+  "worksMaxPct": 0.5,
+  "lotMin": null,
+  "lotMax": null
 }

@@ -8,7 +8,9 @@
   const HKEY = 'ed-gates-hurdles-v1';
   // The hurdle settings you can type, kept apart from the deal. Same list as the Hurdles sheet of the appraisal tool.
   const HURDLE_FIELDS = ['spreadsBp', 'multiples', 'profitOnCostMin', 'concentrationMax', 'phase1Equity', 'ltvMax', 'ltcFlag', 'dscrMin',
-    'downsideRentCut', 'downsideMultipleMin', 'downsideDscrMin', 'operatorCoverMin', 'leaseTermMin', 'taxRate'];
+    'downsideRentCut', 'downsideMultipleMin', 'downsideDscrMin', 'operatorCoverMin', 'leaseTermMin', 'taxRate',
+    'lenderIcr', 'lenderLtv', 'worksMaxPct', 'lotMin', 'lotMax'];
+  const BLANK_OK = ['profitOnCostMin', 'phase1Equity', 'lenderIcr', 'lenderLtv', 'worksMaxPct', 'lotMin', 'lotMax'];
   let originalHurdles = null;
   let leaseTerm = '';
   let config = null;
@@ -59,7 +61,7 @@
       } else if (key === 'multiples' && Array.isArray(saved.multiples)) {
         saved.multiples.forEach((row, i) => { const n = Number(row && row.multiple); if (config.multiples[i] && Number.isFinite(n) && n > 0) { config.multiples[i].multiple = n; changed = true; } });
       } else if (saved[key] === null || saved[key] === '') {
-        if (key === 'profitOnCostMin' || key === 'phase1Equity') { config[key] = null; changed = true; }
+        if (BLANK_OK.indexOf(key) >= 0) { config[key] = null; changed = true; }
       } else {
         const n = Number(saved[key]);
         if (Number.isFinite(n)) { config[key] = n; changed = true; }
@@ -144,6 +146,9 @@
       breakEvenUnlev: breakEven(result.exitNoi, result.exitNet, result.unlevered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       breakEvenLev: breakEven(result.exitNoi, result.exitNet, result.levered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       operatorCover: operatorIncome === '' || !(result.annualRent > 0) ? null : Number(operatorIncome) / result.annualRent,
+      incomeReturn: result.schedule ? result.schedule.reduce((sum, row) => sum + (row.noi || 0), 0) : null,
+      unleveredProfit: result.unlevered ? result.unlevered.profit : null,
+      works: result.schedule ? -result.schedule.reduce((sum, row) => sum + (row.capex || 0), 0) : null,
       leaseRemaining: leaseTerm === '' || !Number.isFinite(Number(leaseTerm)) ? null : Number(leaseTerm) - (Number(s.holdYears) || config.anchors.holdYears),
       annualLevered: annual.length ? annual : null
     };
@@ -499,16 +504,21 @@
     ['8', 'Loan-to-value, maximum', 'ltvMax', '%', 'At all times.'],
     ['8', 'Loan-to-cost cash-out trigger', 'ltcFlag', '%', 'Above this needs IC approval.'],
     ['9', 'Interest cover (DSCR), minimum', 'dscrMin', 'x', 'Year one stabilised income, after LC fees.'],
+    ['9', 'Lender ICR covenant (optional)', 'lenderIcr', 'x', 'Blank until term sheets are in. If higher than the minimum, it becomes the hurdle (also in the worse case).', true],
     ['10', 'Refinance rate stress', 'spreadsBp.refiStress', 'bp', 'DSCR must still clear with the rate this much higher.'],
     ['11', 'Break-even exit yield headroom', 'spreadsBp.breakEven', 'bp', 'Minimum gap over the exit yield.'],
     ['12', 'Worse case: exit yield moved out', 'spreadsBp.downsideExit', 'bp', 'Worse case definition.'],
     ['12', 'Worse case: rent cut', 'downsideRentCut', '%', 'Worse case definition.'],
     ['12', 'Worse case: equity multiple, minimum', 'downsideMultipleMin', 'x', 'Equity returned in full.'],
     ['12', 'Worse case: DSCR, minimum', 'downsideDscrMin', 'x', 'Debt still covered.'],
+    ['12', 'Lender LTV covenant (optional)', 'lenderLtv', '%', 'Blank = the worse case loan is tested against the LTV maximum above.', true],
     ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Tenant contract income over the rent.'],
     ['13', "Tenant's contract income, £ a year", '#gate-income', '£', 'Blank = hurdle 13 needs evidence. A blank is not a pass.'],
     ['14', 'Lease left at sale for a long income price, years', 'leaseTermMin', 'yrs', 'Less than this and the exit is valued on vacant possession or short income.'],
-    ['14', 'Lease length from rent start, years (this deal)', '#deal-lease-term', 'yrs', 'Years left at sale = this minus the hold.']
+    ['14', 'Lease length from rent start, years (this deal)', '#deal-lease-term', 'yrs', 'Years left at sale = this minus the hold.'],
+    ['Limit', 'Works as a share of the purchase price, maximum', 'worksMaxPct', '%', 'Plan limit, not a gate. Shown under the hurdles.', true],
+    ['Limit', 'Lot size, minimum purchase price, £', 'lotMin', '£', 'Plan limit, not a gate. Blank = not tested.', true],
+    ['Limit', 'Lot size, maximum purchase price, £', 'lotMax', '£', 'Plan limit, not a gate. Blank = not tested.', true]
   ];
   function hurdleSettingsHtml(file) {
     const anchors = config.anchors;
@@ -693,7 +703,7 @@
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? 'Your deal' : 'Test a deal');
     const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
-      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('summary', 'Summary') + tabBtn('inputs', 'Inputs') + tabBtn('hurdles', 'Hurdles') + '</div><span class="spacer"></span>'
+      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + '</div><span class="spacer"></span>'
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
       + '<button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Start blank</button>'
@@ -705,7 +715,7 @@
     if (dealTab === 'inputs') {
       pane = step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
     } else if (dealTab === 'hurdles') {
-      if (!ready) pane = '<section class="bd-chart"><h2>Hurdles</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>' + hurdleSettingsHtml(file);
+      if (!ready) pane = hurdleSettingsHtml(file) + '<section class="bd-chart"><h2>Results</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
       else {
         const tight = PLAIN[result.binding.n] ? PLAIN[result.binding.n][0] : result.binding.name;
         const tiles = [['Cleared', result.cleared + ' of 14'], ['Tightest hurdle', result.binding.n + ' ' + tight], ['Worse case', result.downside === 'PASS' ? 'Holds' : 'Fails']];
@@ -724,17 +734,17 @@
           ['cashOut', 'The investment committee has approved a loan above 80% of the full cost']
         ].map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
         const plainD = drill ? (PLAIN[drill.n] || [drill.name, drill.name]) : null;
-        pane = '<div class="deal-hurdles-head"><h2>The 14 hurdles</h2></div>'
+        pane = hurdleSettingsHtml(file) + '<div class="deal-hurdles-head"><h2>Results: the 14 hurdles</h2></div>'
           + '<p class="foot">All 14 must pass; one fail stops the deal. Click a hurdle to see why.</p>' + breakNote
           + '<div class="bd-kpis">' + tiles.map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
           + (drill ? '<section class="bd-drill bd-chart"><p class="bd-kicker">Hurdle ' + drill.n + '</p><button type="button" class="btn sec" id="gate-back">Back to the hurdles</button><h2>' + esc(plainD[0]) + '</h2><p>' + esc(drill.valueText) + ' against ' + esc(drill.thresholdText) + '</p><p>' + esc(drill.calc) + '</p></section>' : '')
           + '<div class="bd-charts">' + charts + '</div>'
+          + (result.limits && result.limits.length ? '<div class="bd-chart"><h2>Other plan limits (not gates)</h2><div class="scroll"><table><thead><tr><th>Limit</th><th>This deal</th><th>Limit</th><th>Status</th></tr></thead><tbody>' + result.limits.map((row) => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.value) + '</td><td>' + esc(row.limit) + '</td><td>' + esc(row.status === 'within' ? 'Within' : row.status === 'outside' ? 'Outside' : 'Not set') + '</td></tr>').join('') + '</tbody></table></div></div>' : '')
           + '<div class="bd-chart"><h2>Tick these when the paper is on file</h2>' + ticks + '</div>'
           + screenHtml(result)
           + '<details class="bd-fold"><summary>Official hurdle names</summary><div class="scroll"><table><thead><tr><th>Hurdle</th><th>Status</th><th>Value</th><th>Test</th></tr></thead><tbody>'
           + result.gates.map((gate) => '<tr><td>' + gate.n + ' ' + esc(gate.name) + '</td><td>' + gate.status + '</td><td>' + esc(gate.valueText) + '</td><td>' + esc(gate.thresholdText) + '</td></tr>').join('')
-          + '</tbody></table></div></details>'
-          + hurdleSettingsHtml(file);
+          + '</tbody></table></div></details>';
       }
     } else if (!ready) {
       // Summary before anything is filled: say what is needed and ask for the three figures right here.
@@ -1119,7 +1129,7 @@
   }
   function boot() {
     fetch('data/rents/landlord-rent-card.json?v=20261213', {cache: 'no-store'}).then((response) => response.ok ? response.json() : null).then((card) => { rentCard = card; schedulePaint(); }).catch(() => { rentCard = null; });
-    fetch('data/market-entry/gates.json?v=20261203-hurdles', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
+    fetch('data/market-entry/gates.json?v=20261203-hurdles2', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
       config = data;
       originalAnchors = JSON.parse(JSON.stringify(config.anchors));
       originalHurdles = hurdlesNow();
