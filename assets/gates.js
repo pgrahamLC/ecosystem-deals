@@ -513,14 +513,14 @@
   };
   // What each open (Needs evidence) hurdle needs before it can pass.
   const NEED = {
-    1: 'An IC note that splits the income return from the sale gain, with a flat exit yield and no house-price growth. Then tick it below.',
+    1: 'Nothing to file: the income and sale gain shares are shown once the cash flow has a profit to split.',
     4: 'Nothing to file: the levered IRR, post-tax return and equity multiple must pass on the numbers. The multiple scale is due for IC ratification in December 2026.',
-    5: 'A fee bridge showing every cost, including Laurito fees and leakage, not only third-party costs. Then tick it below.',
+    5: 'Nothing to file: it clears when hurdles 2, 3 and 4 all pass, because the fees typed in Inputs are already deducted.',
     6: 'The approved cheque or the Phase 1 equity, typed into Hurdle settings, so the concentration limit can be tested.',
     8: 'IC approval for a loan above 80% of the full cost.',
-    9: 'Confirmation that the rent after costs already has Laurito fees taken off. Then tick it below.',
+    9: 'Nothing to file: interest cover is tested on the numbers. Check the rent, the costs and the loan in Inputs.',
     13: 'The contract rent: what the council, Serco or another provider pays Mack for these homes, typed into "Contract rent paid to Mack" or the contract rent column of the property schedule.',
-    14: 'A signed lease with at least 7 years unbreakable left at exit, and the valuation basis. Type the lease length in Hurdle settings; under 15 years left at sale also needs the vacant possession value. Then tick it below.'
+    14: 'The lease length, typed in Hurdle settings. Under 15 years left at sale also needs the vacant possession value, and the sale is then capped at it.'
   };
 
   // Rents, home by home: what is paid today, the scheme bracket from the landlord rent card, and any repositioned screen rent.
@@ -926,12 +926,9 @@
         }).join('');
         const drill = open && result.gates.find((gate) => gate.n === open);
         const ticks = [
-          ['attribution', 'Income and the sale gain are shown apart, with a flat exit NIY and no house price growth'],
-          ['bridge', 'Every fee is deducted, including Laurito fees'],
-          ['fees', 'The rent left after costs already has Laurito fees taken off'],
-          ['term', 'The years left on the lease, and the valuation basis, are on file'],
-          ['cashOut', 'The investment committee has approved a loan above 80% of the full cost']
-        ].map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
+          ['term', 'Direct let: the valuation basis for selling with the tenants in place is on file (hurdle 14)'],
+          ['cashOut', 'The investment committee has approved a loan above 80% of the full cost (hurdle 8)']
+        ].filter(([id]) => id !== 'term' || (engaged && deal && isDirect(deal))).map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
         const plainD = drill ? (PLAIN[drill.n] || [drill.name, drill.name]) : null;
         pane = hurdleSettingsHtml(file) + '<div class="deal-hurdles-head"><h2>Results: the 14 hurdles</h2></div>'
           + '<p class="foot">All 14 must pass; one fail stops the deal. Click a hurdle to see why.</p>' + breakNote

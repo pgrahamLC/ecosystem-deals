@@ -67,3 +67,30 @@ assert.equal(lowExit.gates[7].status, 'fail', 'LTV is tested at sale too: 550k o
 console.log('gates model tests passed');
 console.log(G.takeaway(result));
 console.log('cleared', result.cleared, 'fails', result.fails, 'binding', result.binding.n, result.binding.name);
+
+// Hurdles 1, 5, 9 and 14 follow the appraisal tool: worked out from the numbers, with no evidence tick.
+{
+  const good = Object.assign({}, metrics, {noi: 90000, annualRent: 110000, annualOpex: 20000, yieldOnCost: 90000 / 1100000, profitOnCost: 0.3, exitValue: 1500000,
+    unleveredIrr: 0.15, leveredIrr: 0.22, postTaxIrr: 0.16, leveredMultiple: 1.9, cashOnCash: 0.1, dscr: 90000 / 35750, incomeReturn: 270000, unleveredProfit: 600000,
+    downside: {multiple: 1.3, dscr: 2, unleveredIrr: 0.08, ltv: 0.55}, leaseRemaining: 20, vpValue: 0});
+  const at = (m, ev) => { const r = G.score(m, ev || {}, config); return (n) => r.gates[n - 1]; };
+  const plain = at(good);
+  assert.equal(plain(1).status, 'pass');
+  assert.match(plain(1).valueText, /^Income 45%, capital 55% of unlevered profit\. Shown$/);
+  assert.equal(at(Object.assign({}, good, {incomeReturn: null}))(1).status, 'amber');
+  [2, 3, 4].forEach((n) => assert.equal(plain(n).status, 'pass', 'hurdle ' + n));
+  assert.equal(plain(5).status, 'pass');
+  assert.equal(at(Object.assign({}, good, {unleveredIrr: 0.05}))(5).status, 'fail');
+  assert.equal(at(Object.assign({}, good, {unleveredIrr: null}))(5).status, 'amber');
+  assert.equal(plain(9).status, 'pass');
+  assert.equal(at(Object.assign({}, good, {dscr: 1.1}))(9).status, 'fail');
+  // 14, operator lease: long lease passes; a short lease passes only with a vacant possession value; no lease length is no data.
+  assert.equal(plain(14).status, 'pass');
+  assert.equal(at(Object.assign({}, good, {leaseRemaining: 8}))(14).status, 'amber');
+  assert.equal(at(Object.assign({}, good, {leaseRemaining: 8, vpValue: 900000}))(14).status, 'pass');
+  assert.equal(at(Object.assign({}, good, {leaseRemaining: null}))(14).status, 'amber');
+  // 14, direct let: still needs the valuation evidence on file.
+  const direct = Object.assign({}, good, {directLet: true, leaseRemaining: null});
+  assert.equal(at(direct)(14).status, 'amber');
+  assert.equal(at(direct, {term: true})(14).status, 'pass');
+}
