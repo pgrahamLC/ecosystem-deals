@@ -580,6 +580,7 @@
       annualInterest: result.interest,
       yieldOnCost: result.yieldOnCost,
       profitOnCost: result.profitOnCost,
+      exitValue: result.exitValue > 0 ? result.exitValue / 1.068 : null,
       unleveredIrr: result.unleveredIrr,
       leveredIrr: result.leveredIrr,
       leveredMultiple: result.multiple,

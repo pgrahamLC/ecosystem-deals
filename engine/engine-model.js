@@ -6,7 +6,7 @@
 
   // House-view defaults. Every figure is an assumption to confirm, shown on the Property page and editable there.
   const DEFAULTS = Object.freeze({
-    ownerSharePct: 80,        // rent to us as a share of the provider's contract income. 80% is the most that clears gate 13 (1.25x).
+    ownerSharePct: 80,        // rent to us as a share of the provider's contract income. Set from gate 13: 1 / operator cover, rounded down.
     // Acquisition (one-off, at purchase). Purchase tax comes from assets/purchase-tax.js by country.
     legalPct: 1.0,            // legal and due diligence, % of price ...
     legalMin: 1500,           // ... with a minimum per deal.
@@ -375,6 +375,9 @@
     if (a.ratePct == null) a.ratePct = (an.debtCost || 0.065) * 100;
     if (a.exitYieldPct == null) a.exitYieldPct = (an.exitYield || 0.06) * 100;
     if (a.holdYears == null) a.holdYears = an.holdYears || 3;
+    // Rent to us is the largest share of the contract income that still clears gate 13 (operator cover), unless typed.
+    const cover = gatesCfg && Number(gatesCfg.operatorCoverMin) > 0 ? Number(gatesCfg.operatorCoverMin) : null;
+    if (cover && !(overrides && overrides.ownerSharePct != null)) a.ownerSharePct = Math.floor(1000 / cover) / 10;
     return a;
   }
 
@@ -472,6 +475,8 @@
       noi: r.noi1, annualRent: rent, annualOpex: costs.opex.total,
       fees: r.purchaseCosts, allIn: r.allIn, price: r.price, debt: r.debt, interestRate: a.ratePct / 100,
       annualInterest: r.interest, yieldOnCost: r.yieldOnCost, profitOnCost: r.profitOnCost,
+      // Exit value net of the buyer's purchase costs (plan convention c.6.8%), for profit on cost and the sale LTV.
+      exitValue: r.exitValue > 0 ? r.exitValue / 1.068 : null,
       unleveredIrr: r.unleveredIrr, leveredIrr: r.leveredIrr, leveredMultiple: r.multiple,
       peakEquity: r.equity, cheque: null, paybackYears: payback, holdYears: r.holdYears,
       cashOnCash: r.cashOnCash, ltv: r.ltv, ltc: r.ltc, dscr: r.interestCover,

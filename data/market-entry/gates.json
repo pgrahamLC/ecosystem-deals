@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-17",
-  "howToUpdate": "Change the anchors and every threshold recalculates. Gilts and the debt cost are implied by the published today figures and are to be confirmed by the CFO. Do not waive a gate here. Every threshold here can also be typed on the Model Hurdles tab; that change stays on the computer it was typed on.",
+  "updated": "2026-12-03",
+  "howToUpdate": "Thresholds follow the Hurdles sheet of the appraisal tool (Returns framework v18). Profit on cost 20% and operator cover 1.5x are provisional placeholders until IC sets them. Every threshold can also be typed on the Model Hurdles tab; that change stays on the computer it was typed on. Do not waive a gate here.",
   "anchors": {
     "gilt": 0.05,
     "debtCost": 0.065,
@@ -9,12 +9,11 @@
   },
   "spreadsBp": {
     "unleveredIrr": 550,
-    "yocOverExit": 100,
-    "yocOverDebt": 100,
+    "yocOverExit": 0,
     "leveredIrr": 1000,
     "postTax": 450,
     "cashOnCash": 200,
-    "leverageSpread": 100,
+    "leverageSpread": 0,
     "breakEven": 100,
     "downsideExit": 50,
     "refiStress": 100
@@ -26,7 +25,7 @@
   "dscrMin": 1.25,
   "downsideDscrMin": 1.0,
   "downsideMultipleMin": 1.0,
-  "operatorCoverMin": 1.25,
+  "operatorCoverMin": 1.5,
   "concentrationMax": 0.4,
   "multiples": [
     {
@@ -42,7 +41,7 @@
       "multiple": 1.7
     }
   ],
-  "profitOnCostMin": null,
+  "profitOnCostMin": 0.2,
   "phase1Equity": null,
   "leaseTermMin": 15,
   "lenderIcr": null,
