@@ -137,15 +137,17 @@
     const post = postTaxIrr(m, config);
     const gates = [];
 
+    // Gate 1, as in the appraisal tool: the income and capital shares are shown, not tested, so it clears once they can be.
+    const split = m.incomeReturn != null && m.unleveredProfit ? true : false;
     gates.push(gate({
       n: 1, group: 'return', name: 'Return attribution',
-      status: ev.attribution ? 'pass' : 'amber',
+      status: split ? 'pass' : 'amber',
       qualitative: true,
-      valueText: (m.incomeReturn != null && m.unleveredProfit ? 'Income ' + Math.round(100 * m.incomeReturn / m.unleveredProfit) + '%, capital ' + Math.round(100 * (m.unleveredProfit - m.incomeReturn) / m.unleveredProfit) + '% of unlevered profit. ' : '') + (ev.attribution ? 'Evidenced' : 'Needs evidence'),
+      valueText: split ? 'Income ' + Math.round(100 * m.incomeReturn / m.unleveredProfit) + '%, capital ' + Math.round(100 * (m.unleveredProfit - m.incomeReturn) / m.unleveredProfit) + '% of unlevered profit. Shown' : 'Not shown yet: the cash flow has no profit to split',
       thresholdText: 'Income and capital shown apart. Flat exit yield. No house price growth.',
-      calc: 'Qualitative. Capital return uses a flat exit yield and no house price growth.',
-      evidence: 'Tick only when the note shows income and capital separately on that basis.',
-      headroom: ev.attribution ? 1 : -1, unit: ''
+      calc: 'Shown, not tested. Capital return uses a flat exit yield and no house price growth.',
+      evidence: 'None. The split is worked out from the cash flow.',
+      headroom: split ? 1 : -1, unit: ''
     }));
 
     const uIrr = m.unleveredIrr;
@@ -195,15 +197,16 @@
 
     // Gate 5, as in the appraisal tool: gates 2 to 4 must pass net of all fees, so a fail there fails gate 5 too.
     const netFail = gates.some((row) => row.n >= 2 && row.n <= 4 && row.status === 'fail');
+    const netOpen = !netFail && gates.some((row) => row.n >= 2 && row.n <= 4 && row.status !== 'pass');
     gates.push(gate({
       n: 5, group: 'return', name: 'Net returns',
-      status: netFail ? 'fail' : (ev.bridge ? 'pass' : 'amber'),
+      status: netFail ? 'fail' : (netOpen ? 'amber' : 'pass'),
       qualitative: true,
-      valueText: netFail ? 'Gates 2 to 4 do not all pass net of fees' : (ev.bridge ? 'Bridge evidenced' : 'Needs evidence'),
+      valueText: netFail ? 'Gates 2 to 4 do not all pass net of fees' : (netOpen ? 'Gates 2 to 4 cannot all be tested yet' : 'Gates 2 to 4 pass net of all fees'),
       thresholdText: 'Gates 2 to 4 are net of all fees, including LC fees, costs and leakage.',
       calc: 'Gross rent ' + money(m.annualRent) + '. Opex ' + money(m.annualOpex) + '. NOI ' + money(m.noi) + '. Fees in all in cost ' + money(m.fees) + '.',
-      evidence: 'Tick when the bridge includes LC fees and leakage, not only third party costs.',
-      headroom: netFail ? -1 : (ev.bridge ? 1 : -1), unit: ''
+      evidence: 'None. The fees typed in Inputs are already deducted in gates 2 to 4.',
+      headroom: netFail || netOpen ? -1 : 1, unit: ''
     }));
 
     // Peak equity must sit inside the approved cheque and inside the concentration limit (a share of Phase 1 equity).
@@ -258,14 +261,13 @@
       ratio: maxRatio(ltv, t.ltvMax)
     }));
 
-    const feesOk = !!ev.fees;
     gates.push(gate({
       n: 9, group: 'debt', name: 'Interest cover',
-      status: !m.debt ? 'pass' : (dscrUse == null ? 'amber' : (!feesOk ? 'amber' : (dscrUse + 1e-8 >= t.dscr ? 'pass' : 'fail'))),
+      status: !m.debt ? 'pass' : (dscrUse == null ? 'amber' : (dscrUse + 1e-8 >= t.dscr ? 'pass' : 'fail')),
       valueText: !m.debt ? 'No debt' : times(dscrUse) + (m.noi != null && m.debt > 0 ? ', debt yield ' + pct(m.noi / m.debt) : ''),
       thresholdText: t.dscr.toFixed(2) + 'x on year one stabilised income after LC fees' + (t.lenderIcr && t.lenderIcr > t.dscrPlan ? ' (lender covenant)' : ''),
-      calc: 'NOI over year one interest. Without the fee tick this stays needs evidence.',
-      evidence: 'Tick only when the NOI is after LC fees.',
+      calc: 'NOI over year one interest. NOI is after the running costs and the LC yearly fee typed in Inputs.',
+      evidence: 'None. Tested on the numbers.',
       headroom: dscrUse == null ? null : Math.round((dscrUse - t.dscr) * 100) / 100, unit: 'x',
       ratio: minRatio(dscrUse, t.dscr)
     }));
@@ -347,15 +349,20 @@
       evidence: 'Tick when the valuation basis for selling with the tenants in place is on file.',
       headroom: ev.term ? 1 : -1, unit: ''
     } : {};
+    // Gate 14 for an operator lease, as in the appraisal tool: enough years left at sale passes; fewer passes only when
+    // a vacant possession value is entered, because the exit is then capped at it. No lease length entered is no data.
+    const shortLease = m.leaseRemaining != null && m.leaseRemaining + 1e-8 < t.leaseTermMin;
+    const termOk = m.leaseRemaining != null && (!shortLease || m.vpValue > 0);
     gates.push(gate(Object.assign({
       n: 14, group: 'risk', name: 'Unexpired term at exit',
-      status: ev.term && !(m.leaseRemaining != null && m.leaseRemaining + 1e-8 < t.leaseTermMin && !(m.vpValue > 0)) ? 'pass' : 'amber',
+      status: termOk ? 'pass' : 'amber',
       qualitative: true,
-      valueText: (m.leaseRemaining != null && m.leaseRemaining + 1e-8 < t.leaseTermMin ? (m.vpValue > 0 ? 'Exit capped at the vacant possession value ' + money(m.vpValue) + '. ' : 'Enter the vacant possession value so the exit can be capped. ') : '') + (m.leaseRemaining != null ? m.leaseRemaining.toFixed(1) + ' years left at sale. ' : '') + (ev.term ? 'Evidenced' : 'Needs evidence'),
-      thresholdText: (m.leaseRemaining != null && m.leaseRemaining + 1e-8 < t.leaseTermMin ? 'Under ' + t.leaseTermMin + ' years left at sale, so the exit must be valued on vacant possession or short income, not long income. ' : '') + 'At least 7 years unbreakable, and never below the lower of vacant possession and short income value. A long income price needs ' + t.leaseTermMin + ' years or more left on a signed lease.',
-      calc: 'Qualitative. Comparable evidence is required.',
-      evidence: 'Tick only when the term and the valuation basis are on file.',
-      headroom: ev.term ? 1 : -1, unit: ''
+      valueText: m.leaseRemaining == null ? 'Lease length not entered. Needs evidence'
+        : m.leaseRemaining.toFixed(1) + ' years left at sale. ' + (!shortLease ? 'Exit valued as long income at the exit yield.' : (m.vpValue > 0 ? 'Exit capped at the vacant possession value ' + money(m.vpValue) + '.' : 'Enter the vacant possession value so the exit can be capped. Needs evidence')),
+      thresholdText: t.leaseTermMin + ' years or more left at sale for a long income price. With fewer, the exit is the lower of investment value and vacant possession value.',
+      calc: 'Years left at sale = lease length from rent start, less the hold.',
+      evidence: 'Type the lease length in Hurdle settings. Under ' + t.leaseTermMin + ' years left at sale also needs the vacant possession value.',
+      headroom: termOk ? 1 : -1, unit: ''
     }, direct14)));
 
     // Plan limits that are not gates: shown, never part of the verdict.
