@@ -30,6 +30,7 @@
   let entryYield = null;
   let exitSameAsEntry = false;
   let pricedFromYield = false;
+  let lhaRent = null; // on the LHA route: the rent the model uses, a year, before any void
   let rentCard = null;
   const EXAMPLES = [
     {id: 'nim-example', title: 'NIM example: Manchester portfolio, 6 homes', file: 'data/deals/nim-example.json'}
@@ -269,10 +270,18 @@
     const voidMonths = route === 'vacant' ? numOr(file.vacantPossession.voidMonths, 0) : numOr(file.costs.holdingVoidMonths, 0);
     const paidMonths = Math.max(0, Math.min(operatingMonths, rentMonths) - Math.max(0, voidMonths));
     const typedRent = numOr(file.portfolio.annualRent, 0);
-    const modelledRent = operatingMonths > 0 ? typedRent * paidMonths / operatingMonths : 0;
+    let modelledRent = operatingMonths > 0 ? typedRent * paidMonths / operatingMonths : 0;
     s.price = numOr(file.portfolio.price, 0);
     s.rows = [{tenure: 'Rent', units: homes, beds: '3', omv: 0, annualRent: homes ? modelledRent / homes : 0}];
     s.income_mode = file.portfolio.leaseRoute === 'LHA' ? 'lha' : 'direct';
+    // On the LHA route the model pays the 3-bed LHA rate for each home, not the rent typed. Price, running costs
+    // and the entry yield must all be worked from that same rent, or a small typed rent sets a tiny price.
+    lhaRent = null;
+    if (s.income_mode === 'lha') {
+      const ref = (UW.refs || []).find((r) => r.name === s.brma);
+      const pa = homes * Number(ref && ref['3']) * 12;
+      if (pa > 0) { lhaRent = pa; modelledRent = operatingMonths > 0 ? pa * paidMonths / operatingMonths : 0; }
+    }
     s.ltv = numOr(file.debt.ltvPct, 0);
     s.interest = numOr(file.debt.debtRatePct, 0);
     s.holdYears = operatingMonths / 12;
@@ -704,6 +713,7 @@
     const sch = file && file._schedule;
     LOCKED = new Set(sch ? ['deal-homes', 'deal-price', 'deal-rent', 'deal-opex-gbp', 'deal-capex', 'deal-entry-yield'].concat(sch.firstRentMonths != null ? ['deal-void-months'] : []).concat(sch.vp != null ? ['deal-vp'] : []) : []);
     FIELD_NOTE = sch ? {'deal-opex': 'Used for homes in the schedule with no costs % of their own. All in, running costs are ' + (sch.costsPct == null ? 'not set yet' : sch.costsPct.toFixed(1) + '% of rent, £' + Math.round(sch.costsGbp).toLocaleString('en-GB') + ' a year') + '.'} : {};
+    if (lhaRent != null && engaged && file.portfolio.leaseRoute === 'LHA' && !LOCKED.has('deal-rent')) FIELD_NOTE['deal-rent'] = 'Not used on the LHA route: the model pays the 3-bed LHA rate in ' + esc(state.brma || 'the chosen area') + ' for each home, £' + Math.round(lhaRent).toLocaleString('en-GB') + ' a year in all. Choose Mack Living as the lease route to use the rent typed here.';
     const rent = engaged ? file.portfolio.annualRent : (state.rows && state.rows[0] ? state.rows[0].annualRent : '');
     const lease = engaged ? file.portfolio.leaseRoute : (state.income_mode === 'lha' ? 'LHA' : 'Mack Living');
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
@@ -774,7 +784,7 @@
       + '</div>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
     const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
-    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
+    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(lhaRent != null && lease === 'LHA' ? lhaRent : rent) + ' a year' + (lhaRent != null && lease === 'LHA' ? ' (LHA)' : '') + '</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
     // ---------- one bar, three tabs: the same layout as the Development model ----------
     const ready = !!(result && !result.error);
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
@@ -788,7 +798,7 @@
       + (engaged ? '<hr><button type="button" id="deal-note">Export results (dashboard)</button><button type="button" id="deal-xlsx">Export model (Excel)</button>' : '')
       + '</div></details><input id="deal-file" type="file" accept="application/json,.json" hidden></div>'
       + '<p class="foot deal-msg"><span id="deal-export-msg"></span>' + (fileMessage ? esc(fileMessage) : '') + '</p>';
-    const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
+    const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(lhaRent != null && lease === 'LHA' ? lhaRent : rent) + ' a year' + (lhaRent != null && lease === 'LHA' ? ' (LHA)' : '') + '</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
     let pane = '';
     if (dealTab === 'inputs') {
       pane = scheduleHtml(file) + step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
@@ -866,7 +876,7 @@
   function evaluate(scenarioId, overrides) {
     if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
     const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
-      operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
+      operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield, lhaRent: lhaRent};
     try {
       let base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
       if (Array.isArray(deal.schedule) && deal.schedule.length) base.schedule = JSON.parse(JSON.stringify(deal.schedule));
@@ -893,7 +903,7 @@
       return {error: String(error && error.message || error)};
     } finally {
       deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
-      cheque = keep.cheque; leaseTerm = keep.leaseTerm; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
+      cheque = keep.cheque; leaseTerm = keep.leaseTerm; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield; lhaRent = keep.lhaRent;
     }
   }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
@@ -976,7 +986,7 @@
     node.innerHTML = html(result);
     if (focusKey) {
       const again = node.querySelector(focusKey);
-      if (again && typeof again.focus === 'function') { again.focus({preventScroll: true}); if (again.select && again.tagName === 'INPUT' && again.type !== 'checkbox') again.select(); }
+      if (again && typeof again.focus === 'function') { again.focus({preventScroll: true}); if (again.tagName === 'INPUT' && again.type !== 'checkbox' && typeof again.setSelectionRange === 'function') { try { const n = again.value.length; again.setSelectionRange(n, n); } catch (error) { /* not a text box */ } } }
     }
     node.querySelectorAll('[data-deal-tab]').forEach((button) => button.onclick = () => {
       dealTab = button.dataset.dealTab;
