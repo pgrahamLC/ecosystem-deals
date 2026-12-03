@@ -40,7 +40,12 @@
     const quick = document.getElementById('quick_model');
     // Moving these drops the cursor out of whatever box is being typed in, so put it back afterwards.
     const typing = document.activeElement;
-    if (gates && view.firstElementChild !== gates) view.insertBefore(gates, view.firstElementChild);
+    // The Acquisition | Development switch (assets/dev-ui.js) keeps itself at the very top, so the model goes just
+    // under it. Putting the model first instead made the two scripts swap places for ever, several times a second,
+    // which dragged the page down and stopped it scrolling.
+    let first = view.firstElementChild;
+    while (first && (first.id === 'deal_mode' || first.id === 'dev_body')) first = first.nextElementSibling;
+    if (gates && first !== gates) view.insertBefore(gates, first);
     if (head && gates && head.previousElementSibling !== gates) gates.after(head);
     if (typing && typing !== document.activeElement && typing.isConnected && typeof typing.focus === 'function') typing.focus({preventScroll: true});
     if (quick) {
