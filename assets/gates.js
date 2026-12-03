@@ -39,6 +39,7 @@
   let originalAnchors = null;
   let fileMessage = '';
   const FILEKEY = 'ed-deal-file-v1';
+  const LIBKEY = 'ed-deal-library-v1';
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
@@ -190,7 +191,9 @@
         leaseRoute: 'Mack Living',
         rentSource: s.income_mode === 'lha' ? 'lha' : 'typed',
         route: 'income',
-        priceBasis: 'price',
+        // A new deal is priced from an entry NIY. A price already typed (or sent from another page) is kept as typed.
+        priceBasis: Number(s.price) > 0 ? 'price' : 'yield',
+        schedulePrice: Number(s.price) > 0 ? 'sum' : 'whole',
         entryYieldPct: Math.round((anchors.exitYield || 0.06) * 1000) / 10
       },
       incomeHold: {leaseBreakMonths: '', landlordBreakNoticeMonths: '', operatorBreakNoticeMonths: ''},
@@ -302,6 +305,9 @@
     ['portfolio', 'incomeHold', 'vacantPossession', 'costs', 'debt', 'assumptions', 'evidence'].forEach((group) => {
       if (raw[group] && typeof raw[group] === 'object') base[group] = Object.assign(base[group], raw[group]);
     });
+    const rawP = raw.portfolio && typeof raw.portfolio === 'object' ? raw.portfolio : {};
+    if (rawP.priceBasis !== 'yield' && rawP.priceBasis !== 'price') base.portfolio.priceBasis = Number(base.portfolio.price) > 0 ? 'price' : 'yield';
+    if (rawP.schedulePrice !== 'whole' && rawP.schedulePrice !== 'sum') base.portfolio.schedulePrice = Array.isArray(raw.schedule) && raw.schedule.length ? 'sum' : (base.portfolio.priceBasis === 'yield' ? 'whole' : 'sum');
     if (raw.scenario === 'down' || raw.scenario === 'base') base.scenario = raw.scenario;
     // Older files used "LHA" as a lease route; it meant Mack pays us LHA rates.
     if (base.portfolio.leaseRoute === 'LHA') { base.portfolio.leaseRoute = 'Mack Living'; base.portfolio.rentSource = 'lha'; }
@@ -822,9 +828,9 @@
       + '<div><h3>The portfolio</h3>'
       + field('deal-homes', 'Number of homes', file.portfolio.homes, 'How many homes are in this purchase.')
       + (sch ? pick('deal-sch-price', 'Purchase price', schWhole ? 'whole' : 'sum', [['sum', 'The sum of the homes\' prices'], ['whole', 'One price for the whole portfolio']], schWhole ? 'Type the price below, or set it by an entry NIY. The prices in the schedule are not added up. Their sum is ' + money(sch.price) + '.' : 'The total of the price column in the schedule. Choose one price for the whole portfolio to type an offer instead.') : '')
-      + (engaged && (!sch || schWhole) ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry NIY' : 'A price in £', ['A price in £', 'An entry NIY'], 'An entry NIY works the price back from NOI, the rent after voids and running costs: NOI ÷ NIY, less buyer\'s costs. The house NIY is 6%, in and out.') : '')
-      + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry NIY, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at: NOI ÷ (price plus buyer\'s costs). Never on gross rent. The price below is worked out from it.') : '')
-      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry NIY. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
+      + ((!sch || schWhole) ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry NIY' : 'A price in £', ['A price in £', 'An entry NIY'], 'An entry NIY works the price back from NOI, the rent after voids and running costs: NOI ÷ NIY, less buyer\'s costs. The house NIY is 6%, in and out.') : '')
+      + (file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry NIY, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at: NOI ÷ (price plus buyer\'s costs). Never on gross rent. The price below is worked out from it.') : '')
+      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry NIY once the rent and running costs are in. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
       + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year. Use the rent after the management fee if you choose net below.')
       + choice('deal-rent-basis', 'Rent basis', file.portfolio.rentBasis === 'net' ? 'Net of management' : 'Gross', ['Gross', 'Net of management'], 'Net means the rent you typed is already after the management fee.')
       + pick('deal-occupier', 'Who collects the rent', engaged && isDirect(file) ? 'Direct let' : 'Mack Living', OCCUPIERS, engaged && isDirect(file) ? 'We are the landlord and collect the rent from the tenants, so we carry management, voids, bad debt and repairs. Set them under The rent and the loan.' : 'We lease the homes to Mack Living. The council or provider pays Mack the contract rent, and Mack pays us the rent here. Hurdle 13 tests that Mack keeps enough of the contract rent.')
@@ -899,13 +905,17 @@
     // ---------- one bar, three tabs: the same layout as the Development model ----------
     const ready = !!(result && !result.error);
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
-    const title = catalogue && catalogue.title ? catalogue.title : (engaged ? 'Your deal' : 'Test a deal');
+    const saved = library();
+    const savedNow = engaged && deal && deal.title && saved.some((item) => item.name === deal.title) ? deal.title : '';
+    const title = catalogue && catalogue.title ? catalogue.title : (engaged ? (deal && deal.title ? deal.title : 'Your deal') : 'Test a deal');
     const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
       + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + '</div><span class="spacer"></span>'
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
-      + '<button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Start blank</button>'
+      + '<label class="deal-ex">Saved on this computer<select id="deal-saved"><option value="">' + (saved.length ? 'Choose a saved deal' : 'None saved yet') + '</option>' + saved.map((item) => '<option value="' + esc(item.name) + '"' + (savedNow === item.name ? ' selected' : '') + '>' + esc(item.name) + ' (' + esc(item.savedAt || '') + ')</option>').join('') + '</select></label>'
+      + '<button type="button" id="deal-keep">Save on this computer</button>' + (savedNow ? '<button type="button" id="deal-drop">Remove from saved</button>' : '')
+      + '<hr><button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Download the deal file</button><button type="button" id="deal-clear">Start blank</button>'
       + (engaged ? '<hr><button type="button" id="deal-note">Export results (dashboard)</button><button type="button" id="deal-xlsx">Export model (Excel)</button>' : '')
       + '</div></details><input id="deal-file" type="file" accept="application/json,.json" hidden></div>'
       + '<p class="foot deal-msg"><span id="deal-export-msg"></span>' + (fileMessage ? esc(fileMessage) : '') + '</p>';
@@ -1030,11 +1040,39 @@
     fetch(chosen.file + '?v=20261219', {cache: 'no-store'}).then((response) => response.json()).then((data) => useParsed(data)).catch(() => { fileMessage = 'The example did not load.'; schedulePaint(); });
     return true;
   }
-  function ingest(text) {
+  // Deals saved by name in this browser. Nothing here leaves the computer.
+  function library() {
+    try {
+      const list = JSON.parse(localStorage.getItem(LIBKEY) || '[]');
+      return Array.isArray(list) ? list.filter((item) => item && item.name && item.deal) : [];
+    } catch (error) { return []; }
+  }
+  function keepDeal(name) {
+    if (!engaged || !deal) return false;
+    const title = String(name || deal.title || '').trim().slice(0, 80);
+    if (!title) return false;
+    deal.title = title;
+    const copy = JSON.parse(JSON.stringify(deal));
+    copy.hurdles = hurdlesNow();
+    const list = library().filter((item) => item.name !== title);
+    list.unshift({name: title, savedAt: new Date().toISOString().slice(0, 10), deal: copy});
+    try { localStorage.setItem(LIBKEY, JSON.stringify(list.slice(0, 30))); } catch (error) { return false; }
+    remember();
+    return true;
+  }
+  function dropDeal(name) {
+    try { localStorage.setItem(LIBKEY, JSON.stringify(library().filter((item) => item.name !== name))); } catch (error) { /* private mode */ }
+  }
+  function ingest(text, fileName) {
     try {
       const parsed = JSON.parse(text);
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
       useParsed(parsed);
+      // A deal file opened here is kept by name, so it can be picked again without the file.
+      if (!catalogue && keepDeal(deal.title || String(fileName || '').replace(/\.json$/i, '').replace(/[_-]+/g, ' '))) {
+        fileMessage += ' It is saved on this computer as "' + deal.title + '": find it under File, Saved on this computer.';
+        schedulePaint();
+      }
     } catch (error) {
       fileMessage = 'That file could not be read. Use a deal file with schema ed-deal-1.';
       schedulePaint();
@@ -1047,7 +1085,7 @@
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = 'deal.json';
+    link.download = (String(payload.title || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'deal') + '.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     fileMessage = 'The deal file has been downloaded. It stays on this computer.';
@@ -1295,18 +1333,8 @@
     }
     setDeal('deal-entry-yield', (value) => { write((file) => { file.portfolio.entryYieldPct = value; file.portfolio.priceBasis = 'yield'; }); });
     setDeal('deal-homes', (value) => { write((file) => { file.portfolio.homes = value; }); });
-    setDeal('deal-price', (value) => {
-      if (engaged) write((file) => { file.portfolio.price = value; file.portfolio.priceBasis = 'price'; });
-      else UW.state.price = Number(value) || 0;
-    });
-    setDeal('deal-rent', (value) => {
-      if (engaged) write((file) => { file.portfolio.annualRent = value; });
-      else {
-        if (!UW.state.rows[0]) UW.state.rows[0] = {tenure: 'Rent', units: 1, beds: '3', omv: 0, annualRent: 0};
-        UW.state.rows[0].annualRent = Number(value) || 0;
-        if (!UW.state.rows[0].units) UW.state.rows[0].units = 1;
-      }
-    });
+    setDeal('deal-price', (value) => { write((file) => { file.portfolio.price = value; file.portfolio.priceBasis = 'price'; }); });
+    setDeal('deal-rent', (value) => { write((file) => { file.portfolio.annualRent = value; }); });
     setDeal('deal-fees', (value) => {
       if (engaged) write((file) => { file.costs.purchaseCostsPct = value; });
       else UW.state.acqCostsPct = Number(value) || 0;
@@ -1397,7 +1425,7 @@
       const picked = fileInput.files && fileInput.files[0];
       if (!picked) return;
       const reader = new FileReader();
-      reader.onload = () => ingest(String(reader.result || ''));
+      reader.onload = () => ingest(String(reader.result || ''), picked.name);
       reader.readAsText(picked);
     };
     const noteBtn = node.querySelector('#deal-note');
@@ -1412,6 +1440,26 @@
     };
     const saveBtn = node.querySelector('#deal-save');
     if (saveBtn) saveBtn.onclick = () => downloadDeal();
+    const savedPick = node.querySelector('#deal-saved');
+    if (savedPick) savedPick.onchange = () => {
+      const chosen = library().find((item) => item.name === savedPick.value);
+      if (chosen) useParsed(JSON.parse(JSON.stringify(chosen.deal)));
+    };
+    const keepBtn = node.querySelector('#deal-keep');
+    if (keepBtn) keepBtn.onclick = () => {
+      if (!engaged || !deal) { fileMessage = 'There is no deal to save yet. Type the inputs or open a deal file first.'; schedulePaint(); return; }
+      const name = window.prompt('Name this deal', deal.title || '');
+      if (name == null) return;
+      fileMessage = keepDeal(name) ? 'Saved on this computer as "' + deal.title + '". Find it under File, Saved on this computer.' : 'The deal was not saved. Give it a name.';
+      schedulePaint();
+    };
+    const dropBtn = node.querySelector('#deal-drop');
+    if (dropBtn) dropBtn.onclick = () => {
+      if (!deal || !deal.title || !window.confirm('Remove "' + deal.title + '" from the saved deals on this computer? The deal stays open.')) return;
+      dropDeal(deal.title);
+      fileMessage = 'Removed from the saved deals on this computer.';
+      schedulePaint();
+    };
     const clearBtn = node.querySelector('#deal-clear');
     if (clearBtn) clearBtn.onclick = () => clearDeal();
     const body = document.getElementById('deal_body');
