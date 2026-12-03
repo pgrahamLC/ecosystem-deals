@@ -4,8 +4,8 @@
   {
    "name": "Land Registry company ownership (CCOD)",
    "gives": "Every company-owned title and owner",
-   "period": "November 2026 (CCOD released 3 Nov 2026; Oct full file + Nov change-only file)",
-   "refreshed": "2026-11-30",
+   "period": "December 2026 (Oct 2026 full file + Nov and Dec change-only files; Dec file released 2 Dec 2026; target-city company titles 101,729)",
+   "refreshed": "2026-12-03",
    "cadence_days": 31,
    "routine": "Monthly run (3rd)",
    "url": "https://use-land-property-data.service.gov.uk/datasets/ccod"
@@ -22,25 +22,27 @@
   {
    "name": "Energy certificates, England",
    "gives": "Homes per building, rating, tenure, size, works",
-   "period": "Full file of 1 Oct 2026",
+   "period": "Full file of 1 Oct 2026 loaded; 1 Dec 2026 full file (8.3 GB) available, download started 3 Dec 2026",
    "refreshed": "2026-10-13",
    "cadence_days": 31,
    "routine": "Monthly run (3rd)",
-   "url": "https://get-energy-performance-data.communities.gov.uk/"
+   "url": "https://get-energy-performance-data.communities.gov.uk/",
+   "checked": "2026-12-03"
   },
   {
    "name": "Energy certificates, Scotland",
    "gives": "Same for Edinburgh",
-   "period": "To Q2 2026 (next 30 Nov 2026)",
+   "period": "To Q2 2026 loaded; Q3 2026 dataset published 4 Nov 2026 (next 29 Jan 2027), not loaded because Edinburgh is parked",
    "refreshed": "2026-10-13",
    "cadence_days": 92,
    "routine": "Monthly run checks",
-   "url": "https://www.data.gov.scot/"
+   "url": "https://www.data.gov.scot/",
+   "checked": "2026-12-03"
   },
   {
    "name": "Companies House",
    "gives": "Charges, lenders, insolvency filings, overdue accounts",
-   "period": "Filings, charges and status as at 2026-11-30 (rescan of 1,697 owners: 855 distressed/strained/watchlist owners full; 842 other property landlords filing history only)",
+   "period": "Filings, charges and status as at 2026-11-30 (rescan of 1,697 owners); plus 21 owners entering the 5-30 band checked 3 Dec 2026 (TEMPLE CAP LIMITED in receivership added as distressed)",
    "refreshed": "2026-11-30",
    "cadence_days": 7,
    "routine": "Weekly run (Mon 7am)",
@@ -49,8 +51,8 @@
   {
    "name": "Gazette insolvency notices",
    "gives": "New winding-up petitions and administrations",
-   "period": "Corporate insolvency notices 13 Oct to 30 Nov 2026 mentioning Manchester, Cheltenham or Bristol (1,574 notices), matched to CCOD target-city owners",
-   "refreshed": "2026-11-30",
+   "period": "Corporate insolvency notices 13 Oct to 3 Dec 2026 mentioning Manchester, Salford, Bristol, Cheltenham or Gloucester (150 notices 30 Nov-3 Dec; 78 companies resolved at Companies House; 0 CCOD-matched owners in target districts)",
+   "refreshed": "2026-12-03",
    "cadence_days": 7,
    "routine": "Weekly run (Mon 7am)",
    "url": "https://www.thegazette.co.uk/insolvency"
@@ -58,26 +60,28 @@
   {
    "name": "ONS private rents",
    "gives": "2-bed market rent per council",
-   "period": "October 2026 (ONS PIPR released 18 November 2026)",
+   "period": "October 2026 (ONS PIPR released 18 November 2026; next 16 Dec 2026)",
    "refreshed": "2026-11-30",
    "cadence_days": 31,
    "routine": "Weekly run (mid-month)",
-   "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics"
+   "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+   "checked": "2026-12-03"
   },
   {
    "name": "LHA monthly rates (DWP)",
    "gives": "Official monthly UC LHA by BRMA and shared / 1-4 bedroom category; benchmark only",
-   "period": "April 2026-March 2027",
+   "period": "April 2026-March 2027 (DWP page last updated 8 Apr 2026; attachments byte-identical on 3 Dec 2026 check)",
    "refreshed": "2026-10-20",
    "cadence_days": 365,
    "routine": "Annual release; check monthly for corrections",
-   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027",
+   "checked": "2026-12-03"
   },
   {
    "name": "Temporary accommodation (MHCLG / Scottish Gov)",
    "gives": "Households in TA by type",
-   "period": "31 Mar 2026",
-   "refreshed": "2026-10-14",
+   "period": "England TA1/TA9/A1 at 30 Jun 2026 (MHCLG Apr-Jun 2026 detailed LA tables, published 26 Nov 2026; Bristol TA still suppressed [x], kept at 30 Sep 2025); Scotland 31 Mar 2026",
+   "refreshed": "2026-12-03",
    "cadence_days": 92,
    "routine": "Monthly run",
    "url": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-homelessness"
@@ -85,8 +89,8 @@
   {
    "name": "Asylum support (Home Office)",
    "gives": "People in dispersal and hotels",
-   "period": "30 Jun 2026",
-   "refreshed": "2026-10-14",
+   "period": "30 Sep 2026 (Home Office Asy_D11, published 26 Nov 2026; next 25 Feb 2027)",
+   "refreshed": "2026-12-03",
    "cadence_days": 92,
    "routine": "Monthly run",
    "url": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables"
@@ -157,7 +161,7 @@
   {
    "name": "Land Registry Registered Leases",
    "gives": "Lease term, date, UPRN (no rent)",
-   "period": "Licence not yet applied for",
+   "period": "Direct Use licence accepted 14 Oct 2026 (internal use only; lease statistics are never published on the site); Oct 2026 full file held locally",
    "refreshed": null,
    "cadence_days": 31,
    "routine": "Blocked: licence needed",
@@ -184,17 +188,17 @@
   {
    "name": "Current property sale-status sample",
    "gives": "31 checked lots;25advertised records;23auction lots;18multi-home auction sites;11in5–30homes/site band. No landlord-level unit totals used.",
-   "period": "Record-specific official lot checks20Oct2026; site descriptions not independent surveys or legal-boundary certificates",
-   "refreshed": "2026-10-20",
-   "cadence_days": 2,
+   "period": "Record-specific official checks 3 Dec 2026 (37 records: 31 rechecked, 6 new multi-home sites; 9 currently advertised single-site 5-30 home offers)",
+   "refreshed": "2026-12-03",
+   "cadence_days": 7,
    "routine": "Manual check required; UI green expires after 48h / auction cutoff on reload",
    "url": ""
   },
   {
    "name": "Expanded auction catalogue connections",
    "gives": "14 auction catalogue sources, including10additional; source filter, catalogues/results and weekly review workflow",
-   "period": "Official catalogues/results checked20Oct2026; sample counts not whole-market inventory",
-   "refreshed": "2026-10-20",
+   "period": "15 of 22 registry sources checked 3 Dec 2026 (Allsop added as manual catalogue read); others keep earlier dates",
+   "refreshed": "2026-12-03",
    "cadence_days": 7,
    "routine": "Existing Monday07:00Europe/London watch fAX64lTExF2NFmrE expanded; not continuousAPI",
    "url": ""
@@ -206,16 +210,44 @@
    "refreshed": "2026-10-20",
    "cadence_days": 365,
    "routine": "Annual rate verification; check postcode before use",
-   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027",
+   "checked": "2026-12-03"
   },
   {
    "name": "Cheltenham multi-unit agent stock",
    "gives": "Five sourced building leads; four official adverts, one availability unverified; serviced use separated",
-   "period": "Official listings checked20October2026",
-   "refreshed": "2026-10-20",
+   "period": "Official listings checked 3 Dec 2026 (Jackson-Stops blocked; 53 London Road confirmed via Rightmove; Allsop 17 Dec lots 10 Lansdown Place and 40 St Lukes Road added)",
+   "refreshed": "2026-12-03",
    "cadence_days": 7,
    "routine": "Existing Monday agent / auction review",
    "url": "https://hmt.co.uk/properties/sale/uncategorized/cheltenham/clarence-square-cheltenham-2/"
+  },
+  {
+   "name": "Whole-scheme (60+) channels",
+   "gives": "Completed 60+ home blocks for sale, separated from land, forward funding and historic deals",
+   "period": "Allsop Residential Investment and Savills Dec block filter checked 3 Dec 2026 (CBRE, Savills RI&D, Knight Frank, JLL, Land Hub not checked this run); no available completed 60+ block in the three cities",
+   "refreshed": "2026-12-03",
+   "cadence_days": 31,
+   "routine": "Monthly deep refresh",
+   "url": "https://www.allsop.co.uk/investment-development/residential-investment"
+  },
+  {
+   "name": "MoJ mortgage and landlord possessions (LA level)",
+   "gives": "Landlord and mortgage possession claims and repossessions by council, last 4 quarters (private / social / accelerated split) in the councils table",
+   "period": "Oct 2025 - Sep 2026 (Q3 2026 release, published 12 Nov 2026; next Feb 2027)",
+   "refreshed": "2026-12-03",
+   "cadence_days": 92,
+   "routine": "Monthly deep refresh",
+   "url": "https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026"
+  },
+  {
+   "name": "MHCLG Live Table 600 (housing waiting lists) and Housing Delivery Test",
+   "gives": "Households on the waiting list and HDT result per council in the councils table",
+   "period": "Waiting list 31 Mar 2026 (Live Table 600 updated 26 Nov 2026); HDT 2025 measurement (17 Aug 2026, unchanged)",
+   "refreshed": "2026-12-03",
+   "cadence_days": 365,
+   "routine": "Monthly deep refresh",
+   "url": "https://www.gov.uk/government/statistical-data-sets/live-tables-on-rents-lettings-and-tenancies"
   }
  ],
  "build": [
@@ -227,9 +259,9 @@
   },
   {
    "name": "Company titles in target cities",
-   "n": 101130,
-   "note": "From the CCOD full file",
-   "refreshed": "2026-10-14"
+   "n": 101729,
+   "note": "CCOD Oct full file + Nov + Dec change files; 21 owners entered the 5-30 band, 10 left",
+   "refreshed": "2026-12-03"
   },
   {
    "name": "Homes with a certificate (England, 3 cities)",
@@ -269,15 +301,15 @@
   },
   {
    "name": "Property status and framework contacts",
-   "n": 15,
+   "n": 37,
    "note": "Find > For sale now; source-backed property status and Underwrite links. Framework detail contact blocks and directory added.",
-   "refreshed": "2026-10-20"
+   "refreshed": "2026-12-03"
   },
   {
    "name": "Auction source registry",
-   "n": 14,
+   "n": 22,
    "note": "10new source connections; 12new checked records (11advertised+1closed); 5new preferred-band opportunities outside target cities; smaller/HMO/holiday separately scoped",
-   "refreshed": "2026-10-20"
+   "refreshed": "2026-12-03"
   },
   {
    "name": "Audited local sold-price cohorts",
@@ -287,9 +319,10 @@
   },
   {
    "name": "Site-based auction Sales",
-   "n": 18,
-   "note": "2+existinghomes offered at one site, auction-only default;4newlots. Selected flats, unresolved multi-address packages, rooms, holiday and proposed homes separately labelled.",
-   "refreshed": "2026-10-20"
+   "n": 12,
+   "note": "advertised or available auction lots with 2+ homes at one site",
+   "refreshed": "2026-12-03"
   }
- ]
+ ],
+ "updated": "2026-12-03"
 }
