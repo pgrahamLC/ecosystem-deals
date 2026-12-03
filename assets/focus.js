@@ -14,7 +14,7 @@
     ['assets', 'Find', 'Lead counts by area, then who has to sell'],
     ['entry', 'Go / No-Go', 'Market-entry checklist and agent register'],
     ['map', 'Map', 'One town at a time, sold prices and lots'],
-    ['valuation', 'Value vs allowance', 'What homes sell for against the housing allowance'],
+    ['valuation', 'Local OMV / LHA', 'Sold evidence against the housing allowance'],
     ['accom', 'Demand', 'Temporary accommodation and asylum figures']
   ];
   /* Pipeline, Shortlist, Overview and Rents vs allowance are out of the menu. The views still exist.
@@ -73,7 +73,7 @@
   const MARKET_MORE = [
     ['assets', 'Find', 'Lead counts by area, then who has to sell'],
     ['entry', 'Go / No-Go', 'Market-entry checklist and agent register'],
-    ['valuation', 'Value vs allowance', 'What homes sell for against the housing allowance'],
+    ['valuation', 'Local OMV / LHA', 'Sold evidence against the housing allowance'],
     ['accom', 'Demand', 'Temporary accommodation and asylum figures']
   ];
   const MARKET_GROUP = ['board', 'comps', 'map', 'assets', 'entry', 'valuation', 'accom', 'pipeline', 'shortlist', 'overview', 'auctions'];

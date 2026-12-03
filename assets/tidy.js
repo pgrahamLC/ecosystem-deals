@@ -151,14 +151,10 @@
       if (/\bNIY\b|^Yield evidence|yield by area and asset/i.test(h.textContent || '')) { const box = h.closest('section, article, .card, .cx-card') || h.parentElement; if (box && !box.closest('#dev_body')) box.hidden = true; }
     });
   }
-  // Plain words in titles, labels, table headings and menus. Figures and inputs are never touched.
+  // A couple of project-made labels in plain words. Figures and inputs are never touched.
+  // Industry terms (LHA, OMV, NIY, BRMA, LTV, EPC) stay as they are. Only project-made labels are reworded here.
   const PLAIN = [
-    [/\s*LHA is demand backed by the housing allowance\.?/g, ''], [/\bLHA backed demand\b/g, 'housing-allowance demand'],
-    [/\bAn LHA route\b/g, 'A housing-allowance route'], [/\bMack Living, LHA, or both\b/g, 'Mack Living, the housing allowance, or both'],
-    [/\bLocal OMV \/ LHA\b/g, 'Value vs allowance'], [/\bOMV\b/g, 'market value'], [/\bNIY\b/g, 'yield'],
-    [/\bLocal Housing Allowance \(LHA\)/g, 'housing allowance'], [/\bLHA\b/g, 'housing allowance'], [/\bBRMA\b/g, 'allowance area'],
-    [/\bLTV\b/g, 'loan to value'], [/\bLTC\b/g, 'loan to cost'], [/\bEPC\b/g, 'energy rating'], [/\bGates screen\b/g, 'Price screen'],
-    [/\bFloor-area cohort\b/g, 'Size of home']
+    [/\bGates screen\b/g, 'Price screen'], [/\bFloor-area cohort\b/g, 'Size of home']
   ];
   function plainWords() {
     document.querySelectorAll('#lc_screen p, #lc_screen li, #lc_screen td, #lc_screen .sub, h1, h2, h3, h4, summary, th, label, .bd-kicker, .bd-tile > span, .kpi small, .tile span, #lc_sub button, .lc-more-menu b, .lc-more-menu span').forEach(function (el) {
@@ -169,7 +165,7 @@
         if (n.parentElement && n.parentElement.closest('select, option, input, textarea')) continue;
         let t = n.textContent, u = t;
         PLAIN.forEach(function (r) { u = u.replace(r[0], r[1]); });
-        if (u !== t) n.textContent = u.replace(/^housing allowance/, 'Housing allowance').replace(/^market value/, 'Market value').replace(/^yield/, 'Yield').replace(/^energy rating/, 'Energy rating').replace(/^loan to value/, 'Loan to value');
+        if (u !== t) n.textContent = u;
       }
     });
   }

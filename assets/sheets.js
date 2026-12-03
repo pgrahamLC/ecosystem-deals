@@ -11,7 +11,7 @@
     comps: ['Comps', 'Sold prices'],
     rentgap: ['Rents vs allowance', 'Allowance against market rent'],
     map: ['Map', 'One town at a time'],
-    valuation: ['Value vs allowance', 'What homes sell for against the housing allowance'],
+    valuation: ['Local OMV / LHA', 'Sold evidence'],
     accom: ['Demand', 'Published figures'],
     pipeline: ['Pipeline', 'Stages in this browser'],
     shortlist: ['Shortlist', 'Marked sites'],

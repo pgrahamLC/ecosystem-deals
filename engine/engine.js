@@ -554,7 +554,7 @@
   const FIELD_GROUPS = [
     ['Rent', [['ownerSharePct', 'Our share of allowance %']]],
     ['Acquisition', [['legalPct', 'Legal and DD % of price'], ['legalMin', 'Legal minimum £'], ['surveyPerHome', 'Survey £ per home'], ['auctionFee', 'Auction buyer fee £'], ['lcAcqFeePct', 'LC acquisition fee %']]],
-    ['Works', [['refurbFlat', 'Refurb £ per flat'], ['refurbHouse', 'Refurb £ per house'], ['refurbHmo', 'Refurb £ per HMO'], ['epcPerHome', 'Energy rating upgrade £ per home'], ['contingencyPct', 'Contingency %']]],
+    ['Works', [['refurbFlat', 'Refurb £ per flat'], ['refurbHouse', 'Refurb £ per house'], ['refurbHmo', 'Refurb £ per HMO'], ['epcPerHome', 'EPC allowance £ per home'], ['contingencyPct', 'Contingency %']]],
     ['Operating costs, a year', [['voidPct', 'Voids and bad debt %'], ['lcFeePct', 'LC asset fee %'], ['repairsPerHome', 'Repairs £ per home'], ['insurancePerHome', 'Insurance £ per home'], ['compliancePerHome', 'Compliance £ per home'], ['hmoCompliance', 'HMO extra £'], ['serviceChargePerFlat', 'Service charge £ per flat'], ['lifecyclePerHome', 'Lifecycle £ per home'], ['adminPerHome', 'SPV admin £ per home']]],
     ['Debt and exit', [['ltvPct', 'Loan to value %'], ['ratePct', 'Interest %'], ['exitYieldPct', 'Exit yield %'], ['holdYears', 'Hold (years)'], ['saleCostsPct', 'Sale costs %']]]
   ];

@@ -397,7 +397,7 @@
     const refurb = {flat: a.refurbFlat, house: a.refurbHouse, hmo: a.refurbHmo}[deal.form];
     const works = [
       {label: 'Refurbishment', amount: (refurb != null ? refurb : a.refurbOther) * deal.homes},
-      {label: 'Energy rating upgrade allowance', amount: a.epcPerHome * deal.homes}
+      {label: 'EPC upgrade allowance', amount: a.epcPerHome * deal.homes}
     ];
     const worksBase = works.reduce(function (t, l) { return t + l.amount; }, 0);
     works.push({label: 'Contingency (' + a.contingencyPct + '%)', amount: worksBase * a.contingencyPct / 100});
@@ -554,7 +554,7 @@
     ].concat(c.opex.lines.map(function (l) { return {label: l.label, value: -l.amount, kind: 'less'}; }))
       .concat([
         {label: 'NOI', value: noi, kind: 'sub'},
-        {label: 'Interest (loan of ' + a.ltvPct + '% of the price at ' + (+a.ratePct).toFixed(2) + '%)', value: -interest, kind: 'less'},
+        {label: 'Interest (' + a.ltvPct + '% LTV at ' + (+a.ratePct).toFixed(2) + '%)', value: -interest, kind: 'less'},
         {label: 'Net cash to equity', value: cash, kind: 'total'}
       ]);
     return {rows: rows, noi: noi, netCash: cash, equity: r.equity, cashOnCash: r.equity > 0 ? cash / r.equity : null, opexRatio: gross > 0 ? c.opex.total / gross : null};

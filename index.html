@@ -1302,7 +1302,7 @@ async function valuationStart(){
  if(!VA.data){host.innerHTML='<div class="card">Loading audited local evidence...</div>';try{const r=await Promise.all(['lha_omv.json','valuation_lha.json'].map(f=>fetch(f+'?v='+Date.now()).then(x=>{if(!x.ok)throw Error(f+' unavailable');return x.json()})));VA.data=r[0];VA.lha=r[1];}catch(e){host.innerHTML='<div class="card">Evidence unavailable. No valuation assumed. '+esc(e.message)+'</div>';return}}
  const gs=vaGroups(),keys=Object.keys(gs).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));if(!keys.includes(VA.area))VA.area=keys[0]||'';
  const opts=(o,v)=>Object.entries(o).map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');
- host.innerHTML='<section class="card"><h2>Local OMV / LHA: comparable evidence first</h2><p class="lead">Compare like-for-like recorded sales, not an area average mixing flats with mansions. These are historical sold-price benchmarks, not a surveyor’s valuation or today’s asking prices. As-is is this sold benchmark. Stabilised value, break-up value and a maximum bid are separate and stay unknown until works, income and your inputs are evidenced. An exit yield, including 6-6.5%, is not a finding from these sales. Open-market rents elsewhere on the site are local-authority figures, not district comps.</p><div class="ctl" style="flex-wrap:wrap"><label>Local authority <select id="va_city">'+opts(Object.fromEntries(Object.keys(VA.data.locations||{}).map(x=>[x,CITYLBL(x)])),VA.city)+'</select></label><label>Geography <select id="va_level">'+opts({sectors:'Postcode sector',districts:'Postcode district',cities:'Whole council (explicit broader view)'},VA.level)+'</select></label><label>Area <select id="va_area">'+opts(Object.fromEntries(keys.map(k=>[k,k])),VA.area)+'</select></label><label>Property type <select id="va_type">'+opts(VA_TYPES,VA.type)+'</select></label><label>Floor-area cohort <select id="va_size">'+opts(VA_SIZES,VA.size)+'</select></label></div><div id="va_evidence"></div></section><section class="card"><h2>LHA scenario, not a promised rent</h2><p class="foot">Choose the full property postcode on <a href="https://lha-direct.voa.gov.uk/" target="_blank" rel="noopener">official LHA Direct</a> to establish the BRMA. Then select that BRMA here. No council-average rate or bedroom inference is used. Bedroom entitlement depends on the household; EPC habitable rooms are not bedrooms.</p><div class="ctl" style="flex-wrap:wrap"><label>BRMA <select id="va_brma"><option value="">Select after checking full postcode</option>'+(VA.lha.rates||[]).map(x=>'<option'+(x.name===VA.brma?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><label>Entitlement scenario <select id="va_beds">'+opts({shared:'Shared accommodation','1':'1 bedroom','2':'2 bedrooms','3':'3 bedrooms','4':'4 bedrooms'},VA.beds)+'</select></label><label>Asset-specific OMV, optional £ <input id="va_asset" type="number" min="1" placeholder="Verified valuation, not guide"></label></div><div id="va_scenario"></div><p class="foot">Official monthly UC LHA rates, April 2026 to March 2027, imported from the <a href="'+esc(VA.lha.source_url)+'" target="_blank" rel="noopener">DWP publication</a> on '+esc(VA.lha.verified_against_official_table)+'. Monthly × 12 is an annualised screening scenario, not guaranteed rent or confirmation of household entitlement. Gross figures exclude voids, costs, benefit limits, lease terms and tax. Institutional-tenant rent requires a written offer.</p></section>';
+ host.innerHTML='<section class="card"><h2>Local OMV / LHA: comparable evidence first</h2><p class="lead">Compare like-for-like recorded sales, not an area average mixing flats with mansions. These are historical sold-price benchmarks, not a surveyor’s valuation or today’s asking prices. As-is is this sold benchmark. Stabilised value, break-up value and a maximum bid are separate and stay unknown until works, income and your inputs are evidenced. An exit yield, including 6-6.5%, is not a finding from these sales. Open-market rents elsewhere on the site are local-authority figures, not district comps.</p><div class="ctl" style="flex-wrap:wrap"><label>Local authority <select id="va_city">'+opts(Object.fromEntries(Object.keys(VA.data.locations||{}).map(x=>[x,CITYLBL(x)])),VA.city)+'</select></label><label>Geography <select id="va_level">'+opts({sectors:'Postcode sector',districts:'Postcode district',cities:'Whole council (explicit broader view)'},VA.level)+'</select></label><label>Area <select id="va_area">'+opts(Object.fromEntries(keys.map(k=>[k,k])),VA.area)+'</select></label><label>Property type <select id="va_type">'+opts(VA_TYPES,VA.type)+'</select></label><label>Floor-area cohort <select id="va_size">'+opts(VA_SIZES,VA.size)+'</select></label></div><div id="va_evidence"></div></section><section class="card"><h2>LHA scenario</h2><p class="foot">Choose the full property postcode on <a href="https://lha-direct.voa.gov.uk/" target="_blank" rel="noopener">official LHA Direct</a> to establish the BRMA. Then select that BRMA here. No council-average rate or bedroom inference is used. Bedroom entitlement depends on the household; EPC habitable rooms are not bedrooms.</p><div class="ctl" style="flex-wrap:wrap"><label>BRMA <select id="va_brma"><option value="">Select after checking full postcode</option>'+(VA.lha.rates||[]).map(x=>'<option'+(x.name===VA.brma?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><label>Entitlement scenario <select id="va_beds">'+opts({shared:'Shared accommodation','1':'1 bedroom','2':'2 bedrooms','3':'3 bedrooms','4':'4 bedrooms'},VA.beds)+'</select></label><label>Asset-specific OMV, optional £ <input id="va_asset" type="number" min="1" placeholder="Verified valuation, not guide"></label></div><div id="va_scenario"></div><p class="foot">Official monthly UC LHA rates, April 2026 to March 2027, imported from the <a href="'+esc(VA.lha.source_url)+'" target="_blank" rel="noopener">DWP publication</a> on '+esc(VA.lha.verified_against_official_table)+'. Monthly × 12 is an annualised screening scenario, not guaranteed rent or confirmation of household entitlement. Gross figures exclude voids, costs, benefit limits, lease terms and tax. Institutional-tenant rent requires a written offer.</p></section>';
  for(const [id,k] of [['city','city'],['level','level'],['area','area'],['type','type'],['size','size']])$('#va_'+id).onchange=e=>{VA[k]=e.target.value;if(k==='city'||k==='area'||k==='level')VA.brma='';valuationStart()};
  $('#va_brma').onchange=e=>{VA.brma=e.target.value;vaScenario()};$('#va_beds').onchange=e=>{VA.beds=e.target.value;vaScenario()};$('#va_asset').oninput=vaScenario;vaEvidence();vaScenario();
 }
@@ -1593,7 +1593,7 @@ init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if
 <script src="assets/grades.js"></script>
 <script src="assets/laurito.js?v=20261233"></script>
 <script src="assets/niy.js?v=20261117-ons"></script>
-<script src="assets/comps.js?v=20261221"></script>
+<script src="assets/comps.js?v=20261236"></script>
 <script src="assets/comps-dash.js?v=20261235"></script>
 <script src="assets/rent-roll.js?v=20261117-ons"></script>
 <script src="assets/area-yields.js?v=20261117-ons"></script>
@@ -1601,7 +1601,7 @@ init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if
 <script src="assets/rent-gap.js?v=20261203"></script>
 <script src="assets/what-to-buy.js?v=20261117-ons"></script>
 <script src="assets/reverse-irr.js?v=20261117-ons"></script>
-<script src="assets/focus.js?v=20261233"></script>
+<script src="assets/focus.js?v=20261236"></script>
 <script src="assets/purchase-tax.js?v=20261206"></script>
 <script src="assets/ch-insolvency.js?v=20261207"></script>
 <script src="assets/lead-fit.js?v=20261219"></script>
@@ -1614,11 +1614,11 @@ init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if
 <script src="assets/live-location.js?v=20261204"></script>
 <script src="assets/buy-box.js?v=20261118-fw"></script>
 <script src="assets/timeline.js?v=20261205"></script>
-<script src="assets/pipeline.js?v=20261208"></script>
+<script src="assets/pipeline.js?v=20261236"></script>
 <script src="assets/market-entry.js?v=20261118-pipe"></script>
 <script src="assets/board-model.js?v=20261118-fw"></script>
-<script src="assets/board.js?v=20261229"></script>
-<script src="assets/sheets.js?v=20261234"></script>
+<script src="assets/board.js?v=20261236"></script>
+<script src="assets/sheets.js?v=20261236"></script>
 <script src="assets/gates-model.js?v=20261117-gates"></script>
 <script src="assets/rent-card.js?v=20261213"></script>
 <script src="engine/note.js?v=20261218"></script>
@@ -1632,5 +1632,5 @@ init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if
 <script src="assets/ask-engine.js?v=20261226"></script>
 <script src="assets/ask-agent.js?v=20261228"></script>
 <script src="assets/ask.js?v=20261223"></script>
-<script src="assets/tidy.js?v=20261235"></script>
+<script src="assets/tidy.js?v=20261236"></script>
 </body></html>
