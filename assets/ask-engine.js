@@ -276,7 +276,7 @@
     const G = gatesApi();
     const d = G && G.loaded ? G.loaded() : null;
     if (!d || !d.scenarios.length) return null;
-    return pack('The ' + d.scenarios.length + ' buttons are the same deal under different assumptions. Each reruns the 14 hurdles:\n' + d.scenarios.map(function (x) {
+    return pack('The deal file holds ' + d.scenarios.length + ' alternative sets of assumptions. The Model shows only the one in Inputs. Each reruns the 14 hurdles:\n' + d.scenarios.map(function (x) {
       const r = x.result;
       return '• ' + x.name + ': ' + x.why + (r ? ' Result: ' + r.verdict + ', yield on cost ' + (r.yieldOnCostPct == null ? '—' : r.yieldOnCostPct + '%') + (r.maxPriceNumbersPass ? ', passes below ' + k(r.maxPriceNumbersPass) : '') + '.' : '');
     }).join('\n'), [], [{type: 'navigate', view: 'deal', label: 'Deal model'}], trace);

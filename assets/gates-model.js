@@ -38,7 +38,8 @@
       hold,
       unleveredIrr: a.gilt + s.unleveredIrr / 10000,
       yoc,
-      profitOnCost: giltCompound(a.gilt, hold),
+      profitOnCost: config.profitOnCostMin != null && config.profitOnCostMin !== '' ? Number(config.profitOnCostMin) : giltCompound(a.gilt, hold),
+      profitOnCostTyped: config.profitOnCostMin != null && config.profitOnCostMin !== '',
       leveredIrr: a.gilt + s.leveredIrr / 10000,
       postTaxIrr: a.gilt + s.postTax / 10000,
       multiple: multipleFor(hold, config),
@@ -46,12 +47,26 @@
       leverageSpread: a.debtCost + s.leverageSpread / 10000,
       ltvMax: config.ltvMax,
       ltcFlag: config.ltcFlag,
-      dscr: config.dscrMin,
-      dscrStressRate: a.debtCost + s.leverageSpread / 10000,
+      // A lender covenant above the plan minimum becomes the hurdle, as in the appraisal tool.
+      dscr: Math.max(config.dscrMin, Number(config.lenderIcr) > 0 ? Number(config.lenderIcr) : 0),
+      dscrPlan: config.dscrMin,
+      lenderIcr: Number(config.lenderIcr) > 0 ? Number(config.lenderIcr) : null,
+      lenderLtv: Number(config.lenderLtv) > 0 ? Number(config.lenderLtv) : null,
+      worksMax: Number(config.worksMaxPct) > 0 ? Number(config.worksMaxPct) : null,
+      lotMin: Number(config.lotMin) > 0 ? Number(config.lotMin) : null,
+      lotMax: Number(config.lotMax) > 0 ? Number(config.lotMax) : null,
+      dscrStressRate: a.debtCost + (s.refiStress != null ? s.refiStress : s.leverageSpread) / 10000,
+      refiStressBp: s.refiStress != null ? s.refiStress : s.leverageSpread,
       breakEven: a.exitYield + s.breakEven / 10000,
       downsideExit: a.exitYield + s.downsideExit / 10000,
       operatorCover: config.operatorCoverMin,
       concentration: config.concentrationMax,
+      phase1Equity: Number(config.phase1Equity) > 0 ? Number(config.phase1Equity) : null,
+      leaseTermMin: Number(config.leaseTermMin) > 0 ? Number(config.leaseTermMin) : 15,
+      downsideMultipleMin: config.downsideMultipleMin,
+      downsideDscrMin: config.downsideDscrMin,
+      downsideRentCut: config.downsideRentCut,
+      spreads: s,
       taxRate: config.taxRate
     };
   }
@@ -114,7 +129,7 @@
       n: 1, group: 'return', name: 'Return attribution',
       status: ev.attribution ? 'pass' : 'amber',
       qualitative: true,
-      valueText: ev.attribution ? 'Evidenced' : 'Needs evidence',
+      valueText: (m.incomeReturn != null && m.unleveredProfit ? 'Income ' + Math.round(100 * m.incomeReturn / m.unleveredProfit) + '%, capital ' + Math.round(100 * (m.unleveredProfit - m.incomeReturn) / m.unleveredProfit) + '% of unlevered profit. ' : '') + (ev.attribution ? 'Evidenced' : 'Needs evidence'),
       thresholdText: 'Income and capital shown apart. Flat exit yield. No house price growth.',
       calc: 'Qualitative. Capital return uses a flat exit yield and no house price growth.',
       evidence: 'Tick only when the note shows income and capital separately on that basis.',
@@ -125,7 +140,7 @@
     gates.push(gate({
       n: 2, group: 'return', name: 'Unlevered IRR',
       status: uIrr == null ? 'amber' : (uIrr + 1e-8 >= t.unleveredIrr ? 'pass' : 'fail'),
-      valueText: pct(uIrr), thresholdText: pct(t.unleveredIrr) + ' (gilts + 550bp)',
+      valueText: pct(uIrr), thresholdText: pct(t.unleveredIrr) + ' (gilts + ' + t.spreads.unleveredIrr + 'bp)',
       calc: 'Asset level, net of fees, pre tax and pre debt.',
       evidence: 'Use the unlevered XIRR from the cash flow.',
       headroom: uIrr == null ? null : bp(uIrr - t.unleveredIrr), unit: 'bp',
@@ -138,7 +153,7 @@
       n: 3, group: 'return', name: 'Yield on cost and profit on cost',
       status: yoc == null || profit == null ? 'amber' : (yocOk && pocOk ? 'pass' : 'fail'),
       valueText: pct(yoc) + ' and ' + pct(profit),
-      thresholdText: pct(t.yoc) + ' yield on cost and ' + pct(t.profitOnCost) + ' profit on cost',
+      thresholdText: pct(t.yoc) + ' yield on cost and ' + pct(t.profitOnCost) + ' profit on cost' + (t.profitOnCostTyped ? '' : ' (gilts compounded over the hold)'),
       calc: 'Stabilised rent over all in cost, including works. Profit on cost is unlevered profit over all in cost, net of fees.',
       evidence: 'All in cost must include the works contingency.',
       headroom: yoc == null ? null : bp(Math.min(yoc - t.yoc, (profit == null ? yoc - t.yoc : profit - t.profitOnCost))),
@@ -158,7 +173,7 @@
       ratify: true,
       valueText: pct(m.leveredIrr) + ', ' + times(mult) + ', post tax ' + pct(post),
       thresholdText: pct(t.leveredIrr) + ' levered, ' + t.multiple.toFixed(1) + 'x multiple, post tax ' + pct(t.postTaxIrr),
-      calc: 'Post tax uses the 25% main rate on positive levered cash, stand alone. The multiple scale is IC to ratify, December 2026.',
+      calc: 'Post tax uses the ' + Math.round(t.taxRate * 100) + '% main rate on positive levered cash, stand alone. The multiple scale is IC to ratify, December 2026.',
       evidence: 'IRR and post tax are set. The multiple is not cleared until IC ratifies it.',
       headroom: m.leveredIrr == null ? null : bp(m.leveredIrr - t.leveredIrr), unit: 'bp',
       ratio: minRatio(m.leveredIrr, t.leveredIrr)
@@ -175,19 +190,24 @@
       headroom: ev.bridge ? 1 : -1, unit: ''
     }));
 
-    const chequeOk = m.cheque > 0 && m.peakEquity != null && m.peakEquity <= m.cheque * t.concentration && m.peakEquity <= m.cheque;
+    // Peak equity must sit inside the approved cheque and inside the concentration limit (a share of Phase 1 equity).
+    const caps = [];
+    if (m.cheque > 0) caps.push(m.cheque);
+    if (t.phase1Equity) caps.push(t.phase1Equity * t.concentration);
+    const cap = caps.length ? Math.min.apply(null, caps) : null;
+    const chequeOk = cap != null && m.peakEquity != null && m.peakEquity <= cap + 1e-6;
     const payOk = m.paybackYears != null && m.holdYears != null && m.paybackYears <= m.holdYears;
     const cocOk = coc != null && coc + 1e-8 >= t.cashOnCash;
     let g6 = 'amber';
-    if (m.peakEquity != null && coc != null && m.paybackYears != null && (!payOk || !cocOk || (m.cheque > 0 && !chequeOk))) g6 = 'fail';
+    if (m.peakEquity != null && coc != null && m.paybackYears != null && (!payOk || !cocOk || (cap != null && !chequeOk))) g6 = 'fail';
     gates.push(gate({
       n: 6, group: 'return', name: 'Peak equity, payback and cash on cash',
       status: g6,
       ratify: true,
       valueText: money(m.peakEquity) + ', payback ' + (m.paybackYears == null ? 'Not testable yet' : m.paybackYears.toFixed(1) + ' years') + ', ' + pct(coc),
-      thresholdText: 'Inside the cheque and ' + pct(t.concentration) + ' concentration. Payback inside the hold. Cash on cash ' + pct(t.cashOnCash) + '.',
+      thresholdText: 'Peak equity at most ' + (cap == null ? 'the cheque and ' + pct(t.concentration) + ' of Phase 1 equity (neither entered yet)' : money(cap)) + '. Payback inside the hold. Cash on cash ' + pct(t.cashOnCash) + ' (gilts + ' + t.spreads.cashOnCash + 'bp).',
       calc: 'Marked IC to ratify, December 2026. A pass on the numbers is still not cleared.',
-      evidence: 'Enter the approved cheque. Cash on cash is year one cash after interest, over peak equity.',
+      evidence: 'Enter the approved cheque and the Phase 1 equity. Cash on cash is year one cash after interest, over peak equity.',
       headroom: coc == null ? null : bp(coc - t.cashOnCash), unit: 'bp',
       ratio: minRatio(coc, t.cashOnCash)
     }));
@@ -198,7 +218,7 @@
       n: 7, group: 'debt', name: 'Leverage spread',
       status: yoc == null ? 'amber' : (spreadOk || noDebt ? 'pass' : 'fail'),
       valueText: noDebt ? 'No debt' : pct(yoc),
-      thresholdText: pct(t.leverageSpread) + ' (debt cost + 100bp)',
+      thresholdText: pct(t.leverageSpread) + ' (debt cost + ' + t.spreads.leverageSpread + 'bp)',
       calc: 'If this fails, the deal must clear with less debt or with none.',
       evidence: 'Test at drawdown and at each refinance. This model has the drawdown only.',
       headroom: yoc == null ? null : bp(yoc - t.leverageSpread), unit: 'bp',
@@ -213,9 +233,9 @@
       n: 8, group: 'debt', name: 'LTV and LTC',
       status: ltv == null ? 'amber' : (ltvOk ? (cashOut && !ev.cashOut ? 'amber' : 'pass') : 'fail'),
       valueText: pct(ltv) + ' LTV, ' + pct(ltc) + ' LTC',
-      thresholdText: 'LTV at most 60% on the lower of cost and value. LTC above 80% is a cash out.',
-      calc: cashOut ? 'LTC is above 80% after funding. That cash out needs IC approval.' : 'Drawdown test. No refinance is modelled, so none is tested.',
-      evidence: 'Tick cash out approval only if IC has approved an LTC above 80%.',
+      thresholdText: 'LTV at most ' + pct(t.ltvMax) + ' on the lower of cost and value. LTC above ' + pct(t.ltcFlag) + ' is a cash out.',
+      calc: cashOut ? 'LTC is above ' + pct(t.ltcFlag) + ' after funding. That cash out needs IC approval.' : 'Drawdown test. No refinance is modelled, so none is tested.',
+      evidence: 'Tick cash out approval only if IC has approved an LTC above ' + pct(t.ltcFlag) + '.',
       headroom: ltv == null ? null : bp(t.ltvMax - ltv), unit: 'bp',
       ratio: maxRatio(ltv, t.ltvMax)
     }));
@@ -224,8 +244,8 @@
     gates.push(gate({
       n: 9, group: 'debt', name: 'Interest cover',
       status: !m.debt ? 'pass' : (dscrUse == null ? 'amber' : (!feesOk ? 'amber' : (dscrUse + 1e-8 >= t.dscr ? 'pass' : 'fail'))),
-      valueText: !m.debt ? 'No debt' : times(dscrUse),
-      thresholdText: t.dscr.toFixed(2) + 'x on year one stabilised income after LC fees',
+      valueText: !m.debt ? 'No debt' : times(dscrUse) + (m.noi != null && m.debt > 0 ? ', debt yield ' + pct(m.noi / m.debt) : ''),
+      thresholdText: t.dscr.toFixed(2) + 'x on year one stabilised income after LC fees' + (t.lenderIcr && t.lenderIcr > t.dscrPlan ? ' (lender covenant)' : ''),
       calc: 'NOI over year one interest. Without the fee tick this stays needs evidence.',
       evidence: 'Tick only when the NOI is after LC fees.',
       headroom: dscrUse == null ? null : Math.round((dscrUse - t.dscr) * 100) / 100, unit: 'x',
@@ -234,13 +254,13 @@
 
     gates.push(gate({
       n: 10, group: 'debt', name: 'Refinance sensitivity',
-      status: !m.debt ? 'pass' : (dscrStress == null ? 'amber' : (dscrStress + 1e-8 >= t.dscr ? 'pass' : 'fail')),
+      status: !m.debt ? 'pass' : (dscrStress == null ? 'amber' : (dscrStress + 1e-8 >= t.dscrPlan ? 'pass' : 'fail')),
       valueText: !m.debt ? 'No debt' : times(dscrStress),
-      thresholdText: t.dscr.toFixed(2) + 'x at ' + pct(t.dscrStressRate) + ' with no new equity',
-      calc: 'Same debt balance. Interest reset to the debt cost plus 100bp.',
+      thresholdText: t.dscrPlan.toFixed(2) + 'x at ' + pct(t.dscrStressRate) + ' with no new equity',
+      calc: 'Same debt balance. Interest reset to the debt cost plus ' + t.refiStressBp + 'bp.',
       evidence: 'No new equity is assumed.',
-      headroom: dscrStress == null ? null : Math.round((dscrStress - t.dscr) * 100) / 100, unit: 'x',
-      ratio: minRatio(dscrStress, t.dscr)
+      headroom: dscrStress == null ? null : Math.round((dscrStress - t.dscrPlan) * 100) / 100, unit: 'x',
+      ratio: minRatio(dscrStress, t.dscrPlan)
     }));
 
     const beU = m.breakEvenUnlev;
@@ -250,7 +270,7 @@
       n: 11, group: 'risk', name: 'Break even exit yield',
       status: beU == null || beL == null ? 'amber' : (beOk ? 'pass' : 'fail'),
       valueText: 'Unlevered ' + pct(beU) + ', levered ' + pct(beL),
-      thresholdText: pct(t.breakEven) + ' (exit yield + 100bp)',
+      thresholdText: pct(t.breakEven) + ' (exit yield + ' + t.spreads.breakEven + 'bp)',
       calc: 'Exit yield at which profit is zero. Both levered and unlevered must clear.',
       evidence: 'Uses this model exit NOI and costs. It is not a valuation.',
       headroom: beU == null || beL == null ? null : bp(Math.min(beU, beL) - t.breakEven), unit: 'bp',
@@ -258,20 +278,22 @@
     }));
 
     const down = m.downside || {};
+    const downDscrMin = Math.max(config.downsideDscrMin, t.lenderIcr || 0);
+    const downLtvMax = t.lenderLtv || t.ltvMax;
     const downOk = down.multiple != null && down.dscr != null && down.unleveredIrr != null && down.ltv != null
       && down.multiple + 1e-8 >= config.downsideMultipleMin
-      && down.dscr + 1e-8 >= config.downsideDscrMin
+      && down.dscr + 1e-8 >= downDscrMin
       && down.unleveredIrr >= -1e-8
-      && down.ltv <= t.ltvMax + 1e-8;
+      && down.ltv <= downLtvMax + 1e-8;
     gates.push(gate({
       n: 12, group: 'risk', name: 'Base, downside and upside',
       status: down.multiple == null ? 'amber' : (downOk ? 'pass' : 'fail'),
       valueText: down.multiple == null ? 'Not testable yet' : times(down.multiple) + ' multiple, ' + times(down.dscr) + ' DSCR, ' + pct(down.unleveredIrr),
-      thresholdText: 'Downside multiple at least 1.0x, DSCR at least 1.0x, unlevered IRR at least 0%, loan inside 60% LTV.',
-      calc: 'Downside is exit yield plus 50bp and rent minus 10%. Upside earns no credit.',
+      thresholdText: 'Downside multiple at least ' + times(config.downsideMultipleMin) + ', DSCR at least ' + times(downDscrMin) + ', unlevered IRR at least 0%, loan inside ' + pct(downLtvMax) + ' LTV' + (t.lenderLtv ? ' (lender covenant)' : '') + '.',
+      calc: 'Downside is exit yield plus ' + t.spreads.downsideExit + 'bp and rent minus ' + Math.round(config.downsideRentCut * 100) + '%. Upside earns no credit.',
       evidence: 'The base case is the other gates. This gate is the downside only.',
-      headroom: down.dscr == null ? null : Math.round((down.dscr - config.downsideDscrMin) * 100) / 100, unit: 'x',
-      ratio: minRatio(down.dscr, config.downsideDscrMin)
+      headroom: down.dscr == null ? null : Math.round((down.dscr - downDscrMin) * 100) / 100, unit: 'x',
+      ratio: minRatio(down.dscr, downDscrMin)
     }));
 
     const cover = m.operatorCover;
@@ -290,12 +312,21 @@
       n: 14, group: 'risk', name: 'Unexpired term at exit',
       status: ev.term ? 'pass' : 'amber',
       qualitative: true,
-      valueText: ev.term ? 'Evidenced' : 'Needs evidence',
-      thresholdText: 'At least 7 years unbreakable, and never below the lower of vacant possession and short income value. A long income price needs a signed lease of 15 years or more.',
+      valueText: (m.leaseRemaining != null ? m.leaseRemaining.toFixed(1) + ' years left at sale. ' : '') + (ev.term ? 'Evidenced' : 'Needs evidence'),
+      thresholdText: (m.leaseRemaining != null && m.leaseRemaining + 1e-8 < t.leaseTermMin ? 'Under ' + t.leaseTermMin + ' years left at sale, so the exit must be valued on vacant possession or short income, not long income. ' : '') + 'At least 7 years unbreakable, and never below the lower of vacant possession and short income value. A long income price needs ' + t.leaseTermMin + ' years or more left on a signed lease.',
       calc: 'Qualitative. Comparable evidence is required.',
       evidence: 'Tick only when the term and the valuation basis are on file.',
       headroom: ev.term ? 1 : -1, unit: ''
     }));
+
+    // Plan limits that are not gates: shown, never part of the verdict.
+    const limits = [];
+    const worksPct = m.price > 0 && m.works != null ? m.works / m.price : null;
+    limits.push({name: 'Works as a share of the purchase price', value: worksPct == null ? 'Not testable yet' : pct(worksPct), limit: t.worksMax == null ? 'Not set' : 'At most ' + pct(t.worksMax),
+      status: t.worksMax == null || worksPct == null ? 'not set' : (worksPct <= t.worksMax + 1e-8 ? 'within' : 'outside')});
+    const lotSet = t.lotMin != null || t.lotMax != null;
+    limits.push({name: 'Lot size: purchase price', value: money(m.price), limit: lotSet ? (t.lotMin != null ? money(t.lotMin) : 'Any') + ' to ' + (t.lotMax != null ? money(t.lotMax) : 'any') : 'Not set',
+      status: !lotSet || m.price == null ? 'not set' : ((t.lotMin == null || m.price >= t.lotMin) && (t.lotMax == null || m.price <= t.lotMax) ? 'within' : 'outside')});
 
     const cleared = gates.filter((row) => row.status === 'pass').length;
     const fails = gates.filter((row) => row.status !== 'pass');
@@ -306,6 +337,7 @@
     return {
       thresholds: t,
       gates,
+      limits,
       cleared,
       fails: fails.length,
       verdict: cleared === 14 ? 'PASS' : 'FAIL',

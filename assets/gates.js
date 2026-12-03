@@ -5,6 +5,14 @@
   if (!G) return;
   const KEY = 'ed-gates-evidence-v1';
   const CFG = 'ed-gates-config-v1';
+  const HKEY = 'ed-gates-hurdles-v1';
+  // The hurdle settings you can type, kept apart from the deal. Same list as the Hurdles sheet of the appraisal tool.
+  const HURDLE_FIELDS = ['spreadsBp', 'multiples', 'profitOnCostMin', 'concentrationMax', 'phase1Equity', 'ltvMax', 'ltcFlag', 'dscrMin',
+    'downsideRentCut', 'downsideMultipleMin', 'downsideDscrMin', 'operatorCoverMin', 'leaseTermMin', 'taxRate',
+    'lenderIcr', 'lenderLtv', 'worksMaxPct', 'lotMin', 'lotMax'];
+  const BLANK_OK = ['profitOnCostMin', 'phase1Equity', 'lenderIcr', 'lenderLtv', 'worksMaxPct', 'lotMin', 'lotMax'];
+  let originalHurdles = null;
+  let leaseTerm = '';
   let config = null;
   let evidence = {attribution: false, bridge: false, fees: false, term: false, cashOut: false};
   let scenario = 'base';
@@ -35,10 +43,42 @@
       const saved = JSON.parse(localStorage.getItem(CFG) || 'null');
       if (saved && config) config.anchors = Object.assign({}, config.anchors, saved);
     } catch (error) { /* keep the file */ }
+    try { applyHurdles(JSON.parse(localStorage.getItem(HKEY) || 'null')); } catch (error) { /* keep the file */ }
+  }
+  function hurdlesNow() {
+    const out = {};
+    if (!config) return out;
+    HURDLE_FIELDS.forEach((key) => { if (config[key] !== undefined) out[key] = JSON.parse(JSON.stringify(config[key])); });
+    return out;
+  }
+  function applyHurdles(saved) {
+    if (!saved || typeof saved !== 'object' || !config) return false;
+    let changed = false;
+    HURDLE_FIELDS.forEach((key) => {
+      if (saved[key] === undefined) return;
+      if (key === 'spreadsBp' && saved.spreadsBp && typeof saved.spreadsBp === 'object') {
+        Object.keys(saved.spreadsBp).forEach((k) => { const n = Number(saved.spreadsBp[k]); if (Number.isFinite(n)) { config.spreadsBp[k] = n; changed = true; } });
+      } else if (key === 'multiples' && Array.isArray(saved.multiples)) {
+        saved.multiples.forEach((row, i) => { const n = Number(row && row.multiple); if (config.multiples[i] && Number.isFinite(n) && n > 0) { config.multiples[i].multiple = n; changed = true; } });
+      } else if (saved[key] === null || saved[key] === '') {
+        if (BLANK_OK.indexOf(key) >= 0) { config[key] = null; changed = true; }
+      } else {
+        const n = Number(saved[key]);
+        if (Number.isFinite(n)) { config[key] = n; changed = true; }
+      }
+    });
+    return changed;
+  }
+  function hurdlesDiffer(a, b) {
+    return JSON.stringify(a || {}) !== JSON.stringify(b || {});
   }
   function saveLocal() {
     try { localStorage.setItem(KEY, JSON.stringify(evidence)); } catch (error) { /* private mode */ }
     try { localStorage.setItem(CFG, JSON.stringify(config.anchors)); } catch (error) { /* private mode */ }
+    try {
+      if (hurdlesDiffer(hurdlesNow(), originalHurdles)) localStorage.setItem(HKEY, JSON.stringify(hurdlesNow()));
+      else localStorage.removeItem(HKEY);
+    } catch (error) { /* private mode */ }
   }
   function host() {
     const view = document.getElementById('deal_view');
@@ -106,6 +146,10 @@
       breakEvenUnlev: breakEven(result.exitNoi, result.exitNet, result.unlevered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       breakEvenLev: breakEven(result.exitNoi, result.exitNet, result.levered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       operatorCover: operatorIncome === '' || !(result.annualRent > 0) ? null : Number(operatorIncome) / result.annualRent,
+      incomeReturn: result.schedule ? result.schedule.reduce((sum, row) => sum + (row.noi || 0), 0) : null,
+      unleveredProfit: result.unlevered ? result.unlevered.profit : null,
+      works: result.schedule ? -result.schedule.reduce((sum, row) => sum + (row.capex || 0), 0) : null,
+      leaseRemaining: leaseTerm === '' || !Number.isFinite(Number(leaseTerm)) ? null : Number(leaseTerm) - (Number(s.holdYears) || config.anchors.holdYears),
       annualLevered: annual.length ? annual : null
     };
   }
@@ -140,6 +184,8 @@
         lauritoDisposalPct: '',
         saleCostsPct: s.saleCostsPct == null ? '' : s.saleCostsPct,
         runningCostsPct: s.opexMargin == null ? '' : s.opexMargin,
+        runningCostsBasis: 'pct',
+        runningCostsGbp: '',
         handbackCapex: s.capex == null ? '' : s.capex,
         holdingVoidMonths: ''
       },
@@ -157,6 +203,7 @@
         testDebtRatePct: Math.round((anchors.debtCost || 0) * 1000) / 10,
         tenantIncome: operatorIncome,
         cheque: cheque,
+        leaseTermYears: leaseTerm,
         completionMonth: s.completionMonth == null ? 0 : s.completionMonth
       },
       scenario: scenario,
@@ -175,6 +222,7 @@
     if (raw.title) base.title = String(raw.title).slice(0, 140);
     if (Array.isArray(raw.notes)) base.notes = raw.notes.slice(0, 12).map(function (n) { return String(n).slice(0, 400); });
     if (raw.source) base.source = String(raw.source).slice(0, 200);
+    if (raw.hurdles && typeof raw.hurdles === 'object' && !Array.isArray(raw.hurdles)) base.hurdles = raw.hurdles;
     base.schema = 'ed-deal-1';
     return base;
   }
@@ -207,7 +255,9 @@
     s.exitYield = numOr(file.assumptions.exitYieldPct, s.exitYield);
     s.voidPct = voidMonths;
     s.leaseBreakMonths = numOr(file.incomeHold.leaseBreakMonths, 0);
-    const running = file.costs.runningCostsPct;
+    // Running costs can be typed as £ a year; the model works in % of the rent, so a £ figure becomes that share.
+    const byGbp = file.costs.runningCostsBasis === 'gbp' && file.costs.runningCostsGbp !== '' && file.costs.runningCostsGbp != null;
+    const running = byGbp ? (modelledRent > 0 ? Number(file.costs.runningCostsGbp) / modelledRent * 100 : null) : file.costs.runningCostsPct;
     s.opexMargin = running === '' || running == null ? null : Number(running);
     const annualPct = numOr(file.costs.lauritoAnnualPct, 0);
     if (annualPct > 0 && modelledRent > 0 && typeof UW.tax === 'function') {
@@ -266,7 +316,8 @@
     }
     operatorIncome = file.assumptions.tenantIncome == null ? '' : String(file.assumptions.tenantIncome);
     cheque = file.assumptions.cheque == null ? '' : String(file.assumptions.cheque);
-    scenario = file.scenario === 'down' ? 'down' : 'base';
+    leaseTerm = file.assumptions.leaseTermYears == null ? '' : String(file.assumptions.leaseTermYears);
+    scenario = 'base';
     evidence = Object.assign({attribution: false, bridge: false, fees: false, term: false, cashOut: false}, file.evidence || {});
   }
   function downsideExit(state) {
@@ -399,13 +450,112 @@
       13: 'type the tenant income, which needs to be at least 1.25 times the rent',
       14: 'tick the lease box once at least 7 years remain when you sell'
     };
-    const n = result.binding && result.binding.n;
+    // Advice comes from a hurdle that fails on the numbers. The tightest hurdle can still be passing, so it is used
+    // only when it is itself a fail. With no numeric fail, the only thing left is evidence.
+    const failing = (result.gates || []).filter((g) => g.status === 'fail');
+    if (!failing.length) {
+      const amber = (result.gates || []).filter((g) => g.status === 'amber').map((g) => g.n);
+      return 'Next: the numbers clear every hurdle. Get the evidence for hurdle' + (amber.length === 1 ? ' ' : 's ') + amber.join(', ') + ' (listed below); until then it is not a pass.';
+    }
+    const pick = result.binding && result.binding.status === 'fail' ? result.binding : failing[0];
+    const n = pick && pick.n;
     const tip = tips[n] || 'fix the first hurdle that is not clear';
-    if (result.maxLtv === 0) return 'Next: lower the price or raise the rent, because the rent return is too low for any loan, and ' + result.fails + ' of 14 hurdles are not clear.';
+    if (result.maxLtv === 0 && failing.length) return 'Next: lower the price or raise the rent, because the rent return is too low for any loan, and ' + result.fails + ' of 14 hurdles are not clear.';
     return 'Next: ' + tip + ', and ' + result.fails + ' of 14 hurdles are not clear.';
   }
   function field(id, label, value, help, isDefault) {
     return '<label class="deal-field"><span>' + label + (isDefault ? ' <em class="deal-default">Default, you can change it</em>' : '') + '</span><input id="' + id + '" inputmode="decimal" value="' + esc(value == null ? '' : value) + '"><small class="deal-help">' + help + '</small></label>';
+  }
+  function pathGet(obj, path) {
+    return path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+  }
+  function pathSet(obj, path, value) {
+    const keys = path.split('.');
+    let at = obj;
+    keys.slice(0, -1).forEach((key) => { at = at[key]; });
+    at[keys[keys.length - 1]] = value;
+  }
+  function shown(value, unit) {
+    if (value == null || value === '') return '';
+    const n = Number(value);
+    if (!Number.isFinite(n)) return '';
+    return unit === '%' ? Math.round(n * 10000) / 100 : n;
+  }
+  // One row per blue input cell on the Hurdles sheet of the appraisal tool, in the same order.
+  // [gate, label, path in the gate file or the id of a deal field, unit, basis, blank allowed]
+  const HURDLE_ROWS = [
+    ['', 'Ten-year gilt', '#gate-gilt', '%', 'Anchor for every return hurdle. The CFO restates it monthly.'],
+    ['2', 'Unlevered IRR premium over gilts', 'spreadsBp.unleveredIrr', 'bp', 'Hurdle = gilt + premium.'],
+    ['3', 'Yield on cost margin over the exit yield', 'spreadsBp.yocOverExit', 'bp', 'Yield on cost must beat the exit yield by this much.'],
+    ['3', 'Yield on cost margin over the test interest rate', 'spreadsBp.yocOverDebt', 'bp', 'Yield on cost must also beat the test rate by this much.'],
+    ['3', 'Profit on cost, minimum', 'profitOnCostMin', '%', 'Blank = gilts compounded over the hold. Not set in the plan.', true],
+    ['4', 'Levered IRR premium over gilts', 'spreadsBp.leveredIrr', 'bp', 'Hurdle = gilt + premium.'],
+    ['4', 'Post-tax levered IRR premium over gilts', 'spreadsBp.postTax', 'bp', 'Hurdle = gilt + premium.'],
+    ['4', 'Corporation tax rate', 'taxRate', '%', 'Main rate, stand alone, no group relief.'],
+    ['4', 'Equity multiple, hold up to 3 years', 'multiples.0.multiple', 'x', 'Minimum. IC to ratify, December 2026.'],
+    ['4', 'Equity multiple, hold 3 to 5 years', 'multiples.1.multiple', 'x', 'Minimum. IC to ratify, December 2026.'],
+    ['4', 'Equity multiple, hold 5 years or more', 'multiples.2.multiple', 'x', 'Minimum. IC to ratify, December 2026.'],
+    ['6', 'Cash-on-cash premium over gilts', 'spreadsBp.cashOnCash', 'bp', 'Floor = gilt + premium. IC to ratify, December 2026.'],
+    ['6', 'Concentration limit, share of Phase 1 equity', 'concentrationMax', '%', 'Peak equity can be at most this share of Phase 1 equity.'],
+    ['6', 'Phase 1 equity, £', 'phase1Equity', '£', 'Blank = the concentration limit is not tested.', true],
+    ['6', 'Approved cheque for this deal, £', '#gate-cheque', '£', 'Blank = concentration limit only.'],
+    ['7', 'Test interest rate', '#gate-debt', '%', 'The hurdles use this rate. It is separate from the interest on this loan.'],
+    ['7', 'Leverage spread over the test rate', 'spreadsBp.leverageSpread', 'bp', 'Yield on cost must beat the test rate by this much.'],
+    ['8', 'Loan-to-value, maximum', 'ltvMax', '%', 'At all times.'],
+    ['8', 'Loan-to-cost cash-out trigger', 'ltcFlag', '%', 'Above this needs IC approval.'],
+    ['9', 'Interest cover (DSCR), minimum', 'dscrMin', 'x', 'Year one stabilised income, after LC fees.'],
+    ['9', 'Lender ICR covenant (optional)', 'lenderIcr', 'x', 'Blank until term sheets are in. If higher than the minimum, it becomes the hurdle (also in the worse case).', true],
+    ['10', 'Refinance rate stress', 'spreadsBp.refiStress', 'bp', 'DSCR must still clear with the rate this much higher.'],
+    ['11', 'Break-even exit yield headroom', 'spreadsBp.breakEven', 'bp', 'Minimum gap over the exit yield.'],
+    ['12', 'Worse case: exit yield moved out', 'spreadsBp.downsideExit', 'bp', 'Worse case definition.'],
+    ['12', 'Worse case: rent cut', 'downsideRentCut', '%', 'Worse case definition.'],
+    ['12', 'Worse case: equity multiple, minimum', 'downsideMultipleMin', 'x', 'Equity returned in full.'],
+    ['12', 'Worse case: DSCR, minimum', 'downsideDscrMin', 'x', 'Debt still covered.'],
+    ['12', 'Lender LTV covenant (optional)', 'lenderLtv', '%', 'Blank = the worse case loan is tested against the LTV maximum above.', true],
+    ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Tenant contract income over the rent.'],
+    ['13', "Tenant's contract income, £ a year", '#gate-income', '£', 'Blank = hurdle 13 needs evidence. A blank is not a pass.'],
+    ['14', 'Lease left at sale for a long income price, years', 'leaseTermMin', 'yrs', 'Less than this and the exit is valued on vacant possession or short income.'],
+    ['14', 'Lease length from rent start, years (this deal)', '#deal-lease-term', 'yrs', 'Years left at sale = this minus the hold.'],
+    ['Limit', 'Works as a share of the purchase price, maximum', 'worksMaxPct', '%', 'Plan limit, not a gate. Shown under the hurdles.', true],
+    ['Limit', 'Lot size, minimum purchase price, £', 'lotMin', '£', 'Plan limit, not a gate. Blank = not tested.', true],
+    ['Limit', 'Lot size, maximum purchase price, £', 'lotMax', '£', 'Plan limit, not a gate. Blank = not tested.', true]
+  ];
+  function hurdleSettingsHtml(file) {
+    const anchors = config.anchors;
+    const own = {
+      'gate-gilt': [engaged ? file.assumptions.giltPct : shown(anchors.gilt, '%'), originalAnchors && shown(originalAnchors.gilt, '%')],
+      'gate-debt': [engaged ? file.assumptions.testDebtRatePct : shown(anchors.debtCost, '%'), originalAnchors && shown(originalAnchors.debtCost, '%')],
+      'gate-cheque': [cheque, null],
+      'gate-income': [operatorIncome, null],
+      'deal-lease-term': [leaseTerm, null]
+    };
+    const fileDown = engaged && deal && ((deal.assumptions.downsideRentCutPct !== '' && deal.assumptions.downsideRentCutPct != null) || (deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null));
+    let changed = 0;
+    const rows = HURDLE_ROWS.map(([gate, label, path, unit, basis, blankOk]) => {
+      let value;
+      let plan;
+      let input;
+      if (path[0] === '#') {
+        const id = path.slice(1);
+        value = own[id][0];
+        plan = own[id][1];
+        input = '<input id="' + id + '" class="hurdle-in" inputmode="decimal" value="' + esc(value == null ? '' : value) + '" aria-label="' + esc(label) + '">';
+      } else {
+        value = shown(pathGet(config, path), unit);
+        plan = shown(pathGet({spreadsBp: {}, multiples: [], ...originalHurdles}, path), unit);
+        if (path === 'spreadsBp.refiStress' && value === '') value = shown(config.spreadsBp.leverageSpread, unit);
+        input = '<input class="hurdle-in" data-hurdle="' + path + '" data-unit="' + unit + '"' + (blankOk ? ' data-blank="1"' : '') + ' inputmode="decimal" value="' + esc(value) + '" aria-label="' + esc(label) + '">';
+      }
+      const differs = plan != null && String(plan) !== String(value);
+      if (differs) changed += 1;
+      let note = basis;
+      if (gate === '12' && fileDown && /exit yield moved|rent cut/.test(label)) note = 'This deal file sets its own worse case, so this row is not used for it.';
+      return '<tr' + (differs ? ' class="hurdle-changed"' : '') + '><td>' + esc(gate) + '</td><td>' + esc(label) + '</td><td class="hurdle-cell">' + input + '<span class="hurdle-unit">' + esc(unit) + '</span></td><td>' + esc(note) + (differs ? ' <b class="hurdle-plan">Plan: ' + esc(plan === '' ? 'blank' : plan) + '</b>' : '') + '</td></tr>';
+    }).join('');
+    return '<section class="bd-chart deal-hurdle-settings"><div class="deal-hurdles-head"><h2>Hurdle settings</h2>'
+      + (changed ? '<button type="button" class="btn sec" id="hurdle-reset">Reset to the plan (' + changed + ' changed)</button>' : '')
+      + '</div><p class="foot">Blue cells are inputs, as in the appraisal tool. A change re-runs all 14 hurdles straight away, stays on this computer and travels in the deal file when you save it.</p>'
+      + '<div class="scroll"><table class="hurdle-table"><thead><tr><th>Hurdle</th><th>Setting</th><th>Value</th><th>Basis</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
   function bar(row) {
     const width = row.status === 'pass' ? 100 : (row.status === 'fail' ? 70 : 36);
@@ -481,10 +631,6 @@
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
     const flow = '<ol class="deal-flow"><li><b>1</b> Inputs</li><li><b>2</b> Hurdles</li><li><b>3</b> Verdict</li></ol><p class="deal-help">Fill the inputs, read the 14 hurdles, then read the verdict. A pass means every hurdle is clear. One fail stops the deal.</p>';
     const exampleOptions = '<option value="">No example</option>' + EXAMPLES.map((item) => '<option value="' + item.id + '"' + (catalogue && catalogue.id === item.id ? ' selected' : '') + '>' + esc(item.title) + '</option>').join('');
-    const activeScn = catalogue && catalogue.scenarios && deal ? catalogue.scenarios.find((item) => item.id === deal.activeScenario) : null;
-    const activeWhy = activeScn && activeScn.why ? activeScn.why : '';
-    const scenarioButtons = catalogue && catalogue.scenarios ? catalogue.scenarios.map((item) => '<button type="button" data-deal-scenario="' + esc(item.id) + '"' + (deal && deal.activeScenario === item.id ? ' class="on"' : '') + '>' + esc(item.name) + '</button>').join('') : '';
-    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button>' + '<button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (engaged ? '<div class="bd-auc deal-export"><span class="deal-scn-k">Export this deal</span><button type="button" id="deal-note" class="deal-export-btn">Export results (dashboard)</button><button type="button" id="deal-xlsx" class="deal-export-btn">Export model (Excel)</button><span id="deal-export-msg" class="bd-src"></span></div>' : '') + (scenarioButtons ? '<div class="bd-auc deal-scenarios"><span class="deal-scn-k">Scenarios: the same deal under different price, rent, cost and exit assumptions</span>' + scenarioButtons + '</div>' + (activeWhy ? '<p class="deal-scn-why"><b>This scenario:</b> ' + esc(activeWhy) + '</p>' : '') : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
     const breakNote = engaged && numOr(file.incomeHold.leaseBreakMonths, 0) > 0 ? '<p class="bd-src">Lease break is ' + esc(file.incomeHold.leaseBreakMonths) + ' months. Hurdle 14 needs at least 7 years with no break. Tick it only when the paper shows that.</p>' : '';
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
@@ -504,7 +650,10 @@
       + field('deal-sale-costs', 'Sale costs, %', engaged ? file.costs.saleCostsPct : state.saleCostsPct, 'Other costs of selling, as a share of the sale price.', true)
       + field('deal-capex', 'Handback or works, £', engaged ? file.costs.handbackCapex : state.capex, 'Money for handback or works. 0 means none.')
       + '</div><div><h3>The rent and the loan</h3>'
-      + field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.')
+      + choice('deal-opex-basis', 'Running costs as', engaged && file.costs.runningCostsBasis === 'gbp' ? '£ a year' : '% of rent', ['% of rent', '£ a year'], 'Type running costs as a share of rent, or as pounds a year for the whole portfolio.')
+      + (engaged && file.costs.runningCostsBasis === 'gbp'
+        ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes, per year.' + (Number(rent) > 0 && file.costs.runningCostsGbp !== '' ? ' That is ' + (Number(file.costs.runningCostsGbp) / Number(rent) * 100).toFixed(1) + '% of the rent.' : ''))
+        : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.'))
       + field('deal-void-months', 'Holding void, months', file.costs.holdingVoidMonths, 'Months with no rent while you hold. Used on the income route.')
       + field('deal-ltv', 'Loan, % of price', engaged ? file.debt.ltvPct : state.ltv, 'How much of the price is borrowed. This is sometimes called LTV.', true)
       + field('deal-interest', 'Interest rate, %', engaged ? file.debt.debtRatePct : state.interest, 'The yearly interest you expect to pay on this loan.', true)
@@ -529,7 +678,10 @@
       + field('gate-income', 'Tenant contract income, £', operatorIncome, 'What the tenant is contracted to receive. Leave blank if it is not on file. A blank is not a pass.')
       + field('gate-cheque', 'Most you can invest, £', cheque, 'Leave blank if this has not been set.')
       + '</div></div></section>';
-    const verdictWord = result && result.verdict ? result.verdict : 'Not ready';
+    // FAIL only when a hurdle fails on the numbers. When everything left is paperwork, say so: the numbers clear, but
+    // it is still not a pass until the evidence is on file.
+    const numericFail = !!(result && result.gates && result.gates.some((g) => g.status === 'fail'));
+    const verdictWord = result && result.verdict ? (result.verdict === 'PASS' ? 'PASS' : (numericFail ? 'FAIL' : 'NEEDS EVIDENCE')) : 'Not ready';
     const tone = verdictWord === 'PASS' ? 'pass' : (verdictWord === 'FAIL' ? 'fail' : 'wait');
     const priceShown = engaged ? file.portfolio.price : state.price;
     const loanShown = engaged ? file.debt.ltvPct : state.ltv;
@@ -538,11 +690,10 @@
     const fig = (label, value, sub) => '<div class="bd-tile"><span>' + esc(label) + '</span><b>' + esc(value) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
     const lf = lastFigures || {};
     const cleared = result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null;
-    const saved = engaged && catalogue && catalogue.scenarios ? ((catalogue.scenarios.find((x) => x.id === deal.activeScenario) || {}).result || null) : null;
     const figs = result && !result.error ? '<div class="bd-kpis deal-figs">' + fig('Hurdles cleared', cleared == null ? '—' : cleared + ' of 14')
       + fig('Entry / exit yield', (entryYield == null ? '—' : entryYield.toFixed(1) + '%') + ' / ' + (typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield).toFixed(1) + '%' : '—'), pricedFromYield ? 'price set by the entry yield' : 'entry is at the price typed') + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
       + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
-      + (saved && saved.maxPriceNumbersPass ? fig('Max price that passes', gbp(saved.maxPriceNumbersPass), 'numbers only, run ' + saved.run) : '') + '</div>' : '';
+      + '</div>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
     const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
     const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
@@ -550,10 +701,9 @@
     const ready = !!(result && !result.error);
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? 'Your deal' : 'Test a deal');
-    const subtitle = activeWhy || (engaged ? 'Acquisition model' : 'Buy and lease existing homes');
+    const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
-      + (scenarioButtons ? '<div class="dv-seg deal-scn" role="group" aria-label="Scenario">' + scenarioButtons + '</div>' : '')
-      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('summary', 'Summary') + tabBtn('inputs', 'Inputs') + tabBtn('hurdles', 'Hurdles') + '</div><span class="spacer"></span>'
+      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + '</div><span class="spacer"></span>'
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
       + '<button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Start blank</button>'
@@ -565,7 +715,7 @@
     if (dealTab === 'inputs') {
       pane = step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
     } else if (dealTab === 'hurdles') {
-      if (!ready) pane = '<section class="bd-chart"><h2>Hurdles</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
+      if (!ready) pane = hurdleSettingsHtml(file) + '<section class="bd-chart"><h2>Results</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
       else {
         const tight = PLAIN[result.binding.n] ? PLAIN[result.binding.n][0] : result.binding.name;
         const tiles = [['Cleared', result.cleared + ' of 14'], ['Tightest hurdle', result.binding.n + ' ' + tight], ['Worse case', result.downside === 'PASS' ? 'Holds' : 'Fails']];
@@ -584,11 +734,12 @@
           ['cashOut', 'The investment committee has approved a loan above 80% of the full cost']
         ].map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
         const plainD = drill ? (PLAIN[drill.n] || [drill.name, drill.name]) : null;
-        pane = '<div class="deal-hurdles-head"><h2>The 14 hurdles</h2><div class="dv-seg"><button type="button" data-scen="base"' + (scenario === 'base' ? ' class="on"' : '') + '>Expected case</button><button type="button" data-scen="down"' + (scenario === 'down' ? ' class="on"' : '') + '>Worse case</button></div></div>'
+        pane = hurdleSettingsHtml(file) + '<div class="deal-hurdles-head"><h2>Results: the 14 hurdles</h2></div>'
           + '<p class="foot">All 14 must pass; one fail stops the deal. Click a hurdle to see why.</p>' + breakNote
           + '<div class="bd-kpis">' + tiles.map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
           + (drill ? '<section class="bd-drill bd-chart"><p class="bd-kicker">Hurdle ' + drill.n + '</p><button type="button" class="btn sec" id="gate-back">Back to the hurdles</button><h2>' + esc(plainD[0]) + '</h2><p>' + esc(drill.valueText) + ' against ' + esc(drill.thresholdText) + '</p><p>' + esc(drill.calc) + '</p></section>' : '')
           + '<div class="bd-charts">' + charts + '</div>'
+          + (result.limits && result.limits.length ? '<div class="bd-chart"><h2>Other plan limits (not gates)</h2><div class="scroll"><table><thead><tr><th>Limit</th><th>This deal</th><th>Limit</th><th>Status</th></tr></thead><tbody>' + result.limits.map((row) => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.value) + '</td><td>' + esc(row.limit) + '</td><td>' + esc(row.status === 'within' ? 'Within' : row.status === 'outside' ? 'Outside' : 'Not set') + '</td></tr>').join('') + '</tbody></table></div></div>' : '')
           + '<div class="bd-chart"><h2>Tick these when the paper is on file</h2>' + ticks + '</div>'
           + screenHtml(result)
           + '<details class="bd-fold"><summary>Official hurdle names</summary><div class="scroll"><table><thead><tr><th>Hurdle</th><th>Status</th><th>Value</th><th>Test</th></tr></thead><tbody>'
@@ -600,11 +751,13 @@
       pane = '<section class="bd-chart deal-start"><h2>Start with three figures</h2><p class="foot">Or choose an example or open a deal file from <b>File</b>. Everything else starts from a sensible default you can change in Inputs.</p><div class="deal-groups deal-quick">'
         + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, 'What you pay for all the homes.')
         + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year.')
-        + field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent.')
+        + (engaged && file.costs.runningCostsBasis === 'gbp'
+          ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes.')
+          : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. Prefer pounds? Switch in Inputs.'))
         + '</div></section>';
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the sale yield and the rent cut you typed.' : 'The worse case is a sale yield 0.5 points higher and rent 10% lower.';
-      pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
+      pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
         + figs + strip + needs + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
@@ -621,6 +774,11 @@
     deal = parsed && parsed.scenarios ? mergeScenario(parsed, scenarioId || parsed.activeScenario) : normaliseDeal(parsed);
     engaged = true;
     fileMessage = catalogue ? 'Example loaded. The hurdles have been run again.' : 'Deal loaded on this computer. The hurdles have been run again.';
+    const carried = (deal && deal.hurdles) || (parsed && parsed.hurdles);
+    if (carried && hurdlesDiffer(carried, hurdlesNow()) && applyHurdles(carried)) {
+      saveLocal();
+      fileMessage += ' This file carries its own hurdle settings, and they are now in use. Change or reset them on the Hurdles tab.';
+    }
     remember();
     if (typeof uwUpdate === 'function') uwUpdate();
     else schedulePaint();
@@ -630,7 +788,7 @@
   function evaluate(scenarioId, overrides) {
     if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
     const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
-      operatorIncome: operatorIncome, cheque: cheque, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
+      operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
     try {
       const base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
       const o = overrides || {};
@@ -653,7 +811,7 @@
       return {error: String(error && error.message || error)};
     } finally {
       deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
-      cheque = keep.cheque; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
+      cheque = keep.cheque; leaseTerm = keep.leaseTerm; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield;
     }
   }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
@@ -676,6 +834,7 @@
   function downloadDeal() {
     const payload = engaged && deal ? deal : blankDeal();
     payload.schema = 'ed-deal-1';
+    payload.hurdles = hurdlesNow();
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -696,6 +855,7 @@
     evidence = {attribution: false, bridge: false, fees: false, term: false, cashOut: false};
     operatorIncome = '';
     cheque = '';
+    leaseTerm = '';
     scenario = 'base';
     if (originalAnchors && config) config.anchors = JSON.parse(JSON.stringify(originalAnchors));
     if (typeof UW !== 'undefined' && UW.defaults) UW.state = UW.defaults();
@@ -708,11 +868,13 @@
       if (!saved) return;
       if (saved.catalogue && saved.catalogue.scenarios) {
         catalogue = saved.catalogue;
-        deal = mergeScenario(saved.catalogue, saved.activeScenario);
+        // Keep what was typed: the saved deal holds the edits, the catalogue only the file as it was loaded.
+        if (saved.deal) { deal = normaliseDeal(saved.deal); deal.activeScenario = saved.activeScenario || saved.deal.activeScenario || ''; }
+        else deal = mergeScenario(saved.catalogue, saved.activeScenario);
       } else if (saved.deal) deal = normaliseDeal(saved.deal);
       else deal = normaliseDeal(saved);
       engaged = true;
-      fileMessage = 'The last deal loaded on this computer is still here.';
+      fileMessage = '';
     } catch (error) {
       engaged = false;
       deal = null;
@@ -783,6 +945,50 @@
         schedulePaint();
       };
     });
+    node.querySelectorAll('[data-hurdle]').forEach((input) => {
+      input.onchange = () => {
+        const path = input.dataset.hurdle;
+        const unit = input.dataset.unit;
+        const raw = input.value.trim().replace(/[£,%\s]/g, '');
+        let value;
+        if (raw === '' && input.dataset.blank) value = null;
+        else {
+          const n = Number(raw);
+          if (raw === '' || !Number.isFinite(n) || n < 0 || (unit === '%' && n > 100) || (unit === 'x' && n <= 0)) { schedulePaint(); return; }
+          value = unit === '%' ? n / 100 : n;
+        }
+        pathSet(config, path, value);
+        saveLocal();
+        if (engaged && deal) { deal.hurdles = hurdlesNow(); remember(); }
+        if (typeof uwUpdate === 'function') uwUpdate();
+        else schedulePaint();
+      };
+    });
+    const leaseInput = node.querySelector('#deal-lease-term');
+    if (leaseInput) leaseInput.onchange = () => {
+      const raw = leaseInput.value.trim();
+      if (raw !== '' && !(Number(raw) >= 0)) { schedulePaint(); return; }
+      leaseTerm = raw;
+      if (engaged && deal) { deal.assumptions.leaseTermYears = raw; remember(); }
+      schedulePaint();
+    };
+    const hurdleReset = node.querySelector('#hurdle-reset');
+    if (hurdleReset) hurdleReset.onclick = () => {
+      applyHurdles(originalHurdles);
+      if (!originalHurdles.spreadsBp || originalHurdles.spreadsBp.refiStress == null) delete config.spreadsBp.refiStress;
+      if (originalAnchors) {
+        config.anchors.gilt = originalAnchors.gilt;
+        config.anchors.debtCost = originalAnchors.debtCost;
+        if (engaged && deal) {
+          deal.assumptions.giltPct = Math.round(originalAnchors.gilt * 100000) / 1000;
+          deal.assumptions.testDebtRatePct = Math.round(originalAnchors.debtCost * 100000) / 1000;
+        }
+      }
+      if (engaged && deal) { delete deal.hurdles; remember(); }
+      saveLocal();
+      if (typeof uwUpdate === 'function') uwUpdate();
+      else schedulePaint();
+    };
     const setDeal = (id, apply) => {
       const input = node.querySelector('#' + id);
       if (!input) return;
@@ -838,6 +1044,7 @@
       if (engaged) write((file) => { file.debt.debtRatePct = value; });
       else UW.state.interest = Number(value) || 0;
     });
+    setDeal('deal-opex-gbp', (value) => write((file) => { file.costs.runningCostsGbp = value; }));
     setDeal('deal-laurito-acq', (value) => write((file) => { file.costs.lauritoAcquisitionPct = value; }));
     setDeal('deal-laurito-annual', (value) => write((file) => { file.costs.lauritoAnnualPct = value; }));
     setDeal('deal-laurito-disposal', (value) => write((file) => { file.costs.lauritoDisposalPct = value; }));
@@ -859,6 +1066,14 @@
       if (!input) return;
       input.onchange = () => { write(apply); if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint(); };
     };
+    bindSelect('deal-opex-basis', (file) => {
+      const gbp = node.querySelector('#deal-opex-basis').value === '£ a year';
+      file.costs.runningCostsBasis = gbp ? 'gbp' : 'pct';
+      // Carry the figure across so switching does not lose it.
+      const rentNow = Number(file.portfolio.annualRent) || 0;
+      if (gbp && (file.costs.runningCostsGbp === '' || file.costs.runningCostsGbp == null) && rentNow > 0 && file.costs.runningCostsPct !== '') file.costs.runningCostsGbp = Math.round(rentNow * Number(file.costs.runningCostsPct) / 100);
+      if (!gbp && file.costs.runningCostsGbp !== '' && rentNow > 0) file.costs.runningCostsPct = Math.round(Number(file.costs.runningCostsGbp) / rentNow * 1000) / 10;
+    });
     bindSelect('deal-rent-basis', (file) => { file.portfolio.rentBasis = node.querySelector('#deal-rent-basis').value === 'Net of management' ? 'net' : 'gross'; });
     bindSelect('deal-lease', (file) => { file.portfolio.leaseRoute = node.querySelector('#deal-lease').value; });
     bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry yield' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
@@ -914,9 +1129,10 @@
   }
   function boot() {
     fetch('data/rents/landlord-rent-card.json?v=20261213', {cache: 'no-store'}).then((response) => response.ok ? response.json() : null).then((card) => { rentCard = card; schedulePaint(); }).catch(() => { rentCard = null; });
-    fetch('data/market-entry/gates.json?v=20261117-gates', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
+    fetch('data/market-entry/gates.json?v=20261203-hurdles2', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
       config = data;
       originalAnchors = JSON.parse(JSON.stringify(config.anchors));
+      originalHurdles = hurdlesNow();
       loadLocal();
       restoreDeal();
       paint();

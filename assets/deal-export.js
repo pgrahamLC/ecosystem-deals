@@ -58,12 +58,9 @@
     const raw = G && G.raw ? G.raw() : null;
     if (!raw) return null;
     const loaded = G.loaded() || {};
-    const scns = loaded.scenarios || [];
-    // The scenario on screen always leads. The file may name which others sit beside it (noteScenarios); else file order.
-    const others = (Array.isArray(raw.noteScenarios) && raw.noteScenarios.length ? raw.noteScenarios : scns.map(function (s) { return s.id; })).filter(function (i) { return scns.some(function (s) { return s.id === i; }); });
-    let ids = scns.length ? [loaded.scenario || scns[0].id].concat(others) : [''];
-    ids = ids.filter(function (i, n) { return ids.indexOf(i) === n; }).slice(0, 3);
-    const cols = ids.map(function (id) { const s = scns.find(function (q) { return q.id === id; }); return column(G, id, s ? s.name : (raw.title || 'This deal'), s ? s.why : ''); }).filter(Boolean);
+    // Only what is typed in the Model: the deal on screen, never the file's other preset scenarios.
+    const ids = [''];
+    const cols = ids.map(function (id) { return column(G, id, raw.title || 'This deal', ''); }).filter(Boolean);
     const homes = Array.isArray(raw.homes) ? raw.homes : null;
     let rents = null;
     if (homes && root.RentCard) {
@@ -223,8 +220,7 @@
     G.current();                                   // make sure the model state is the deal on screen
     // The first column of the results is the scenario on screen unless the file names its own order; the workbook is always the one on screen.
     const state = JSON.parse(JSON.stringify(UW.state));
-    const scn = (d.loaded.scenarios || []).find(function (s) { return s.id === d.loaded.scenario; });
-    state.name = String(d.raw.title || 'Deal').replace(/[:]/g, '') + (scn ? ' - ' + scn.name.replace(/^\d+\s*·\s*/, '') : '');
+    state.name = String(d.raw.title || 'Deal').replace(/[:]/g, '');
     const hold = Number(state.holdYears);
     if (!(hold >= 1) || Math.round(hold) !== hold) { alert('The Excel model needs the hold in whole years: 12, 24, 36 months and so on. Change "Hold" under Inputs, then export again. The results dashboard exports at any hold.'); return null; }
     const result = UW.compute(state);
