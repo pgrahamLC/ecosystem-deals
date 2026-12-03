@@ -10,7 +10,7 @@
 
   // Header words for each column, best match first. A column is used once.
   const HEADERS = [
-    // What the council, Mears or another provider pays the operator for the home (hurdle 13). Before rent, so a
+    // What the council or another provider pays the operator for the home (hurdle 13). Before rent, so a
     // "rent to Mack" column is never read as our rent.
     ['contract', [/rent\s*to\s*(mack|operator)\s*(pa|p\.a\.?|a\s*year|per\s*annum|annual)/i, /contract\s*(rent|income)\s*(pa|p\.a\.?|a\s*year|per\s*annum|annual)/i, /^contract\s*(rent|income)$/i]],
     ['contractPcm', [/rent\s*to\s*(mack|operator)\s*(pcm|a\s*month|per\s*month|monthly)/i, /contract\s*(rent|income)\s*(pcm|a\s*month|per\s*month|monthly)/i]],
