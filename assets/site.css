@@ -92,3 +92,29 @@ html body div#app > *:not(footer):not(script):not(style):not(nav):not(#nav2):not
 html body div#app > [id$="_view"] > main,html body div#app > [id$="_view"] > .bd,html body div#app > [id$="_view"] > div > .bd,html body div#app > #lc_screen > .bd,html body div#app > [id$="_view"] > .sheet-keep{padding-left:0!important;padding-right:0!important;margin-left:0;margin-right:0;max-width:none}
 html body div#app > #deal_view > #deal_mode,html body div#app > #deal_view > #dev_body{padding-left:0;padding-right:0;margin-left:0;margin-right:0}
 html body div#app > [id$="_view"] > .sheet-keep,html body #gates_root > .bd,html body #cx_root > .cx,html body div#app > [id$="_view"] > main > .bd{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:none!important}
+
+/* ---------- Model (Acquisition): one bar, three tabs ---------- */
+html body .deal-v2{display:grid;gap:14px}
+html body .deal-v2 .deal-pane{display:grid;gap:14px}
+html body .deal-v2 .dv-menubody .deal-ex{display:grid;gap:4px;padding:8px 10px;font-weight:600}
+html body .deal-v2 .dv-menubody .deal-ex select{height:34px;border:1px solid var(--site-line);border-radius:8px;padding:0 8px;font:14px var(--site-font)}
+html body .deal-v2 .deal-msg{margin:-6px 0 0}
+html body .deal-verdict2{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--site-line);border-left:4px solid var(--site-mut);border-radius:var(--site-radius);padding:16px 18px}
+html body .deal-verdict2.pass{border-left-color:var(--site-good)}html body .deal-verdict2.fail{border-left-color:var(--site-bad)}html body .deal-verdict2.wait{border-left-color:var(--site-warn)}
+html body .deal-verdict2 h2{margin:0 0 4px}html body .deal-verdict2 p{margin:0;color:var(--site-mut)}
+html body .deal-v2 .deal-strip{display:flex;flex-wrap:wrap;gap:8px}html body .deal-v2 .deal-strip span{background:#fff;border:1px solid var(--site-line);border-radius:999px;padding:4px 12px;font-size:13px}
+html body .deal-hurdles-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}html body .deal-hurdles-head h2{margin:0}
+html body .deal-v2 .deal-quick{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+html body .deal-v2 .deal-start h2{margin:0 0 4px}
+
+/* ---------- Leads: counts first, one filter bar, then map and list ---------- */
+html body #distress_view .dm-kpis{margin:0 0 12px}
+html body #distress_view .dm-filters{padding:12px 14px;display:grid;gap:10px}
+html body #distress_view .dm-row1{margin:0;gap:8px;flex-wrap:wrap}
+html body #distress_view .dm-row1 #dm_q{flex:1 1 240px;min-width:200px}
+html body #distress_view .dm-row2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
+html body #distress_view .dm-row2 .dm-lab{font:600 11px var(--site-font);letter-spacing:.06em;text-transform:uppercase;color:var(--site-mut);margin:0 2px 0 8px}
+html body #distress_view .dm-row2 .dm-lab:first-child{margin-left:0}
+html body #distress_view .dm-row2 #dm_status{margin-left:auto}
+html body #distress_view details.dm-signs-key{border:0;background:none;padding:0}
+html body #distress_view details.dm-signs-key > summary{padding:2px 0;font-weight:400}

@@ -546,47 +546,72 @@
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
     const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
     const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
-    if (!result || result.error) {
-      return '<div class="bd"><p class="bd-kicker">Deal</p><h1>Test a deal</h1>' + tools + flow + step1
-        + '<section class="deal-step bd-chart"><p class="bd-kicker">Step 2</p><h2>Hurdles</h2><p>The 14 hurdles appear here once the purchase price, the year one rent and the running costs are filled. Until then this is not a pass.</p></section>'
-        + verdictBlock + screenHtml(result) + '</div>';
+    // ---------- one bar, three tabs: the same layout as the Development model ----------
+    const ready = !!(result && !result.error);
+    const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
+    const title = catalogue && catalogue.title ? catalogue.title : (engaged ? 'Your deal' : 'Test a deal');
+    const subtitle = activeWhy || (engaged ? 'Acquisition model' : 'Buy and lease existing homes');
+    const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
+      + (scenarioButtons ? '<div class="dv-seg deal-scn" role="group" aria-label="Scenario">' + scenarioButtons + '</div>' : '')
+      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('summary', 'Summary') + tabBtn('inputs', 'Inputs') + tabBtn('hurdles', 'Hurdles') + '</div><span class="spacer"></span>'
+      + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
+      + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
+      + '<button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Start blank</button>'
+      + (engaged ? '<hr><button type="button" id="deal-note">Export results (dashboard)</button><button type="button" id="deal-xlsx">Export model (Excel)</button>' : '')
+      + '</div></details><input id="deal-file" type="file" accept="application/json,.json" hidden></div>'
+      + '<p class="foot deal-msg"><span id="deal-export-msg"></span>' + (fileMessage ? esc(fileMessage) : '') + '</p>';
+    const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
+    let pane = '';
+    if (dealTab === 'inputs') {
+      pane = step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
+    } else if (dealTab === 'hurdles') {
+      if (!ready) pane = '<section class="bd-chart"><h2>Hurdles</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
+      else {
+        const tight = PLAIN[result.binding.n] ? PLAIN[result.binding.n][0] : result.binding.name;
+        const tiles = [['Cleared', result.cleared + ' of 14'], ['Tightest hurdle', result.binding.n + ' ' + tight], ['Worse case', result.downside === 'PASS' ? 'Holds' : 'Fails']];
+        const groupPlain = {return: ['Does it make enough?', 'Return hurdles'], debt: ['Can the loan be carried?', 'Loan hurdles'], risk: ['What if it gets worse?', 'Risk hurdles']};
+        const charts = result.groups.map(([id, label, nums]) => {
+          const rows = result.gates.filter((gate) => nums.indexOf(gate.n) >= 0);
+          const names = groupPlain[id] || [label, label];
+          return '<article class="bd-chart"><h2 title="' + esc(names[1]) + '">' + esc(names[0]) + '</h2>' + rows.map(bar).join('') + '</article>';
+        }).join('');
+        const drill = open && result.gates.find((gate) => gate.n === open);
+        const ticks = [
+          ['attribution', 'Income and the sale gain are shown apart, with a flat sale yield and no house price growth'],
+          ['bridge', 'Every fee is deducted, including Laurito fees'],
+          ['fees', 'The rent left after costs already has Laurito fees taken off'],
+          ['term', 'The years left on the lease, and the valuation basis, are on file'],
+          ['cashOut', 'The investment committee has approved a loan above 80% of the full cost']
+        ].map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
+        const plainD = drill ? (PLAIN[drill.n] || [drill.name, drill.name]) : null;
+        pane = '<div class="deal-hurdles-head"><h2>The 14 hurdles</h2><div class="dv-seg"><button type="button" data-scen="base"' + (scenario === 'base' ? ' class="on"' : '') + '>Expected case</button><button type="button" data-scen="down"' + (scenario === 'down' ? ' class="on"' : '') + '>Worse case</button></div></div>'
+          + '<p class="foot">All 14 must pass; one fail stops the deal. Click a hurdle to see why.</p>' + breakNote
+          + '<div class="bd-kpis">' + tiles.map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
+          + (drill ? '<section class="bd-drill bd-chart"><p class="bd-kicker">Hurdle ' + drill.n + '</p><button type="button" class="btn sec" id="gate-back">Back to the hurdles</button><h2>' + esc(plainD[0]) + '</h2><p>' + esc(drill.valueText) + ' against ' + esc(drill.thresholdText) + '</p><p>' + esc(drill.calc) + '</p></section>' : '')
+          + '<div class="bd-charts">' + charts + '</div>'
+          + '<div class="bd-chart"><h2>Tick these when the paper is on file</h2>' + ticks + '</div>'
+          + screenHtml(result)
+          + '<details class="bd-fold"><summary>Official hurdle names</summary><div class="scroll"><table><thead><tr><th>Hurdle</th><th>Status</th><th>Value</th><th>Test</th></tr></thead><tbody>'
+          + result.gates.map((gate) => '<tr><td>' + gate.n + ' ' + esc(gate.name) + '</td><td>' + gate.status + '</td><td>' + esc(gate.valueText) + '</td><td>' + esc(gate.thresholdText) + '</td></tr>').join('')
+          + '</tbody></table></div></details>';
+      }
+    } else if (!ready) {
+      // Summary before anything is filled: say what is needed and ask for the three figures right here.
+      pane = '<section class="bd-chart deal-start"><h2>Start with three figures</h2><p class="foot">Or choose an example or open a deal file from <b>File</b>. Everything else starts from a sensible default you can change in Inputs.</p><div class="deal-groups deal-quick">'
+        + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, 'What you pay for all the homes.')
+        + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year.')
+        + field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent.')
+        + '</div></section>';
+    } else {
+      const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the sale yield and the rent cut you typed.' : 'The worse case is a sale yield 0.5 points higher and rent 10% lower.';
+      pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
+        + figs + strip + needs + rentsHtml()
+        + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
-    const tight = PLAIN[result.binding.n] ? PLAIN[result.binding.n][0] : result.binding.name;
-    const tiles = [
-      ['Cleared', result.cleared + ' of 14'],
-      ['Tightest hurdle', result.binding.n + ' ' + tight],
-      ['Worse case', result.downside === 'PASS' ? 'Holds' : 'Fails']
-    ];
-    const groupPlain = {return: ['Does it make enough?', 'Return hurdles'], debt: ['Can the loan be carried?', 'Loan hurdles'], risk: ['What if it gets worse?', 'Risk hurdles']};
-    const charts = result.groups.map(([id, label, nums]) => {
-      const rows = result.gates.filter((gate) => nums.indexOf(gate.n) >= 0);
-      const names = groupPlain[id] || [label, label];
-      return '<article class="bd-chart"><h2 title="' + esc(names[1]) + '">' + esc(names[0]) + '</h2>' + rows.map(bar).join('') + '</article>';
-    }).join('');
-    const drill = open && result.gates.find((gate) => gate.n === open);
-    const ticks = [
-      ['attribution', 'Income and the sale gain are shown apart, with a flat sale yield and no house price growth'],
-      ['bridge', 'Every fee is deducted, including Laurito fees'],
-      ['fees', 'The rent left after costs already has Laurito fees taken off', 'NOI means rent left after running costs.'],
-      ['term', 'The years left on the lease, and the valuation basis, are on file'],
-      ['cashOut', 'The investment committee has approved a loan above 80% of the full cost', 'LTC means the loan as a share of the full cost.']
-    ].map(([id, label, tip]) => '<label class="gn-check"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
-    const plain = drill ? (PLAIN[drill.n] || [drill.name, drill.name]) : null;
-    const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the sale yield and the rent cut you typed. A better case does not help you pass.' : 'The worse case is a sale yield 0.5 points higher and rent 10% lower. A better case does not help you pass.';
-    return '<div class="bd"><p class="bd-kicker">Deal</p><h1>Test a deal</h1>' + tools + flow + step1
-      + '<section class="deal-step"><div class="bd-top"><div><p class="bd-kicker">Step 2</p><h1>Hurdles</h1></div><div class="bd-auc"><button type="button" data-scen="base"' + (scenario === 'base' ? ' class="on"' : '') + '>Expected case</button><button type="button" data-scen="down"' + (scenario === 'down' ? ' class="on"' : '') + '>Worse case</button></div></div>'
-      + '<p class="bd-src">All 14 must pass. One fail stops the deal. Nothing is waived. Click a hurdle to see why.</p>' + breakNote
-      + '<div class="bd-kpis">' + tiles.map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
-      + '<div class="bd-charts">' + charts + '</div>'
-      + '<div class="bd-chart"><h2>Tick these when the paper is on file</h2><p class="bd-src">An unticked box keeps that hurdle as needs evidence. Needs evidence is not a pass.</p>' + ticks + '</div></section>'
-      + verdictBlock
-      + screenHtml(result)
-      + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li><li>A hurdle marked for the investment committee in December 2026 is not a pass until they sign it off.</li></ul></article>'
-      + (drill ? '<section class="bd-drill"><p class="bd-kicker">Hurdle ' + drill.n + '</p><button type="button" class="btn sec" id="gate-back">Back to the hurdles</button><h2>' + esc(plain[0]) + '</h2><p class="bd-src" title="' + esc(plain[1]) + '">' + esc(plain[1]) + '</p><p>' + esc(drill.valueText) + ' against ' + esc(drill.thresholdText) + '</p><p>' + esc(drill.calc) + '</p><p class="bd-src">' + esc(drill.evidence) + '</p></section>' : '')
-      + '<details class="bd-fold"><summary>Show the official hurdle names</summary><div class="scroll"><table><thead><tr><th>Hurdle</th><th>Status</th><th>Value</th><th>Test</th></tr></thead><tbody>'
-      + result.gates.map((gate) => '<tr><td>' + gate.n + ' ' + esc(gate.name) + '</td><td>' + gate.status + '</td><td>' + esc(gate.valueText) + '</td><td>' + esc(gate.thresholdText) + '</td></tr>').join('')
-      + '</tbody></table></div></details></div>';
+    return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
   }
+  let dealTab = 'summary';
+  try { dealTab = localStorage.getItem('ed_deal_tab') || 'summary'; } catch (error) { /* private mode */ }
   function remember() {
     if (!engaged || !deal) return;
     try { localStorage.setItem(FILEKEY, JSON.stringify({catalogue: catalogue, activeScenario: deal.activeScenario || '', deal: deal})); } catch (error) { /* private mode */ }
@@ -703,6 +728,11 @@
     if (!node || !config) return;
     const result = current();
     node.innerHTML = html(result);
+    node.querySelectorAll('[data-deal-tab]').forEach((button) => button.onclick = () => {
+      dealTab = button.dataset.dealTab;
+      try { localStorage.setItem('ed_deal_tab', dealTab); } catch (error) { /* private mode */ }
+      paint();
+    });
     node.querySelectorAll('[data-gate]').forEach((button) => button.onclick = () => { open = Number(button.dataset.gate); paint(); });
     const back = node.querySelector('#gate-back');
     if (back) back.onclick = () => { open = null; paint(); };

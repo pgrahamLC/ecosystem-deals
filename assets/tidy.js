@@ -54,6 +54,8 @@
       if (d.parentElement !== view || (anchor && d.nextElementSibling !== anchor)) { if (anchor) view.insertBefore(d, anchor); else view.appendChild(d); }
     }
     const bd = gates && gates.querySelector(':scope > .bd');
+    // The tabbed Model page lays itself out; nothing here should fold or move its parts.
+    if (bd && bd.classList.contains('deal-v2')) return;
     if (!bd || bd.dataset.tidied === bd.innerHTML.length + '') return;
     const pickers = bd.querySelectorAll(':scope > .bd-auc');
     const picker = bd.querySelector(':scope > .deal-scn-why') || pickers[pickers.length - 1];
