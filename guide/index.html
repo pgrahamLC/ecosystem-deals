@@ -237,7 +237,7 @@
 <h2 id="numbers">How the numbers work</h2>
 <p class="sub">The house view. Every figure is editable under Property → Assumptions.</p>
 <div class="grid2">
-<div class="card"><h4 style="margin:0 0 6px">Rent</h4><p style="margin:0;color:var(--mut)">Contracts rarely publish what they pay owners, so rent to us is assumed at <b>80% of the Local Housing Allowance</b> for the area and home size. 80% is the most that still leaves the operator 1.25× cover (hurdle 13). Home size is read from the listing; an asterisk means it was assumed.</p></div>
+<div class="card"><h4 style="margin:0 0 6px">Rent</h4><p style="margin:0;color:var(--mut)">Contracts rarely publish what they pay owners, so rent to us is assumed at <b>66.6% of the Local Housing Allowance</b> for the area and home size. That is the most that still leaves the operator 1.5× cover (hurdle 13); the share follows the cover hurdle in <code>gates.json</code>. Home size is read from the listing; an asterisk means it was assumed.</p></div>
 <div class="card"><h4 style="margin:0 0 6px">Purchase tax</h4><p style="margin:0;color:var(--mut)">By country, from the postcode. England: SDLT at the company higher rates, or non-residential rates for 6+ homes if lower. Scotland: LBTT plus the 8% ADS. Wales: LTT higher rates. Rates as at April 2025. Not tax advice.</p></div>
 <div class="card"><h4 style="margin:0 0 6px">Purchase and works costs</h4><p style="margin:0;color:var(--mut)">Legal and due diligence 1% (minimum £1,500), survey £600 a home, auction buyer's fee £1,800, LC acquisition fee 1%. Refurbishment £4,000 a flat, £6,000 a house, £10,000 an HMO; EPC upgrade £2,500 a home; 10% contingency.</p></div>
 <div class="card"><h4 style="margin:0 0 6px">Operating costs</h4><p style="margin:0;color:var(--mut)">Voids and bad debt 3%, LC asset fee 1.5%, repairs £500, insurance £350 (not on leasehold flats), compliance £250 (+£400 for an HMO), service charge £1,200 a leasehold flat, lifecycle £400, SPV admin £150, all per home per year. Fixed costs stay fixed in the downside test.</p></div>
@@ -246,7 +246,7 @@
 </div>
 
 <h2 id="hurdles">The 14 hurdles</h2>
-<p class="sub">Every property is tested against all 14. Thresholds are set in <code>data/market-entry/gates.json</code>.</p>
+<p class="sub">Every property is tested against all 14. The tests and thresholds follow the Hurdles and Gate Check sheets of the appraisal workbook. Defaults are in <code>data/market-entry/gates.json</code>; every threshold can be typed in <b>Model → Hurdles → Hurdle settings</b>. Profit on cost (20%), operator cover, refinance stress and break-even headroom are provisional until IC sets them.</p>
 <div class="scroll"><table>
   <tr><th>#</th><th>Hurdle</th><th>#</th><th>Hurdle</th></tr>
   <tr><td>1</td><td>Return attribution</td><td>8</td><td>LTV and LTC</td></tr>
@@ -262,9 +262,8 @@
 <table>
   <tr><th>#</th><th>Hurdle</th><th>What closes it</th></tr>
   <tr><td>1</td><td>Income and sale gain shown apart</td><td>An IC note splitting the income return from the sale gain, with a flat exit yield and no house-price growth.</td></tr>
-  <tr><td>4</td><td>Return after the loan</td><td>IC sign-off of the equity-multiple scale, and the levered return passing on the numbers.</td></tr>
   <tr><td>5</td><td>All fees included</td><td>A cost breakdown showing every fee, including Laurito's, not only outside costs.</td></tr>
-  <tr><td>6</td><td>Cash you put in</td><td>The approved maximum investment, and IC sign-off of this hurdle.</td></tr>
+  <tr><td>6</td><td>Cash you put in</td><td>The approved cheque or the Phase 1 equity, so the 40% concentration limit can be tested.</td></tr>
   <tr><td>8</td><td>Loan size</td><td>IC approval, only if the loan is above 80% of the full cost.</td></tr>
   <tr><td>9</td><td>Rent covers the interest</td><td>Confirmation that the rent after costs already has Laurito fees taken off.</td></tr>
   <tr><td>13</td><td>Tenant income versus rent</td><td>What the council, Serco or the operator is paid for these homes.</td></tr>
@@ -320,7 +319,7 @@
   <dt>Framework</dt><dd>A buyer's approved supplier list; contracts are then called off it.</dd>
   <dt>LBTT / LTT / SDLT</dt><dd>Purchase tax in Scotland / Wales / England.</dd>
   <dt>Guide price</dt><dd>The auctioneer's indication of where bidding may start. Not a sale price or a valuation. The median guide is the middle one among current lots.</dd>
-  <dt>LHA</dt><dd>Local Housing Allowance: the housing benefit cap for an area and home size. Our rent assumption is 80% of it.</dd>
+  <dt>LHA</dt><dd>Local Housing Allowance: the housing benefit cap for an area and home size. Our rent assumption is 66.6% of it (the most that leaves the operator 1.5× cover).</dd>
   <dt>LTV / LTC</dt><dd>Loan as a share of price / of all-in cost.</dd>
   <dt>Max bid</dt><dd>The highest price at which no hurdle fails.</dd>
   <dt>NOI</dt><dd>Net operating income: gross rent less operating costs, before interest.</dd>

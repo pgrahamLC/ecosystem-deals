@@ -6,10 +6,10 @@ const G = globalThis.GatesModel;
 const config = JSON.parse(readFileSync(new URL('../data/market-entry/gates.json', import.meta.url)));
 const t = G.thresholds(config);
 assert.equal(Math.round(t.unleveredIrr * 1000), 105);
-assert.equal(Math.round(t.yoc * 1000), 75);
+assert.equal(Math.round(t.yoc * 1000), 60); // the exit yield: the plan wording, as in the appraisal tool
 assert.equal(Math.round(t.leveredIrr * 1000), 150);
 assert.equal(Math.round(t.postTaxIrr * 1000), 95);
-assert.equal(Math.round(t.profitOnCost * 1000), 158);
+assert.equal(Math.round(t.profitOnCost * 1000), 200); // provisional 20%, as in the appraisal tool
 assert.equal(t.multiple, 1.5);
 
 const evidence = {attribution: true, bridge: true, fees: true, term: true};
@@ -57,6 +57,13 @@ assert.equal(G.lotScreen({guide_price: 100000, title: 'Let at £12,000 pa'}, con
 const copy = JSON.stringify(result.gates.map((row) => row.name + row.thresholdText + row.calc));
 assert.equal(copy.includes(';'), false);
 assert.equal(copy.includes('\u2014'), false);
+// Appraisal tool definitions.
+const tool = G.score(Object.assign({}, metrics, {exitValue: 1300000, allIn: 1000000, debt: 500000, noi: 60000, annualInterest: 32500, yieldOnCost: 0.06, interestRate: 0.065, ltv: 0.5}), evidence, config);
+assert.equal(tool.gates[2].valueText.endsWith('30.0%'), true, 'profit on cost is (exit value - all-in) / all-in');
+assert.equal(tool.gates[5].valueText.includes('5.5%'), true, 'cash on cash is on the equity left in');
+assert.equal(tool.gates[6].status, 'fail', 'yield on cost 6.0% is not above the 6.5% loan rate');
+const lowExit = G.score(Object.assign({}, metrics, {exitValue: 700000, debt: 550000, ltv: 0.5}), evidence, config);
+assert.equal(lowExit.gates[7].status, 'fail', 'LTV is tested at sale too: 550k over 700k is 79%');
 console.log('gates model tests passed');
 console.log(G.takeaway(result));
 console.log('cleared', result.cleared, 'fails', result.fails, 'binding', result.binding.n, result.binding.name);

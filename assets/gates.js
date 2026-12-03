@@ -146,6 +146,8 @@
       breakEvenUnlev: breakEven(result.exitNoi, result.exitNet, result.unlevered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       breakEvenLev: breakEven(result.exitNoi, result.exitNet, result.levered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       operatorCover: operatorIncome === '' || !(result.annualRent > 0) ? null : Number(operatorIncome) / result.annualRent,
+      exitValue: result.exitValue,
+      vpValue: engaged && deal ? numOr(deal.vacantPossession.value, 0) : 0,
       incomeReturn: result.schedule ? result.schedule.reduce((sum, row) => sum + (row.noi || 0), 0) : null,
       unleveredProfit: result.unlevered ? result.unlevered.profit : null,
       works: result.schedule ? -result.schedule.reduce((sum, row) => sum + (row.capex || 0), 0) : null,
@@ -304,6 +306,19 @@
         if (Number.isFinite(yieldPct) && yieldPct > 0) s.exitYield = yieldPct;
       }
     }
+    // Hurdle 14, as in the appraisal tool: with fewer years left at sale than the long income threshold, the exit is
+    // valued at the lower of investment value and vacant possession value.
+    const termYears = numOr(file.assumptions.leaseTermYears, null);
+    const vpCap = numOr(file.vacantPossession.value, 0);
+    const minTerm = config && Number(config.leaseTermMin) > 0 ? Number(config.leaseTermMin) : 15;
+    if (route !== 'vacant' && termYears != null && termYears - operatingMonths / 12 < minTerm - 1e-8 && vpCap > 0 && s.opexMargin != null) {
+      const probe = UW.compute(s);
+      if (probe && probe.exitNoi > 0 && probe.exitValue > vpCap) {
+        const purchaser = Number(s.exitPurchaserPct) / 100 || 0;
+        const yieldPct = 100 * probe.exitNoi / (vpCap * (1 + purchaser));
+        if (Number.isFinite(yieldPct) && yieldPct > 0) s.exitYield = yieldPct;
+      }
+    }
     if (config && config.anchors) {
       config.anchors.gilt = numOr(file.assumptions.giltPct, config.anchors.gilt * 100) / 100;
       config.anchors.debtCost = numOr(file.assumptions.testDebtRatePct, config.anchors.debtCost * 100) / 100;
@@ -398,13 +413,13 @@
   // What each open (Needs evidence) hurdle needs before it can pass.
   const NEED = {
     1: 'An IC note that splits the income return from the sale gain, with a flat exit yield and no house-price growth. Then tick it below.',
-    4: 'IC to ratify the equity-multiple scale (due December 2026). The levered IRR and post-tax return must also pass on the numbers.',
+    4: 'Nothing to file: the levered IRR, post-tax return and equity multiple must pass on the numbers. The multiple scale is due for IC ratification in December 2026.',
     5: 'A fee bridge showing every cost, including Laurito fees and leakage, not only third-party costs. Then tick it below.',
-    6: 'The approved cheque (the most we can invest) typed into "Most you can invest", and IC ratification of this hurdle.',
+    6: 'The approved cheque or the Phase 1 equity, typed into Hurdle settings, so the concentration limit can be tested.',
     8: 'IC approval for a loan above 80% of the full cost.',
     9: 'Confirmation that the rent after costs already has Laurito fees taken off. Then tick it below.',
     13: 'The tenant contract income: what the council, Serco or the operator is paid for these homes, typed into "Tenant contract income".',
-    14: 'A signed lease with at least 7 years unbreakable left at exit, and the valuation basis. Then tick it below.'
+    14: 'A signed lease with at least 7 years unbreakable left at exit, and the valuation basis. Type the lease length in Hurdle settings; under 15 years left at sale also needs the vacant possession value. Then tick it below.'
   };
 
   // Rents, home by home: what is paid today, the scheme bracket from the landlord rent card, and any repositioned screen rent.
@@ -486,9 +501,8 @@
   const HURDLE_ROWS = [
     ['', 'Ten-year gilt', '#gate-gilt', '%', 'Anchor for every return hurdle. The CFO restates it monthly.'],
     ['2', 'Unlevered IRR premium over gilts', 'spreadsBp.unleveredIrr', 'bp', 'Hurdle = gilt + premium.'],
-    ['3', 'Yield on cost margin over the exit yield', 'spreadsBp.yocOverExit', 'bp', 'Yield on cost must beat the exit yield by this much.'],
-    ['3', 'Yield on cost margin over the test interest rate', 'spreadsBp.yocOverDebt', 'bp', 'Yield on cost must also beat the test rate by this much.'],
-    ['3', 'Profit on cost, minimum', 'profitOnCostMin', '%', 'Blank = gilts compounded over the hold. Not set in the plan.', true],
+    ['3', 'Yield on cost margin over the exit yield', 'spreadsBp.yocOverExit', 'bp', 'Plan: yield on cost above the exit yield (0bp margin).'],
+    ['3', 'Profit on cost, minimum', 'profitOnCostMin', '%', '(Exit value - all-in cost) / all-in cost. Not set in the plan: provisional. Blank = gilts compounded over the hold.', true],
     ['4', 'Levered IRR premium over gilts', 'spreadsBp.leveredIrr', 'bp', 'Hurdle = gilt + premium.'],
     ['4', 'Post-tax levered IRR premium over gilts', 'spreadsBp.postTax', 'bp', 'Hurdle = gilt + premium.'],
     ['4', 'Corporation tax rate', 'taxRate', '%', 'Main rate, stand alone, no group relief.'],
@@ -499,23 +513,24 @@
     ['6', 'Concentration limit, share of Phase 1 equity', 'concentrationMax', '%', 'Peak equity can be at most this share of Phase 1 equity.'],
     ['6', 'Phase 1 equity, £', 'phase1Equity', '£', 'Blank = the concentration limit is not tested.', true],
     ['6', 'Approved cheque for this deal, £', '#gate-cheque', '£', 'Blank = concentration limit only.'],
-    ['7', 'Test interest rate', '#gate-debt', '%', 'The hurdles use this rate. It is separate from the interest on this loan.'],
-    ['7', 'Leverage spread over the test rate', 'spreadsBp.leverageSpread', 'bp', 'Yield on cost must beat the test rate by this much.'],
+    ['7', 'Test interest rate', '#gate-debt', '%', 'Used for hurdles 7 and 10 only when the deal has no loan rate.'],
+    ['7', 'Leverage spread over the loan rate', 'spreadsBp.leverageSpread', 'bp', 'Plan: yield on cost above the all-in cost of debt (0bp margin).'],
     ['8', 'Loan-to-value, maximum', 'ltvMax', '%', 'At all times.'],
     ['8', 'Loan-to-cost cash-out trigger', 'ltcFlag', '%', 'Above this needs IC approval.'],
     ['9', 'Interest cover (DSCR), minimum', 'dscrMin', 'x', 'Year one stabilised income, after LC fees.'],
     ['9', 'Lender ICR covenant (optional)', 'lenderIcr', 'x', 'Blank until term sheets are in. If higher than the minimum, it becomes the hurdle (also in the worse case).', true],
-    ['10', 'Refinance rate stress', 'spreadsBp.refiStress', 'bp', 'DSCR must still clear with the rate this much higher.'],
-    ['11', 'Break-even exit yield headroom', 'spreadsBp.breakEven', 'bp', 'Minimum gap over the exit yield.'],
+    ['10', 'Refinance rate stress', 'spreadsBp.refiStress', 'bp', 'DSCR must still clear with the loan rate this much higher. Not set in the plan: provisional.'],
+    ['11', 'Break-even exit yield headroom', 'spreadsBp.breakEven', 'bp', 'Levered break-even (equity just returned) over the exit yield. Not set in the plan: provisional.'],
     ['12', 'Worse case: exit yield moved out', 'spreadsBp.downsideExit', 'bp', 'Worse case definition.'],
     ['12', 'Worse case: rent cut', 'downsideRentCut', '%', 'Worse case definition.'],
     ['12', 'Worse case: equity multiple, minimum', 'downsideMultipleMin', 'x', 'Equity returned in full.'],
     ['12', 'Worse case: DSCR, minimum', 'downsideDscrMin', 'x', 'Debt still covered.'],
     ['12', 'Lender LTV covenant (optional)', 'lenderLtv', '%', 'Blank = the worse case loan is tested against the LTV maximum above.', true],
-    ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Tenant contract income over the rent.'],
+    ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Tenant contract income over the rent. Not set in the plan: provisional.'],
     ['13', "Tenant's contract income, £ a year", '#gate-income', '£', 'Blank = hurdle 13 needs evidence. A blank is not a pass.'],
     ['14', 'Lease left at sale for a long income price, years', 'leaseTermMin', 'yrs', 'Less than this and the exit is valued on vacant possession or short income.'],
     ['14', 'Lease length from rent start, years (this deal)', '#deal-lease-term', 'yrs', 'Years left at sale = this minus the hold.'],
+    ['14', 'Vacant possession value, £ (this deal)', '#deal-vp-cap', '£', 'With too few years left at sale, the exit is capped at this value, as in the appraisal tool.'],
     ['Limit', 'Works as a share of the purchase price, maximum', 'worksMaxPct', '%', 'Plan limit, not a gate. Shown under the hurdles.', true],
     ['Limit', 'Lot size, minimum purchase price, £', 'lotMin', '£', 'Plan limit, not a gate. Blank = not tested.', true],
     ['Limit', 'Lot size, maximum purchase price, £', 'lotMax', '£', 'Plan limit, not a gate. Blank = not tested.', true]
@@ -527,7 +542,8 @@
       'gate-debt': [engaged ? file.assumptions.testDebtRatePct : shown(anchors.debtCost, '%'), originalAnchors && shown(originalAnchors.debtCost, '%')],
       'gate-cheque': [cheque, null],
       'gate-income': [operatorIncome, null],
-      'deal-lease-term': [leaseTerm, null]
+      'deal-lease-term': [leaseTerm, null],
+      'deal-vp-cap': [engaged && deal ? deal.vacantPossession.value : '', null]
     };
     const fileDown = engaged && deal && ((deal.assumptions.downsideRentCutPct !== '' && deal.assumptions.downsideRentCutPct != null) || (deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null));
     let changed = 0;
@@ -972,6 +988,16 @@
       if (engaged && deal) { deal.assumptions.leaseTermYears = raw; remember(); }
       schedulePaint();
     };
+    const vpCapInput = node.querySelector('#deal-vp-cap');
+    if (vpCapInput) vpCapInput.onchange = () => {
+      const raw = vpCapInput.value.trim().replace(/[£,\s]/g, '');
+      if (raw !== '' && !(Number(raw) >= 0)) { schedulePaint(); return; }
+      if (!engaged) { deal = blankDeal(); engaged = true; }
+      deal.vacantPossession.value = raw;
+      remember();
+      if (typeof uwUpdate === 'function') uwUpdate();
+      else schedulePaint();
+    };
     const hurdleReset = node.querySelector('#hurdle-reset');
     if (hurdleReset) hurdleReset.onclick = () => {
       applyHurdles(originalHurdles);
@@ -1129,7 +1155,7 @@
   }
   function boot() {
     fetch('data/rents/landlord-rent-card.json?v=20261213', {cache: 'no-store'}).then((response) => response.ok ? response.json() : null).then((card) => { rentCard = card; schedulePaint(); }).catch(() => { rentCard = null; });
-    fetch('data/market-entry/gates.json?v=20261203-hurdles2', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
+    fetch('data/market-entry/gates.json?v=20261203-excel', {cache: 'no-store'}).then((response) => response.json()).then((data) => {
       config = data;
       originalAnchors = JSON.parse(JSON.stringify(config.anchors));
       originalHurdles = hurdlesNow();

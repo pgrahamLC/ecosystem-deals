@@ -35,9 +35,10 @@ test('rent is the allowance for the bed count times our share', () => {
   const u = E.underwrite(flat(), ctx, null, {});
   assert.equal(u.ok, true);
   assert.equal(u.contractIncome, rents.lha.areas.Liverpool.monthly['2'] * 12);
-  assert.equal(u.rent, u.contractIncome * 0.8);
+  assert.equal(u.rent, u.contractIncome * u.assumptions.ownerSharePct / 100);
+  assert.equal(u.assumptions.ownerSharePct, Math.floor(1000 / gates.operatorCoverMin) / 10, 'the share is the most that clears gate 13');
   assert.equal(u.confidence, 'A');
-  assert.equal(u.run.gates.gates[12].status, 'pass', 'gate 13 operator cover 1.25x at an 80% share');
+  assert.equal(u.run.gates.gates[12].status, 'pass', 'gate 13 clears at the share set from the cover hurdle');
 });
 
 test('a share above 80% fails operator cover', () => {
