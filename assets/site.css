@@ -155,3 +155,4 @@ html body .deal-schedule tr.sch-total td { font-weight: 700; border-top: 2px sol
 html body .deal-schedule .sch-del { border: 0; background: none; color: #9ca3af; font-size: 16px; cursor: pointer; padding: 0 4px; }
 html body .deal-schedule .sch-del:hover { color: #b91c1c; }
 html body .deal-v2 .deal-field.deal-locked input { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+html body .deal-v2 .deal-schedule input.sch-in.sch-small { width: 54px; }

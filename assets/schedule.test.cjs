@@ -53,3 +53,37 @@ test('a paste with no header is read in the schedule order', () => {
   assert.strictEqual(got.rows[0].price, 90000);
   assert.strictEqual(got.rows[0].rent, 7200);
 });
+
+test('LHA for a home: bedroom rate up to 4, by the room from 5, or as chosen', () => {
+  const ref = {1: 400, 2: 500, 3: 600, 4: 800, SAR: 300};
+  assert.strictEqual(S.lhaMonthly(ref, 3, 'auto'), 600);
+  assert.strictEqual(S.lhaMonthly(ref, 6, 'auto'), 1800); // let by the room
+  assert.strictEqual(S.lhaMonthly(ref, 6, 'beds'), 800); // capped at 4 bedrooms
+  assert.strictEqual(S.lhaMonthly(ref, 3, 'rooms'), 900);
+  assert.strictEqual(S.lhaMonthly(ref, '', 'auto'), null);
+  assert.strictEqual(S.lhaMonthly(null, 3, 'auto'), null);
+});
+
+test('totals: LHA rent, contract rent and direct-let costs', () => {
+  const ref = {1: 400, 2: 500, 3: 600, 4: 800, SAR: 300};
+  const rows = [
+    Object.assign(S.blankRow(), {label: 'A', beds: 3, rent: 7000, contract: 9000}),
+    Object.assign(S.blankRow(), {label: 'B', beds: '', rent: 6000, contract: 8000, voidsPct: 10}),
+    Object.assign(S.blankRow(), {label: 'Car park', rent: 500})
+  ];
+  const lha = S.totals(rows, 15, {rentFrom: 'lha', lhaRate: (b) => S.lhaMonthly(ref, b, 'auto'), defaultBeds: 2});
+  assert.strictEqual(lha.rent, 600 * 12 + 500 * 12 + 500); // the car park keeps its typed rent
+  assert.strictEqual(lha.lhaRent, 600 * 12 + 500 * 12);
+  assert.strictEqual(lha.bedsDefaulted, 1);
+  assert.strictEqual(lha.contract, 17000);
+  const direct = S.totals(rows, 15, {direct: {mgmtPct: 10, voidsPct: 4, badDebtPct: 2, perHomeGbp: 600}});
+  // A: 16% of 7000 + 600; B: own voids 10% + 12% of 6000 + 600; car park: 16% of 500, no home
+  assert.strictEqual(direct.costsGbp, Math.round((7000 * 0.16 + 600 + 6000 * 0.22 + 600 + 500 * 0.16) * 100) / 100);
+});
+
+test('reads bedrooms from a rooms column and a contract rent paid to the operator', () => {
+  const got = S.parse(['Address\tBeds\tRooms\tAsking Price\tLL PA Rent\tRent to Mack PA', '1 Test Road\t\t4\t100000\t9000\t11000'].join('\n'));
+  assert.strictEqual(got.rows[0].beds, 4);
+  assert.strictEqual(got.rows[0].rent, 9000);
+  assert.strictEqual(got.rows[0].contract, 11000);
+});
