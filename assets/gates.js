@@ -30,6 +30,7 @@
   let entryYield = null;
   let exitSameAsEntry = false;
   let pricedFromYield = false;
+  let housePurchaser = null;
   let lhaRent = null; // on the LHA route: the rent the model uses, a year, before any void
   let rentCard = null;
   const EXAMPLES = [
@@ -339,6 +340,9 @@
     s.interest = numOr(file.debt.debtRatePct, 0);
     if (file.debt.feePct !== '' && file.debt.feePct != null) s.debtFee = numOr(file.debt.feePct, s.debtFee);
     if (file.assumptions.rentGrowthPct !== '' && file.assumptions.rentGrowthPct != null) s.rentGrowth = numOr(file.assumptions.rentGrowthPct, 0);
+    // Buyer's costs: the allowance that turns a price into a net initial yield, the same at entry and at exit.
+    if (housePurchaser == null) housePurchaser = Number(s.exitPurchaserPct) || 0;
+    s.exitPurchaserPct = file.assumptions.purchaserCostsPct !== '' && file.assumptions.purchaserCostsPct != null ? Math.max(0, numOr(file.assumptions.purchaserCostsPct, housePurchaser)) : housePurchaser;
     s.holdYears = operatingMonths / 12;
     s.completionMonth = numOr(file.assumptions.completionMonth, 0);
     s.capex = numOr(file.costs.handbackCapex, 0);
@@ -358,9 +362,10 @@
       const allIn = s.price + sdlt + s.price * s.acqCostsPct / 100 + s.capex;
       s.opexMargin = (Number(s.opexMargin) || 0) + (allIn * annualPct / 100) / modelledRent * 100;
     }
-    // House rule: buy and sell at the same yield, 6% unless the file says otherwise.
-    // Exit: sold occupied at the exit yield. Entry: either a typed price, or the price a stated entry yield implies.
-    // Entry NIY = year one NOI over price plus purchaser's costs, the same way the sale price is worked back.
+    // House rule: buy and sell at the same net initial yield (NIY), 6% unless the file says otherwise.
+    // Both ends capitalise NOI (rent after voids and running costs), never gross rent:
+    //   entry price = year one NOI / entry NIY / (1 + buyer's costs)
+    //   sale price  = NOI at exit  / exit NIY  / (1 + buyer's costs)
     const purchaserIn = Number(s.exitPurchaserPct) / 100 || 0;
     const baseRunning = running === '' || running == null ? null : Number(running);
     const marginAt = (price) => {
@@ -479,6 +484,11 @@
       multiple: base.levered && base.levered.multiple,
       yoc: base.yieldOnCost,
       dscr: base.dscr,
+      noi: base.noi,
+      price: base.price,
+      exitNoi: base.exitNoi,
+      exitValue: base.exitValue,
+      purchaserPct: Number(UW.state.exitPurchaserPct) || 0,
       downUnlevered: metrics.downside && metrics.downside.unleveredIrr,
       downLevered: metrics.downside && metrics.downside.leveredIrr,
       downMultiple: metrics.downside && metrics.downside.multiple
@@ -496,8 +506,8 @@
     8: ['Loan size', 'Official name: LTV and LTC. LTV is the loan as a share of the price. LTC is the loan as a share of the full cost.'],
     9: ['Rent covers the interest', 'Official name: Interest cover. Rent left after costs, divided by the interest.'],
     10: ['If the interest rate rises', 'Official name: Refinance sensitivity. The same test if the rate goes up.'],
-    11: ['Room if the sale yield rises', 'Official name: Break even exit yield. How far the sale yield can rise before profit disappears.'],
-    12: ['A worse case', 'Official name: Base, downside and upside. A lower rent and a higher sale yield. A better case does not help you pass.'],
+    11: ['Room if the exit NIY rises', 'Official name: Break even exit yield. How far the exit NIY can rise before profit disappears.'],
+    12: ['A worse case', 'Official name: Base, downside and upside. A lower rent and a higher exit NIY. A better case does not help you pass.'],
     13: ['Mack\'s margin on the rent', 'Official name: Operator rent cover. The contract rent paid to Mack compared with the rent Mack pays us.'],
     14: ['Years left on the lease', 'Official name: Unexpired term at exit. How long the lease still has when you sell.']
   };
@@ -551,7 +561,7 @@
       8: 'keep the loan at or under 60% of the price',
       9: 'use a smaller loan or a lower rate, and tick that fees are already taken off',
       10: 'leave more room on the loan, because a higher interest rate is not covered',
-      11: 'lower the price, because a small rise in the sale yield wipes the profit',
+      11: 'lower the price, because a small rise in the exit NIY wipes the profit',
       12: 'leave more room on price or rent, because the worse case fails',
       13: 'get more of the contract rent left with Mack, or pay less rent to us: the contract rent needs to be at least ' + (config.operatorCoverMin || 1.5) + ' times the rent',
       14: 'tick the lease box once at least 7 years remain when you sell'
@@ -811,10 +821,10 @@
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
       + field('deal-homes', 'Number of homes', file.portfolio.homes, 'How many homes are in this purchase.')
-      + (sch ? pick('deal-sch-price', 'Purchase price', schWhole ? 'whole' : 'sum', [['sum', 'The sum of the homes\' prices'], ['whole', 'One price for the whole portfolio']], schWhole ? 'Type the price below, or set it by an entry yield. The prices in the schedule are not added up. Their sum is ' + money(sch.price) + '.' : 'The total of the price column in the schedule. Choose one price for the whole portfolio to type an offer instead.') : '')
-      + (engaged && (!sch || schWhole) ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
-      + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry yield, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at. The price below is worked out from it.') : '')
-      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry yield. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
+      + (sch ? pick('deal-sch-price', 'Purchase price', schWhole ? 'whole' : 'sum', [['sum', 'The sum of the homes\' prices'], ['whole', 'One price for the whole portfolio']], schWhole ? 'Type the price below, or set it by an entry NIY. The prices in the schedule are not added up. Their sum is ' + money(sch.price) + '.' : 'The total of the price column in the schedule. Choose one price for the whole portfolio to type an offer instead.') : '')
+      + (engaged && (!sch || schWhole) ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry NIY' : 'A price in £', ['A price in £', 'An entry NIY'], 'An entry NIY works the price back from NOI, the rent after voids and running costs: NOI ÷ NIY, less buyer\'s costs. The house NIY is 6%, in and out.') : '')
+      + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry NIY, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at: NOI ÷ (price plus buyer\'s costs). Never on gross rent. The price below is worked out from it.') : '')
+      + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry NIY. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
       + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year. Use the rent after the management fee if you choose net below.')
       + choice('deal-rent-basis', 'Rent basis', file.portfolio.rentBasis === 'net' ? 'Net of management' : 'Gross', ['Gross', 'Net of management'], 'Net means the rent you typed is already after the management fee.')
       + pick('deal-occupier', 'Who collects the rent', engaged && isDirect(file) ? 'Direct let' : 'Mack Living', OCCUPIERS, engaged && isDirect(file) ? 'We are the landlord and collect the rent from the tenants, so we carry management, voids, bad debt and repairs. Set them under The rent and the loan.' : 'We lease the homes to Mack Living. The council or provider pays Mack the contract rent, and Mack pays us the rent here. Hurdle 13 tests that Mack keeps enough of the contract rent.')
@@ -840,16 +850,17 @@
       + field('deal-hold-months', 'Hold, months', holdMonths, 'How long you keep the homes. 15 means fifteen months. 36 is the three year starting point.', true)
       + field('deal-completion', 'Completion month', engaged ? file.assumptions.completionMonth : state.completionMonth, '0 means you complete now and rent can start at once. The full model starts at 18 months until you change this.')
       + '</div><div><h3>Exit and breaks</h3>'
-      + (engaged ? choice('deal-exit-basis', 'Exit yield', file.assumptions.exitYieldBasis === 'entry' ? 'Same as the entry yield' : 'The yield below', ['The yield below', 'Same as the entry yield'], 'The house exit yield is 6%: the homes are sold occupied, with their income. Same as the entry yield sells at whatever yield you bought at.') : '')
-      + field('gate-exit', 'Exit yield, %', engaged ? (exitSameAsEntry && entryYield != null ? Math.round(entryYield * 100) / 100 : file.assumptions.exitYieldPct) : anchors.exitYield * 100, engaged && exitSameAsEntry ? 'Set to the entry net initial yield. Type a figure here to use your own.' : 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
+      + (engaged ? choice('deal-exit-basis', 'Exit NIY', file.assumptions.exitYieldBasis === 'entry' ? 'Same as the entry NIY' : 'The NIY below', ['The NIY below', 'Same as the entry NIY'], 'The house exit NIY is 6%: the homes are sold occupied, with their income. Same as the entry NIY sells at whatever NIY you bought at.') : '')
+      + field('gate-exit', 'Exit NIY, %', engaged ? (exitSameAsEntry && entryYield != null ? Math.round(entryYield * 100) / 100 : file.assumptions.exitYieldPct) : anchors.exitYield * 100, engaged && exitSameAsEntry ? 'Set to the entry NIY. Type a figure here to use your own.' : 'The net initial yield a buyer pays: sale price = NOI at exit ÷ NIY, less buyer\'s costs. Never on gross rent. A higher number means a lower price.', true)
+      + (engaged ? field('deal-buyer-costs', 'Buyer\'s costs, %', file.assumptions.purchaserCostsPct === '' || file.assumptions.purchaserCostsPct == null ? (housePurchaser == null ? Number(state.exitPurchaserPct) || 0 : housePurchaser) : file.assumptions.purchaserCostsPct, 'Stamp duty and fees a buyer pays on top of the price. NIY is NOI ÷ (price plus these costs), so the same allowance is used at entry and at exit.', file.assumptions.purchaserCostsPct === '' || file.assumptions.purchaserCostsPct == null) : '')
       + field('deal-rent-growth', 'Rent growth, % a year', numOr(file.assumptions.rentGrowthPct, Number(state.rentGrowth) || 0), 'How much the rent rises each year. 0 holds it flat, the cautious starting point.', file.assumptions.rentGrowthPct === '' || file.assumptions.rentGrowthPct == null)
-      + field('deal-down-exit', 'Worse case sale yield, %', file.assumptions.downsideExitYieldPct, 'Leave blank to use the standard test, which is 0.5 points higher than the sale yield.')
+      + field('deal-down-exit', 'Worse case exit NIY, %', file.assumptions.downsideExitYieldPct, 'Leave blank to use the standard test, which is 0.5 points higher than the exit NIY.')
       + field('deal-down-rent', 'Worse case rent cut, %', file.assumptions.downsideRentCutPct, 'Leave blank to use the standard test, which cuts rent by 10%.')
       + field('deal-break', 'Lease break, months', file.incomeHold.leaseBreakMonths, 'Months until a break. Hurdle 14 needs 7 years with no break. This does not by itself tick that hurdle.')
       + field('deal-landlord-notice', 'Landlord break notice, months', file.incomeHold.landlordBreakNoticeMonths, 'Notice the landlord must give. Recorded on the deal file.')
       + field('deal-operator-notice', 'Operator break notice, months', file.incomeHold.operatorBreakNoticeMonths, 'Notice the operator must give. Recorded on the deal file.')
       + (file.portfolio.route === 'vacant' ? '</div><div><h3>Sell vacant</h3>'
-      + field('deal-vp', 'Vacant possession value, £', file.vacantPossession.value, 'Used only when the exit is Sell vacant. The sale yield is set so the model matches this price.')
+      + field('deal-vp', 'Vacant possession value, £', file.vacantPossession.value, 'Used only when the exit is Sell vacant. The exit NIY is set so the model matches this price.')
       + field('deal-sale-month', 'Sale month', file.vacantPossession.saleMonth, 'The month you sell, counting from completion.')
       + field('deal-rent-months', 'Months of rent before sale', file.vacantPossession.rentMonthsBeforeSale, 'How many months of rent you collect before the vacant sale.')
       + field('deal-vp-void', 'Void months before sale', file.vacantPossession.voidMonths, 'Empty months on the vacant sale route.') : '')
@@ -872,12 +883,19 @@
     const lf = lastFigures || {};
     const cleared = result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null;
     const figs = result && !result.error ? '<div class="bd-kpis deal-figs">' + fig('Hurdles cleared', cleared == null ? '—' : cleared + ' of 14')
-      + fig('Entry / exit yield', (entryYield == null ? '—' : entryYield.toFixed(1) + '%') + ' / ' + (typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield).toFixed(1) + '%' : '—'), pricedFromYield ? 'price set by the entry yield' : 'entry is at the price typed') + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
+      + fig('Entry / exit NIY', (entryYield == null ? '—' : entryYield.toFixed(1) + '%') + ' / ' + (typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield).toFixed(1) + '%' : '—'), pricedFromYield ? 'price set by the entry NIY' : 'entry is at the price typed') + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
       + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
       + '</div>' : '';
+    // The working behind both yields, so it is plain that each one capitalises NOI and not gross rent.
+    const exitNiy = typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null;
+    const costsText = lf.purchaserPct > 0 ? ' ÷ ' + (1 + lf.purchaserPct / 100).toFixed(3) + ' buyer\'s costs' : '';
+    const niyWork = result && !result.error && entryYield != null && lf.noi > 0 && lf.exitNoi > 0 && exitNiy > 0
+      ? '<p class="foot deal-niy"><b>Entry:</b> NOI ' + gbp(lf.noi) + ' ÷ ' + entryYield.toFixed(2) + '% NIY' + costsText + ' = price ' + gbp(lf.price)
+        + '. <b>Exit:</b> NOI ' + gbp(lf.exitNoi) + ' ÷ ' + exitNiy.toFixed(2) + '% NIY' + costsText + ' = sale price ' + gbp(lf.exitValue)
+        + '. NOI is the rent after voids and running costs. Neither yield is on gross rent.</p>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
     const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc((g.n === 14 && engaged && deal && isDirect(deal) ? g.evidence : NEED[g.n]) || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
-    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
+    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + niyWork + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
     // ---------- one bar, three tabs: the same layout as the Development model ----------
     const ready = !!(result && !result.error);
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
@@ -908,7 +926,7 @@
         }).join('');
         const drill = open && result.gates.find((gate) => gate.n === open);
         const ticks = [
-          ['attribution', 'Income and the sale gain are shown apart, with a flat sale yield and no house price growth'],
+          ['attribution', 'Income and the sale gain are shown apart, with a flat exit NIY and no house price growth'],
           ['bridge', 'Every fee is deducted, including Laurito fees'],
           ['fees', 'The rent left after costs already has Laurito fees taken off'],
           ['term', 'The years left on the lease, and the valuation basis, are on file'],
@@ -937,9 +955,9 @@
           : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. Prefer pounds? Switch in Inputs.'))
         + '</div></section>';
     } else {
-      const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the sale yield and the rent cut you typed.' : 'The worse case is a sale yield 0.5 points higher and rent 10% lower.';
+      const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
       pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + strip + needs + rentsHtml()
+        + figs + niyWork + strip + needs + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
@@ -1354,12 +1372,13 @@
     bindSelect('deal-lha-basis', (file) => { file.portfolio.lhaBasis = node.querySelector('#deal-lha-basis').value; });
     setDeal('deal-loan-fee', (value) => { write((file) => { file.debt.feePct = value; }); });
     setDeal('deal-rent-growth', (value) => { write((file) => { file.assumptions.rentGrowthPct = value; }); });
+    setDeal('deal-buyer-costs', (value) => { write((file) => { file.assumptions.purchaserCostsPct = value; }); });
     setDeal('deal-beds', (value) => { write((file) => { file.portfolio.defaultBeds = value; }); });
     [['deal-dl-mgmt', 'mgmtPct'], ['deal-dl-maint', 'maintPct'], ['deal-dl-voids', 'voidsPct'], ['deal-dl-bad', 'badDebtPct'], ['deal-dl-repairs', 'perHomeGbp']].forEach(([id, key]) => {
       setDeal(id, (value) => { write((file) => { file.directLet = Object.assign(directOf(file), {[key]: String(value).replace(/[£,%\s]/g, '')}); }); });
     });
-    bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry yield' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
-    bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'Same as the entry yield' ? 'entry' : 'typed'; if (file.assumptions.exitYieldBasis === 'typed' && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = 6; });
+    bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry NIY' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
+    bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'Same as the entry NIY' ? 'entry' : 'typed'; if (file.assumptions.exitYieldBasis === 'typed' && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = 6; });
     bindSelect('deal-route', (file) => { file.portfolio.route = node.querySelector('#deal-route').value === 'Sell vacant' ? 'vacant' : 'income'; });
     const example = node.querySelector('#deal-example');
     if (example) example.onchange = () => {
