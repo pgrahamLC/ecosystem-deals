@@ -1,0 +1,94 @@
+/* One look for the whole site. Loaded last by both apps (index.html and engine/index.html) so every page shares
+   the same header, menu, page width, cards, tiles, buttons, chips and tables. Rules are prefixed with "html body"
+   so they win over the older per-app styles without rewriting them. */
+:root{
+  --site-bg:#f4f6f8;--site-card:#fff;--site-ink:#021726;--site-mut:#52606d;--site-faint:#8a97a3;--site-line:#e1e7ed;
+  --site-brand:#021726;--site-accent:#9DC8ED;--site-soft:#eef3f9;
+  --site-good:#1f6b4f;--site-goodbg:#e3f1ea;--site-bad:#a33b3b;--site-badbg:#f7e3e3;--site-warn:#8a5600;--site-warnbg:#fbefd6;
+  --site-radius:12px;--site-width:1280px;--site-gutter:24px;
+  --site-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+
+/* ---------- page ---------- */
+html body{background:var(--site-bg);color:var(--site-ink);font:14px/1.45 var(--site-font);font-variant-numeric:tabular-nums}
+
+/* ---------- header: same height, logo, name and status line on every page ---------- */
+html body > header,html body > header.top{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 var(--site-gutter);background:var(--site-brand);color:#fff;border-bottom:2px solid var(--site-accent);box-sizing:border-box}
+html body .lc-brand img,html body .top .brand img{height:30px;width:auto;display:block}
+html body .lc-product,html body .top .product{font:600 15px/1.2 var(--site-font);letter-spacing:0;text-transform:none;color:#fff}
+html body .lc-product span,html body .top .product span{display:none}
+html body .top .status,html body header #status,html body header .lc-status{margin-left:auto;color:#c5d5e2;font-size:12px}
+
+/* ---------- menu: one bar, one tab style ---------- */
+html body #nav2,html body nav.tabs{background:#fff;border-bottom:1px solid var(--site-line);margin:0}
+html body .mainnav,html body nav.tabs{display:flex;align-items:stretch;gap:2px;padding:0 calc(var(--site-gutter) - 12px);min-height:48px;border-bottom:0;position:static}
+html body .mainnav .mainb,html body nav.tabs > button,html body nav.tabs > .tab-link{display:inline-flex;align-items:center;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--site-mut);font:600 14px var(--site-font)!important;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;border-radius:0}
+html body .mainnav .mainb:hover,html body nav.tabs > button:hover,html body nav.tabs > .tab-link:hover{color:var(--site-ink)}
+html body .mainnav .mainb.on,html body nav.tabs > button.on{color:var(--site-ink)!important;border-bottom-color:var(--site-brand)!important}
+html body .mainnav .lc-guide{margin-left:auto}
+/* Market's own small bar and Buy's switch: the same pill style. */
+html body #lc_sub{padding:8px var(--site-gutter);background:#fff;border-bottom:1px solid var(--site-line);gap:4px}
+html body #lc_sub > button,html body #lc_sub .lc-more > button,html body .subbar button{height:30px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--site-mut);font:600 13px var(--site-font);cursor:pointer}
+html body #lc_sub > button.on,html body #lc_sub .lc-more > button.on,html body .subbar button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
+html body .subbar{display:inline-flex;gap:4px;margin:0 0 14px;padding:3px;border:1px solid var(--site-line);border-radius:999px;background:#fff}
+
+/* ---------- page width: content centred at one width on every page ---------- */
+html body main,html body #lc_screen,html body #distress_view,html body #deal_mode,html body #dev_body,html body .sheet-head{max-width:var(--site-width);margin-left:auto;margin-right:auto;box-sizing:border-box}
+html body main,html body #lc_screen,html body #distress_view{padding-left:var(--site-gutter);padding-right:var(--site-gutter)}
+html body main main,html body #lc_screen main{padding-left:0;padding-right:0}
+html body main#app{padding-top:20px}
+
+/* ---------- headings ---------- */
+html body h1,html body h1.page{font:700 26px/1.2 var(--site-font);color:var(--site-ink);letter-spacing:0;margin:0 0 6px}
+html body h2{font:700 17px/1.3 var(--site-font);color:var(--site-ink);letter-spacing:0}
+html body h3{font:700 15px/1.3 var(--site-font);color:var(--site-ink)}
+html body .bd-kicker,html body .kicker,html body .lc-kicker{font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-mut);margin:0 0 4px}
+
+/* ---------- cards and figure tiles ---------- */
+html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:none}
+html body .tile,html body .bd-tile,html body .kpi{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:none;padding:14px 16px;text-align:left}
+html body .tile b,html body .bd-tile > b,html body .kpi b{display:block;font:700 24px/1.15 var(--site-font);color:var(--site-ink)}
+html body .tile span,html body .bd-tile > span,html body .kpi small{font-size:12.5px;color:var(--site-mut)}
+html body .tiles,html body .bd-kpis,html body .kpis{gap:12px}
+
+/* ---------- buttons ---------- */
+html body .btn,html body button.btn,html body a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-height:36px;padding:0 16px;border-radius:8px;border:1px solid var(--site-brand);background:var(--site-brand);color:#fff;font:600 13.5px var(--site-font);text-decoration:none;cursor:pointer;box-shadow:none}
+html body .btn.sec,html body .btn.alt{background:#fff;color:var(--site-ink);border-color:var(--site-line)}
+html body .btn.sec:hover,html body .btn.alt:hover{border-color:var(--site-mut)}
+html body .btn.sm,html body .btn.dv-mini{height:28px;min-height:28px;padding:0 10px;font-size:12.5px}
+
+/* ---------- filter chips ---------- */
+html body .chip,html body .src-chips button,html body .bd-row.chip{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--site-line);background:#fff;color:var(--site-ink);font:500 13px var(--site-font);cursor:pointer}
+html body .chip.on,html body .src-chips button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
+html body .chip b,html body .src-chips button b{font-weight:700;margin-left:4px}
+
+/* ---------- form fields outside the models' own grids ---------- */
+html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:36px;min-height:36px!important;padding:0 10px!important;border:1px solid var(--site-line);border-radius:8px;background:#fff;font:14px var(--site-font);color:var(--site-ink)}
+
+/* ---------- tables ---------- */
+html body table{font-size:13.5px}
+html body th{font:600 11.5px var(--site-font);letter-spacing:.04em;text-transform:uppercase;color:var(--site-mut);background:transparent}
+html body td,html body th{border-bottom:1px solid var(--site-line)}
+
+/* ---------- folds ---------- */
+html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid var(--site-line);border-radius:var(--site-radius);background:var(--site-card)}
+html body details.fold > summary,html body details.how > summary,html body details.bd-fold > summary,html body details.tidy-fold > summary{padding:12px 16px;font:600 14px var(--site-font);color:var(--site-ink);cursor:pointer}
+
+/* ---------- status colours, the same words and tints everywhere ---------- */
+html body .good{color:var(--site-good)}html body .bad{color:var(--site-bad)}
+html body .warn{background:var(--site-warnbg);color:var(--site-warn);border-radius:8px}
+
+/* ---------- footer strip ---------- */
+html body footer.lc-note{font-size:12px}
+
+/* ---------- page head: label, title, one line ---------- */
+html body p.lede,html body .lede{font-size:14px;color:var(--site-mut);margin:0 0 16px;max-width:760px}
+html body nav.tabs > .tab-guide{margin-left:auto}
+
+/* ---------- one content column on the main site too (its pages all live in div#app) ----------
+   Each page is centred at the site width with the standard side gutter, exactly like the Acquisitions screens;
+   the wrappers inside a page add no side padding of their own, so every page's left edge lines up. */
+html body div#app > *:not(footer):not(script):not(style):not(nav):not(#nav2):not(#lc_sub):not(header):not(.lc-note){max-width:var(--site-width)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--site-gutter)!important;padding-right:var(--site-gutter)!important;box-sizing:border-box}
+html body div#app > [id$="_view"] > main,html body div#app > [id$="_view"] > .bd,html body div#app > [id$="_view"] > div > .bd,html body div#app > #lc_screen > .bd,html body div#app > [id$="_view"] > .sheet-keep{padding-left:0!important;padding-right:0!important;margin-left:0;margin-right:0;max-width:none}
+html body div#app > #deal_view > #deal_mode,html body div#app > #deal_view > #dev_body{padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+html body div#app > [id$="_view"] > .sheet-keep,html body #gates_root > .bd,html body #cx_root > .cx,html body div#app > [id$="_view"] > main > .bd{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:none!important}

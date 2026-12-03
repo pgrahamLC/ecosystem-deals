@@ -106,8 +106,9 @@
     timer = setTimeout(step, 0);
   }
   function setStatus() {
-    const busy = S.ceil.done < S.ceil.total ? ' · working out max bids ' + Math.round(S.ceil.done / S.ceil.total * 100) + '%' : '';
-    statusEl.textContent = 'Lots ' + (S.data.lots.updated_at || '').slice(0, 10) + ' · contracts ' + S.sources.frameworks + busy + (S.simBusy ? ' · simulating ' + S.simBusy : '');
+    // One plain line: when the data was last updated, and whether figures are still being worked out.
+    const busy = S.ceil.done < S.ceil.total || S.simBusy ? ' · updating figures…' : '';
+    statusEl.textContent = 'Updated ' + day(String(S.data.lots.updated_at || '').slice(0, 10)) + busy;
   }
 
   // ---------- navigation ----------
@@ -122,12 +123,16 @@
     render();
     window.scrollTo(0, 0);
   }
+  // Every page opens the same way: a small section label, the title, one line on what it is for.
+  function pageHead(kicker, title, line) {
+    return '<p class="bd-kicker">' + esc(kicker) + '</p><h1 class="page">' + esc(title) + '</h1>' + (line ? '<p class="sub lede">' + esc(line) + '</p>' : '');
+  }
   // Under Buy, one small switch between the buy list and the contracts.
   function buyBar() {
     const b = (v, label) => '<button type="button" data-goview="' + v + '" class="' + (S.view === v ? 'on' : '') + '">' + label + '</button>';
     return '<div class="subbar">' + b('buy', 'Properties') + b('contracts', 'Contracts') + '</div>';
   }
-  function render() { if (S.R) app.innerHTML = (S.view === 'buy' || S.view === 'contracts' ? buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  function render() { if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.') + buyBar() : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.') + buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
   app.addEventListener('click', function (e) { const b = e.target.closest('[data-goview]'); if (b) show(b.dataset.goview); });
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
@@ -216,14 +221,7 @@
     });
     if (!rows.length) h += '<tr><td colspan="9" class="faint">Nothing here.</td></tr>';
     h += '</tbody></table></div>';
-    h += '<details class="how"><summary>How it works</summary><ul>'
-      + '<li><b>The route:</b> pick a property, open it for the max bid, income to cash, the 14 hurdles and the contracts it fits, then add it to the note and export the note for IC.</li>'
-      + '<li>Contracts come from the Partners site. Properties are live auction lots and agent listings. A property is matched to the contracts that cover its town.</li>'
-      + '<li><b>No contract yet</b>: properties in a town with no contract on file. They are underwritten the same way, and cannot be a Pass until a contract is added for that town.</li>'
-      + '<li>Rent to us is ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance for the bed count. Contracts do not publish the rent paid to owners.</li>'
-      + '<li>Every property runs through the Deals model and the 14 hurdles. Max bid is the highest price at which no hurdle fails.</li>'
-      + '<li><b>Passes in</b>: the share of 300 simulations in which no hurdle fails at the guide, with rent, voids, works, upkeep, exit yield, interest rate and an assumed bed count each varied. Run for properties that pass or nearly pass. Open the property for the bid that passes 8 runs in 10.</li>'
-      + '<li>✓ after a partner: they already have homes placed on that contract. * after homes: bed count assumed.</li></ul></details>';
+    // No method notes on the page: how the list works is in the Guide.
     return h;
   }
   function csv() {
@@ -321,7 +319,7 @@
       + '<h2>' + esc(b.headline) + '</h2>'
       + (b.points && b.points.length ? '<ul>' + b.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '')
       + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(b.action) + '</p>' : '')
-      + '<p class="sub">' + esc(b.note || '') + ' Ask Deals → Weekly brief gives a live version.</p></div>';
+      + '</div>';
   }
 
   // ---------- Start: who uses this, for what ----------
@@ -335,7 +333,7 @@
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
     const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = '<h1 class="page">Acquisitions</h1>';
+    let h = pageHead('Home', 'This week', 'What is ready to buy, what needs checking, and which contracts open or close soon.');
     h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(all.filter(LISTS.check[1]).length, 'pass, but check first') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
     h += briefCard();
     const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
@@ -351,7 +349,7 @@
       + '<button type="button" class="chip" data-go="property">A property and its IC note</button>'
       + '<a class="chip" href="../index.html#leads">Who has to sell</a>'
       + '<a class="chip" href="../index.html#board">Market by area</a></div>';
-    h += '<p class="sub">Rent to us is assumed at ' + S.R.assumptions.ownerSharePct + '% of the Local Housing Allowance, because contracts do not publish the rent paid to owners. S106 stock is excluded' + (S.R.s106Excluded ? ' (' + S.R.s106Excluded + ' S106 lots on file are labelled on the main site and never underwritten)' : '') + '. Not a valuation.</p>';
+    // Assumptions and exclusions are explained in the Guide, not under every page.
     return h;
   }
 
@@ -478,7 +476,7 @@
     const v = b.valuation, m = v.overall.model, o = v.overall.old_method, a = b.auctions;
     const pc = function (x) { return x == null ? '—' : x + '%'; };
     const tile = function (val, lab) { return '<div class="tile"><b>' + val + '</b><span>' + lab + '</span></div>'; };
-    let h = '<h1 class="page">Model checks</h1><p class="sub">How accurate the figures are, tested against what actually happened. Rebuilt monthly from Land Registry sales; last run ' + esc(b.built) + ', ' + Number(b.sales_used).toLocaleString('en-GB') + ' sales.</p>';
+    let h = pageHead('Market', 'Model checks', '') + '<p class="sub">How accurate the figures are, tested against what actually happened. Rebuilt monthly from Land Registry sales; last run ' + esc(b.built) + ', ' + Number(b.sales_used).toLocaleString('en-GB') + ' sales.</p>';
     h += '<div class="card"><h2>1. Valuation accuracy</h2><p class="sub">Every sampled sale from ' + esc(v.test_period) + ' was valued using only sales before it, then compared with the price actually paid.</p>'
       + '<div class="tiles">' + tile(pc(m.median_abs_error_pct), 'typical error (median)') + tile(pc(m.within_10_pct), 'within 10% of the price paid') + tile(pc(m.within_20_pct), 'within 20%') + tile(pc(v.with_own_last_sale && v.with_own_last_sale.median_abs_error_pct), 'typical error where the home sold before') + '</div>'
       + '<div class="scroll"><table><thead><tr><th>Method</th><th class="n">Typical error</th><th class="n">Within 10%</th><th class="n">Within 20%</th><th class="n">Sales tested</th></tr></thead><tbody>'
@@ -512,7 +510,7 @@
       + inp('rentPa', 'Rent to us £ a year', Math.round(u.rent), 100)
       + inp('works', 'Works cost £, total', Math.round(u.costs.works.total), 500)
       + '</div><div class="ctl" style="margin-top:8px"><button type="button" class="btn" data-ownapply="1">Apply to this property</button>' + (s.site.edited ? '<button type="button" class="btn sec" data-ownclear="1">Clear my figures</button>' : '') + '</div>'
-      + '<p class="sub" style="margin-top:6px">Saved in this browser. A typed rent is used as it stands; a typed works cost replaces the refurbishment, EPC allowance and contingency.</p>';
+      + '<p class="sub" style="margin-top:6px" hidden>Saved in this browser. A typed rent is used as it stands; a typed works cost replaces the refurbishment, EPC allowance and contingency.</p>';
     return fold('own', 'This property: your figures', s.site.edited ? 'Typed in: <b>' + esc(s.site.edited.join(', ')) + '</b>' : 'Using the listing and the house assumptions', body);
   }
   // Monte Carlo on one property: chance of passing at the guide, the bid that passes 8 runs in 10, and what drives it.

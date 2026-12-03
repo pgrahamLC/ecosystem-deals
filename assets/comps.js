@@ -193,7 +193,7 @@
         const e = excluded[y] || {};
         return y + ': ' + (e.category_b || 0) + ' category B, ' + (e.new_build || 0) + ' new-build (not in the median)';
       });
-      host.insertAdjacentHTML('beforeend', '<p class="foot">Kept out of the median. ' + esc(bits.join('. ')) + '.</p>');
+      // Which sales are left out of the median is explained in the Guide.
     }
   }
 

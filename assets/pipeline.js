@@ -74,7 +74,7 @@
     const list = rows(area, lens === 'granted' || lens === 'building' || lens === 'reserved' ? '' : lens);
     const narrowed = lens === 'granted' ? list.filter((item) => item.newSupply && item.approvalDate) : lens === 'building' ? list.filter((item) => item.status === 'under construction') : lens === 'reserved' ? list.filter((item) => item.status === 'reserved matters discharged') : list;
     const top = narrowed.slice().sort((a, b) => ((b.score && b.score.total) || 0) - ((a.score && a.score.total) || 0)).slice(0, 10);
-    return '<article class="bd-chart" id="dev-pipeline"><h2>Development pipeline</h2><p class="deal-help">Public PlanIt decisions and the current auction file. A blank is not yet recorded. Reserved matters discharged is the base buy box test for a consented site.</p>'
+    return '<article class="bd-chart" id="dev-pipeline"><h2>Development pipeline</h2>'
       + (book.limits ? '<p class="bd-src">' + esc(book.limits) + '</p>' : '')
       + tiles(area)
       + filters(lens)

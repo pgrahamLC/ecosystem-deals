@@ -97,7 +97,7 @@
     return '<div class="bd"><div class="bd-top"><div><p class="bd-kicker">Market</p><h1>' + esc(screen.area) + '</h1></div><label>Area <select id="bd-area">' + M.AREAS.map((area) => '<option' + (area === screen.area ? ' selected' : '') + '>' + esc(area) + '</option>').join('') + '</select></label></div>'
       + '<div class="bd-kpis">'
       + '<button type="button" class="bd-tile" data-kind="all" data-id="all"><span>Current lots</span><b>' + screen.lots.length + '</b></button>'
-      + '<button type="button" class="bd-tile" data-kind="price" data-id=""><span>Median auction guide price</span><b>' + esc(M.money(screen.medianGuide)) + '</b><span>middle of ' + screen.guideCount + ' current lots with a guide; not a sale price</span></button>'
+      + '<button type="button" class="bd-tile" data-kind="price" data-id=""><span>Median auction guide price</span><b>' + esc(M.money(screen.medianGuide)) + '</b><span>middle of ' + screen.guideCount + ' current lots with a guide</span></button>'
       + '<button type="button" class="bd-tile" data-kind="rent" data-id="3"><span>3 bed rent gap</span><b>' + esc(gapText) + '</b><span>' + (screen.onsMonth ? esc(screen.onsMonth) + ' open market minus the allowance' : 'Open market minus the allowance') + '</span></button>'
       + '<button type="button" class="bd-tile" data-kind="comps" data-id=""><span>District medians</span><b>' + esc(compsText) + '</b><span>' + (screen.comps.rows.length ? 'Middle of ' + screen.comps.rows.length + ' districts, ' + esc(screen.comps.year) : 'Land Registry') + '</span></button>'
       + '</div>'
@@ -122,7 +122,7 @@
   function paint(host) {
     if (!host) return;
     if (!cache) {
-      host.innerHTML = '<div class="bd"><p class="bd-kicker">Market</p><h1>Reading the current lots</h1></div>';
+      host.innerHTML = '<div class="bd"><p class="bd-kicker">Market</p><h1>Market</h1><p class="bd-src">Loading the current lots, sold prices and contracts for this area…</p></div>';
       load().then((data) => { if (!data) return; if (location.hash && location.hash !== '#board') return; paint(host); });
       return;
     }
