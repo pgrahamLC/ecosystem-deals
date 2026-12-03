@@ -464,6 +464,58 @@
       ltv: metrics.ltv
     };
   }
+  // The monthly cash flow added up by year, laid out as a profit statement: rent, costs, EBIT, interest, EBT,
+  // tax on income and profit after tax, then the cash in and out. Column 0 is the purchase month.
+  function annualIrr(flows) {
+    if (!flows.some((v) => v < 0) || !flows.some((v) => v > 0)) return null;
+    let lo = -0.99, hi = 10;
+    const npv = (r) => flows.reduce((sum, v, i) => sum + v / Math.pow(1 + r, i), 0);
+    if (npv(lo) < 0 || npv(hi) > 0) return null;
+    for (let i = 0; i < 200; i += 1) { const mid = (lo + hi) / 2; if (npv(mid) > 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  function yearly(result) {
+    if (!result || !Array.isArray(result.schedule) || !result.schedule.length) return null;
+    const rate = config && config.taxRate != null ? Number(config.taxRate) : 0.25;
+    const last = result.schedule[result.schedule.length - 1].m;
+    const count = Math.max(1, Math.ceil(last / 12));
+    const blank = () => ({rent: 0, costs: 0, ebit: 0, interest: 0, purchase: 0, loan: 0, sale: 0, repay: 0, cash: 0});
+    const cols = [];
+    for (let i = 0; i <= count; i += 1) cols.push(blank());
+    result.schedule.forEach((x) => {
+      const c = cols[x.m === 0 ? 0 : Math.min(count, Math.ceil(x.m / 12))];
+      c.rent += x.rent; c.costs += x.opex; c.ebit += x.noi; c.interest += x.interest;
+      c.purchase += x.deposit + x.balance + x.tax + x.fees + x.capex;
+      c.loan += x.draw + x.debtFee;
+      c.sale += x.exitSale + x.saleCosts + x.exitCosts + x.soSale;
+      c.repay += x.repay;
+      c.cash += x.lev;
+    });
+    cols.forEach((c) => {
+      c.ebt = c.ebit + c.interest;
+      c.tax = -rate * Math.max(0, c.ebt);
+      c.profit = c.ebt + c.tax;
+      c.cashAfterTax = c.cash + c.tax;
+    });
+    return {taxRate: rate, cols: cols, irr: annualIrr(cols.map((c) => c.cash)), irrAfterTax: annualIrr(cols.map((c) => c.cashAfterTax))};
+  }
+  function yearsHtml(years) {
+    if (!years || !years.cols || years.cols.length < 2) return '';
+    const cols = years.cols;
+    const sum = (key) => cols.reduce((total, c) => total + c[key], 0);
+    const cell = (v) => '<td>' + (Math.abs(v) < 0.5 ? '–' : (v < 0 ? '−' : '') + '£' + Math.round(Math.abs(v)).toLocaleString('en-GB')) + '</td>';
+    const row = (label, key, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(label) + '</th>' + cols.map((c) => cell(c[key])).join('') + cell(sum(key)) + '</tr>';
+    const taxPct = Math.round(years.taxRate * 100);
+    const pct1 = (v) => v == null ? '—' : (v * 100).toFixed(1) + '%';
+    return '<article class="bd-chart deal-years"><h2>Year by year</h2><div class="deal-years-wrap"><table class="year-table"><thead><tr><th></th>'
+      + cols.map((c, i) => '<th>' + (i === 0 ? 'At purchase' : 'Year ' + i) + '</th>').join('') + '<th>Total</th></tr></thead><tbody>'
+      + row('Rent', 'rent') + row('Running costs', 'costs') + row('EBIT (NOI)', 'ebit', 'yt-key') + row('Interest', 'interest') + row('EBT (profit before tax)', 'ebt', 'yt-key')
+      + row('Tax on income at ' + taxPct + '%', 'tax') + row('Profit after tax', 'profit', 'yt-key')
+      + row('Price, stamp duty, fees and works', 'purchase', 'yt-gap') + row('Loan drawn, less the loan fee', 'loan') + row('Sale, after sale costs', 'sale') + row('Loan repaid', 'repay')
+      + row('Cash flow after the loan, before tax', 'cash', 'yt-key') + row('Cash flow after the loan, after tax on income', 'cashAfterTax', 'yt-key')
+      + '</tbody></table></div><p class="foot">On these yearly totals the return after the loan is ' + pct1(years.irr) + ' before tax and ' + pct1(years.irrAfterTax) + ' after ' + taxPct + '% tax on income. '
+      + 'The figures at the top and the hurdles use the monthly cash flow, which earns the rent sooner, and hurdle 4 also taxes the gain on sale.</p></article>';
+  }
   function current() {
     if (typeof UW === 'undefined' || !UW.compute || !UW.state || !config) return null;
     if (engaged) applyDeal(deal);
@@ -485,6 +537,7 @@
     }
     metrics.downside = downsideMetrics();
     lastFigures = {
+      years: yearly(base),
       unlevered: base.unlevered && base.unlevered.irr,
       levered: base.levered && base.levered.irr,
       multiple: base.levered && base.levered.multiple,
@@ -964,7 +1017,7 @@
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
       pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + niyWork + strip + needs + rentsHtml()
+        + figs + niyWork + strip + needs + yearsHtml(lf.years) + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';

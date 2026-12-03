@@ -156,3 +156,12 @@ html body .deal-schedule .sch-del { border: 0; background: none; color: #9ca3af;
 html body .deal-schedule .sch-del:hover { color: #b91c1c; }
 html body .deal-v2 .deal-field.deal-locked input { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
 html body .deal-v2 .deal-schedule input.sch-in.sch-small { width: 54px; }
+
+/* Model summary: the year by year statement. */
+html body .deal-v2 .deal-years-wrap { overflow-x: auto; }
+html body .deal-v2 .year-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+html body .deal-v2 .year-table th, html body .deal-v2 .year-table td { padding: 6px 10px; border-bottom: 1px solid var(--site-line, #e5e7eb); text-align: right; white-space: nowrap; }
+html body .deal-v2 .year-table thead th { color: var(--site-mut, #52606d); font-weight: 600; }
+html body .deal-v2 .year-table th[scope="row"] { text-align: left; font-weight: 400; white-space: normal; }
+html body .deal-v2 .year-table tr.yt-key th, html body .deal-v2 .year-table tr.yt-key td { font-weight: 700; }
+html body .deal-v2 .year-table tr.yt-gap th, html body .deal-v2 .year-table tr.yt-gap td { border-top: 2px solid var(--site-line, #e5e7eb); }
