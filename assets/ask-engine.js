@@ -101,7 +101,9 @@
         return '• ' + s.site.address.split(',').slice(0, 2).join(',') + ' (guide ' + money(s.uw.price) + '): ' + notReady(s).join('; ') + '.';
       }).join('\n') + '\nOpen the listing and check these before relying on any figure.';
     }
-    text += '\n\nHow this works: the rent is assumed to be 80% of the government housing allowance for the area and the number of bedrooms. These are not valuations. Always check the auctioneer\'s page and the legal pack before bidding.';
+    const shareRow = pass.concat(check).find(function (s) { return s.uw && s.uw.assumptions; });
+    const share = shareRow ? shareRow.uw.assumptions.ownerSharePct : 66.6;
+    text += '\n\nHow this works: the rent is assumed to be ' + share + '% of the government housing allowance for the area and the number of bedrooms. That is the most that still leaves the operator the cover hurdle (hurdle 13). These are not valuations. Always check the auctioneer\'s page and the legal pack before bidding.';
     return pack(text, pass.concat(check).slice(0, 6).map(function (s) { return {label: String(s.site.address).slice(0, 40), href: s.site.url || ''}; }).filter(function (c) { return c.href; }), [ACQ], trace);
   }
 

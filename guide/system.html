@@ -147,7 +147,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 <ol class="steps">
   <li><b>Match.</b> For each live contract, work out the towns, home types and term it asks for, and which properties fit (<code>plan2/match-model.js</code>).</li>
   <li><b>Price and homes.</b> Use the guide price, or for an owner-held lead the Land Registry median for the postcode district. Bedrooms come from the listing; if missing they are assumed and marked.</li>
-  <li><b>Rent.</b> Contract rent if published, otherwise 80% of the Local Housing Allowance for the area and size.</li>
+  <li><b>Rent.</b> Contract rent if published, otherwise 66.6% of the Local Housing Allowance for the area and size: 1 ÷ the operator cover hurdle (1.5×), rounded down.</li>
   <li><b>Costs.</b> Country purchase tax, acquisition fees, works and every operating cost line (<code>costModel</code> in the engine).</li>
   <li><b>Cash flow and hurdles.</b> Monthly cash flow over the hold, then the 14 hurdles, including a downside with rent cut and fixed costs held.</li>
   <li><b>Max bid.</b> Search the price at which no hurdle fails.</li>
@@ -213,7 +213,7 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 
 <h2 id="limits">Known limits</h2>
 <ul>
-  <li><b>Rent is an assumption.</b> Contracts rarely publish what owners are paid, so 80% of the allowance stands in. A signed lease or heads of terms replaces it (hurdle 14 stays open until then).</li>
+  <li><b>Rent is an assumption.</b> Contracts rarely publish what owners are paid, so 66.6% of the allowance stands in. A signed lease or heads of terms replaces it (hurdle 14 stays open until then).</li>
   <li><b>Costs are a house view.</b> Refurbishment, repairs, insurance and the rest are defaults, not quotes. Calibrate them against real IC models.</li>
   <li><b>One house yield: 6%.</b> The Buy list and the Deal model both sell occupied at a 6% net initial yield. The Deal model can also price the entry at 6%. Area-specific yields would sharpen both.</li>
   <li><b>Owner-held leads have no price.</b> Their value is a district median, so treat the max offer as a ceiling for an approach, not a valuation.</li>

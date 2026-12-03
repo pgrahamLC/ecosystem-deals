@@ -721,7 +721,7 @@
   const SIM = Object.freeze({
     runs: 300,
     confidence: 0.8,            // "a bid that passes 8 runs in 10"
-    rentPct: [-15, 0, 10],      // rent to us, % around the modelled rent. Skewed down: the 80% share is a ceiling more often than a floor.
+    rentPct: [-15, 0, 10],      // rent to us, % around the modelled rent. Skewed down: the share set from the cover hurdle is a ceiling more often than a floor.
     voidPct: [1, null, 10],     // voids and bad debt, % of rent. Most likely = the house assumption.
     worksPct: [-30, 0, 100],    // refurbishment and EPC allowance, % around the allowance. Overruns are larger than savings.
     upkeepPct: [-20, 0, 50],    // repairs and lifecycle reserve, % around the allowance.
