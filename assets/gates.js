@@ -140,6 +140,8 @@
         lauritoDisposalPct: '',
         saleCostsPct: s.saleCostsPct == null ? '' : s.saleCostsPct,
         runningCostsPct: s.opexMargin == null ? '' : s.opexMargin,
+        runningCostsBasis: 'pct',
+        runningCostsGbp: '',
         handbackCapex: s.capex == null ? '' : s.capex,
         holdingVoidMonths: ''
       },
@@ -207,7 +209,9 @@
     s.exitYield = numOr(file.assumptions.exitYieldPct, s.exitYield);
     s.voidPct = voidMonths;
     s.leaseBreakMonths = numOr(file.incomeHold.leaseBreakMonths, 0);
-    const running = file.costs.runningCostsPct;
+    // Running costs can be typed as £ a year; the model works in % of the rent, so a £ figure becomes that share.
+    const byGbp = file.costs.runningCostsBasis === 'gbp' && file.costs.runningCostsGbp !== '' && file.costs.runningCostsGbp != null;
+    const running = byGbp ? (modelledRent > 0 ? Number(file.costs.runningCostsGbp) / modelledRent * 100 : null) : file.costs.runningCostsPct;
     s.opexMargin = running === '' || running == null ? null : Number(running);
     const annualPct = numOr(file.costs.lauritoAnnualPct, 0);
     if (annualPct > 0 && modelledRent > 0 && typeof UW.tax === 'function') {
@@ -504,7 +508,10 @@
       + field('deal-sale-costs', 'Sale costs, %', engaged ? file.costs.saleCostsPct : state.saleCostsPct, 'Other costs of selling, as a share of the sale price.', true)
       + field('deal-capex', 'Handback or works, £', engaged ? file.costs.handbackCapex : state.capex, 'Money for handback or works. 0 means none.')
       + '</div><div><h3>The rent and the loan</h3>'
-      + field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.')
+      + choice('deal-opex-basis', 'Running costs as', engaged && file.costs.runningCostsBasis === 'gbp' ? '£ a year' : '% of rent', ['% of rent', '£ a year'], 'Type running costs as a share of rent, or as pounds a year for the whole portfolio.')
+      + (engaged && file.costs.runningCostsBasis === 'gbp'
+        ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes, per year.' + (Number(rent) > 0 && file.costs.runningCostsGbp !== '' ? ' That is ' + (Number(file.costs.runningCostsGbp) / Number(rent) * 100).toFixed(1) + '% of the rent.' : ''))
+        : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.'))
       + field('deal-void-months', 'Holding void, months', file.costs.holdingVoidMonths, 'Months with no rent while you hold. Used on the income route.')
       + field('deal-ltv', 'Loan, % of price', engaged ? file.debt.ltvPct : state.ltv, 'How much of the price is borrowed. This is sometimes called LTV.', true)
       + field('deal-interest', 'Interest rate, %', engaged ? file.debt.debtRatePct : state.interest, 'The yearly interest you expect to pay on this loan.', true)
@@ -600,7 +607,9 @@
       pane = '<section class="bd-chart deal-start"><h2>Start with three figures</h2><p class="foot">Or choose an example or open a deal file from <b>File</b>. Everything else starts from a sensible default you can change in Inputs.</p><div class="deal-groups deal-quick">'
         + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, 'What you pay for all the homes.')
         + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year.')
-        + field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent.')
+        + (engaged && file.costs.runningCostsBasis === 'gbp'
+          ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes.')
+          : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. Prefer pounds? Switch in Inputs.'))
         + '</div></section>';
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the sale yield and the rent cut you typed.' : 'The worse case is a sale yield 0.5 points higher and rent 10% lower.';
@@ -838,6 +847,7 @@
       if (engaged) write((file) => { file.debt.debtRatePct = value; });
       else UW.state.interest = Number(value) || 0;
     });
+    setDeal('deal-opex-gbp', (value) => write((file) => { file.costs.runningCostsGbp = value; }));
     setDeal('deal-laurito-acq', (value) => write((file) => { file.costs.lauritoAcquisitionPct = value; }));
     setDeal('deal-laurito-annual', (value) => write((file) => { file.costs.lauritoAnnualPct = value; }));
     setDeal('deal-laurito-disposal', (value) => write((file) => { file.costs.lauritoDisposalPct = value; }));
@@ -859,6 +869,14 @@
       if (!input) return;
       input.onchange = () => { write(apply); if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint(); };
     };
+    bindSelect('deal-opex-basis', (file) => {
+      const gbp = node.querySelector('#deal-opex-basis').value === '£ a year';
+      file.costs.runningCostsBasis = gbp ? 'gbp' : 'pct';
+      // Carry the figure across so switching does not lose it.
+      const rentNow = Number(file.portfolio.annualRent) || 0;
+      if (gbp && (file.costs.runningCostsGbp === '' || file.costs.runningCostsGbp == null) && rentNow > 0 && file.costs.runningCostsPct !== '') file.costs.runningCostsGbp = Math.round(rentNow * Number(file.costs.runningCostsPct) / 100);
+      if (!gbp && file.costs.runningCostsGbp !== '' && rentNow > 0) file.costs.runningCostsPct = Math.round(Number(file.costs.runningCostsGbp) / rentNow * 1000) / 10;
+    });
     bindSelect('deal-rent-basis', (file) => { file.portfolio.rentBasis = node.querySelector('#deal-rent-basis').value === 'Net of management' ? 'net' : 'gross'; });
     bindSelect('deal-lease', (file) => { file.portfolio.leaseRoute = node.querySelector('#deal-lease').value; });
     bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry yield' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
