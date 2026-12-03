@@ -150,15 +150,24 @@
       dscr: result.dscr,
       breakEvenUnlev: breakEven(result.exitNoi, result.exitNet, result.unlevered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       breakEvenLev: breakEven(result.exitNoi, result.exitNet, result.levered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
-      operatorCover: operatorIncome === '' || !(result.annualRent > 0) ? null : Number(operatorIncome) / result.annualRent,
+      operatorCover: (() => {
+        const income = contractIncome();
+        return income === '' || income == null || !(result.annualRent > 0) ? null : Number(income) / result.annualRent;
+      })(),
+      directLet: engaged && deal ? isDirect(deal) : false,
       exitValue: result.exitValue,
-      vpValue: engaged && deal ? numOr(withSchedule(deal).vacantPossession.value, 0) : 0,
+      vpValue: engaged && deal ? numOr(resolve(deal).vacantPossession.value, 0) : 0,
       incomeReturn: result.schedule ? result.schedule.reduce((sum, row) => sum + (row.noi || 0), 0) : null,
       unleveredProfit: result.unlevered ? result.unlevered.profit : null,
       works: result.schedule ? -result.schedule.reduce((sum, row) => sum + (row.capex || 0), 0) : null,
       leaseRemaining: leaseTerm === '' || !Number.isFinite(Number(leaseTerm)) ? null : Number(leaseTerm) - (Number(s.holdYears) || config.anchors.holdYears),
       annualLevered: annual.length ? annual : null
     };
+  }
+  // Contract income for hurdle 13: the schedule's contract rent column when it has one, otherwise the typed figure.
+  function contractIncome() {
+    const f = engaged && deal ? resolve(deal) : null;
+    return f && f._schedule && f._schedule.contract != null ? f._schedule.contract : operatorIncome;
   }
   function numOr(value, fallback) {
     if (value === '' || value == null) return fallback;
@@ -177,7 +186,8 @@
         price: s.price == null ? '' : s.price,
         annualRent: homes && per ? Math.round(per * homes) : per || '',
         rentBasis: 'gross',
-        leaseRoute: s.income_mode === 'lha' ? 'LHA' : 'Mack Living',
+        leaseRoute: 'Mack Living',
+        rentSource: s.income_mode === 'lha' ? 'lha' : 'typed',
         route: 'income',
         priceBasis: 'price',
         entryYieldPct: Math.round((anchors.exitYield || 0.06) * 1000) / 10
@@ -217,26 +227,72 @@
       evidence: {attribution: !!evidence.attribution, bridge: !!evidence.bridge, fees: !!evidence.fees, term: !!evidence.term, cashOut: !!evidence.cashOut}
     };
   }
-  // A property schedule, when it has ticked homes, sets the portfolio figures the model runs on. The typed totals stay
-  // in the file underneath and come back if the schedule is cleared.
-  function withSchedule(file) {
+  // Who collects the rent, and where the rent comes from.
+  // Lease to Mack Living: Mack pays us a lease rent (typed, or LHA rates) and is paid the contract rent by the council
+  // or provider; hurdle 13 tests that margin. Direct let: we are the landlord and collect the rent ourselves, so the
+  // costs are management, voids, bad debt and repairs, and there is no operator for hurdle 13.
+  const OCCUPIERS = [['Mack Living', 'Lease to Mack Living'], ['Direct let', 'Direct let (we are landlord)']];
+  const RENT_FROM = [['typed', 'The rent typed'], ['lha', 'LHA rates']];
+  const LHA_BASIS = [['auto', 'Bedroom rate; 5 or more rooms let by the room'], ['rooms', 'Every home let by the room'], ['beds', 'Every home at its bedroom rate']];
+  const DIRECT_DEFAULTS = {mgmtPct: 10, maintPct: 0, voidsPct: 4, badDebtPct: 2, perHomeGbp: 600};
+  function isDirect(file) { return !!(file && file.portfolio && file.portfolio.leaseRoute === 'Direct let'); }
+  function rentFromLha(file) { return !!(file && file.portfolio && (file.portfolio.rentSource === 'lha' || file.portfolio.leaseRoute === 'LHA')); }
+  function lhaAreaName(file) { return (file && file.portfolio && file.portfolio.lhaArea) || (typeof UW !== 'undefined' && UW.state && UW.state.brma) || 'Central Greater Manchester'; }
+  function lhaRef(file) {
+    const refs = (typeof UW !== 'undefined' && UW.refs) || [];
+    const name = lhaAreaName(file);
+    return refs.find((r) => r.name === name) || null;
+  }
+  function directOf(file) {
+    const d = (file && file.directLet) || {};
+    return {mgmtPct: numOr(d.mgmtPct, DIRECT_DEFAULTS.mgmtPct), maintPct: numOr(d.maintPct, DIRECT_DEFAULTS.maintPct), voidsPct: numOr(d.voidsPct, DIRECT_DEFAULTS.voidsPct), badDebtPct: numOr(d.badDebtPct, DIRECT_DEFAULTS.badDebtPct), perHomeGbp: numOr(d.perHomeGbp, DIRECT_DEFAULTS.perHomeGbp)};
+  }
+  // The figures the model runs on. A property schedule, when it has ticked homes, sets the portfolio totals; LHA rates
+  // set the rent; a direct let sets the running costs from its cost lines. What was typed stays in the file
+  // underneath and comes back when the schedule is cleared or the choices are changed back.
+  function resolve(file) {
     const S = window.DealSchedule;
-    if (!file || !S || !Array.isArray(file.schedule) || !file.schedule.length) return file;
+    if (!file || !file.portfolio) return file;
+    const direct = isDirect(file);
+    const lha = rentFromLha(file);
+    const hasSchedule = !!(S && Array.isArray(file.schedule) && file.schedule.length);
+    if (file.portfolio.fixed || (!direct && !lha && !hasSchedule)) return file;
+    const ref = lha ? lhaRef(file) : null;
+    const basis = file.portfolio.lhaBasis || 'auto';
+    const defaultBeds = numOr(file.portfolio.defaultBeds, 3);
+    const lhaRate = (beds) => (S ? S.lhaMonthly(ref, beds, basis) : null);
+    const d = direct ? directOf(file) : null;
     const fallback = numOr(file.costs.runningCostsPct, null);
-    const t = S.totals(file.schedule, fallback);
-    if (!t) return file;
+    const t = hasSchedule ? S.totals(file.schedule, fallback, {rentFrom: lha ? 'lha' : 'typed', lhaRate: lhaRate, defaultBeds: defaultBeds, direct: d}) : null;
     const c = JSON.parse(JSON.stringify(file));
-    c.portfolio.homes = Math.max(1, t.units);
-    c.portfolio.price = t.price;
-    c.portfolio.annualRent = Math.round(t.rent * 100) / 100;
-    c.portfolio.priceBasis = 'price';
-    const needsFallback = file.schedule.some((row) => row && row.on !== false && String(row.label || '').trim() && S.number(row.costsPct) === '');
-    if (fallback == null && needsFallback) { c.costs.runningCostsBasis = 'pct'; c.costs.runningCostsPct = ''; }
-    else { c.costs.runningCostsBasis = 'gbp'; c.costs.runningCostsGbp = t.costsGbp; }
-    c.costs.handbackCapex = t.works;
-    if (t.firstRentMonths != null) c.costs.holdingVoidMonths = t.firstRentMonths;
-    if (t.vp != null) c.vacantPossession.value = t.vp;
-    c._schedule = t;
+    c._area = ref ? ref.name : (lha ? lhaAreaName(file) : null);
+    if (t) {
+      c.portfolio.homes = Math.max(1, t.units);
+      // The price is the sum of the homes' prices, unless one price is set for the whole portfolio.
+      if (file.portfolio.schedulePrice !== 'whole') { c.portfolio.price = t.price; c.portfolio.priceBasis = 'price'; }
+      c.portfolio.annualRent = Math.round(t.rent * 100) / 100;
+      const needsFallback = !direct && file.schedule.some((row) => row && row.on !== false && String(row.label || '').trim() && S.number(row.costsPct) === '');
+      if (fallback == null && needsFallback) { c.costs.runningCostsBasis = 'pct'; c.costs.runningCostsPct = ''; }
+      else { c.costs.runningCostsBasis = 'gbp'; c.costs.runningCostsGbp = t.costsGbp; }
+      c.costs.handbackCapex = t.works;
+      if (t.firstRentMonths != null) c.costs.holdingVoidMonths = t.firstRentMonths;
+      if (t.vp != null) c.vacantPossession.value = t.vp;
+      c._schedule = t;
+      if (lha) c._lhaRent = t.lhaRent;
+    } else {
+      const homes = Math.max(1, Math.round(numOr(file.portfolio.homes, 1)));
+      if (lha) {
+        const monthly = lhaRate(defaultBeds);
+        c.portfolio.annualRent = monthly > 0 ? Math.round(homes * monthly * 12 * 100) / 100 : '';
+        c._lhaRent = monthly > 0 ? homes * monthly * 12 : null;
+      }
+      if (direct) {
+        const rent = numOr(c.portfolio.annualRent, 0);
+        c.costs.runningCostsBasis = 'gbp';
+        c.costs.runningCostsGbp = Math.round((rent * (d.mgmtPct + d.maintPct + d.voidsPct + d.badDebtPct) / 100 + d.perHomeGbp * homes) * 100) / 100;
+      }
+    }
+    if (direct) c._directCosts = Number(c.costs.runningCostsGbp) || 0;
     return c;
   }
   function normaliseDeal(raw) {
@@ -246,6 +302,9 @@
       if (raw[group] && typeof raw[group] === 'object') base[group] = Object.assign(base[group], raw[group]);
     });
     if (raw.scenario === 'down' || raw.scenario === 'base') base.scenario = raw.scenario;
+    // Older files used "LHA" as a lease route; it meant Mack pays us LHA rates.
+    if (base.portfolio.leaseRoute === 'LHA') { base.portfolio.leaseRoute = 'Mack Living'; base.portfolio.rentSource = 'lha'; }
+    if (raw.directLet && typeof raw.directLet === 'object') base.directLet = Object.assign({}, raw.directLet);
     if (Array.isArray(raw.homes)) base.homes = raw.homes;
     // A name and notes travel with a deal built by hand or by Ask Deals, so the exports carry them.
     if (raw.title) base.title = String(raw.title).slice(0, 140);
@@ -258,7 +317,7 @@
   }
   function applyDeal(source) {
     if (typeof UW === 'undefined' || !UW.state) return;
-    const file = withSchedule(source || deal);
+    const file = resolve(source || deal);
     if (!file) return;
     const s = UW.state;
     const homes = Math.max(1, Math.round(numOr(file.portfolio.homes, 1)));
@@ -273,17 +332,13 @@
     let modelledRent = operatingMonths > 0 ? typedRent * paidMonths / operatingMonths : 0;
     s.price = numOr(file.portfolio.price, 0);
     s.rows = [{tenure: 'Rent', units: homes, beds: '3', omv: 0, annualRent: homes ? modelledRent / homes : 0}];
-    s.income_mode = file.portfolio.leaseRoute === 'LHA' ? 'lha' : 'direct';
-    // On the LHA route the model pays the 3-bed LHA rate for each home, not the rent typed. Price, running costs
-    // and the entry yield must all be worked from that same rent, or a small typed rent sets a tiny price.
-    lhaRent = null;
-    if (s.income_mode === 'lha') {
-      const ref = (UW.refs || []).find((r) => r.name === s.brma);
-      const pa = homes * Number(ref && ref['3']) * 12;
-      if (pa > 0) { lhaRent = pa; modelledRent = operatingMonths > 0 ? pa * paidMonths / operatingMonths : 0; }
-    }
+    // The rent is already resolved (typed, schedule or LHA rates), so the model always runs on it directly.
+    s.income_mode = 'direct';
+    lhaRent = file._lhaRent != null ? file._lhaRent : null;
     s.ltv = numOr(file.debt.ltvPct, 0);
     s.interest = numOr(file.debt.debtRatePct, 0);
+    if (file.debt.feePct !== '' && file.debt.feePct != null) s.debtFee = numOr(file.debt.feePct, s.debtFee);
+    if (file.assumptions.rentGrowthPct !== '' && file.assumptions.rentGrowthPct != null) s.rentGrowth = numOr(file.assumptions.rentGrowthPct, 0);
     s.holdYears = operatingMonths / 12;
     s.completionMonth = numOr(file.assumptions.completionMonth, 0);
     s.capex = numOr(file.costs.handbackCapex, 0);
@@ -443,7 +498,7 @@
     10: ['If the interest rate rises', 'Official name: Refinance sensitivity. The same test if the rate goes up.'],
     11: ['Room if the sale yield rises', 'Official name: Break even exit yield. How far the sale yield can rise before profit disappears.'],
     12: ['A worse case', 'Official name: Base, downside and upside. A lower rent and a higher sale yield. A better case does not help you pass.'],
-    13: ['Tenant income versus rent', 'Official name: Operator rent cover. The tenant contract income compared with the rent.'],
+    13: ['Mack\'s margin on the rent', 'Official name: Operator rent cover. The contract rent paid to Mack compared with the rent Mack pays us.'],
     14: ['Years left on the lease', 'Official name: Unexpired term at exit. How long the lease still has when you sell.']
   };
   // What each open (Needs evidence) hurdle needs before it can pass.
@@ -454,7 +509,7 @@
     6: 'The approved cheque or the Phase 1 equity, typed into Hurdle settings, so the concentration limit can be tested.',
     8: 'IC approval for a loan above 80% of the full cost.',
     9: 'Confirmation that the rent after costs already has Laurito fees taken off. Then tick it below.',
-    13: 'The tenant contract income: what the council, Serco or the operator is paid for these homes, typed into "Tenant contract income".',
+    13: 'The contract rent: what the council, Serco or another provider pays Mack for these homes, typed into "Contract rent paid to Mack" or the contract rent column of the property schedule.',
     14: 'A signed lease with at least 7 years unbreakable left at exit, and the valuation basis. Type the lease length in Hurdle settings; under 15 years left at sale also needs the vacant possession value. Then tick it below.'
   };
 
@@ -498,7 +553,7 @@
       10: 'leave more room on the loan, because a higher interest rate is not covered',
       11: 'lower the price, because a small rise in the sale yield wipes the profit',
       12: 'leave more room on price or rent, because the worse case fails',
-      13: 'type the tenant income, which needs to be at least 1.25 times the rent',
+      13: 'get more of the contract rent left with Mack, or pay less rent to us: the contract rent needs to be at least ' + (config.operatorCoverMin || 1.5) + ' times the rent',
       14: 'tick the lease box once at least 7 years remain when you sell'
     };
     // Advice comes from a hurdle that fails on the numbers. The tightest hurdle can still be passing, so it is used
@@ -537,13 +592,16 @@
       const body = rows.map((row, i) => {
         const flags = S.flags(row);
         return '<tr class="' + (row.on === false ? 'sch-off' : '') + (flags.length ? ' sch-flag' : '') + '"><td><input type="checkbox" data-sch-on="' + i + '"' + (row.on === false ? '' : ' checked') + ' aria-label="Include"></td>'
-          + cell(i, 'label', row.label, 'sch-label') + cell(i, 'units', row.units === '' ? '' : row.units) + cell(i, 'price', row.price) + cell(i, 'works', row.works) + cell(i, 'rent', row.rent)
+          + cell(i, 'label', row.label, 'sch-label') + cell(i, 'units', row.units === '' ? '' : row.units) + cell(i, 'beds', row.beds, 'sch-small') + cell(i, 'price', row.price) + cell(i, 'works', row.works) + cell(i, 'rent', row.rent) + cell(i, 'contract', row.contract)
           + cell(i, 'voidsPct', row.voidsPct) + cell(i, 'costsPct', row.costsPct) + cell(i, 'firstRent', row.firstRent) + cell(i, 'vp', row.vp) + cell(i, 'renewal', row.renewal)
           + '<td class="sch-warn">' + (flags.length ? '<span title="' + esc(flags.join(' ')) + '">⚠ ' + esc(flags[0]) + '</span>' : '') + '</td><td><button type="button" class="sch-del" data-sch-del="' + i + '" aria-label="Remove">×</button></td></tr>';
       }).join('');
-      const foot = t ? '<tr class="sch-total"><td></td><td>' + t.count + ' ticked</td><td>' + t.units + '</td><td>' + money0(t.price) + '</td><td>' + money0(t.works) + '</td><td>' + money0(t.rent) + '</td><td colspan="2">' + (t.costsPct == null ? '' : t.costsPct.toFixed(1) + '% of rent (' + money0(t.costsGbp) + ')') + '</td><td>' + (t.firstRentMonths == null ? '' : t.firstRentMonths + ' avg') + '</td><td>' + (t.vp == null ? (t.vpMissing ? t.vpMissing + ' missing' : '') : money0(t.vp)) + '</td><td>' + esc(t.earliestRenewal ? 'first ' + t.earliestRenewal : '') + '</td><td colspan="2"></td></tr>' : '<tr class="sch-total"><td></td><td colspan="12">No homes ticked, so the totals below are used.</td></tr>';
-      table = '<div class="scroll"><table class="sch-table"><thead><tr><th></th><th>Address</th><th>Units</th><th>Price £</th><th>Works £</th><th>Rent £ a year</th><th>Voids %</th><th>Costs %</th><th>Months to first rent</th><th>Vacant possession £</th><th>Renewal</th><th>Check</th><th></th></tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>'
-        + '<p class="foot">Ticked homes set the number of homes, price, rent, running costs, works' + (t && t.firstRentMonths != null ? ', the void before rent (rent-weighted average)' : '') + (t && t.vp != null ? ' and the vacant possession value' : '') + ' below. A blank costs % uses the running costs % below; a blank voids % counts as none. A blank units cell is one home (a car park or garage is none).</p>';
+      const foot = t ? '<tr class="sch-total"><td></td><td>' + t.count + ' ticked</td><td>' + t.units + '</td><td></td><td>' + money0(t.price) + '</td><td>' + money0(t.works) + '</td><td>' + money0(t.rent) + (t.lhaRent != null ? ' LHA' : '') + '</td><td>' + (t.contract == null ? '' : money0(t.contract) + (t.rent > 0 && !isDirect(file) ? ' (' + (t.contract / t.rent).toFixed(2) + 'x)' : '')) + '</td><td colspan="2">' + (t.costsPct == null ? '' : t.costsPct.toFixed(1) + '% of rent (' + money0(t.costsGbp) + ')') + '</td><td>' + (t.firstRentMonths == null ? '' : t.firstRentMonths + ' avg') + '</td><td>' + (t.vp == null ? (t.vpMissing ? t.vpMissing + ' missing' : '') : money0(t.vp)) + '</td><td>' + esc(t.earliestRenewal ? 'first ' + t.earliestRenewal : '') + '</td><td colspan="2"></td></tr>' : '<tr class="sch-total"><td></td><td colspan="14">No homes ticked, so the totals below are used.</td></tr>';
+      table = '<div class="scroll"><table class="sch-table"><thead><tr><th></th><th>Address</th><th>Units</th><th>Beds or rooms</th><th>Price £</th><th>Works £</th><th>Rent £ a year</th><th title="What the council or provider pays Mack for the home">Contract rent £ a year</th><th>Voids %</th><th>Costs %</th><th>Months to first rent</th><th>Vacant possession £</th><th>Renewal</th><th>Check</th><th></th></tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>'
+        + (t && t.lhaRent != null ? '<p class="foot">Rent comes from LHA rates, so the total is ' + money0(t.rent) + ' a year from each home\'s beds or rooms, not the rent column (' + money0(t.typedRent) + ').' + (t.bedsDefaulted ? ' ' + t.bedsDefaulted + ' home' + (t.bedsDefaulted === 1 ? ' has' : 's have') + ' no beds typed, so the bedrooms box below is used.' : '') + (t.noLha ? ' ' + t.noLha + ' home' + (t.noLha === 1 ? '' : 's') + ' got no LHA rate.' : '') + '</p>' : '')
+        + (t && t.contract != null && !isDirect(file) ? '<p class="foot">Contract rent is what the council or provider pays Mack. Over the rent to us it is ' + (t.rent > 0 ? (t.contract / t.rent).toFixed(2) + 'x' : 'not testable') + '; hurdle 13 needs ' + (config.operatorCoverMin || 1.5) + 'x.' + (t.contractMissing ? ' ' + t.contractMissing + ' home' + (t.contractMissing === 1 ? ' has' : 's have') + ' no contract rent.' : '') + '</p>' : '')
+        + (t && file.portfolio.schedulePrice === 'whole' ? '<p class="foot">One price is set for the whole portfolio below, so the price column\'s total (' + money0(t.price) + ') is not used.</p>' : '')
+        + '<p class="foot">Ticked homes set the number of homes, ' + (file.portfolio.schedulePrice === 'whole' ? '' : 'price, ') + 'rent, running costs, works' + (t && t.firstRentMonths != null ? ', the void before rent (rent-weighted average)' : '') + (t && t.vp != null ? ' and the vacant possession value' : '') + ' below. A blank costs % uses the running costs % below; a blank voids % counts as none. A blank units cell is one home (a car park or garage is none).</p>';
     }
     return '<section class="bd-chart deal-schedule"><h2>Property schedule <span class="foot">optional</span></h2>'
       + (rows.length ? '' : '<p class="foot">Type the portfolio totals below, or list the homes one by one here. Paste rows straight from a spreadsheet; tick or untick a home to include it.</p>')
@@ -594,8 +652,8 @@
     ['12', 'Worse case: equity multiple, minimum', 'downsideMultipleMin', 'x', 'Equity returned in full.'],
     ['12', 'Worse case: DSCR, minimum', 'downsideDscrMin', 'x', 'Debt still covered.'],
     ['12', 'Lender LTV covenant (optional)', 'lenderLtv', '%', 'Blank = the worse case loan is tested against the LTV maximum above.', true],
-    ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Tenant contract income over the rent. Not set in the plan: provisional.'],
-    ['13', "Tenant's contract income, £ a year", '#gate-income', '£', 'Blank = hurdle 13 needs evidence. A blank is not a pass.'],
+    ['13', 'Operator rent cover, minimum', 'operatorCoverMin', 'x', 'Contract rent paid to Mack over the rent Mack pays us. Not set in the plan: provisional.'],
+    ['13', 'Contract rent paid to Mack, £ a year', '#gate-income', '£', 'What the council or provider pays Mack. Blank = hurdle 13 needs evidence. A blank is not a pass.'],
     ['14', 'Lease left at sale for a long income price, years', 'leaseTermMin', 'yrs', 'Less than this and the exit is valued on vacant possession or short income.'],
     ['14', 'Lease length from rent start, years (this deal)', '#deal-lease-term', 'yrs', 'Years left at sale = this minus the hold.'],
     ['14', 'Vacant possession value, £ (this deal)', '#deal-vp-cap', '£', 'With too few years left at sale, the exit is capped at this value, as in the appraisal tool.'],
@@ -609,9 +667,9 @@
       'gate-gilt': [engaged ? file.assumptions.giltPct : shown(anchors.gilt, '%'), originalAnchors && shown(originalAnchors.gilt, '%')],
       'gate-debt': [engaged ? file.assumptions.testDebtRatePct : shown(anchors.debtCost, '%'), originalAnchors && shown(originalAnchors.debtCost, '%')],
       'gate-cheque': [cheque, null],
-      'gate-income': [operatorIncome, null],
+      'gate-income': [isDirect(file) ? '' : contractIncome(), null],
       'deal-lease-term': [leaseTerm, null],
-      'deal-vp-cap': [engaged && deal ? withSchedule(deal).vacantPossession.value : '', null]
+      'deal-vp-cap': [engaged && deal ? resolve(deal).vacantPossession.value : '', null]
     };
     const fileDown = engaged && deal && ((deal.assumptions.downsideRentCutPct !== '' && deal.assumptions.downsideRentCutPct != null) || (deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null));
     let changed = 0;
@@ -623,7 +681,7 @@
         const id = path.slice(1);
         value = own[id][0];
         plan = own[id][1];
-        input = '<input id="' + id + '" class="hurdle-in" inputmode="decimal" value="' + esc(value == null ? '' : value) + '" aria-label="' + esc(label) + '">';
+        input = '<input id="' + id + '" class="hurdle-in" inputmode="decimal" value="' + esc(value == null ? '' : value) + '"' + (LOCKED.has(id) ? ' disabled' : '') + ' aria-label="' + esc(label) + '">';
       } else {
         value = shown(pathGet(config, path), unit);
         plan = shown(pathGet({spreadsBp: {}, multiples: [], ...originalHurdles}, path), unit);
@@ -632,7 +690,7 @@
       }
       const differs = plan != null && String(plan) !== String(value);
       if (differs) changed += 1;
-      let note = basis;
+      let note = path[0] === '#' && FIELD_NOTE[path.slice(1)] ? FIELD_NOTE[path.slice(1)] : basis;
       if (gate === '12' && fileDown && /exit yield moved|rent cut/.test(label)) note = 'This deal file sets its own worse case, so this row is not used for it.';
       return '<tr' + (differs ? ' class="hurdle-changed"' : '') + '><td>' + esc(gate) + '</td><td>' + esc(label) + '</td><td class="hurdle-cell">' + input + '<span class="hurdle-unit">' + esc(unit) + '</span></td><td>' + esc(note) + (differs ? ' <b class="hurdle-plan">Plan: ' + esc(plan === '' ? 'blank' : plan) + '</b>' : '') + '</td></tr>';
     }).join('');
@@ -701,7 +759,10 @@
     return '<article class="bd-chart"><h2>Desktop screen</h2><p class="bd-src">' + esc(deal.caution || 'Example deal from a desktop screen, not Red Book, tax or legal advice.') + '</p><p>Our engine: unlevered ' + pctText(figures.unlevered) + ', levered ' + pctText(figures.levered) + ', multiple ' + timesText(figures.multiple) + '. Worse case unlevered ' + pctText(figures.downUnlevered) + ', levered ' + pctText(figures.downLevered) + ', multiple ' + timesText(figures.downMultiple) + '.</p><p>Desktop screen: unlevered ' + esc(screen.unlevered || '') + ', levered ' + esc(screen.levered || '') + ', multiple ' + esc(screen.multiple || '') + '. Worse case unlevered ' + esc(screen.downUnlevered || '') + ', levered ' + esc(screen.downLevered || '') + ', multiple ' + esc(screen.downMultiple || '') + '. ' + esc(screen.verdict || '') + '</p><div class="scroll"><table><thead><tr><th>Hurdle</th><th>This site</th><th>Desktop screen</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><ul class="bd-take">' + (deal.notes || []).map((line) => '<li>' + esc(line) + '</li>').join('') + '</ul></article>';
   }
   function viewDeal() {
-    return engaged && deal ? withSchedule(deal) : blankDeal();
+    return engaged && deal ? resolve(deal) : blankDeal();
+  }
+  function pick(id, label, value, pairs, help) {
+    return '<label class="deal-field"><span>' + label + '</span><select id="' + id + '">' + pairs.map(([v, l]) => '<option value="' + esc(v) + '"' + (v === value ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select><small class="deal-help">' + help + '</small></label>';
   }
   function choice(id, label, value, options, help) {
     return '<label class="deal-field"><span>' + label + '</span><select id="' + id + '">' + options.map((option) => '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>').join('') + '</select><small class="deal-help">' + help + '</small></label>';
@@ -711,11 +772,38 @@
     const state = typeof UW !== 'undefined' && UW.state ? UW.state : {};
     const file = viewDeal();
     const sch = file && file._schedule;
-    LOCKED = new Set(sch ? ['deal-homes', 'deal-price', 'deal-rent', 'deal-opex-gbp', 'deal-capex', 'deal-entry-yield'].concat(sch.firstRentMonths != null ? ['deal-void-months'] : []).concat(sch.vp != null ? ['deal-vp'] : []) : []);
+    const schWhole = !!(sch && file.portfolio.schedulePrice === 'whole');
+    LOCKED = new Set(sch ? ['deal-homes', 'deal-rent', 'deal-opex-gbp', 'deal-capex'].concat(schWhole ? [] : ['deal-price', 'deal-entry-yield']).concat(sch.firstRentMonths != null ? ['deal-void-months'] : []).concat(sch.vp != null ? ['deal-vp'] : []) : []);
     FIELD_NOTE = sch ? {'deal-opex': 'Used for homes in the schedule with no costs % of their own. All in, running costs are ' + (sch.costsPct == null ? 'not set yet' : sch.costsPct.toFixed(1) + '% of rent, £' + Math.round(sch.costsGbp).toLocaleString('en-GB') + ' a year') + '.'} : {};
-    if (lhaRent != null && engaged && file.portfolio.leaseRoute === 'LHA' && !LOCKED.has('deal-rent')) FIELD_NOTE['deal-rent'] = 'Not used on the LHA route: the model pays the 3-bed LHA rate in ' + esc(state.brma || 'the chosen area') + ' for each home, £' + Math.round(lhaRent).toLocaleString('en-GB') + ' a year in all. Choose Mack Living as the lease route to use the rent typed here.';
+    const lhaOn = engaged && rentFromLha(file);
+    const directOn = engaged && isDirect(file);
+    const money = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
+    if (lhaOn) {
+      LOCKED.add('deal-rent');
+      FIELD_NOTE['deal-rent'] = 'Set from LHA rates in ' + esc(file._area || 'the area chosen') + (lhaRent != null ? ': ' + money(file.portfolio.annualRent) + ' a year' + (Math.abs(Number(file.portfolio.annualRent) - lhaRent) > 1 ? ' (' + money(lhaRent) + ' LHA for the homes, plus the typed rent of rows that are not homes, such as a car park)' : '') + '.' : ': no rate found, so there is no rent. Choose the area below.');
+    }
+    const schContract = sch && sch.contract != null;
+    if (directOn) FIELD_NOTE['gate-income'] = 'Not needed for a direct let: there is no operator, so hurdle 13 does not apply.';
+    else if (schContract) { LOCKED.add('gate-income'); FIELD_NOTE['gate-income'] = 'From the contract rent column in the property schedule' + (sch.contractMissing ? ' (' + sch.contractMissing + ' home' + (sch.contractMissing === 1 ? '' : 's') + ' have none)' : '') + '.'; }
+    const ref = lhaOn ? lhaRef(file) : null;
+    const refs = (typeof UW !== 'undefined' && UW.refs) || [];
+    const lhaFields = lhaOn
+      ? (refs.length ? pick('deal-lha-area', 'LHA area', file._area || lhaAreaName(file), refs.map((r) => [r.name, r.name]), ref ? 'A month: 1 bed ' + money(ref['1']) + ', 2 bed ' + money(ref['2']) + ', 3 bed ' + money(ref['3']) + ', 4 bed ' + money(ref['4']) + '; a room in a shared home ' + money(ref.SAR) + '. The allowance stops at 4 bedrooms.' : 'Choose the broad rental market area the homes are in.') : '<p class="bd-src">The LHA rates are still loading.</p>')
+        + pick('deal-lha-basis', 'LHA for each home', file.portfolio.lhaBasis || 'auto', LHA_BASIS, 'A home with 5 or more rooms is usually let room by room, at the shared room rate for each room.')
+        + field('deal-beds', 'Bedrooms in each home', numOr(file.portfolio.defaultBeds, 3), sch ? 'Used for homes with no bedrooms in the schedule' + (sch.bedsDefaulted ? ' (' + sch.bedsDefaulted + ' of them)' : '') + '.' : 'Every home is taken to have this many bedrooms. Use the property schedule to set each home.')
+      : '';
+    const dl = directOf(file);
+    const dlSet = (file && file.directLet) || {};
+    const directFields = directOn
+      ? field('deal-dl-mgmt', 'Management, % of rent', dl.mgmtPct, 'Letting and managing the homes ourselves, or an agent to do it.', dlSet.mgmtPct == null || dlSet.mgmtPct === '')
+        + field('deal-dl-maint', 'Maintenance, % of rent', dl.maintPct, 'Day-to-day repairs as a share of rent, if you budget them that way. 0 when they are in the £ a home below.', dlSet.maintPct == null || dlSet.maintPct === '')
+        + field('deal-dl-voids', 'Voids, % of rent', dl.voidsPct, 'Rent lost between tenants. A home in the schedule with its own voids % uses that instead.', dlSet.voidsPct == null || dlSet.voidsPct === '')
+        + field('deal-dl-bad', 'Bad debt, % of rent', dl.badDebtPct, 'Rent that is not paid.', dlSet.badDebtPct == null || dlSet.badDebtPct === '')
+        + field('deal-dl-repairs', 'Repairs and compliance, £ a home a year', dl.perHomeGbp, 'Repairs, gas and electrical safety, licences and insurance, for each home.', dlSet.perHomeGbp == null || dlSet.perHomeGbp === '')
+        + '<p class="bd-src">Running costs in all: ' + money(file._directCosts) + ' a year' + (Number(file.portfolio.annualRent) > 0 ? ', ' + (100 * (file._directCosts || 0) / Number(file.portfolio.annualRent)).toFixed(1) + '% of the rent' : '') + '.' + (sch ? ' A home in the schedule with its own costs % uses that in place of management, maintenance and bad debt.' : '') + '</p>'
+      : '';
     const rent = engaged ? file.portfolio.annualRent : (state.rows && state.rows[0] ? state.rows[0].annualRent : '');
-    const lease = engaged ? file.portfolio.leaseRoute : (state.income_mode === 'lha' ? 'LHA' : 'Mack Living');
+    const lease = engaged ? (isDirect(file) ? 'Direct let' : 'Lease to Mack') + (rentFromLha(file) ? ', LHA rates' : '') : 'Lease to Mack';
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
     const flow = '<ol class="deal-flow"><li><b>1</b> Inputs</li><li><b>2</b> Hurdles</li><li><b>3</b> Verdict</li></ol><p class="deal-help">Fill the inputs, read the 14 hurdles, then read the verdict. A pass means every hurdle is clear. One fail stops the deal.</p>';
     const exampleOptions = '<option value="">No example</option>' + EXAMPLES.map((item) => '<option value="' + item.id + '"' + (catalogue && catalogue.id === item.id ? ' selected' : '') + '>' + esc(item.title) + '</option>').join('');
@@ -723,12 +811,15 @@
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
       + field('deal-homes', 'Number of homes', file.portfolio.homes, 'How many homes are in this purchase.')
-      + (engaged && !sch ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
+      + (sch ? pick('deal-sch-price', 'Purchase price', schWhole ? 'whole' : 'sum', [['sum', 'The sum of the homes\' prices'], ['whole', 'One price for the whole portfolio']], schWhole ? 'Type the price below, or set it by an entry yield. The prices in the schedule are not added up. Their sum is ' + money(sch.price) + '.' : 'The total of the price column in the schedule. Choose one price for the whole portfolio to type an offer instead.') : '')
+      + (engaged && (!sch || schWhole) ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
       + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry yield, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at. The price below is worked out from it.') : '')
       + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry yield. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
       + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year. Use the rent after the management fee if you choose net below.')
       + choice('deal-rent-basis', 'Rent basis', file.portfolio.rentBasis === 'net' ? 'Net of management' : 'Gross', ['Gross', 'Net of management'], 'Net means the rent you typed is already after the management fee.')
-      + choice('deal-lease', 'Lease route', lease, ['Mack Living', 'LHA'], 'Mack Living is a lease to Mack. LHA is demand backed by the housing allowance.')
+      + pick('deal-occupier', 'Who collects the rent', engaged && isDirect(file) ? 'Direct let' : 'Mack Living', OCCUPIERS, engaged && isDirect(file) ? 'We are the landlord and collect the rent from the tenants, so we carry management, voids, bad debt and repairs. Set them under The rent and the loan.' : 'We lease the homes to Mack Living. The council or provider pays Mack the contract rent, and Mack pays us the rent here. Hurdle 13 tests that Mack keeps enough of the contract rent.')
+      + pick('deal-rent-source', 'Rent comes from', engaged && rentFromLha(file) ? 'lha' : 'typed', RENT_FROM, engaged && isDirect(file) ? 'What the tenants pay: the rent typed, or the LHA rate for each home.' : 'What Mack pays us: the rent typed, or the LHA rate for each home.')
+      + lhaFields
       + choice('deal-route', 'How you exit', file.portfolio.route === 'vacant' ? 'Sell vacant' : 'Sell occupied, with the income', ['Sell occupied, with the income', 'Sell vacant'], 'The standard exit is a sale of the building occupied, with its income. Sell vacant uses a vacant possession price instead.')
       + '</div><div><h3>What you pay</h3>'
       + field('deal-fees', 'Purchase costs, %', engaged ? file.costs.purchaseCostsPct : state.acqCostsPct, 'Legal and agent costs, as a share of the price. Stamp duty is worked out from the price. You do not type it.', true)
@@ -738,18 +829,20 @@
       + field('deal-sale-costs', 'Sale costs, %', engaged ? file.costs.saleCostsPct : state.saleCostsPct, 'Other costs of selling, as a share of the sale price.', true)
       + field('deal-capex', 'Handback or works, £', engaged ? file.costs.handbackCapex : state.capex, 'Money for handback or works. 0 means none.')
       + '</div><div><h3>The rent and the loan</h3>'
-      + (sch ? '' : choice('deal-opex-basis', 'Running costs as', engaged && file.costs.runningCostsBasis === 'gbp' ? '£ a year' : '% of rent', ['% of rent', '£ a year'], 'Type running costs as a share of rent, or as pounds a year for the whole portfolio.'))
+      + (directOn ? directFields : (sch ? '' : choice('deal-opex-basis', 'Running costs as', engaged && file.costs.runningCostsBasis === 'gbp' ? '£ a year' : '% of rent', ['% of rent', '£ a year'], 'Type running costs as a share of rent, or as pounds a year for the whole portfolio.'))
       + (engaged && file.costs.runningCostsBasis === 'gbp'
         && !sch ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes, per year.' + (Number(rent) > 0 && file.costs.runningCostsGbp !== '' ? ' That is ' + (Number(file.costs.runningCostsGbp) / Number(rent) * 100).toFixed(1) + '% of the rent.' : ''))
-        : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.'))
+        : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.')))
       + field('deal-void-months', 'Holding void, months', file.costs.holdingVoidMonths, 'Months with no rent while you hold. Used on the income route.')
       + field('deal-ltv', 'Loan, % of price', engaged ? file.debt.ltvPct : state.ltv, 'How much of the price is borrowed. This is sometimes called LTV.', true)
+      + field('deal-loan-fee', 'Loan arrangement fee, %', file.debt.feePct === '' || file.debt.feePct == null ? (state.debtFee == null ? '' : state.debtFee) : file.debt.feePct, 'Charged on the loan when it is drawn.', file.debt.feePct === '' || file.debt.feePct == null)
       + field('deal-interest', 'Interest rate, %', engaged ? file.debt.debtRatePct : state.interest, 'The yearly interest you expect to pay on this loan.', true)
       + field('deal-hold-months', 'Hold, months', holdMonths, 'How long you keep the homes. 15 means fifteen months. 36 is the three year starting point.', true)
       + field('deal-completion', 'Completion month', engaged ? file.assumptions.completionMonth : state.completionMonth, '0 means you complete now and rent can start at once. The full model starts at 18 months until you change this.')
       + '</div><div><h3>Exit and breaks</h3>'
       + (engaged ? choice('deal-exit-basis', 'Exit yield', file.assumptions.exitYieldBasis === 'entry' ? 'Same as the entry yield' : 'The yield below', ['The yield below', 'Same as the entry yield'], 'The house exit yield is 6%: the homes are sold occupied, with their income. Same as the entry yield sells at whatever yield you bought at.') : '')
       + field('gate-exit', 'Exit yield, %', engaged ? (exitSameAsEntry && entryYield != null ? Math.round(entryYield * 100) / 100 : file.assumptions.exitYieldPct) : anchors.exitYield * 100, engaged && exitSameAsEntry ? 'Set to the entry net initial yield. Type a figure here to use your own.' : 'The yield a buyer would want if you sell with the income. A higher number means a lower price.', true)
+      + field('deal-rent-growth', 'Rent growth, % a year', numOr(file.assumptions.rentGrowthPct, Number(state.rentGrowth) || 0), 'How much the rent rises each year. 0 holds it flat, the cautious starting point.', file.assumptions.rentGrowthPct === '' || file.assumptions.rentGrowthPct == null)
       + field('deal-down-exit', 'Worse case sale yield, %', file.assumptions.downsideExitYieldPct, 'Leave blank to use the standard test, which is 0.5 points higher than the sale yield.')
       + field('deal-down-rent', 'Worse case rent cut, %', file.assumptions.downsideRentCutPct, 'Leave blank to use the standard test, which cuts rent by 10%.')
       + field('deal-break', 'Lease break, months', file.incomeHold.leaseBreakMonths, 'Months until a break. Hurdle 14 needs 7 years with no break. This does not by itself tick that hurdle.')
@@ -763,7 +856,7 @@
       + '</div><div><h3>The test settings</h3>'
       + field('gate-gilt', 'Government bond yield, %', engaged ? file.assumptions.giltPct : anchors.gilt * 100, 'The starting point for the return hurdles. A gilt is a UK government bond.', true)
       + field('gate-debt', 'Test interest rate, %', engaged ? file.assumptions.testDebtRatePct : anchors.debtCost * 100, 'The hurdles use this rate. It is separate from the interest on this loan.', true)
-      + field('gate-income', 'Tenant contract income, £', operatorIncome, 'What the tenant is contracted to receive. Leave blank if it is not on file. A blank is not a pass.')
+      + field('gate-income', 'Contract rent paid to Mack, £ a year', directOn ? '' : contractIncome(), 'What the council or provider pays Mack for these homes. Leave blank if it is not on file. A blank is not a pass.')
       + field('gate-cheque', 'Most you can invest, £', cheque, 'Leave blank if this has not been set.')
       + '</div></div></section>';
     // FAIL only when a hurdle fails on the numbers. When everything left is paperwork, say so: the numbers clear, but
@@ -783,8 +876,8 @@
       + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
       + '</div>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
-    const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
-    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(lhaRent != null && lease === 'LHA' ? lhaRent : rent) + ' a year' + (lhaRent != null && lease === 'LHA' ? ' (LHA)' : '') + '</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
+    const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc((g.n === 14 && engaged && deal && isDirect(deal) ? g.evidence : NEED[g.n]) || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
+    const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
     // ---------- one bar, three tabs: the same layout as the Development model ----------
     const ready = !!(result && !result.error);
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
@@ -798,7 +891,7 @@
       + (engaged ? '<hr><button type="button" id="deal-note">Export results (dashboard)</button><button type="button" id="deal-xlsx">Export model (Excel)</button>' : '')
       + '</div></details><input id="deal-file" type="file" accept="application/json,.json" hidden></div>'
       + '<p class="foot deal-msg"><span id="deal-export-msg"></span>' + (fileMessage ? esc(fileMessage) : '') + '</p>';
-    const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(lhaRent != null && lease === 'LHA' ? lhaRent : rent) + ' a year' + (lhaRent != null && lease === 'LHA' ? ' (LHA)' : '') + '</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
+    const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
     let pane = '';
     if (dealTab === 'inputs') {
       pane = scheduleHtml(file) + step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
@@ -881,8 +974,17 @@
       let base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
       if (Array.isArray(deal.schedule) && deal.schedule.length) base.schedule = JSON.parse(JSON.stringify(deal.schedule));
       // Fix the schedule's totals into the file so the changes below win over them.
-      const fixed = withSchedule(base);
-      if (fixed && fixed._schedule) { delete fixed._schedule; delete fixed.schedule; base = fixed; }
+      // The figures the schedule, LHA rates or direct-let cost lines give are fixed into the file, with running costs as
+      // a share of rent, so the changes below win over them and a rent change carries its costs with it.
+      const fixed = resolve(base);
+      if (fixed && fixed !== base) {
+        const rentNow = Number(fixed.portfolio.annualRent) || 0;
+        if (fixed.costs.runningCostsBasis === 'gbp' && rentNow > 0 && fixed.costs.runningCostsGbp !== '') { fixed.costs.runningCostsPct = Math.round(Number(fixed.costs.runningCostsGbp) / rentNow * 10000) / 100; fixed.costs.runningCostsBasis = 'pct'; }
+        ['_schedule', '_lhaRent', '_area', '_directCosts', 'schedule'].forEach((key) => { delete fixed[key]; });
+        fixed.portfolio.rentSource = 'typed';
+        fixed.portfolio.fixed = true;
+        base = fixed;
+      }
       const o = overrides || {};
       if (o.price != null) { base.portfolio.price = Number(o.price); base.portfolio.priceBasis = 'price'; }
       if (o.entryYieldPct != null) { base.portfolio.priceBasis = 'yield'; base.portfolio.entryYieldPct = Number(o.entryYieldPct); }
@@ -1241,7 +1343,21 @@
       if (!gbp && file.costs.runningCostsGbp !== '' && rentNow > 0) file.costs.runningCostsPct = Math.round(Number(file.costs.runningCostsGbp) / rentNow * 1000) / 10;
     });
     bindSelect('deal-rent-basis', (file) => { file.portfolio.rentBasis = node.querySelector('#deal-rent-basis').value === 'Net of management' ? 'net' : 'gross'; });
-    bindSelect('deal-lease', (file) => { file.portfolio.leaseRoute = node.querySelector('#deal-lease').value; });
+    bindSelect('deal-occupier', (file) => { file.portfolio.leaseRoute = node.querySelector('#deal-occupier').value; });
+    bindSelect('deal-rent-source', (file) => { file.portfolio.rentSource = node.querySelector('#deal-rent-source').value; if (file.portfolio.rentSource === 'lha' && !file.portfolio.lhaArea) file.portfolio.lhaArea = lhaAreaName(file); });
+    bindSelect('deal-sch-price', (file) => {
+      file.portfolio.schedulePrice = node.querySelector('#deal-sch-price').value;
+      // Start the whole-portfolio price at the schedule's total, so nothing jumps.
+      if (file.portfolio.schedulePrice === 'whole') { const r = resolve(Object.assign({}, file, {portfolio: Object.assign({}, file.portfolio, {schedulePrice: 'sum'})})); if (!(Number(file.portfolio.price) > 0) && r && r._schedule) file.portfolio.price = r._schedule.price; }
+    });
+    bindSelect('deal-lha-area', (file) => { file.portfolio.lhaArea = node.querySelector('#deal-lha-area').value; });
+    bindSelect('deal-lha-basis', (file) => { file.portfolio.lhaBasis = node.querySelector('#deal-lha-basis').value; });
+    setDeal('deal-loan-fee', (value) => { write((file) => { file.debt.feePct = value; }); });
+    setDeal('deal-rent-growth', (value) => { write((file) => { file.assumptions.rentGrowthPct = value; }); });
+    setDeal('deal-beds', (value) => { write((file) => { file.portfolio.defaultBeds = value; }); });
+    [['deal-dl-mgmt', 'mgmtPct'], ['deal-dl-maint', 'maintPct'], ['deal-dl-voids', 'voidsPct'], ['deal-dl-bad', 'badDebtPct'], ['deal-dl-repairs', 'perHomeGbp']].forEach(([id, key]) => {
+      setDeal(id, (value) => { write((file) => { file.directLet = Object.assign(directOf(file), {[key]: String(value).replace(/[£,%\s]/g, '')}); }); });
+    });
     bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry yield' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
     bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'Same as the entry yield' ? 'entry' : 'typed'; if (file.assumptions.exitYieldBasis === 'typed' && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = 6; });
     bindSelect('deal-route', (file) => { file.portfolio.route = node.querySelector('#deal-route').value === 'Sell vacant' ? 'vacant' : 'income'; });
@@ -1324,5 +1440,5 @@
   boot();
   window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
     evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
-    loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: withSchedule(deal).portfolio.price, rent: withSchedule(deal).portfolio.annualRent, scheduleRows: Array.isArray(deal.schedule) ? deal.schedule.length : 0} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
+    loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: resolve(deal).portfolio.price, rent: resolve(deal).portfolio.annualRent, scheduleRows: Array.isArray(deal.schedule) ? deal.schedule.length : 0} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();

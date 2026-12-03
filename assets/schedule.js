@@ -4,12 +4,18 @@
 (function (root) {
   'use strict';
 
-  const KEYS = ['label', 'units', 'price', 'works', 'rent', 'voidsPct', 'costsPct', 'firstRent', 'vp', 'renewal'];
-  const NUMERIC = ['units', 'price', 'works', 'rent', 'voidsPct', 'costsPct', 'firstRent', 'vp'];
+  const KEYS = ['label', 'units', 'beds', 'price', 'works', 'rent', 'contract', 'voidsPct', 'costsPct', 'firstRent', 'vp', 'renewal'];
+  const NUMERIC = ['units', 'beds', 'price', 'works', 'rent', 'contract', 'voidsPct', 'costsPct', 'firstRent', 'vp'];
   const POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 
   // Header words for each column, best match first. A column is used once.
   const HEADERS = [
+    // What the council or another provider pays the operator for the home (hurdle 13). Before rent, so a
+    // "rent to Mack" column is never read as our rent.
+    ['contract', [/rent\s*to\s*(mack|operator)\s*(pa|p\.a\.?|a\s*year|per\s*annum|annual)/i, /contract\s*(rent|income)\s*(pa|p\.a\.?|a\s*year|per\s*annum|annual)/i, /^contract\s*(rent|income)$/i]],
+    ['contractPcm', [/rent\s*to\s*(mack|operator)\s*(pcm|a\s*month|per\s*month|monthly)/i, /contract\s*(rent|income)\s*(pcm|a\s*month|per\s*month|monthly)/i]],
+    ['beds', [/^beds?$/i, /^bedrooms?$/i, /^no\.?\s*of\s*(beds|bedrooms)$/i, /^beds?\b/i]],
+    ['rooms', [/^rooms$/i, /^no\.?\s*of\s*rooms$/i, /^lettable\s*rooms$/i]],
     ['units', [/^(no\.?\s*of\s*)?units$/i, /^homes$/i, /^number of (homes|units)$/i, /^units?\s*\(/i]],
     ['price', [/asking\s*price/i, /purchase\s*price/i, /^price\b/i, /^(guide|offer)\b/i, /\bprice\b(?!.*comp)/i]],
     ['rent', [/\bpa\s*rent\b/i, /\brent\s*(pa|p\.a\.?)\b/i, /annual\s*rent/i, /rent\s*per\s*annum/i, /rent.*a\s*year/i, /^rent$/i]],
@@ -32,7 +38,7 @@
     return Number.isFinite(n) ? n : '';
   }
   function blankRow() {
-    return {on: true, label: '', units: '', price: '', works: '', rent: '', voidsPct: '', costsPct: '', firstRent: '', vp: '', renewal: ''};
+    return {on: true, label: '', units: '', beds: '', price: '', works: '', rent: '', contract: '', voidsPct: '', costsPct: '', firstRent: '', vp: '', renewal: ''};
   }
   function splitLines(text) {
     return String(text || '').replace(/\r\n?/g, '\n').split('\n').map((line) => line.split('\t'));
@@ -101,8 +107,11 @@
       if (postcodeCol >= 0 && clean(cells[postcodeCol]) && label.toUpperCase().indexOf(clean(cells[postcodeCol]).toUpperCase().replace(/\s+/g, ' ')) < 0) label += ', ' + clean(cells[postcodeCol]);
       const row = blankRow();
       row.label = label.slice(0, 160);
-      ['units', 'price', 'works', 'rent', 'firstRent', 'vp'].forEach((key) => { if (map[key] != null) row[key] = number(cells[map[key]]); });
+      ['units', 'beds', 'price', 'works', 'rent', 'contract', 'firstRent', 'vp'].forEach((key) => { if (map[key] != null) row[key] = number(cells[map[key]]); });
       if (row.rent === '' && map.rentPcm != null && number(cells[map.rentPcm]) !== '') row.rent = Math.round(number(cells[map.rentPcm]) * 12 * 100) / 100;
+      if (row.contract === '' && map.contractPcm != null && number(cells[map.contractPcm]) !== '') row.contract = Math.round(number(cells[map.contractPcm]) * 12 * 100) / 100;
+      // A blank beds column falls back to the rooms column; an empty rooms cell (0) on a car park stays blank.
+      if (row.beds === '' && map.rooms != null && number(cells[map.rooms]) !== '' && number(cells[map.rooms]) > 0) row.beds = number(cells[map.rooms]);
       // Percentages only: a column of pounds (a "void cost") is not read as a percentage.
       ['voidsPct', 'costsPct'].forEach((key) => {
         if (map[key] == null) return;
@@ -112,8 +121,8 @@
       if (map.renewal != null) row.renewal = clean(cells[map.renewal]).slice(0, 40);
       rows.push(row);
     }
-    const found = Object.keys(map).filter((key) => key !== 'label' && key !== 'rentPcm');
-    const NAMES = {units: 'units', price: 'price', works: 'works', rent: 'rent a year', rentPcm: 'rent a month', voidsPct: 'voids %', costsPct: 'costs %', firstRent: 'months to first rent', vp: 'vacant possession value', renewal: 'renewal'};
+    const found = Object.keys(map).filter((key) => key !== 'label' && key !== 'rentPcm' && !(key === 'contractPcm' && map.contract != null));
+    const NAMES = {units: 'units', beds: 'bedrooms', rooms: 'rooms', price: 'price', works: 'works', rent: 'rent a year', rentPcm: 'rent a month', contract: 'contract rent a year', contractPcm: 'contract rent a month', voidsPct: 'voids %', costsPct: 'costs %', firstRent: 'months to first rent', vp: 'vacant possession value', renewal: 'renewal'};
     if (start >= 0 && rows.length) notes.push('Columns found: ' + found.concat(map.rentPcm != null && map.rent == null ? ['rentPcm'] : []).map((key) => NAMES[key] || key).join(', ') + (map.rentPcm != null && map.rent == null ? ' (turned into a year)' : '') + '.');
     return {rows, notes};
   }
@@ -130,24 +139,58 @@
     return out;
   }
 
+  // LHA a month for one home. ref holds the area's monthly rates by bedroom ('1'..'4') and the shared room rate (SAR).
+  // basis 'auto': 1 to 4 bedrooms at that rate, 5 or more let by the room at the shared rate; 'rooms': every home
+  // by the room; 'beds': every home at its bedroom rate, capped at 4 bedrooms as the allowance is.
+  function lhaMonthly(ref, beds, basis) {
+    if (!ref) return null;
+    const n = Math.round(Number(beds));
+    if (!(n > 0)) return null;
+    const sar = Number(ref.SAR) || 0;
+    if (basis === 'rooms' || (basis !== 'beds' && n >= 5)) return sar > 0 ? sar * n : null;
+    const rate = Number(ref[String(Math.min(4, n))]);
+    return rate > 0 ? rate : null;
+  }
   // Totals of the ticked rows. Blank costs use the portfolio running-cost % (fallbackPct); blank voids count as none.
-  function totals(rows, fallbackPct) {
+  // opts (all optional): rentFrom 'lha' with lhaRate(beds) giving the monthly rate and defaultBeds for blank cells;
+  // direct {mgmtPct, maintPct, voidsPct, badDebtPct, perHomeGbp} for a direct let, where a home's own costs % replaces
+  // the management, maintenance and bad debt, and its own voids % replaces the default voids.
+  function totals(rows, fallbackPct, opts) {
     const on = (rows || []).filter((row) => row && row.on !== false && clean(row.label) !== '');
     if (!on.length) return null;
+    const o = opts || {};
     const fb = Number(fallbackPct);
     const fallback = Number.isFinite(fb) ? fb : 0;
+    const direct = o.direct || null;
+    const useLha = o.rentFrom === 'lha' && typeof o.lhaRate === 'function';
     let units = 0, price = 0, rent = 0, works = 0, costs = 0, vp = 0, vpMissing = 0, firstWeighted = 0, firstTyped = false;
+    let typedRent = 0, lhaRent = 0, bedsDefaulted = 0, noLha = 0, contract = 0, contractTyped = 0, contractMissing = 0;
     let earliest = null;
     const monthFirst = isMonthFirst(on.map((row) => row.renewal));
     on.forEach((row) => {
-      const r = Number(row.rent) || 0;
-      units += unitsOf(row);
+      const u = unitsOf(row);
+      const typed = Number(row.rent) || 0;
+      let r = typed;
+      if (useLha && u > 0) {
+        if (number(row.beds) === '') bedsDefaulted += 1;
+        const rate = o.lhaRate(number(row.beds) === '' ? o.defaultBeds : row.beds);
+        if (rate > 0) { r = u * rate * 12; lhaRent += r; } else { noLha += 1; r = 0; }
+      }
+      typedRent += typed;
+      units += u;
       price += Number(row.price) || 0;
       rent += r;
       works += Number(row.works) || 0;
-      const voids = number(row.voidsPct) === '' ? 0 : Number(row.voidsPct);
-      const own = number(row.costsPct) === '' ? fallback : Number(row.costsPct);
-      costs += r * (voids + own) / 100;
+      if (number(row.contract) !== '') { contract += Number(row.contract); contractTyped += 1; } else if (u > 0 && r > 0) contractMissing += 1;
+      if (direct) {
+        const voids = number(row.voidsPct) === '' ? (Number(direct.voidsPct) || 0) : Number(row.voidsPct);
+        const own = number(row.costsPct) === '' ? (Number(direct.mgmtPct) || 0) + (Number(direct.maintPct) || 0) + (Number(direct.badDebtPct) || 0) : Number(row.costsPct);
+        costs += r * (voids + own) / 100 + (Number(direct.perHomeGbp) || 0) * u;
+      } else {
+        const voids = number(row.voidsPct) === '' ? 0 : Number(row.voidsPct);
+        const own = number(row.costsPct) === '' ? fallback : Number(row.costsPct);
+        costs += r * (voids + own) / 100;
+      }
       if (Number(row.vp) > 0) vp += Number(row.vp); else vpMissing += 1;
       if (number(row.firstRent) !== '') { firstTyped = true; firstWeighted += r * Number(row.firstRent); }
       const d = clean(row.renewal);
@@ -155,6 +198,8 @@
     });
     return {
       count: on.length, units, price, rent, works,
+      typedRent: Math.round(typedRent * 100) / 100, lhaRent: useLha ? Math.round(lhaRent * 100) / 100 : null, bedsDefaulted, noLha,
+      contract: contractTyped ? Math.round(contract * 100) / 100 : null, contractMissing,
       costsGbp: Math.round(costs * 100) / 100,
       costsPct: rent > 0 ? 100 * costs / rent : null,
       firstRentMonths: firstTyped && rent > 0 ? Math.round(10 * firstWeighted / rent) / 10 : null,
@@ -207,6 +252,8 @@
       const pa = h.currentRentPa != null ? number(h.currentRentPa) : (h.todayPcm != null && number(h.todayPcm) !== '' ? Math.round(number(h.todayPcm) * 1200) / 100 : '');
       row.rent = pa;
       row.units = number(h.units);
+      row.beds = number(h.beds != null ? h.beds : h.rooms);
+      row.contract = number(h.contractPa);
       row.vp = number(h.vp != null ? h.vp : h.estimatedValue);
       const renewal = String(h.note || '').match(/Renewal\s+([^.]+)/i);
       row.renewal = renewal ? renewal[1].trim().slice(0, 40) : '';
@@ -214,5 +261,5 @@
     }).filter((row) => row.label);
   }
 
-  root.DealSchedule = {KEYS, parse, totals, flags, sanitise, fromHomes, blankRow, number, dateKey, unitsOf};
+  root.DealSchedule = {KEYS, parse, totals, flags, sanitise, fromHomes, blankRow, number, dateKey, unitsOf, lhaMonthly};
 })(typeof window !== 'undefined' ? window : globalThis);

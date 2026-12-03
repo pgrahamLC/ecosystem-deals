@@ -318,18 +318,36 @@
     }));
 
     const cover = m.operatorCover;
-    gates.push(gate({
+    // A direct let has no operator: hurdle 13 does not apply, and hurdle 14 is about the valuation basis, not a lease.
+    const direct13 = m.directLet ? {
+      status: 'pass',
+      valueText: 'Not needed: a direct let has no operator',
+      thresholdText: t.operatorCover.toFixed(2) + 'x contract income over the rent, when the homes are leased to an operator',
+      calc: 'We collect the rent ourselves, so no operator has to stay solvent to pay us.',
+      evidence: 'None. The tenants pay us; their arrears are in the bad debt allowance.',
+      headroom: null, unit: 'x', ratio: null
+    } : {};
+    gates.push(gate(Object.assign({
       n: 13, group: 'risk', name: 'Operator rent cover',
       status: cover == null ? 'amber' : (cover + 1e-8 >= t.operatorCover ? 'pass' : 'fail'),
       valueText: cover == null ? 'Needs evidence' : times(cover),
       thresholdText: t.operatorCover.toFixed(2) + 'x contract income over the rent',
-      calc: 'Tenant contract income divided by the rent.',
-      evidence: 'Enter the tenant contract income. A blank is not a pass.',
+      calc: 'The contract rent the council or provider pays Mack, divided by the rent Mack pays us.',
+      evidence: 'Enter the contract rent paid to Mack, or fill the contract rent column in the property schedule. A blank is not a pass.',
       headroom: cover == null ? null : Math.round((cover - t.operatorCover) * 100) / 100, unit: 'x',
       ratio: minRatio(cover, t.operatorCover)
-    }));
+    }, direct13)));
 
-    gates.push(gate({
+    const direct14 = m.directLet ? {
+      status: ev.term ? 'pass' : 'amber',
+      qualitative: true,
+      valueText: 'No operator lease: the homes are let on tenancies. ' + (ev.term ? 'Evidenced' : 'Needs evidence'),
+      thresholdText: 'The sale is valued with the tenancies in place, and never above the lower of that and vacant possession without evidence.',
+      calc: 'Qualitative. Comparable evidence is required.',
+      evidence: 'Tick when the valuation basis for selling with the tenants in place is on file.',
+      headroom: ev.term ? 1 : -1, unit: ''
+    } : {};
+    gates.push(gate(Object.assign({
       n: 14, group: 'risk', name: 'Unexpired term at exit',
       status: ev.term && !(m.leaseRemaining != null && m.leaseRemaining + 1e-8 < t.leaseTermMin && !(m.vpValue > 0)) ? 'pass' : 'amber',
       qualitative: true,
@@ -338,7 +356,7 @@
       calc: 'Qualitative. Comparable evidence is required.',
       evidence: 'Tick only when the term and the valuation basis are on file.',
       headroom: ev.term ? 1 : -1, unit: ''
-    }));
+    }, direct14)));
 
     // Plan limits that are not gates: shown, never part of the verdict.
     const limits = [];
