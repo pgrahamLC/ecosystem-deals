@@ -1000,14 +1000,23 @@
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
     const saved = library();
     const savedNow = engaged && deal && deal.title && saved.some((item) => item.name === deal.title) ? deal.title : '';
+    teamCheck();
+    const teamNow = team.list && engaged && deal && deal.title && team.list.some((item) => item.name === deal.title) ? deal.title : '';
+    const teamMenu = !team.on ? '' : '<hr>'
+      + (team.list ? '<label class="deal-ex">Team deals<select id="deal-team"><option value="">' + (team.list.length ? 'Choose a team deal' : 'None saved yet') + '</option>' + team.list.map((item) => '<option value="' + esc(item.name) + '"' + (teamNow === item.name ? ' selected' : '') + '>' + esc(item.name) + (item.savedBy || item.savedAt ? ' (' + esc([item.savedBy, item.savedAt].filter(Boolean).join(', ')) + ')' : '') + '</option>').join('') + '</select></label>'
+        : '<button type="button" id="deal-team-show">Show team deals</button>')
+      + (teamNow ? '<button type="button" id="deal-team-drop">Remove from team deals</button>' : '');
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? (deal && deal.title ? deal.title : 'Your deal') : 'Test a deal');
     const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
       + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + '</div><span class="spacer"></span>'
+      + (engaged ? '<button type="button" id="deal-quick-save" class="btn" title="Saves this deal under its name so you can open it again from File.">Save deal</button>' : '')
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
-      + '<label class="deal-ex">Saved on this computer<select id="deal-saved"><option value="">' + (saved.length ? 'Choose a saved deal' : 'None saved yet') + '</option>' + saved.map((item) => '<option value="' + esc(item.name) + '"' + (savedNow === item.name ? ' selected' : '') + '>' + esc(item.name) + ' (' + esc(item.savedAt || '') + ')</option>').join('') + '</select></label>'
-      + '<button type="button" id="deal-keep">Save on this computer</button>' + (savedNow ? '<button type="button" id="deal-drop">Remove from saved</button>' : '')
+      + '<label class="deal-ex">Saved on this computer<select id="deal-saved"><option value="">' + (saved.length ? 'Choose a saved deal' : 'None saved yet') + '</option>' + saved.map((item) => '<option value="' + esc(item.name) + '"' + (savedNow === item.name ? ' selected' : '') + '>' + esc(item.name) + ' (' + esc([item.by, item.savedAt].filter(Boolean).join(', ')) + ')</option>').join('') + '</select></label>'
+      + '<button type="button" id="deal-keep">Save with a new name</button>' + (savedNow ? '<button type="button" id="deal-drop">Remove from saved</button>' : '')
+      + teamMenu
+      + (who() ? '<button type="button" id="deal-who">Saving as ' + esc(who()) + ': change</button>' : '')
       + '<hr><button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Download the deal file</button><button type="button" id="deal-clear">Start blank</button>'
       + (engaged ? '<hr><button type="button" id="deal-note">Export results (dashboard)</button><button type="button" id="deal-xlsx">Export model (Excel)</button>' : '')
       + '</div></details><input id="deal-file" type="file" accept="application/json,.json" hidden></div>'
@@ -1140,6 +1149,19 @@
       return Array.isArray(list) ? list.filter((item) => item && item.name && item.deal) : [];
     } catch (error) { return []; }
   }
+  // Who is saving. There is no sign-in, so the name is asked once and remembered in this browser.
+  const WHOKEY = 'ed-deal-user';
+  function who() { try { return String(localStorage.getItem(WHOKEY) || '').trim(); } catch (error) { return ''; } }
+  function askWho(change) {
+    const have = who();
+    if (have && !change) return have;
+    const asked = window.prompt('Your name. It is shown next to the deals you save.', have);
+    if (asked == null) return change ? have : null;
+    const name = String(asked).replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!name) return change ? have : null;
+    try { localStorage.setItem(WHOKEY, name); } catch (error) { /* private mode */ }
+    return name;
+  }
   function keepDeal(name) {
     if (!engaged || !deal) return false;
     const title = String(name || deal.title || '').trim().slice(0, 80);
@@ -1148,13 +1170,102 @@
     const copy = JSON.parse(JSON.stringify(deal));
     copy.hurdles = hurdlesNow();
     const list = library().filter((item) => item.name !== title);
-    list.unshift({name: title, savedAt: new Date().toISOString().slice(0, 10), deal: copy});
-    try { localStorage.setItem(LIBKEY, JSON.stringify(list.slice(0, 30))); } catch (error) { return false; }
+    list.unshift({name: title, savedAt: new Date().toISOString().slice(0, 10), by: who(), deal: copy});
+    try { localStorage.setItem(LIBKEY, JSON.stringify(list.slice(0, 150))); } catch (error) { return false; }
     remember();
     return true;
   }
   function dropDeal(name) {
     try { localStorage.setItem(LIBKEY, JSON.stringify(library().filter((item) => item.name !== name))); } catch (error) { /* private mode */ }
+  }
+  // Team deals: saved through the site's server function behind the team passcode, so the same list shows on
+  // every computer. The deals are held privately; nothing is added to the public site. The File menu only shows
+  // the team list once the server function reports that the team store is switched on.
+  const PASSKEY = 'dealsAskPass';
+  const team = {on: false, asked: false, list: null};
+  const TEAM_ERR = {
+    wrong_passcode: 'That passcode was not accepted.',
+    no_passcode: 'The team passcode is needed.',
+    unreachable: 'The team store could not be reached. Check the connection and try again.',
+    too_large: 'This deal is too large to save for the team.',
+    not_found: 'That deal is no longer in the team list.'
+  };
+  function teamErr(code) { return TEAM_ERR[code] || 'The team store did not respond as expected. Try again.'; }
+  function teamUrl() { return typeof SUPA_URL !== 'undefined' && SUPA_URL ? SUPA_URL + '/functions/v1/ask-deals' : ''; }
+  function teamHeaders() { const anon = typeof SUPA_KEY !== 'undefined' ? SUPA_KEY : ''; return {'content-type': 'application/json', apikey: anon, Authorization: 'Bearer ' + anon}; }
+  function teamPass() { try { return localStorage.getItem(PASSKEY) || ''; } catch (error) { return ''; } }
+  function setTeamPass(value) { try { if (value) localStorage.setItem(PASSKEY, value); else localStorage.removeItem(PASSKEY); } catch (error) { /* private mode */ } }
+  async function teamCall(action, extra) {
+    let pass = teamPass();
+    if (!pass) {
+      pass = String(window.prompt('Team passcode (the same one Ask Deals uses). It is asked once on this computer.') || '').trim();
+      if (!pass) return {error: 'no_passcode'};
+    }
+    let response;
+    try { response = await fetch(teamUrl(), {method: 'POST', headers: teamHeaders(), body: JSON.stringify(Object.assign({passcode: pass, action: action}, extra || {}))}); } catch (error) { return {error: 'unreachable'}; }
+    let data = null;
+    try { data = await response.json(); } catch (error) { data = null; }
+    if (response.status === 401) { setTeamPass(''); team.list = null; return {error: 'wrong_passcode'}; }
+    if (!response.ok) return {error: data && data.error || 'failed'};
+    setTeamPass(pass);
+    return data || {};
+  }
+  async function teamRefresh() {
+    const out = await teamCall('deals.list');
+    if (!out.error) team.list = Array.isArray(out.deals) ? out.deals : [];
+    schedulePaint();
+    return out;
+  }
+  // Asked once per page load: is the team store switched on?
+  function teamCheck() {
+    if (team.asked || !teamUrl() || typeof fetch !== 'function') return;
+    team.asked = true;
+    fetch(teamUrl(), {method: 'GET', headers: teamHeaders()}).then((response) => response.ok ? response.json() : null).then((info) => {
+      team.on = !!(info && info.deals);
+      if (!team.on) return;
+      if (teamPass()) teamRefresh(); else schedulePaint();
+    }).catch(() => { team.on = false; });
+  }
+  function teamSave(title) {
+    const copy = JSON.parse(JSON.stringify(deal));
+    copy.title = title;
+    copy.schema = 'ed-deal-1';
+    copy.hurdles = hurdlesNow();
+    return teamCall('deals.save', {name: title, by: who(), deal: copy});
+  }
+  // The Save deal button: one click saves the open deal under its name, on this computer and, when the team
+  // store is on, for the team as well. It asks for a name only if the deal has none, or when renaming.
+  async function saveDeal(rename) {
+    if (!engaged || !deal) { fileMessage = 'There is no deal to save yet. Type the inputs or open a deal file first.'; schedulePaint(); return; }
+    let title = String(deal.title || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!title || rename) {
+      const asked = window.prompt('Name this deal', title);
+      if (asked == null) return;
+      title = String(asked).replace(/\s+/g, ' ').trim().slice(0, 80);
+    }
+    if (!title) { fileMessage = 'The deal was not saved. Give it a name.'; schedulePaint(); return; }
+    const by = askWho();
+    if (!by) { fileMessage = 'The deal was not saved. Your name is needed so the list shows who saved it.'; schedulePaint(); return; }
+    if (!keepDeal(title)) { fileMessage = 'The deal was not saved. This browser blocked saving.'; schedulePaint(); return; }
+    if (!team.on) { fileMessage = 'Saved "' + title + '" by ' + by + ', on this computer. Open it again from File, Saved on this computer.'; schedulePaint(); return; }
+    const out = await teamSave(title);
+    if (out.error) { fileMessage = 'Saved "' + title + '" on this computer, but not for the team. ' + teamErr(out.error); schedulePaint(); return; }
+    fileMessage = 'Saved "' + title + '" by ' + by + ', for the team and on this computer. Open it again from File, Team deals.';
+    await teamRefresh();
+  }
+  async function teamOpen(name) {
+    const out = await teamCall('deals.get', {name: name});
+    if (out.error || !out.deal) { fileMessage = teamErr(out.error); if (out.error === 'not_found') await teamRefresh(); else schedulePaint(); return; }
+    useParsed(out.deal);
+    fileMessage = 'Opened the team deal "' + name + '". The hurdles have been run again.';
+    schedulePaint();
+  }
+  async function teamDrop(name) {
+    if (!name || !window.confirm('Remove "' + name + '" from the team deals? Nobody will be able to open it from the list. The deal stays open here.')) return;
+    const out = await teamCall('deals.delete', {name: name});
+    if (out.error) { fileMessage = 'Not removed. ' + teamErr(out.error); schedulePaint(); return; }
+    fileMessage = 'Removed from the team deals.';
+    await teamRefresh();
   }
   function ingest(text, fileName) {
     try {
@@ -1539,13 +1650,7 @@
       if (chosen) useParsed(JSON.parse(JSON.stringify(chosen.deal)));
     };
     const keepBtn = node.querySelector('#deal-keep');
-    if (keepBtn) keepBtn.onclick = () => {
-      if (!engaged || !deal) { fileMessage = 'There is no deal to save yet. Type the inputs or open a deal file first.'; schedulePaint(); return; }
-      const name = window.prompt('Name this deal', deal.title || '');
-      if (name == null) return;
-      fileMessage = keepDeal(name) ? 'Saved on this computer as "' + deal.title + '". Find it under File, Saved on this computer.' : 'The deal was not saved. Give it a name.';
-      schedulePaint();
-    };
+    if (keepBtn) keepBtn.onclick = () => saveDeal(true);
     const dropBtn = node.querySelector('#deal-drop');
     if (dropBtn) dropBtn.onclick = () => {
       if (!deal || !deal.title || !window.confirm('Remove "' + deal.title + '" from the saved deals on this computer? The deal stays open.')) return;
@@ -1553,6 +1658,16 @@
       fileMessage = 'Removed from the saved deals on this computer.';
       schedulePaint();
     };
+    const whoBtn = node.querySelector('#deal-who');
+    if (whoBtn) whoBtn.onclick = () => { askWho(true); schedulePaint(); };
+    const quickSave = node.querySelector('#deal-quick-save');
+    if (quickSave) quickSave.onclick = () => saveDeal();
+    const teamShow = node.querySelector('#deal-team-show');
+    if (teamShow) teamShow.onclick = async () => { const out = await teamRefresh(); if (out.error) { fileMessage = teamErr(out.error); schedulePaint(); } };
+    const teamPick = node.querySelector('#deal-team');
+    if (teamPick) teamPick.onchange = () => { if (teamPick.value) teamOpen(teamPick.value); };
+    const teamDropBtn = node.querySelector('#deal-team-drop');
+    if (teamDropBtn) teamDropBtn.onclick = () => teamDrop(deal && deal.title);
     const clearBtn = node.querySelector('#deal-clear');
     if (clearBtn) clearBtn.onclick = () => clearDeal();
     const body = document.getElementById('deal_body');

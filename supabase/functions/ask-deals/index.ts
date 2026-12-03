@@ -3,9 +3,14 @@
 // How it works: the browser sends the conversation so far; this function adds the instructions and the tool
 // definitions and makes ONE model call; the reply goes back to the browser, which runs any tools the model asked
 // for (they read the site's own engine and data) and calls again with the results. The loop lives in
-// assets/ask-agent.js. This function never stores anything.
+// assets/ask-agent.js. The conversation is never stored.
+//
+// It also keeps the team's saved deals. The Model's File menu sends a deal here with the same passcode; it is
+// written as one private file per deal in a Supabase Storage bucket that only this function can read. The page
+// never gets the storage key, and nothing is public.
 //
 // Secrets to set in Supabase (never in this repo): ANTHROPIC_API_KEY, ASK_PASSCODE.
+// Team deals need only ASK_PASSCODE: Supabase supplies SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to every function.
 // Optional: ASK_MODEL (default claude-opus-5-5), ASK_EFFORT (low | medium | high, default medium),
 //           ASK_WEB_SEARCH=1 to let it search the web, ASK_ALLOWED_ORIGINS (comma separated).
 // Plain JavaScript on purpose, so the same file runs under Deno and under the Node test.
@@ -14,6 +19,11 @@ const DEFAULT_ORIGINS = ['https://pgrahamlc.github.io', 'http://localhost:8000',
 const DEFAULT_MODEL = 'claude-opus-5-5';
 const MAX_MESSAGES = 160;
 const MAX_BODY_CHARS = 1500000;
+const DEAL_NAME_MAX = 80;
+const DEAL_BY_MAX = 40;
+const DEAL_MAX_CHARS = 600000;
+const DEAL_LIST_MAX = 500;
+const DEAL_BUCKET = 'team-deals';
 // Models that accept the server-side refusal fallback. On a safety decline the API re-runs the request on a fallback model.
 const FALLBACK_MODELS = ['claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5', 'claude-fable-5-2', 'claude-fable-5-1'];
 
@@ -154,21 +164,93 @@ export function buildParams(messages, env) {
   return params;
 }
 
+// A deal is one file. The file name carries the deal's name and who saved it, so the list needs no downloads:
+// d-<name>.<saved by>.json, both parts base64url. Saving a name again replaces every earlier file of that name.
+function cleanName(value, max) {
+  return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, max || DEAL_NAME_MAX);
+}
+function b64url(text) {
+  let binary = '';
+  new TextEncoder().encode(text).forEach((byte) => { binary += String.fromCharCode(byte); });
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function unb64url(part) {
+  const binary = atob(part.replace(/-/g, '+').replace(/_/g, '/'));
+  return new TextDecoder('utf-8', {fatal: true}).decode(Uint8Array.from(binary, (ch) => ch.charCodeAt(0)));
+}
+export function dealKey(name, by) {
+  return 'd-' + b64url(name) + (by ? '.' + b64url(by) : '') + '.json';
+}
+// Returns {name, by}, or null for a file that is not a saved deal.
+export function parseDealKey(key) {
+  const match = /^d-([A-Za-z0-9_-]+)(?:\.([A-Za-z0-9_-]+))?\.json$/.exec(String(key || ''));
+  if (!match) return null;
+  try {
+    const name = unb64url(match[1]);
+    return name ? {name, by: match[2] ? unb64url(match[2]) : ''} : null;
+  } catch (error) { return null; }
+}
+
+// store: {list() -> [{key, updatedAt}] newest first, put(key, text), get(key) -> text or null, remove(key)}.
+async function dealsAction(input, store, json) {
+  try {
+    const files = async () => (await store.list() || []).map((item) => Object.assign({key: item.key, savedAt: String(item.updatedAt || '').slice(0, 10)}, parseDealKey(item.key))).filter((item) => item.name);
+    if (input.action === 'deals.list') {
+      const seen = new Set();
+      const deals = (await files()).filter((item) => !seen.has(item.name) && seen.add(item.name)).map((item) => ({name: item.name, savedBy: item.by, savedAt: item.savedAt}));
+      return json(200, {deals: deals.slice(0, DEAL_LIST_MAX)});
+    }
+    const name = cleanName(input.name);
+    if (!name) return json(400, {error: 'bad_name'});
+    const held = (await files()).filter((item) => item.name === name);
+    if (input.action === 'deals.save') {
+      const deal = input.deal;
+      const by = cleanName(input.by, DEAL_BY_MAX);
+      if (!deal || typeof deal !== 'object' || Array.isArray(deal) || deal.schema !== 'ed-deal-1') return json(400, {error: 'bad_deal'});
+      const text = JSON.stringify({name, savedBy: by, savedAt: new Date().toISOString(), deal});
+      if (text.length > DEAL_MAX_CHARS) return json(413, {error: 'too_large'});
+      const key = dealKey(name, by);
+      // Write the new file first, then clear older files of the same name saved by someone else.
+      await store.put(key, text);
+      for (const old of held) if (old.key !== key) await store.remove(old.key);
+      return json(200, {saved: true, name, savedBy: by});
+    }
+    if (input.action === 'deals.get') {
+      const text = held.length ? await store.get(held[0].key) : null;
+      if (text == null) return json(404, {error: 'not_found'});
+      const file = JSON.parse(text);
+      return json(200, {name, savedBy: String(file.savedBy || held[0].by || ''), savedAt: String(file.savedAt || '').slice(0, 10), deal: file.deal});
+    }
+    if (input.action === 'deals.delete') {
+      for (const old of held) await store.remove(old.key);
+      return json(200, {deleted: true, name});
+    }
+    return json(400, {error: 'bad_action'});
+  } catch (error) {
+    return json(502, {error: 'store_error'});
+  }
+}
+
 // callAI(params) resolves to the model's message, or throws an error carrying a numeric .status.
-export async function handle(req, env, callAI) {
+// store is the team deal store, or null when it is not available.
+export async function handle(req, env, callAI, store) {
   const cors = corsFor(req.headers.get('origin') || '', env);
   const json = (status, data) => new Response(JSON.stringify(data), {status, headers: Object.assign({'content-type': 'application/json'}, cors)});
   const configured = !!(env.ANTHROPIC_API_KEY && env.ASK_PASSCODE);
+  const dealsOn = !!(env.ASK_PASSCODE && store);
   if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors});
-  if (req.method === 'GET') return json(200, {agent: true, configured, tools: TOOLS.map((t) => t.name), web_search: env.ASK_WEB_SEARCH === '1'});
+  if (req.method === 'GET') return json(200, {agent: true, configured, deals: dealsOn, tools: TOOLS.map((t) => t.name), web_search: env.ASK_WEB_SEARCH === '1'});
   if (req.method !== 'POST') return json(405, {error: 'Use POST.'});
-  if (!configured) return json(503, {error: 'not_configured'});
+  if (!configured && !dealsOn) return json(503, {error: 'not_configured'});
   let raw;
   try { raw = await req.text(); } catch (error) { return json(400, {error: 'bad_request'}); }
   if (raw.length > MAX_BODY_CHARS) return json(413, {error: 'too_large'});
   let input;
   try { input = JSON.parse(raw); } catch (error) { return json(400, {error: 'bad_request'}); }
+  const forDeals = !!input && typeof input.action === 'string' && input.action.indexOf('deals.') === 0;
+  if (forDeals ? !dealsOn : !configured) return json(503, {error: forDeals ? 'deals_off' : 'not_configured'});
   if (!input || !same(input.passcode || '', env.ASK_PASSCODE)) return json(401, {error: 'wrong_passcode'});
+  if (forDeals) return dealsAction(input, store, json);
   const bad = checkMessages(input.messages);
   if (bad) return json(400, {error: bad});
 
@@ -207,5 +289,36 @@ if (typeof Deno !== 'undefined') {
       throw Object.assign(new Error('network'), {status: 0});
     }
   };
-  Deno.serve((req) => handle(req, env, callAI));
+  // Team deals: one private file per deal, in a bucket only the service key can read.
+  let store = null;
+  const supaUrl = Deno.env.get('SUPABASE_URL');
+  const supaKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (supaUrl && supaKey) {
+    const {createClient} = await import('npm:@supabase/supabase-js@2');
+    const files = createClient(supaUrl, supaKey, {auth: {persistSession: false, autoRefreshToken: false}}).storage;
+    let made = null;
+    // Creating a bucket that already exists returns an error, which is fine.
+    const bucket = async () => { if (!made) made = files.createBucket(DEAL_BUCKET, {public: false}).then(() => true, () => true); await made; return files.from(DEAL_BUCKET); };
+    store = {
+      async list() {
+        const {data, error} = await (await bucket()).list('', {limit: DEAL_LIST_MAX, sortBy: {column: 'updated_at', order: 'desc'}});
+        if (error) throw error;
+        return (data || []).map((item) => ({key: item.name, updatedAt: item.updated_at || item.created_at || ''}));
+      },
+      async put(key, text) {
+        const {error} = await (await bucket()).upload(key, new Blob([text], {type: 'application/json'}), {contentType: 'application/json', upsert: true});
+        if (error) throw error;
+      },
+      async get(key) {
+        const {data, error} = await (await bucket()).download(key);
+        if (error || !data) return null;
+        return await data.text();
+      },
+      async remove(key) {
+        const {error} = await (await bucket()).remove([key]);
+        if (error) throw error;
+      }
+    };
+  }
+  Deno.serve((req) => handle(req, env, callAI, store));
 }
