@@ -38,8 +38,11 @@
     const gates = document.getElementById('gates_root');
     const head = view.querySelector(':scope > .sheet-head');
     const quick = document.getElementById('quick_model');
+    // Moving these drops the cursor out of whatever box is being typed in, so put it back afterwards.
+    const typing = document.activeElement;
     if (gates && view.firstElementChild !== gates) view.insertBefore(gates, view.firstElementChild);
     if (head && gates && head.previousElementSibling !== gates) gates.after(head);
+    if (typing && typing !== document.activeElement && typing.isConnected && typeof typing.focus === 'function') typing.focus({preventScroll: true});
     if (quick) {
       // Other scripts may move the quick model back; keep one fold and put it back inside each time.
       let d = document.getElementById('tidy_quick');

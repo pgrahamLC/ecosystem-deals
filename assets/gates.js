@@ -13,6 +13,10 @@
   const BLANK_OK = ['profitOnCostMin', 'phase1Equity', 'lenderIcr', 'lenderLtv', 'worksMaxPct', 'lotMin', 'lotMax'];
   let originalHurdles = null;
   let leaseTerm = '';
+  let schPasteOpen = false;
+  let schNote = '';
+  let LOCKED = new Set();
+  let FIELD_NOTE = {};
   let config = null;
   let evidence = {attribution: false, bridge: false, fees: false, term: false, cashOut: false};
   let scenario = 'base';
@@ -147,7 +151,7 @@
       breakEvenLev: breakEven(result.exitNoi, result.exitNet, result.levered.profit, purchaser, saleCosts, Number(s.exitCosts) || 0),
       operatorCover: operatorIncome === '' || !(result.annualRent > 0) ? null : Number(operatorIncome) / result.annualRent,
       exitValue: result.exitValue,
-      vpValue: engaged && deal ? numOr(deal.vacantPossession.value, 0) : 0,
+      vpValue: engaged && deal ? numOr(withSchedule(deal).vacantPossession.value, 0) : 0,
       incomeReturn: result.schedule ? result.schedule.reduce((sum, row) => sum + (row.noi || 0), 0) : null,
       unleveredProfit: result.unlevered ? result.unlevered.profit : null,
       works: result.schedule ? -result.schedule.reduce((sum, row) => sum + (row.capex || 0), 0) : null,
@@ -212,6 +216,28 @@
       evidence: {attribution: !!evidence.attribution, bridge: !!evidence.bridge, fees: !!evidence.fees, term: !!evidence.term, cashOut: !!evidence.cashOut}
     };
   }
+  // A property schedule, when it has ticked homes, sets the portfolio figures the model runs on. The typed totals stay
+  // in the file underneath and come back if the schedule is cleared.
+  function withSchedule(file) {
+    const S = window.DealSchedule;
+    if (!file || !S || !Array.isArray(file.schedule) || !file.schedule.length) return file;
+    const fallback = numOr(file.costs.runningCostsPct, null);
+    const t = S.totals(file.schedule, fallback);
+    if (!t) return file;
+    const c = JSON.parse(JSON.stringify(file));
+    c.portfolio.homes = Math.max(1, t.units);
+    c.portfolio.price = t.price;
+    c.portfolio.annualRent = Math.round(t.rent * 100) / 100;
+    c.portfolio.priceBasis = 'price';
+    const needsFallback = file.schedule.some((row) => row && row.on !== false && String(row.label || '').trim() && S.number(row.costsPct) === '');
+    if (fallback == null && needsFallback) { c.costs.runningCostsBasis = 'pct'; c.costs.runningCostsPct = ''; }
+    else { c.costs.runningCostsBasis = 'gbp'; c.costs.runningCostsGbp = t.costsGbp; }
+    c.costs.handbackCapex = t.works;
+    if (t.firstRentMonths != null) c.costs.holdingVoidMonths = t.firstRentMonths;
+    if (t.vp != null) c.vacantPossession.value = t.vp;
+    c._schedule = t;
+    return c;
+  }
   function normaliseDeal(raw) {
     const base = blankDeal();
     if (!raw || typeof raw !== 'object') return base;
@@ -225,12 +251,13 @@
     if (Array.isArray(raw.notes)) base.notes = raw.notes.slice(0, 12).map(function (n) { return String(n).slice(0, 400); });
     if (raw.source) base.source = String(raw.source).slice(0, 200);
     if (raw.hurdles && typeof raw.hurdles === 'object' && !Array.isArray(raw.hurdles)) base.hurdles = raw.hurdles;
+    if (Array.isArray(raw.schedule) && window.DealSchedule) base.schedule = window.DealSchedule.sanitise(raw.schedule);
     base.schema = 'ed-deal-1';
     return base;
   }
   function applyDeal(source) {
     if (typeof UW === 'undefined' || !UW.state) return;
-    const file = source || deal;
+    const file = withSchedule(source || deal);
     if (!file) return;
     const s = UW.state;
     const homes = Math.max(1, Math.round(numOr(file.portfolio.homes, 1)));
@@ -479,7 +506,39 @@
     return 'Next: ' + tip + ', and ' + result.fails + ' of 14 hurdles are not clear.';
   }
   function field(id, label, value, help, isDefault) {
-    return '<label class="deal-field"><span>' + label + (isDefault ? ' <em class="deal-default">Default, you can change it</em>' : '') + '</span><input id="' + id + '" inputmode="decimal" value="' + esc(value == null ? '' : value) + '"><small class="deal-help">' + help + '</small></label>';
+    const locked = LOCKED.has(id);
+    const note = FIELD_NOTE[id] || (locked ? 'Set by the property schedule above.' : help);
+    return '<label class="deal-field' + (locked ? ' deal-locked' : '') + '"><span>' + label + (isDefault && !locked ? ' <em class="deal-default">Default, you can change it</em>' : '') + '</span><input id="' + id + '" inputmode="decimal" value="' + esc(value == null ? '' : value) + '"' + (locked ? ' disabled' : '') + '><small class="deal-help">' + note + '</small></label>';
+  }
+  function scheduleHtml(file) {
+    const S = window.DealSchedule;
+    if (!S) return '';
+    const rows = engaged && deal && Array.isArray(deal.schedule) ? deal.schedule : [];
+    const homes = engaged && deal ? (deal.homes || (catalogue && catalogue.homes) || []) : [];
+    const t = file._schedule || null;
+    const money0 = (v) => (v === '' || v == null ? '' : '£' + Math.round(Number(v)).toLocaleString('en-GB'));
+    const cell = (i, key, value, cls) => '<td><input class="hurdle-in sch-in' + (cls ? ' ' + cls : '') + '" data-sch="' + i + '|' + key + '" value="' + esc(value == null ? '' : value) + '"' + (key === 'label' || key === 'renewal' ? '' : ' inputmode="decimal"') + ' aria-label="' + key + '"></td>';
+    const buttons = '<div class="sch-tools"><button type="button" class="btn sec" id="sch-paste-open">' + (schPasteOpen ? 'Close paste' : 'Paste from a spreadsheet') + '</button><button type="button" class="btn sec" id="sch-add">Add a home</button>'
+      + (homes.length && !rows.length ? '<button type="button" class="btn sec" id="sch-from-homes">Use the ' + homes.length + ' homes in this file</button>' : '')
+      + (rows.length ? '<button type="button" class="btn sec" id="sch-clear">Clear the schedule</button>' : '') + '</div>';
+    const paste = schPasteOpen ? '<div class="sch-paste"><p class="foot">Copy the rows from Excel or LibreOffice, with the header row if you can, and paste them here. Columns are matched by name: address, units, price, works or refurb, rent (a year or pcm), voids %, costs %, months to first rent, vacant possession or estimated value, renewal. Reading stops at the first row with no address, so a totals line is left out.</p><textarea id="sch-paste" rows="6" placeholder="Paste here"></textarea><div class="sch-tools"><button type="button" class="btn" id="sch-paste-replace">Use these rows</button>' + (rows.length ? '<button type="button" class="btn sec" id="sch-paste-add">Add to the list</button>' : '') + '</div></div>' : '';
+    const note = schNote ? '<p class="bd-src">' + esc(schNote) + '</p>' : '';
+    let table = '';
+    if (rows.length) {
+      const body = rows.map((row, i) => {
+        const flags = S.flags(row);
+        return '<tr class="' + (row.on === false ? 'sch-off' : '') + (flags.length ? ' sch-flag' : '') + '"><td><input type="checkbox" data-sch-on="' + i + '"' + (row.on === false ? '' : ' checked') + ' aria-label="Include"></td>'
+          + cell(i, 'label', row.label, 'sch-label') + cell(i, 'units', row.units === '' ? '' : row.units) + cell(i, 'price', row.price) + cell(i, 'works', row.works) + cell(i, 'rent', row.rent)
+          + cell(i, 'voidsPct', row.voidsPct) + cell(i, 'costsPct', row.costsPct) + cell(i, 'firstRent', row.firstRent) + cell(i, 'vp', row.vp) + cell(i, 'renewal', row.renewal)
+          + '<td class="sch-warn">' + (flags.length ? '<span title="' + esc(flags.join(' ')) + '">⚠ ' + esc(flags[0]) + '</span>' : '') + '</td><td><button type="button" class="sch-del" data-sch-del="' + i + '" aria-label="Remove">×</button></td></tr>';
+      }).join('');
+      const foot = t ? '<tr class="sch-total"><td></td><td>' + t.count + ' ticked</td><td>' + t.units + '</td><td>' + money0(t.price) + '</td><td>' + money0(t.works) + '</td><td>' + money0(t.rent) + '</td><td colspan="2">' + (t.costsPct == null ? '' : t.costsPct.toFixed(1) + '% of rent (' + money0(t.costsGbp) + ')') + '</td><td>' + (t.firstRentMonths == null ? '' : t.firstRentMonths + ' avg') + '</td><td>' + (t.vp == null ? (t.vpMissing ? t.vpMissing + ' missing' : '') : money0(t.vp)) + '</td><td>' + esc(t.earliestRenewal ? 'first ' + t.earliestRenewal : '') + '</td><td colspan="2"></td></tr>' : '<tr class="sch-total"><td></td><td colspan="12">No homes ticked, so the totals below are used.</td></tr>';
+      table = '<div class="scroll"><table class="sch-table"><thead><tr><th></th><th>Address</th><th>Units</th><th>Price £</th><th>Works £</th><th>Rent £ a year</th><th>Voids %</th><th>Costs %</th><th>Months to first rent</th><th>Vacant possession £</th><th>Renewal</th><th>Check</th><th></th></tr></thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot></table></div>'
+        + '<p class="foot">Ticked homes set the number of homes, price, rent, running costs, works' + (t && t.firstRentMonths != null ? ', the void before rent (rent-weighted average)' : '') + (t && t.vp != null ? ' and the vacant possession value' : '') + ' below. A blank costs % uses the running costs % below; a blank voids % counts as none. A blank units cell is one home (a car park or garage is none).</p>';
+    }
+    return '<section class="bd-chart deal-schedule"><h2>Property schedule <span class="foot">optional</span></h2>'
+      + (rows.length ? '' : '<p class="foot">Type the portfolio totals below, or list the homes one by one here. Paste rows straight from a spreadsheet; tick or untick a home to include it.</p>')
+      + buttons + paste + note + table + '</section>';
   }
   function pathGet(obj, path) {
     return path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
@@ -543,7 +602,7 @@
       'gate-cheque': [cheque, null],
       'gate-income': [operatorIncome, null],
       'deal-lease-term': [leaseTerm, null],
-      'deal-vp-cap': [engaged && deal ? deal.vacantPossession.value : '', null]
+      'deal-vp-cap': [engaged && deal ? withSchedule(deal).vacantPossession.value : '', null]
     };
     const fileDown = engaged && deal && ((deal.assumptions.downsideRentCutPct !== '' && deal.assumptions.downsideRentCutPct != null) || (deal.assumptions.downsideExitYieldPct !== '' && deal.assumptions.downsideExitYieldPct != null));
     let changed = 0;
@@ -633,7 +692,7 @@
     return '<article class="bd-chart"><h2>Desktop screen</h2><p class="bd-src">' + esc(deal.caution || 'Example deal from a desktop screen, not Red Book, tax or legal advice.') + '</p><p>Our engine: unlevered ' + pctText(figures.unlevered) + ', levered ' + pctText(figures.levered) + ', multiple ' + timesText(figures.multiple) + '. Worse case unlevered ' + pctText(figures.downUnlevered) + ', levered ' + pctText(figures.downLevered) + ', multiple ' + timesText(figures.downMultiple) + '.</p><p>Desktop screen: unlevered ' + esc(screen.unlevered || '') + ', levered ' + esc(screen.levered || '') + ', multiple ' + esc(screen.multiple || '') + '. Worse case unlevered ' + esc(screen.downUnlevered || '') + ', levered ' + esc(screen.downLevered || '') + ', multiple ' + esc(screen.downMultiple || '') + '. ' + esc(screen.verdict || '') + '</p><div class="scroll"><table><thead><tr><th>Hurdle</th><th>This site</th><th>Desktop screen</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><ul class="bd-take">' + (deal.notes || []).map((line) => '<li>' + esc(line) + '</li>').join('') + '</ul></article>';
   }
   function viewDeal() {
-    return engaged && deal ? deal : blankDeal();
+    return engaged && deal ? withSchedule(deal) : blankDeal();
   }
   function choice(id, label, value, options, help) {
     return '<label class="deal-field"><span>' + label + '</span><select id="' + id + '">' + options.map((option) => '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>').join('') + '</select><small class="deal-help">' + help + '</small></label>';
@@ -642,6 +701,9 @@
     const anchors = config.anchors;
     const state = typeof UW !== 'undefined' && UW.state ? UW.state : {};
     const file = viewDeal();
+    const sch = file && file._schedule;
+    LOCKED = new Set(sch ? ['deal-homes', 'deal-price', 'deal-rent', 'deal-opex-gbp', 'deal-capex', 'deal-entry-yield'].concat(sch.firstRentMonths != null ? ['deal-void-months'] : []).concat(sch.vp != null ? ['deal-vp'] : []) : []);
+    FIELD_NOTE = sch ? {'deal-opex': 'Used for homes in the schedule with no costs % of their own. All in, running costs are ' + (sch.costsPct == null ? 'not set yet' : sch.costsPct.toFixed(1) + '% of rent, £' + Math.round(sch.costsGbp).toLocaleString('en-GB') + ' a year') + '.'} : {};
     const rent = engaged ? file.portfolio.annualRent : (state.rows && state.rows[0] ? state.rows[0].annualRent : '');
     const lease = engaged ? file.portfolio.leaseRoute : (state.income_mode === 'lha' ? 'LHA' : 'Mack Living');
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
@@ -651,7 +713,7 @@
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
       + field('deal-homes', 'Number of homes', file.portfolio.homes, 'How many homes are in this purchase.')
-      + (engaged ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
+      + (engaged && !sch ? choice('deal-price-basis', 'Set the price by', file.portfolio.priceBasis === 'yield' ? 'An entry yield' : 'A price in £', ['A price in £', 'An entry yield'], 'An entry yield works the price back from the rent after costs. The house yield is 6%, in and out.') : '')
       + (engaged && file.portfolio.priceBasis === 'yield' ? field('deal-entry-yield', 'Entry yield, %', file.portfolio.entryYieldPct, 'Net initial yield you buy at. The price below is worked out from it.') : '')
       + field('deal-price', 'Total purchase price, £', engaged ? file.portfolio.price : state.price, engaged && file.portfolio.priceBasis === 'yield' ? 'Worked out from the entry yield. Switch to a price in £ to type one.' : 'What you pay for all the homes. 0 means you have not set a price yet.')
       + field('deal-rent', 'Total year one rent, £', rent, 'Rent for the whole portfolio in the first year. Use the rent after the management fee if you choose net below.')
@@ -666,9 +728,9 @@
       + field('deal-sale-costs', 'Sale costs, %', engaged ? file.costs.saleCostsPct : state.saleCostsPct, 'Other costs of selling, as a share of the sale price.', true)
       + field('deal-capex', 'Handback or works, £', engaged ? file.costs.handbackCapex : state.capex, 'Money for handback or works. 0 means none.')
       + '</div><div><h3>The rent and the loan</h3>'
-      + choice('deal-opex-basis', 'Running costs as', engaged && file.costs.runningCostsBasis === 'gbp' ? '£ a year' : '% of rent', ['% of rent', '£ a year'], 'Type running costs as a share of rent, or as pounds a year for the whole portfolio.')
+      + (sch ? '' : choice('deal-opex-basis', 'Running costs as', engaged && file.costs.runningCostsBasis === 'gbp' ? '£ a year' : '% of rent', ['% of rent', '£ a year'], 'Type running costs as a share of rent, or as pounds a year for the whole portfolio.'))
       + (engaged && file.costs.runningCostsBasis === 'gbp'
-        ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes, per year.' + (Number(rent) > 0 && file.costs.runningCostsGbp !== '' ? ' That is ' + (Number(file.costs.runningCostsGbp) / Number(rent) * 100).toFixed(1) + '% of the rent.' : ''))
+        && !sch ? field('deal-opex-gbp', 'Running costs, £ a year', file.costs.runningCostsGbp, 'Bills, management and repairs for all the homes, per year.' + (Number(rent) > 0 && file.costs.runningCostsGbp !== '' ? ' That is ' + (Number(file.costs.runningCostsGbp) / Number(rent) * 100).toFixed(1) + '% of the rent.' : ''))
         : field('deal-opex', 'Running costs, % of rent', engaged ? file.costs.runningCostsPct : state.opexMargin, 'Bills, management and repairs, as a share of rent. The hurdles will not run until you fill this.'))
       + field('deal-void-months', 'Holding void, months', file.costs.holdingVoidMonths, 'Months with no rent while you hold. Used on the income route.')
       + field('deal-ltv', 'Loan, % of price', engaged ? file.debt.ltvPct : state.ltv, 'How much of the price is borrowed. This is sometimes called LTV.', true)
@@ -729,7 +791,7 @@
     const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
     let pane = '';
     if (dealTab === 'inputs') {
-      pane = step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
+      pane = scheduleHtml(file) + step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
     } else if (dealTab === 'hurdles') {
       if (!ready) pane = hurdleSettingsHtml(file) + '<section class="bd-chart"><h2>Results</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
       else {
@@ -806,12 +868,16 @@
     const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
       operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield};
     try {
-      const base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
+      let base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
+      if (Array.isArray(deal.schedule) && deal.schedule.length) base.schedule = JSON.parse(JSON.stringify(deal.schedule));
+      // Fix the schedule's totals into the file so the changes below win over them.
+      const fixed = withSchedule(base);
+      if (fixed && fixed._schedule) { delete fixed._schedule; delete fixed.schedule; base = fixed; }
       const o = overrides || {};
       if (o.price != null) { base.portfolio.price = Number(o.price); base.portfolio.priceBasis = 'price'; }
       if (o.entryYieldPct != null) { base.portfolio.priceBasis = 'yield'; base.portfolio.entryYieldPct = Number(o.entryYieldPct); }
       if (o.annualRent != null) base.portfolio.annualRent = Number(o.annualRent);
-      if (o.runningCostsPct != null) base.costs.runningCostsPct = Number(o.runningCostsPct);
+      if (o.runningCostsPct != null) { base.costs.runningCostsPct = Number(o.runningCostsPct); base.costs.runningCostsBasis = 'pct'; }
       if (o.exitYieldPct != null) { base.assumptions.exitYieldPct = Number(o.exitYieldPct); base.assumptions.exitYieldBasis = 'typed'; }
       if (o.ltvPct != null) base.debt.ltvPct = Number(o.ltvPct);
       base.evidence = Object.assign({}, keep.evidence);
@@ -905,7 +971,13 @@
     const node = host();
     if (!node || !config) return;
     const result = current();
+    const active = document.activeElement && node.contains(document.activeElement) ? document.activeElement : null;
+    const focusKey = active ? (active.id ? '#' + active.id : active.dataset && active.dataset.sch ? '[data-sch="' + active.dataset.sch + '"]' : active.dataset && active.dataset.hurdle ? '[data-hurdle="' + active.dataset.hurdle + '"]' : '') : '';
     node.innerHTML = html(result);
+    if (focusKey) {
+      const again = node.querySelector(focusKey);
+      if (again && typeof again.focus === 'function') { again.focus({preventScroll: true}); if (again.select && again.tagName === 'INPUT' && again.type !== 'checkbox') again.select(); }
+    }
     node.querySelectorAll('[data-deal-tab]').forEach((button) => button.onclick = () => {
       dealTab = button.dataset.dealTab;
       try { localStorage.setItem('ed_deal_tab', dealTab); } catch (error) { /* private mode */ }
@@ -1021,8 +1093,8 @@
       input.onchange = () => {
         if (typeof UW === 'undefined' || !UW.state) return;
         apply(input.value);
-        if (typeof uwUpdate === 'function') uwUpdate();
-        else schedulePaint();
+        // Let a Tab land on the next box first, so the redraw can put the cursor back there.
+        setTimeout(() => { if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint(); }, 0);
       };
     };
     const engage = () => {
@@ -1036,6 +1108,64 @@
       apply(deal);
       remember();
     };
+    // Property schedule: one row per home. Every change is written to the deal file and the model runs again.
+    const S = window.DealSchedule;
+    const rerun = () => setTimeout(() => { if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint(); }, 0);
+    const schRows = () => { engage(); if (!Array.isArray(deal.schedule)) deal.schedule = []; return deal.schedule; };
+    const schBtn = (id, fn) => { const b = node.querySelector('#' + id); if (b) b.onclick = fn; };
+    if (S) {
+      schBtn('sch-paste-open', () => { schPasteOpen = !schPasteOpen; schNote = ''; schedulePaint(); });
+      const usePaste = (replace) => {
+        const box = node.querySelector('#sch-paste');
+        const got = S.parse(box ? box.value : '');
+        if (!got.rows.length) { schNote = 'No homes were found in what was pasted. Copy whole rows, with the address in the first column or a header row.'; schedulePaint(); return; }
+        write((file) => { file.schedule = replace ? got.rows : schRows().concat(got.rows); });
+        schPasteOpen = false;
+        schNote = got.rows.length + (got.rows.length === 1 ? ' home' : ' homes') + ' read from the paste.' + (got.notes && got.notes.length ? ' ' + got.notes.join(' ') : '') + ' Check each row below.';
+        rerun();
+      };
+      schBtn('sch-paste-replace', () => usePaste(true));
+      schBtn('sch-paste-add', () => usePaste(false));
+      schBtn('sch-add', () => { write(() => { schRows().push(S.blankRow()); }); schNote = ''; rerun(); });
+      schBtn('sch-from-homes', () => {
+        const homes = (deal && deal.homes) || (catalogue && catalogue.homes) || [];
+        write((file) => { file.schedule = S.fromHomes(homes); });
+        schNote = 'Filled from the homes in this file. Add the price for each home, and the works, voids and costs if you have them.';
+        rerun();
+      });
+      schBtn('sch-clear', () => {
+        if (!window.confirm('Clear the property schedule? The totals typed below will be used again.')) return;
+        write((file) => { delete file.schedule; });
+        schNote = '';
+        rerun();
+      });
+      node.querySelectorAll('[data-sch-on]').forEach((box) => box.onchange = () => {
+        const row = schRows()[Number(box.dataset.schOn)];
+        if (!row) return;
+        write(() => { row.on = box.checked; });
+        rerun();
+      });
+      node.querySelectorAll('[data-sch-del]').forEach((button) => button.onclick = () => {
+        write(() => { schRows().splice(Number(button.dataset.schDel), 1); });
+        if (!deal.schedule.length) { delete deal.schedule; remember(); }
+        rerun();
+      });
+      node.querySelectorAll('[data-sch]').forEach((input) => input.onchange = () => {
+        const [i, key] = input.dataset.sch.split('|');
+        const row = schRows()[Number(i)];
+        if (!row) return;
+        const raw = input.value.trim();
+        let value = raw;
+        if (key !== 'label' && key !== 'renewal') {
+          value = S.number(raw);
+          if (raw !== '' && value === '') { schedulePaint(); return; }
+          if ((key === 'voidsPct' || key === 'costsPct') && value !== '' && (value < 0 || value > 100)) { schedulePaint(); return; }
+          if (value !== '' && value < 0) { schedulePaint(); return; }
+        }
+        write(() => { row[key] = value; });
+        rerun();
+      });
+    }
     setDeal('deal-entry-yield', (value) => { write((file) => { file.portfolio.entryYieldPct = value; file.portfolio.priceBasis = 'yield'; }); });
     setDeal('deal-homes', (value) => { write((file) => { file.portfolio.homes = value; }); });
     setDeal('deal-price', (value) => {
@@ -1184,5 +1314,5 @@
   boot();
   window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
     evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
-    loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: deal.portfolio.price, rent: deal.portfolio.annualRent} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
+    loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: withSchedule(deal).portfolio.price, rent: withSchedule(deal).portfolio.annualRent, scheduleRows: Array.isArray(deal.schedule) ? deal.schedule.length : 0} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();
