@@ -312,7 +312,7 @@
     operatorIncome = file.assumptions.tenantIncome == null ? '' : String(file.assumptions.tenantIncome);
     cheque = file.assumptions.cheque == null ? '' : String(file.assumptions.cheque);
     leaseTerm = file.assumptions.leaseTermYears == null ? '' : String(file.assumptions.leaseTermYears);
-    scenario = file.scenario === 'down' ? 'down' : 'base';
+    scenario = 'base';
     evidence = Object.assign({attribution: false, bridge: false, fees: false, term: false, cashOut: false}, file.evidence || {});
   }
   function downsideExit(state) {
@@ -621,10 +621,6 @@
     const holdMonths = engaged ? file.debt.holdMonths : Math.round((Number(state.holdYears) || anchors.holdYears || 3) * 12);
     const flow = '<ol class="deal-flow"><li><b>1</b> Inputs</li><li><b>2</b> Hurdles</li><li><b>3</b> Verdict</li></ol><p class="deal-help">Fill the inputs, read the 14 hurdles, then read the verdict. A pass means every hurdle is clear. One fail stops the deal.</p>';
     const exampleOptions = '<option value="">No example</option>' + EXAMPLES.map((item) => '<option value="' + item.id + '"' + (catalogue && catalogue.id === item.id ? ' selected' : '') + '>' + esc(item.title) + '</option>').join('');
-    const activeScn = catalogue && catalogue.scenarios && deal ? catalogue.scenarios.find((item) => item.id === deal.activeScenario) : null;
-    const activeWhy = activeScn && activeScn.why ? activeScn.why : '';
-    const scenarioButtons = catalogue && catalogue.scenarios ? catalogue.scenarios.map((item) => '<button type="button" data-deal-scenario="' + esc(item.id) + '"' + (deal && deal.activeScenario === item.id ? ' class="on"' : '') + '>' + esc(item.name) + '</button>').join('') : '';
-    const tools = '<div class="bd-auc"><label>Example <select id="deal-example">' + exampleOptions + '</select></label><button type="button" id="deal-load">Load a deal</button>' + '<button type="button" id="deal-save">Save this deal</button><button type="button" id="deal-clear">Clear deal</button><input id="deal-file" type="file" accept="application/json,.json" hidden></div>' + (engaged ? '<div class="bd-auc deal-export"><span class="deal-scn-k">Export this deal</span><button type="button" id="deal-note" class="deal-export-btn">Export results (dashboard)</button><button type="button" id="deal-xlsx" class="deal-export-btn">Export model (Excel)</button><span id="deal-export-msg" class="bd-src"></span></div>' : '') + (scenarioButtons ? '<div class="bd-auc deal-scenarios"><span class="deal-scn-k">Scenarios: the same deal under different price, rent, cost and exit assumptions</span>' + scenarioButtons + '</div>' + (activeWhy ? '<p class="deal-scn-why"><b>This scenario:</b> ' + esc(activeWhy) + '</p>' : '') : '') + '<p class="deal-help">The file stays on this computer. Nothing is uploaded. A refresh keeps the last deal you loaded. An example is a published illustration.</p>' + (fileMessage ? '<p class="bd-src">' + esc(fileMessage) + '</p>' : '');
     const breakNote = engaged && numOr(file.incomeHold.leaseBreakMonths, 0) > 0 ? '<p class="bd-src">Lease break is ' + esc(file.incomeHold.leaseBreakMonths) + ' months. Hurdle 14 needs at least 7 years with no break. Tick it only when the paper shows that.</p>' : '';
     const step1 = '<section class="bd-chart deal-step"><p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p><div class="deal-groups">'
       + '<div><h3>The portfolio</h3>'
@@ -684,11 +680,10 @@
     const fig = (label, value, sub) => '<div class="bd-tile"><span>' + esc(label) + '</span><b>' + esc(value) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>';
     const lf = lastFigures || {};
     const cleared = result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null;
-    const saved = engaged && catalogue && catalogue.scenarios ? ((catalogue.scenarios.find((x) => x.id === deal.activeScenario) || {}).result || null) : null;
     const figs = result && !result.error ? '<div class="bd-kpis deal-figs">' + fig('Hurdles cleared', cleared == null ? '—' : cleared + ' of 14')
       + fig('Entry / exit yield', (entryYield == null ? '—' : entryYield.toFixed(1) + '%') + ' / ' + (typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield).toFixed(1) + '%' : '—'), pricedFromYield ? 'price set by the entry yield' : 'entry is at the price typed') + fig('Yield on cost', pc(lf.yoc)) + fig('Return before the loan', pc(lf.unlevered), 'unlevered IRR') + fig('Return after the loan', pc(lf.levered), 'levered IRR')
       + fig('Equity multiple', lf.multiple == null ? '—' : Number(lf.multiple).toFixed(2) + 'x') + fig('Interest cover', lf.dscr == null ? '—' : Number(lf.dscr).toFixed(2) + 'x')
-      + (saved && saved.maxPriceNumbersPass ? fig('Max price that passes', gbp(saved.maxPriceNumbersPass), 'numbers only, run ' + saved.run) : '') + '</div>' : '';
+      + '</div>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
     const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc(NEED[g.n] || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
     const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>Lease ' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
@@ -696,9 +691,8 @@
     const ready = !!(result && !result.error);
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? 'Your deal' : 'Test a deal');
-    const subtitle = activeWhy || (engaged ? 'Acquisition model' : 'Buy and lease existing homes');
+    const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
-      + (scenarioButtons ? '<div class="dv-seg deal-scn" role="group" aria-label="Scenario">' + scenarioButtons + '</div>' : '')
       + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('summary', 'Summary') + tabBtn('inputs', 'Inputs') + tabBtn('hurdles', 'Hurdles') + '</div><span class="spacer"></span>'
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
@@ -730,7 +724,7 @@
           ['cashOut', 'The investment committee has approved a loan above 80% of the full cost']
         ].map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');
         const plainD = drill ? (PLAIN[drill.n] || [drill.name, drill.name]) : null;
-        pane = '<div class="deal-hurdles-head"><h2>The 14 hurdles</h2><div class="dv-seg"><button type="button" data-scen="base"' + (scenario === 'base' ? ' class="on"' : '') + '>Expected case</button><button type="button" data-scen="down"' + (scenario === 'down' ? ' class="on"' : '') + '>Worse case</button></div></div>'
+        pane = '<div class="deal-hurdles-head"><h2>The 14 hurdles</h2></div>'
           + '<p class="foot">All 14 must pass; one fail stops the deal. Click a hurdle to see why.</p>' + breakNote
           + '<div class="bd-kpis">' + tiles.map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
           + (drill ? '<section class="bd-drill bd-chart"><p class="bd-kicker">Hurdle ' + drill.n + '</p><button type="button" class="btn sec" id="gate-back">Back to the hurdles</button><h2>' + esc(plainD[0]) + '</h2><p>' + esc(drill.valueText) + ' against ' + esc(drill.thresholdText) + '</p><p>' + esc(drill.calc) + '</p></section>' : '')
@@ -864,11 +858,13 @@
       if (!saved) return;
       if (saved.catalogue && saved.catalogue.scenarios) {
         catalogue = saved.catalogue;
-        deal = mergeScenario(saved.catalogue, saved.activeScenario);
+        // Keep what was typed: the saved deal holds the edits, the catalogue only the file as it was loaded.
+        if (saved.deal) { deal = normaliseDeal(saved.deal); deal.activeScenario = saved.activeScenario || saved.deal.activeScenario || ''; }
+        else deal = mergeScenario(saved.catalogue, saved.activeScenario);
       } else if (saved.deal) deal = normaliseDeal(saved.deal);
       else deal = normaliseDeal(saved);
       engaged = true;
-      fileMessage = 'The last deal loaded on this computer is still here.';
+      fileMessage = '';
     } catch (error) {
       engaged = false;
       deal = null;
