@@ -18,6 +18,20 @@ The AI key lives only in Supabase. It is never in this repository or on the publ
 4. **Check it.** Open the site, click Ask Deals. The header shows "AI agent locked". Ask a question, choose
    "Ask the AI agent", enter the passcode. The header changes to "AI agent on".
 
+## Team deals (the Save deal button)
+
+The same function keeps the team's saved deals, so a deal saved on one computer can be opened on another.
+
+- **Switching it on:** deploy this version of `index.ts` (step 2 above). Nothing else to set up: the function
+  makes a private storage bucket called `team-deals` the first time it is used. It needs only `ASK_PASSCODE`,
+  so it works even before the Anthropic key is added.
+- **Using it:** on the Model, **Save deal** saves the open deal under its name. The first save on a computer asks
+  for your name and the passcode. Saved deals are listed under **File**, **Team deals**, with who saved each
+  one and when. Saving a name again replaces the earlier copy.
+- **Who can see them:** anyone with the passcode can open, replace or remove any team deal. The bucket is
+  private and only this function can read it. Nothing is added to the public site or this repository.
+- **Until it is deployed:** Save deal still works, but only saves in that browser.
+
 ## Optional secrets
 
 | Secret | Default | What it does |
@@ -31,7 +45,8 @@ The AI key lives only in Supabase. It is never in this repository or on the publ
 
 - The question, and whatever the tools look up to answer it, go to Anthropic's API under your key. That includes
   a deal open in the Deal model if the question is about it.
-- The function stores nothing. The conversation lives in the browser tab and is dropped on Clear or reload.
+- Conversations are not stored. They live in the browser tab and are dropped on Clear or reload.
+- Deals saved with Save deal are stored in the project's own Supabase Storage, in the private `team-deals` bucket.
 - If the main model declines a request on safety grounds, the API retries it on a fallback model automatically.
 
 ## What it can do
@@ -47,7 +62,7 @@ taken under the answer. Four one-click jobs appear when the box is empty.
 
 ## Safety rails
 
-- Passcode checked before any model call; only the live site's address is allowed to call the function.
+- Passcode checked before any model call and before any saved deal is read or written; only the live site's address is allowed to call the function.
 - The page can send only user and assistant turns. The instructions and the tool list are fixed in `index.ts`.
 - Look-up tools are read-only. Action tools change only the user's own screen or browser storage, report
   what they changed and how to undo it, and are listed back to the user. No tool can publish, email, bid or

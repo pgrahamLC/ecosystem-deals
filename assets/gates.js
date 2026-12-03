@@ -464,6 +464,97 @@
       ltv: metrics.ltv
     };
   }
+  // The monthly cash flow added up by year, laid out as a profit statement: rent, costs, EBIT, interest, EBT,
+  // tax on income and profit after tax, then the cash in and out. Column 0 is the purchase month.
+  function annualIrr(flows) {
+    if (!flows.some((v) => v < 0) || !flows.some((v) => v > 0)) return null;
+    let lo = -0.99, hi = 10;
+    const npv = (r) => flows.reduce((sum, v, i) => sum + v / Math.pow(1 + r, i), 0);
+    if (npv(lo) < 0 || npv(hi) > 0) return null;
+    for (let i = 0; i < 200; i += 1) { const mid = (lo + hi) / 2; if (npv(mid) > 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  function yearly(result) {
+    if (!result || !Array.isArray(result.schedule) || !result.schedule.length) return null;
+    const rate = config && config.taxRate != null ? Number(config.taxRate) : 0.25;
+    const last = result.schedule[result.schedule.length - 1].m;
+    const count = Math.max(1, Math.ceil(last / 12));
+    const blank = () => ({rent: 0, costs: 0, ebit: 0, interest: 0, purchase: 0, loan: 0, sale: 0, repay: 0, cash: 0});
+    const cols = [];
+    for (let i = 0; i <= count; i += 1) cols.push(blank());
+    result.schedule.forEach((x) => {
+      const c = cols[x.m === 0 ? 0 : Math.min(count, Math.ceil(x.m / 12))];
+      c.rent += x.rent; c.costs += x.opex; c.ebit += x.noi; c.interest += x.interest;
+      c.purchase += x.deposit + x.balance + x.tax + x.fees + x.capex;
+      c.loan += x.draw + x.debtFee;
+      c.sale += x.exitSale + x.saleCosts + x.exitCosts + x.soSale;
+      c.repay += x.repay;
+      c.cash += x.lev;
+    });
+    cols.forEach((c) => {
+      c.ebt = c.ebit + c.interest;
+      c.tax = -rate * Math.max(0, c.ebt);
+      c.profit = c.ebt + c.tax;
+      c.cashAfterTax = c.cash + c.tax;
+    });
+    return {taxRate: rate, cols: cols, irr: annualIrr(cols.map((c) => c.cash)), irrAfterTax: annualIrr(cols.map((c) => c.cashAfterTax))};
+  }
+  function yearsHtml(years) {
+    if (!years || !years.cols || years.cols.length < 2) return '';
+    const cols = years.cols;
+    const sum = (key) => cols.reduce((total, c) => total + c[key], 0);
+    const cell = (v) => '<td>' + (Math.abs(v) < 0.5 ? '–' : (v < 0 ? '−' : '') + '£' + Math.round(Math.abs(v)).toLocaleString('en-GB')) + '</td>';
+    const row = (label, key, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(label) + '</th>' + cols.map((c) => cell(c[key])).join('') + cell(sum(key)) + '</tr>';
+    const taxPct = Math.round(years.taxRate * 100);
+    const pct1 = (v) => v == null ? '—' : (v * 100).toFixed(1) + '%';
+    return '<article class="bd-chart deal-years"><h2>Year by year</h2><div class="deal-years-wrap"><table class="year-table"><thead><tr><th></th>'
+      + cols.map((c, i) => '<th>' + (i === 0 ? 'At purchase' : 'Year ' + i) + '</th>').join('') + '<th>Total</th></tr></thead><tbody>'
+      + row('Rent', 'rent') + row('Running costs', 'costs') + row('EBIT (NOI)', 'ebit', 'yt-key') + row('Interest', 'interest') + row('EBT (profit before tax)', 'ebt', 'yt-key')
+      + row('Tax on income at ' + taxPct + '%', 'tax') + row('Profit after tax', 'profit', 'yt-key')
+      + row('Price, stamp duty, fees and works', 'purchase', 'yt-gap') + row('Loan drawn, less the loan fee', 'loan') + row('Sale, after sale costs', 'sale') + row('Loan repaid', 'repay')
+      + row('Cash flow after the loan, before tax', 'cash', 'yt-key') + row('Cash flow after the loan, after tax on income', 'cashAfterTax', 'yt-key')
+      + '</tbody></table></div><p class="foot">On these yearly totals the return after the loan is ' + pct1(years.irr) + ' before tax and ' + pct1(years.irrAfterTax) + ' after ' + taxPct + '% tax on income. '
+      + 'The figures at the top and the hurdles use the monthly cash flow, which earns the rent sooner, and hurdle 4 also taxes the gain on sale.</p></article>';
+  }
+  // How the sale price and the returns move if the homes sell at a lower or higher NIY than the one entered.
+  // Everything else in the deal is left as it is. Not shown for a vacant sale, where the sale price is typed.
+  function exitSensitivity(state, base) {
+    const entered = Number(state && state.exitYield);
+    if (!(entered > 0) || !base || !base.schedule) return null;
+    if (engaged && deal && deal.portfolio && deal.portfolio.route === 'vacant') return null;
+    const rows = [];
+    [-1, -0.5, -0.25, 0, 0.25, 0.5, 1].forEach((step) => {
+      const niy = entered + step;
+      if (!(niy > 0)) return;
+      let result = base;
+      if (step !== 0) {
+        const copy = JSON.parse(JSON.stringify(state));
+        copy.exitYield = niy;
+        result = UW.compute(copy);
+      }
+      if (!result || result.errors && result.errors.length || !result.schedule) return;
+      rows.push({
+        niy: niy,
+        entered: step === 0,
+        sale: result.exitValue,
+        unlevered: result.unlevered && result.unlevered.irr,
+        levered: result.levered && result.levered.irr,
+        multiple: result.levered && result.levered.multiple,
+        profit: result.schedule.reduce((total, row) => total + (Number(row.lev) || 0), 0)
+      });
+    });
+    return rows.length > 1 ? rows : null;
+  }
+  function sensitivityHtml(rows) {
+    if (!rows || rows.length < 2) return '';
+    const money = (v) => v == null || !Number.isFinite(v) ? '—' : (v < 0 ? '−' : '') + '£' + Math.round(Math.abs(v)).toLocaleString('en-GB');
+    const pct1 = (v) => v == null || !Number.isFinite(v) ? '—' : (v * 100).toFixed(1) + '%';
+    const niyText = (v) => (Math.round(v * 100) / 100).toFixed(2) + '%';
+    return '<article class="bd-chart deal-years deal-sens"><h2>If the exit NIY changes</h2><div class="deal-years-wrap"><table class="year-table"><thead><tr><th>Exit NIY</th><th>Sale price</th><th>Return before the loan</th><th>Return after the loan</th><th>Equity multiple</th><th>Profit after the loan</th></tr></thead><tbody>'
+      + rows.map((r) => '<tr' + (r.entered ? ' class="yt-key"' : '') + '><th scope="row">' + niyText(r.niy) + (r.entered ? ' (entered)' : '') + '</th><td>' + money(r.sale) + '</td><td>' + pct1(r.unlevered) + '</td><td>' + pct1(r.levered) + '</td><td>'
+        + (r.multiple == null || !Number.isFinite(r.multiple) ? '—' : r.multiple.toFixed(2) + 'x') + '</td><td>' + money(r.profit) + '</td></tr>').join('')
+      + '</tbody></table></div><p class="foot">Only the exit NIY changes: the price, rent, costs and loan stay as entered. A higher exit NIY means a lower sale price. Returns and profit are before tax, on the monthly cash flow.</p></article>';
+  }
   function current() {
     if (typeof UW === 'undefined' || !UW.compute || !UW.state || !config) return null;
     if (engaged) applyDeal(deal);
@@ -485,6 +576,8 @@
     }
     metrics.downside = downsideMetrics();
     lastFigures = {
+      years: yearly(base),
+      exitSens: exitSensitivity(UW.state, base),
       unlevered: base.unlevered && base.unlevered.irr,
       levered: base.levered && base.levered.irr,
       multiple: base.levered && base.levered.multiple,
@@ -907,14 +1000,23 @@
     const tabBtn = (id, label) => '<button type="button" data-deal-tab="' + id + '" class="' + (dealTab === id ? 'on' : '') + '">' + label + '</button>';
     const saved = library();
     const savedNow = engaged && deal && deal.title && saved.some((item) => item.name === deal.title) ? deal.title : '';
+    teamCheck();
+    const teamNow = team.list && engaged && deal && deal.title && team.list.some((item) => item.name === deal.title) ? deal.title : '';
+    const teamMenu = !team.on ? '' : '<hr>'
+      + (team.list ? '<label class="deal-ex">Team deals<select id="deal-team"><option value="">' + (team.list.length ? 'Choose a team deal' : 'None saved yet') + '</option>' + team.list.map((item) => '<option value="' + esc(item.name) + '"' + (teamNow === item.name ? ' selected' : '') + '>' + esc(item.name) + (item.savedBy || item.savedAt ? ' (' + esc([item.savedBy, item.savedAt].filter(Boolean).join(', ')) + ')' : '') + '</option>').join('') + '</select></label>'
+        : '<button type="button" id="deal-team-show">Show team deals</button>')
+      + (teamNow ? '<button type="button" id="deal-team-drop">Remove from team deals</button>' : '');
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? (deal && deal.title ? deal.title : 'Your deal') : 'Test a deal');
     const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
       + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + '</div><span class="spacer"></span>'
+      + (engaged ? '<button type="button" id="deal-quick-save" class="btn" title="Saves this deal under its name so you can open it again from File.">Save deal</button>' : '')
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
-      + '<label class="deal-ex">Saved on this computer<select id="deal-saved"><option value="">' + (saved.length ? 'Choose a saved deal' : 'None saved yet') + '</option>' + saved.map((item) => '<option value="' + esc(item.name) + '"' + (savedNow === item.name ? ' selected' : '') + '>' + esc(item.name) + ' (' + esc(item.savedAt || '') + ')</option>').join('') + '</select></label>'
-      + '<button type="button" id="deal-keep">Save on this computer</button>' + (savedNow ? '<button type="button" id="deal-drop">Remove from saved</button>' : '')
+      + '<label class="deal-ex">Saved on this computer<select id="deal-saved"><option value="">' + (saved.length ? 'Choose a saved deal' : 'None saved yet') + '</option>' + saved.map((item) => '<option value="' + esc(item.name) + '"' + (savedNow === item.name ? ' selected' : '') + '>' + esc(item.name) + ' (' + esc([item.by, item.savedAt].filter(Boolean).join(', ')) + ')</option>').join('') + '</select></label>'
+      + '<button type="button" id="deal-keep">Save with a new name</button>' + (savedNow ? '<button type="button" id="deal-drop">Remove from saved</button>' : '')
+      + teamMenu
+      + (who() ? '<button type="button" id="deal-who">Saving as ' + esc(who()) + ': change</button>' : '')
       + '<hr><button type="button" id="deal-load">Open a deal file</button><button type="button" id="deal-save">Download the deal file</button><button type="button" id="deal-clear">Start blank</button>'
       + (engaged ? '<hr><button type="button" id="deal-note">Export results (dashboard)</button><button type="button" id="deal-xlsx">Export model (Excel)</button>' : '')
       + '</div></details><input id="deal-file" type="file" accept="application/json,.json" hidden></div>'
@@ -964,7 +1066,7 @@
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
       pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + niyWork + strip + needs + rentsHtml()
+        + figs + niyWork + strip + needs + sensitivityHtml(lf.exitSens) + yearsHtml(lf.years) + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
@@ -1047,6 +1149,19 @@
       return Array.isArray(list) ? list.filter((item) => item && item.name && item.deal) : [];
     } catch (error) { return []; }
   }
+  // Who is saving. There is no sign-in, so the name is asked once and remembered in this browser.
+  const WHOKEY = 'ed-deal-user';
+  function who() { try { return String(localStorage.getItem(WHOKEY) || '').trim(); } catch (error) { return ''; } }
+  function askWho(change) {
+    const have = who();
+    if (have && !change) return have;
+    const asked = window.prompt('Your name. It is shown next to the deals you save.', have);
+    if (asked == null) return change ? have : null;
+    const name = String(asked).replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!name) return change ? have : null;
+    try { localStorage.setItem(WHOKEY, name); } catch (error) { /* private mode */ }
+    return name;
+  }
   function keepDeal(name) {
     if (!engaged || !deal) return false;
     const title = String(name || deal.title || '').trim().slice(0, 80);
@@ -1055,13 +1170,102 @@
     const copy = JSON.parse(JSON.stringify(deal));
     copy.hurdles = hurdlesNow();
     const list = library().filter((item) => item.name !== title);
-    list.unshift({name: title, savedAt: new Date().toISOString().slice(0, 10), deal: copy});
-    try { localStorage.setItem(LIBKEY, JSON.stringify(list.slice(0, 30))); } catch (error) { return false; }
+    list.unshift({name: title, savedAt: new Date().toISOString().slice(0, 10), by: who(), deal: copy});
+    try { localStorage.setItem(LIBKEY, JSON.stringify(list.slice(0, 150))); } catch (error) { return false; }
     remember();
     return true;
   }
   function dropDeal(name) {
     try { localStorage.setItem(LIBKEY, JSON.stringify(library().filter((item) => item.name !== name))); } catch (error) { /* private mode */ }
+  }
+  // Team deals: saved through the site's server function behind the team passcode, so the same list shows on
+  // every computer. The deals are held privately; nothing is added to the public site. The File menu only shows
+  // the team list once the server function reports that the team store is switched on.
+  const PASSKEY = 'dealsAskPass';
+  const team = {on: false, asked: false, list: null};
+  const TEAM_ERR = {
+    wrong_passcode: 'That passcode was not accepted.',
+    no_passcode: 'The team passcode is needed.',
+    unreachable: 'The team store could not be reached. Check the connection and try again.',
+    too_large: 'This deal is too large to save for the team.',
+    not_found: 'That deal is no longer in the team list.'
+  };
+  function teamErr(code) { return TEAM_ERR[code] || 'The team store did not respond as expected. Try again.'; }
+  function teamUrl() { return typeof SUPA_URL !== 'undefined' && SUPA_URL ? SUPA_URL + '/functions/v1/ask-deals' : ''; }
+  function teamHeaders() { const anon = typeof SUPA_KEY !== 'undefined' ? SUPA_KEY : ''; return {'content-type': 'application/json', apikey: anon, Authorization: 'Bearer ' + anon}; }
+  function teamPass() { try { return localStorage.getItem(PASSKEY) || ''; } catch (error) { return ''; } }
+  function setTeamPass(value) { try { if (value) localStorage.setItem(PASSKEY, value); else localStorage.removeItem(PASSKEY); } catch (error) { /* private mode */ } }
+  async function teamCall(action, extra) {
+    let pass = teamPass();
+    if (!pass) {
+      pass = String(window.prompt('Team passcode (the same one Ask Deals uses). It is asked once on this computer.') || '').trim();
+      if (!pass) return {error: 'no_passcode'};
+    }
+    let response;
+    try { response = await fetch(teamUrl(), {method: 'POST', headers: teamHeaders(), body: JSON.stringify(Object.assign({passcode: pass, action: action}, extra || {}))}); } catch (error) { return {error: 'unreachable'}; }
+    let data = null;
+    try { data = await response.json(); } catch (error) { data = null; }
+    if (response.status === 401) { setTeamPass(''); team.list = null; return {error: 'wrong_passcode'}; }
+    if (!response.ok) return {error: data && data.error || 'failed'};
+    setTeamPass(pass);
+    return data || {};
+  }
+  async function teamRefresh() {
+    const out = await teamCall('deals.list');
+    if (!out.error) team.list = Array.isArray(out.deals) ? out.deals : [];
+    schedulePaint();
+    return out;
+  }
+  // Asked once per page load: is the team store switched on?
+  function teamCheck() {
+    if (team.asked || !teamUrl() || typeof fetch !== 'function') return;
+    team.asked = true;
+    fetch(teamUrl(), {method: 'GET', headers: teamHeaders()}).then((response) => response.ok ? response.json() : null).then((info) => {
+      team.on = !!(info && info.deals);
+      if (!team.on) return;
+      if (teamPass()) teamRefresh(); else schedulePaint();
+    }).catch(() => { team.on = false; });
+  }
+  function teamSave(title) {
+    const copy = JSON.parse(JSON.stringify(deal));
+    copy.title = title;
+    copy.schema = 'ed-deal-1';
+    copy.hurdles = hurdlesNow();
+    return teamCall('deals.save', {name: title, by: who(), deal: copy});
+  }
+  // The Save deal button: one click saves the open deal under its name, on this computer and, when the team
+  // store is on, for the team as well. It asks for a name only if the deal has none, or when renaming.
+  async function saveDeal(rename) {
+    if (!engaged || !deal) { fileMessage = 'There is no deal to save yet. Type the inputs or open a deal file first.'; schedulePaint(); return; }
+    let title = String(deal.title || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!title || rename) {
+      const asked = window.prompt('Name this deal', title);
+      if (asked == null) return;
+      title = String(asked).replace(/\s+/g, ' ').trim().slice(0, 80);
+    }
+    if (!title) { fileMessage = 'The deal was not saved. Give it a name.'; schedulePaint(); return; }
+    const by = askWho();
+    if (!by) { fileMessage = 'The deal was not saved. Your name is needed so the list shows who saved it.'; schedulePaint(); return; }
+    if (!keepDeal(title)) { fileMessage = 'The deal was not saved. This browser blocked saving.'; schedulePaint(); return; }
+    if (!team.on) { fileMessage = 'Saved "' + title + '" by ' + by + ', on this computer. Open it again from File, Saved on this computer.'; schedulePaint(); return; }
+    const out = await teamSave(title);
+    if (out.error) { fileMessage = 'Saved "' + title + '" on this computer, but not for the team. ' + teamErr(out.error); schedulePaint(); return; }
+    fileMessage = 'Saved "' + title + '" by ' + by + ', for the team and on this computer. Open it again from File, Team deals.';
+    await teamRefresh();
+  }
+  async function teamOpen(name) {
+    const out = await teamCall('deals.get', {name: name});
+    if (out.error || !out.deal) { fileMessage = teamErr(out.error); if (out.error === 'not_found') await teamRefresh(); else schedulePaint(); return; }
+    useParsed(out.deal);
+    fileMessage = 'Opened the team deal "' + name + '". The hurdles have been run again.';
+    schedulePaint();
+  }
+  async function teamDrop(name) {
+    if (!name || !window.confirm('Remove "' + name + '" from the team deals? Nobody will be able to open it from the list. The deal stays open here.')) return;
+    const out = await teamCall('deals.delete', {name: name});
+    if (out.error) { fileMessage = 'Not removed. ' + teamErr(out.error); schedulePaint(); return; }
+    fileMessage = 'Removed from the team deals.';
+    await teamRefresh();
   }
   function ingest(text, fileName) {
     try {
@@ -1446,13 +1650,7 @@
       if (chosen) useParsed(JSON.parse(JSON.stringify(chosen.deal)));
     };
     const keepBtn = node.querySelector('#deal-keep');
-    if (keepBtn) keepBtn.onclick = () => {
-      if (!engaged || !deal) { fileMessage = 'There is no deal to save yet. Type the inputs or open a deal file first.'; schedulePaint(); return; }
-      const name = window.prompt('Name this deal', deal.title || '');
-      if (name == null) return;
-      fileMessage = keepDeal(name) ? 'Saved on this computer as "' + deal.title + '". Find it under File, Saved on this computer.' : 'The deal was not saved. Give it a name.';
-      schedulePaint();
-    };
+    if (keepBtn) keepBtn.onclick = () => saveDeal(true);
     const dropBtn = node.querySelector('#deal-drop');
     if (dropBtn) dropBtn.onclick = () => {
       if (!deal || !deal.title || !window.confirm('Remove "' + deal.title + '" from the saved deals on this computer? The deal stays open.')) return;
@@ -1460,6 +1658,16 @@
       fileMessage = 'Removed from the saved deals on this computer.';
       schedulePaint();
     };
+    const whoBtn = node.querySelector('#deal-who');
+    if (whoBtn) whoBtn.onclick = () => { askWho(true); schedulePaint(); };
+    const quickSave = node.querySelector('#deal-quick-save');
+    if (quickSave) quickSave.onclick = () => saveDeal();
+    const teamShow = node.querySelector('#deal-team-show');
+    if (teamShow) teamShow.onclick = async () => { const out = await teamRefresh(); if (out.error) { fileMessage = teamErr(out.error); schedulePaint(); } };
+    const teamPick = node.querySelector('#deal-team');
+    if (teamPick) teamPick.onchange = () => { if (teamPick.value) teamOpen(teamPick.value); };
+    const teamDropBtn = node.querySelector('#deal-team-drop');
+    if (teamDropBtn) teamDropBtn.onclick = () => teamDrop(deal && deal.title);
     const clearBtn = node.querySelector('#deal-clear');
     if (clearBtn) clearBtn.onclick = () => clearDeal();
     const body = document.getElementById('deal_body');
