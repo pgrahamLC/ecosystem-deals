@@ -165,3 +165,4 @@ html body .deal-v2 .year-table thead th { color: var(--site-mut, #52606d); font-
 html body .deal-v2 .year-table th[scope="row"] { text-align: left; font-weight: 400; white-space: normal; }
 html body .deal-v2 .year-table tr.yt-key th, html body .deal-v2 .year-table tr.yt-key td { font-weight: 700; }
 html body .deal-v2 .year-table tr.yt-gap th, html body .deal-v2 .year-table tr.yt-gap td { border-top: 2px solid var(--site-line, #e5e7eb); }
+html body .deal-v2 .deal-sens .year-table thead th:first-child { text-align: left; }

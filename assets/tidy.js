@@ -157,8 +157,9 @@
       if (/^(Medians use|HM Land Registry Price Paid extracts|Observed transactions|All-size evidence|Low and high are|Click a postcode sector|In this evidence file|Agent market views|Where the auctioneer did not print|Official monthly UC|Choose the full property postcode)/.test((p.textContent || '').trim())) p.hidden = true;
     });
     // The yield evidence tables are working notes for analysts (derived and unverified yields); hidden from the pages.
+    // The Model is left alone: its NIY tables are the user's own deal figures.
     document.querySelectorAll('[id$="_view"] h2, [id$="_view"] h3').forEach(function (h) {
-      if (/\bNIY\b|^Yield evidence|yield by area and asset/i.test(h.textContent || '')) { const box = h.closest('section, article, .card, .cx-card') || h.parentElement; if (box && !box.closest('#dev_body')) box.hidden = true; }
+      if (/\bNIY\b|^Yield evidence|yield by area and asset/i.test(h.textContent || '')) { const box = h.closest('section, article, .card, .cx-card') || h.parentElement; if (box && !box.closest('#dev_body') && !box.closest('.deal-v2')) box.hidden = true; }
     });
   }
   // A couple of project-made labels in plain words. Figures and inputs are never touched.

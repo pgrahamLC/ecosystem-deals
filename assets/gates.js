@@ -516,6 +516,45 @@
       + '</tbody></table></div><p class="foot">On these yearly totals the return after the loan is ' + pct1(years.irr) + ' before tax and ' + pct1(years.irrAfterTax) + ' after ' + taxPct + '% tax on income. '
       + 'The figures at the top and the hurdles use the monthly cash flow, which earns the rent sooner, and hurdle 4 also taxes the gain on sale.</p></article>';
   }
+  // How the sale price and the returns move if the homes sell at a lower or higher NIY than the one entered.
+  // Everything else in the deal is left as it is. Not shown for a vacant sale, where the sale price is typed.
+  function exitSensitivity(state, base) {
+    const entered = Number(state && state.exitYield);
+    if (!(entered > 0) || !base || !base.schedule) return null;
+    if (engaged && deal && deal.portfolio && deal.portfolio.route === 'vacant') return null;
+    const rows = [];
+    [-1, -0.5, -0.25, 0, 0.25, 0.5, 1].forEach((step) => {
+      const niy = entered + step;
+      if (!(niy > 0)) return;
+      let result = base;
+      if (step !== 0) {
+        const copy = JSON.parse(JSON.stringify(state));
+        copy.exitYield = niy;
+        result = UW.compute(copy);
+      }
+      if (!result || result.errors && result.errors.length || !result.schedule) return;
+      rows.push({
+        niy: niy,
+        entered: step === 0,
+        sale: result.exitValue,
+        unlevered: result.unlevered && result.unlevered.irr,
+        levered: result.levered && result.levered.irr,
+        multiple: result.levered && result.levered.multiple,
+        profit: result.schedule.reduce((total, row) => total + (Number(row.lev) || 0), 0)
+      });
+    });
+    return rows.length > 1 ? rows : null;
+  }
+  function sensitivityHtml(rows) {
+    if (!rows || rows.length < 2) return '';
+    const money = (v) => v == null || !Number.isFinite(v) ? '—' : (v < 0 ? '−' : '') + '£' + Math.round(Math.abs(v)).toLocaleString('en-GB');
+    const pct1 = (v) => v == null || !Number.isFinite(v) ? '—' : (v * 100).toFixed(1) + '%';
+    const niyText = (v) => (Math.round(v * 100) / 100).toFixed(2) + '%';
+    return '<article class="bd-chart deal-years deal-sens"><h2>If the exit NIY changes</h2><div class="deal-years-wrap"><table class="year-table"><thead><tr><th>Exit NIY</th><th>Sale price</th><th>Return before the loan</th><th>Return after the loan</th><th>Equity multiple</th><th>Profit after the loan</th></tr></thead><tbody>'
+      + rows.map((r) => '<tr' + (r.entered ? ' class="yt-key"' : '') + '><th scope="row">' + niyText(r.niy) + (r.entered ? ' (entered)' : '') + '</th><td>' + money(r.sale) + '</td><td>' + pct1(r.unlevered) + '</td><td>' + pct1(r.levered) + '</td><td>'
+        + (r.multiple == null || !Number.isFinite(r.multiple) ? '—' : r.multiple.toFixed(2) + 'x') + '</td><td>' + money(r.profit) + '</td></tr>').join('')
+      + '</tbody></table></div><p class="foot">Only the exit NIY changes: the price, rent, costs and loan stay as entered. A higher exit NIY means a lower sale price. Returns and profit are before tax, on the monthly cash flow.</p></article>';
+  }
   function current() {
     if (typeof UW === 'undefined' || !UW.compute || !UW.state || !config) return null;
     if (engaged) applyDeal(deal);
@@ -538,6 +577,7 @@
     metrics.downside = downsideMetrics();
     lastFigures = {
       years: yearly(base),
+      exitSens: exitSensitivity(UW.state, base),
       unlevered: base.unlevered && base.unlevered.irr,
       levered: base.levered && base.levered.irr,
       multiple: base.levered && base.levered.multiple,
@@ -1017,7 +1057,7 @@
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
       pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + niyWork + strip + needs + yearsHtml(lf.years) + rentsHtml()
+        + figs + niyWork + strip + needs + sensitivityHtml(lf.exitSens) + yearsHtml(lf.years) + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
