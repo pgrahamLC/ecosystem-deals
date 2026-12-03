@@ -403,9 +403,17 @@
       13: 'type the tenant income, which needs to be at least 1.25 times the rent',
       14: 'tick the lease box once at least 7 years remain when you sell'
     };
-    const n = result.binding && result.binding.n;
+    // Advice comes from a hurdle that fails on the numbers. The tightest hurdle can still be passing, so it is used
+    // only when it is itself a fail. With no numeric fail, the only thing left is evidence.
+    const failing = (result.gates || []).filter((g) => g.status === 'fail');
+    if (!failing.length) {
+      const amber = (result.gates || []).filter((g) => g.status === 'amber').map((g) => g.n);
+      return 'Next: the numbers clear every hurdle. Get the evidence for hurdle' + (amber.length === 1 ? ' ' : 's ') + amber.join(', ') + ' (listed below); until then it is not a pass.';
+    }
+    const pick = result.binding && result.binding.status === 'fail' ? result.binding : failing[0];
+    const n = pick && pick.n;
     const tip = tips[n] || 'fix the first hurdle that is not clear';
-    if (result.maxLtv === 0) return 'Next: lower the price or raise the rent, because the rent return is too low for any loan, and ' + result.fails + ' of 14 hurdles are not clear.';
+    if (result.maxLtv === 0 && failing.length) return 'Next: lower the price or raise the rent, because the rent return is too low for any loan, and ' + result.fails + ' of 14 hurdles are not clear.';
     return 'Next: ' + tip + ', and ' + result.fails + ' of 14 hurdles are not clear.';
   }
   function field(id, label, value, help, isDefault) {
@@ -536,7 +544,10 @@
       + field('gate-income', 'Tenant contract income, £', operatorIncome, 'What the tenant is contracted to receive. Leave blank if it is not on file. A blank is not a pass.')
       + field('gate-cheque', 'Most you can invest, £', cheque, 'Leave blank if this has not been set.')
       + '</div></div></section>';
-    const verdictWord = result && result.verdict ? result.verdict : 'Not ready';
+    // FAIL only when a hurdle fails on the numbers. When everything left is paperwork, say so: the numbers clear, but
+    // it is still not a pass until the evidence is on file.
+    const numericFail = !!(result && result.gates && result.gates.some((g) => g.status === 'fail'));
+    const verdictWord = result && result.verdict ? (result.verdict === 'PASS' ? 'PASS' : (numericFail ? 'FAIL' : 'NEEDS EVIDENCE')) : 'Not ready';
     const tone = verdictWord === 'PASS' ? 'pass' : (verdictWord === 'FAIL' ? 'fail' : 'wait');
     const priceShown = engaged ? file.portfolio.price : state.price;
     const loanShown = engaged ? file.debt.ltvPct : state.ltv;
@@ -613,7 +624,7 @@
         + '</div></section>';
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the sale yield and the rent cut you typed.' : 'The worse case is a sale yield 0.5 points higher and rent 10% lower.';
-      pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
+      pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
         + figs + strip + needs + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
