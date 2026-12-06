@@ -1,17 +1,17 @@
 # Auction collection
 
-Checked: 2026-12-05T20:36:27.584Z
+Checked: 2026-12-06T07:42:15.003Z
 
-Fresh: 953; stale: 451; commercial lots are kept and tagged, not dropped.
+Fresh: 893; stale: 510; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
-- Manchester: 300
-- Glasgow: 98
-- Edinburgh: 27
+- Manchester: 298
+- Glasgow: 94
+- Edinburgh: 26
 - Bristol: 76
 - Cheltenham: 52
-- Liverpool: 212
-- Cheshire: 87
+- Liverpool: 160
+- Cheshire: 86
 - Birmingham: 101
 
 ## Source coverage
@@ -35,8 +35,8 @@ Fresh: 953; stale: 451; commercial lots are kept and tagged, not dropped.
 - **Network Auctions**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Login or bot challenge refused
 - **iamsold**: live; 1 lots (Liverpool 1); tags Auction 1. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "L3 0AZ" on https://www.iamsold.co.uk/available-properties/
 - **EIG**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
-- **Countrywide Property Auctions**: live; 65 lots (Liverpool 61, Cheshire 2, Manchester 2); tags Auction 65. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CH41 9BX" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=377300
-- **Town And Country**: live; 20 lots (Glasgow 4, Cheshire 4, Birmingham 2, Edinburgh 1, Manchester 6, Liverpool 1, Bristol 2); tags Auction 20. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "B92 7BT" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
+- **Countrywide Property Auctions**: live; 10 lots (Liverpool 9, Cheshire 1); tags Auction 10. Public catalogue pages read. Commercial lots are included and tagged. Spot-check failed: This operation was aborted This operation was aborted; This operation was aborted
+- **Town And Country**: live; 15 lots (Cheshire 4, Birmingham 2, Manchester 6, Liverpool 1, Bristol 2); tags Auction 15. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "B92 7BT" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true This operation was aborted
 - **Bradleys**: failed; 0 lots (none); tags none. Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)
 - **Bruton Knowles**: live; 28 lots (Cheltenham 24, Birmingham 3, Bristol 1); tags Auction 28. Public catalogue pages read. Commercial lots are included and tagged. 
 - **Moore Allen Innocent**: failed; 0 lots (none); tags none. HTTP 403: https://www.mooreallen.co.uk/property-auctions; Login or captcha at https://www.mooreallen.co.uk/property-auctions (page 1)
