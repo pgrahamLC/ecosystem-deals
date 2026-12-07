@@ -28,15 +28,18 @@ test('find_properties returns engine figures and respects the filters', () => {
   for (const p of pass.properties) { assert.equal(p.ready_to_recommend, true); assert.equal(p.not_ready_because, undefined); assert.equal(p.bedrooms_assumed, undefined); assert.equal(p.figures_checked_on_auction_page, true); assert.match(p.verdict_at_guide, /Clears|Passes/); assert.ok(p.max_bid >= p.guide_price * 0.99); assert.ok(p.best_contract); }
   const check = run('find_properties', {status: 'check_first', limit: 5});
   for (const p of check.properties) { assert.equal(p.ready_to_recommend, false); assert.ok(p.not_ready_because.length); for (const k of p.not_ready_because) assert.ok(check.not_ready_meanings[k], k); }
-  const priory = run('get_property', {query: '131 Priory Road L4'});
   // 131 Priory Road was once held at a £18,000 guide with no bedrooms; its lot page says £130,000+, 5-bed end terrace.
-  assert.equal(priory.found, true);
-  assert.equal(priory.guide_price, 130000);
-  assert.equal(priory.bedrooms_assumed, undefined);
-  assert.equal(priory.figures_checked_on_auction_page, true);
-  assert.equal(priory.ready_to_recommend, false);
-  assert.ok(priory.max_bid < priory.guide_price, 'fails at its real guide');
-  assert.match(priory.distress_signal, /None recorded/);
+  // The lot leaves the live list once it sells, so its figures are only checked while it is still for sale.
+  if (ectx.files.lots.some((l) => /^131 Priory Road/.test(l.address || ''))) {
+    const priory = run('get_property', {query: '131 Priory Road L4'});
+    assert.equal(priory.found, true);
+    assert.equal(priory.guide_price, 130000);
+    assert.equal(priory.bedrooms_assumed, undefined);
+    assert.equal(priory.figures_checked_on_auction_page, true);
+    assert.equal(priory.ready_to_recommend, false);
+    assert.ok(priory.max_bid < priory.guide_price, 'fails at its real guide');
+    assert.match(priory.distress_signal, /None recorded/);
+  }
   const cheap = run('find_properties', {status: 'all', max_price: 60000, area: 'Salford'});
   assert.equal(cheap.area, 'Manchester');
   for (const p of cheap.properties) assert.ok(p.guide_price <= 60000);
@@ -49,6 +52,27 @@ test('get_property finds a property by street and gives costs and hurdles', () =
   assert.equal(got.guide_price, first.guide_price);
   assert.ok(got.purchase_costs.length >= 4);
   assert.equal(run('get_property', {query: 'zzzz nowhere'}).found, false);
+});
+
+test('list_contracts carries the tender market from BiP Tracker and the official notices together', () => {
+  // A small official feed that pairs with the first BiP Tracker notice on file.
+  const first = ectx.bip.notices[0];
+  const feed = {fetched: '2026-12-07', notices: [
+    {id: '300001-2026', ocid: 'ocds-h6vhtk-0000zz', source: 'Find a Tender', kind: first.kind === 'pre-market' ? 'pre-market' : 'open', title: first.title, buyer: first.buyer, deadline: first.deadline, published: first.published, url: 'https://fts.example/300001',
+      region: first.region, detail: {starts: '2027-04-01', term_years: 5, max_term_years: 10, procedure: 'Open procedure'}},
+    {id: '300002-2026', ocid: 'ocds-h6vhtk-0000yy', source: 'Find a Tender', kind: 'award', title: 'A refuge service somewhere', buyer: 'X Council', value: 100000, published: '2026-12-01', url: 'https://fts.example/300002', region: 'UKD', suppliers: ['Winner Ltd']}]};
+  const withFeed = Object.assign({}, ectx, {official: feed});
+  const out = JSON.parse(A.runTool('list_contracts', {}, withFeed).content);
+  const m = out.tender_market;
+  assert.ok(m, 'the tender market is in the answer');
+  assert.equal(m.notices_on_both_sources, 1);
+  assert.equal(m.awards_last_four_months, 1);
+  assert.equal(m.who_is_winning[0].name, 'Winner Ltd');
+  assert.ok(Array.isArray(m.what_it_says) && m.what_it_says.length >= 1);
+  const paired = m.live_notices.find((n) => n.title === first.title);
+  if (paired) { assert.match(paired.stated_in_the_official_notice, /^5 years from Apr 2027, up to 10 with extensions · Open procedure$/); assert.equal(paired.links.length, 2); }
+  // Without the official feed the market is still worked from BiP Tracker alone.
+  assert.equal(run('list_contracts', {}).tender_market.notices_on_both_sources, 0);
 });
 
 test('list_contracts filters by area and timing', () => {

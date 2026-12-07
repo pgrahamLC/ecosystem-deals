@@ -69,6 +69,11 @@ export function facts(opts) {
   const shortlist = clean.concat(check, lower);
   const newOnes = opts.previous ? shortlist.filter((s) => !before.has(s.site.id)) : [];
   const fc = E.forecast(R, read('data/tenders/bip.json', null));
+  // The weekly pull from Find a Tender and Contracts Finder: keyword matches not yet reviewed, and awards of notices we watch.
+  const off = E.officialNew ? E.officialNew(R, read('data/tenders/bip.json', null), read('data/tenders/official.json', null)) : null;
+  const notice = (n) => ({title: n.title, buyer: n.buyer, closes: n.deadline || null, value: n.value || null, won_by: n.suppliers ? n.suppliers.slice(0, 3) : undefined});
+  // BiP Tracker and the official notices as one book, for the tender figures.
+  const book = E.tenderBook ? E.tenderBook(R, read('data/tenders/bip.json', null), read('data/tenders/official.json', null)) : null;
   const by = (key) => (fc.find((b) => b.key === key) || {rows: []}).rows;
   const contract = (r) => ({name: r.contract.req.name, buyer: r.contract.req.buyer, when: r.label, closes: r.contract.stage.deadline || null, days_left: r.contract.daysLeft});
   const closing = by('now').filter((r) => r.contract.daysLeft != null && r.contract.daysLeft >= 0 && r.contract.daysLeft <= 45).sort((a, b) => a.contract.daysLeft - b.contract.daysLeft);
@@ -85,7 +90,12 @@ export function facts(opts) {
     buy: {underwritten: ok.length, pass_clean: clean.length, clear_but_check_price: check.length, pass_at_lower_bid: lower.length,
       top_pass: clean.slice(0, 3).map((s) => row(s, true)), top_check: check.slice(0, 3).map((s) => row(s, true)), top_lower: lower.slice(0, 3).map((s) => row(s, true)),
       new_on_shortlist_since_last_week: opts.previous ? newOnes.slice(0, 5).map((s) => row(s, false)) : 'first briefing'},
-    contracts: {closing_within_45_days: closing.slice(0, 6).map(contract), opening_next_6_months: by('soon').slice(0, 6).map(contract), new_tenders_not_on_file: E.bipNew ? E.bipNew(R, read('data/tenders/bip.json', null)).length : 0},
+    contracts: {closing_within_45_days: closing.slice(0, 6).map(contract), opening_next_6_months: by('soon').slice(0, 6).map(contract), new_tenders_not_on_file: E.bipNew ? E.bipNew(R, read('data/tenders/bip.json', null)).length : 0,
+      official_notices_to_review: off && off.checked ? {checked: off.checked, count: off.tenders.length, closing_first: off.tenders.filter((n) => n.kind === 'open').slice(0, 3).map(notice),
+        awards_of_notices_we_watched: off.awards.filter((n) => n.watched).slice(0, 3).map(notice)} : 'not pulled yet',
+      tender_market: book && book.rows.length ? {open_for_bids: book.stats.open, open_stated_value: book.stats.open_value, closing_within_30_days: book.stats.closing_30_days, next_deadline: book.stats.next_deadline,
+        before_the_tender: book.stats.pre_market, awards_last_four_months: book.stats.awards, typical_term_years: book.stats.median_term_years, most_awards: book.stats.winners.slice(0, 3).map((w) => ({supplier: w.name, awards: w.awards, value: w.value || null})),
+        what_it_says: book.stats.takeaways.slice(0, 5)} : 'not pulled yet'},
     distress: {new_insolvency_events: (ins.newEvents || []).slice(0, 6), companies_in_insolvency: ins.totals || null},
     auction_coverage: {houses_read: (cov.sources || []).filter((x) => x.status === 'live').length, blocked_or_failed: quiet.filter((x) => x.status === 'failed').map((x) => x.name),
       no_lots_in_our_areas: quiet.filter((x) => x.status === 'live').map((x) => x.name)},

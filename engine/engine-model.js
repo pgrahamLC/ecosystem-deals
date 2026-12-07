@@ -105,7 +105,8 @@
   function monthOf(text) {
     const t = String(text || '');
     let m = t.match(/(20\d{2})-(\d{2})(?:-(\d{2}))?/);
-    if (m) return {y: +m[1], m: +m[2], exact: true};
+    // "2028-29" is a financial year, not month 29: read it as about the middle of the first year.
+    if (m && +m[2] >= 1 && +m[2] <= 12) return {y: +m[1], m: +m[2], exact: true};
     m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})/i);
     if (m) return {y: +m[3], m: MON3[m[2].toLowerCase()], exact: true};
     m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})/i);
@@ -177,6 +178,260 @@
     return list.filter(function (n) { return !n.framework || !names.some(function (nm) { return nm.indexOf(n.framework) >= 0; }); })
       .filter(function (n) { return n.kind !== 'open' || !n.deadline || n.deadline >= R.today; })
       .sort(function (a, b) { return order[a.kind] - order[b.kind] || String(a.deadline || b.published).localeCompare(String(b.deadline || a.published)); });
+  }
+
+  // Notices from the official feed (data/tenders/official.json: Find a Tender and Contracts Finder) that are not
+  // already in front of us. A tender is left out when BiP Tracker carries the same notice or a contract on the
+  // Partners site cites it. An award is always shown, and is flagged when it answers something we were watching.
+  function plainTitle(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // Two notices are the same when their titles match, or one title holds the other (BiP sometimes shortens them).
+  function sameTitle(a, b) {
+    return a.length >= 12 && b.length >= 12 && (a === b || (Math.min(a.length, b.length) >= 20 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)));
+  }
+  // The official notice behind a BiP Tracker row, so the row can link to the source as well. Tenders before awards.
+  function officialFor(bipNotice, official) {
+    const t = plainTitle(bipNotice && bipNotice.title);
+    const hits = ((official && official.notices) || []).filter(function (n) { return sameTitle(plainTitle(n.title), t); });
+    return hits.filter(function (n) { return n.kind !== 'award'; })[0] || hits[0] || null;
+  }
+  function officialNew(R, bip, official) {
+    const feed = official || (bip && bip.official) || null;
+    const list = (feed && feed.notices) || [];
+    const bipTitles = ((bip && bip.notices) || []).map(function (n) { return plainTitle(n.title); });
+    const cited = (R.contracts || []).map(function (c) { return JSON.stringify((c.fw && c.fw.sources) || []); }).join(' ');
+    const sameAsBip = function (n) {
+      const t = plainTitle(n.title);
+      return bipTitles.some(function (b) { return sameTitle(b, t); });
+    };
+    const onFile = function (n) { return !!((String(n.id || '').length >= 6 && cited.indexOf(n.id) >= 0) || (String(n.ocid || '').length >= 8 && cited.indexOf(n.ocid) >= 0)); };
+    const today = R.today;
+    const live = list.filter(function (n) { return n.kind === 'pre-market' || (n.kind === 'open' && (!n.deadline || n.deadline >= today)); });
+    const order = {open: 0, 'pre-market': 1};
+    const tenders = live.filter(function (n) { return !sameAsBip(n) && !onFile(n); }).sort(function (a, b) {
+      return order[a.kind] - order[b.kind] || (a.kind === 'open' ? String(a.deadline || '9').localeCompare(String(b.deadline || '9')) : String(b.published || '').localeCompare(String(a.published || '')));
+    });
+    const awards = list.filter(function (n) { return n.kind === 'award'; }).map(function (n) { return sameAsBip(n) || onFile(n) ? Object.assign({}, n, {watched: true}) : n; })
+      .sort(function (a, b) { return (b.watched ? 1 : 0) - (a.watched ? 1 : 0) || String(b.published || '').localeCompare(String(a.published || '')); });
+    return {checked: feed && feed.fetched || null, tenders: tenders, awards: awards, already: live.length - tenders.length, total: list.length};
+  }
+
+  // ---------- one tender book from both sources ----------
+  // BiP Tracker gives the hand-checked list; the official services give the detail and the awards. Each BiP row is
+  // paired with its official notice, official-only notices follow, and the figures below are worked from the pair.
+  const REGION_NAMES = {UKD: 'North West', UKK: 'South West', UKG: 'West Midlands', UKM: 'Scotland', UK: 'National'};
+  function tenderBook(R, bip, official) {
+    const feed = official || (bip && bip.official) || null;
+    const today = R.today;
+    const off = officialNew(R, bip, feed);
+    const names = (R.contracts || []).map(function (c) { return String(c.req.name || ''); });
+    const rows = [];
+    ((bip && bip.notices) || []).forEach(function (n) {
+      const twin = officialFor(n, feed);
+      const kind = n.kind === 'open' && n.deadline && n.deadline < today ? 'closed' : n.kind;
+      const mine = n.framework ? (R.contracts || []).filter(function (c) { return String(c.req.name || '').indexOf(n.framework) >= 0; })[0] : null;
+      const onList = !!mine;
+      const links = [{name: 'BiP', url: n.url}];
+      if (twin) links.push({name: twin.source, url: twin.url});
+      rows.push({title: n.title, buyer: n.buyer, kind: kind, deadline: n.deadline || (twin && twin.deadline) || null, published: n.published || (twin && twin.published) || null,
+        value: n.value || (twin && twin.value) || null, area: n.area || (twin && twin.area) || null, region: n.region || (twin && twin.region) || null, note: n.note || '',
+        sources: twin ? 'both' : 'bip', links: links, detail: twin && twin.detail || null, matched: twin && twin.matched || null, on_contract_list: onList, contract_id: mine ? mine.id : null, bip_id: n.id, official_id: twin ? twin.id : null, summary: twin && twin.detail && twin.detail.summary || ''});
+    });
+    off.tenders.forEach(function (n) {
+      rows.push({title: n.title, buyer: n.buyer, kind: n.kind, deadline: n.deadline || null, published: n.published || null, value: n.value || null, area: n.area || null, region: n.region || null, note: '',
+        sources: 'official', links: [{name: n.source, url: n.url}], detail: n.detail || null, matched: n.matched || null, in_title: n.in_title, on_contract_list: false, contract_id: null, official_id: n.id, summary: n.detail && n.detail.summary || ''});
+    });
+    const order = {open: 0, 'pre-market': 1, closed: 2};
+    rows.sort(function (a, b) {
+      return (order[a.kind] == null ? 9 : order[a.kind]) - (order[b.kind] == null ? 9 : order[b.kind])
+        || (a.kind === 'pre-market' ? String(b.published || '').localeCompare(String(a.published || '')) : String(a.deadline || '9').localeCompare(String(b.deadline || '9')));
+    });
+    return {checked: {bip: bip && bip.fetched || null, official: off.checked}, rows: rows, awards: off.awards, stats: tenderStats(rows, off.awards, today)};
+  }
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function plainDay(iso, noDay) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (noDay ? '' : +m[3] + ' ') + MON[+m[2] - 1] + ' ' + m[1] : ''; }
+  // Supplier names arrive in every style. A name typed all in capitals is put into ordinary case; short codes stay.
+  function tidyName(name) {
+    const t = String(name || '').trim();
+    if (/[a-z]/.test(t)) return t;
+    return t.toLowerCase().replace(/\b[a-z][a-z0-9']*/g, function (w) {
+      if (/^(ymca|ywca|nhs|cic|uk|cgl|p3|gmca|plc|llp)$/.test(w)) return w.toUpperCase();
+      if (/^(and|of|for|the|in|to)$/.test(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).replace(/^[a-z]/, function (c) { return c.toUpperCase(); });
+  }
+  // What the official notice adds to a BiP Tracker row, as one line. Only what the notice states.
+  function detailLine(d) {
+    if (!d) return '';
+    const yrs = function (n) { return n + (n === 1 ? ' year' : ' years'); };
+    const out = [];
+    if (d.term_years) out.push(yrs(d.term_years) + (d.starts ? ' from ' + plainDay(d.starts, true) : '') + (d.max_term_years && d.max_term_years > d.term_years ? ', up to ' + d.max_term_years + ' with extensions' : ''));
+    else if (d.starts) out.push('starts ' + plainDay(d.starts, true));
+    if (d.lots) out.push(d.lots + ' lots');
+    if (d.award_due) out.push('award expected ' + plainDay(d.award_due));
+    if (d.procedure) out.push(d.procedure);
+    if (d.sme || d.vcse) out.push('suitable for ' + (d.sme ? 'small firms' : '') + (d.sme && d.vcse ? ' and ' : '') + (d.vcse ? 'charities' : ''));
+    if (d.bid_via) out.push('bids via ' + d.bid_via);
+    if (d.next_tender) out.push('next tender expected ' + plainDay(d.next_tender, true));
+    return out.join(' · ');
+  }
+  function tenderStats(rows, awards, today) {
+    const sum = function (list) { return list.reduce(function (t, r) { return t + (+r.value || 0); }, 0); };
+    const median = function (list) { const v = list.filter(function (x) { return x != null && isFinite(x); }).sort(function (a, b) { return a - b; }); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
+    const days = function (a, b) { return a && b ? Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000) : null; };
+    const open = rows.filter(function (r) { return r.kind === 'open'; });
+    const pre = rows.filter(function (r) { return r.kind === 'pre-market'; });
+    const waiting = rows.filter(function (r) { return r.kind === 'closed'; });
+    const soon = open.filter(function (r) { const d = days(today, r.deadline); return d != null && d >= 0 && d <= 30; });
+    const byRegion = Object.keys(REGION_NAMES).map(function (code) {
+      const o = open.filter(function (r) { return r.region === code; }), p = pre.filter(function (r) { return r.region === code; });
+      return {code: code, region: REGION_NAMES[code], open: o.length, open_value: sum(o), pre_market: p.length, awards: awards.filter(function (a) { return a.region === code; }).length};
+    }).filter(function (x) { return x.open || x.pre_market || x.awards; });
+    // Who is winning: one line per supplier across the award notices.
+    const winners = {};
+    awards.forEach(function (a) {
+      const list = a.suppliers || [];
+      list.forEach(function (name) {
+        const key = String(name).toLowerCase().replace(/\b(ltd|limited|cic|plc)\b\.?/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        if (!key) return;
+        const w = winners[key] || (winners[key] = {name: tidyName(name), awards: 0, value: 0, shared: 0, buyers: [], ids: []});
+        w.awards++;
+        w.ids.push(a.id);
+        // A contract shared between several suppliers is counted once per supplier but its value is not split or added.
+        if (list.length === 1) w.value += +a.value || 0; else w.shared++;
+        if (a.buyer && w.buyers.indexOf(a.buyer) < 0) w.buyers.push(a.buyer);
+      });
+    });
+    const top = Object.keys(winners).map(function (k) { return winners[k]; }).sort(function (a, b) { return b.awards - a.awards || b.value - a.value; }).slice(0, 6);
+    const withTerm = rows.concat(awards).filter(function (r) { return r.detail && r.detail.term_years; });
+    const paired = rows.filter(function (r) { return r.sources === 'both'; }).length;
+    const stats = {
+      open: open.length, open_value: sum(open), open_without_value: open.filter(function (r) { return !r.value; }).length,
+      closing_30_days: soon.length, next_deadline: open.map(function (r) { return r.deadline; }).filter(Boolean).sort()[0] || null,
+      pre_market: pre.length, awaiting_award: waiting.length,
+      awards: awards.length, awards_value: sum(awards), awards_watched: awards.filter(function (a) { return a.watched; }).length,
+      by_region: byRegion, winners: top,
+      median_term_years: median(withTerm.map(function (r) { return r.detail.term_years; })),
+      median_max_term_years: median(withTerm.map(function (r) { return r.detail.max_term_years || r.detail.term_years; })),
+      with_extension: withTerm.filter(function (r) { return r.detail.max_term_years; }).length, with_term: withTerm.length,
+      median_days_to_bid: median(open.concat(waiting).map(function (r) { return days(r.published, r.deadline); }).filter(function (d) { return d != null && d > 0; })),
+      open_to_small_firms: open.concat(pre).filter(function (r) { return r.detail && r.detail.sme; }).length,
+      sources: {both: paired, bip_only: rows.filter(function (r) { return r.sources === 'bip'; }).length, official_only: rows.filter(function (r) { return r.sources === 'official'; }).length}
+    };
+    stats.takeaways = tenderTakeaways(stats, open, soon);
+    return stats;
+  }
+  // The same figures as sentences. Nothing here is a judgement: each line restates a count above.
+  function tenderTakeaways(s, open, soon) {
+    const out = [];
+    const gbp = function (v) { return v >= 1e9 ? '£' + (v / 1e9).toFixed(1) + 'bn' : v >= 1e6 ? '£' + (v / 1e6).toFixed(1) + 'm' : v >= 1e3 ? '£' + Math.round(v / 1e3) + 'k' : '£' + Math.round(v); };
+    if (s.open) {
+      const big = open.filter(function (r) { return r.value; }).sort(function (a, b) { return b.value - a.value; })[0];
+      out.push(s.open + ' tender' + (s.open === 1 ? ' is' : 's are') + ' open for bids' + (s.open_value ? ', worth ' + gbp(s.open_value) + ' in stated value' : '')
+        + (s.open_without_value ? ' (' + s.open_without_value + ' give no value)' : '') + '.' + (big && s.open > 1 ? ' The largest is ' + big.title + ' (' + big.buyer + ', ' + gbp(big.value) + ').' : ''));
+    } else out.push('No tender is open for bids right now.');
+    if (soon.length) out.push(soon.length + ' close' + (soon.length === 1 ? 's' : '') + ' within 30 days; the next deadline is ' + plainDay(s.next_deadline) + '.');
+    if (s.pre_market) out.push(s.pre_market + ' more ' + (s.pre_market === 1 ? 'is' : 'are') + ' at market engagement, before a tender: the point at which a buyer can still be influenced.');
+    const lead = s.by_region.slice().sort(function (a, b) { return (b.open + b.pre_market) - (a.open + a.pre_market); })[0];
+    if (lead && (lead.open + lead.pre_market) > 0 && s.by_region.length > 1) out.push(lead.region + ' has the most live activity: ' + lead.open + ' open and ' + lead.pre_market + ' before the tender.');
+    if (s.with_term >= 3 && s.median_term_years) out.push('Contracts run a typical ' + s.median_term_years + ' years' + (s.with_extension && s.median_max_term_years > s.median_term_years ? ', or ' + s.median_max_term_years + ' with extensions' : '')
+      + ' (' + s.with_term + ' notices state a term).');
+    if (s.median_days_to_bid) out.push('Buyers allow a typical ' + Math.round(s.median_days_to_bid) + ' days between publishing a tender and its deadline.');
+    const w = s.winners[0];
+    if (w && w.awards > 1) out.push(w.name + ' won the most recent awards: ' + w.awards + (w.value ? ', worth ' + gbp(w.value) : '') + ', from ' + w.buyers.slice(0, 3).join(', ') + '.');
+    if (s.awards_watched) out.push(s.awards_watched + ' award' + (s.awards_watched === 1 ? '' : 's') + ' answer' + (s.awards_watched === 1 ? 's' : '') + ' a notice we were watching.');
+    return out;
+  }
+
+  // ---------- the contract list as figures ----------
+  // Counts over the contracts on file: how an owner gets in, where, when they open, and which lease terms are
+  // published. Each group keeps the ids of its contracts, so a screen can open the list behind any number.
+  const LEASE_FIELDS = [['rent_basis', 'Rent basis'], ['term', 'Lease term'], ['standards', 'Property standards'], ['repairs', 'Repairs'], ['voids', 'Voids'], ['furnishing', 'Furnishing'],
+    ['utilities_ctax', 'Utilities and council tax'], ['indexation', 'Rent indexation'], ['breaks', 'Break clauses'], ['handback', 'Handback']];
+  const AREA_NAMES = {GM: 'Greater Manchester', BRS: 'Bristol area', GLOS: 'Gloucestershire', National: 'National'};
+  const ROUTE_NOTES = {'Partner-led': 'We lease to a provider that holds the contract', 'Direct bid': 'An owner can apply or bid directly', 'Monitor': 'No way in for an owner yet: watch it'};
+  function stated(v) { const t = String(v == null ? '' : v).trim(); return t && !/^(not stated|not published|unknown|n\/a|none|tbc|unverified)$/i.test(t) ? t : ''; }
+  function contractBook(R, bip) {
+    const all = R.contracts || [];
+    const live = function (c) { return c.group === 'evidenced' || c.group === 'active'; };
+    const val = function (list) { return list.reduce(function (t, c) { return t + (+c.fw.value_gbp || 0); }, 0); };
+    const line = function (label, note, list) {
+      return {label: label, note: note || '', count: list.length, live: list.filter(live).length, upcoming: list.filter(function (c) { return c.group === 'upcoming'; }).length,
+        value: val(list.filter(function (c) { return c.group !== 'closed'; })), ids: list.map(function (c) { return c.id; })};
+    };
+    const routes = [];
+    all.forEach(function (c) { const r = c.fw.investor_route || 'Not recorded'; if (routes.indexOf(r) < 0) routes.push(r); });
+    const order = ['Direct bid', 'Partner-led', 'Monitor'];
+    routes.sort(function (a, b) { return (order.indexOf(a) < 0 ? 9 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 9 : order.indexOf(b)); });
+    const areas = [];
+    all.forEach(function (c) { (c.fw.regions || []).forEach(function (r) { if (areas.indexOf(r) < 0) areas.push(r); }); });
+    areas.sort(function (a, b) { return Object.keys(AREA_NAMES).indexOf(a) - Object.keys(AREA_NAMES).indexOf(b); });
+    const fc = forecast(R, bip);
+    const openNow = (fc.filter(function (b) { return b.key === 'now'; })[0] || {rows: []}).rows.length;
+    const terms = LEASE_FIELDS.map(function (f) {
+      const items = all.filter(function (c) { return c.group !== 'closed' && stated((c.fw.lease_terms || {})[f[0]]); })
+        .map(function (c) { return {id: c.id, name: c.req.name, buyer: c.req.buyer, text: stated(c.fw.lease_terms[f[0]])}; });
+      return {key: f[0], label: f[1], count: items.length, items: items};
+    });
+    const current = all.filter(function (c) { return c.group !== 'closed'; });
+    const years = current.map(function (c) { return c.req.termYears; }).filter(function (y) { return y != null && isFinite(y); }).sort(function (a, b) { return a - b; });
+    const book = {
+      total: all.length, current: current.length, live: all.filter(live).length, evidenced: all.filter(function (c) { return c.group === 'evidenced'; }).length,
+      upcoming: all.filter(function (c) { return c.group === 'upcoming'; }).length, closed: all.filter(function (c) { return c.group === 'closed'; }).length,
+      value: val(current), with_value: current.filter(function (c) { return +c.fw.value_gbp > 0; }).length, open_now: openNow,
+      term_years: years.length ? {count: years.length, shortest: years[0], longest: years[years.length - 1], median: years.length % 2 ? years[(years.length - 1) / 2] : (years[years.length / 2 - 1] + years[years.length / 2]) / 2,
+        seven_or_more: years.filter(function (y) { return y >= 7; }).length} : null,
+      by_route: routes.map(function (r) { return line(r, ROUTE_NOTES[r], all.filter(function (c) { return (c.fw.investor_route || 'Not recorded') === r; })); }),
+      by_area: areas.map(function (a) { return line(AREA_NAMES[a] || a, '', all.filter(function (c) { return (c.fw.regions || []).indexOf(a) >= 0; })); }),
+      by_stage: Object.keys(GROUPS).map(function (g) { return line(GROUPS[g], '', all.filter(function (c) { return c.group === g; })); }),
+      by_when: fc.map(function (b) { return {label: b.label, count: b.rows.length, value: val(b.rows.map(function (r) { return r.contract; })), ids: b.rows.map(function (r) { return r.contract.id; })}; }),
+      lease_terms: terms
+    };
+    // One row per contract for a timeline: when it runs, when it next opens to us, and how many firms are on it.
+    const rowOf = function (c) {
+      const f = forecastOf(c, R.today, bip), st = monthOf(c.fw.start), en = monthOf(c.fw.end);
+      const status = c.group === 'closed' ? 'closed' : c.group === 'upcoming' ? 'upcoming' : f && f.bucket === 'now' ? 'open' : 'live';
+      const nxt = f && f.when ? monthOf(f.when) : null;
+      return {id: c.id, name: c.req.name, buyer: c.req.buyer, status: status, start: st ? iso(st) : null, start_exact: !!(st && st.exact), end: en ? iso(en) : null, end_exact: !!(en && en.exact),
+        next: nxt ? iso(nxt) : null, next_label: f ? f.label : '', next_stated: !!(f && f.stated), firms: (c.req.holders || []).length || (c.fw.suppliers || []).length, value: +c.fw.value_gbp || null};
+    };
+    book.rows = all.map(rowOf);
+    const STATUS = [['open', 'Open to us now'], ['upcoming', 'Upcoming'], ['live', 'Live, closed to new entrants'], ['closed', 'Closed or ended']];
+    book.by_status = STATUS.map(function (x) { const list = book.rows.filter(function (r) { return r.status === x[0]; }); return {key: x[0], label: x[1], count: list.length, value: list.reduce(function (t, r) { return t + (r.value || 0); }, 0), ids: list.map(function (r) { return r.id; })}; });
+    const SIZES = [['none', 'None recorded', 0, 0], ['one', '1 firm', 1, 1], ['few', '2 to 5 firms', 2, 5], ['some', '6 to 20 firms', 6, 20], ['many', 'More than 20 firms', 21, 1e9]];
+    const cur = book.rows.filter(function (r) { return r.status !== 'closed'; });
+    book.by_firms = SIZES.map(function (x) { const list = cur.filter(function (r) { return r.firms >= x[2] && r.firms <= x[3]; }); return {key: x[0], label: x[1], count: list.length, ids: list.map(function (r) { return r.id; })}; });
+    // Which firms hold the most contracts. Names come from the partner record, so one firm is one line.
+    const firms = {};
+    all.forEach(function (c) {
+      if (c.group === 'closed') return;
+      (c.req.holders || []).forEach(function (h) {
+        const key = h.no || String(h.name).toLowerCase();
+        const x = firms[key] || (firms[key] = {name: h.name, kind: h.kind || '', contracts: 0, homes_placed_on: 0, ids: []});
+        if (x.ids.indexOf(c.id) >= 0) return;
+        x.contracts++; x.ids.push(c.id);
+        if (h.calledOff) x.homes_placed_on++;
+      });
+    });
+    const firmList = Object.keys(firms).map(function (key) { return firms[key]; }).sort(function (a, b) { return b.contracts - a.contracts || b.homes_placed_on - a.homes_placed_on || a.name.localeCompare(b.name); });
+    book.firms = {distinct: firmList.length, on_more_than_one: firmList.filter(function (x) { return x.contracts > 1; }).length, top: firmList.slice(0, 12)};
+    book.takeaways = contractTakeaways(book);
+    return book;
+  }
+  // The same counts as sentences. Each line restates a figure above; none is a judgement.
+  function contractTakeaways(b) {
+    const out = [];
+    const gbp = function (v) { return v >= 1e9 ? '£' + (v / 1e9).toFixed(1) + 'bn' : v >= 1e6 ? '£' + (v / 1e6).toFixed(1) + 'm' : '£' + Math.round(v / 1e3) + 'k'; };
+    out.push(b.total + ' contracts are on file: ' + b.live + ' live (' + b.evidenced + ' confirmed by a notice or a partner with homes placed), ' + b.upcoming + ' upcoming and ' + b.closed + ' closed.');
+    if (b.value) out.push('The live and upcoming contracts state ' + gbp(b.value) + ' between them (' + b.with_value + ' of ' + b.current + ' give a figure). That is the buyer\'s total, not rent to an owner.');
+    const direct = b.by_route.filter(function (r) { return r.label === 'Direct bid'; })[0], partner = b.by_route.filter(function (r) { return r.label === 'Partner-led'; })[0];
+    if (direct || partner) out.push((direct ? direct.count + ' can be entered directly by an owner' : 'None can be entered directly by an owner') + (partner ? '; ' + partner.count + ' are reached by leasing to a provider that holds the contract' : '') + '.');
+    const rent = b.lease_terms.filter(function (t) { return t.key === 'rent_basis'; })[0], term = b.lease_terms.filter(function (t) { return t.key === 'term'; })[0];
+    if (rent && term) out.push(rent.count + ' of ' + b.current + ' publish how rent is set and ' + term.count + ' publish a lease term. A blank is unknown, not a no.');
+    if (b.term_years) out.push('Where a term in years is given (' + b.term_years.count + ' contracts) it runs from ' + b.term_years.shortest + ' to ' + b.term_years.longest + ' years; ' + b.term_years.seven_or_more + (b.term_years.seven_or_more === 1 ? ' reaches' : ' reach') + ' the 7 years the model needs.');
+    const open = b.by_status.filter(function (x) { return x.key === 'open'; })[0];
+    if (open && open.count) out.push(open.count + ' ' + (open.count === 1 ? 'is' : 'are') + ' open to us now.');
+    if (b.firms.distinct) out.push(b.firms.distinct + ' firms are named on the live and upcoming contracts; ' + b.firms.on_more_than_one + (b.firms.on_more_than_one === 1 ? ' is' : ' are') + ' on more than one.');
+    return out;
   }
 
   // Priority out of 100. Every part is shown.
@@ -988,6 +1243,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, simulate: simulate, SIM: SIM, stableKey: stableKey, applySiteEdit: applySiteEdit, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, officialNew: officialNew, officialFor: officialFor, tenderBook: tenderBook, tenderStats: tenderStats, contractBook: contractBook, LEASE_FIELDS: LEASE_FIELDS, detailLine: detailLine, tidyName: tidyName, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, simulate: simulate, SIM: SIM, stableKey: stableKey, applySiteEdit: applySiteEdit, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

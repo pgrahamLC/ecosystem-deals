@@ -555,6 +555,121 @@
         + (r.multiple == null || !Number.isFinite(r.multiple) ? '—' : r.multiple.toFixed(2) + 'x') + '</td><td>' + money(r.profit) + '</td></tr>').join('')
       + '</tbody></table></div><p class="foot">Only the exit NIY changes: the price, rent, costs and loan stay as entered. A higher exit NIY means a lower sale price. Returns and profit are before tax, on the monthly cash flow.</p></article>';
   }
+  // Two-way table: exit NIY across the top, one other input down the side, a return in every cell.
+  // Each cell reruns the model with those two figures changed and everything else left as entered.
+  const GRID_AXES = [['hold', 'Exit year'], ['price', 'Purchase price'], ['rent', 'Rent'], ['growth', 'Rent growth'], ['rate', 'Loan interest rate'], ['ltv', 'Loan size']];
+  const GRID_VALUES = [['levered', 'Return after the loan'], ['unlevered', 'Return before the loan'], ['multiple', 'Equity multiple']];
+  let gridAxis = 'hold';
+  let gridValue = 'levered';
+  function sensitivityGrid(axis) {
+    if (typeof UW === 'undefined' || !UW.compute || !UW.state) return null;
+    if (engaged && deal && deal.portfolio && deal.portfolio.route === 'vacant') return null;
+    const clone = (value) => JSON.parse(JSON.stringify(value));
+    const live = UW.state;
+    const state = clone(live);
+    const exit = Number(state.exitYield);
+    if (!(exit > 0)) return null;
+    const money = (v) => '£' + Math.round(v).toLocaleString('en-GB');
+    const signed = (pct) => pct === 0 ? '' : ' (' + (pct > 0 ? '+' : '−') + Math.abs(pct) + '%)';
+    const trim = (v) => String(Math.round(v * 100) / 100);
+    const rows = [];
+    const add = (label, entered, change) => { const copy = clone(state); if (change) change(copy); rows.push({label: label, entered: entered, state: copy}); };
+    if (axis === 'hold') {
+      // A different exit year changes the months of rent as well as the sale date, so a loaded deal is rebuilt
+      // from its file with the new hold period. The price is held at the figure entered.
+      const base = Math.max(1, Math.round(Number(state.holdYears) * 12));
+      const back = Math.min(2, Math.floor((base - 1) / 12));
+      const keep = engaged && deal && deal.debt && deal.portfolio ? holdAll() : null;
+      try {
+        for (let i = 0; i < 5; i++) {
+          const months = base + 12 * (i - back);
+          const label = months % 12 === 0 ? 'Year ' + months / 12 : (months / 12).toFixed(1) + ' years';
+          if (months === base) add(label, true);
+          else if (keep) {
+            const copy = clone(keep.deal);
+            copy.debt.holdMonths = months;
+            copy.portfolio.priceBasis = 'price';
+            copy.portfolio.price = Number(state.price);
+            deal = copy;
+            UW.state = clone(state);
+            applyDeal(copy);
+            rows.push({label: label, entered: false, state: clone(UW.state)});
+          } else add(label, false, (s) => { s.holdYears = months / 12; });
+        }
+      } catch (error) {
+        return null;
+      } finally {
+        // The trial runs work on copies, so the object the page is reading is handed back untouched.
+        if (keep) { putBack(keep); UW.state = live; }
+      }
+    } else if (axis === 'price') {
+      [-10, -5, 0, 5, 10].forEach((pct) => add(money(state.price * (1 + pct / 100)) + signed(pct), pct === 0, (s) => { s.price = Number(state.price) * (1 + pct / 100); }));
+    } else if (axis === 'rent') {
+      const total = (state.rows || []).reduce((sum, row) => sum + (Number(row.units) || 0) * (Number(row.annualRent) || 0), 0);
+      [-10, -5, 0, 5, 10].forEach((pct) => add(money(total * (1 + pct / 100)) + ' a year' + signed(pct), pct === 0,
+        (s) => { s.rows = (s.rows || []).map((row) => Object.assign({}, row, {annualRent: Number(row.annualRent) * (1 + pct / 100)})); }));
+    } else if (axis === 'growth') {
+      [-1, -0.5, 0, 0.5, 1].forEach((step) => { const v = (Number(state.rentGrowth) || 0) + step; add(v.toFixed(2) + '% a year', step === 0, (s) => { s.rentGrowth = v; }); });
+    } else if (axis === 'rate') {
+      [-1, -0.5, 0, 0.5, 1].forEach((step) => { const v = (Number(state.interest) || 0) + step; if (v >= 0) add(v.toFixed(2) + '%', step === 0, (s) => { s.interest = v; }); });
+    } else if (axis === 'ltv') {
+      [-20, -10, 0, 10, 20].forEach((step) => { const v = (Number(state.ltv) || 0) + step; if (v >= 0 && v <= 100) add(trim(v) + '% of the price', step === 0, (s) => { s.ltv = v; }); });
+    } else return null;
+    const cols = [];
+    [-1, -0.5, -0.25, 0, 0.25, 0.5, 1].forEach((step) => { if (exit + step > 0) cols.push({niy: exit + step, entered: step === 0}); });
+    if (rows.length < 2 || cols.length < 2) return null;
+    return {
+      axis: axis,
+      cols: cols,
+      rows: rows.map((row) => ({
+        label: row.label,
+        entered: row.entered,
+        cells: cols.map((col) => {
+          const copy = clone(row.state);
+          copy.exitYield = col.niy;
+          const result = UW.compute(copy);
+          if (!result || result.errors && result.errors.length || !result.schedule) return null;
+          return {levered: result.levered && result.levered.irr, unlevered: result.unlevered && result.unlevered.irr, multiple: result.levered && result.levered.multiple};
+        })
+      }))
+    };
+  }
+  function gridHtml() {
+    if (!GRID_AXES.some((item) => item[0] === gridAxis)) gridAxis = 'hold';
+    if (!GRID_VALUES.some((item) => item[0] === gridValue)) gridValue = 'levered';
+    const grid = sensitivityGrid(gridAxis);
+    if (!grid) return '';
+    const axisName = GRID_AXES.find((item) => item[0] === gridAxis)[1];
+    const show = (cell) => {
+      const v = cell ? cell[gridValue] : null;
+      if (v == null || !Number.isFinite(v)) return '—';
+      return gridValue === 'multiple' ? v.toFixed(2) + 'x' : ((v * 100).toFixed(1) + '%').replace('-', '−');
+    };
+    const baseRow = grid.rows.find((row) => row.entered);
+    const baseCol = grid.cols.findIndex((col) => col.entered);
+    const baseCell = baseRow && baseCol >= 0 ? baseRow.cells[baseCol] : null;
+    const baseValue = baseCell ? baseCell[gridValue] : null;
+    const tone = (cell, isBase) => {
+      if (isBase) return 'g-base';
+      const v = cell ? cell[gridValue] : null;
+      if (v == null || !Number.isFinite(v) || baseValue == null || !Number.isFinite(baseValue)) return '';
+      const gap = gridValue === 'multiple' ? 0.005 : 0.0005;
+      return v > baseValue + gap ? 'g-up' : v < baseValue - gap ? 'g-down' : '';
+    };
+    const pick = (id, list, chosen) => '<select id="' + id + '">' + list.map((item) => '<option value="' + item[0] + '"' + (item[0] === chosen ? ' selected' : '') + '>' + esc(item[1]) + '</option>').join('') + '</select>';
+    const niyText = (v) => (Math.round(v * 100) / 100).toFixed(2) + '%';
+    return '<article class="bd-chart deal-years deal-sens deal-grid"><h2>Exit NIY against ' + esc(axisName.charAt(0).toLowerCase() + axisName.slice(1)) + '</h2>'
+      + '<div class="deal-grid-pick"><label>Down the side' + pick('deal-grid-axis', GRID_AXES, gridAxis) + '</label><label>In each cell' + pick('deal-grid-value', GRID_VALUES, gridValue) + '</label></div>'
+      + '<div class="deal-years-wrap"><table class="year-table grid-table"><thead><tr><th></th><th class="g-over" colspan="' + grid.cols.length + '">Exit NIY</th></tr><tr><th>' + esc(axisName) + '</th>'
+      + grid.cols.map((col) => '<th' + (col.entered ? ' class="g-on"' : '') + '>' + niyText(col.niy) + '</th>').join('') + '</tr></thead><tbody>'
+      + grid.rows.map((row) => '<tr><th scope="row"' + (row.entered ? ' class="g-on"' : '') + '>' + esc(row.label) + '</th>'
+        + row.cells.map((cell, index) => { const cls = tone(cell, row.entered && index === baseCol); return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + show(cell) + '</td>'; }).join('') + '</tr>').join('')
+      + '</tbody></table></div><p class="foot">Each cell reruns the model with that exit NIY and that ' + esc(axisName.toLowerCase())
+      + '; everything else stays as entered. Outlined is the deal as entered; green is better, red is worse. '
+      + (gridAxis === 'hold' ? 'The homes sell and the loan is repaid at the end of that year. ' : '')
+      + (gridAxis === 'rent' ? 'Running costs move with the rent. ' : '')
+      + 'Before tax, on the monthly cash flow.</p></article>';
+  }
   function current() {
     if (typeof UW === 'undefined' || !UW.compute || !UW.state || !config) return null;
     if (engaged) applyDeal(deal);
@@ -1066,7 +1181,7 @@
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
       pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + niyWork + strip + needs + sensitivityHtml(lf.exitSens) + yearsHtml(lf.years) + rentsHtml()
+        + figs + niyWork + strip + needs + sensitivityHtml(lf.exitSens) + gridHtml() + yearsHtml(lf.years) + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
@@ -1093,10 +1208,18 @@
   }
   // Run the open deal (or one of its scenarios) with some inputs changed, without touching what is on screen.
   // Used by Ask Deals for "what if" questions. Everything it changes is put back before it returns.
+  // Everything a trial run can disturb, so a what-if never leaks into the deal on screen.
+  function holdAll() {
+    return {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
+      operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield, lhaRent: lhaRent};
+  }
+  function putBack(keep) {
+    deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
+    cheque = keep.cheque; leaseTerm = keep.leaseTerm; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield; lhaRent = keep.lhaRent;
+  }
   function evaluate(scenarioId, overrides) {
     if (!engaged || !deal || !config || typeof UW === 'undefined' || !UW.state) return null;
-    const keep = {deal: deal, state: JSON.parse(JSON.stringify(UW.state)), anchors: JSON.parse(JSON.stringify(config.anchors)),
-      operatorIncome: operatorIncome, cheque: cheque, leaseTerm: leaseTerm, scenario: scenario, evidence: Object.assign({}, evidence), lastFigures: lastFigures, entryYield: entryYield, exitSameAsEntry: exitSameAsEntry, pricedFromYield: pricedFromYield, lhaRent: lhaRent};
+    const keep = holdAll();
     try {
       let base = catalogue && catalogue.scenarios && scenarioId ? mergeScenario(catalogue, scenarioId) : JSON.parse(JSON.stringify(deal));
       if (Array.isArray(deal.schedule) && deal.schedule.length) base.schedule = JSON.parse(JSON.stringify(deal.schedule));
@@ -1131,8 +1254,7 @@
     } catch (error) {
       return {error: String(error && error.message || error)};
     } finally {
-      deal = keep.deal; UW.state = keep.state; config.anchors = keep.anchors; operatorIncome = keep.operatorIncome;
-      cheque = keep.cheque; leaseTerm = keep.leaseTerm; scenario = keep.scenario; evidence = keep.evidence; lastFigures = keep.lastFigures; entryYield = keep.entryYield; exitSameAsEntry = keep.exitSameAsEntry; pricedFromYield = keep.pricedFromYield; lhaRent = keep.lhaRent;
+      putBack(keep);
     }
   }
   // Load a published example by id. Used by the Example list here and by the list at the top of the Deal sheet.
@@ -1644,6 +1766,10 @@
     };
     const saveBtn = node.querySelector('#deal-save');
     if (saveBtn) saveBtn.onclick = () => downloadDeal();
+    const gridAxisPick = node.querySelector('#deal-grid-axis');
+    if (gridAxisPick) gridAxisPick.onchange = () => { gridAxis = gridAxisPick.value; schedulePaint(); };
+    const gridValuePick = node.querySelector('#deal-grid-value');
+    if (gridValuePick) gridValuePick.onchange = () => { gridValue = gridValuePick.value; schedulePaint(); };
     const savedPick = node.querySelector('#deal-saved');
     if (savedPick) savedPick.onchange = () => {
       const chosen = library().find((item) => item.name === savedPick.value);
@@ -1710,7 +1836,7 @@
     };
   }
   boot();
-  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
+  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, grid: (axis) => sensitivityGrid(axis || gridAxis), need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
     evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
     loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: resolve(deal).portfolio.price, rent: resolve(deal).portfolio.annualRent, scheduleRows: Array.isArray(deal.schedule) ? deal.schedule.length : 0} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();

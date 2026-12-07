@@ -5,7 +5,7 @@
   const PARTNERS_SITE = 'https://pgraham974.github.io/ecosystem-partners/';
   const app = document.getElementById('app');
   const statusEl = document.getElementById('status');
-  const S = {view: 'start', cview: 'status', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}, sim: {}, simRate: {}, simBusy: 0};
+  const S = {view: 'start', cview: 'status', data: null, R: null, sources: {}, list: 'pass', town: '', q: '', cf: 'all', open: null, siteId: null, contractId: null, ceil: {done: 0, total: 0}, sim: {}, simRate: {}, simBusy: 0, x: {}};
 
   function load(key, fallback) { try { const v = localStorage.getItem('lc-engine-' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
   function save(key, value) { try { localStorage.setItem('lc-engine-' + key, JSON.stringify(value)); } catch (e) { /* storage blocked */ } }
@@ -69,10 +69,11 @@
       getJson('../prices.json').catch(function () { return null; }),
       getJson('../data/tenders/bip.json').catch(function () { return null; }),
       getJson('../data/contract-coverage.json').catch(function () { return null; }),
-      getJson('../data/briefing.json').catch(function () { return null; })
+      getJson('../data/briefing.json').catch(function () { return null; }),
+      getJson('../data/tenders/official.json').catch(function () { return null; })
     ]).then(function (v) {
       S.briefing = v[11];
-      S.data = {frameworks: E.applyCoverage(v[0], v[10]), partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9]};
+      S.data = {frameworks: E.applyCoverage(v[0], v[10]), partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9], official: v[12]};
       rebuild();
       show((location.hash.replace('#', '') || 'start').split('/')[0]);
     }).catch(function (err) {
@@ -247,8 +248,9 @@
     const n = function (g) { return all.filter(function (c) { return c.group === g; }).length; };
     const chip = function (key, l, cnt) { return '<button type="button" class="chip' + (S.cf === key ? ' on' : '') + '" data-cf="' + key + '">' + l + ' <b>' + cnt + '</b></button>'; };
     const view = function (key, l) { return '<button type="button" class="chip' + (S.cview === key ? ' on' : '') + '" data-cview="' + key + '">' + l + '</button>'; };
-    let h = '<div class="ctl">' + view('status', 'Where they stand') + view('forecast', 'Forecast: when they open') + '</div>';
+    let h = '<div class="ctl">' + view('status', 'Where they stand') + view('forecast', 'Forecast: when they open') + view('analytics', 'Analytics') + '</div>';
     if (S.cview === 'forecast') return h + forecastView();
+    if (S.cview === 'analytics') return h + analyticsView();
     h += '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
     h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage and evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
     const list = [];
@@ -269,29 +271,294 @@
         + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '<div class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</div></td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
         + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
         + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
-      if (S.open === c.id) {
-        const top = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).slice(0, 5);
-        const ps = c.req.holders.slice().sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0); }).slice(0, 8);
-        h += '<tr class="open"><td colspan="7"><div class="two"><div><h3>Properties that pass</h3>' + (top.length ? top.map(function (m) {
-          return '<div class="line click" data-site="' + esc(m.site.id) + '" data-c="' + esc(c.id) + '"><span>' + esc(m.site.address.split(',')[0]) + ', ' + esc(m.site.town) + '</span><span>' + k(m.uw.price) + ' → max ' + k(m.uw.ceiling) + '</span></div>';
-        }).join('') : '<p class="faint">None yet.</p>') + '</div><div><h3>Who to call</h3>' + (ps.length ? ps.map(function (p) { return '<div class="line"><span>' + esc(p.name) + '</span><span class="sub">' + (p.calledOff ? 'homes placed' : 'on framework') + '</span></div>'; }).join('') : '<p class="faint">No partner recorded.</p>')
-          + '<p class="sub" style="margin-top:8px">Wants: ' + esc(cut(c.fw.accom_type || 'Unknown', 160)) + '</p></div></div></td></tr>';
-      }
+      if (S.open === c.id) h += '<tr class="open"><td colspan="7">' + contractDetail(c) + '</td></tr>';
     });
     return h + '</tbody></table></div>';
+  }
+
+  // ---------- everything on file for one contract or notice ----------
+  // Rows open in place. S.x holds the keys of the open ones, so any number can be open at once.
+  function caret(key) { return '<span class="caret">' + (S.x[key] ? '▾' : '▸') + '</span>'; }
+  function facts(rows) {
+    return '<dl class="facts">' + rows.filter(Boolean).map(function (r) {
+      return '<dt>' + esc(r[0]) + '</dt><dd>' + (r[1] ? r[1] : '<span class="faint">' + (r[2] || 'Not published') + '</span>') + '</dd>';
+    }).join('') + '</dl>';
+  }
+  function said(v) { const t = String(v == null ? '' : v).trim(); return t && !/^(not stated|not published|unknown|n\/a|none|tbc|unverified)$/i.test(t) ? esc(nice(t)) : ''; }
+  function contractDetail(c) {
+    const fw = c.fw || {}, lt = fw.lease_terms || {};
+    const f = E.forecastOf(c, S.R.today, S.data.bip);
+    const routeMore = fw.route_detail && fw.route_detail !== fw.investor_route ? fw.route_detail : '';
+    const lease = [['Route for an owner', said(fw.investor_route) + (routeMore ? '<div class="sub">' + esc(routeMore) + '</div>' : '')], ['How the buyer procures it', said(fw.route)]]
+      .concat(E.LEASE_FIELDS.map(function (x) { return [x[1], said(lt[x[0]])]; }))
+      .concat([['Accommodation wanted', said(fw.accom_type)]]);
+    const conf = {H: 'High', M: 'Medium', L: 'Low'}[fw.confidence] || '';
+    const deal = [['Buyer', said(c.req.buyer)], ['Where', said(fw.geography)], ['Status', said(fw.status)],
+      ['Stage', esc(c.stage.label) + '<div class="sub">' + esc(c.evidence.label) + '</div>'],
+      ['Next opens to us', f ? esc(nice(f.label)) + ' <span class="sub">(' + (f.stated ? 'stated' : 'estimate') + ')</span>' + (f.basis ? '<div class="sub">' + esc(nice(f.basis)) + '</div>' : '') : '', 'No date on file'],
+      ['Start', said(fw.start)], ['End', said(fw.end)], ['Extensions', said(fw.extensions)], ['Next window', said(fw.next_window)],
+      ['Value', (+fw.value_gbp ? k(+fw.value_gbp) : '') + (said(fw.value_text) ? '<div class="sub">' + said(fw.value_text) + '</div>' : ''), 'Not stated'],
+      ['Confidence in this record', conf, 'Not recorded']];
+    const top = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).slice(0, 5);
+    const all = c.req.holders.slice().sort(function (a, b) { return (b.calledOff ? 1 : 0) - (a.calledOff ? 1 : 0) || String(a.name).localeCompare(String(b.name)); });
+    const moreKey = 'firms:' + c.id, ps = S.x[moreKey] ? all : all.slice(0, 10);
+    const placed = all.filter(function (p) { return p.calledOff; }).length;
+    const contacts = (fw.contacts || []).filter(function (p) { return p && (p.name || p.organisation); });
+    const notices = E.bipFor(c, S.data.bip);
+    const sources = (fw.sources || []).filter(function (x) { return x && x.url; });
+    let h = '<div class="detail"><div class="two"><div><h3>Lease and route</h3>' + facts(lease) + '</div><div><h3>Contract</h3>' + facts(deal) + '</div></div>';
+    h += '<div class="two"><div><h3>Firms on it <span class="sub">' + (all.length ? all.length + (placed ? ', ' + placed + ' with homes placed' : '') : 'none recorded') + '</span></h3>'
+      + (ps.length ? ps.map(function (p) { return '<div class="line"><span>' + esc(p.name) + (p.kind ? '<div class="sub">' + esc(p.kind) + '</div>' : '') + '</span><span class="sub">' + (p.calledOff ? '<b class="good">homes placed</b>' : 'on framework') + '</span></div>'; }).join('')
+        : ((fw.suppliers || []).length ? '' : '<p class="faint">No firm is recorded on this contract yet.</p>'))
+      + (all.length > 10 ? '<div class="line click" data-x="' + esc(moreKey) + '"><span class="sub">' + (S.x[moreKey] ? 'Show fewer' : 'Show all ' + all.length + ' firms') + '</span></div>' : '')
+      + ((fw.suppliers || []).length ? '<p class="sub" style="margin-top:8px"><b>Named in the notices:</b> ' + fw.suppliers.map(esc).join(' · ') + '</p>' : '')
+      + '</div><div><h3>Who to call</h3>' + (contacts.length ? contacts.map(function (p) {
+        const way = [p.email ? esc(p.email) : '', p.phone ? esc(p.phone) : '', p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">contact page ↗</a>' : ''].filter(Boolean).join(' · ');
+        return '<div class="line"><span>' + esc(p.name || p.organisation) + '<div class="sub">' + esc([p.organisation, p.role].filter(Boolean).join(' · ')) + '</div></span><span class="sub" style="text-align:right">' + way + '</span></div>';
+      }).join('') : '<p class="faint">No contact recorded.</p>')
+      + '<h3 style="margin-top:14px">Properties that pass</h3>' + (top.length ? top.map(function (m) {
+        return '<div class="line click" data-site="' + esc(m.site.id) + '" data-c="' + esc(c.id) + '"><span>' + esc(m.site.address.split(',')[0]) + ', ' + esc(m.site.town) + '</span><span>' + k(m.uw.price) + ' → max ' + k(m.uw.ceiling) + '</span></div>';
+      }).join('') : '<p class="faint">None yet.</p>') + '</div></div>';
+    if (notices.length) h += '<h3>Live notices</h3>' + notices.map(function (n) {
+      const twin = E.officialFor(n, S.data.official), line = twin ? E.detailLine(twin.detail) : '';
+      return '<div class="line"><span>' + esc(n.title) + '<div class="sub">' + esc(n.kind === 'open' ? 'Closes ' + nice(n.deadline) : n.kind === 'pre-market' ? 'Pre-market, ' + nice(n.published) : 'Closed ' + nice(n.deadline)) + (n.value ? ' · ' + k(n.value) : '') + (line ? ' · ' + esc(line) : '') + '</div></span>'
+        + '<span class="sub" style="white-space:nowrap"><a href="' + esc(n.url) + '" target="_blank" rel="noopener">BiP ↗</a>' + (twin ? ' · <a href="' + esc(twin.url) + '" target="_blank" rel="noopener">' + esc(twin.source) + ' ↗</a>' : '') + '</span></div>';
+    }).join('');
+    if (said(fw.notes)) h += '<h3>Notes</h3><p class="sub">' + said(fw.notes) + '</p>';
+    if (sources.length) h += '<h3>Sources</h3><p class="sub">' + sources.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.url) + ' ↗</a>' + (x.date ? ' (' + esc(nice(x.date)) + ')' : ''); }).join(' · ') + '</p>';
+    return h + '</div>';
+  }
+  // A list of contracts that each open to the full detail. The prefix keeps keys apart between lists.
+  function contractLines(ids, prefix) {
+    const rows = ids.map(function (id) { return S.R.contracts.find(function (c) { return c.id === id; }); }).filter(Boolean);
+    if (!rows.length) return '<p class="faint">None.</p>';
+    return rows.map(function (c) {
+      const key = prefix + '|' + c.id;
+      return '<div class="line click" data-x="' + esc(key) + '"><span>' + caret(key) + ' <b>' + esc(short(c.req.name)) + '</b><div class="sub">' + esc(c.req.buyer) + '</div></span><span class="sub" style="text-align:right">' + esc(c.stage.label) + ' · ' + esc(c.fw.investor_route || 'Route not recorded')
+        + (+c.fw.value_gbp ? ' · ' + k(+c.fw.value_gbp) : '') + '</span></div>' + (S.x[key] ? '<div class="nest">' + contractDetail(c) + '</div>' : '');
+    }).join('');
+  }
+  // Everything the two sources say about one tender notice.
+  function noticeDetail(r, key) {
+    const d = r.detail || {};
+    const when = r.kind === 'open' ? (r.deadline ? 'Open, closes ' + nice(r.deadline) : 'Open for bids') : r.kind === 'pre-market' ? 'Before the tender' + (r.deadline ? ', replies by ' + nice(r.deadline) : '') : r.kind === 'award' ? 'Awarded' : 'Closed ' + nice(r.deadline) + ', award awaited';
+    const rows = [['Buyer', esc(r.buyer)], ['Status', esc(when)], ['Published', r.published ? esc(nice(r.published)) : '', 'Not stated'], ['Value', r.value ? k(r.value) : '', 'Not stated'],
+      ['Where', esc([r.area, REGION[r.region]].filter(Boolean).join(', '))],
+      ['Contract starts', d.starts ? esc(nice(d.starts)) : '', 'Not stated'], ['Contract ends', d.ends ? esc(nice(d.ends)) : '', 'Not stated'],
+      ['Length', d.term_years ? d.term_years + (d.term_years === 1 ? ' year' : ' years') + (d.max_term_years && d.max_term_years > d.term_years ? ', up to ' + d.max_term_years + ' with extensions (to ' + esc(nice(d.max_end)) + ')' : '') : '', 'Not stated'],
+      ['Extension terms', d.renewal ? esc(d.renewal) + (d.renewal.length >= 160 ? '…' : '') : '', 'Not stated'], ['Award expected', d.award_due ? esc(nice(d.award_due)) : '', 'Not stated'],
+      ['Procedure', d.procedure ? esc(d.procedure) : '', 'Not stated'], d.lots ? ['Lots', String(d.lots)] : null,
+      ['Suitable for', [d.sme ? 'small firms' : '', d.vcse ? 'charities and social enterprises' : ''].filter(Boolean).join(' and '), 'Not stated'],
+      ['Bids go through', d.bid_via ? esc(d.bid_via) : '', 'Not stated'], d.next_tender ? ['Next tender expected', esc(nice(d.next_tender))] : null,
+      (r.suppliers || []).length ? ['Won by', r.suppliers.map(function (x) { return esc(E.tidyName(x)); }).join('; ')] : null,
+      r.matched && r.matched.length ? ['Listed for the words', esc(r.matched.join(', ')) + (r.in_title === false ? ' <span class="sub">(in the description only)</span>' : '')] : null];
+    const links = r.links || [{name: r.source, url: r.url}];
+    const summary = r.summary || d.summary || '';
+    const c = r.contract_id ? S.R.contracts.find(function (x) { return x.id === r.contract_id; }) : null;
+    let h = '<div class="detail"><div class="two"><div><h3>The notice</h3>' + facts(rows.slice(0, 5).concat(rows.slice(15))) + '</div><div><h3>Contract terms in the official notice</h3>'
+      + (r.detail ? facts(rows.slice(5, 15)) : '<p class="faint">' + (r.sources === 'bip' ? 'This notice is on BiP Tracker only, so there is no official notice to read terms from yet.' : 'The notice states none.') + '</p>') + '</div></div>';
+    if (summary) h += '<h3>What it is for</h3><p class="sub">' + esc(summary) + '</p>';
+    if (r.note) h += '<h3>Our note</h3><p class="sub">' + esc(nice(r.note)) + '</p>';
+    h += '<p class="sub">' + links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open on ' + esc(l.name === 'BiP' ? 'BiP Tracker' : l.name) + ' ↗</a>'; }).join(' · ') + '</p>';
+    if (c) h += '<h3>The contract on our list</h3>' + contractLines([c.id], key);
+    return h + '</div>';
+  }
+  const REGION = {UKD: 'North West', UKK: 'South West', UKG: 'West Midlands', UKM: 'Scotland', UK: 'National'};
+  // One series, one colour: the bar shows size, the number beside it says how many.
+  function bar(n, max, title) { return '<span class="bar" title="' + esc(title || '') + '"><i style="width:' + (max > 0 ? Math.max(n > 0 ? 3 : 0, Math.round(n / max * 100)) : 0) + '%"></i></span>'; }
+
+  // A list of notices that each open to the full detail.
+  function noticeLines(rows, prefix) {
+    if (!rows.length) return '<p class="faint">None.</p>';
+    return rows.map(function (r) {
+      const key = prefix + '|' + (r.bip_id || r.official_id || r.id);
+      const when = r.kind === 'award' ? 'Awarded, published ' + nice(r.published) : r.kind === 'open' ? (r.deadline ? 'Closes ' + nice(r.deadline) : 'Open') : 'Pre-market, ' + nice(r.published);
+      return '<div class="line click" data-x="' + esc(key) + '"><span>' + caret(key) + ' <b>' + esc(r.title) + '</b><div class="sub">' + esc(r.buyer) + '</div></span><span class="sub" style="text-align:right">' + esc(when) + (r.value ? ' · ' + k(r.value) : '') + '</span></div>'
+        + (S.x[key] ? '<div class="nest">' + noticeDetail(r, key) + '</div>' : '');
+    }).join('');
+  }
+  // ---------- Analytics ----------
+  // Pictures first: when contracts run and open, how they split, and which firms are on them. Every mark and
+  // every row opens the contracts behind it, and every contract opens to the full detail.
+  function donut(id, slices, total, centre) {
+    const R0 = 54, r0 = 34, C = 60;
+    let a = -Math.PI / 2, h = '<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="' + esc(centre) + '">';
+    const live = slices.filter(function (x) { return x.count > 0; });
+    live.forEach(function (x) {
+      const frac = x.count / total, b = a + frac * Math.PI * 2, big = frac > 0.5 ? 1 : 0;
+      const p = function (rad, ang) { return (C + rad * Math.cos(ang)).toFixed(2) + ' ' + (C + rad * Math.sin(ang)).toFixed(2); };
+      const key = 'an:' + id + ':' + x.key;
+      const d = live.length === 1 ? 'M ' + p(R0, a) + ' A ' + R0 + ' ' + R0 + ' 0 1 1 ' + p(R0, a + Math.PI) + ' A ' + R0 + ' ' + R0 + ' 0 1 1 ' + p(R0, a) + ' M ' + p(r0, a) + ' A ' + r0 + ' ' + r0 + ' 0 1 0 ' + p(r0, a + Math.PI) + ' A ' + r0 + ' ' + r0 + ' 0 1 0 ' + p(r0, a) + ' Z'
+        : 'M ' + p(R0, a) + ' A ' + R0 + ' ' + R0 + ' 0 ' + big + ' 1 ' + p(R0, b) + ' L ' + p(r0, b) + ' A ' + r0 + ' ' + r0 + ' 0 ' + big + ' 0 ' + p(r0, a) + ' Z';
+      h += '<path class="click' + (S.x[key] ? ' on' : '') + '" data-x="' + esc(key) + '" d="' + d + '" fill="var(' + x.color + ')" fill-rule="evenodd"><title>' + esc(x.label + ': ' + x.count + ' of ' + total) + '</title></path>';
+      a = b;
+    });
+    return h + '<text x="60" y="58" text-anchor="middle" class="dn">' + total + '</text><text x="60" y="73" text-anchor="middle" class="dl">' + esc(centre) + '</text></svg>';
+  }
+  function pie(id, title, sub, slices, centre) {
+    const total = slices.reduce(function (t, x) { return t + x.count; }, 0);
+    let h = '<div class="pie"><h3>' + esc(title) + '</h3><div class="pie-in">' + donut(id, slices, total, centre) + '<div class="legend">';
+    slices.forEach(function (x) {
+      const key = 'an:' + id + ':' + x.key;
+      h += '<div class="lg click' + (S.x[key] ? ' on' : '') + '" data-x="' + esc(key) + '"><i style="background:var(' + x.color + ')"></i><span>' + esc(x.label) + '</span><b>' + x.count + '</b><em>' + (total ? Math.round(x.count / total * 100) : 0) + '%</em></div>';
+    });
+    return h + '</div></div>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div>';
+  }
+  // The contracts behind each open slice, full width under the charts.
+  function behind(id, slices) {
+    return slices.map(function (x) {
+      const key = 'an:' + id + ':' + x.key;
+      return S.x[key] ? '<div class="behind"><h3><i class="sw" style="background:var(' + x.color + ')"></i> ' + esc(x.label) + ' <span class="sub">' + x.count + ' contract' + (x.count === 1 ? '' : 's') + '</span></h3>' + contractLines(x.ids, key) + '</div>' : '';
+    }).join('');
+  }
+  function timeline(book) {
+    const y0 = +S.R.today.slice(0, 4) - 1, years = 8, span = years * 12;
+    const at = function (isoMonth) { return isoMonth ? ((+isoMonth.slice(0, 4) - y0) * 12 + (+isoMonth.slice(5, 7) - 1)) / span * 100 : null; };
+    const clamp = function (v) { return Math.max(0, Math.min(100, v)); };
+    const today = at(S.R.today.slice(0, 7)) + (+S.R.today.slice(8, 10) / 30) / span * 100;
+    const LABEL = {open: 'Open to us now', upcoming: 'Upcoming', live: 'Live, closed to new entrants', closed: 'Closed or ended'};
+    let h = '<div class="tl"><div class="tl-row tl-head"><div class="tl-name"></div><div class="tl-track">';
+    for (let i = 0; i < years; i++) h += '<span class="tl-year" style="left:' + (i / years * 100) + '%">' + (y0 + i) + '</span>';
+    h += '</div></div>';
+    ['open', 'upcoming', 'live', 'closed'].forEach(function (status) {
+      const rows = book.rows.filter(function (r) { return r.status === status; })
+        .sort(function (a, b) { return (a.start || a.end ? 0 : 1) - (b.start || b.end ? 0 : 1) || String(a.next || a.end || '9').localeCompare(String(b.next || b.end || '9')); });
+      if (!rows.length) return;
+      h += '<div class="tl-group"><i class="sw s-' + status + '"></i><b>' + LABEL[status] + '</b> <span class="sub">' + rows.length + '</span></div>';
+      rows.forEach(function (r) {
+        const key = 'tl:' + r.id, a = at(r.start), b = at(r.end), n = at(r.next);
+        let bars = '';
+        if (a != null || b != null) {
+          const from = clamp(a == null ? 0 : a), to = clamp(b == null ? 100 : b);
+          if (to > from) bars += '<span class="tl-bar s-' + status + (a == null || a < 0 ? ' no-start' : '') + (b == null || b > 100 ? ' no-end' : '') + '" style="left:' + from.toFixed(2) + '%;width:' + (to - from).toFixed(2) + '%" title="'
+            + esc((r.start ? (r.start_exact ? 'From ' : 'From about ') + nice(r.start) : 'Start not on file') + (r.end ? (r.end_exact ? ' to ' : ' to about ') + nice(r.end) : ', no end date on file')) + '"></span>';
+          if (b != null && b > 100) bars += '<span class="tl-past">to ' + r.end.slice(0, 4) + ' →</span>';
+        } else bars += '<span class="tl-none">No dates on file</span>';
+        if (n != null && n >= 0 && n <= 100 && status !== 'closed') bars += '<span class="tl-next" style="left:' + n.toFixed(2) + '%" title="' + esc('Next opens to us: ' + nice(r.next_label) + (r.next_stated ? '' : ' (estimate)')) + '"></span>';
+        const c = S.R.contracts.find(function (x) { return x.id === r.id; });
+        h += '<div class="tl-row click" data-x="' + esc(key) + '"><div class="tl-name">' + caret(key) + ' <b>' + esc(cut(short(r.name), 40)) + '</b><div class="sub">' + esc(cut(r.buyer, 28)) + ' · ' + (r.firms ? r.firms + ' firm' + (r.firms === 1 ? '' : 's') : 'no firms recorded') + '</div></div>'
+          + '<div class="tl-track"><i class="tl-today" style="left:' + today.toFixed(2) + '%"></i>' + bars + '</div></div>'
+          + (S.x[key] && c ? '<div class="nest">' + contractDetail(c) + '</div>' : '');
+      });
+    });
+    return h + '</div>';
+  }
+  function analyticsView() {
+    const book = E.contractBook(S.R, S.data.bip);
+    const tenders = E.tenderBook(S.R, S.data.bip, S.data.official), st = tenders.stats;
+    const tile = function (big, label, sub) { return '<div class="tile"><b>' + big + '</b><span>' + label + '</span>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>'; };
+    const count = function (key) { return (book.by_status.filter(function (x) { return x.key === key; })[0] || {count: 0}).count; };
+    let h = '<div class="tiles">' + tile(count('open'), 'Open to us now', st.open + ' tender' + (st.open === 1 ? '' : 's') + ' open for bids')
+      + tile(count('upcoming'), 'Upcoming', st.pre_market + ' at market engagement')
+      + tile(count('live'), 'Live, closed to new', 'reached through the firms on them')
+      + tile(count('closed'), 'Closed or ended', '')
+      + tile(book.firms.distinct, 'Firms on live contracts', book.firms.on_more_than_one + ' on more than one') + '</div>';
+    // 1. When: one bar per contract.
+    h += '<div class="card"><h2>When contracts run and when they open <span class="sub">' + book.rows.length + ' contracts · click one for everything on file</span></h2>'
+      + '<div class="tl-key"><span><i class="sw s-open"></i>Open to us now</span><span><i class="sw s-upcoming"></i>Upcoming</span><span><i class="sw s-live"></i>Live, closed to new</span><span><i class="sw s-closed"></i>Closed or ended</span>'
+      + '<span><i class="tl-next k"></i>Next opens to us</span><span><i class="tl-today k"></i>Today</span></div>'
+      + '<div class="scroll">' + timeline(book) + '</div>'
+      + '<p class="sub" style="margin:10px 0 0">A bar runs from the contract start to its end. The diamond is when it next opens to us: a stated date where there is one, otherwise an estimate. A bar that fades has no start or end date on file.</p></div>';
+    // 2. How they split.
+    const C = {open: '--s-open', upcoming: '--s-upcoming', live: '--s-live', closed: '--s-closed'};
+    const F = {none: '--s-closed', one: '--f-1', few: '--f-2', some: '--f-3', many: '--f-4'};
+    const bySt = book.by_status.map(function (x) { return Object.assign({color: C[x.key]}, x); }), byFirms = book.by_firms.map(function (x) { return Object.assign({color: F[x.key]}, x); });
+    h += '<div class="card"><h2>How the contracts split <span class="sub">click a slice or a row to see the contracts in it</span></h2><div class="pies">'
+      + pie('status', 'Open, upcoming, live, closed', '', bySt, 'contracts')
+      + pie('firms', 'How many firms are on each', 'Live and upcoming contracts. "None recorded" means no firm is on file yet, not that there are none.', byFirms, 'contracts')
+      + '</div>' + behind('status', bySt) + behind('firms', byFirms) + '</div>';
+    // 3. Which firms.
+    const maxF = book.firms.top.length ? book.firms.top[0].contracts : 0;
+    h += '<div class="card scroll"><h2>Firms on the most contracts <span class="sub">' + book.firms.distinct + ' firms across live and upcoming contracts</span></h2>'
+      + (book.firms.top.length ? '<table><thead><tr><th>Firm</th><th>Contracts</th><th class="n">Homes placed on</th><th>Kind</th></tr></thead><tbody>' + book.firms.top.map(function (f) {
+        const key = 'an:firm:' + f.name;
+        return '<tr class="click" data-x="' + esc(key) + '"><td>' + caret(key) + ' <b>' + esc(f.name) + '</b></td><td><span class="barcell">' + bar(f.contracts, maxF, f.contracts + ' contracts') + '<b>' + f.contracts + '</b></span></td><td class="n">' + f.homes_placed_on + '</td><td class="sub">' + esc(f.kind) + '</td></tr>'
+          + (S.x[key] ? '<tr class="open"><td colspan="4">' + contractLines(f.ids, key) + '</td></tr>' : '');
+      }).join('') + '</tbody></table>' : '<p class="faint">No firm is recorded yet.</p>') + '</div>';
+    // 4. Route, area and what the lease terms say.
+    const group = function (id, title, sub, rows, withValue) {
+      const max = rows.reduce(function (m, r) { return Math.max(m, r.count); }, 0);
+      return '<div class="scroll"><h3>' + title + '</h3><table><thead><tr><th>' + sub + '</th><th>Contracts</th><th class="n">Live</th><th class="n">Upcoming</th>' + (withValue ? '<th class="n">Stated value</th>' : '') + '</tr></thead><tbody>' + rows.map(function (r) {
+        const key = 'an:' + id + ':' + r.label;
+        return '<tr class="click" data-x="' + esc(key) + '"><td>' + caret(key) + ' <b>' + esc(r.label) + '</b>' + (r.note ? '<div class="sub">' + esc(r.note) + '</div>' : '') + '</td><td><span class="barcell">' + bar(r.count, max, r.count + ' contracts') + '<b>' + r.count + '</b></span></td><td class="n">' + r.live + '</td><td class="n">' + r.upcoming + '</td>'
+          + (withValue ? '<td class="n">' + (r.value ? k(r.value) : '—') + '</td>' : '') + '</tr>' + (S.x[key] ? '<tr class="open"><td colspan="' + (withValue ? 5 : 4) + '">' + contractLines(r.ids, key) + '</td></tr>' : '');
+      }).join('') + '</tbody></table></div>';
+    };
+    h += '<div class="card"><h2>Route in and area</h2><div class="two">' + group('route', 'How an owner gets in', 'Route', book.by_route, true) + group('area', 'By area', 'Area', book.by_area, false) + '</div>'
+      + '<p class="sub" style="margin:10px 0 0">A national contract counts in every area it covers, so the area rows add up to more than the total.</p></div>';
+    h += '<div class="card scroll"><h2>Lease terms: what is published <span class="sub">of ' + book.current + ' live and upcoming contracts · click a term to read what each contract says</span></h2><table><thead><tr><th>Term</th><th>Contracts that state it</th></tr></thead><tbody>'
+      + book.lease_terms.map(function (t) {
+        const key = 'an:lease:' + t.key;
+        return '<tr class="click" data-x="' + esc(key) + '"><td>' + caret(key) + ' <b>' + esc(t.label) + '</b></td><td><span class="barcell">' + bar(t.count, book.current, t.count + ' of ' + book.current) + '<b>' + t.count + '</b> <span class="sub">of ' + book.current + '</span></span></td></tr>'
+          + (S.x[key] ? '<tr class="open"><td colspan="2">' + (t.items.length ? t.items.map(function (it) {
+            const ck = key + '|' + it.id, c = S.R.contracts.find(function (x) { return x.id === it.id; });
+            return '<div class="line click" data-x="' + esc(ck) + '"><span>' + caret(ck) + ' <b>' + esc(short(it.name)) + '</b><div class="sub">' + esc(it.buyer) + '</div></span><span class="said">' + esc(nice(it.text)) + '</span></div>' + (S.x[ck] && c ? '<div class="nest">' + contractDetail(c) + '</div>' : '');
+          }).join('') : '<p class="faint">No contract states it.</p>') + '</td></tr>' : '');
+      }).join('') + '</tbody></table></div>';
+    h += '<div class="card"><h2>What the contract list says</h2><ul class="says">' + book.takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    // 5. The tender notices.
+    if (tenders.rows.length) {
+      const book2 = tenders;
+      h += '<div class="card"><h2>Tenders: what the notices say <span class="sub">BiP Tracker checked ' + esc(nice(book2.checked.bip)) + (book2.checked.official ? ' · official notices checked ' + esc(nice(book2.checked.official)) : '') + '</span></h2>'
+          + '<ul class="says">' + st.takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+          + '<div class="two"><div class="scroll"><h3>By region</h3><table><thead><tr><th>Region</th><th class="n">Open</th><th class="n">Stated value</th><th class="n">Before tender</th><th class="n">Awards</th></tr></thead><tbody>'
+          + st.by_region.map(function (r) { const key = 'an:tregion:' + r.code; return '<tr class="click" data-x="' + esc(key) + '"><td>' + caret(key) + ' ' + esc(r.region) + '</td><td class="n">' + r.open + '</td><td class="n">' + (r.open_value ? k(r.open_value) : '—') + '</td><td class="n">' + r.pre_market + '</td><td class="n">' + r.awards + '</td></tr>' + (S.x[key] ? '<tr class="open"><td colspan="5">' + noticeLines(book2.rows.filter(function (x) { return x.region === r.code && x.kind !== 'closed'; }), key) + '</td></tr>' : ''); }).join('')
+          + '</tbody></table></div><div class="scroll"><h3>Who is winning</h3>' + (st.winners.length ? '<table><thead><tr><th>Supplier</th><th class="n">Awards</th><th class="n">Value</th><th>Buyers</th></tr></thead><tbody>'
+          + st.winners.map(function (w) { const key = 'an:winner:' + w.name; return '<tr class="click" data-x="' + esc(key) + '"><td>' + caret(key) + ' ' + esc(w.name) + '</td><td class="n">' + w.awards + '</td><td class="n">' + (w.value ? k(w.value) : '—') + (w.shared ? '<div class="sub">+' + w.shared + ' shared</div>' : '') + '</td><td class="sub">' + esc(w.buyers.slice(0, 2).join(', ')) + (w.buyers.length > 2 ? ' +' + (w.buyers.length - 2) : '') + '</td></tr>' + (S.x[key] ? '<tr class="open"><td colspan="4">' + noticeLines(book2.awards.filter(function (a) { return w.ids.indexOf(a.id) >= 0; }).map(function (a) { return Object.assign({kind: 'award'}, a); }), key) + '</td></tr>' : ''); }).join('')
+          + '</tbody></table>' : '<p class="faint">No award notice yet.</p>') + '</div></div>'
+          + '<p class="sub" style="margin:10px 0 0">' + st.sources.both + ' notices are on both BiP Tracker and an official service, ' + st.sources.bip_only + ' on BiP Tracker only, ' + st.sources.official_only + ' on an official service only. Values are the totals buyers state, not what one supplier would earn.</p></div>';
+    }
+    return h;
   }
 
   // ---------- Forecast ----------
   function forecastView() {
     const buckets = E.forecast(S.R, S.data.bip);
-    const fresh = E.bipNew(S.R, S.data.bip);
-    const kindLabel = function (n) { return n.kind === 'open' ? 'Closes ' + nice(n.deadline) : n.kind === 'pre-market' ? 'Pre-market, ' + nice(n.published) : 'Closed ' + nice(n.deadline); };
+    const book = E.tenderBook(S.R, S.data.bip, S.data.official);
+    const st = book.stats;
+    const region = {UKD: 'North West', UKK: 'South West', UKG: 'West Midlands', UKM: 'Scotland', UK: 'National'};
+    const where = function (n) { return esc(n.area || region[n.region] || '') + (n.area && region[n.region] ? '<div class="sub">' + esc(region[n.region]) + '</div>' : ''); };
+    const srcName = function (x) { return x === 'BiP' ? 'BiP' : x === 'Contracts Finder' ? 'Contracts Finder' : 'Find a Tender'; };
+    const tile = function (big, label, sub) { return '<div class="tile"><b>' + big + '</b><span>' + label + '</span>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>'; };
     let h = '';
-    if (fresh.length) {
-      h += '<div class="card scroll"><h2>New on BiP Tracker <span class="sub">' + fresh.length + ' notices not yet on the Partners site · checked ' + esc(nice(S.data.bip.fetched)) + '</span></h2><table><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
-        + fresh.map(function (n) {
-          return '<tr><td><b>' + esc(kindLabel(n)) + '</b><div class="sub">' + (n.kind === 'open' ? 'Open for bids' : n.kind === 'pre-market' ? 'Before the tender' : 'Watch for the award') + '</div></td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + (n.note ? ' · ' + esc(n.note) : '') + '</div></td><td>' + esc(n.area) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">BiP ↗</a></td></tr>';
-        }).join('') + '</tbody></table></div>';
+    if (book.rows.length) {
+      // The figures first: what is live, where, and who has been winning.
+      h += '<div class="tiles">'
+        + tile(st.open, 'Open for bids', st.open_value ? k(st.open_value) + ' stated' : '')
+        + tile(st.closing_30_days, 'Close within 30 days', st.next_deadline ? 'next ' + esc(nice(st.next_deadline)) : '')
+        + tile(st.pre_market, 'Before the tender', 'market engagement')
+        + tile(st.awaiting_award, 'Closed, award awaited', '')
+        + tile(st.awards, 'Awards, last four months', st.awards_value ? k(st.awards_value) + ' stated' : '')
+        + '</div>';
+      h += '<p class="sub" style="margin:-6px 0 12px">Click any row to see everything on file for it. The breakdown by region, route and lease terms, and who is winning awards, is under <a href="#" data-cview="analytics">Analytics</a>.</p>';
+      // One list from both sources. BiP Tracker gives the row; the official notice adds the line beneath it.
+      const when = function (r) { return r.kind === 'open' ? (r.deadline ? 'Closes ' + nice(r.deadline) : 'Open') : r.kind === 'pre-market' ? 'Pre-market, ' + nice(r.published) : 'Closed ' + nice(r.deadline); };
+      const whenSub = function (r) { return r.kind === 'open' ? 'Open for bids' : r.kind === 'pre-market' ? 'Before the tender' : 'Watch for the award'; };
+      h += '<div class="card scroll"><h2>Tenders and market engagement <span class="sub">' + book.rows.length + ' notices from BiP Tracker and the official services, paired where both carry it</span></h2>'
+        + '<table class="book"><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th>Source</th></tr></thead><tbody>'
+        + book.rows.map(function (r) {
+          const line = E.detailLine(r.detail);
+          const why = r.sources === 'official' && r.matched && r.matched.length ? ' · mentions ' + esc(r.matched.slice(0, 2).join(', ')) + (r.in_title ? '' : ' (in the description only)') : '';
+          const key = 'tb:' + (r.bip_id || r.official_id);
+          return '<tr class="click" data-x="' + esc(key) + '"><td><b>' + esc(when(r)) + '</b><div class="sub">' + whenSub(r) + '</div></td>'
+            + '<td>' + caret(key) + ' <b>' + esc(r.title) + '</b>' + (r.on_contract_list ? ' <span class="tag t-list">On our contract list</span>' : '') + '<div class="sub">' + esc(r.buyer) + (r.note ? ' · ' + esc(r.note) : '') + why + '</div>'
+            + (line ? '<div class="sub extra">' + esc(line) + '</div>' : '') + '</td>'
+            + '<td>' + where(r) + '</td><td class="n">' + (r.value ? k(r.value) : 'Not stated') + '</td>'
+            + '<td class="src">' + r.links.map(function (l) { return '<div><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + srcName(l.name) + ' ↗</a></div>'; }).join('') + '</td></tr>'
+            + (S.x[key] ? '<tr class="open"><td colspan="5">' + noticeDetail(r, key) + '</td></tr>' : '');
+        }).join('') + '</tbody></table>'
+        + '<p class="sub" style="margin:8px 0 0">The second line under a notice comes from the official notice: contract length, extensions, when the award is due and how to bid. A notice found only on an official service is listed for the words it uses, so check it first.</p></div>';
+    }
+    if (book.awards.length) {
+      const shown = book.awards.slice(0, 15);
+      const term = function (n) { const d = n.detail || {}; return d.term_years ? d.term_years + (d.term_years === 1 ? ' year' : ' years') + (d.max_term_years && d.max_term_years > d.term_years ? '<div class="sub">up to ' + d.max_term_years + '</div>' : '') : '<span class="faint">—</span>'; };
+      h += '<details class="fold"' + (book.awards.some(function (n) { return n.watched; }) ? ' open' : '') + '><summary><span class="ft">Recent awards: who won</span><span class="fs">' + book.awards.length + ' in the last four months · checked ' + esc(nice(book.checked.official)) + '</span></summary><div class="fb scroll">'
+        + '<table><thead><tr><th>Published</th><th>Contract</th><th>Won by</th><th>Term</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
+        + shown.map(function (n) {
+          const key = 'aw:' + n.id;
+          return '<tr class="click" data-x="' + esc(key) + '"><td><b>' + esc(nice(n.published)) + '</b>' + (n.watched ? '<div class="sub"><b class="good">One we were watching</b></div>' : '') + '</td><td>' + caret(key) + ' <b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + '</div></td><td>' + esc((n.suppliers || []).slice(0, 3).map(E.tidyName).join('; ') || 'Not stated') + ((n.suppliers || []).length > 3 ? ' and ' + ((n.suppliers || []).length - 3) + ' more' : '') + '</td><td style="white-space:nowrap">' + term(n) + '</td><td>' + where(n) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + srcName(n.source) + ' ↗</a></td></tr>'
+            + (S.x[key] ? '<tr class="open"><td colspan="7">' + noticeDetail(Object.assign({kind: 'award'}, n), key) + '</td></tr>' : '');
+        }).join('') + '</tbody></table>' + (book.awards.length > shown.length ? '<p class="sub">' + (book.awards.length - shown.length) + ' older awards are in the data file.</p>' : '') + '</div></details>';
     }
     h += '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A live BiP Tracker notice comes first, then a stated window (from a notice or council report); otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
     h += '<div class="card scroll"><table><thead><tr><th>When</th><th>Contract</th><th>Basis</th><th class="n">Value</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
@@ -302,9 +569,11 @@
         const src = (c.fw.sources || []).find(function (x) { return x && x.url; });
         const good = c.matches.filter(function (m) { return passes(m.uw) && !unready(m); }).length;
         const placed = c.req.holders.filter(function (x) { return x.calledOff; }).length;
-        h += '<tr class="click" data-contract="' + esc(c.id) + '" data-goc="1"><td><b>' + esc(nice(r.label)) + '</b><div class="sub">' + (r.stated ? 'Stated' : (r.when ? 'Estimate' : '')) + '</div></td>'
-          + '<td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
-          + '<td class="sub">' + esc(cut(nice(r.basis), 110)) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td><td class="n">' + (good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
+        const key = 'fc:' + c.id;
+        h += '<tr class="click" data-x="' + esc(key) + '"><td><b>' + esc(nice(r.label)) + '</b><div class="sub">' + (r.stated ? 'Stated' : (r.when ? 'Estimate' : '')) + '</div></td>'
+          + '<td>' + caret(key) + ' <b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
+          + '<td class="sub">' + esc(cut(nice(r.basis), 110)) + '</td><td class="n">' + k(+c.fw.value_gbp || null) + '</td><td class="n">' + (good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>'
+          + (S.x[key] ? '<tr class="open"><td colspan="6">' + contractDetail(c) + '</td></tr>' : '');
       });
     });
     return h + '</tbody></table></div>';
@@ -606,11 +875,12 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-go],[data-golist],[data-ownapply],[data-ownclear],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract]');
+    const el = e.target.closest('[data-go],[data-golist],[data-ownapply],[data-ownclear],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract],[data-x]');
     if (!el) return;
     const d = el.dataset;
+    if (d.x) { e.preventDefault(); if (S.x[d.x]) delete S.x[d.x]; else S.x[d.x] = true; render(); return; }
     if (d.go) { if (d.cv) S.cview = d.cv; show(d.go); return; }
-    if (d.cview) { S.cview = d.cview; render(); return; }
+    if (d.cview) { e.preventDefault(); S.cview = d.cview; render(); return; }
     if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
     if (d.golist) { e.preventDefault(); S.list = d.golist; S.listChosen = true; show('buy'); return; }
