@@ -185,7 +185,7 @@ test('official notices: tenders already on BiP or on file are left out; awards a
 });
 
 test('the tender book pairs BiP Tracker with the official notice and works the figures from the pair', () => {
-  const c = {fw: {sources: []}, stage: {key: 'live', bucket: 'live'}, req: {name: 'Northtown prevention framework', holders: []}, matches: []};
+  const c = {id: 'fw:9:Northtown', fw: {sources: []}, stage: {key: 'live', bucket: 'live'}, req: {name: 'Northtown prevention framework', holders: []}, matches: []};
   const R = {today: '2026-12-07', contracts: [c]};
   const bip = {fetched: '2026-12-01', notices: [
     {id: 11, kind: 'open', title: 'Supported Lodgings Service', buyer: 'A Council', value: 2000000, published: '2026-11-27', deadline: '2026-12-21', url: 'https://bip.example/11', area: 'Liverpool', region: 'UKD', framework: null, note: ''},
@@ -218,9 +218,10 @@ test('the tender book pairs BiP Tracker with the official notice and works the f
   assert.equal(s.awaiting_award, 1);
   assert.equal(s.awards, 3);
   assert.deepEqual(s.sources, {both: 1, bip_only: 2, official_only: 1});
-  assert.deepEqual(s.by_region.map((r) => [r.region, r.open, r.pre_market, r.awards]), [['North West', 2, 0, 0], ['South West', 0, 1, 0], ['West Midlands', 0, 0, 3]]);
+  assert.deepEqual(s.by_region.map((r) => [r.code, r.region, r.open, r.pre_market, r.awards]), [['UKD', 'North West', 2, 0, 0], ['UKK', 'South West', 0, 1, 0], ['UKG', 'West Midlands', 0, 0, 3]]);
+  assert.equal(book.rows[3].contract_id, c.id, 'a notice knows the contract it belongs to');
   // One supplier under three spellings is one line; a shared contract counts as an award but adds no value.
-  assert.deepEqual(s.winners[0], {name: 'North Aid Ltd', awards: 3, value: 1000000, shared: 1, buyers: ['E Council', 'F Council']});
+  assert.deepEqual(s.winners[0], {name: 'North Aid Ltd', awards: 3, value: 1000000, shared: 1, buyers: ['E Council', 'F Council'], ids: ['200003-2026', '200004-2026', '200005-2026']});
   assert.equal(s.median_term_years, 4, 'from the three notices that state a term');
   assert.equal(s.with_extension, 2);
   assert.equal(s.open_to_small_firms, 2);
@@ -235,6 +236,45 @@ test('the tender book pairs BiP Tracker with the official notice and works the f
   assert.equal(alone.rows.length, 3);
   assert.ok(alone.rows.every((r) => r.sources === 'bip' && !r.detail));
   assert.equal(E.tenderBook(R, null, null).stats.takeaways[0], 'No tender is open for bids right now.');
+});
+
+test('the contract list as figures: status, timeline dates, routes, firms and published lease terms', () => {
+  const mk = (id, group, stageKey, fw, holders, termYears) => ({id, group, stage: {key: stageKey, bucket: group === 'closed' ? 'other' : 'live', label: stageKey}, evidence: {evidenced: group === 'evidenced'},
+    fw: Object.assign({sources: [], lease_terms: {}}, fw), req: {name: id, buyer: 'Council ' + id, holders: holders || [], termYears: termYears}, matches: []});
+  const firmA = {name: 'Alpha Housing', no: '0001', kind: 'Lettings firm', calledOff: true}, firmB = {name: 'Beta Support', no: '0002', kind: 'Support provider', calledOff: false};
+  const R = {today: '2026-12-07', contracts: [
+    mk('open-framework', 'evidenced', 'open', {investor_route: 'Direct bid', regions: ['GM'], start: '2024-05-01', end: '2029-02-23', value_gbp: 1000000, lease_terms: {rent_basis: 'LHA rate', term: '5 years', repairs: 'Not stated'}}, [firmA, firmB], 5),
+    mk('live-contract', 'active', 'live', {investor_route: 'Partner-led', regions: ['GM', 'BRS'], start: '2026-07-01', end: '2031-06-30', value_gbp: 2000000, lease_terms: {rent_basis: 'Guaranteed rent'}}, [firmA], 10),
+    mk('coming', 'upcoming', 'forthcoming', {investor_route: 'Monitor', regions: ['BRS'], start: '2029-09-01', end: '2028-29 financial year'}, []),
+    mk('ended', 'closed', 'closed', {investor_route: 'Partner-led', regions: ['GLOS'], start: '2018', end: '2026-06-30', value_gbp: 9000000, lease_terms: {rent_basis: 'Old basis'}}, [firmB])]};
+  const b = E.contractBook(R, null);
+  assert.deepEqual([b.total, b.current, b.live, b.evidenced, b.upcoming, b.closed], [4, 3, 2, 1, 1, 1]);
+  assert.equal(b.value, 3000000, 'closed contracts are left out of the stated value');
+  assert.deepEqual(b.by_status.map((x) => [x.key, x.count]), [['open', 1], ['upcoming', 1], ['live', 1], ['closed', 1]]);
+  assert.deepEqual(b.by_status[0].ids, ['open-framework']);
+  assert.deepEqual(b.by_route.map((x) => [x.label, x.count, x.live]), [['Direct bid', 1, 1], ['Partner-led', 2, 1], ['Monitor', 1, 0]]);
+  assert.deepEqual(b.by_area.map((x) => [x.label, x.count]), [['Greater Manchester', 2], ['Bristol area', 2], ['Gloucestershire', 1]]);
+  // Timeline rows: months, and a financial year is not read as month 29.
+  const row = (id) => b.rows.find((r) => r.id === id);
+  assert.deepEqual([row('open-framework').start, row('open-framework').end, row('open-framework').firms], ['2024-05', '2029-02', 2]);
+  assert.equal(row('coming').end, '2028-06');
+  assert.equal(row('coming').end_exact, false);
+  assert.equal(row('ended').start, '2018-06');
+  assert.equal(row('live-contract').next, '2030-06', 'a re-tender is expected a year before the end');
+  // Firms: one line per firm across live and upcoming contracts.
+  assert.deepEqual(b.by_firms.map((x) => [x.key, x.count]), [['none', 1], ['one', 1], ['few', 1], ['some', 0], ['many', 0]]);
+  assert.equal(b.firms.distinct, 2);
+  assert.equal(b.firms.on_more_than_one, 1);
+  assert.deepEqual([b.firms.top[0].name, b.firms.top[0].contracts, b.firms.top[0].homes_placed_on], ['Alpha Housing', 2, 2]);
+  // Lease terms: what is published, with the text behind each count; "Not stated" is not a statement.
+  const term = (k) => b.lease_terms.find((t) => t.key === k);
+  assert.equal(term('rent_basis').count, 2);
+  assert.deepEqual(term('rent_basis').items.map((i) => i.text), ['LHA rate', 'Guaranteed rent']);
+  assert.equal(term('term').count, 1);
+  assert.equal(term('repairs').count, 0);
+  assert.deepEqual(b.term_years, {count: 2, shortest: 5, longest: 10, median: 7.5, seven_or_more: 1});
+  assert.match(b.takeaways[0], /^4 contracts are on file: 2 live \(1 confirmed/);
+  assert.ok(b.takeaways.some((t) => /2 firms are named on the live and upcoming contracts; 1 is on more than one/.test(t)));
 });
 
 test('a Glasgow flat pays LBTT and ADS, an English flat pays SDLT', () => {
