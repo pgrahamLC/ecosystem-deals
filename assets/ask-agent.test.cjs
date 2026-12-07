@@ -28,15 +28,18 @@ test('find_properties returns engine figures and respects the filters', () => {
   for (const p of pass.properties) { assert.equal(p.ready_to_recommend, true); assert.equal(p.not_ready_because, undefined); assert.equal(p.bedrooms_assumed, undefined); assert.equal(p.figures_checked_on_auction_page, true); assert.match(p.verdict_at_guide, /Clears|Passes/); assert.ok(p.max_bid >= p.guide_price * 0.99); assert.ok(p.best_contract); }
   const check = run('find_properties', {status: 'check_first', limit: 5});
   for (const p of check.properties) { assert.equal(p.ready_to_recommend, false); assert.ok(p.not_ready_because.length); for (const k of p.not_ready_because) assert.ok(check.not_ready_meanings[k], k); }
-  const priory = run('get_property', {query: '131 Priory Road L4'});
   // 131 Priory Road was once held at a £18,000 guide with no bedrooms; its lot page says £130,000+, 5-bed end terrace.
-  assert.equal(priory.found, true);
-  assert.equal(priory.guide_price, 130000);
-  assert.equal(priory.bedrooms_assumed, undefined);
-  assert.equal(priory.figures_checked_on_auction_page, true);
-  assert.equal(priory.ready_to_recommend, false);
-  assert.ok(priory.max_bid < priory.guide_price, 'fails at its real guide');
-  assert.match(priory.distress_signal, /None recorded/);
+  // The lot leaves the live list once it sells, so its figures are only checked while it is still for sale.
+  if (ectx.files.lots.some((l) => /^131 Priory Road/.test(l.address || ''))) {
+    const priory = run('get_property', {query: '131 Priory Road L4'});
+    assert.equal(priory.found, true);
+    assert.equal(priory.guide_price, 130000);
+    assert.equal(priory.bedrooms_assumed, undefined);
+    assert.equal(priory.figures_checked_on_auction_page, true);
+    assert.equal(priory.ready_to_recommend, false);
+    assert.ok(priory.max_bid < priory.guide_price, 'fails at its real guide');
+    assert.match(priory.distress_signal, /None recorded/);
+  }
   const cheap = run('find_properties', {status: 'all', max_price: 60000, area: 'Salford'});
   assert.equal(cheap.area, 'Manchester');
   for (const p of cheap.properties) assert.ok(p.guide_price <= 60000);
