@@ -2,30 +2,29 @@
  "source": "Find a Tender and Contracts Finder, official open data (Open Government Licence v3.0)",
  "fetched": "2026-12-07",
  "window": {
-  "from": "2026-10-08",
+  "from": "2026-12-04",
   "to": "2026-12-07"
  },
  "search": "Every notice published in the window, kept when its title or description mentions: temporary accommodation, emergency accommodation, supported accommodation, supported housing, supported lodgings, asylum accommodation, homeless accommodation, nightly paid accommodation, safe accommodation, move-on accommodation, private sector leasing, housing related support, accommodation based support. Regions: North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. A match is a lead to review, not a confirmed contract.",
  "read": {
   "Find a Tender": {
-   "notices": 19825,
-   "matched": 74,
-   "left_out": {
-    "works or goods": 39,
-    "outside our regions": 165,
-    "not a tender or award": 3
-   },
-   "pages": 199,
-   "complete": true
-  },
-  "Contracts Finder": {
-   "notices": 5662,
+   "notices": 670,
    "matched": 1,
    "left_out": {
     "outside our regions": 7,
-    "works or goods": 6
+    "works or goods": 5,
+    "not a tender or award": 1
    },
-   "pages": 58,
+   "pages": 8,
+   "complete": true
+  },
+  "Contracts Finder": {
+   "notices": 230,
+   "matched": 0,
+   "left_out": {
+    "outside our regions": 1
+   },
+   "pages": 4,
    "complete": true
   }
  },
