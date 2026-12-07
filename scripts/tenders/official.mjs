@@ -257,32 +257,53 @@ export function merge(stored, fresh, today, skipIds) {
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-// Every release a service published in the window, 100 at a time, following its "next" link.
+// Every release a service published in the window, newest first, 100 at a time, following its "next" link.
+// Contracts Finder stops handing out pages after about 1,900 notices, so when a run of pages ends the job asks
+// again for everything up to the oldest notice it has, and stops only when that brings nothing new.
 export async function readWindow(source, from, to, opts) {
   const o = opts || {};
   const get = o.fetch || fetch;
   const s = SOURCES[source];
-  let url = s.api + '?limit=100&' + s.from + '=' + encodeURIComponent(from) + '&' + s.to + '=' + encodeURIComponent(to);
   const releases = [];
-  let pages = 0;
-  while (url && pages < (o.maxPages || 2000)) {
-    let body = null;
-    for (let attempt = 0; attempt < 8 && !body; attempt++) {
+  const seen = new Set();
+  let pages = 0, upTo = to, complete = false;
+  const getPage = async (url) => {
+    for (let attempt = 0; attempt < 8; attempt++) {
       const response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}});
-      if (response.ok) { body = await response.json(); break; }
+      if (response.ok) return response.json();
       if (response.status !== 429 && response.status < 500) throw new Error(s.name + ' answered ' + response.status);
       const wait = Math.min(120, Number(response.headers && response.headers.get && response.headers.get('retry-after')) || 5 * (attempt + 1));
       if (o.log) o.log(s.name + ' answered ' + response.status + ' on page ' + (pages + 1) + '; waiting ' + wait + 's');
       await sleep(wait * (o.pause === 0 ? 0 : 1000));
     }
-    if (!body) throw new Error(s.name + ' did not answer after 8 tries');
-    list(body.releases).forEach((r) => releases.push(r));
-    pages++;
-    if (o.log && pages % 25 === 0) o.log(s.name + ': ' + pages + ' pages, ' + releases.length + ' notices so far');
-    url = body.links && body.links.next ? String(body.links.next) : null;
-    if (url) await sleep(o.pause == null ? 500 : o.pause);
+    throw new Error(s.name + ' did not answer after 8 tries');
+  };
+  for (let round = 0; round < 200 && !complete; round++) {
+    let url = s.api + '?limit=100&' + s.from + '=' + encodeURIComponent(from) + '&' + s.to + '=' + encodeURIComponent(upTo);
+    let added = 0, oldest = null;
+    while (url && pages < (o.maxPages || 3000)) {
+      const body = await getPage(url);
+      list(body.releases).forEach((r) => {
+        const when = Date.parse(r.date);
+        if (Number.isFinite(when) && (oldest == null || when < oldest)) oldest = when;
+        const key = String(r.id || '') + '|' + String(r.date || '');
+        if (seen.has(key)) return;
+        seen.add(key);
+        releases.push(r);
+        added++;
+      });
+      pages++;
+      if (o.log && pages % 25 === 0) o.log(s.name + ': ' + pages + ' pages, ' + releases.length + ' notices so far');
+      url = body.links && body.links.next ? String(body.links.next) : null;
+      if (url) await sleep(o.pause == null ? 500 : o.pause);
+    }
+    if (url) break;
+    if (!added || oldest == null) { complete = true; break; }
+    // An hour's overlap, in case the two ends of the service disagree about time zones; repeats are skipped.
+    upTo = new Date(oldest + 3600000).toISOString().slice(0, 19);
+    await sleep(o.pause == null ? 500 : o.pause);
   }
-  return {releases: releases, pages: pages, complete: !url};
+  return {releases: releases, pages: pages, complete: complete};
 }
 
 export function collect(releasesBySource, today) {

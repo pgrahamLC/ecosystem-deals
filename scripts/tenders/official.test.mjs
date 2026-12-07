@@ -157,22 +157,26 @@ test('collect counts what was read, kept and left out', () => {
   assert.equal(got.stats.cf.kept, 1);
 });
 
-test('readWindow follows the next link, retries a busy answer, and stops on a refusal', async () => {
+test('readWindow follows the next link, retries a busy answer, carries on past a cap, and stops on a refusal', async () => {
   const calls = [];
-  const pages = {
-    1: {releases: [{id: 'a'}], links: {next: 'https://example.test/page2'}},
-    2: {releases: [{id: 'b'}], links: {}}
-  };
+  // Five notices, newest first. The service gives two pages of two and then stops, as Contracts Finder does at its cap.
+  const all = ['e', 'd', 'c', 'b', 'a'].map((id, i) => ({id: id, date: '2026-12-0' + (5 - i) + 'T10:00:00Z'}));
   let busy = 1;
   const fake = async (url) => {
     calls.push(url);
-    if (/page2/.test(url) && busy-- > 0) return {ok: false, status: 503, headers: {get: () => '0'}};
-    return {ok: true, status: 200, json: async () => pages[/page2/.test(url) ? 2 : 1]};
+    const u = new URL(url);
+    if (u.searchParams.get('page') === '2' && busy-- > 0) return {ok: false, status: 503, headers: {get: () => '0'}};
+    const upTo = Date.parse(u.searchParams.get('updatedTo') + 'Z');
+    const rows = all.filter((r) => Date.parse(r.date) <= upTo);
+    const page = Number(u.searchParams.get('page') || 1);
+    const body = {releases: rows.slice((page - 1) * 2, page * 2), links: {}};
+    if (page === 1 && rows.length > 2) { u.searchParams.set('page', '2'); body.links.next = u.toString(); }
+    return {ok: true, status: 200, json: async () => body};
   };
   const got = await readWindow('fts', '2026-12-01T00:00:00', '2026-12-07T00:00:00', {fetch: fake, pause: 0});
-  assert.deepEqual(got.releases.map((r) => r.id), ['a', 'b']);
-  assert.equal(got.pages, 2);
+  assert.deepEqual(got.releases.map((r) => r.id), ['e', 'd', 'c', 'b', 'a'], 'the fifth notice sits beyond the cap');
   assert.equal(got.complete, true);
-  assert.match(calls[0], /ocdsReleasePackages\?limit=100&updatedFrom=2026-12-01T00%3A00%3A00&updatedTo=/);
+  assert.match(calls[0], /ocdsReleasePackages\?limit=100&updatedFrom=2026-12-01T00%3A00%3A00&updatedTo=2026-12-07T00%3A00%3A00/);
+  assert.ok(calls.some((c) => /updatedTo=2026-12-02T11%3A00%3A00/.test(c)), 'asks again up to the oldest notice it has, plus an hour');
   await assert.rejects(readWindow('cf', 'a', 'b', {fetch: async () => ({ok: false, status: 403, headers: {get: () => null}}), pause: 0}), /Contracts Finder answered 403/);
 });

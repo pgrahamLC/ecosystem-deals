@@ -55,6 +55,7 @@ jobs:
       - name: Offline parser, robots, normalization, deduplication and UI tests
         run: |
           node --test scripts/auctions/*.test.mjs
+          node --test scripts/tenders/*.test.mjs
           node --check scripts/collect_auctions.mjs
           node --check assets/auctions.js
 
