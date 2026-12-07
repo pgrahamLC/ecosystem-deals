@@ -1,12 +1,11 @@
-/* Contract Engine. Laurito navy, pale blue accent. Green / red / amber only for pass / fail / open, always with a word. */
+/* Contract Engine. Light only, like the rest of the site (site.css has no dark theme). Laurito navy, pale blue accent. Green / red / amber only for pass / fail / open, always with a word. */
 :root{
-  --bg:#f4f6f8;--card:#fff;--ink:#021726;--mut:#52606d;--faint:#8a97a3;--line:#dde4ea;--grid:#eef2f5;
+  color-scheme:light;
+  --bg:#f4f6f8;--card:#fff;--ink:#021726;--mut:#52606d;--faint:#6f7c88;--line:#dde4ea;--grid:#eef2f5;
   --brand:#021726;--accent:#9DC8ED;
   --good:#1f6b4f;--goodbg:#e3f1ea;--bad:#a33b3b;--badbg:#f7e3e3;--warn:#8a5600;--warnbg:#fbefd6;
   --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--card:#13222f;--ink:#e6eef5;--mut:#a9b8c5;--faint:#7d8d9b;--line:#253747;--grid:#1b2b38;--good:#6cc59c;--goodbg:#173a2c;--bad:#e48b8b;--badbg:#3d1f22;--warn:#e6ac55;--warnbg:#3a2c14}}
-:root[data-theme="dark"]{--bg:#0b1620;--card:#13222f;--ink:#e6eef5;--mut:#a9b8c5;--faint:#7d8d9b;--line:#253747;--grid:#1b2b38;--good:#6cc59c;--goodbg:#173a2c;--bad:#e48b8b;--badbg:#3d1f22;--warn:#e6ac55;--warnbg:#3a2c14}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);font-variant-numeric:tabular-nums}
 a{color:inherit}
@@ -144,8 +143,6 @@ dl.facts dd{margin:0;padding:5px 0;border-bottom:1px solid var(--grid);overflow-
 .line .said{max-width:60%;text-align:right;color:var(--ink)}
 /* Charts. One neutral colour for size; status and firm-count colours are named below and always carry a label. */
 :root{--s-open:#257de0;--s-upcoming:#f47230;--s-live:#00b894;--s-closed:#9aa7b2;--f-1:#ee7fac;--f-2:#008a17;--f-3:#6a4ce2;--f-4:#f2a600;--mark:#52606d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s-open:#338ced;--s-upcoming:#e76624;--s-live:#00a888;--s-closed:#5d6f7f;--f-1:#e24d8b;--f-2:#0aac23;--f-3:#9887ef;--f-4:#d28e05;--mark:#a9b8c5}}
-:root[data-theme="dark"]{--s-open:#338ced;--s-upcoming:#e76624;--s-live:#00a888;--s-closed:#5d6f7f;--f-1:#e24d8b;--f-2:#0aac23;--f-3:#9887ef;--f-4:#d28e05;--mark:#a9b8c5}
 .barcell{display:flex;align-items:center;gap:8px;min-width:150px}
 .barcell b{min-width:22px}
 .bar{flex:1;height:8px;background:var(--grid);border-radius:4px;overflow:hidden;max-width:220px}
