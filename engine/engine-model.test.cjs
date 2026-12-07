@@ -152,6 +152,38 @@ test('a BiP Tracker notice linked to a contract sets its forecast', () => {
   assert.deepEqual(E.bipNew(R, bip).map((n) => n.id), [2]);
 });
 
+test('official notices: tenders already on BiP or on file are left out; awards are flagged when we were watching', () => {
+  const st = {key: 'live', bucket: 'live'};
+  const c = {fw: {sources: [{url: 'https://www.find-tender.service.gov.uk/Notice/100005-2026'}]}, stage: st, req: {name: 'Northtown TA framework', holders: []}, matches: []};
+  const R = {today: '2026-12-07', contracts: [c]};
+  const bip = {notices: [{id: 1, kind: 'open', title: 'Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service', deadline: '2026-12-21'},
+    {id: 2, kind: 'closed', title: 'Accommodation Only Services for People Experiencing Homelessness', deadline: '2026-11-20'}]};
+  const official = {fetched: '2026-12-07', notices: [
+    {id: '100001-2026', ocid: 'ocds-h6vhtk-00000a', kind: 'open', title: 'Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service', deadline: '2026-12-21', published: '2026-11-26'},
+    {id: '100002-2026', ocid: 'ocds-h6vhtk-00000b', kind: 'open', title: 'Emergency Temporary Accommodation', deadline: '2026-12-09', published: '2026-11-16'},
+    {id: '100003-2026', ocid: 'ocds-h6vhtk-00000c', kind: 'open', title: 'Supported housing, later deadline', deadline: '2027-01-22', published: '2026-12-02'},
+    {id: '100004-2026', ocid: 'ocds-h6vhtk-00000d', kind: 'open', title: 'Already closed', deadline: '2026-12-01', published: '2026-11-01'},
+    {id: '100005-2026', ocid: 'ocds-h6vhtk-00000e', kind: 'pre-market', title: 'Cited by a contract on file', published: '2026-11-30'},
+    {id: '100006-2026', ocid: 'ocds-h6vhtk-00000f', kind: 'pre-market', title: 'Family temporary accommodation market engagement', published: '2026-11-26'},
+    {id: '100007-2026', ocid: 'ocds-h6vhtk-00000g', kind: 'award', title: 'Accommodation Only Services for People Experiencing Homelessness', published: '2026-12-05', suppliers: ['A Ltd']},
+    {id: '100008-2026', ocid: 'ocds-h6vhtk-00000h', kind: 'award', title: 'Some other supported accommodation', published: '2026-12-06', suppliers: ['B Ltd']},
+    {id: '100009-2026', ocid: 'ocds-h6vhtk-00000i', kind: 'cancelled', title: 'Withdrawn', published: '2026-12-01'}
+  ]};
+  const off = E.officialNew(R, bip, official);
+  assert.equal(off.checked, '2026-12-07');
+  assert.deepEqual(off.tenders.map((n) => n.id), ['100002-2026', '100003-2026', '100006-2026'], 'open by deadline, then pre-market');
+  assert.equal(off.already, 2, 'one on BiP Tracker, one cited on file');
+  assert.deepEqual(off.awards.map((n) => [n.id, !!n.watched]), [['100007-2026', true], ['100008-2026', false]], 'the watched award first');
+  assert.deepEqual(E.officialNew(R, bip, null), {checked: null, tenders: [], awards: [], already: 0, total: 0});
+  // A BiP row can link to the same notice on the official service; a tender is preferred to its award.
+  assert.equal(E.officialFor(bip.notices[0], official).id, '100001-2026');
+  assert.equal(E.officialFor(bip.notices[1], official).id, '100007-2026');
+  assert.equal(E.officialFor({title: 'Nothing like it at all'}, official), null);
+  assert.equal(E.officialFor(bip.notices[0], null), null);
+  // The feed can also ride on the BiP object.
+  assert.equal(E.officialNew(R, Object.assign({official: official}, bip)).tenders.length, 3);
+});
+
 test('a Glasgow flat pays LBTT and ADS, an English flat pays SDLT', () => {
   const g = E.underwrite(flat({address: 'Flat 1, Glasgow G5 9RR', postcode: 'G5 9RR', city: 'Glasgow', town: 'Glasgow', region: 'SC', guide: 80000}), ctx, null, {});
   assert.equal(g.costs.tax.country, 'Scotland');

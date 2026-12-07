@@ -4,7 +4,7 @@
    median for the postcode district and the offer is the engine's max bid. Not a valuation. */
 (function (root) {
   'use strict';
-  const V = '20261208';
+  const V = '20261258';
   const SCRIPTS = [
     ['QuickModel', 'assets/quick-model.js'],
     ['GatesModel', 'assets/gates-model.js'],

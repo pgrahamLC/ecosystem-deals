@@ -179,6 +179,41 @@
       .sort(function (a, b) { return order[a.kind] - order[b.kind] || String(a.deadline || b.published).localeCompare(String(b.deadline || a.published)); });
   }
 
+  // Notices from the official feed (data/tenders/official.json: Find a Tender and Contracts Finder) that are not
+  // already in front of us. A tender is left out when BiP Tracker carries the same notice or a contract on the
+  // Partners site cites it. An award is always shown, and is flagged when it answers something we were watching.
+  function plainTitle(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // Two notices are the same when their titles match, or one title holds the other (BiP sometimes shortens them).
+  function sameTitle(a, b) {
+    return a.length >= 12 && b.length >= 12 && (a === b || (Math.min(a.length, b.length) >= 20 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)));
+  }
+  // The official notice behind a BiP Tracker row, so the row can link to the source as well. Tenders before awards.
+  function officialFor(bipNotice, official) {
+    const t = plainTitle(bipNotice && bipNotice.title);
+    const hits = ((official && official.notices) || []).filter(function (n) { return sameTitle(plainTitle(n.title), t); });
+    return hits.filter(function (n) { return n.kind !== 'award'; })[0] || hits[0] || null;
+  }
+  function officialNew(R, bip, official) {
+    const feed = official || (bip && bip.official) || null;
+    const list = (feed && feed.notices) || [];
+    const bipTitles = ((bip && bip.notices) || []).map(function (n) { return plainTitle(n.title); });
+    const cited = (R.contracts || []).map(function (c) { return JSON.stringify((c.fw && c.fw.sources) || []); }).join(' ');
+    const sameAsBip = function (n) {
+      const t = plainTitle(n.title);
+      return bipTitles.some(function (b) { return sameTitle(b, t); });
+    };
+    const onFile = function (n) { return !!((String(n.id || '').length >= 6 && cited.indexOf(n.id) >= 0) || (String(n.ocid || '').length >= 8 && cited.indexOf(n.ocid) >= 0)); };
+    const today = R.today;
+    const live = list.filter(function (n) { return n.kind === 'pre-market' || (n.kind === 'open' && (!n.deadline || n.deadline >= today)); });
+    const order = {open: 0, 'pre-market': 1};
+    const tenders = live.filter(function (n) { return !sameAsBip(n) && !onFile(n); }).sort(function (a, b) {
+      return order[a.kind] - order[b.kind] || (a.kind === 'open' ? String(a.deadline || '9').localeCompare(String(b.deadline || '9')) : String(b.published || '').localeCompare(String(a.published || '')));
+    });
+    const awards = list.filter(function (n) { return n.kind === 'award'; }).map(function (n) { return sameAsBip(n) || onFile(n) ? Object.assign({}, n, {watched: true}) : n; })
+      .sort(function (a, b) { return (b.watched ? 1 : 0) - (a.watched ? 1 : 0) || String(b.published || '').localeCompare(String(a.published || '')); });
+    return {checked: feed && feed.fetched || null, tenders: tenders, awards: awards, already: live.length - tenders.length, total: list.length};
+  }
+
   // Priority out of 100. Every part is shown.
   function priority(fw, req, stage, siteStats) {
     const parts = [];
@@ -988,6 +1023,6 @@
   root.EngineModel = Object.freeze({
     DEFAULTS: DEFAULTS, STAGES: STAGES, GROUPS: GROUPS, evidenceOf: evidenceOf, groupOf: groupOf, stageOf: stageOf, deadlineOf: deadlineOf, priority: priority, askText: askText,
     guideFrom: guideFrom, isS106: isS106, lotSupply: lotSupply, blockSupply: blockSupply, lhaArea: lhaArea, unitMix: unitMix, config: config,
-    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, simulate: simulate, SIM: SIM, stableKey: stableKey, applySiteEdit: applySiteEdit, fmtBig: fmtBig
+    runGates: runGates, bidCeiling: bidCeiling, addCeiling: addCeiling, solvePrice: solvePrice, priceTargets: priceTargets, alternatives: alternatives, bridge: bridge, purchase: purchase, costModel: costModel, dealOf: dealOf, forecast: forecast, forecastOf: forecastOf, bipNew: bipNew, officialNew: officialNew, officialFor: officialFor, bipFor: bipFor, monthOf: monthOf, underwrite: underwrite, sensitivity: sensitivity, build: build, applyCoverage: applyCoverage, simulate: simulate, SIM: SIM, stableKey: stableKey, applySiteEdit: applySiteEdit, fmtBig: fmtBig
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

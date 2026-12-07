@@ -157,8 +157,10 @@
     if (soon.length) parts.push('Next 6 months (' + soon.length + '):\n' + soon.slice(0, 6).map(line).join('\n'));
     if (next.length) parts.push('6 to 18 months (' + next.length + '):\n' + next.slice(0, 4).map(line).join('\n'));
     const fresh = root.EngineModel.bipNew ? E.bipNew(e.R, e.bip) : [];
+    const off = E.officialNew && e.official ? E.officialNew(e.R, e.bip, e.official) : null;
     if (!parts.length) return pack('No live or upcoming contract' + (area ? ' for ' + area : '') + ' has a date on file.', [], [CONTRACTS], trace);
     return pack((area ? area + ': ' : '') + 'contracts by when they open to us.\n' + parts.join('\n') + (fresh.length ? '\n' + fresh.length + ' new BiP Tracker notices are not yet on the Partners site (Contracts → Forecast).' : '')
+      + (off && off.tenders.length ? '\n' + off.tenders.length + ' more notice' + (off.tenders.length === 1 ? '' : 's') + ' from Find a Tender and Contracts Finder ' + (off.tenders.length === 1 ? 'is' : 'are') + ' waiting for review there (checked ' + day(off.checked) + ').' : '')
       + '\nA BiP Tracker date comes first, then a stated window, otherwise an estimate of 6 to 12 months before the current contract ends.', [], [CONTRACTS], trace);
   }
   function answerContracts(q, e, trace) {

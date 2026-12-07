@@ -182,8 +182,19 @@
         });
       });
       const fresh = E.bipNew ? E.bipNew(e.R, e.bip) : [];
-      return {area: area || 'all areas', when: when, count: rows.length, contracts: rows.slice(0, 20), more_not_shown: Math.max(0, rows.length - 20),
+      const out = {area: area || 'all areas', when: when, count: rows.length, contracts: rows.slice(0, 20), more_not_shown: Math.max(0, rows.length - 20),
         new_bip_tracker_notices_not_yet_on_file: fresh.length, tenders_last_pulled: e.bip && e.bip.fetched || undefined};
+      // The weekly pull from the two official tender services: keyword matches a person has not reviewed yet.
+      const off = E.officialNew && e.official ? E.officialNew(e.R, e.bip, e.official) : null;
+      if (off && off.checked) {
+        const brief = function (n) {
+          return {title: n.title, buyer: n.buyer, source: n.source, status: n.kind === 'open' ? 'open for bids' : n.kind === 'pre-market' ? 'before the tender' : 'awarded', closes: n.deadline || undefined, published: n.published,
+            value_gbp: n.value || undefined, won_by: n.suppliers && n.suppliers.length ? n.suppliers.slice(0, 3) : undefined, we_were_watching_it: n.watched || undefined, keyword_only_in_description: n.in_title === false || undefined, link: n.url};
+        };
+        out.official_notices_to_review = {source: 'Find a Tender and Contracts Finder, weekly keyword pull; unreviewed leads, not confirmed contracts', checked: off.checked, count: off.tenders.length,
+          notices: off.tenders.slice(0, 10).map(brief), recent_awards: off.awards.slice(0, 6).map(brief)};
+      }
+      return out;
     },
 
     find_distressed_owners: function (input, e) {

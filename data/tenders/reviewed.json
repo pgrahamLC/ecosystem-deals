@@ -1,0 +1,4 @@
+{
+ "about": "Notice ids or OCIDs from data/tenders/official.json that a person has checked and found not relevant. The weekly job leaves them out from then on.",
+ "not_relevant": []
+}

@@ -153,7 +153,8 @@
     return window.LCLeadFit.loadScripts().then(() => Promise.all([
       getJson('frameworks.json'), getJson('partners.json'), getJson('presence.json'), getJson('provider_offers.json'),
       getJson('blocks_for_sale.json'), getJson('data/market-entry/gates.json'), getJson('data/rent-scenarios.json'), getJson('prices.json'),
-      getJson('data/tenders/bip.json'), getJson('pre_distress.json'), getJson('data/market-entry/pipeline.json'), getJson('data/contract-coverage.json')
+      getJson('data/tenders/bip.json'), getJson('pre_distress.json'), getJson('data/market-entry/pipeline.json'), getJson('data/contract-coverage.json'),
+      getJson('data/tenders/official.json').catch(() => null)
     ])).then((v) => {
       const E = window.EngineModel;
       if (E && E.applyCoverage && v[0]) v[0] = E.applyCoverage(v[0], v[11]);
@@ -166,7 +167,7 @@
       R.sites.forEach((s) => { if (s.uw.ok && s.contracts.length) E.addCeiling(s.uw, gctx, {}); });
       let fitPrep = null;
       try { fitPrep = window.LCLeadFit.prepare({frameworks: v[0], partners: v[1], presence: v[2], offers: v[3] || [], gates: v[5], rents: v[6], prices: v[7], assumptions: assumptions}); } catch (error) { fitPrep = null; }
-      return {R: R, ctx: gctx, fitPrep: fitPrep, files: ctx, bip: v[8], preModel: v[9] && v[9].model, pipeline: v[10], lots: (book && book.lots) || []};
+      return {R: R, ctx: gctx, fitPrep: fitPrep, files: ctx, bip: v[8], official: v[12], preModel: v[9] && v[9].model, pipeline: v[10], lots: (book && book.lots) || []};
     }).catch(() => null);
   }
   function engineCtx(e) {

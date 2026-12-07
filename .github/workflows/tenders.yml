@@ -1,0 +1,53 @@
+name: Official tender notices
+
+# Every Monday, before the weekly briefing: read the notices published on Find a Tender and Contracts Finder
+# (official open data, no key needed), keep the ones about housing people in our regions, and write
+# data/tenders/official.json, which the Contracts forecast shows as notices to review.
+
+on:
+  schedule:
+    - cron: '12 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: tenders-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tenders:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the collector
+        run: node --test scripts/tenders/official.test.mjs
+      - name: Read the official notices
+        run: node scripts/tenders/official.mjs
+      - name: Commit the notices
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tenders/official.json
+          if git diff --cached --quiet; then echo 'No change'; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m 'data: refresh official tender notices'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the site when Pages publishes from the branch
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TYPE=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$TYPE" = 'legacy' ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
