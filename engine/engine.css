@@ -123,3 +123,11 @@ td a{white-space:nowrap}
 .tabs .tab-link{flex:0 0 auto;border-bottom:2px solid transparent;color:var(--mut);padding:12px 14px;font:600 14px var(--sans);text-decoration:none}.tabs .tab-link:hover,.tabs button:hover{color:var(--ink)}
 .subbar{display:inline-flex;gap:4px;margin:0 0 12px}.subbar button{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;cursor:pointer;font:600 13px var(--sans);color:var(--mut)}.subbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .banner.wait{background:#fff6e5}.banner.wait .verdict{color:#9a5b00}
+/* Tender figures and the paired tender list on the Forecast screen */
+ul.says{margin:0 0 14px;padding-left:18px;display:grid;gap:5px}
+ul.says li{line-height:1.45}
+.tag.t-list{background:var(--grid);color:var(--mut);font-weight:500}
+table.book .extra{margin-top:3px;padding-left:8px;border-left:2px solid var(--line);color:var(--ink)}
+table.book td.src{white-space:nowrap}
+table.book td.src div+div{margin-top:3px}
+table.book td:first-child{min-width:118px}

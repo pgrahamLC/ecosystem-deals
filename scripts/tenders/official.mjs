@@ -90,7 +90,9 @@ export function regionsOf(release) {
   const tender = release.tender || {};
   const found = new Set();
   const addresses = [];
-  list(tender.items).forEach((item) => { list(item.deliveryAddresses).forEach((a) => addresses.push(a)); if (item.deliveryAddress) addresses.push(item.deliveryAddress); if (item.deliveryLocation) addresses.push(item.deliveryLocation); });
+  const places = (holder) => list(holder && holder.items).forEach((item) => { list(item.deliveryAddresses).forEach((a) => addresses.push(a)); if (item.deliveryAddress) addresses.push(item.deliveryAddress); if (item.deliveryLocation) addresses.push(item.deliveryLocation); });
+  places(tender);
+  list(release.awards).forEach(places);
   // A stated region code is trusted even when it is not one of ours: Flintshire has a Chester postcode but is in Wales.
   let stated = false;
   const place = (a) => {
@@ -160,6 +162,41 @@ export function urlOf(release, source) {
   return 'https://www.contractsfinder.service.gov.uk/Notice/' + (guid ? guid[1] : encodeURIComponent(String(release.id || '')));
 }
 
+// The detail an official notice carries beyond its headline: how long the contract runs, when the award is due,
+// how it is being bought and who may bid. BiP Tracker rows are paired with this on the site.
+// People's names and email addresses are deliberately not kept.
+export function detailOf(release) {
+  const tender = release.tender || {};
+  const awards = list(release.awards).filter((a) => a && !/cancel|unsuccessful/i.test(String(a.status || '')));
+  const lots = list(tender.lots);
+  const periods = lots.map((l) => l.contractPeriod).concat([tender.contractPeriod], awards.map((a) => a.contractPeriod)).filter(Boolean);
+  const pick = (key, last) => { const days = periods.map((p) => day(p[key])).filter(Boolean).sort(); return days.length ? (last ? days[days.length - 1] : days[0]) : null; };
+  const years = (a, b) => a && b ? Math.round((Date.parse(b) - Date.parse(a)) / (365.25 * 86400000) * 10) / 10 : null;
+  const out = {};
+  const starts = pick('startDate', false), ends = pick('endDate', true), maxEnd = pick('maxExtentDate', true);
+  if (starts) out.starts = starts;
+  if (ends) out.ends = ends;
+  if (starts && ends && years(starts, ends) > 0) out.term_years = years(starts, ends);
+  if (maxEnd && maxEnd !== ends) { out.max_end = maxEnd; if (starts && years(starts, maxEnd) > 0) out.max_term_years = years(starts, maxEnd); }
+  const renewal = lots.map((l) => l.renewal && l.renewal.description).filter(Boolean)[0];
+  if (renewal) out.renewal = clean(renewal).slice(0, 160);
+  const awardDue = day((tender.awardPeriod || {}).endDate);
+  if (awardDue) out.award_due = awardDue;
+  if (lots.length > 1) out.lots = lots.length;
+  if (tender.procurementMethodDetails) out.procedure = clean(tender.procurementMethodDetails).slice(0, 80);
+  const suit = lots.map((l) => l.suitability).concat([tender.suitability]).filter(Boolean);
+  if (suit.some((x) => x.sme)) out.sme = true;
+  if (suit.some((x) => x.vcse)) out.vcse = true;
+  const portal = /https?:\/\/[^\s"<>]+/.exec(String(tender.submissionMethodDetails || '')) || /https?:\/\/[^\s"<>]+/.exec(String((list(tender.documents).find((d) => d && d.documentType === 'biddingDocuments') || {}).url || ''));
+  if (portal) { try { out.bid_via = new URL(portal[0]).hostname.replace(/^www\./, ''); } catch (error) { /* not a link */ } }
+  const next = day((list((tender.recurrence || {}).dates)[0] || {}).startDate);
+  if (next) out.next_tender = next;
+  // Email addresses and phone numbers sometimes sit in the description; they are taken out of the summary.
+  const text = clean(tender.description).replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '').replace(/\b0\d[\d\s]{8,12}\b/g, '');
+  if (text) { const cutAt = text.slice(0, 300); const stop = cutAt.lastIndexOf('. '); out.summary = text.length <= 300 ? text : (stop > 120 ? cutAt.slice(0, stop + 1) : cutAt.replace(/\s+\S*$/, '') + '…'); }
+  return out;
+}
+
 // One release from either service, in the shape the site reads. Returns null when it is not for us, with the reason.
 export function normalise(release, source, today) {
   const tender = release.tender || {};
@@ -209,6 +246,8 @@ export function normalise(release, source, today) {
   if (doc.noticeType) out.notice_type = String(doc.noticeType);
   if (suppliers.length) out.suppliers = suppliers.slice(0, 8);
   if (awards[0] && day(awards[0].date)) out.awarded = day(awards[0].date);
+  const detail = detailOf(release);
+  if (Object.keys(detail).length) out.detail = detail;
   return {notice: out};
 }
 
@@ -306,6 +345,43 @@ export async function readWindow(source, from, to, opts) {
   return {releases: releases, pages: pages, complete: complete};
 }
 
+// One notice by its id, for re-reading rows already on file (node official.mjs --refresh).
+export function singleUrl(notice) {
+  if (notice.source === SOURCES.cf.name) {
+    const guid = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i.exec(String(notice.id || ''));
+    return guid ? 'https://www.contractsfinder.service.gov.uk/Published/Notice/releases/' + guid[1] + '.json' : null;
+  }
+  return SOURCES.fts.api + '/' + encodeURIComponent(String(notice.id || ''));
+}
+export async function refresh(notices, today, opts) {
+  const o = opts || {};
+  const get = o.fetch || fetch;
+  const out = [];
+  let updated = 0;
+  for (const n of list(notices)) {
+    const url = singleUrl(n);
+    let fresh = null;
+    for (let attempt = 0; url && attempt < 6; attempt++) {
+      const response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}});
+      if (response.ok) {
+        const body = await response.json();
+        const release = list(body.releases).find((r) => String(r.id) === String(n.id)) || list(body.releases)[0];
+        const again = release ? normalise(release, n.source === SOURCES.cf.name ? 'cf' : 'fts', today) : null;
+        if (again && again.notice) fresh = Object.assign({}, again.notice, n.first_seen ? {first_seen: n.first_seen} : {});
+        break;
+      }
+      if (response.status !== 429 && response.status < 500) break;
+      const wait = Math.min(120, Number(response.headers && response.headers.get && response.headers.get('retry-after')) || 5 * (attempt + 1));
+      if (o.log) o.log('Asked to wait ' + wait + 's');
+      await sleep(wait * (o.pause === 0 ? 0 : 1000));
+    }
+    if (fresh) updated++;
+    out.push(fresh || n);
+    await sleep(o.pause == null ? 500 : o.pause);
+  }
+  return {notices: out, updated: updated};
+}
+
 export function collect(releasesBySource, today) {
   const notices = [];
   const stats = {};
@@ -330,6 +406,15 @@ async function main() {
   const today = now.toISOString().slice(0, 10);
   const stored = read(OUT, null);
   const reviewed = read(REVIEWED, {});
+  if (args.indexOf('--refresh') >= 0) {
+    // Re-read every notice on file, one at a time, so rows written by an older version of this job gain new fields.
+    if (!stored) throw new Error('Nothing on file to refresh');
+    const got = await refresh(stored.notices, today, {log: (line) => console.log(line)});
+    stored.notices = merge([], got.notices, today, reviewed.not_relevant);
+    console.log('Re-read ' + got.updated + ' of ' + got.notices.length + ' notices.');
+    fs.writeFileSync(path.join(root, OUT), JSON.stringify(stored, null, 1) + '\n');
+    return;
+  }
   // Start two days before the last pull, so nothing published late is missed. First run: 60 days.
   let from = arg('--from');
   if (!from) {

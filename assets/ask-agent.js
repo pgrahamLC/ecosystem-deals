@@ -189,10 +189,24 @@
       if (off && off.checked) {
         const brief = function (n) {
           return {title: n.title, buyer: n.buyer, source: n.source, status: n.kind === 'open' ? 'open for bids' : n.kind === 'pre-market' ? 'before the tender' : 'awarded', closes: n.deadline || undefined, published: n.published,
-            value_gbp: n.value || undefined, won_by: n.suppliers && n.suppliers.length ? n.suppliers.slice(0, 3) : undefined, we_were_watching_it: n.watched || undefined, keyword_only_in_description: n.in_title === false || undefined, link: n.url};
+            value_gbp: n.value || undefined, won_by: n.suppliers && n.suppliers.length ? n.suppliers.slice(0, 3) : undefined, we_were_watching_it: n.watched || undefined, keyword_only_in_description: n.in_title === false || undefined,
+            stated_in_the_notice: E.detailLine && n.detail ? E.detailLine(n.detail) || undefined : undefined, link: n.url};
         };
         out.official_notices_to_review = {source: 'Find a Tender and Contracts Finder, weekly keyword pull; unreviewed leads, not confirmed contracts', checked: off.checked, count: off.tenders.length,
           notices: off.tenders.slice(0, 10).map(brief), recent_awards: off.awards.slice(0, 6).map(brief)};
+      }
+      // Both sources as one book: BiP Tracker rows paired with the official notice, and the figures worked from the pair.
+      const book = E.tenderBook && (e.bip || e.official) ? E.tenderBook(e.R, e.bip, e.official) : null;
+      if (book && book.rows.length) {
+        const st = book.stats;
+        out.tender_market = {source: 'BiP Tracker paired with Find a Tender and Contracts Finder; values are the totals buyers state', open_for_bids: st.open, open_stated_value_gbp: st.open_value, closing_within_30_days: st.closing_30_days,
+          next_deadline: st.next_deadline, before_the_tender: st.pre_market, closed_award_awaited: st.awaiting_award, awards_last_four_months: st.awards, typical_term_years: st.median_term_years,
+          typical_term_with_extensions_years: st.median_max_term_years, typical_days_to_bid: st.median_days_to_bid, by_region: st.by_region, who_is_winning: st.winners.slice(0, 5), notices_on_both_sources: st.sources.both,
+          what_it_says: st.takeaways,
+          live_notices: book.rows.filter(function (r) { return r.kind !== 'closed' && inArea({req: {name: r.title, buyer: r.buyer, geography: r.area, national: r.region === 'UK'}}); }).slice(0, 12).map(function (r) {
+            return {title: r.title, buyer: r.buyer, status: r.kind === 'open' ? 'open for bids' : 'before the tender', closes: r.deadline || undefined, value_gbp: r.value || undefined, area: r.area || undefined,
+              on_our_contract_list: r.on_contract_list || undefined, stated_in_the_official_notice: E.detailLine(r.detail) || undefined, links: r.links.map(function (l) { return l.url; })};
+          })};
       }
       return out;
     },

@@ -285,43 +285,54 @@
   // ---------- Forecast ----------
   function forecastView() {
     const buckets = E.forecast(S.R, S.data.bip);
-    const fresh = E.bipNew(S.R, S.data.bip);
-    const kindLabel = function (n) { return n.kind === 'open' ? 'Closes ' + nice(n.deadline) : n.kind === 'pre-market' ? 'Pre-market, ' + nice(n.published) : 'Closed ' + nice(n.deadline); };
-    // The same notice on the official service, when the weekly pull has it.
-    const twinLink = function (n) {
-      const t = E.officialFor ? E.officialFor(n, S.data.official) : null;
-      return t ? '<div><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + (t.source === 'Contracts Finder' ? 'Contracts Finder' : 'Find a Tender') + ' ↗</a></div>' : '';
-    };
-    let h = '';
-    if (fresh.length) {
-      h += '<div class="card scroll"><h2>New on BiP Tracker <span class="sub">' + fresh.length + ' notices not yet on the Partners site · checked ' + esc(nice(S.data.bip.fetched)) + '</span></h2><table><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
-        + fresh.map(function (n) {
-          return '<tr><td><b>' + esc(kindLabel(n)) + '</b><div class="sub">' + (n.kind === 'open' ? 'Open for bids' : n.kind === 'pre-market' ? 'Before the tender' : 'Watch for the award') + '</div></td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + (n.note ? ' · ' + esc(n.note) : '') + '</div></td><td>' + esc(n.area) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">BiP ↗</a>' + twinLink(n) + '</td></tr>';
-        }).join('') + '</tbody></table></div>';
-    }
-    const off = E.officialNew(S.R, S.data.bip, S.data.official);
-    const srcTag = function (n) { return n.source === 'Contracts Finder' ? 'Contracts Finder' : 'Find a Tender'; };
+    const book = E.tenderBook(S.R, S.data.bip, S.data.official);
+    const st = book.stats;
     const region = {UKD: 'North West', UKK: 'South West', UKG: 'West Midlands', UKM: 'Scotland', UK: 'National'};
     const where = function (n) { return esc(n.area || region[n.region] || '') + (n.area && region[n.region] ? '<div class="sub">' + esc(region[n.region]) + '</div>' : ''); };
-    const why = function (n) { return (n.matched && n.matched.length ? ' · mentions ' + esc(n.matched.slice(0, 2).join(', ')) + (n.in_title ? '' : ' (in the description only)') : ''); };
-    if (off.checked && off.tenders.length) {
-      h += '<div class="card scroll"><h2>New on Find a Tender and Contracts Finder <span class="sub">' + off.tenders.length + ' notice' + (off.tenders.length === 1 ? '' : 's') + ' to review · checked ' + esc(nice(off.checked))
-        + (off.already ? ' · ' + off.already + ' more already shown above or on file' : '') + '</span></h2>'
-        + '<p class="sub" style="margin:0 0 8px">Read from the two official tender services every week. A notice is listed because of the words it uses, so check it before treating it as a contract for us.</p>'
-        + '<table><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
-        + off.tenders.map(function (n) {
-          return '<tr><td><b>' + esc(n.kind === 'open' ? (n.deadline ? 'Closes ' + nice(n.deadline) : 'Open') : 'Pre-market, ' + nice(n.published)) + '</b><div class="sub">' + (n.kind === 'open' ? 'Open for bids' : 'Before the tender') + '</div></td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + why(n) + '</div></td><td>' + where(n) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + srcTag(n) + ' ↗</a></td></tr>';
-        }).join('') + '</tbody></table></div>';
-    } else if (off.checked) {
-      h += '<p class="sub" style="margin:0 0 10px">Find a Tender and Contracts Finder checked ' + esc(nice(off.checked)) + ': nothing new beyond the notices above and on file.</p>';
+    const srcName = function (x) { return x === 'BiP' ? 'BiP' : x === 'Contracts Finder' ? 'Contracts Finder' : 'Find a Tender'; };
+    const tile = function (big, label, sub) { return '<div class="tile"><b>' + big + '</b><span>' + label + '</span>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>'; };
+    let h = '';
+    if (book.rows.length) {
+      // The figures first: what is live, where, and who has been winning.
+      h += '<div class="tiles">'
+        + tile(st.open, 'Open for bids', st.open_value ? k(st.open_value) + ' stated' : '')
+        + tile(st.closing_30_days, 'Close within 30 days', st.next_deadline ? 'next ' + esc(nice(st.next_deadline)) : '')
+        + tile(st.pre_market, 'Before the tender', 'market engagement')
+        + tile(st.awaiting_award, 'Closed, award awaited', '')
+        + tile(st.awards, 'Awards, last four months', st.awards_value ? k(st.awards_value) + ' stated' : '')
+        + '</div>';
+      h += '<div class="card"><h2>What the tender data says <span class="sub">BiP Tracker checked ' + esc(nice(book.checked.bip)) + (book.checked.official ? ' · official notices checked ' + esc(nice(book.checked.official)) : '') + '</span></h2>'
+        + '<ul class="says">' + st.takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+        + '<div class="two"><div class="scroll"><h3>By region</h3><table><thead><tr><th>Region</th><th class="n">Open</th><th class="n">Stated value</th><th class="n">Before tender</th><th class="n">Awards</th></tr></thead><tbody>'
+        + st.by_region.map(function (r) { return '<tr><td>' + esc(r.region) + '</td><td class="n">' + r.open + '</td><td class="n">' + (r.open_value ? k(r.open_value) : '—') + '</td><td class="n">' + r.pre_market + '</td><td class="n">' + r.awards + '</td></tr>'; }).join('')
+        + '</tbody></table></div><div class="scroll"><h3>Who is winning</h3>' + (st.winners.length ? '<table><thead><tr><th>Supplier</th><th class="n">Awards</th><th class="n">Value</th><th>Buyers</th></tr></thead><tbody>'
+        + st.winners.map(function (w) { return '<tr><td>' + esc(w.name) + '</td><td class="n">' + w.awards + '</td><td class="n">' + (w.value ? k(w.value) : '—') + (w.shared ? '<div class="sub">+' + w.shared + ' shared</div>' : '') + '</td><td class="sub">' + esc(w.buyers.slice(0, 2).join(', ')) + (w.buyers.length > 2 ? ' +' + (w.buyers.length - 2) : '') + '</td></tr>'; }).join('')
+        + '</tbody></table>' : '<p class="faint">No award notice yet.</p>') + '</div></div>'
+        + '<p class="sub" style="margin:10px 0 0">' + st.sources.both + ' notices are on both BiP Tracker and an official service, ' + st.sources.bip_only + ' on BiP Tracker only, ' + st.sources.official_only + ' on an official service only. Values are the totals buyers state, not what one supplier would earn.</p></div>';
+      // One list from both sources. BiP Tracker gives the row; the official notice adds the line beneath it.
+      const when = function (r) { return r.kind === 'open' ? (r.deadline ? 'Closes ' + nice(r.deadline) : 'Open') : r.kind === 'pre-market' ? 'Pre-market, ' + nice(r.published) : 'Closed ' + nice(r.deadline); };
+      const whenSub = function (r) { return r.kind === 'open' ? 'Open for bids' : r.kind === 'pre-market' ? 'Before the tender' : 'Watch for the award'; };
+      h += '<div class="card scroll"><h2>Tenders and market engagement <span class="sub">' + book.rows.length + ' notices from BiP Tracker and the official services, paired where both carry it</span></h2>'
+        + '<table class="book"><thead><tr><th>When</th><th>Notice</th><th>Area</th><th class="n">Value</th><th>Source</th></tr></thead><tbody>'
+        + book.rows.map(function (r) {
+          const line = E.detailLine(r.detail);
+          const why = r.sources === 'official' && r.matched && r.matched.length ? ' · mentions ' + esc(r.matched.slice(0, 2).join(', ')) + (r.in_title ? '' : ' (in the description only)') : '';
+          return '<tr><td><b>' + esc(when(r)) + '</b><div class="sub">' + whenSub(r) + '</div></td>'
+            + '<td><b>' + esc(r.title) + '</b>' + (r.on_contract_list ? ' <span class="tag t-list">On our contract list</span>' : '') + '<div class="sub">' + esc(r.buyer) + (r.note ? ' · ' + esc(r.note) : '') + why + '</div>'
+            + (line ? '<div class="sub extra">' + esc(line) + '</div>' : '') + '</td>'
+            + '<td>' + where(r) + '</td><td class="n">' + (r.value ? k(r.value) : 'Not stated') + '</td>'
+            + '<td class="src">' + r.links.map(function (l) { return '<div><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + srcName(l.name) + ' ↗</a></div>'; }).join('') + '</td></tr>';
+        }).join('') + '</tbody></table>'
+        + '<p class="sub" style="margin:8px 0 0">The second line under a notice comes from the official notice: contract length, extensions, when the award is due and how to bid. A notice found only on an official service is listed for the words it uses, so check it first.</p></div>';
     }
-    if (off.checked && off.awards.length) {
-      const shown = off.awards.slice(0, 15);
-      h += '<details class="fold"' + (off.awards.some(function (n) { return n.watched; }) ? ' open' : '') + '><summary><span class="ft">Recent awards: who won</span><span class="fs">' + off.awards.length + ' in the last four months · checked ' + esc(nice(off.checked)) + '</span></summary><div class="fb scroll">'
-        + '<table><thead><tr><th>Published</th><th>Contract</th><th>Won by</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
+    if (book.awards.length) {
+      const shown = book.awards.slice(0, 15);
+      const term = function (n) { const d = n.detail || {}; return d.term_years ? d.term_years + (d.term_years === 1 ? ' year' : ' years') + (d.max_term_years && d.max_term_years > d.term_years ? '<div class="sub">up to ' + d.max_term_years + '</div>' : '') : '<span class="faint">—</span>'; };
+      h += '<details class="fold"' + (book.awards.some(function (n) { return n.watched; }) ? ' open' : '') + '><summary><span class="ft">Recent awards: who won</span><span class="fs">' + book.awards.length + ' in the last four months · checked ' + esc(nice(book.checked.official)) + '</span></summary><div class="fb scroll">'
+        + '<table><thead><tr><th>Published</th><th>Contract</th><th>Won by</th><th>Term</th><th>Area</th><th class="n">Value</th><th></th></tr></thead><tbody>'
         + shown.map(function (n) {
-          return '<tr><td><b>' + esc(nice(n.published)) + '</b>' + (n.watched ? '<div class="sub"><b class="good">One we were watching</b></div>' : '') + '</td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + '</div></td><td>' + esc((n.suppliers || []).slice(0, 3).join('; ') || 'Not stated') + ((n.suppliers || []).length > 3 ? ' and ' + ((n.suppliers || []).length - 3) + ' more' : '') + '</td><td>' + where(n) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + srcTag(n) + ' ↗</a></td></tr>';
-        }).join('') + '</tbody></table>' + (off.awards.length > shown.length ? '<p class="sub">' + (off.awards.length - shown.length) + ' older awards are in the data file.</p>' : '') + '</div></details>';
+          return '<tr><td><b>' + esc(nice(n.published)) + '</b>' + (n.watched ? '<div class="sub"><b class="good">One we were watching</b></div>' : '') + '</td><td><b>' + esc(n.title) + '</b><div class="sub">' + esc(n.buyer) + '</div></td><td>' + esc((n.suppliers || []).slice(0, 3).map(E.tidyName).join('; ') || 'Not stated') + ((n.suppliers || []).length > 3 ? ' and ' + ((n.suppliers || []).length - 3) + ' more' : '') + '</td><td style="white-space:nowrap">' + term(n) + '</td><td>' + where(n) + '</td><td class="n">' + (n.value ? k(n.value) : 'Not stated') + '</td><td><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + srcName(n.source) + ' ↗</a></td></tr>';
+        }).join('') + '</tbody></table>' + (book.awards.length > shown.length ? '<p class="sub">' + (book.awards.length - shown.length) + ' older awards are in the data file.</p>' : '') + '</div></details>';
     }
     h += '<p class="sub" style="margin:0 0 10px">When each live or upcoming contract next opens to us. A live BiP Tracker notice comes first, then a stated window (from a notice or council report); otherwise the re-tender is estimated 6 to 12 months before the contract ends. Estimates are marked.</p>';
     h += '<div class="card scroll"><table><thead><tr><th>When</th><th>Contract</th><th>Basis</th><th class="n">Value</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';

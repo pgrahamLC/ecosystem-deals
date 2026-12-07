@@ -184,6 +184,59 @@ test('official notices: tenders already on BiP or on file are left out; awards a
   assert.equal(E.officialNew(R, Object.assign({official: official}, bip)).tenders.length, 3);
 });
 
+test('the tender book pairs BiP Tracker with the official notice and works the figures from the pair', () => {
+  const c = {fw: {sources: []}, stage: {key: 'live', bucket: 'live'}, req: {name: 'Northtown prevention framework', holders: []}, matches: []};
+  const R = {today: '2026-12-07', contracts: [c]};
+  const bip = {fetched: '2026-12-01', notices: [
+    {id: 11, kind: 'open', title: 'Supported Lodgings Service', buyer: 'A Council', value: 2000000, published: '2026-11-27', deadline: '2026-12-21', url: 'https://bip.example/11', area: 'Liverpool', region: 'UKD', framework: null, note: ''},
+    {id: 12, kind: 'open', title: 'Prevention accommodation', buyer: 'B Council', value: null, published: '2026-10-01', deadline: '2026-11-20', url: 'https://bip.example/12', area: 'Bristol', region: 'UKK', framework: 'Northtown prevention', note: 'Check it.'},
+    {id: 13, kind: 'pre-market', title: 'Family temporary accommodation engagement', buyer: 'C Council', value: null, published: '2026-11-26', deadline: null, url: 'https://bip.example/13', area: 'Bristol', region: 'UKK', framework: null, note: ''}]};
+  const official = {fetched: '2026-12-07', notices: [
+    {id: '200001-2026', ocid: 'ocds-h6vhtk-0000aa', source: 'Find a Tender', kind: 'open', title: 'Supported Lodgings Service', buyer: 'A Council', value: 2100000, deadline: '2026-12-21', published: '2026-11-26', url: 'https://fts.example/200001', region: 'UKD',
+      detail: {starts: '2027-04-01', term_years: 5, max_term_years: 10, award_due: '2027-01-25', procedure: 'Open procedure', sme: true, vcse: true, bid_via: 'portal.example', next_tender: '2036-08-01'}},
+    {id: '200002-2026', ocid: 'ocds-h6vhtk-0000bb', source: 'Contracts Finder', kind: 'open', title: 'Safe accommodation', buyer: 'D Council', value: 500000, deadline: '2027-01-22', published: '2026-12-02', url: 'https://cf.example/200002', region: 'UKD', area: 'Chester', matched: ['safe accommodation'], in_title: true,
+      detail: {starts: '2027-07-01', term_years: 3, sme: true}},
+    {id: '200003-2026', ocid: 'ocds-h6vhtk-0000cc', source: 'Find a Tender', kind: 'award', title: 'Refuge service', buyer: 'E Council', value: 900000, published: '2026-12-01', url: 'https://fts.example/200003', region: 'UKG', suppliers: ['NORTH AID LTD'], detail: {term_years: 4, max_term_years: 6}},
+    {id: '200004-2026', ocid: 'ocds-h6vhtk-0000dd', source: 'Find a Tender', kind: 'award', title: 'Outreach service', buyer: 'F Council', value: 300000, published: '2026-11-20', url: 'https://fts.example/200004', region: 'UKG', suppliers: ['North Aid Limited', 'Other CIC']},
+    {id: '200005-2026', ocid: 'ocds-h6vhtk-0000ee', source: 'Find a Tender', kind: 'award', title: 'Night shelter', buyer: 'E Council', value: 100000, published: '2026-11-10', url: 'https://fts.example/200005', region: 'UKG', suppliers: ['North Aid Ltd']}]};
+  const book = E.tenderBook(R, bip, official);
+  assert.deepEqual(book.rows.map((r) => [r.title, r.kind, r.sources]), [['Supported Lodgings Service', 'open', 'both'], ['Safe accommodation', 'open', 'official'],
+    ['Family temporary accommodation engagement', 'pre-market', 'bip'], ['Prevention accommodation', 'closed', 'bip']], 'open by deadline, then pre-market, then closed');
+  const paired = book.rows[0];
+  assert.equal(paired.value, 2000000, 'the BiP Tracker figure leads');
+  assert.deepEqual(paired.links.map((l) => l.name), ['BiP', 'Find a Tender']);
+  assert.equal(paired.detail.term_years, 5, 'the official notice adds the detail');
+  assert.equal(E.detailLine(paired.detail), '5 years from Apr 2027, up to 10 with extensions · award expected 25 Jan 2027 · Open procedure · suitable for small firms and charities · bids via portal.example · next tender expected Aug 2036');
+  assert.equal(E.detailLine(null), '');
+  assert.equal(book.rows[3].on_contract_list, true);
+  const s = book.stats;
+  assert.equal(s.open, 2);
+  assert.equal(s.open_value, 2500000);
+  assert.equal(s.closing_30_days, 1);
+  assert.equal(s.next_deadline, '2026-12-21');
+  assert.equal(s.pre_market, 1);
+  assert.equal(s.awaiting_award, 1);
+  assert.equal(s.awards, 3);
+  assert.deepEqual(s.sources, {both: 1, bip_only: 2, official_only: 1});
+  assert.deepEqual(s.by_region.map((r) => [r.region, r.open, r.pre_market, r.awards]), [['North West', 2, 0, 0], ['South West', 0, 1, 0], ['West Midlands', 0, 0, 3]]);
+  // One supplier under three spellings is one line; a shared contract counts as an award but adds no value.
+  assert.deepEqual(s.winners[0], {name: 'North Aid Ltd', awards: 3, value: 1000000, shared: 1, buyers: ['E Council', 'F Council']});
+  assert.equal(s.median_term_years, 4, 'from the three notices that state a term');
+  assert.equal(s.with_extension, 2);
+  assert.equal(s.open_to_small_firms, 2);
+  assert.match(s.takeaways[0], /^2 tenders are open for bids, worth £2\.5m in stated value/);
+  assert.ok(s.takeaways.some((t) => /next deadline is 21 Dec 2026/.test(t)));
+  assert.ok(s.takeaways.some((t) => /North Aid Ltd won the most recent awards: 3/.test(t)));
+  assert.equal(E.tidyName('WEST MERCIA WOMEN\'S AID'), 'West Mercia Women\'s Aid');
+  assert.equal(E.tidyName('YMCA BLACK COUNTRY GROUP'), 'YMCA Black Country Group');
+  assert.equal(E.tidyName('Coastline Housing Ltd.'), 'Coastline Housing Ltd.');
+  // With no official feed the book is the BiP Tracker list alone.
+  const alone = E.tenderBook(R, bip, null);
+  assert.equal(alone.rows.length, 3);
+  assert.ok(alone.rows.every((r) => r.sources === 'bip' && !r.detail));
+  assert.equal(E.tenderBook(R, null, null).stats.takeaways[0], 'No tender is open for bids right now.');
+});
+
 test('a Glasgow flat pays LBTT and ADS, an English flat pays SDLT', () => {
   const g = E.underwrite(flat({address: 'Flat 1, Glasgow G5 9RR', postcode: 'G5 9RR', city: 'Glasgow', town: 'Glasgow', region: 'SC', guide: 80000}), ctx, null, {});
   assert.equal(g.costs.tax.country, 'Scotland');

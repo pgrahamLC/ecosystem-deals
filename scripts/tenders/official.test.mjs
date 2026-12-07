@@ -1,7 +1,7 @@
 // node --test scripts/tenders/official.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalise, merge, collect, readWindow, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
+import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
 
 const TODAY = '2026-12-07';
 // A Find a Tender release, cut down to the fields the job reads.
@@ -179,4 +179,57 @@ test('readWindow follows the next link, retries a busy answer, carries on past a
   assert.match(calls[0], /ocdsReleasePackages\?limit=100&updatedFrom=2026-12-01T00%3A00%3A00&updatedTo=2026-12-07T00%3A00%3A00/);
   assert.ok(calls.some((c) => /updatedTo=2026-12-02T11%3A00%3A00/.test(c)), 'asks again up to the oldest notice it has, plus an hour');
   await assert.rejects(readWindow('cf', 'a', 'b', {fetch: async () => ({ok: false, status: 403, headers: {get: () => null}}), pause: 0}), /Contracts Finder answered 403/);
+});
+
+test('the detail a notice states is kept: term, extension, award date, procedure, who can bid and where', () => {
+  const release = fts({tender: Object.assign({}, fts().tender, {
+    description: 'Homes for households owed a duty. Questions to buyer@northtown.example or 0161 496 0000. A second sentence follows here.',
+    lots: [{id: '1', contractPeriod: {startDate: '2027-04-01T00:00:00+01:00', endDate: '2032-03-31T23:59:59+01:00', maxExtentDate: '2037-03-31T23:59:59+01:00'},
+      renewal: {description: 'Two extensions of up to 30 months each.'}, suitability: {sme: true, vcse: true}}],
+    awardPeriod: {endDate: '2027-01-25T23:59:59Z'}, procurementMethodDetails: 'Open procedure',
+    submissionMethodDetails: 'Bids through https://www.the-portal.example/tenders/123', recurrence: {dates: [{startDate: '2036-08-01T00:00:00+01:00'}]}})});
+  const d = detailOf(release);
+  assert.equal(d.starts, '2027-04-01');
+  assert.equal(d.ends, '2032-03-31');
+  assert.equal(d.term_years, 5);
+  assert.equal(d.max_term_years, 10);
+  assert.equal(d.award_due, '2027-01-25');
+  assert.equal(d.procedure, 'Open procedure');
+  assert.equal(d.sme, true);
+  assert.equal(d.vcse, true);
+  assert.equal(d.bid_via, 'the-portal.example', 'the host only, not the full link');
+  assert.equal(d.next_tender, '2036-08-01');
+  assert.equal(d.lots, undefined, 'one lot is not worth saying');
+  assert.ok(!/@|0161/.test(d.summary), 'no email address or phone number in the summary');
+  assert.deepEqual(normalise(release, 'fts', TODAY).notice.detail, d, 'and it rides on the notice');
+});
+
+test('a notice that states nothing extra gets no invented detail', () => {
+  const d = detailOf(fts());
+  assert.deepEqual(Object.keys(d), ['summary']);
+  assert.deepEqual(detailOf({}), {});
+});
+
+test('each service has its own address for a single notice', () => {
+  assert.equal(singleUrl({source: 'Find a Tender', id: '100001-2026'}), 'https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/100001-2026');
+  assert.equal(singleUrl({source: 'Contracts Finder', id: 'eabe2e3c-b0c0-4265-97e3-d99aefe20023-921584'}), 'https://www.contractsfinder.service.gov.uk/Published/Notice/releases/eabe2e3c-b0c0-4265-97e3-d99aefe20023.json');
+  assert.equal(singleUrl({source: 'Contracts Finder', id: 'not-a-guid'}), null);
+});
+
+test('a re-read fills in the detail and keeps a notice it cannot reach', async () => {
+  const stored = [Object.assign(normalise(fts(), 'fts', TODAY).notice, {first_seen: '2026-11-01'}), {source: 'Find a Tender', id: '999999-2026', title: 'Gone', kind: 'open'}];
+  delete stored[0].detail;
+  const seen = [];
+  const fake = async (url) => {
+    seen.push(url);
+    if (/999999/.test(url)) return {ok: false, status: 404, headers: {get: () => null}};
+    return {ok: true, status: 200, json: async () => ({releases: [fts({tender: Object.assign({}, fts().tender, {procurementMethodDetails: 'Open procedure'})})]})};
+  };
+  const out = await refresh(stored, TODAY, {fetch: fake, pause: 0});
+  assert.equal(seen.length, 2);
+  assert.equal(out.updated, 1);
+  assert.equal(out.notices.length, 2, 'the one that could not be read stays as it was');
+  assert.equal(out.notices[0].detail.procedure, 'Open procedure');
+  assert.equal(out.notices[0].first_seen, '2026-11-01', 'the first sighting is kept');
+  assert.equal(out.notices[1].title, 'Gone');
 });
