@@ -1,7 +1,7 @@
 {
  "source": "BiP Tracker (BI Platform), indexed notices",
- "fetched": "2026-12-01",
- "search": "Keywords: temporary, supported, emergency, family or asylum accommodation, supported housing, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 1 Dec 2026, plus notices published 1 Sep to 1 Dec 2026. Unrelated hits (fleet, highways, catering, care-only support) removed by hand.",
+ "fetched": "2026-12-07",
+ "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 7 Dec 2026, plus notices published or amended 30 Oct to 7 Dec 2026; older notices are carried over from the 1 Dec 2026 check. Unrelated hits (fleet, highways, catering, works, care-only and support-only services) and buyers outside our regions removed by hand.",
  "notices": [
   {
    "id": 6047505228,
@@ -74,6 +74,21 @@
    "url": "https://app.bipintelligence.com/ui/opportunities/notice/6045701415?utm_source=mcp",
    "area": "Glasgow",
    "region": "UKM",
+   "kind": "open",
+   "framework": null,
+   "note": ""
+  },
+  {
+   "id": 6049525682,
+   "title": "Domestic Abuse Safe Accommodation",
+   "buyer": "Cheshire West & Chester Council",
+   "value": 4046000,
+   "published": "2026-12-02",
+   "amended": null,
+   "deadline": "2027-01-22",
+   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6049525682?utm_source=mcp",
+   "area": "Cheshire",
+   "region": "UKD",
    "kind": "open",
    "framework": null,
    "note": ""
@@ -259,6 +274,21 @@
    "note": "Hotel rooms rather than leased homes."
   },
   {
+   "id": 6041276254,
+   "title": "Provision of Homeless Supported Accommodation, Outreach Tenancy Support and Housing First Services",
+   "buyer": "Falkirk Council",
+   "value": null,
+   "published": "2026-11-12",
+   "amended": null,
+   "deadline": "2026-11-18",
+   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6041276254?utm_source=mcp",
+   "area": "Glasgow",
+   "region": "UKM",
+   "kind": "closed",
+   "framework": null,
+   "note": "Deadline taken from the correction notice, which moved it from 16 Nov to 18 Nov 2026. An earlier notice (6040209067) covers the same tender."
+  },
+  {
    "id": 6032361434,
    "title": "Accommodation Only Services for People Experiencing Homelessness - Private Rented Sector Accommodation",
    "buyer": "Glasgow City Council",
@@ -270,7 +300,7 @@
    "area": "Glasgow",
    "region": "UKM",
    "kind": "closed",
-   "framework": null,
+   "framework": "Glasgow: Accommodation Only Services",
    "note": "The Glasgow PRSA tender in our programme. Closed 20 Nov 2026; watch for the award."
   },
   {
