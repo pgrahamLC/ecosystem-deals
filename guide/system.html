@@ -24,6 +24,17 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
 .fc-st{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--faint)}
 .fc-t{font-size:13px;font-weight:700;fill:#021726}.fc-b{font-size:11.5px;fill:#33414e}
 .fc-a{fill:none;stroke:#33414e;stroke-width:1.5}.fc-head{fill:#33414e}.fc-al{font-size:10.5px;fill:#52606d;font-style:italic}
+.if-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.if-wrap{--own:#1b6fb8;--own-bg:#e3effa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .if-wrap{--own:#9dc8ed;--own-bg:#173349}}
+:root[data-theme="dark"] .if-wrap{--own:#9dc8ed;--own-bg:#173349}
+svg.if{display:block;width:100%;min-width:760px;height:auto;color:var(--ink);font-family:var(--sans)}
+svg.if.if-chain{min-width:760px}
+.if-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.if-key span{display:inline-flex;align-items:center;gap:7px}
+.if-key i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line);background:var(--grid)}
+.if-key i.own{border-color:var(--own);background:var(--own-bg)}
+@media print{svg.if{min-width:0}.if-wrap{break-inside:avoid;border:0;padding:0}}
 @media print{svg.fc{min-width:0}.fc-wrap{break-inside:avoid;border:0;padding:0}#flow,#agentic{break-before:page}}
 @media (max-width:860px){.flow{grid-template-columns:1fr}.flow .col:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px}}
 </style>
@@ -76,6 +87,129 @@ svg.fc{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sa
   <div class="col"><h4>Model</h4><ul><li>Match: contract ↔ property</li><li>Costs and country tax</li><li>Cash flow</li><li>14 hurdles</li><li>Max bid and verdict</li></ul></div>
   <div class="col"><h4>Decisions</h4><ul><li>Buy list and Property page</li><li>Leads with contracts and max offer</li><li>Contracts forecast</li><li>Deal model for off-market deals, with a results dashboard and an Excel model export</li><li>Development model (switch on the Deal page): month-by-month costs on S-curves, three-loan funding, unlevered and levered cash flow, profit share</li><li>IC decision note (PDF)</li><li>Ask Deals</li><li>CSV exports</li></ul></div>
 </div>
+
+<h3>From source to decision</h3>
+<p class="sub">How information moves. Each source lands in one data file; the engine then works down four steps, so a new tender notice reaches the buy list only after it has been tied to a contract, given a date, matched to real properties and priced. Blue marks what exists only in this system.</p>
+<div class="if-wrap"><div class="if-key"><span><i></i>Public data anyone can get</span><span><i class="own"></i>Only in this system</span></div><div class="scroll">
+<svg class="if" viewBox="0 0 1100 520" role="img" aria-label="Six sources feed four data files. The engine pairs notices with contracts, forecasts when contracts open, matches properties to contracts and underwrites each one. Five screens show the results.">
+<defs>
+<marker id="if-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+</defs>
+<g font-size="11" font-weight="600" fill="var(--mut)" letter-spacing="1">
+<text x="20" y="24">SOURCES</text><text x="280" y="24">WHAT WE HOLD</text><text x="560" y="24">THE ENGINE</text><text x="840" y="24">WHAT YOU SEE</text>
+</g>
+<!-- sources -->
+<g fill="var(--grid)" stroke="var(--line)" stroke-width="1.5">
+<rect x="20" y="40" width="210" height="56" rx="8"/><rect x="20" y="110" width="210" height="56" rx="8"/>
+<rect x="20" y="250" width="210" height="56" rx="8"/><rect x="20" y="320" width="210" height="56" rx="8"/><rect x="20" y="390" width="210" height="56" rx="8"/>
+</g>
+<rect x="20" y="180" width="210" height="56" rx="8" fill="var(--own-bg)" stroke="var(--own)" stroke-width="1.5"/>
+<g font-size="13" font-weight="600" fill="currentColor">
+<text x="34" y="63">BiP Tracker</text><text x="34" y="133">Official notices, weekly</text><text x="34" y="203">Our own research</text>
+<text x="34" y="273">Auction houses and listings</text><text x="34" y="343">Land Registry, LHA rates</text><text x="34" y="413">Companies House, lenders</text>
+</g>
+<g font-size="11.5" fill="var(--mut)">
+<text x="34" y="81">tender notices, pulled by hand</text><text x="34" y="151">Find a Tender, Contracts Finder</text><text x="34" y="221">council reports, provider pages</text>
+<text x="34" y="291">properties for sale, every 6 hours</text><text x="34" y="361">sold prices, rent allowances</text><text x="34" y="431">owners under pressure, weekly</text>
+</g>
+<!-- stores -->
+<g fill="var(--grid)" stroke="var(--line)" stroke-width="1.5">
+<rect x="280" y="75" width="200" height="56" rx="8"/><rect x="280" y="285" width="200" height="56" rx="8"/><rect x="280" y="390" width="200" height="56" rx="8"/>
+</g>
+<rect x="280" y="180" width="200" height="56" rx="8" fill="var(--own-bg)" stroke="var(--own)" stroke-width="1.5"/>
+<g font-size="13" font-weight="600" fill="currentColor">
+<text x="294" y="98">Tender notices</text><text x="294" y="203">Contract list</text><text x="294" y="308">Properties and prices</text><text x="294" y="413">Owner leads</text>
+</g>
+<g font-size="11.5" fill="var(--mut)">
+<text x="294" y="116">the two sources paired by title</text><text x="294" y="221">lease terms, firms, contacts</text><text x="294" y="326">guide price, sold prices, rents</text><text x="294" y="431">companies and loans at risk</text>
+</g>
+<!-- source to store -->
+<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#if-ah)">
+<polyline points="230,68 255,68 255,96 278,96"/><polyline points="230,138 255,138 255,110 278,110"/>
+<line x1="230" y1="208" x2="278" y2="208"/>
+<polyline points="230,278 255,278 255,306 278,306"/><polyline points="230,348 255,348 255,320 278,320"/>
+<line x1="230" y1="418" x2="278" y2="418"/>
+</g>
+<!-- engine -->
+<rect x="560" y="40" width="230" height="426" rx="12" fill="var(--own-bg)" stroke="var(--own)" stroke-width="1.5"/>
+<g fill="var(--card)" stroke="var(--own)" stroke-width="1.2">
+<rect x="576" y="75" width="198" height="56" rx="8"/><rect x="576" y="180" width="198" height="56" rx="8"/><rect x="576" y="285" width="198" height="56" rx="8"/><rect x="576" y="390" width="198" height="56" rx="8"/>
+</g>
+<g font-size="13" font-weight="600" fill="currentColor">
+<text x="588" y="98">Pair notice with contract</text><text x="588" y="203">Forecast when it opens</text><text x="588" y="308">Match property to contract</text><text x="588" y="413">Underwrite to a maximum bid</text>
+</g>
+<g font-size="11.5" fill="var(--mut)">
+<text x="588" y="116">one row, both sources</text><text x="588" y="221">stated date, else an estimate</text><text x="588" y="326">area, type, term, rent basis</text><text x="588" y="431">every hurdle, pass or fail</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#if-ah)">
+<line x1="675" y1="131" x2="675" y2="178"/><line x1="675" y1="236" x2="675" y2="283"/><line x1="675" y1="341" x2="675" y2="388"/>
+</g>
+<!-- store to engine, labelled -->
+<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#if-ah)">
+<line x1="480" y1="103" x2="574" y2="103"/><line x1="480" y1="208" x2="574" y2="208"/><line x1="480" y1="313" x2="574" y2="313"/><line x1="480" y1="418" x2="574" y2="418"/>
+</g>
+<g font-size="11.5" fill="var(--mut)" text-anchor="middle">
+<text x="519" y="95">notices</text><text x="519" y="200">terms, firms</text><text x="519" y="305">prices, rents</text><text x="519" y="410">owners</text>
+</g>
+<!-- outputs -->
+<g fill="var(--grid)" stroke="var(--line)" stroke-width="1.5">
+<rect x="840" y="40" width="240" height="56" rx="8"/><rect x="840" y="320" width="240" height="56" rx="8"/><rect x="840" y="410" width="240" height="56" rx="8"/>
+</g>
+<g fill="var(--own-bg)" stroke="var(--own)" stroke-width="1.5">
+<rect x="840" y="130" width="240" height="56" rx="8"/><rect x="840" y="225" width="240" height="56" rx="8"/>
+</g>
+<g font-size="13" font-weight="600" fill="currentColor">
+<text x="854" y="63">Contracts</text><text x="854" y="153">Buy list</text><text x="854" y="248">Leads</text><text x="854" y="343">Model and committee note</text><text x="854" y="433">Ask Deals, Monday briefing</text>
+</g>
+<g font-size="11.5" fill="var(--mut)">
+<text x="854" y="81">where they stand, forecast, analytics</text><text x="854" y="171">properties that pass, with a max bid</text><text x="854" y="266">owners to approach, with an offer</text>
+<text x="854" y="361">the full appraisal of one deal</text><text x="854" y="451">answers drawn from all of the above</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#if-ah)">
+<polyline points="790,103 815,103 815,68 838,68"/>
+<polyline points="790,208 815,208 815,158 838,158"/>
+<polyline points="790,313 815,313 815,253 838,253"/>
+<polyline points="790,405 815,405 815,348 838,348"/>
+<polyline points="790,438 838,438"/>
+</g>
+<text x="20" y="500" font-size="12" fill="var(--mut)">On file on 7 Dec 2026: 50 contracts, 131 firms named on them, 20 BiP Tracker notices and 57 official notices, kept from about 25,500 read.</text>
+</svg>
+</div></div>
+
+<h3>What it adds over a tender database</h3>
+<p class="sub">BiP Tracker tells you a tender exists. This system starts there and carries on to the purchase: the four steps after the notice come from our own research, the partner records, the auction feeds and the appraisal model. BiP Tracker remains broader: every sector and region, portals beyond the two official services, and spend and award history.</p>
+<div class="if-wrap"><div class="scroll">
+<svg class="if if-chain" viewBox="0 0 1120 250" role="img" aria-label="A chain of five steps from a published notice to a maximum bid. BiP Tracker covers the first step. This system covers all five.">
+<defs>
+<marker id="if-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+</defs>
+<!-- BiP bracket -->
+<path d="M20 46 L20 36 L204 36 L204 46" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="112" y="26" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">BiP Tracker stops here</text>
+<!-- steps -->
+<rect x="20" y="70" width="184" height="78" rx="8" fill="var(--grid)" stroke="var(--line)" stroke-width="1.5"/>
+<g fill="var(--own-bg)" stroke="var(--own)" stroke-width="1.5">
+<rect x="244" y="70" width="184" height="78" rx="8"/><rect x="468" y="70" width="184" height="78" rx="8"/><rect x="692" y="70" width="184" height="78" rx="8"/><rect x="916" y="70" width="184" height="78" rx="8"/>
+</g>
+<g font-size="13" font-weight="600" fill="currentColor">
+<text x="34" y="96">A notice is published</text><text x="258" y="96">Lease terms and route</text><text x="482" y="96">Firms on the contract</text><text x="706" y="96">Properties that fit</text><text x="930" y="96">Maximum bid</text>
+</g>
+<g font-size="11.5" fill="var(--mut)">
+<text x="34" y="115">buyer, value, deadline</text><text x="34" y="131">from the notice itself</text>
+<text x="258" y="115">rent basis, term, repairs,</text><text x="258" y="131">how an owner gets in</text>
+<text x="482" y="115">who holds it, who has</text><text x="482" y="131">homes placed, who to call</text>
+<text x="706" y="115">live lots and listings</text><text x="706" y="131">in the contract's area</text>
+<text x="930" y="115">the price at which every</text><text x="930" y="131">hurdle still passes</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#if-ah2)">
+<line x1="204" y1="109" x2="242" y2="109"/><line x1="428" y1="109" x2="466" y2="109"/><line x1="652" y1="109" x2="690" y2="109"/><line x1="876" y1="109" x2="914" y2="109"/>
+</g>
+<!-- system bracket -->
+<path d="M20 172 L20 182 L1100 182 L1100 172" fill="none" stroke="var(--own)" stroke-width="1.6"/>
+<text x="560" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">This system covers all five, and keeps them joined</text>
+<text x="560" y="224" text-anchor="middle" font-size="11.5" fill="var(--mut)">click a contract and the terms, firms, notices and passing properties open together</text>
+</svg>
+</div></div>
 
 <h2 id="agentic">How it runs, and what is agentic</h2>
 <p class="sub">Three kinds of work: what runs by itself, what a Claude agent does when asked, and what people decide.</p>
