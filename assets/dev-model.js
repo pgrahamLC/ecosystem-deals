@@ -148,7 +148,10 @@
       maintenance: {perUnitYear: 1200, start: 24, end: 30, curve: 'straight'},
       overrides: {},
       // Quick levers on the summary: move every sales value or the build cost by a percentage.
-      adjust: {salesPct: 0, buildPct: 0},
+      // ffPct moves the forward funding price, ffShift moves every milestone by that many months, and ffFirstPct
+      // (blank = as entered) sets the share paid at the first milestone, with the later ones scaled to fit.
+      // ratePts adds that many percentage points to every loan's interest rate.
+      adjust: {salesPct: 0, buildPct: 0, ffPct: 0, ffShift: 0, ffFirstPct: null, ratePts: 0},
       sale: {agentPct: 0.75, legalPct: 0.5},
       rent: {costPct: 25, exitYield: 5, exitMonth: null},
       grant: {amount: 0, month: 0},
@@ -179,9 +182,26 @@
 
   const SCENARIOS = {upside: {build: 0.9, value: 1.05, label: 'Upside'}, base: {build: 1, value: 1, label: 'Base case'}, downside: {build: 1.1, value: 0.95, label: 'Downside'}};
 
-  function unitFacts(u, valueMult) {
+  // The forward funding milestones as the model uses them: the entered ones, moved by the timing lever, with the
+  // first payment set to the chosen share and the later payments scaled so the total share is unchanged.
+  function forwardMilestones(s) {
+    const adj = s.adjust || {};
+    const list = ((s.forwardFunding && s.forwardFunding.milestones) || []).filter((x) => num(x.pct) !== 0)
+      .map((x) => ({label: x.label, month: Math.max(0, Math.round(num(x.month)) + Math.round(num(adj.ffShift))), pct: num(x.pct)}));
+    const first = adj.ffFirstPct;
+    if (first != null && first !== '' && list.length > 1) {
+      let at = 0;
+      list.forEach((x, i) => { if (x.month < list[at].month) at = i; });
+      const total = sum(list.map((x) => x.pct)), rest = total - list[at].pct;
+      const target = Math.max(0, Math.min(total, num(first)));
+      if (rest > 0) { list.forEach((x, i) => { if (i !== at) x.pct *= (total - target) / rest; }); list[at].pct = target; }
+    }
+    return list;
+  }
+
+  function unitFacts(u, valueMult, ffMult) {
     const sqm = num(u.sqm), sqft = num(u.sqft) > 0 ? num(u.sqft) : sqm * SQFT_PER_SQM;
-    const value = (num(u.value) > 0 ? num(u.value) : sqft * num(u.psf)) * valueMult;
+    const value = (num(u.value) > 0 ? num(u.value) : sqft * num(u.psf)) * valueMult * (u.tenure === 'ff' ? (ffMult || 1) : 1);
     return {sqm, sqft, value, rentPcm: num(u.rentPcm), tenure: u.tenure === 'rent' ? 'rent' : u.tenure === 'ff' ? 'ff' : 'sale', monthSold: Math.round(num(u.monthSold, 0)), monthLet: Math.round(num(u.monthLet, num(u.monthSold, 0))), plotPrice: num(u.plotPrice)};
   }
 
@@ -192,14 +212,14 @@
     const sc = SCENARIOS[o.scenario || s.scenario] || SCENARIOS.base;
     const adj = s.adjust || {};
     const buildMult = sc.build * (o.buildMult || 1) * (1 + num(adj.buildPct) / 100), valueMult = sc.value * (o.valueMult || 1) * (1 + num(adj.salesPct) / 100);
-    const units = (s.units || []).map((u) => unitFacts(u, valueMult));
+    const units = (s.units || []).map((u) => unitFacts(u, valueMult, 1 + num(adj.ffPct) / 100));
     const warnings = [];
     if (!units.length) warnings.push('No homes entered yet. Add the homes to build in the unit schedule.');
 
     const totalSqm = sum(units.map((u) => u.sqm)), totalSqft = sum(units.map((u) => u.sqft));
     const nRent = units.filter((u) => u.tenure === 'rent').length;
     const lastSale = units.reduce((m, u) => Math.max(m, u.tenure === 'sale' ? u.monthSold : 0), 0);
-    const ffMilestones = ((s.forwardFunding && s.forwardFunding.milestones) || []).filter((x) => num(x.pct) !== 0);
+    const ffMilestones = forwardMilestones(s);
     const lastLet = units.reduce((m, u) => Math.max(m, u.tenure === 'rent' ? u.monthLet : 0), 0);
     const exitMonth = nRent ? Math.max(lastLet, Math.round(num(s.rent.exitMonth, lastLet + 12))) : 0;
     const timingEnds = [s.build.end, s.fees.design.end, s.fees.cm.end, s.statutory.end, s.contingency.end, s.developerReturn.end, s.marketing.end, s.maintenance.end, s.land.month, s.planning.month, s.grant.month, s.s106.end].concat(ffMilestones.map((x) => num(x.month))).map((v) => num(v));
@@ -285,7 +305,7 @@
       const want = t.share == null || t.share === '' ? (i === all.length - 1 ? Infinity : 0) : num(t.share) / 100;
       const share = Math.max(0, Math.min(want, left)); left -= share;
       return {name: t.name || 'Loan ' + (i + 1), share, facility: share * totalPre, fee: num(f.loanFees) * share,
-        rate: (t.type === 'variable' ? num(f.baseRate) + num(t.margin) : num(t.fixed)) / 100, rateText: t.type === 'variable' ? 'base ' + num(f.baseRate) + '% + ' + num(t.margin) + '%' : num(t.fixed) + '% fixed',
+        rate: Math.max(0, (t.type === 'variable' ? num(f.baseRate) + num(t.margin) : num(t.fixed)) + num(adj.ratePts)) / 100, rateText: t.type === 'variable' ? 'base ' + num(f.baseRate) + '% + ' + num(t.margin) + '%' : num(t.fixed) + '% fixed',
         drawn: zeros(n), repaid: zeros(n), balance: zeros(n), interest: zeros(n), fees: zeros(n), remaining: share * totalPre, started: false};
     });
     const equityShare = 1 - ltc;
@@ -415,5 +435,18 @@
     return s;
   }
 
-  root.DevModel = {run, waterfall, residualLand, sensitivity, defaults, normalise, example, spread, sdlt, xirr, normCdf, monthDate, CURVES, SCENARIOS, SQFT_PER_SQM};
+  // The same six homes with four sold to a housing association under a forward funding agreement.
+  function exampleForward() {
+    const s = example();
+    s.name = 'Example: six homes, four forward-funded';
+    s.units.slice(0, 4).forEach((u) => { u.tenure = 'ff'; delete u.monthSold; });
+    s.forwardFunding = {milestones: [
+      {label: 'Land and start on site', month: 13, pct: 20},
+      {label: 'Roof on', month: 19, pct: 40},
+      {label: 'Handover of the finished homes', month: 24, pct: 40}
+    ]};
+    return s;
+  }
+
+  root.DevModel = {run, waterfall, residualLand, sensitivity, defaults, normalise, example, exampleForward, forwardMilestones, spread, sdlt, xirr, normCdf, monthDate, CURVES, SCENARIOS, SQFT_PER_SQM};
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -134,3 +134,31 @@ test('forward-funded homes are paid at the milestones; Section 106 is a planning
   s.forwardFunding.milestones = [];
   assert.ok(D.run(s).warnings.some((w) => /no payment milestones/.test(w)));
 });
+
+test('forward funding levers: price, first payment share, timing and loan rate', () => {
+  const s = D.exampleForward();
+  const base = D.run(s);
+  const ffBase = sum(base.forward);
+  assert.equal(base.totals.forwardFunded, 4);
+  assert.equal(base.warnings.length, 0);
+  close(base.forward[13], ffBase * 0.2, 1e-6); close(base.forward[19], ffBase * 0.4, 1e-6); close(base.forward[24], ffBase * 0.4, 1e-6);
+  // Price: only the forward-funded homes move.
+  const up = D.run(Object.assign({}, s, {adjust: {ffPct: 10}}));
+  close(sum(up.forward), ffBase * 1.1, 1e-6);
+  close(up.returns.gdv - base.returns.gdv, ffBase * 0.1, 1e-6);
+  // First payment share: the later payments scale so the whole price is still paid.
+  const front = D.run(Object.assign({}, s, {adjust: {ffFirstPct: 50}}));
+  close(front.forward[13], ffBase * 0.5, 1e-6); close(front.forward[19], ffBase * 0.25, 1e-6); close(front.forward[24], ffBase * 0.25, 1e-6);
+  close(sum(front.forward), ffBase, 1e-6);
+  assert.ok(front.returns.peakEquity < base.returns.peakEquity, 'more money up front means less equity in at the peak');
+  // Timing: every payment moves by the same number of months and the cash flow stretches to hold it.
+  const late = D.run(Object.assign({}, s, {adjust: {ffShift: 3}}));
+  close(late.forward[16], ffBase * 0.2, 1e-6); close(late.forward[27], ffBase * 0.4, 1e-6);
+  close(sum(late.forward), ffBase, 1e-6);
+  assert.ok(late.returns.finance > base.returns.finance);
+  // Loan rates: more points, more interest; the entered figures are untouched at zero.
+  const dear = D.run(Object.assign({}, s, {adjust: {ratePts: 2}}));
+  assert.ok(dear.returns.finance > base.returns.finance);
+  assert.ok(dear.returns.leveredProfit < base.returns.leveredProfit);
+  close(D.run(Object.assign({}, s, {adjust: {ffPct: 0, ffShift: 0, ffFirstPct: null, ratePts: 0}})).returns.leveredProfit, base.returns.leveredProfit, 1e-6);
+});
