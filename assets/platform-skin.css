@@ -1,0 +1,118 @@
+/* Platform skin: the main site (index.html) and Acquisitions (engine/) dressed in the IC Platform's design system
+   (platform/platform.css). Loaded last, after site.css. It changes the look only: no element is added or removed
+   here, and every screen, figure and control works as before.
+   Wide screens: the navy bar on top and the menu as a 232px left rail, as on the platform.
+   Narrow screens (under 1100px): the rail becomes a single scrolling bar under the header, as on the platform. */
+:root{
+  --site-bg:#f5f6f8;--site-line:#e3e6ea;--site-hair:#eef0f3;--site-mut:#6a7784;--site-faint:#98a3ae;
+  --site-radius:10px;--site-width:1440px;--site-gutter:28px;--site-shadow:none;
+  --lcp-navy:#021726;--lcp-navy-2:#0b2a41;--lcp-navy-3:#183c58;--lcp-ink:#0f1b26;--lcp-ink-2:#3d4b58;--lcp-sel:#eaf2fa;--lcp-rail:232px
+}
+html body{background:var(--site-bg);color:var(--lcp-ink)}
+
+/* ---------- header: the platform's navy bar ---------- */
+html body > header,html body > header.top{position:sticky;top:0;z-index:1200;min-height:56px;height:56px;padding:0 20px 0 18px;gap:16px;border-bottom:1px solid var(--lcp-navy-3)}
+html body .lc-brand img,html body .top .brand img{height:28px}
+html body .lc-product,html body .top .product{font:600 15px/1.2 var(--site-serif);padding-left:16px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap}
+html body .lc-product em,html body .top .product em{font-style:normal;color:#9DC8ED}
+html body header #status,html body .top .status{color:#b7c6d3;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+/* ---------- menu ---------- */
+html body .lcp-grp{display:none}
+html body .mainnav .lcp-sec,html body nav.tabs > .lcp-sec{display:none}
+html body .mainnav .mainb .n,html body nav.tabs > .tab-link .n{font:600 11px var(--site-font);color:var(--site-faint);width:16px;flex:none}
+
+@media (min-width:1101px){
+  html body{padding-left:var(--lcp-rail)}
+  html body > header,html body > header.top{margin-left:calc(-1 * var(--lcp-rail))}
+  html body #nav2,html body nav.tabs{position:fixed!important;top:56px!important;left:0;bottom:0;width:var(--lcp-rail);z-index:1100;display:flex;flex-direction:column;align-items:stretch;gap:0;
+    min-height:0;padding:18px 12px 24px;margin:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-right:1px solid var(--site-line);overflow-y:auto;overflow-x:visible}
+  html body .mainnav{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:0;min-height:0;border:0;background:none;overflow:visible}
+  html body .lcp-grp{display:block;font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-faint);margin:6px 10px 8px}
+  html body .lcp-grp.lcp-tools{margin-top:14px;padding-top:16px;border-top:1px solid var(--site-line);margin-left:6px;margin-right:6px;padding-left:4px}
+  html body .mainnav .lcp-sec,html body nav.tabs > .lcp-sec{display:flex!important}
+  html body .mainnav .mainb.lcp-home,html body nav.tabs > .tab-link.lcp-home{display:none!important}
+  html body .mainnav .mainb,html body nav.tabs > button,html body nav.tabs > .tab-link{display:flex!important;align-items:center;gap:10px;width:100%;height:auto!important;min-height:0!important;padding:9px 10px!important;margin:0 0 2px!important;
+    border:0!important;border-radius:8px;background:none;color:var(--lcp-ink-2)!important;font:600 14px/1.3 var(--site-font)!important;text-align:left;text-decoration:none;flex:none}
+  html body .mainnav .mainb:not(.lcp-sec),html body nav.tabs > button,html body nav.tabs > .tab-link:not(.lcp-sec){padding-left:36px!important;font-weight:500!important;font-size:13.5px!important;color:var(--site-mut)!important}
+  html body .mainnav .mainb:hover,html body nav.tabs > button:hover,html body nav.tabs > .tab-link:hover{background:#f7f9fb;color:var(--lcp-ink)!important}
+  html body .mainnav .mainb.on,html body nav.tabs > button.on{background:var(--lcp-navy)!important;color:#fff!important;font-weight:600!important}
+  html body .mainnav .lc-guide,html body nav.tabs > .tab-guide{margin-left:0!important}
+  /* Market's own screens: indented under the menu. */
+  html body #lc_sub{display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:2px 0 0;margin:0;background:none;border:0;position:static}
+  html body #lc_sub[hidden]{display:none}
+  html body #lc_sub::before{content:"Market";font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-faint);margin:12px 10px 6px}
+  html body #lc_sub > button,html body #lc_sub .lc-more > button{display:block;width:100%;height:auto;padding:6px 10px 6px 36px;border:0;border-radius:6px;background:none;color:var(--site-mut);font:500 13px var(--site-font);text-align:left}
+  html body #lc_sub > button:hover,html body #lc_sub .lc-more > button:hover{background:#f7f9fb}
+  html body #lc_sub > button.on,html body #lc_sub .lc-more > button.on{background:var(--lcp-sel);color:var(--lcp-navy);border-color:transparent}
+  html body #lc_sub .lc-more{position:static}
+  html body #lc_sub .lc-more-menu{position:static;min-width:0;width:100%;box-shadow:none;border:0;background:none;padding:0 0 0 24px;margin:2px 0}
+  html body #lc_sub .lc-more-menu > button,html body #lc_sub .lc-more-menu > a{padding:6px 10px!important;border-radius:6px}
+  html body #lc_sub .lc-more-menu b{font-size:13px!important}
+  html body #lc_sub .lc-more-menu span{font-size:11.5px!important}
+  /* Content: left-aligned beside the rail, at the platform's width and gutter. */
+  html body div#app > *:not(footer):not(script):not(style):not(nav):not(#nav2):not(#lc_sub):not(header):not(.lc-note){margin-left:0!important;margin-right:auto!important}
+  html body main,html body #lc_screen,html body #distress_view{margin-left:0;margin-right:auto}
+}
+@media (max-width:1100px){
+  html body #nav2,html body nav.tabs{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--site-line);top:56px}
+  html body .mainnav .mainb.on,html body nav.tabs > button.on{border-bottom-color:var(--lcp-navy)!important}
+}
+@media (max-width:640px){
+  html body .lc-product em,html body .top .product em{display:none}
+  html body > header,html body > header.top{padding:0 14px;gap:12px}
+}
+
+/* ---------- page head: the platform's kicker, serif title and lede on the page, not a navy band ---------- */
+html body .page-band,html body .sheet-head > .bd-top,html body #lc_screen > .bd > .bd-top,html body .bd-top.lc-head,html body #cx_root > .cx > .cx-top,html body #entry_view .me-hero,html body div#app > #deal_view > #deal_mode{
+  background:transparent!important;border-image:none!important;color:var(--lcp-ink);padding:24px 0 4px;margin:0 0 16px!important}
+html body main#app > .page-band,html body #lc_screen > .bd > .bd-top,html body #lc_screen > .bd-top.lc-head{margin-top:0!important}
+html body .page-band h1,html body .bd-top h1,html body .cx-top h1,html body #entry_view .me-hero h1,html body #deal_mode h1{font:600 26px/1.2 var(--site-serif)!important;color:var(--lcp-navy)!important}
+html body .page-band .bd-kicker,html body .bd-top .bd-kicker,html body .bd-top .lc-kicker,html body .cx-top .cx-kicker,html body #entry_view .me-hero .me-kicker,html body #deal_mode .bd-kicker{color:var(--site-mut)!important;letter-spacing:.09em!important;margin:0 0 4px}
+html body .page-band .lede,html body .bd-top .lc-purpose,html body #entry_view .me-hero .me-purpose{color:var(--lcp-ink-2);font-size:14.5px;margin:6px 0 0;max-width:820px}
+html body .bd-top label,html body .cx-top label{color:var(--site-mut)}
+html body .bd-top select,html body .cx-top input{border-color:var(--site-line)}
+html body .page-band .subbar,html body #deal_mode .dm-switch{background:var(--site-fill)}
+html body .page-band .subbar button{color:var(--lcp-ink)}
+html body #deal_mode .dm-switch button{color:var(--lcp-ink)}
+html body #deal_mode .dm-switch button small{color:var(--site-mut)}
+@supports selector(:has(+ a)){
+  html body .page-band:has(+ .tiles),html body .bd-top:has(+ .bd-kpis),html body .bd-top:has(+ .lc-stats),html body #entry_view .me-hero:has(+ .bd-kpis){padding-bottom:4px;margin-bottom:16px!important}
+  html body .page-band + .tiles,html body .bd-top + .bd-kpis,html body .bd-top + .lc-stats,html body #entry_view .me-hero + .bd-kpis{background:transparent!important;border-image:none!important;padding:0;margin:0 0 16px}
+  html body .page-band + .tiles > *,html body .bd-top + .bd-kpis > *,html body .bd-top + .lc-stats > *,html body #entry_view .me-hero + .bd-kpis > *{background:#fff!important;border:1px solid var(--site-line)!important;color:var(--site-mut)!important}
+  html body .page-band + .tiles > :first-child,html body .bd-top + .bd-kpis > :first-child,html body .bd-top + .lc-stats > :first-child,html body #entry_view .me-hero + .bd-kpis > :first-child{border-color:var(--lcp-navy)!important;box-shadow:inset 0 3px 0 var(--lcp-navy)!important}
+  html body .page-band + .tiles > * b,html body .bd-top + .bd-kpis > * b,html body .bd-top + .lc-stats > * b,html body #entry_view .me-hero + .bd-kpis > * b,
+  html body .page-band + .tiles > :first-child b,html body .bd-top + .bd-kpis > :first-child b,html body .bd-top + .lc-stats > :first-child b,html body #entry_view .me-hero + .bd-kpis > :first-child b{color:var(--lcp-navy)!important}
+  html body .page-band + .tiles > * span,html body .page-band + .tiles > * small,html body .page-band + .tiles > * i,html body .page-band + .tiles > * em,html body .bd-top + .bd-kpis > * span,html body .bd-top + .bd-kpis > * small,html body .bd-top + .bd-kpis > * i,html body .bd-top + .bd-kpis > * em,html body .bd-top + .lc-stats > * span,html body .bd-top + .lc-stats > * small,html body .bd-top + .lc-stats > * i,html body .bd-top + .lc-stats > * em,html body #entry_view .me-hero + .bd-kpis > * span,html body #entry_view .me-hero + .bd-kpis > * small,html body #entry_view .me-hero + .bd-kpis > * i,html body #entry_view .me-hero + .bd-kpis > * em{color:var(--site-mut)!important}
+  html body .page-band + .tiles > .nil b,html body .bd-top + .bd-kpis > .nil b,html body .bd-top + .lc-stats > .nil b,html body #entry_view .me-hero + .bd-kpis > .nil b{color:var(--site-faint)!important}
+  html body .page-band + .tiles > button:hover,html body .page-band + .tiles > a:hover,html body .bd-top + .bd-kpis > button:hover,html body .bd-top + .bd-kpis > a:hover,html body .bd-top + .lc-stats > button:hover,html body .bd-top + .lc-stats > a:hover,html body #entry_view .me-hero + .bd-kpis > button:hover,html body #entry_view .me-hero + .bd-kpis > a:hover{border-color:var(--lcp-navy)!important}
+}
+
+/* ---------- type, cards, figures, tables ---------- */
+html body h1,html body h1.page{font:600 26px/1.2 var(--site-serif);color:var(--lcp-navy)}
+html body h2{font:600 18px/1.3 var(--site-serif);color:var(--lcp-navy)}
+html body h3{font:600 15px/1.3 var(--site-serif);color:var(--lcp-navy)}
+html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{border-radius:10px;box-shadow:none;border-color:var(--site-line)}
+html body .tile,html body .bd-tile,html body .kpi,html body .cx-tile{border-radius:10px;box-shadow:none}
+html body .tile b,html body .bd-tile > b,html body .kpi b,html body .cx-tile b,html body .lc-stats b{font:600 24px/1.15 var(--site-serif)!important;color:var(--lcp-navy);letter-spacing:0}
+html body .tile span,html body .bd-tile > span,html body .kpi small{font-size:12px;color:var(--site-mut)}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child,html body .tile.navy{background:#fff;border-color:var(--lcp-navy);box-shadow:inset 0 3px 0 var(--lcp-navy)}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child *,html body .tile.navy span{color:var(--site-mut)}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child b,html body .tile.navy b{color:var(--lcp-navy)}
+html body .btn,html body button.btn,html body a.btn{border-radius:6px;height:34px;min-height:34px;font-weight:600;font-size:13px}
+html body .btn.sec,html body .btn.alt{background:#fff;border-color:var(--site-line);color:var(--lcp-ink)}
+html body .btn.sec:hover,html body .btn.alt:hover{border-color:var(--lcp-navy)}
+html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){border-radius:6px;border-color:var(--site-line)}
+html body th{font:600 11.5px var(--site-font);color:var(--site-mut);letter-spacing:.02em}
+html body td,html body th{border-bottom-color:var(--site-hair)}
+html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border-radius:10px;box-shadow:none}
+html body .deal-verdict2{border-radius:10px}
+html body p.lede,html body .lede{color:var(--lcp-ink-2)}
+html body footer.lc-note,html body .lc-note{background:transparent;color:var(--site-faint);border-top:1px solid var(--site-line);padding:14px var(--site-gutter) 24px;margin-top:24px}
+html body .lc-note a,html body .lc-note .lc-inline>summary{color:var(--accent-ink,#2f6d9e)!important}
+html body .lc-inline > div,html body .lc-note details p{color:var(--site-mut)}
+html body #lc_screen > .bd > .bd-top,html body #lc_screen > .bd-top.lc-head{padding-top:0}
+html body > header,html body > header.top{flex-wrap:nowrap}
+html body header #status,html body .top .status{flex:1 1 0;text-align:right;margin-left:auto}
+@media (max-width:1100px){html body .lc-product em,html body .top .product em{display:none}}
+@media (max-width:480px){html body header #status,html body .top .status{font-size:11px}}
