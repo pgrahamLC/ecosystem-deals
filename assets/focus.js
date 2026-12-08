@@ -305,7 +305,7 @@
   function paintFind() {
     const towns = [['Manchester', 'Manchester'], ['Liverpool', 'Liverpool'], ['Cheshire', 'Cheshire'], ['Birmingham', 'Birmingham'], ['City Of Bristol', 'Bristol'], ['Cheltenham', 'Cheltenham'], ['Glasgow', 'Glasgow'], ['Edinburgh', 'Edinburgh']];
     const host = screenHost();
-    host.innerHTML = '<p class="lc-kicker">Find</p><h1>Choose an area</h1><p class="lc-purpose">Tap an area to see who has to sell there. Where a floor area is matched, the price is £ per sq ft. Liverpool, Cheshire and Birmingham show the 2025 median recorded sale, because no floor area is matched.</p><div class="ios-cities">' +
+    host.innerHTML = '<div class="bd-top lc-head"><div><p class="lc-kicker">Find</p><h1>Choose an area</h1><p class="lc-purpose">Tap an area to see who has to sell there. Where a floor area is matched, the price is £ per sq ft. Liverpool, Cheshire and Birmingham show the 2025 median recorded sale, because no floor area is matched.</p></div></div><div class="ios-cities">' +
       towns.map(function (t) {
         const n = leadCount(t[0]);
         const label = t[1] === 'Manchester' ? 'Greater Manchester' : t[1];
@@ -359,7 +359,7 @@
     const copy = COPY[mode] || ['More', 'More', 'The rest of the book. Nothing here is a recommendation.'];
     const stats = mode === 'distress' || mode === 'sales' ? leadCounts() : [];
     const host = screenHost();
-    host.innerHTML = '<p class="lc-kicker">' + esc(copy[0]) + '</p><h1>' + esc(copy[1]) + '</h1><p class="lc-purpose">' + esc(copy[2]) + '</p>' +
+    host.innerHTML = '<div class="bd-top lc-head"><div><p class="lc-kicker">' + esc(copy[0]) + '</p><h1>' + esc(copy[1]) + '</h1><p class="lc-purpose">' + esc(copy[2]) + '</p></div></div>' +
       (stats.length ? '<div class="lc-stats">' + stats.map(function (s) {
         return '<div><b>' + esc(s.n) + '</b><span>' + esc(s.l) + '</span></div>';
       }).join('') + '</div>' : '');

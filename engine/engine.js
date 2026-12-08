@@ -33,6 +33,7 @@
   }
   function plain(text, n) { const t = String(text || '').trim(); if (!t || /^unknown$/i.test(t)) return 'Unknown'; if (/^not published/i.test(t)) return 'Not published'; return cut(t, n); }
   function basisLabel(b) { return {guide: 'guide', 'guide text': 'guide', asking: 'asking price', estimate: 'estimated from sold prices'}[b] || b; }
+  const PEND = '<i class="pend" aria-label="working out"></i>';
   function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function vsGuide(u) {
     if (u.ceiling === undefined) return '<span class="faint">…</span>';
@@ -108,8 +109,7 @@
   }
   function setStatus() {
     // One plain line: when the data was last updated, and whether figures are still being worked out.
-    const busy = S.ceil.done < S.ceil.total || S.simBusy ? ' · updating figures…' : '';
-    statusEl.textContent = 'Updated ' + day(String(S.data.lots.updated_at || '').slice(0, 10)) + busy;
+    statusEl.textContent = 'Updated ' + day(String(S.data.lots.updated_at || '').slice(0, 10));
   }
 
   // ---------- navigation ----------
@@ -125,15 +125,15 @@
     window.scrollTo(0, 0);
   }
   // Every page opens the same way: a small section label, the title, one line on what it is for.
-  function pageHead(kicker, title, line) {
-    return '<p class="bd-kicker">' + esc(kicker) + '</p><h1 class="page">' + esc(title) + '</h1>' + (line ? '<p class="sub lede">' + esc(line) + '</p>' : '');
+  function pageHead(kicker, title, line, side) {
+    return '<div class="page-band"><div><p class="bd-kicker">' + esc(kicker) + '</p><h1 class="page">' + esc(title) + '</h1>' + (line ? '<p class="sub lede">' + esc(line) + '</p>' : '') + '</div>' + (side || '') + '</div>';
   }
   // Under Buy, one small switch between the buy list and the contracts.
   function buyBar() {
     const b = (v, label) => '<button type="button" data-goview="' + v + '" class="' + (S.view === v ? 'on' : '') + '">' + label + '</button>';
     return '<div class="subbar">' + b('buy', 'Properties') + b('contracts', 'Contracts') + '</div>';
   }
-  function render() { if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.') + buyBar() : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.') + buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  function render() { if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.', buyBar()) : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.', buyBar()) : S.view === 'property' ? pageHead('Buy', 'Property', 'One property against its contract: the most to pay, and the note for committee.') : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
   app.addEventListener('click', function (e) { const b = e.target.closest('[data-goview]'); if (b) show(b.dataset.goview); });
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
@@ -205,7 +205,7 @@
     const towns = Array.from(new Set(all.map(function (s) { return s.site.town; }).filter(Boolean))).sort();
     const lv = live();
     const soon = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; }).length;
-    const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
+    const tile = function (v, l) { return '<div class="tile' + (v === 0 ? ' nil' : '') + '"><b>' + v + '</b><span>' + l + '</span></div>'; };
     let h = '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
     h += '<div class="ctl">' + Object.keys(LISTS).map(function (key) { return '<button type="button" class="chip' + (S.list === key ? ' on' : '') + '" data-list="' + key + '">' + LISTS[key][0] + ' <b>' + counts[key] + '</b></button>'; }).join('')
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
@@ -216,7 +216,7 @@
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
       h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (s.site.channel === 'auction' && s.site.checked === false ? ' · <span class="bad" title="' + esc(s.site.uncheckedWhy || '') + '">figures not checked on lot page</span>' : '') + (u.mix && u.mix.assumed ? ' · <span class="bad">beds guessed</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + (s.site.edited ? ' · <span class="good">your figures</span>' : '') + '</div></td>'
-        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? '…' : '')) + '</td>'
+        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? PEND : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? PEND : '')) + '</td>'
         + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
     });
@@ -580,14 +580,15 @@
   }
 
   // The Monday briefing (scripts/briefing/weekly.mjs): written by Claude from the engine's facts, or facts only.
+  function plainDates(text) { return String(text || '').replace(/\b\d{4}-\d{2}-\d{2}\b/g, function (d) { return day(d); }); }
   function briefCard() {
     const b = S.briefing;
     if (!b || !b.headline) return '';
     const age = Math.round((Date.parse(S.R.today + 'T00:00:00Z') - Date.parse(String(b.generated) + 'T00:00:00Z')) / 86400000);
-    return '<div class="card brief"><div class="brief-k">This week · ' + esc(b.generated) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
-      + '<h2>' + esc(b.headline) + '</h2>'
-      + (b.points && b.points.length ? '<ul>' + b.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '')
-      + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(b.action) + '</p>' : '')
+    return '<div class="card brief"><div class="brief-k">This week · ' + esc(day(b.generated)) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
+      + '<h2>' + esc(plainDates(b.headline)) + '</h2>'
+      + (b.points && b.points.length ? '<ul>' + b.points.map(function (p) { return '<li>' + esc(plainDates(p)) + '</li>'; }).join('') + '</ul>' : '')
+      + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(plainDates(b.action)) + '</p>' : '')
       + '</div>';
   }
 
@@ -601,15 +602,22 @@
     const now = fc[0].rows, soon = fc[1].rows;
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
-    const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
     let h = pageHead('Home', 'This week', 'What is ready to buy, what needs checking, and which contracts open or close soon.');
-    h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(all.filter(LISTS.check[1]).length, 'pass, but check first') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
+    const check = all.filter(LISTS.check[1]);
+    // Lead with what there is to act on: a count of nought goes to the end of the row, never the front.
+    const figs = [[pass.length, 'properties pass our hurdles', 'data-golist="pass"'], [check.length, 'pass, but check first', 'data-golist="check"'], [lower.length, 'pass at a lower bid', 'data-golist="lower"'],
+      [now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : ''), 'data-go="contracts"'], [soon.length, 'contracts opening in the next 6 months', 'data-go="contracts"']];
+    const lead = figs.filter(function (f) { return f[0] > 0; }).concat(figs.filter(function (f) { return !(f[0] > 0); }));
+    h += '<div class="tiles lead">' + lead.map(function (f, i) { return '<button type="button" class="tile' + (i === 0 ? ' hero' : '') + (f[0] > 0 ? '' : ' nil') + '" ' + f[2] + '><b>' + f[0] + '</b><span>' + f[1] + '</span></button>'; }).join('') + '</div>';
     h += briefCard();
     const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
     if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
-    h += '<div class="two"><div class="card"><h2>This month</h2>'
-      + (top.length ? top.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '<p class="faint">No property passes yet.</p>')
-      + '</div><div class="card"><h2>Closing and opening soon</h2>'
+    // With nothing passing yet, show the nearest ones instead of an empty card.
+    const byRoom = function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); };
+    const near = top.length ? top : check.concat(lower).sort(byRoom).slice(0, 3);
+    h += '<div class="' + (near.length ? 'two' : 'one') + '">' + (!near.length ? '' : '<div class="card"><h2>' + (top.length ? 'Ready to buy' : 'Nearest to a pass') + '</h2>'
+      + (near.length ? near.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '')
+      + '</div>') + '<div class="card"><h2>Closing and opening soon</h2>'
       + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
       + '</div></div>';
     h += '<div class="shortcuts"><span class="sub">Go to:</span>'
@@ -650,9 +658,9 @@
     if (u.priceFlag) h += '<p class="warn">Guide is far below the area median. Check tenure before bidding.</p>';
     else if (u.noMedian) h += '<p class="warn">No sold-price data for this postcode district (Land Registry Price Paid does not cover Scotland), so the guide has not been checked against recent sales. Check tenure and comparable sales before bidding.</p>';
     else if (ceil != null && ceil > 2 * u.price) h += '<p class="warn">Max bid is over twice the guide. A guide this low usually means a short lease, shared ownership or a part interest. Check before bidding.</p>';
-    const fig = function (l, v, sub) { return '<div class="tile"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
+    const fig = function (l, v, sub, lead) { return '<div class="tile' + (lead ? ' navy' : '') + '"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
     h += '<div class="tiles">' + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
-      + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
+      + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works', true)
       + fig('Rent to us', money(u.rent), 'a year') + fig('Yield on cost', pct(netYield(u)), 'NOI on all-in ' + k(u.allIn)) + '</div>';
     const br = E.bridge(u);
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;

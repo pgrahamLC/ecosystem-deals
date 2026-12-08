@@ -182,7 +182,7 @@
   function paint(host) {
     if (!host) return;
     if (!book) {
-      host.innerHTML = '<p class="lc-kicker">More</p><h1>LHA vs market rent</h1><p>Loading the published rents.</p>';
+      host.innerHTML = '<div class="bd-top lc-head"><div><p class="lc-kicker">More</p><h1>LHA vs market rent</h1></div></div><p>Loading the published rents.</p>';
       return;
     }
     const biggest = table.ranked;
@@ -192,7 +192,7 @@
     }).join('');
     const top = biggest[0];
     const low = smallest[0];
-    host.innerHTML = '<p class="lc-kicker">More</p><h1>LHA vs market rent</h1><p class="lc-purpose">Open-market rent minus the Local Housing Allowance. September 2026 open-market rents and 2026/27 allowances. ' + table.ranked.length + ' comparisons where one allowance covers the council. Nothing here is estimated.</p>' +
+    host.innerHTML = '<div class="bd-top lc-head"><div><p class="lc-kicker">More</p><h1>LHA vs market rent</h1><p class="lc-purpose">Open-market rent minus the Local Housing Allowance. September 2026 open-market rents and 2026/27 allowances. ' + table.ranked.length + ' comparisons where one allowance covers the council. Nothing here is estimated.</p></div></div>' +
       (top && low ? '<p>Biggest is ' + esc(top.area) + ' ' + esc(top.bedLabel.toLowerCase()) + ', ' + money(top.gap) + ' a month. Smallest is ' + esc(low.area) + ' ' + esc(low.bedLabel.toLowerCase()) + ', ' + money(low.gap) + ' a month.</p>' : '') +
       section('Biggest gaps', 'Largest gap first. A wide gap is the downside if the tenant relies on the allowance.', biggest) +
       section('Smallest gaps', 'Smallest gap first. This is where the allowance is closest to the open-market rent.', smallest) +

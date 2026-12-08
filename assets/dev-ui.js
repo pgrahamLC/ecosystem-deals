@@ -42,6 +42,8 @@
     const dev = document.getElementById('dev_body');
     applyMode(m);
     if (dev) { dev.hidden = m !== 'dev'; if (m === 'dev' && !dev.dataset.ready) mount(dev); }
+    const title = document.getElementById('dm_title');
+    if (title) title.textContent = m === 'dev' ? 'Test a development' : 'Test a deal';
     document.querySelectorAll('#deal_mode [data-mode]').forEach((b) => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
   }
   function installSwitch() {
@@ -50,7 +52,7 @@
     if (!document.getElementById('dv_css')) { const st = document.createElement('style'); st.id = 'dv_css'; st.textContent = CSS; document.head.appendChild(st); }
     const bar = document.createElement('div');
     bar.id = 'deal_mode';
-    bar.innerHTML = '<div class="dm-switch" role="group" aria-label="Model type"><button type="button" data-mode="acq">Acquisition<small>buy and lease existing homes</small></button><button type="button" data-mode="dev">Development<small>build new homes to sell or let</small></button></div>';
+    bar.innerHTML = '<div class="dm-head"><p class="bd-kicker">Model</p><h1 id="dm_title">Test a deal</h1></div><div class="dm-switch" role="group" aria-label="Model type"><button type="button" data-mode="acq">Acquisition<small>buy and lease existing homes</small></button><button type="button" data-mode="dev">Development<small>build new homes to sell or let</small></button></div>';
     view.insertBefore(bar, view.firstChild);
     const dev = document.createElement('div');
     dev.id = 'dev_body'; dev.hidden = true;

@@ -175,3 +175,57 @@ html body .deal-v2 .grid-table th.g-on { font-weight: 700; color: inherit; }
 html body .deal-v2 .grid-table td.g-up { background: rgba(22, 163, 74, .10); }
 html body .deal-v2 .grid-table td.g-down { background: rgba(220, 38, 38, .08); }
 html body .deal-v2 .grid-table td.g-base { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
+
+/* ---------- title band: every page opens on a navy band under the menu, and its figure tiles overlap it ----------
+   The band is the page head itself, painted edge to edge by an outset border image so no wrapper has to change. */
+html body div#app{overflow-x:clip}
+html body div#app > [id$="_view"]{overflow:visible}
+html body .page-band,html body .sheet-head > .bd-top,html body #lc_screen > .bd > .bd-top,html body .bd-top.lc-head,html body #cx_root > .cx > .cx-top,html body #entry_view .me-hero,html body div#app > #deal_view > #deal_mode{
+  position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;
+  border:0;border-radius:0;background:var(--site-brand);color:#fff;box-shadow:none;border-image:conic-gradient(var(--site-brand) 0 0) fill 0 / 0 / 0 100vmax;
+  padding:28px 0 30px;margin:0 0 20px;max-width:none}
+html body #entry_view .me-hero{display:block}
+/* The band sits flush under the menu: take up the space each page left above its title. */
+html body main#app > .page-band{margin-top:-20px}
+html body #lc_screen > .bd > .bd-top,html body #lc_screen > .bd-top.lc-head{margin-top:-28px}
+html body div#app > #distress_view{margin-top:0!important}
+html body #entry_view #entry_body{padding-top:0}
+html body .page-band h1,html body .bd-top h1,html body .cx-top h1,html body #entry_view .me-hero h1,html body #deal_mode h1{font:700 clamp(26px,3vw,34px)/1.12 var(--site-font);color:#fff;letter-spacing:-.01em!important;margin:0}
+html body .page-band .bd-kicker,html body .bd-top .bd-kicker,html body .bd-top .lc-kicker,html body .cx-top .cx-kicker,html body #entry_view .me-hero .me-kicker,html body #deal_mode .bd-kicker{font:600 11px var(--site-font)!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--site-accent);margin:0 0 6px}
+html body .page-band .lede,html body .bd-top .lc-purpose,html body #entry_view .me-hero .me-purpose{font-size:14.5px;line-height:1.45;color:#c5d5e2;margin:8px 0 0;max-width:720px}
+html body .bd-top label,html body .cx-top label{color:#c5d5e2}
+html body .bd-top select,html body .cx-top input{border-color:transparent}
+html body .page-band .subbar{margin:0;border-color:transparent}
+/* Model: the title on the left, the Acquisition | Development switch on the right of the band. */
+html body #deal_mode .dm-switch{border-color:transparent}
+html body #deal_mode .dm-switch button.on{background:var(--site-accent);color:var(--site-ink)}
+html body #deal_mode .dm-switch button.on small{color:#21455f}
+html body #gates_root .dv-top .dv-title{display:none}
+
+/* Figures: larger numbers everywhere, and the first tile of a page's first row is the one to read. */
+html body .tile b,html body .bd-tile > b,html body .kpi b,html body .cx-tile b,html body .lc-stats b{font:700 clamp(24px,2.5vw,32px)/1.1 var(--site-font)!important;letter-spacing:-.01em}
+html body button.tile{font-family:var(--site-font);cursor:pointer;appearance:none}
+html body button.tile:hover{border-color:var(--site-mut)}
+html body .tile.nil b{color:var(--site-faint)}
+@supports selector(:has(+ a)){
+  html body .page-band:has(+ .tiles),html body .bd-top:has(+ .bd-kpis),html body .bd-top:has(+ .lc-stats),html body #entry_view .me-hero:has(+ .bd-kpis){padding-bottom:72px;margin-bottom:0}
+  html body .page-band + .tiles,html body .bd-top + .bd-kpis,html body .bd-top + .lc-stats,html body #entry_view .me-hero + .bd-kpis{position:relative;margin-top:-48px;margin-bottom:20px}
+  html body .page-band + .tiles > *,html body .bd-top + .bd-kpis > *,html body .bd-top + .lc-stats > *,html body #entry_view .me-hero + .bd-kpis > *{border-color:transparent;box-shadow:0 8px 24px rgba(2,23,38,.12)}
+  html body .page-band + .tiles > :first-child,html body .bd-top + .bd-kpis > :first-child,html body .bd-top + .lc-stats > :first-child,html body #entry_view .me-hero + .bd-kpis > :first-child{background:var(--site-accent)}
+  html body .page-band + .tiles > :first-child b,html body .bd-top + .bd-kpis > :first-child b,html body .bd-top + .lc-stats > :first-child b,html body #entry_view .me-hero + .bd-kpis > :first-child b{font-size:clamp(30px,3.4vw,44px)!important;color:var(--site-ink)}
+  html body .page-band + .tiles > :first-child span,html body .bd-top + .bd-kpis > :first-child span,html body .bd-top + .bd-kpis > :first-child small,html body .bd-top + .lc-stats > :first-child span,html body #entry_view .me-hero + .bd-kpis > :first-child span{color:#21455f}
+}
+/* A figure still being worked out: a quiet bar, not dots. */
+html body .pend{display:inline-block;width:42px;height:9px;border-radius:5px;background:#e6ebf0;vertical-align:middle}
+/* Sold prices: its figures sit below the area chips, so the lead tile is navy rather than overlapping the band. */
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child{background:var(--site-brand);border-color:var(--site-brand)}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child *{color:#c5d5e2}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child b{color:#fff}
+/* A lead tile that does not overlap the band: navy, for the one figure the page is about. */
+html body .tile.navy{background:var(--site-brand);border-color:var(--site-brand)}
+html body .tile.navy b{color:#fff}
+html body .tile.navy span{color:#c5d5e2}
+/* A long dropdown never pushes a phone page wider than the screen. */
+html body main#app .ctl{flex-wrap:wrap}
+html body main#app .ctl select{max-width:100%;min-width:0}
+html body #cx_root .cx-hero{font-size:clamp(26px,2.2vw,32px);color:#fff!important}
