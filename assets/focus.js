@@ -83,7 +83,8 @@
     const partner = document.querySelector('#nav2 a.mainb');
     const partnerHref = partner ? partner.href : 'https://pgraham974.github.io/ecosystem-partners/';
     bar.dataset.focus = '1';
-    bar.innerHTML = '<a class="mainb" href="engine/#start" style="text-decoration:none">Home</a>'
+    bar.innerHTML = '<a class="mainb" href="platform/" style="text-decoration:none">IC Platform</a>'
+      + '<a class="mainb" href="engine/#start" style="text-decoration:none">Home</a>'
       + '<a class="mainb" href="engine/#buy" style="text-decoration:none">Buy</a>'
       + '<button class="mainb" type="button" data-v="distress">Leads</button>'
       + '<button class="mainb" type="button" data-v="deal">Model</button>'

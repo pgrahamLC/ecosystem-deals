@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-08",
+  "status": "Platform assumptions. Not approved by the Investment Committee. Every figure here is shown on screen as an assumption and can be changed in this file.",
+  "stageProbability": {
+    "_note": "Probability of completion used only for the weighted pipeline. House view pending IC approval; not derived from Laurito transaction history (none on file).",
+    "sourced": 0.05, "screening": 0.1, "underwriting": 0.2, "partner": 0.3, "dd": 0.5, "ic": 0.6, "offer": 0.7, "executable": 0.9, "completed": 1, "passed": 0
+  },
+  "holdBand": {
+    "_note": "A deal that fails at the guide but clears the hurdles at a max bid of at least this share of the guide is Hold (reprice). Below it, Decline.",
+    "minCeilingToGuide": 0.85
+  },
+  "upside": {
+    "_note": "The approved model defines only base and downside (gate 12: rent down 10%, exit yield out 50bp). Upside is a platform assumption for presentation only.",
+    "rentPct": 5, "exitYieldBp": -25, "rateBp": 0
+  },
+  "acuteDays": 30,
+  "decisionsWindowDays": 21
+}
