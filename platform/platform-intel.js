@@ -41,15 +41,16 @@
   const IF = {cls: '', cat: '', past: false, ver: ''};
   LCP.view('intel', function (args) {
     const tab = args[0] || 'distress';
-    const tabs = [['distress', 'Distress and acquisition'], ['demand', 'Occupational demand'], ['network', 'Network sourcing'], ['sources', 'Data sources and AI controls']];
+    const tabs = [['distress', 'Distress and acquisition'], ['demand', 'Occupational demand'], ['outlook', 'Price and rent outlook'], ['network', 'Network sourcing'], ['sources', 'Data sources and AI controls']];
     return LCP.head('04 · Market Intelligence', 'Market intelligence', 'Distress before it reaches the open market, the occupational demand behind the rent, and the relationships that bring deals in. Each item shows its source and date; unverified items are labelled.', '')
       + '<nav class="tabs">' + tabs.map(function (t) { return '<a href="#intel/' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>'
-      + ({distress: distressTab, demand: demandTab, network: networkTab, sources: sourcesTab}[tab] || distressTab)();
+      + ({distress: distressTab, demand: demandTab, outlook: outlookTab, network: networkTab, sources: sourcesTab}[tab] || distressTab)();
   });
   LCP.view('intel').after = function (args) {
     const tab = args[0] || 'distress';
     document.querySelectorAll('[data-if]').forEach(function (s) { s.onchange = function () { IF[s.dataset.if] = s.type === 'checkbox' ? s.checked : s.value; LCP.route(); }; });
     document.querySelectorAll('[data-sig]').forEach(function (s) { s.onchange = function () { ST.setSignal(s.dataset.sig, 'status', s.value); LCP.route(); }; });
+    document.querySelectorAll('[data-of]').forEach(function (s) { s.onchange = function () { OF[s.dataset.of] = s.value; LCP.route(); }; });
     if (tab === 'network') bindNetwork();
     if (tab === 'sources') { const b = document.getElementById('brief-ok'); if (b) b.onclick = function () { ST.setSignal('briefing:' + (S.files.briefing.generated || ''), 'status', 'Human reviewed'); LCP.route(); }; }
     const ex = document.getElementById('sig-csv');
@@ -151,6 +152,46 @@
       + '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Demand evidence: what the engine has and what is missing</h2><span class="note">demand.json ' + day(dm.updated) + '</span></div>'
       + '<p style="margin:0 0 12px;color:var(--ink-2)">The rent in every deal depends on this chain: housing demand → operating partner → contract → lease structure → sustainable rent → investment value. Open any deal\'s <b>Demand and readiness</b> tab to see it for that property.</p>'
       + '<table class="tight"><thead><tr><th>Evidence</th><th>Status</th><th>Source or gap</th></tr></thead><tbody>' + matrix.map(function (m) { return '<tr><td><b>' + esc(m[0]) + '</b></td><td>' + pill(m[1] === 'Tracked' ? 'good' : m[1] === 'Partial' ? 'warn' : 'muted', m[1]) + '</td><td>' + esc(m[2]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+
+  // ---------- price and rent outlook (assets/forecast-model.js): published forecasts, labelled as estimates ----------
+  const OF = {area: 'M', type: 'H'};
+  const CITY_AREA = {Bristol: 'BS', Manchester: 'M', Birmingham: 'B', Liverpool: 'L', Cheltenham: 'GL', Coventry: 'CV', Wolverhampton: 'WV', Bolton: 'BL', Wigan: 'WN', Oldham: 'OL', Stockport: 'SK', Warrington: 'WA', Preston: 'PR', Bath: 'BA'};
+  function outlookData() {
+    if (!window.ForecastView || !window.ForecastModel) return {missing: true};
+    if (!S.fc && !S.fcLoading) { S.fcLoading = true; window.ForecastView.load('../').then(function (d) { S.fc = d; }).catch(function () { S.fc = {missing: true}; }).then(function () { if (/^#(intel\/outlook|deal\/)/.test(location.hash)) LCP.route(); }); }
+    return S.fc;
+  }
+  LCP.outlookData = outlookData;
+  function outlookTab() {
+    const d = outlookData(), FM = window.ForecastModel, FV = window.ForecastView;
+    if (!d) return '<div class="card"><p class="note">Loading published forecasts…</p></div>';
+    if (d.missing) return '<div class="alert">The forecast file (data/market/forecasts.json) or the Land Registry index could not be loaded. No outlook is shown.</div>';
+    const F = d.F, hpi = d.hpi, rows = FM.areaTable(F, hpi), H = F.horizon[F.horizon.length - 1];
+    if (!hpi.index[OF.area]) OF.area = rows[0].area;
+    const cell = function (x) { return x && x.f.ok ? '<td class="n">' + money(x.start) + '</td><td class="n">' + FV.pc(x.f.cumulative.low) + '</td><td class="n"><b>' + FV.pc(x.f.cumulative.base) + '</b></td><td class="n">' + FV.pc(x.f.cumulative.high) + '</td>' : '<td colspan="4" class="missing">' + esc(x ? x.f.reason : 'No index') + '</td>'; };
+    // History for the chart: the area's Land Registry index averaged by calendar year (full years only).
+    const lv = hpi.index[OF.area][OF.type], qs = Object.keys(lv.level).map(Number).sort(function (a, b) { return a - b; });
+    const byYear = {};
+    qs.forEach(function (q) { const y = Math.floor(q / 4); (byYear[y] = byYear[y] || []).push(lv.level[q]); });
+    const hist = Object.keys(byYear).filter(function (y) { return byYear[y].length === 4; }).map(function (y) { return {label: y, v: byYear[y].reduce(function (a, b) { return a + b; }, 0) / 4}; });
+    const last = qs[qs.length - 1], start = lv.level[last];
+    const f = FM.priceForecast(F, hpi, {area: OF.area, type: OF.type, start: start, startLabel: 'Now'});
+    const rents = S.data.rents && S.data.rents.omr;
+    const rentRows = rents ? ['Manchester', 'Liverpool', 'Birmingham', 'Bristol', 'Cheltenham', 'Cheshire', 'Warrington', 'Edinburgh', 'Glasgow'].filter(function (c) { return rents.areas[c]; }).map(function (c) { const m = rents.areas[c].monthly && rents.areas[c].monthly['2']; return {city: c, m: m, f: m ? FM.rentForecast(F, {area: CITY_AREA[c] || '', start: m}) : null}; }) : [];
+    return '<div class="alert" style="background:#fff8e6;border-color:#f0d9a0;color:#5c4300"><b>Estimates, not verified data.</b> Published third-party forecasts applied to HM Land Registry and ONS figures already on the platform. They are not IC-approved and do not change any underwriting, hurdle or recommended maximum price.</div>'
+      + '<div class="filters"><select data-of="area">' + rows.map(function (r) { return '<option value="' + r.area + '"' + (r.area === OF.area ? ' selected' : '') + '>' + r.area + ' · ' + esc(r.region || 'no region') + '</option>'; }).join('') + '</select>'
+      + '<select data-of="type"><option value="H"' + (OF.type === 'H' ? ' selected' : '') + '>Houses</option><option value="F"' + (OF.type === 'F' ? ' selected' : '') + '>Flats</option></select></div>'
+      + FV.card({f: f, hist: hist, width: 900, title: OF.area + ' ' + (OF.type === 'F' ? 'flats' : 'houses') + ': typical sold price to ' + H,
+        sub: 'Land Registry index level for the ' + esc(OF.area) + ' postcode area (smoothed quarterly median of standard sales), projected with published ' + esc(f.region || '') + ' forecasts.',
+        startNote: 'Latest index level, ' + esc(f.volatility ? f.volatility.to : '')})
+      + '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Five-year price outlook by postcode area</h2><span class="note">Change to ' + H + ' · estimate</span></div><div class="tw" style="border:0"><table class="tight"><thead><tr><th>Area</th><th>Region</th><th class="n">Houses now</th><th class="n">Down</th><th class="n">Base</th><th class="n">Up</th><th class="n">Flats now</th><th class="n">Down</th><th class="n">Base</th><th class="n">Up</th></tr></thead><tbody>'
+      + rows.map(function (r) { return '<tr><td><b>' + r.area + '</b></td><td>' + esc(r.region || '') + '</td>' + cell(r.H) + cell(r.F) + '</tr>'; }).join('')
+      + '</tbody></table></div><p style="font-size:12px;color:var(--mut);margin:8px 0 0">"Now" is the latest quarter in data/valuation/hpi.json (built ' + day(hpi.built) + ', data to ' + esc(hpi.latest) + '). Base is the same for every area in a region; the downside and upside differ because each area\'s own price history sets its band.</p></div>'
+      + (rentRows.length ? '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Open-market rent outlook, 2-bed a month</h2><span class="note">Estimate · ' + esc(rents.source) + '</span></div><table class="tight"><thead><tr><th>Area</th><th class="n">' + esc(rents.month) + '</th><th class="n">' + H + ' down</th><th class="n">' + H + ' base</th><th class="n">' + H + ' up</th><th>Forecast used</th></tr></thead><tbody>'
+        + rentRows.map(function (r) { return '<tr><td><b>' + esc(r.city) + '</b></td>' + (r.f && r.f.ok ? '<td class="n">' + money(r.m) + '</td><td class="n">' + money(r.f.low[4]) + '</td><td class="n"><b>' + money(r.f.base[4]) + '</b></td><td class="n">' + money(r.f.high[4]) + '</td><td>' + (r.f.place === 'UK' ? 'UK' : esc(r.f.place)) + '</td>' : '<td colspan="5">' + NA + '</td>'); }).join('') + '</tbody></table>'
+        + '<p style="font-size:12px;color:var(--mut);margin:8px 0 0">Rent sources: ' + F.rents.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a> (' + day(x.published) + ')'; }).join(', ') + '. Savills, Knight Frank and JLL publish UK rent forecasts; JLL also publishes Manchester. LHA rates, which set the rent in the underwriting, are set by government and are not forecast here.</p></div>' : '')
+      + '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Method</h2><span class="note">Forecasts collected ' + day(F.updated) + '</span></div><ul class="bul">' + F.method.concat(F.caveats).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>';
   }
 
   // ---------- network sourcing ----------
