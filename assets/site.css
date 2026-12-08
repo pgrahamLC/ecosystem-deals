@@ -403,3 +403,160 @@ html body .warn.todo{padding:12px 16px;margin:0 0 12px}
 html body .warn.todo ul{margin:6px 0 0;padding-left:18px}
 html body .warn.todo li{margin:3px 0}
 html body .deal-niy p{margin:0;padding:0 16px 14px}
+
+/* ---------- Leads: the map is the page. Filters in one strip above it, the list in a narrow column beside it,
+   the keys and background below. ---------- */
+html body #distress_view .dm-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 0}
+html body #distress_view .dm-kpi.off > div{display:none}
+html body #distress_view > .sheet-head{margin-bottom:0}
+html body #distress_view > .sheet-head > .bd-top{margin-bottom:14px}
+html body #distress_view .dm-kpi{padding:9px 12px!important;border-radius:10px!important;border:1px solid var(--site-line)!important;min-width:0;min-height:0!important;height:auto}
+html body #distress_view .dm-kpi b{font:700 13.5px/1.3 var(--site-font)!important}
+html body #distress_view .dm-kpi span{font-size:11.5px;color:var(--site-mut)!important}
+html body #distress_view .dm-kpi > div{margin-top:2px!important;font:600 11.5px/1.4 var(--site-font)!important;color:var(--site-mut)}
+html body #distress_view .dm-kpi .dm-sq{width:9px;height:9px;border-color:var(--site-mut)!important}
+html body #distress_view .dm-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;margin:0}
+html body #distress_view .dm-row1{flex:1 1 560px;min-width:0}
+html body #distress_view .dm-row2{flex:0 1 auto}
+html body #distress_view .dm-row2 #dm_status{margin-left:8px}
+html body #distress_view .dm-row2 #dm_status:empty{display:none}
+html body #distress_view .dm-grid{grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:10px}
+html body #distress_view #dm_map{height:clamp(540px,calc(100vh - 132px),900px);border:1px solid var(--site-line)!important;border-radius:var(--site-radius)!important;background:#e9ecef}
+html body #distress_view #dm_side{max-height:clamp(540px,calc(100vh - 132px),900px);overflow:auto;padding:12px;box-sizing:border-box}
+html body #distress_view .dm-count{font:700 14px/1.3 var(--site-font);margin:0 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+html body #distress_view .dm-count .foot{font-weight:400}
+html body #distress_view .dm-row{padding:8px 10px!important;margin:0 0 6px;border-radius:8px;box-shadow:none;border:1px solid var(--site-line);border-left-width:4px;font-size:12.5px;line-height:1.4}
+html body #distress_view .dm-row.big{border-width:1px 1px 1px 4px;border-top-color:var(--site-line);border-right-color:var(--site-line);border-bottom-color:var(--site-line)}
+html body #distress_view .dm-row .h{gap:6px}
+html body #distress_view .dm-row .h .foot{white-space:nowrap}
+html body #distress_view .dm-row .dm-n{font:700 11.5px var(--site-font);color:var(--site-ink)}
+html body #distress_view .dm-row .dm-addr{margin:3px 0 1px}
+html body #distress_view .dm-row .dm-signs,html body #distress_view .dm-row .lf-chips{margin-top:5px;gap:4px}
+html body #distress_view .dm-row .dm-sign,html body #distress_view .dm-row .lf-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;box-sizing:border-box}
+html body #distress_view .dm-row .foot{font-size:11.5px}
+html body #distress_view .dm-tag{font-size:10px;padding:1px 5px;border-radius:4px;vertical-align:1px}
+html body #distress_view .src-pill{min-height:18px;padding:0 7px;font-size:10.5px;vertical-align:1px}
+html body #distress_view .dm-sign,html body #distress_view .lf-chip{font-size:11px}
+html body #distress_view .dm-notes{margin-top:12px;padding:12px 14px;display:grid;gap:8px}
+html body #distress_view .dm-notes > div:empty{display:none}
+/* The pop-up: tag, address, one line of facts, the contracts box, the buttons. The rest opens under "More detail". */
+html body #dm_map .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 6px 24px rgba(2,23,38,.22)}
+html body #dm_map .leaflet-popup-content{margin:12px 14px;max-height:min(68vh,540px);overflow-y:auto;width:auto!important;min-width:260px;max-width:320px}
+html body #dm_map .dm-pop{min-width:0;max-width:none;font:12.5px/1.45 var(--site-font);color:var(--site-ink)}
+html body #dm_map .dm-pop h4{font:700 14px/1.3 var(--site-font);margin:6px 0 2px;color:var(--site-ink)}
+html body #dm_map .dm-pop .dm-facts{color:var(--site-mut)}
+html body #dm_map .dm-pop .dm-facts b{color:var(--site-ink)}
+html body #dm_map .dm-pop .foot{font-size:11.5px}
+html body #dm_map .dm-pop .lf-box b{font-size:12px}
+html body #dm_map .dm-pop .lf-offer{gap:6px 16px;margin:4px 0 2px}
+html body #dm_map .dm-pop .lf-offer b{font:700 16px/1.2 var(--site-font)}
+html body #dm_map .dm-pop .lf-all{display:inline-block;margin-top:1px}
+html body #dm_map .dm-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+html body #dm_map .dm-acts:empty{display:none}
+html body #dm_map .dm-acts .dm-lotlink,html body #dm_map .dm-acts .btn,html body #dm_map .dm-acts .dm-ghost{display:inline-flex;align-items:center;justify-content:center;height:32px;min-height:32px;margin:0!important;padding:0 14px!important;border-radius:8px!important;font:600 12.5px var(--site-font)!important;text-decoration:none;box-sizing:border-box}
+html body #dm_map .dm-acts .dm-lotlink{background:var(--site-brand);color:#fff!important}
+html body #dm_map .dm-acts .dm-ghost{color:var(--site-ink);border:1px solid var(--site-line)}
+html body #dm_map .dm-pop details{margin:8px 0 0;padding:6px 0 0!important;border:0!important;border-top:1px solid var(--site-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body #dm_map .dm-pop details > summary{cursor:pointer;font:600 12px var(--site-font)!important;color:var(--site-mut);min-height:0!important;padding:0!important;margin:0;border:0!important;background:none!important}
+html body #dm_map .dm-pop details details,html body #dm_map .dm-pop .lf-how{border-top:0!important;padding-top:0!important;margin-top:4px}
+html body #dm_map .dm-pop details details > summary,html body #dm_map .dm-pop .lf-how > summary{font-weight:400!important}
+html body #dm_map .dm-more h4{font-size:12.5px;margin-top:8px}
+html body #dm_map .dm-links{margin-top:6px;font-size:12px}
+@media (max-width:1100px){
+  html body #distress_view .dm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body #distress_view .dm-grid{grid-template-columns:1fr}
+  html body #distress_view #dm_map{height:clamp(420px,66vh,720px)}
+  html body #distress_view #dm_side{max-height:520px}
+}
+@media (max-width:560px){html body #distress_view .dm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (pointer:coarse){html body #dm_map .dm-acts .dm-lotlink,html body #dm_map .dm-acts .btn,html body #dm_map .dm-acts .dm-ghost{height:40px;min-height:40px}}
+@media (pointer:fine){
+  html body #distress_view .src-chips button{min-height:30px;height:30px;padding:0 12px;font:600 12.5px var(--site-font)}
+  html body #distress_view .dm-row1 select,html body #distress_view .dm-row1 input,html body #distress_view .dm-row1 .btn{height:32px;min-height:32px;font-size:13px}
+}
+
+/* ---------- scale: a narrower page with a clear margin on both sides, and smaller headings, tiles and controls.
+   The header and menu line up with the page instead of running to the window edge. ---------- */
+:root{--site-width:1180px;--site-gutter:32px;--site-edge:max(var(--site-gutter),calc((100% - var(--site-width)) / 2 + var(--site-gutter)))}
+@media (max-width:900px){:root{--site-gutter:20px}}
+@media (max-width:560px){:root{--site-gutter:16px}}
+html body{font-size:13.5px}
+html body > header,html body > header.top{min-height:50px;padding-left:var(--site-edge);padding-right:var(--site-edge)}
+html body .lc-brand img,html body .top .brand img{height:26px}
+html body .lc-product,html body .top .product{font-size:16px}
+html body .mainnav,html body nav.tabs{min-height:44px;padding-left:calc(var(--site-edge) - 12px);padding-right:calc(var(--site-edge) - 12px)}
+html body .mainnav .mainb,html body nav.tabs > button,html body nav.tabs > .tab-link{font-size:13.5px!important}
+html body #lc_sub{padding-left:var(--site-edge);padding-right:var(--site-edge)}
+html body .deal-band{top:calc(44px + env(safe-area-inset-top,0px))}
+html body .page-band,html body .sheet-head > .bd-top,html body #lc_screen > .bd > .bd-top,html body .bd-top.lc-head,html body #cx_root > .cx > .cx-top,html body #entry_view .me-hero,html body div#app > #deal_view > #deal_mode{padding-top:20px;padding-bottom:22px}
+html body .page-band h1,html body .bd-top h1,html body .cx-top h1,html body #entry_view .me-hero h1,html body #deal_mode h1{font-size:clamp(22px,2.1vw,28px)}
+html body .page-band .lede,html body .bd-top .lc-purpose,html body #entry_view .me-hero .me-purpose{font-size:13.5px;margin-top:6px}
+html body h2{font-size:17px}
+html body .sec-head{margin:22px 0 10px}
+html body .sec-head h2{font-size:18px}
+html body .tile,html body .bd-tile,html body .kpi,html body .cx-tile{padding:11px 14px}
+html body .tile b,html body .bd-tile > b,html body .kpi b{font-size:20px}
+html body .hubs{gap:12px;margin-bottom:22px}
+html body .hub{padding:14px 16px;font-size:13px}
+html body .hub b{font-size:16px}
+@supports selector(:has(+ a)){
+  html body .page-band:has(+ .tiles),html body .bd-top:has(+ .bd-kpis),html body .bd-top:has(+ .lc-stats),html body #entry_view .me-hero:has(+ .bd-kpis){padding-bottom:16px}
+  html body .page-band + .tiles,html body .bd-top + .bd-kpis,html body .bd-top + .lc-stats,html body #entry_view .me-hero + .bd-kpis{padding-bottom:22px;margin-bottom:20px}
+  html body .page-band + .tiles > * b,html body .bd-top + .bd-kpis > * b,html body .bd-top + .lc-stats > * b,html body #entry_view .me-hero + .bd-kpis > * b{font-size:clamp(20px,2vw,26px)!important}
+}
+html body #distress_view .dm-kpis{align-items:start}
+
+/* ---------- Home: where to go, numbered, with the first step picked out ---------- */
+html body .hub small{font:600 10.5px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-faint)}
+html body .hub.first{border-color:var(--site-brand);box-shadow:0 0 0 1px var(--site-brand),var(--site-shadow)}
+html body .hub.first small{color:var(--site-brand)}
+html body .hub em{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+html body .hub em i{font-style:normal;font-weight:500;color:var(--site-mut)}
+html body .hub em:not(:has(i)){justify-content:flex-end}
+
+/* ---------- Property: inputs on the left, results on the right ---------- */
+html body .pl-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0 0 14px}
+html body .pl-grid > .card,html body .pl-right > .card{margin:0;padding:16px 18px}
+html body .pl-right{display:grid;gap:14px;min-width:0;align-content:start}
+html body .pl-grid .dp-slide{padding:8px 0 2px}
+html body .pl-grid .dp-slide > span:first-child,html body .pl-grid .dp-row > span{font-size:13px}
+html body .pl-grid .dp-row{padding:8px 0;grid-template-columns:minmax(0,1fr) auto 84px}
+html body .pl-grid .dp-row.lead b{font:600 24px/1.1 var(--site-serif)}
+html body .pl-grid .dp-row.lead > span{font-weight:600}
+html body .pl-grid .dp-group{margin-top:14px}
+html body .pl-grid .dp-head + .dp-group{margin-top:8px}
+html body .pl-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--site-hair);font-size:13px;margin:0}
+html body .pl-toggle:last-child{border-bottom:0}
+html body .pl-toggle .subbar{margin:0}
+html body .pl-toggle .subbar button{height:28px;padding:0 14px}
+html body .pl-stack{display:grid;justify-content:stretch}
+html body .pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+html body .pl-chips .chip{height:28px;padding:0 12px;font-size:12px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* A switch: the checkbox is still there for the keyboard and for screen readers. */
+html body .pl-switch{cursor:pointer;position:relative}
+html body .pl-switch input{position:absolute;opacity:0;width:44px;height:26px;right:0;margin:0;cursor:pointer}
+html body .pl-switch i{flex:none;width:44px;height:26px;border-radius:999px;background:var(--site-fill);position:relative;transition:background .15s}
+html body .pl-switch i::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+html body .pl-switch input:checked + i{background:var(--site-good)}
+html body .pl-switch input:checked + i::after{transform:translateX(18px)}
+html body .pl-switch input:focus-visible + i{outline:2px solid var(--site-brand);outline-offset:2px}
+html body .pl-serve .alt:last-child{border-bottom:0}
+html body .pl-serve details.how{margin-top:6px}
+@media (max-width:900px){html body .pl-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html body .pl-switch i,html body .pl-switch i::after{transition:none}}
+html body main#app[data-view="start"]{max-width:var(--site-width)}
+html body .hub{grid-template-rows:auto auto auto 1fr auto;align-content:stretch}
+@media (min-width:900px){
+  html body .page-band:has(> .band-pick){flex-wrap:nowrap}
+  html body .page-band:has(> .band-pick) > div:first-child{flex:1 1 0;min-width:0}
+  html body .page-band > .band-pick{flex:none}
+  html body .band-pick select{width:300px;height:34px;font-size:13px}
+}
+/* Leads: the whole map fits under the filters without scrolling on a desktop screen. */
+@media (min-width:1101px){
+  html body #distress_view #dm_map{height:clamp(520px,calc(100vh - 336px),900px)}
+  html body #distress_view #dm_side{max-height:clamp(520px,calc(100vh - 336px),900px)}
+}
+html body #dm_map .dm-pop .lf-list{font-size:12.5px}
+html body #dm_map .dm-pop .lf-list li{margin:4px 0}
+@media (max-width:560px){html body #distress_view .dm-row1 select{flex:1 1 130px;min-width:0}html body #distress_view .dm-row1 #dm_q{flex-basis:100%}}
