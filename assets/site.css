@@ -3,12 +3,15 @@
    so they win over the older per-app styles without rewriting them. */
 :root{
   --site-bg:#f2f3f7;--site-card:#fff;--site-ink:#021726;--site-mut:#52606d;--site-faint:#8a97a3;--site-line:#e2e5ea;
-  --site-hair:rgba(60,60,67,.13);--site-fill:rgba(118,118,128,.12);--site-shadow:0 0 0 1px rgba(2,23,38,.035),0 1px 3px rgba(2,23,38,.05);
-  --site-brand:#021726;--site-accent:#9DC8ED;--site-soft:#eef3f9;
+  --site-hair:rgba(60,60,67,.13);--site-fill:rgba(118,118,128,.12);--site-shadow:0 1px 2px rgba(2,23,38,.04);
+  --site-brand:#021726;--site-accent:#9DC8ED;--site-gold:#e8c27a;--site-soft:#eef3f9;
   --site-good:#1f6b4f;--site-goodbg:#e3f1ea;--site-bad:#a33b3b;--site-badbg:#f7e3e3;--site-warn:#8a5600;--site-warnbg:#fbefd6;
   --site-radius:14px;--site-width:1280px;--site-gutter:24px;
+  --site-serif:"Site Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
   --site-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+/* Headings are set in a serif (Source Serif 4, SIL Open Font Licence, in assets/fonts); everything else in the system face. */
+@font-face{font-family:"Site Serif";src:url(fonts/source-serif-4-600.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
 /* The older stylesheets all set type through --sans, so the whole site follows the system typeface. */
 html:root{--sans:var(--site-font)}
 
@@ -18,7 +21,7 @@ html body{background:var(--site-bg);color:var(--site-ink);font:14px/1.45 var(--s
 /* ---------- header: same height, logo, name and status line on every page ---------- */
 html body > header,html body > header.top{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 var(--site-gutter);background:var(--site-brand);color:#fff;border-bottom:2px solid var(--site-accent);box-sizing:border-box}
 html body .lc-brand img,html body .top .brand img{height:30px;width:auto;display:block}
-html body .lc-product,html body .top .product{font:600 15px/1.2 var(--site-font);letter-spacing:0;text-transform:none;color:#fff}
+html body .lc-product,html body .top .product{font:600 18px/1.2 var(--site-serif);letter-spacing:0;text-transform:none;color:#fff}
 html body .lc-product span,html body .top .product span{display:none}
 html body .top .status,html body header #status,html body header .lc-status{margin-left:auto;color:#c5d5e2;font-size:12px}
 
@@ -47,13 +50,13 @@ html body main#app{padding-top:20px}
 
 /* ---------- headings ---------- */
 html body h1,html body h1.page{font:700 26px/1.2 var(--site-font);color:var(--site-ink);letter-spacing:0;margin:0 0 6px}
-html body h2{font:700 17px/1.3 var(--site-font);color:var(--site-ink);letter-spacing:0}
+html body h2{font:600 19px/1.3 var(--site-serif);color:var(--site-ink);letter-spacing:0}
 html body h3{font:700 15px/1.3 var(--site-font);color:var(--site-ink)}
 html body .bd-kicker,html body .kicker,html body .lc-kicker{font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-mut);margin:0 0 4px}
 
 /* ---------- cards and figure tiles ---------- */
-html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid transparent;border-radius:var(--site-radius);box-shadow:var(--site-shadow)}
-html body .tile,html body .bd-tile,html body .kpi,html body .cx-tile{background:var(--site-card);border:1px solid transparent;border-radius:var(--site-radius);box-shadow:var(--site-shadow);padding:14px 16px;text-align:left}
+html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:var(--site-shadow)}
+html body .tile,html body .bd-tile,html body .kpi,html body .cx-tile{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:var(--site-shadow);padding:14px 16px;text-align:left}
 html body .tile b,html body .bd-tile > b,html body .kpi b{display:block;font:700 24px/1.15 var(--site-font);color:var(--site-ink)}
 html body .tile span,html body .bd-tile > span,html body .kpi small{font-size:12.5px;color:var(--site-mut)}
 html body .tiles,html body .bd-kpis,html body .kpis{gap:12px}
@@ -78,7 +81,7 @@ html body th{font:600 12px var(--site-font);letter-spacing:0;text-transform:none
 html body td,html body th{border-bottom:1px solid var(--site-hair)}
 
 /* ---------- folds ---------- */
-html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid transparent;border-radius:var(--site-radius);background:var(--site-card);box-shadow:var(--site-shadow)}
+html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid var(--site-line);border-radius:var(--site-radius);background:var(--site-card);box-shadow:var(--site-shadow)}
 html body details.fold > summary,html body details.how > summary,html body details.bd-fold > summary,html body details.tidy-fold > summary{padding:12px 16px;font:600 14px var(--site-font);color:var(--site-ink);cursor:pointer}
 
 /* ---------- status colours, the same words and tints everywhere ---------- */
@@ -197,7 +200,7 @@ html body main#app > .page-band{margin-top:-20px}
 html body #lc_screen > .bd > .bd-top,html body #lc_screen > .bd-top.lc-head{margin-top:-28px}
 html body div#app > #distress_view{margin-top:0!important}
 html body #entry_view #entry_body{padding-top:0}
-html body .page-band h1,html body .bd-top h1,html body .cx-top h1,html body #entry_view .me-hero h1,html body #deal_mode h1{font:700 clamp(26px,3vw,34px)/1.12 var(--site-font);color:#fff;letter-spacing:-.01em!important;margin:0}
+html body .page-band h1,html body .bd-top h1,html body .cx-top h1,html body #entry_view .me-hero h1,html body #deal_mode h1{font:600 clamp(26px,2.9vw,36px)/1.16 var(--site-serif);color:#fff;letter-spacing:-.005em!important;margin:0;max-width:980px;text-wrap:balance}
 html body .page-band .bd-kicker,html body .bd-top .bd-kicker,html body .bd-top .lc-kicker,html body .cx-top .cx-kicker,html body #entry_view .me-hero .me-kicker,html body #deal_mode .bd-kicker{font:600 11px var(--site-font)!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--site-accent);margin:0 0 6px}
 html body .page-band .lede,html body .bd-top .lc-purpose,html body #entry_view .me-hero .me-purpose{font-size:14.5px;line-height:1.45;color:#c5d5e2;margin:8px 0 0;max-width:720px}
 html body .bd-top label,html body .cx-top label{color:#c5d5e2}
@@ -217,13 +220,17 @@ html body .tile b,html body .bd-tile > b,html body .kpi b,html body .cx-tile b,h
 html body button.tile{font-family:var(--site-font);cursor:pointer;appearance:none}
 html body button.tile:hover{border-color:var(--site-mut)}
 html body .tile.nil b{color:var(--site-faint)}
+/* The figures sit inside the band as outlined boxes: the band's colour carries on behind the row (and up over any gap
+   the page leaves above it), and the first number is gold. */
 @supports selector(:has(+ a)){
-  html body .page-band:has(+ .tiles),html body .bd-top:has(+ .bd-kpis),html body .bd-top:has(+ .lc-stats),html body #entry_view .me-hero:has(+ .bd-kpis){padding-bottom:72px;margin-bottom:0}
-  html body .page-band + .tiles,html body .bd-top + .bd-kpis,html body .bd-top + .lc-stats,html body #entry_view .me-hero + .bd-kpis{position:relative;margin-top:-48px;margin-bottom:20px}
-  html body .page-band + .tiles > *,html body .bd-top + .bd-kpis > *,html body .bd-top + .lc-stats > *,html body #entry_view .me-hero + .bd-kpis > *{border-color:transparent;box-shadow:0 8px 24px rgba(2,23,38,.12)}
-  html body .page-band + .tiles > :first-child,html body .bd-top + .bd-kpis > :first-child,html body .bd-top + .lc-stats > :first-child,html body #entry_view .me-hero + .bd-kpis > :first-child{background:var(--site-accent)}
-  html body .page-band + .tiles > :first-child b,html body .bd-top + .bd-kpis > :first-child b,html body .bd-top + .lc-stats > :first-child b,html body #entry_view .me-hero + .bd-kpis > :first-child b{font-size:clamp(30px,3.4vw,44px)!important;color:var(--site-ink)}
-  html body .page-band + .tiles > :first-child span,html body .bd-top + .bd-kpis > :first-child span,html body .bd-top + .bd-kpis > :first-child small,html body .bd-top + .lc-stats > :first-child span,html body #entry_view .me-hero + .bd-kpis > :first-child span{color:#21455f}
+  html body .page-band:has(+ .tiles),html body .bd-top:has(+ .bd-kpis),html body .bd-top:has(+ .lc-stats),html body #entry_view .me-hero:has(+ .bd-kpis){padding-bottom:22px;margin-bottom:0!important;z-index:1}
+  html body .page-band + .tiles,html body .bd-top + .bd-kpis,html body .bd-top + .lc-stats,html body #entry_view .me-hero + .bd-kpis{position:relative;margin:0 0 24px;padding:0 0 30px;border:0;background:var(--site-brand);border-image:conic-gradient(var(--site-brand) 0 0) fill 0 / 0 / 28px 100vmax 0}
+  html body .page-band + .tiles > *,html body .bd-top + .bd-kpis > *,html body .bd-top + .lc-stats > *,html body #entry_view .me-hero + .bd-kpis > *{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#c5d5e2}
+  html body .page-band + .tiles > * b,html body .bd-top + .bd-kpis > * b,html body .bd-top + .lc-stats > * b,html body #entry_view .me-hero + .bd-kpis > * b{font:600 clamp(26px,2.7vw,36px)/1.1 var(--site-serif)!important;color:#fff!important;letter-spacing:0}
+  html body .page-band + .tiles > * span,html body .page-band + .tiles > * small,html body .page-band + .tiles > * i,html body .page-band + .tiles > * em,html body .bd-top + .bd-kpis > * span,html body .bd-top + .bd-kpis > * small,html body .bd-top + .bd-kpis > * i,html body .bd-top + .bd-kpis > * em,html body .bd-top + .lc-stats > * span,html body .bd-top + .lc-stats > * small,html body .bd-top + .lc-stats > * i,html body .bd-top + .lc-stats > * em,html body #entry_view .me-hero + .bd-kpis > * span,html body #entry_view .me-hero + .bd-kpis > * small,html body #entry_view .me-hero + .bd-kpis > * i,html body #entry_view .me-hero + .bd-kpis > * em{color:#c5d5e2!important}
+  html body .page-band + .tiles > :first-child b,html body .bd-top + .bd-kpis > :first-child b,html body .bd-top + .lc-stats > :first-child b,html body #entry_view .me-hero + .bd-kpis > :first-child b{color:var(--site-gold)!important}
+  html body .page-band + .tiles > .nil b,html body .bd-top + .bd-kpis > .nil b,html body .bd-top + .lc-stats > .nil b,html body #entry_view .me-hero + .bd-kpis > .nil b{color:rgba(255,255,255,.42)!important}
+  html body .page-band + .tiles > button:hover,html body .page-band + .tiles > a:hover,html body .bd-top + .bd-kpis > button:hover,html body .bd-top + .bd-kpis > a:hover,html body .bd-top + .lc-stats > button:hover,html body .bd-top + .lc-stats > a:hover,html body #entry_view .me-hero + .bd-kpis > button:hover,html body #entry_view .me-hero + .bd-kpis > a:hover{border-color:rgba(255,255,255,.6)}
 }
 /* A figure still being worked out: a quiet bar, not dots. */
 html body .pend{display:inline-block;width:42px;height:9px;border-radius:5px;background:#e6ebf0;vertical-align:middle}
@@ -249,8 +256,8 @@ html body main#app .line .said{white-space:normal;flex:initial}
 html body main#app .card > .line.click > span:last-child::after{content:"›";margin-left:10px;color:var(--site-faint);font-size:18px;line-height:1;vertical-align:-1px}
 html body main#app .card > h2{margin:0 0 6px}
 /* The weekly brief: no coloured edge, the action in a soft inset. */
-html body .brief{border-left:1px solid transparent;padding:18px 20px}
-html body .brief h2{font-size:19px;line-height:1.3;margin:4px 0 10px}
+html body .brief{border-left:1px solid var(--site-line);padding:18px 20px}
+html body .brief h2{font-size:20px;line-height:1.3;margin:4px 0 10px}
 html body .brief-k{font:600 11px var(--site-font);letter-spacing:.08em;color:var(--site-mut)}
 html body .brief-a{background:var(--site-bg);border-radius:10px;padding:11px 14px;margin:10px 0 0}
 /* Folds: the arrow sits on the right like a disclosure row. */
@@ -305,3 +312,36 @@ html body .dv-seg{margin:0}
 html body .cx-chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid transparent;background:var(--site-fill);color:var(--site-ink);font:500 13px var(--site-font)}
 html body .cx-chip.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff;font-weight:600}
 @media (pointer:coarse){html body .cx-chip{height:40px}}
+
+/* ---------- section heads, picked-out figures and the section cards ---------- */
+html body .page-band h1 em.num,html body em.num{font-style:normal;color:var(--site-gold)}
+html body .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin:28px 0 12px}
+html body .sec-head h2{font:600 22px/1.25 var(--site-serif);margin:0}
+html body .sec-head > span{font-size:12.5px;color:var(--site-mut)}
+html body .sec-head a{color:var(--site-ink);font-weight:600;text-decoration:none}
+html body .sec-head a:hover{text-decoration:underline}
+html body .page-band + .tiles + .sec-head,html body .page-band + .sec-head{margin-top:4px}
+/* Home reads as one centred column. */
+html body main#app[data-view="start"]{max-width:1120px}
+html body main#app .brief ul{margin:0;padding-left:18px}
+html body main#app .brief li{margin:0 0 6px}
+/* The verdict and the property picker in the Property head. */
+html body .page-band .verdict{display:inline-block;padding:2px 10px;border-radius:999px;font:600 12.5px/1.6 var(--site-font);margin-right:6px;white-space:nowrap}
+html body .page-band .verdict.ok{background:var(--site-goodbg);color:var(--site-good)}
+html body .page-band .verdict.wait{background:var(--site-warnbg);color:var(--site-warn)}
+html body .page-band .verdict.no{background:var(--site-badbg);color:var(--site-bad)}
+html body .page-band .lede a{color:#fff}
+html body .band-pick{display:grid;gap:5px;min-width:0;max-width:100%}
+html body .band-pick > span{font:600 11px var(--site-font);letter-spacing:.1em;text-transform:uppercase;color:var(--site-accent)}
+html body .band-pick select{height:38px;width:340px;max-width:100%;min-width:0;padding:0 10px;border:0;border-radius:10px;background:#fff;color:var(--site-ink);font:14px var(--site-font)}
+/* Section cards: a small navy icon, a serif title, one line, and where it goes. */
+html body .hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px}
+html body .hub{display:grid;align-content:start;gap:5px;text-align:left;background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:var(--site-shadow);padding:18px;color:var(--site-ink);font:14px/1.45 var(--site-font);text-decoration:none;cursor:pointer;appearance:none}
+html body .hub:hover{border-color:var(--site-brand)}
+html body .hub-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--site-brand);margin-bottom:8px}
+html body .hub-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html body .hub b{font:600 18px/1.25 var(--site-serif)}
+html body .hub span{color:var(--site-mut)}
+html body .hub em{font-style:normal;font-weight:600;font-size:13px;margin-top:8px}
+@media (max-width:900px){html body .hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){html body .hubs{grid-template-columns:1fr}html body .band-pick,html body .band-pick select{width:100%}}

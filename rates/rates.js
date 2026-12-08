@@ -24,6 +24,11 @@
         + '<small>A year ago ' + pc(s.year_ago) + (ch == null ? '' : ' (' + pts(ch) + ')') + '</small>'
         + '<small>10-year average ' + pc(s.ten_year.average) + '</small></div>';
     }).join('');
+    // The page title states the news: where Bank Rate and the 10-year gilt stand, and how the gilt has moved in a year.
+    const b = R.series.bank_rate, g = R.series.gilt_10y, move = g.year_ago == null ? null : g.latest - g.year_ago;
+    const num = (t) => '<em>' + t + '</em>';
+    $('headline').innerHTML = 'Bank Rate is ' + num(pc(b.latest)) + ' and the 10-year gilt yields ' + num(pc(g.latest))
+      + (move == null ? '.' : Math.abs(move) < 0.005 ? ', the same as a year ago.' : ', ' + num(Math.abs(move).toFixed(2) + ' points') + (move > 0 ? ' higher' : ' lower') + ' than a year ago.');
     $('asat').textContent = 'Bank Rate, SONIA and gilt yields from the Bank of England, read ' + day(R.fetched) + '. Latest gilt figures are for ' + day(R.series.gilt_10y.latest_day) + '.';
   }
 

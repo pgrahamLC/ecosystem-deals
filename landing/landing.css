@@ -1,5 +1,7 @@
 /* Laurito landing page: what the acquisitions site does, on one page. Light only, same colours as the site. */
-:root{color-scheme:light;--ink:#021726;--mut:#52606d;--line:#dde4ea;--bg:#f4f6f8;--card:#fff;--brand:#021726;--accent:#9DC8ED;--soft:#eef3f9;--on-brand:#fff;--on-brand-mut:#b9cbd9}
+:root{color-scheme:light;--ink:#021726;--mut:#52606d;--line:#dde4ea;--bg:#f4f6f8;--card:#fff;--brand:#021726;--accent:#9DC8ED;--soft:#eef3f9;--on-brand:#fff;--on-brand-mut:#b9cbd9;--gold:#e8c27a;
+  --serif:"Site Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+@font-face{font-family:"Site Serif";src:url(../assets/fonts/source-serif-4-600.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -78,3 +80,14 @@ footer a{color:var(--on-brand)}
 body{padding-top:env(safe-area-inset-top,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#021726;z-index:50}
 @media (pointer:coarse){.hero-top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}}
+
+/* Serif headings, and the five figures inside the navy band as outlined boxes with the first in gold. */
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:0}
+.hero h1{max-width:19ch;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.005em;font-weight:600}
+.hero .wrap{padding-bottom:40px}
+.hero .figs{margin-top:40px}
+.hero .fig{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22);box-shadow:none}
+.hero .fig b{font-family:var(--serif);font-weight:600;color:#fff}
+.hero .fig:first-child b{color:var(--gold)}
+.hero .fig span,.hero .asat{color:var(--on-brand-mut)}
+.hero .asat{margin-top:14px}
