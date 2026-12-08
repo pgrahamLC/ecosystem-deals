@@ -36,7 +36,7 @@
   /* Deep links. Each of these hashes opens one tab, on first load and when the hash changes.
      #board, #auctions and #entry/* are routed by their own modules. Area links such as #Manchester are left alone. */
   const HASH_TABS = { '#deal': 'deal', '#find': 'assets', '#leads': 'distress', '#comps': 'comps', '#map': 'map', '#rents': 'valuation', '#demand': 'accom' };
-  const TAB_HASH = { deal: '#deal', assets: '#find', distress: '#leads', comps: '#comps', map: '#map', valuation: '#rents', accom: '#demand' };
+  const TAB_HASH = { board: '#board', deal: '#deal', assets: '#find', distress: '#leads', comps: '#comps', map: '#map', valuation: '#rents', accom: '#demand' };
   function tabForHash(hash) {
     return Object.prototype.hasOwnProperty.call(HASH_TABS, hash) ? HASH_TABS[hash] : '';
   }

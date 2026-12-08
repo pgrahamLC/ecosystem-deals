@@ -122,8 +122,10 @@
   function paint(host) {
     if (!host) return;
     if (!cache) {
-      host.innerHTML = '<div class="bd"><p class="bd-kicker">Market</p><h1>Market</h1><p class="bd-src">Loading the current lots, sold prices and contracts for this area…</p></div>';
-      load().then((data) => { if (!data) return; if (location.hash && location.hash !== '#board') return; paint(host); });
+      host.innerHTML = '<div class="bd" data-bd-loading="1"><p class="bd-kicker">Market</p><h1>Market</h1><p class="bd-src">Loading the current lots, sold prices and contracts for this area…</p></div>';
+      // Paint once loaded, unless the user has moved to another screen meanwhile (the placeholder is gone or hidden).
+      // The address can still say #deal or #leads when Market was opened from the menu, so it is not the test.
+      load().then((data) => { if (!data) return; if (host.hidden || !host.querySelector('[data-bd-loading]')) return; paint(host); });
       return;
     }
     if (state.error) {
