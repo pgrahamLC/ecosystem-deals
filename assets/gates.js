@@ -557,7 +557,7 @@
   }
   // Two-way table: exit NIY across the top, one other input down the side, a return in every cell.
   // Each cell reruns the model with those two figures changed and everything else left as entered.
-  const GRID_AXES = [['hold', 'Exit year'], ['price', 'Purchase price'], ['rent', 'Rent'], ['growth', 'Rent growth'], ['rate', 'Loan interest rate'], ['ltv', 'Loan size']];
+  const GRID_AXES = [['hold', 'Exit year'], ['entry', 'Entry NIY'], ['price', 'Purchase price'], ['rent', 'Rent'], ['growth', 'Rent growth'], ['rate', 'Loan interest rate'], ['ltv', 'Loan size']];
   const GRID_VALUES = [['levered', 'Return after the loan'], ['unlevered', 'Return before the loan'], ['multiple', 'Equity multiple']];
   let gridAxis = 'hold';
   let gridValue = 'levered';
@@ -602,6 +602,33 @@
         // The trial runs work on copies, so the object the page is reading is handed back untouched.
         if (keep) { putBack(keep); UW.state = live; }
       }
+    } else if (axis === 'entry') {
+      // The price is worked back from the entry NIY on NOI, so each row rebuilds the loaded deal from its file
+      // with that NIY, as the exit-year rows do. Only open when the deal is priced by an entry NIY.
+      if (!(engaged && deal && deal.portfolio && deal.portfolio.priceBasis === 'yield' && deal.debt)) return null;
+      const entered = numOr(deal.portfolio.entryYieldPct, 0);
+      if (!(entered > 0)) return null;
+      const keep = holdAll();
+      try {
+        [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].forEach((step) => {
+          const niy = Math.round((entered + step) * 100) / 100;
+          if (!(niy > 0)) return;
+          if (step === 0) { add(niy.toFixed(2) + '% (' + money(state.price) + ')', true); return; }
+          const copy = clone(keep.deal);
+          copy.portfolio.priceBasis = 'yield';
+          copy.portfolio.entryYieldPct = niy;
+          deal = copy;
+          UW.state = clone(state);
+          applyDeal(copy);
+          const trial = clone(UW.state);
+          trial.exitYield = state.exitYield;
+          rows.push({label: niy.toFixed(2) + '% (' + money(trial.price) + ')', entered: false, state: trial});
+        });
+      } catch (error) {
+        return null;
+      } finally {
+        putBack(keep); UW.state = live;
+      }
     } else if (axis === 'price') {
       [-10, -5, 0, 5, 10].forEach((pct) => add(money(state.price * (1 + pct / 100)) + signed(pct), pct === 0, (s) => { s.price = Number(state.price) * (1 + pct / 100); }));
     } else if (axis === 'rent') {
@@ -635,11 +662,13 @@
     };
   }
   function gridHtml() {
-    if (!GRID_AXES.some((item) => item[0] === gridAxis)) gridAxis = 'hold';
+    // Entry NIY is offered only when the open deal is priced from one.
+    const axes = GRID_AXES.filter((item) => item[0] !== 'entry' || (engaged && deal && deal.portfolio && deal.portfolio.priceBasis === 'yield'));
+    if (!axes.some((item) => item[0] === gridAxis)) gridAxis = 'hold';
     if (!GRID_VALUES.some((item) => item[0] === gridValue)) gridValue = 'levered';
     const grid = sensitivityGrid(gridAxis);
     if (!grid) return '';
-    const axisName = GRID_AXES.find((item) => item[0] === gridAxis)[1];
+    const axisName = axes.find((item) => item[0] === gridAxis)[1];
     const show = (cell) => {
       const v = cell ? cell[gridValue] : null;
       if (v == null || !Number.isFinite(v)) return '—';
@@ -659,15 +688,16 @@
     const pick = (id, list, chosen) => '<select id="' + id + '">' + list.map((item) => '<option value="' + item[0] + '"' + (item[0] === chosen ? ' selected' : '') + '>' + esc(item[1]) + '</option>').join('') + '</select>';
     const niyText = (v) => (Math.round(v * 100) / 100).toFixed(2) + '%';
     return '<article class="bd-chart deal-years deal-sens deal-grid"><h2>Exit NIY against ' + esc(axisName.charAt(0).toLowerCase() + axisName.slice(1)) + '</h2>'
-      + '<div class="deal-grid-pick"><label>Down the side' + pick('deal-grid-axis', GRID_AXES, gridAxis) + '</label><label>In each cell' + pick('deal-grid-value', GRID_VALUES, gridValue) + '</label></div>'
+      + '<div class="deal-grid-pick"><label>Down the side' + pick('deal-grid-axis', axes, gridAxis) + '</label><label>In each cell' + pick('deal-grid-value', GRID_VALUES, gridValue) + '</label></div>'
       + '<div class="deal-years-wrap"><table class="year-table grid-table"><thead><tr><th></th><th class="g-over" colspan="' + grid.cols.length + '">Exit NIY</th></tr><tr><th>' + esc(axisName) + '</th>'
       + grid.cols.map((col) => '<th' + (col.entered ? ' class="g-on"' : '') + '>' + niyText(col.niy) + '</th>').join('') + '</tr></thead><tbody>'
       + grid.rows.map((row) => '<tr><th scope="row"' + (row.entered ? ' class="g-on"' : '') + '>' + esc(row.label) + '</th>'
         + row.cells.map((cell, index) => { const cls = tone(cell, row.entered && index === baseCol); return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + show(cell) + '</td>'; }).join('') + '</tr>').join('')
-      + '</tbody></table></div><p class="foot">Each cell reruns the model with that exit NIY and that ' + esc(axisName.toLowerCase())
+      + '</tbody></table></div><p class="foot">Each cell reruns the model with that exit NIY and that ' + esc(axisName.toLowerCase().replace('niy', 'NIY'))
       + '; everything else stays as entered. Outlined is the deal as entered; green is better, red is worse. '
       + (gridAxis === 'hold' ? 'The homes sell and the loan is repaid at the end of that year. ' : '')
       + (gridAxis === 'rent' ? 'Running costs move with the rent. ' : '')
+      + (gridAxis === 'entry' ? 'Each row reprices the deal from that entry NIY on NOI; the price is shown beside it. ' : '')
       + 'Before tax, on the monthly cash flow.</p></article>';
   }
   function current() {
