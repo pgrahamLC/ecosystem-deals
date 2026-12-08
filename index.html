@@ -473,7 +473,7 @@ async function fStart(){$('#f_only').oninput=fTable;$('#f_q').oninput=fTable;$('
   if(h[1]){const a=D.subareas.find(s=>s.district===h[1]&&s.city===ck);if(a){F.district=a.district;cur.area={district:a.district,city:ck};F.level=2;F.rows[1]=districtRows().find(r=>r.district===a.district);
    if(h[2]){F.sector=h[2];F.level=3;const data=await fDistrictData(F.district,F.city);F.rows[2]=sectorRows(data).find(r=>r.name===h[2])||{name:h[2]};
     if(h[3]){F.street=h[3];F.level=4;F.rows[3]=streetRows(data).find(r=>r.name===h[3])||{name:h[3]}}}}}}}
- sortK['#tfun']={k:'pri',d:-1};const reserved=!location.hash||location.hash==='#'||location.hash==='#board'||location.hash==='#auctions'||location.hash.indexOf('#entry')===0||/^#(deal|find|leads|comps)$/.test(location.hash);if(!reserved)goStep(1);fRender();try{dashStart();if(!h[0]&&!reserved)viewMode('overview')}catch(e){console.log('dash',e)}}
+ sortK['#tfun']={k:'pri',d:-1};const reserved=!location.hash||location.hash==='#'||location.hash==='#board'||location.hash==='#auctions'||location.hash.indexOf('#entry')===0||/^#(deal|find|leads|comps|map|rents|demand)$/.test(location.hash);if(!reserved)goStep(1);fRender();try{dashStart();if(!h[0]&&!reserved)viewMode('overview')}catch(e){console.log('dash',e)}}
 
 // ===== Dashboards (14 Oct 2026): Overview (mirrors flowchart stages), level charts in the funnel, Pipeline board =====
 const STAGES=['identified','contacted','pack','offer','exchanged','dead'];
@@ -1609,7 +1609,7 @@ async function vaComps(){const el=$('#va_comps');el.innerHTML='<p>Loading transa
 })();
 
 /* MARKET_ACCURACY_END */
-init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if(window.lcUserNav)return;const hash=location.hash;if(!hash||hash==='#'||hash==='#board'||hash.indexOf('#entry')===0||/^#(deal|find|leads|comps)$/.test(hash))return;try{navGo(hash==='#auctions'||window.lcAuctionsActive?'auctions':'find')}catch(e){console.log(e)}});try{navSync("assets")}catch(e){}
+init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if(window.lcUserNav)return;const hash=location.hash;if(!hash||hash==='#'||hash==='#board'||hash.indexOf('#entry')===0||/^#(deal|find|leads|comps|map|rents|demand)$/.test(hash))return;try{navGo(hash==='#auctions'||window.lcAuctionsActive?'auctions':'find')}catch(e){console.log(e)}});try{navSync("assets")}catch(e){}
 </script>
 <style id="bd-motion">.owner,.pc,.dlmb,.dm-row,.me-match,[style*="border-left"]{padding-left:12px !important}</style>
 <script src="assets/grades.js"></script>
@@ -1623,7 +1623,7 @@ init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if
 <script src="assets/rent-gap.js?v=20261268"></script>
 <script src="assets/what-to-buy.js?v=20261117-ons"></script>
 <script src="assets/reverse-irr.js?v=20261117-ons"></script>
-<script src="assets/focus.js?v=20261268"></script>
+<script src="assets/focus.js?v=20261271"></script>
 <script src="assets/purchase-tax.js?v=20261206"></script>
 <script src="assets/ch-insolvency.js?v=20261207"></script>
 <script src="assets/lead-fit.js?v=20261260"></script>
@@ -1646,7 +1646,7 @@ init().then(async()=>{try{await sfLoad();renderBest()}catch(e){console.log(e)}if
 <script src="engine/note.js?v=20261218"></script>
 <script src="assets/schedule.js?v=20261249"></script>
 <script src="assets/deal-story.js?v=20261264"></script>
-<script src="assets/gates.js?v=20261270"></script>
+<script src="assets/gates.js?v=20261271"></script>
 <script src="assets/deal-export.js?v=20261220"></script>
 <script src="assets/dev-model.js?v=20261265"></script>
 <script src="assets/dev-ui.js?v=20261268"></script>

@@ -29,7 +29,7 @@
     const num = (t) => '<em>' + t + '</em>';
     $('headline').innerHTML = 'Bank Rate is ' + num(pc(b.latest)) + ' and the 10-year gilt yields ' + num(pc(g.latest))
       + (move == null ? '.' : Math.abs(move) < 0.005 ? ', the same as a year ago.' : ', ' + num(Math.abs(move).toFixed(2) + ' points') + (move > 0 ? ' higher' : ' lower') + ' than a year ago.');
-    $('asat').textContent = 'Bank Rate, SONIA and gilt yields from the Bank of England, read ' + day(R.fetched) + '. Latest gilt figures are for ' + day(R.series.gilt_10y.latest_day) + '.';
+    $('asat').textContent = 'Bank of England figures to ' + day(R.series.gilt_10y.latest_day) + '.';
   }
 
   // ---------- the long view ----------

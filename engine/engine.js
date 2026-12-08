@@ -597,11 +597,13 @@
     const b = S.briefing;
     if (!b || !b.headline) return '';
     const age = briefAge();
-    if (headless && !(b.points && b.points.length) && !b.action) return '';
+    // Notes on how the collection ran belong in the system guide, not on Home.
+    const points = (b.points || []).filter(function (p) { return !/^Auction coverage/i.test(p); });
+    if (headless && !points.length && !b.action) return '';
     return (headless ? secHead('This week', 'Written ' + esc(day(b.generated))) + '<div class="card brief">'
       : '<div class="card brief"><div class="brief-k">This week · ' + esc(day(b.generated)) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
       + '<h2>' + esc(plainDates(b.headline)) + '</h2>')
-      + (b.points && b.points.length ? '<ul>' + b.points.map(function (p) { return '<li>' + esc(plainDates(p)) + '</li>'; }).join('') + '</ul>' : '')
+      + (points.length ? '<ul>' + points.map(function (p) { return '<li>' + esc(plainDates(p)) + '</li>'; }).join('') + '</ul>' : '')
       + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(plainDates(b.action)) + '</p>' : '')
       + '</div>';
   }
@@ -652,7 +654,7 @@
       const inner = '<i class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[key] + '</svg></i><b>' + title + '</b><span>' + text + '</span><em>Open →</em>';
       return attr.indexOf('href') === 0 ? '<a class="hub" ' + attr + '>' + inner + '</a>' : '<button type="button" class="hub" ' + attr + '>' + inner + '</button>';
     };
-    h += secHead('Where to go', 'Six parts, one set of figures') + '<div class="hubs">'
+    h += secHead('Where to go', '<a href="../landing/">Everything on one page →</a>') + '<div class="hubs">'
       + hub('buy', 'What to buy', 'Every live property, with the most to pay for each.', 'data-go="buy"')
       + hub('contracts', 'Contracts', 'The public contracts we could lease homes into, now and next.', 'data-go="contracts"')
       + hub('property', 'A property', 'One property against its contract, and the note for committee.', 'data-go="property"')
@@ -695,12 +697,14 @@
       + fig('Rent to us', money(u.rent), 'a year') + fig('Yield on cost', pct(netYield(u)), 'NOI on all-in ' + k(u.allIn)) + '</div>';
     h += '<div class="ctl"><span class="spacer"></span>' + '<button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '">' + (inNote(s.site.id) ? '✓ In note' : '+ Add to note') + '</button>'
       + '<button type="button" class="btn" data-note="1">Export note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button></div>' + noteBar();
-    if (s.site.channel === 'auction' && s.site.checked === false) h += '<p class="warn"><b>Figures not checked.</b> ' + esc(s.site.uncheckedWhy || '') + ' Until then this property is not recommended, however good the numbers look.</p>';
-    else if (s.site.corrections) h += '<p class="note">Corrected from the auctioneer\'s lot page: ' + esc(s.site.corrections.join('; ')) + '.</p>';
-    if (u.mix && u.mix.assumed) h += '<p class="warn"><b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' The rent and the max bid depend on the bedroom count, so confirm it on the listing.</p>';
-    if (u.priceFlag) h += '<p class="warn">Guide is far below the area median. Check tenure before bidding.</p>';
-    else if (u.noMedian) h += '<p class="warn">No sold-price data for this postcode district (Land Registry Price Paid does not cover Scotland), so the guide has not been checked against recent sales. Check tenure and comparable sales before bidding.</p>';
-    else if (ceil != null && ceil > 2 * u.price) h += '<p class="warn">Max bid is over twice the guide. A guide this low usually means a short lease, shared ownership or a part interest. Check before bidding.</p>';
+    // What to settle before a bid, as one short list. How the figures were collected is left to the system guide.
+    const todo = [];
+    if (s.site.channel === 'auction' && s.site.checked === false) todo.push('<b>Figures not checked</b> against the auctioneer\'s page. Not recommended until they are.');
+    if (u.mix && u.mix.assumed) todo.push('<b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' Confirm on the listing: the rent and the max bid depend on it.');
+    if (u.priceFlag) todo.push('<b>Guide far below local sold prices.</b> Check tenure.');
+    else if (u.noMedian) todo.push('<b>No sold prices for this district.</b> Check tenure and comparable sales.');
+    else if (ceil != null && ceil > 2 * u.price) todo.push('<b>Max bid is over twice the guide.</b> A guide this low usually means a short lease, shared ownership or a part interest.');
+    if (todo.length) h += '<div class="warn todo"><b>Check before bidding</b><ul>' + todo.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
     const br = E.bridge(u);
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
     const withPartner = alts.filter(function (a) { return a.partners.length; }).length;

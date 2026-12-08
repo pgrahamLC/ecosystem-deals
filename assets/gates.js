@@ -1262,9 +1262,9 @@
     const exitNiy = typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null;
     const costsText = lf.purchaserPct > 0 ? ' ÷ ' + (1 + lf.purchaserPct / 100).toFixed(3) + ' buyer\'s costs' : '';
     const niyWork = result && !result.error && entryYield != null && lf.noi > 0 && lf.exitNoi > 0 && exitNiy > 0
-      ? '<p class="foot deal-niy"><b>Entry:</b> NOI ' + gbp(lf.noi) + ' ÷ ' + entryYield.toFixed(2) + '% NIY' + costsText + ' = price ' + gbp(lf.price)
+      ? '<details class="bd-fold deal-niy"><summary>How the entry and exit yields are worked</summary><p class="foot"><b>Entry:</b> NOI ' + gbp(lf.noi) + ' ÷ ' + entryYield.toFixed(2) + '% NIY' + costsText + ' = price ' + gbp(lf.price)
         + '. <b>Exit:</b> NOI ' + gbp(lf.exitNoi) + ' ÷ ' + exitNiy.toFixed(2) + '% NIY' + costsText + ' = sale price ' + gbp(lf.exitValue)
-        + '. NOI is the rent after voids and running costs. Neither yield is on gross rent.</p>' : '';
+        + '. NOI is the rent after voids and running costs. Neither yield is on gross rent.</p></details>' : '';
     const open = result && result.gates ? result.gates.filter((g) => g.status === 'amber') : [];
     const needs = open.length ? '<div class="deal-needs"><b>To close the ' + open.length + ' "Needs evidence" hurdle' + (open.length === 1 ? '' : 's') + ', we need:</b><ul>' + open.map((g) => '<li><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + ':</b> ' + esc((g.n === 14 && engaged && deal && isDirect(deal) ? g.evidence : NEED[g.n]) || g.evidence || 'Evidence on file.') + '</li>').join('') + '</ul><p class="foot">Needs evidence is not a pass. A hurdle marked Fail fails on the numbers and needs a lower price or more rent, not paperwork.</p></div>' : '';
     const verdictBlock = '<section class="bd-chart deal-step" id="deal-verdict"><p class="bd-kicker">Verdict</p><h2>Does this deal clear?</h2><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b>' + figs + niyWork + '<p class="deal-next">' + esc(nextStep(result)) + '</p>' + needs + rentsHtml() + '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div></section>';
@@ -1355,7 +1355,7 @@
     catalogue = parsed && parsed.scenarios ? parsed : null;
     deal = parsed && parsed.scenarios ? mergeScenario(parsed, scenarioId || parsed.activeScenario) : normaliseDeal(parsed);
     engaged = true;
-    fileMessage = catalogue ? 'Example loaded. The hurdles have been run again.' : 'Deal loaded on this computer. The hurdles have been run again.';
+    fileMessage = '';
     const carried = (deal && deal.hurdles) || (parsed && parsed.hurdles);
     if (carried && hurdlesDiffer(carried, hurdlesNow()) && applyHurdles(carried)) {
       saveLocal();
@@ -1538,7 +1538,7 @@
     const out = await teamCall('deals.get', {name: name});
     if (out.error || !out.deal) { fileMessage = teamErr(out.error); if (out.error === 'not_found') await teamRefresh(); else schedulePaint(); return; }
     useParsed(out.deal);
-    fileMessage = 'Opened the team deal "' + name + '". The hurdles have been run again.';
+    fileMessage = '';
     schedulePaint();
   }
   async function teamDrop(name) {
@@ -1919,7 +1919,7 @@
       if (!catalogue) return;
       deal = mergeScenario(catalogue, button.dataset.dealScenario);
       engaged = true;
-      fileMessage = 'Scenario loaded. The hurdles have been run again.';
+      fileMessage = '';
       remember();
       if (typeof uwUpdate === 'function') uwUpdate();
       else schedulePaint();
