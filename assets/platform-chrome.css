@@ -31,9 +31,10 @@
 @media (max-width:1100px){
   .lcp-bar .prod em{display:none}
   .lcp-rail{position:sticky;top:56px;z-index:1100;display:flex;gap:2px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--lcp-line);overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .lcp-rail .grp,.lcp-rail .sep,.lcp-rail a.nav,.lcp-rail a.subl:not(.on){display:none}
+  .lcp-rail .grp,.lcp-rail .sep,.lcp-rail a.nav:not(.all),.lcp-rail a.subl:not(.on){display:none}
+  .lcp-rail a.nav.all{flex:none;margin:0;padding:8px 12px;white-space:nowrap}
   .lcp-rail a.home{display:block}
   .lcp-rail a.tool,.lcp-rail a.home,.lcp-rail a.subl.on{flex:none;padding:8px 12px;margin:0;white-space:nowrap}
 }
-@media (max-width:560px){.lcp-bar .asof{display:none}.lcp-bar .btn-ghost{margin-left:auto}.lcp-bar{padding:0 14px;gap:12px}}
+@media (max-width:560px){.lcp-bar:has(.btn-ghost) .prod{display:none}.lcp-bar .asof{display:none}.lcp-bar .btn-ghost{margin-left:auto}.lcp-bar{padding:0 14px;gap:12px}}
 @media print{.lcp-bar,.lcp-rail{display:none!important}body{padding-left:0!important}}

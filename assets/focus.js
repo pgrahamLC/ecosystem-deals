@@ -86,7 +86,8 @@
     // On a wide screen this menu is the left rail, laid out like the IC Platform's (assets/platform-skin.css):
     // the platform's five sections first, then the analyst tools. On a narrow screen only "IC Platform" shows.
     const SECTIONS = [['overview', '01', 'IC Overview'], ['pipeline', '02', 'Deal Pipeline'], ['deal', '03', 'Deal Analysis'], ['intel', '04', 'Market Intelligence'], ['decisions', '05', 'Decisions &amp; Actions']];
-    bar.innerHTML = '<span class="lcp-grp">Investment</span>'
+    bar.innerHTML = '<a class="mainb lcp-all" href="landing/" style="text-decoration:none"><span class="n">▦</span>All pages</a>'
+      + '<span class="lcp-grp">Investment</span>'
       + SECTIONS.map(function (s) { return '<a class="mainb lcp-sec" href="platform/#' + s[0] + '" style="text-decoration:none"><span class="n">' + s[1] + '</span>' + s[2] + '</a>'; }).join('')
       + '<span class="lcp-grp lcp-tools">Analyst tools</span>'
       + '<a class="mainb lcp-home" href="platform/" style="text-decoration:none">IC Platform</a>'

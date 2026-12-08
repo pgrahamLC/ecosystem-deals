@@ -35,7 +35,8 @@ h1{font-size:26px;line-height:1.2}h2{font-size:18px}h3{font-size:15px}
 .rail a.nav:hover{background:var(--hover)}
 .rail a.nav.on{background:var(--navy);color:#fff}.rail a.nav.on .n{color:var(--accent)}
 .rail .sep{height:1px;background:var(--line);margin:14px 6px}
-.rail a.sub{display:block;padding:6px 10px 6px 36px;color:var(--mut);font-size:13px;border-radius:6px}
+.rail a.sub{display:block;padding:9px 10px 9px 36px;color:var(--mut);font-size:13.5px;font-weight:500;line-height:1.3;border-radius:8px;margin-bottom:2px}
+.rail a.sub.sub2{padding:6px 10px 6px 48px;font-size:13px;margin-bottom:0}
 .rail a.sub:hover{background:var(--hover);text-decoration:none}
 .rail .foot{font-size:11px;color:var(--faint);padding:10px;line-height:1.45}
 main{padding:24px var(--gut) 60px;min-width:0;max-width:1440px}
