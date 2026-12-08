@@ -2,12 +2,18 @@
    the same header, menu, page width, cards, tiles, buttons, chips and tables. Rules are prefixed with "html body"
    so they win over the older per-app styles without rewriting them. */
 :root{
-  --site-bg:#f4f6f8;--site-card:#fff;--site-ink:#021726;--site-mut:#52606d;--site-faint:#8a97a3;--site-line:#e1e7ed;
-  --site-brand:#021726;--site-accent:#9DC8ED;--site-soft:#eef3f9;
+  --site-bg:#f2f3f7;--site-card:#fff;--site-ink:#021726;--site-mut:#52606d;--site-faint:#8a97a3;--site-line:#e2e5ea;
+  --site-hair:rgba(60,60,67,.13);--site-fill:rgba(118,118,128,.12);--site-shadow:0 1px 2px rgba(2,23,38,.04);
+  --site-brand:#021726;--site-accent:#9DC8ED;--site-gold:#e8c27a;--site-soft:#eef3f9;
   --site-good:#1f6b4f;--site-goodbg:#e3f1ea;--site-bad:#a33b3b;--site-badbg:#f7e3e3;--site-warn:#8a5600;--site-warnbg:#fbefd6;
-  --site-radius:12px;--site-width:1280px;--site-gutter:24px;
-  --site-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --site-radius:14px;--site-width:1280px;--site-gutter:24px;
+  --site-serif:"Site Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --site-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+/* Headings are set in a serif (Source Serif 4, SIL Open Font Licence, in assets/fonts); everything else in the system face. */
+@font-face{font-family:"Site Serif";src:url(fonts/source-serif-4-600.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+/* The older stylesheets all set type through --sans, so the whole site follows the system typeface. */
+html:root{--sans:var(--site-font)}
 
 /* ---------- page ---------- */
 html body{background:var(--site-bg);color:var(--site-ink);font:14px/1.45 var(--site-font);font-variant-numeric:tabular-nums}
@@ -15,22 +21,26 @@ html body{background:var(--site-bg);color:var(--site-ink);font:14px/1.45 var(--s
 /* ---------- header: same height, logo, name and status line on every page ---------- */
 html body > header,html body > header.top{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 var(--site-gutter);background:var(--site-brand);color:#fff;border-bottom:2px solid var(--site-accent);box-sizing:border-box}
 html body .lc-brand img,html body .top .brand img{height:30px;width:auto;display:block}
-html body .lc-product,html body .top .product{font:600 15px/1.2 var(--site-font);letter-spacing:0;text-transform:none;color:#fff}
+html body .lc-product,html body .top .product{font:600 18px/1.2 var(--site-serif);letter-spacing:0;text-transform:none;color:#fff}
 html body .lc-product span,html body .top .product span{display:none}
 html body .top .status,html body header #status,html body header .lc-status{margin-left:auto;color:#c5d5e2;font-size:12px}
 
 /* ---------- menu: one bar, one tab style ---------- */
-html body #nav2,html body nav.tabs{background:#fff;border-bottom:1px solid var(--site-line);margin:0}
-html body .mainnav,html body nav.tabs{display:flex;align-items:stretch;gap:2px;padding:0 calc(var(--site-gutter) - 12px);min-height:48px;border-bottom:0;position:static}
+html body #nav2,html body nav.tabs{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--site-hair);margin:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:1100}
+html body .mainnav{position:static}
+html body .mainnav,html body nav.tabs{display:flex;align-items:stretch;gap:2px;padding:0 calc(var(--site-gutter) - 12px);min-height:48px}
 html body .mainnav .mainb,html body nav.tabs > button,html body nav.tabs > .tab-link{display:inline-flex;align-items:center;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--site-mut);font:600 14px var(--site-font)!important;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;border-radius:0}
 html body .mainnav .mainb:hover,html body nav.tabs > button:hover,html body nav.tabs > .tab-link:hover{color:var(--site-ink)}
 html body .mainnav .mainb.on,html body nav.tabs > button.on{color:var(--site-ink)!important;border-bottom-color:var(--site-brand)!important}
 html body .mainnav .lc-guide{margin-left:auto}
 /* Market's own small bar and Buy's switch: the same pill style. */
 html body #lc_sub{padding:8px var(--site-gutter);background:#fff;border-bottom:1px solid var(--site-line);gap:4px}
-html body #lc_sub > button,html body #lc_sub .lc-more > button,html body .subbar button{height:30px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--site-mut);font:600 13px var(--site-font);cursor:pointer}
-html body #lc_sub > button.on,html body #lc_sub .lc-more > button.on,html body .subbar button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
-html body .subbar{display:inline-flex;gap:4px;margin:0 0 14px;padding:3px;border:1px solid var(--site-line);border-radius:999px;background:#fff}
+html body #lc_sub > button,html body #lc_sub .lc-more > button{height:30px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--site-mut);font:600 13px var(--site-font);cursor:pointer}
+html body #lc_sub > button.on,html body #lc_sub .lc-more > button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
+/* Segmented controls: a soft track with a white thumb, the same on every switch. */
+html body .subbar,html body .dv-seg,html body #deal_mode .dm-switch{display:inline-flex;gap:0;margin:0 0 14px;padding:2px;border:0;border-radius:10px;background:var(--site-fill);overflow:visible}
+html body .subbar button,html body .dv-seg button{height:32px;padding:0 16px;border:0!important;border-radius:8px;background:transparent;color:var(--site-ink);font:600 13px var(--site-font);cursor:pointer}
+html body .subbar button.on,html body .dv-seg button.on{background:#fff;color:var(--site-ink);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
 
 /* ---------- page width: content centred at one width on every page ---------- */
 html body main,html body #lc_screen,html body #distress_view,html body #deal_mode,html body #dev_body,html body .sheet-head{max-width:var(--site-width);margin-left:auto;margin-right:auto;box-sizing:border-box}
@@ -40,38 +50,38 @@ html body main#app{padding-top:20px}
 
 /* ---------- headings ---------- */
 html body h1,html body h1.page{font:700 26px/1.2 var(--site-font);color:var(--site-ink);letter-spacing:0;margin:0 0 6px}
-html body h2{font:700 17px/1.3 var(--site-font);color:var(--site-ink);letter-spacing:0}
+html body h2{font:600 19px/1.3 var(--site-serif);color:var(--site-ink);letter-spacing:0}
 html body h3{font:700 15px/1.3 var(--site-font);color:var(--site-ink)}
 html body .bd-kicker,html body .kicker,html body .lc-kicker{font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-mut);margin:0 0 4px}
 
 /* ---------- cards and figure tiles ---------- */
-html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:none}
-html body .tile,html body .bd-tile,html body .kpi{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:none;padding:14px 16px;text-align:left}
+html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:var(--site-shadow)}
+html body .tile,html body .bd-tile,html body .kpi,html body .cx-tile{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:var(--site-shadow);padding:14px 16px;text-align:left}
 html body .tile b,html body .bd-tile > b,html body .kpi b{display:block;font:700 24px/1.15 var(--site-font);color:var(--site-ink)}
 html body .tile span,html body .bd-tile > span,html body .kpi small{font-size:12.5px;color:var(--site-mut)}
 html body .tiles,html body .bd-kpis,html body .kpis{gap:12px}
 
 /* ---------- buttons ---------- */
-html body .btn,html body button.btn,html body a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-height:36px;padding:0 16px;border-radius:8px;border:1px solid var(--site-brand);background:var(--site-brand);color:#fff;font:600 13.5px var(--site-font);text-decoration:none;cursor:pointer;box-shadow:none}
-html body .btn.sec,html body .btn.alt{background:#fff;color:var(--site-ink);border-color:var(--site-line)}
-html body .btn.sec:hover,html body .btn.alt:hover{border-color:var(--site-mut)}
+html body .btn,html body button.btn,html body a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--site-brand);background:var(--site-brand);color:#fff;font:600 13.5px var(--site-font);text-decoration:none;cursor:pointer;box-shadow:none}
+html body .btn.sec,html body .btn.alt{background:var(--site-fill);color:var(--site-ink);border-color:transparent}
+html body .btn.sec:hover,html body .btn.alt:hover{background:rgba(118,118,128,.2)}
 html body .btn.sm,html body .btn.dv-mini{height:28px;min-height:28px;padding:0 10px;font-size:12.5px}
 
 /* ---------- filter chips ---------- */
-html body .chip,html body .src-chips button,html body .bd-row.chip{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--site-line);background:#fff;color:var(--site-ink);font:500 13px var(--site-font);cursor:pointer}
+html body .chip,html body .src-chips button,html body .bd-row.chip{height:32px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:var(--site-fill);color:var(--site-ink);font:500 13px var(--site-font);cursor:pointer}
 html body .chip.on,html body .src-chips button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
 html body .chip b,html body .src-chips button b{font-weight:700;margin-left:4px}
 
 /* ---------- form fields outside the models' own grids ---------- */
-html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:36px;min-height:36px!important;padding:0 10px!important;border:1px solid var(--site-line);border-radius:8px;background:#fff;font:14px var(--site-font);color:var(--site-ink)}
+html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:36px;min-height:36px!important;padding:0 10px!important;border:1px solid var(--site-line);border-radius:10px;background:#fff;font:14px var(--site-font);color:var(--site-ink)}
 
 /* ---------- tables ---------- */
 html body table{font-size:13.5px}
-html body th{font:600 11.5px var(--site-font);letter-spacing:.04em;text-transform:uppercase;color:var(--site-mut);background:transparent}
-html body td,html body th{border-bottom:1px solid var(--site-line)}
+html body th{font:600 12px var(--site-font);letter-spacing:0;text-transform:none;color:var(--site-mut);background:transparent}
+html body td,html body th{border-bottom:1px solid var(--site-hair)}
 
 /* ---------- folds ---------- */
-html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid var(--site-line);border-radius:var(--site-radius);background:var(--site-card)}
+html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid var(--site-line);border-radius:var(--site-radius);background:var(--site-card);box-shadow:var(--site-shadow)}
 html body details.fold > summary,html body details.how > summary,html body details.bd-fold > summary,html body details.tidy-fold > summary{padding:12px 16px;font:600 14px var(--site-font);color:var(--site-ink);cursor:pointer}
 
 /* ---------- status colours, the same words and tints everywhere ---------- */
@@ -175,3 +185,221 @@ html body .deal-v2 .grid-table th.g-on { font-weight: 700; color: inherit; }
 html body .deal-v2 .grid-table td.g-up { background: rgba(22, 163, 74, .10); }
 html body .deal-v2 .grid-table td.g-down { background: rgba(220, 38, 38, .08); }
 html body .deal-v2 .grid-table td.g-base { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
+
+/* ---------- title band: every page opens on a navy band under the menu, and its figure tiles overlap it ----------
+   The band is the page head itself, painted edge to edge by an outset border image so no wrapper has to change. */
+html body div#app{overflow-x:clip}
+html body div#app > [id$="_view"]{overflow:visible}
+html body .page-band,html body .sheet-head > .bd-top,html body #lc_screen > .bd > .bd-top,html body .bd-top.lc-head,html body #cx_root > .cx > .cx-top,html body #entry_view .me-hero,html body div#app > #deal_view > #deal_mode{
+  position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;
+  border:0;border-radius:0;background:var(--site-brand);color:#fff;box-shadow:none;border-image:conic-gradient(var(--site-brand) 0 0) fill 0 / 0 / 0 100vmax;
+  padding:28px 0 30px;margin:0 0 20px;max-width:none}
+html body #entry_view .me-hero{display:block}
+/* The band sits flush under the menu: take up the space each page left above its title. */
+html body main#app > .page-band{margin-top:-20px}
+html body #lc_screen > .bd > .bd-top,html body #lc_screen > .bd-top.lc-head{margin-top:-28px}
+html body div#app > #distress_view{margin-top:0!important}
+html body #entry_view #entry_body{padding-top:0}
+html body .page-band h1,html body .bd-top h1,html body .cx-top h1,html body #entry_view .me-hero h1,html body #deal_mode h1{font:600 clamp(26px,2.9vw,36px)/1.16 var(--site-serif);color:#fff;letter-spacing:-.005em!important;margin:0;max-width:980px;text-wrap:balance}
+html body .page-band .bd-kicker,html body .bd-top .bd-kicker,html body .bd-top .lc-kicker,html body .cx-top .cx-kicker,html body #entry_view .me-hero .me-kicker,html body #deal_mode .bd-kicker{font:600 11px var(--site-font)!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--site-accent);margin:0 0 6px}
+html body .page-band .lede,html body .bd-top .lc-purpose,html body #entry_view .me-hero .me-purpose{font-size:14.5px;line-height:1.45;color:#c5d5e2;margin:8px 0 0;max-width:720px}
+html body .bd-top label,html body .cx-top label{color:#c5d5e2}
+html body .bd-top select,html body .cx-top input{border-color:transparent}
+html body .page-band .subbar,html body #deal_mode .dm-switch{margin:0;background:rgba(255,255,255,.14)}
+html body .page-band .subbar button{color:#fff}
+html body .page-band .subbar button.on{color:var(--site-ink)}
+/* Model: the title on the left, the Acquisition | Development switch on the right of the band. */
+html body #deal_mode .dm-switch button{border:0!important;border-radius:8px;background:transparent;color:#fff}
+html body #deal_mode .dm-switch button small{color:#c5d5e2}
+html body #deal_mode .dm-switch button.on{background:#fff;color:var(--site-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+html body #deal_mode .dm-switch button.on small{color:var(--site-mut)}
+html body #gates_root .dv-top .dv-title{display:none}
+
+/* Figures: larger numbers everywhere, and the first tile of a page's first row is the one to read. */
+html body .tile b,html body .bd-tile > b,html body .kpi b,html body .cx-tile b,html body .lc-stats b{font:700 clamp(24px,2.5vw,32px)/1.1 var(--site-font)!important;letter-spacing:-.01em}
+html body button.tile{font-family:var(--site-font);cursor:pointer;appearance:none}
+html body button.tile:hover{border-color:var(--site-mut)}
+html body .tile.nil b{color:var(--site-faint)}
+/* The figures sit inside the band as outlined boxes: the band's colour carries on behind the row (and up over any gap
+   the page leaves above it), and the first number is gold. */
+@supports selector(:has(+ a)){
+  html body .page-band:has(+ .tiles),html body .bd-top:has(+ .bd-kpis),html body .bd-top:has(+ .lc-stats),html body #entry_view .me-hero:has(+ .bd-kpis){padding-bottom:22px;margin-bottom:0!important;z-index:1}
+  html body .page-band + .tiles,html body .bd-top + .bd-kpis,html body .bd-top + .lc-stats,html body #entry_view .me-hero + .bd-kpis{position:relative;margin:0 0 24px;padding:0 0 30px;border:0;background:var(--site-brand);border-image:conic-gradient(var(--site-brand) 0 0) fill 0 / 0 / 28px 100vmax 0}
+  html body .page-band + .tiles > *,html body .bd-top + .bd-kpis > *,html body .bd-top + .lc-stats > *,html body #entry_view .me-hero + .bd-kpis > *{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);box-shadow:none;color:#c5d5e2}
+  html body .page-band + .tiles > * b,html body .bd-top + .bd-kpis > * b,html body .bd-top + .lc-stats > * b,html body #entry_view .me-hero + .bd-kpis > * b{font:600 clamp(26px,2.7vw,36px)/1.1 var(--site-serif)!important;color:#fff!important;letter-spacing:0}
+  html body .page-band + .tiles > * span,html body .page-band + .tiles > * small,html body .page-band + .tiles > * i,html body .page-band + .tiles > * em,html body .bd-top + .bd-kpis > * span,html body .bd-top + .bd-kpis > * small,html body .bd-top + .bd-kpis > * i,html body .bd-top + .bd-kpis > * em,html body .bd-top + .lc-stats > * span,html body .bd-top + .lc-stats > * small,html body .bd-top + .lc-stats > * i,html body .bd-top + .lc-stats > * em,html body #entry_view .me-hero + .bd-kpis > * span,html body #entry_view .me-hero + .bd-kpis > * small,html body #entry_view .me-hero + .bd-kpis > * i,html body #entry_view .me-hero + .bd-kpis > * em{color:#c5d5e2!important}
+  html body .page-band + .tiles > :first-child b,html body .bd-top + .bd-kpis > :first-child b,html body .bd-top + .lc-stats > :first-child b,html body #entry_view .me-hero + .bd-kpis > :first-child b{color:var(--site-gold)!important}
+  html body .page-band + .tiles > .nil b,html body .bd-top + .bd-kpis > .nil b,html body .bd-top + .lc-stats > .nil b,html body #entry_view .me-hero + .bd-kpis > .nil b{color:rgba(255,255,255,.42)!important}
+  html body .page-band + .tiles > button:hover,html body .page-band + .tiles > a:hover,html body .bd-top + .bd-kpis > button:hover,html body .bd-top + .bd-kpis > a:hover,html body .bd-top + .lc-stats > button:hover,html body .bd-top + .lc-stats > a:hover,html body #entry_view .me-hero + .bd-kpis > button:hover,html body #entry_view .me-hero + .bd-kpis > a:hover{border-color:rgba(255,255,255,.6)}
+}
+/* A figure still being worked out: a quiet bar, not dots. */
+html body .pend{display:inline-block;width:42px;height:9px;border-radius:5px;background:#e6ebf0;vertical-align:middle}
+/* Sold prices: its figures sit below the area chips, so the lead tile is navy rather than overlapping the band. */
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child{background:var(--site-brand);border-color:var(--site-brand)}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child *{color:#c5d5e2}
+html body #cx_root .cx-tiles:not(.cx-tiles-3) > .cx-tile:first-child b{color:#fff}
+/* A lead tile that does not overlap the band: navy, for the one figure the page is about. */
+html body .tile.navy{background:var(--site-brand);border-color:var(--site-brand)}
+html body .tile.navy b{color:#fff}
+html body .tile.navy span{color:#c5d5e2}
+/* A long dropdown never pushes a phone page wider than the screen. */
+html body main#app .ctl{flex-wrap:wrap}
+html body main#app .ctl select{max-width:100%;min-width:0}
+html body #cx_root .cx-hero{font-size:clamp(26px,2.2vw,32px);color:#fff!important}
+
+/* ---------- calm, Apple-like detail ---------- */
+/* Lists read as rows: a hairline between, room to tap, a quiet chevron where a row opens something. */
+html body main#app .line{padding:11px 0;border-bottom:1px solid var(--site-hair);align-items:center}
+html body main#app .line:last-child{border-bottom:0}
+html body main#app .line > span:last-child{flex:none;white-space:nowrap;text-align:right}
+html body main#app .line .said{white-space:normal;flex:initial}
+html body main#app .card > .line.click > span:last-child::after{content:"›";margin-left:10px;color:var(--site-faint);font-size:18px;line-height:1;vertical-align:-1px}
+html body main#app .card > h2{margin:0 0 6px}
+/* The weekly brief: no coloured edge, the action in a soft inset. */
+html body .brief{border-left:1px solid var(--site-line);padding:18px 20px}
+html body .brief h2{font-size:20px;line-height:1.3;margin:4px 0 10px}
+html body .brief-k{font:600 11px var(--site-font);letter-spacing:.08em;color:var(--site-mut)}
+html body .brief-a{background:var(--site-bg);border-radius:10px;padding:11px 14px;margin:10px 0 0}
+/* Folds: the arrow sits on the right like a disclosure row. */
+html body details.fold > summary{padding:14px 16px;border-radius:var(--site-radius)}
+html body details.fold > summary:hover{background:rgba(118,118,128,.06);border-radius:var(--site-radius)}
+html body tr.click:hover{background:rgba(118,118,128,.06)}
+html body .shortcuts .chip{display:inline-flex;align-items:center}
+
+/* ---------- figure rows never leave one tile alone on a line (tablet widths) ---------- */
+@media (min-width:700px) and (max-width:1100px){
+  html body .tiles:has(> :nth-child(5):last-child),html body .bd-kpis:has(> :nth-child(5):last-child),html body .kpis:has(> :nth-child(5):last-child),html body .cx-tiles:has(> :nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body .tiles:has(> :nth-child(6):last-child),html body .bd-kpis:has(> :nth-child(6):last-child),html body .kpis:has(> :nth-child(6):last-child),html body .cx-tiles:has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body .tiles:has(> :nth-child(5):last-child) > * ,html body .kpis:has(> :nth-child(5):last-child) > *{padding:12px}
+  /* Wide tables: drop the least-used column and give the name room. */
+  html body main#app .opt{display:none}
+  html body main#app .card.scroll > table td:first-child{min-width:200px}
+}
+@media (max-width:1100px){html body .scroll,html body .card.scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+
+/* ---------- touch: every control is big enough for a finger, and nothing zooms on focus ---------- */
+@media (pointer:coarse){
+  html body a,html body button,html body summary,html body select,html body label,html body [data-site],html body [data-contract]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  html body .chip,html body .src-chips button,html body #lc_sub > button,html body #lc_sub .lc-more > button,html body .btn.sm,html body .btn.dv-mini{height:40px;min-height:40px}
+  html body .subbar button,html body .dv-seg button{height:38px}
+  html body .btn,html body button.btn,html body a.btn{height:44px;min-height:44px}
+  html body .btn.sm,html body .btn.dv-mini{padding:0 14px}
+  html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:44px;min-height:44px!important}
+  html body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),html body select,html body textarea{font-size:16px!important;min-height:40px}
+  html body input[type=checkbox],html body input[type=radio]{width:20px;height:20px}
+  html body input[type=range]{min-height:36px}
+  html body details > summary{min-height:44px;box-sizing:border-box}
+  html body .bd-bar,html body .bd-pair,html body .cx-bar-row,html body .tl-chip,html body .cx-link{min-height:40px}
+  html body main#app .line.click{min-height:48px}
+  html body td,html body th{padding-top:11px;padding-bottom:11px}
+  /* Nothing depends on hovering. */
+  html body tr.click:hover,html body details.fold > summary:hover{background:transparent}
+  html body tr.click:active,html body .line.click:active,html body details.fold > summary:active{background:rgba(118,118,128,.1)}
+}
+
+/* ---------- safe areas: the header clears the status bar when the site is on an iPad home screen ---------- */
+html body > header,html body > header.top,html body div#app > header{padding-top:env(safe-area-inset-top,0px);min-height:calc(56px + env(safe-area-inset-top,0px));padding-left:max(var(--site-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--site-gutter),env(safe-area-inset-right,0px))}
+html body #askd-fab{bottom:max(18px,env(safe-area-inset-bottom,0px))}
+html body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--site-brand);z-index:1300;pointer-events:none}
+/* Ask Deals opens above the menu bar. */
+html body #askd-fab{z-index:1150}
+html body #askd-pane{z-index:1200}
+/* Map on a tablet held sideways: with the controls under the menu, the map fills the rest of the screen. */
+@media (pointer:coarse) and (min-width:1101px){#map_view #map_canvas{height:calc(100dvh - 190px)!important;min-height:420px}#map_view #map_side{height:calc(100dvh - 190px);min-height:420px}}
+html body .btn{white-space:nowrap}
+html body .dv-seg{margin:0}
+/* Sold prices uses its own chips: give them the same look as every other filter chip. */
+html body .cx-chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid transparent;background:var(--site-fill);color:var(--site-ink);font:500 13px var(--site-font)}
+html body .cx-chip.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff;font-weight:600}
+@media (pointer:coarse){html body .cx-chip{height:40px}}
+
+/* ---------- section heads, picked-out figures and the section cards ---------- */
+html body .page-band h1 em.num,html body em.num{font-style:normal;color:var(--site-gold)}
+html body .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin:28px 0 12px}
+html body .sec-head h2{font:600 22px/1.25 var(--site-serif);margin:0}
+html body .sec-head > span{font-size:12.5px;color:var(--site-mut)}
+html body .sec-head a{color:var(--site-ink);font-weight:600;text-decoration:none}
+html body .sec-head a:hover{text-decoration:underline}
+html body .page-band + .tiles + .sec-head,html body .page-band + .sec-head{margin-top:4px}
+/* Home reads as one centred column. */
+html body main#app[data-view="start"]{max-width:1120px}
+html body main#app .brief ul{margin:0;padding-left:18px}
+html body main#app .brief li{margin:0 0 6px}
+/* The verdict and the property picker in the Property head. */
+html body .page-band .verdict{display:inline-block;padding:2px 10px;border-radius:999px;font:600 12.5px/1.6 var(--site-font);margin-right:6px;white-space:nowrap}
+html body .page-band .verdict.ok{background:var(--site-goodbg);color:var(--site-good)}
+html body .page-band .verdict.wait{background:var(--site-warnbg);color:var(--site-warn)}
+html body .page-band .verdict.no{background:var(--site-badbg);color:var(--site-bad)}
+html body .page-band .lede a{color:#fff}
+html body .band-pick{display:grid;gap:5px;min-width:0;max-width:100%}
+html body .band-pick > span{font:600 11px var(--site-font);letter-spacing:.1em;text-transform:uppercase;color:var(--site-accent)}
+html body .band-pick select{height:38px;width:340px;max-width:100%;min-width:0;padding:0 10px;border:0;border-radius:10px;background:#fff;color:var(--site-ink);font:14px var(--site-font)}
+/* Section cards: a small navy icon, a serif title, one line, and where it goes. */
+html body .hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px}
+html body .hub{display:grid;align-content:start;gap:5px;text-align:left;background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:var(--site-shadow);padding:18px;color:var(--site-ink);font:14px/1.45 var(--site-font);text-decoration:none;cursor:pointer;appearance:none}
+html body .hub:hover{border-color:var(--site-brand)}
+html body .hub-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--site-brand);margin-bottom:8px}
+html body .hub-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html body .hub b{font:600 18px/1.25 var(--site-serif)}
+html body .hub span{color:var(--site-mut)}
+html body .hub em{font-style:normal;font-weight:600;font-size:13px;margin-top:8px}
+@media (max-width:900px){html body .hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){html body .hubs{grid-template-columns:1fr}html body .band-pick,html body .band-pick select{width:100%}}
+
+/* ---------- Model: the verdict band stays in view, sliders on the left, results on the right ---------- */
+html body .deal-band{position:sticky;top:calc(48px + env(safe-area-inset-top,0px));z-index:40;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 28px;align-items:center;background:var(--site-brand);color:#fff;border-radius:var(--site-radius);padding:20px 22px;box-shadow:0 10px 28px rgba(2,23,38,.2)}
+html body .deal-band h2{font:600 clamp(19px,1.9vw,25px)/1.22 var(--site-serif);color:#fff;margin:6px 0;text-wrap:balance}
+html body .deal-band p{margin:0;color:#c5d5e2;font-size:13.5px}
+html body .deal-band .bd-kicker{display:flex;align-items:center;gap:8px;color:var(--site-accent);margin:0}
+html body .deal-pill{padding:2px 9px;border-radius:999px;font:700 11px/1.5 var(--site-font);letter-spacing:.06em}
+html body .deal-pill.pass{background:var(--site-goodbg);color:var(--site-good)}
+html body .deal-pill.fail{background:var(--site-badbg);color:var(--site-bad)}
+html body .deal-pill.wait{background:var(--site-warnbg);color:var(--site-warn)}
+html body .deal-band-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html body .deal-box{min-width:0;padding:10px 12px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.05)}
+html body .deal-box span{display:block;font-size:11.5px;line-height:1.25;color:#c5d5e2}
+html body .deal-box b{display:block;margin-top:3px;font:600 clamp(18px,1.7vw,23px)/1.2 var(--site-serif);color:#fff;white-space:nowrap}
+html body .deal-box:first-child b{color:var(--site-gold)}
+html body .dp-d{display:block;min-height:16px;font-size:11.5px;font-weight:500;color:var(--site-faint);white-space:nowrap}
+html body .dp-d.up{color:var(--site-good)}
+html body .dp-d.down{color:var(--site-bad)}
+html body .deal-band .dp-d{color:#9fb3c4}
+html body .deal-band .dp-d.up{color:#86dcb0}
+html body .deal-band .dp-d.down{color:#ffaaa5}
+html body .dp-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+html body .dp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body .dp-head h2,html body .dp-live h2{margin:0}
+html body .dp-head .spacer{flex:1}
+html body .dp-group{margin:16px 0 2px;font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-mut)}
+html body .dp-slide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:baseline;margin:0;padding:10px 0 4px;border-bottom:1px solid var(--site-hair)}
+html body .dp-slide > span:first-child{font-size:14px;color:var(--site-ink)}
+html body .dp-slide output{font:600 14px var(--site-font);font-variant-numeric:tabular-nums;text-align:right;color:var(--site-ink)}
+html body .dp-slide input[type=range]{grid-column:1/-1;width:100%;height:26px;min-height:0;margin:2px 0 0;padding:0;border:0;background:transparent;accent-color:var(--site-brand)}
+html body .dp-slide > span[data-pullwas]{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html body .dp-was{font-size:12px;color:var(--site-mut)}
+html body .dp-row{display:grid;grid-template-columns:minmax(0,1fr) auto 96px;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--site-hair)}
+html body .dp-row:last-child,html body .dp-slide:last-of-type{border-bottom:0}
+html body .dp-row > span{font-size:14px}
+html body .dp-row b{font:600 15px var(--site-font);font-variant-numeric:tabular-nums;text-align:right}
+html body .dp-row .dp-d{text-align:right}
+html body .deal-rest{display:grid;gap:14px}
+@media (max-width:1100px){html body .deal-band{grid-template-columns:minmax(0,1fr);padding:16px 18px}}
+@media (max-width:900px){html body .dp-grid{grid-template-columns:minmax(0,1fr)}}
+/* On a phone the band keeps to the sentence and one tight row of figures, so the sliders stay in reach under it. */
+@media (max-width:700px){
+  html body .deal-band{padding:12px 14px;gap:10px}
+  html body .deal-band .deal-band-say > p:not(.bd-kicker){display:none}
+  html body .deal-band h2{font-size:17px;margin:4px 0 0}
+  html body .deal-band-figs{gap:6px}
+  html body .deal-box{padding:7px 8px;border-radius:10px}
+  html body .deal-box span{font-size:10px}
+  html body .deal-box b{font-size:15px}
+  html body .deal-band .dp-d{font-size:10px;min-height:13px}
+  html body .dp-row{grid-template-columns:minmax(0,1fr) auto 84px}
+}
+@media (pointer:coarse){html body .dp-slide input[type=range]{height:36px}}
+/* One short list of what to settle before a bid. */
+html body .warn.todo{padding:12px 16px;margin:0 0 12px}
+html body .warn.todo ul{margin:6px 0 0;padding-left:18px}
+html body .warn.todo li{margin:3px 0}
+html body .deal-niy p{margin:0;padding:0 16px 14px}

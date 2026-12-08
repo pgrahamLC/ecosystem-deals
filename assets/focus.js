@@ -35,8 +35,8 @@
 
   /* Deep links. Each of these hashes opens one tab, on first load and when the hash changes.
      #board, #auctions and #entry/* are routed by their own modules. Area links such as #Manchester are left alone. */
-  const HASH_TABS = { '#deal': 'deal', '#find': 'assets', '#leads': 'distress', '#comps': 'comps' };
-  const TAB_HASH = { deal: '#deal', assets: '#find', distress: '#leads', comps: '#comps' };
+  const HASH_TABS = { '#deal': 'deal', '#find': 'assets', '#leads': 'distress', '#comps': 'comps', '#map': 'map', '#rents': 'valuation', '#demand': 'accom' };
+  const TAB_HASH = { deal: '#deal', assets: '#find', distress: '#leads', comps: '#comps', map: '#map', valuation: '#rents', accom: '#demand' };
   function tabForHash(hash) {
     return Object.prototype.hasOwnProperty.call(HASH_TABS, hash) ? HASH_TABS[hash] : '';
   }
@@ -95,6 +95,7 @@
     sub.innerHTML = MARKET.map(function (pair) { return '<button type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>'; }).join('')
       + '<div class="lc-more"><button type="button" id="lc_more_btn" aria-expanded="false">More ▾</button><div class="lc-more-menu" hidden>'
       + MARKET_MORE.map(function (row) { return '<button type="button" data-v="' + row[0] + '"><b>' + row[1] + '</b><span>' + row[2] + '</span></button>'; }).join('')
+      + '<a href="rates/"><b>Rates and debt</b><span>Gilt yields, Bank Rate and a cost and leverage check</span></a>'
       + '<a href="engine/#checks"><b>Model checks</b><span>How accurate the valuations and bids have been</span></a>'
       + '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a></div></div>';
     bar.parentNode.insertBefore(sub, bar.nextSibling);
@@ -304,7 +305,7 @@
   function paintFind() {
     const towns = [['Manchester', 'Manchester'], ['Liverpool', 'Liverpool'], ['Cheshire', 'Cheshire'], ['Birmingham', 'Birmingham'], ['City Of Bristol', 'Bristol'], ['Cheltenham', 'Cheltenham'], ['Glasgow', 'Glasgow'], ['Edinburgh', 'Edinburgh']];
     const host = screenHost();
-    host.innerHTML = '<p class="lc-kicker">Find</p><h1>Choose an area</h1><p class="lc-purpose">Tap an area to see who has to sell there. Where a floor area is matched, the price is £ per sq ft. Liverpool, Cheshire and Birmingham show the 2025 median recorded sale, because no floor area is matched.</p><div class="ios-cities">' +
+    host.innerHTML = '<div class="bd-top lc-head"><div><p class="lc-kicker">Find</p><h1>Choose an area</h1><p class="lc-purpose">Tap an area to see who has to sell there. Where a floor area is matched, the price is £ per sq ft. Liverpool, Cheshire and Birmingham show the 2025 median recorded sale, because no floor area is matched.</p></div></div><div class="ios-cities">' +
       towns.map(function (t) {
         const n = leadCount(t[0]);
         const label = t[1] === 'Manchester' ? 'Greater Manchester' : t[1];
@@ -358,7 +359,7 @@
     const copy = COPY[mode] || ['More', 'More', 'The rest of the book. Nothing here is a recommendation.'];
     const stats = mode === 'distress' || mode === 'sales' ? leadCounts() : [];
     const host = screenHost();
-    host.innerHTML = '<p class="lc-kicker">' + esc(copy[0]) + '</p><h1>' + esc(copy[1]) + '</h1><p class="lc-purpose">' + esc(copy[2]) + '</p>' +
+    host.innerHTML = '<div class="bd-top lc-head"><div><p class="lc-kicker">' + esc(copy[0]) + '</p><h1>' + esc(copy[1]) + '</h1><p class="lc-purpose">' + esc(copy[2]) + '</p></div></div>' +
       (stats.length ? '<div class="lc-stats">' + stats.map(function (s) {
         return '<div><b>' + esc(s.n) + '</b><span>' + esc(s.l) + '</span></div>';
       }).join('') + '</div>' : '');

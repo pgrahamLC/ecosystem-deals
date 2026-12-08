@@ -42,6 +42,8 @@
     const dev = document.getElementById('dev_body');
     applyMode(m);
     if (dev) { dev.hidden = m !== 'dev'; if (m === 'dev' && !dev.dataset.ready) mount(dev); }
+    const title = document.getElementById('dm_title');
+    if (title) title.textContent = m === 'dev' ? 'Test a development' : 'Test a deal';
     document.querySelectorAll('#deal_mode [data-mode]').forEach((b) => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
   }
   function installSwitch() {
@@ -50,7 +52,7 @@
     if (!document.getElementById('dv_css')) { const st = document.createElement('style'); st.id = 'dv_css'; st.textContent = CSS; document.head.appendChild(st); }
     const bar = document.createElement('div');
     bar.id = 'deal_mode';
-    bar.innerHTML = '<div class="dm-switch" role="group" aria-label="Model type"><button type="button" data-mode="acq">Acquisition<small>buy and lease existing homes</small></button><button type="button" data-mode="dev">Development<small>build new homes to sell or let</small></button></div>';
+    bar.innerHTML = '<div class="dm-head"><p class="bd-kicker">Model</p><h1 id="dm_title">Test a deal</h1></div><div class="dm-switch" role="group" aria-label="Model type"><button type="button" data-mode="acq">Acquisition<small>buy and lease existing homes</small></button><button type="button" data-mode="dev">Development<small>build new homes to sell or let</small></button></div>';
     view.insertBefore(bar, view.firstChild);
     const dev = document.createElement('div');
     dev.id = 'dev_body'; dev.hidden = true;
@@ -294,12 +296,105 @@
     ];
     return '<div class="card"><h3>At a glance</h3><table class="dv-glance">' + rows.map((r) => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table></div>';
   }
+  // ---------- pull the assumptions: sliders with live results ----------
+  // base0 holds the lever values the scheme was loaded with (or last kept), so every result can show its change.
+  let base0 = null, raf = 0;
+  const hasForward = () => (S.units || []).some((u) => u.tenure === 'ff');
+  const landSum = () => sumArr((S.units || []).map((u) => Number(u.plotPrice) || 0));
+  function firstShare() {
+    const ms = ((S.forwardFunding && S.forwardFunding.milestones) || []).filter((m) => Number(m.pct));
+    if (!ms.length) return 0;
+    return Number(ms.reduce((a, m) => (Number(m.month) < Number(a.month) ? m : a), ms[0]).pct) || 0;
+  }
+  const signedPct = (v, dp) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp == null ? 0 : dp) + '%';
+  function levers() {
+    const land0 = base0 && base0['land.price'] != null ? base0['land.price'] : landSum();
+    const landMax = Math.max(100000, Math.ceil(land0 * 2 / 50000) * 50000);
+    const b = S.build || {};
+    const list = [];
+    if (hasForward()) {
+      list.push({group: 'Forward funding', path: 'adjust.ffPct', label: 'Price the housing association pays', min: -20, max: 20, step: 0.5, value: Number(S.adjust.ffPct) || 0, show: (v) => v === 0 ? 'As entered' : signedPct(v, 1)});
+      list.push({group: 'Forward funding', path: 'adjust.ffFirstPct', label: 'Share paid at the first milestone', min: 0, max: 100, step: 5, value: S.adjust.ffFirstPct == null || S.adjust.ffFirstPct === '' ? firstShare() : Number(S.adjust.ffFirstPct), show: (v) => v.toFixed(0) + '% of the price'});
+      list.push({group: 'Forward funding', path: 'adjust.ffShift', label: 'When the payments arrive', min: -6, max: 12, step: 1, value: Number(S.adjust.ffShift) || 0, show: (v) => v === 0 ? 'On the milestone dates' : Math.abs(v) + (Math.abs(v) === 1 ? ' month ' : ' months ') + (v > 0 ? 'later' : 'earlier')});
+    }
+    list.push({group: 'Scheme', path: 'adjust.salesPct', label: hasForward() ? 'All sales values' : 'Sales values', min: -20, max: 20, step: 1, value: Number(S.adjust.salesPct) || 0, show: (v) => v === 0 ? 'As entered' : signedPct(v)});
+    list.push({group: 'Scheme', path: 'adjust.buildPct', label: 'Build cost', min: -20, max: 20, step: 1, value: Number(S.adjust.buildPct) || 0, show: (v) => v === 0 ? 'As entered' : signedPct(v)});
+    list.push({group: 'Scheme', path: 'land.price', label: 'Land price', min: 0, max: landMax, step: landMax > 400000 ? 5000 : 1000, value: S.land.price == null || S.land.price === '' ? landSum() : Number(S.land.price), show: (v) => money(v)});
+    list.push({group: 'Scheme', path: 'build.end', label: 'Build finishes', min: (Number(b.start) || 0) + 1, max: (Number(b.start) || 0) + 48, step: 1, value: Number(b.end) || 0, show: (v) => 'Month ' + v + ' (' + (v - (Number(b.start) || 0)) + ' months on site)'});
+    list.push({group: 'Borrowing', path: 'finance.ltc', label: 'Borrowing, share of cost', min: 0, max: 90, step: 1, value: Number(S.finance.ltc) || 0, show: (v) => v.toFixed(0) + '%'});
+    list.push({group: 'Borrowing', path: 'adjust.ratePts', label: 'Loan interest rates', min: -2, max: 4, step: 0.25, value: Number(S.adjust.ratePts) || 0, show: (v) => v === 0 ? 'As entered' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2) + ' points'});
+    return list;
+  }
+  function snapshot() {
+    const snap = {};
+    ['adjust.ffPct', 'adjust.ffShift', 'adjust.salesPct', 'adjust.buildPct', 'adjust.ratePts', 'finance.ltc', 'build.end'].forEach((path) => { snap[path] = Number(get(S, path)) || 0; });
+    snap['adjust.ffFirstPct'] = S.adjust.ffFirstPct == null || S.adjust.ffFirstPct === '' ? null : Number(S.adjust.ffFirstPct);
+    snap['land.price'] = S.land.price == null || S.land.price === '' ? null : Number(S.land.price);
+    return snap;
+  }
+  function rebase() { S.adjust = Object.assign({salesPct: 0, buildPct: 0, ffPct: 0, ffShift: 0, ffFirstPct: null, ratePts: 0}, S.adjust || {}); base0 = snapshot(); }
+  function baseRun() {
+    const copy = JSON.parse(JSON.stringify(S));
+    Object.keys(base0 || {}).forEach((path) => set(copy, path, base0[path]));
+    try { return D.run(copy); } catch (e) { return null; }
+  }
+  function moved() { const now = snapshot(); return Object.keys(base0 || {}).some((path) => now[path] !== base0[path]); }
   function leversHtml() {
-    const f = (path, label, step, ph) => { const v = get(S, path); return '<label class="dlf"><small>' + esc(label) + '</small><input data-path="' + path + '" type="number" step="' + (step || 1) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' value="' + esc(v == null ? '' : v) + '"></label>'; };
-    return '<div class="card dv-levers"><div class="ctl" style="margin:0 0 6px"><h3 style="margin:0">Quick levers</h3><span class="spacer"></span><button type="button" class="btn sec dv-mini" data-act="levers0">Reset levers</button></div>'
-      + '<p class="foot">Try a what-if without opening the inputs. Changes are saved like any other input.</p><div class="dlgrid">'
-      + f('adjust.salesPct', 'Sales values, change %', 1) + f('adjust.buildPct', 'Build cost, change %', 1) + f('land.price', 'Land price £', 1000, 'sum of plots')
-      + f('finance.ltc', 'Borrowing % of cost', 1) + f('finance.baseRate', 'Base rate %', 0.25) + f('build.end', 'Build finishes, month', 1) + '</div></div>';
+    if (!base0) rebase();
+    let group = '';
+    const rows = levers().map((l) => {
+      const head = l.group !== group ? '<h4 class="dv-pgroup">' + esc(group = l.group) + '</h4>' : '';
+      const value = Math.max(l.min, Math.min(l.max, l.value));
+      return head + '<label class="dv-slide"><span class="dv-slab">' + esc(l.label) + '</span><output data-leverout="' + l.path + '">' + esc(l.show(value)) + '</output>'
+        + '<input type="range" data-lever="' + l.path + '" min="' + l.min + '" max="' + l.max + '" step="' + l.step + '" value="' + value + '" aria-label="' + esc(l.label) + '"></label>';
+    }).join('');
+    const none = hasForward() ? '' : '<p class="foot dv-pnone">No home is set to a forward-funded sale, so the forward funding sliders are hidden. Set a home’s tenure in Inputs, or <button type="button" class="dv-link" data-act="exampleff">load the forward funding example</button>.</p>';
+    return '<div class="card dv-pull"><div class="ctl" style="margin:0 0 2px"><h3 style="margin:0">Pull the assumptions</h3><span class="spacer"></span>'
+      + '<button type="button" class="btn sec dv-mini" data-act="levers0">Reset</button><button type="button" class="btn sec dv-mini" data-act="leverskeep" title="Treat the figures as they are now as the starting point for the changes shown.">Keep as the base</button></div>'
+      + '<p class="foot" style="margin:0 0 10px">Drag a slider. Every figure on this page follows as you move it, and each result shows its change from the base.</p>'
+      + '<div class="dv-pgrid"><div class="dv-sliders">' + none + rows + '</div><div class="dv-live" id="dv_live"></div></div></div>';
+  }
+  function liveHtml(res) {
+    const base = baseRun();
+    const R = res.returns, B = base ? base.returns : null;
+    const changed = moved();
+    const delta = (now, was, kind, betterUp) => {
+      if (!B || !changed || now == null || was == null || !isFinite(now) || !isFinite(was)) return '<small class="dv-d"> </small>';
+      const d = now - was;
+      const tiny = kind === 'money' ? Math.abs(d) < 0.5 : kind === 'x' ? Math.abs(d) < 0.005 : Math.abs(d) < 0.00005;
+      if (tiny) return '<small class="dv-d">No change</small>';
+      const text = kind === 'money' ? (d > 0 ? '+' : '−') + money(Math.abs(d)) : kind === 'x' ? (d > 0 ? '+' : '−') + Math.abs(d).toFixed(2) + 'x' : (d > 0 ? '+' : '−') + Math.abs(d * 100).toFixed(1) + ' pts';
+      const good = betterUp == null ? '' : (d > 0) === betterUp ? ' up' : ' down';
+      return '<small class="dv-d' + good + '">' + (d > 0 ? '▲ ' : '▼ ') + text + '</small>';
+    };
+    const row = (label, value, d) => '<div class="dv-lrow"><span>' + esc(label) + '</span><b>' + value + '</b>' + d + '</div>';
+    const ff = sumArr(res.forward || []);
+    let rows = row('Profit after finance', money(R.leveredProfit), delta(R.leveredProfit, B && B.leveredProfit, 'money', true))
+      + row('Profit on sales value', pct(R.profitOnGdv), delta(R.profitOnGdv, B && B.profitOnGdv, 'pct', true))
+      + row('Equity IRR', pct(R.leveredIrr), delta(R.leveredIrr, B && B.leveredIrr, 'pct', true))
+      + row('Equity multiple', x(R.equityMultiple), delta(R.equityMultiple, B && B.equityMultiple, 'x', true))
+      + row('Most equity needed', money(R.peakEquity), delta(R.peakEquity, B && B.peakEquity, 'money', false))
+      + row('Interest and loan fees', money(R.finance), delta(R.finance, B && B.finance, 'money', false));
+    if (ff > 0.5) rows += row('Forward funding received', money(ff), delta(ff, base ? sumArr(base.forward || []) : null, 'money', true));
+    // Investors' cash position, now against the base.
+    const now = cumul(res.lfcf), was = base ? cumul(base.lfcf) : null;
+    const n = Math.max(now.length, was ? was.length : 0);
+    const all = now.concat(was || []);
+    const max = Math.max(0, ...all), min = Math.min(0, ...all), span = max - min || 1;
+    const W = 420, H = 150, P = {l: 46, r: 6, t: 8, b: 20};
+    const px = (i) => P.l + (W - P.l - P.r) * (n > 1 ? i / (n - 1) : 0), py = (v) => P.t + (max - v) / span * (H - P.t - P.b);
+    const line = (a) => a.map((v, i) => (i ? 'L' : 'M') + px(i).toFixed(1) + ',' + py(v).toFixed(1)).join('');
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="dv-chart" role="img" aria-label="Investors’ cash position by month, now and at the base">';
+    [max, min].forEach((t) => { svg += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + py(t) + '" y2="' + py(t) + '" class="dv-grid"/><text x="' + (P.l - 5) + '" y="' + (py(t) + 4) + '" class="dv-ax" text-anchor="end">' + esc((t < 0 ? '−' : '') + k(Math.abs(t))) + '</text>'; });
+    svg += '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + py(0) + '" y2="' + py(0) + '" class="dv-base"/>';
+    (res.forward || []).forEach((v, i) => { if (v > 0.5) svg += '<line x1="' + px(i).toFixed(1) + '" x2="' + px(i).toFixed(1) + '" y1="' + P.t + '" y2="' + (H - P.b) + '" stroke="#f47230" stroke-width="2" stroke-dasharray="2 3"/>'; });
+    if (was && changed) svg += '<path d="' + line(was) + '" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-dasharray="5 4"/>';
+    svg += '<path d="' + line(now) + '" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>';
+    for (let i = 0; i < n; i += Math.max(1, Math.ceil(n / 6))) svg += '<text x="' + px(i).toFixed(1) + '" y="' + (H - 5) + '" class="dv-ax" text-anchor="middle">' + i + '</text>';
+    svg += '</svg>';
+    const key = '<div class="dv-lkey"><span><i style="background:#257de0"></i>Now</span>' + (changed ? '<span><i class="dash"></i>Base</span>' : '') + (ff > 0.5 ? '<span><i style="background:#f47230"></i>Forward funding payment</span>' : '') + '</div>';
+    return '<div class="dv-lhead"><b>Results</b><span class="foot">' + (changed ? 'Change is against the base.' : 'At the base. Move a slider to see the change.') + '</span></div><div class="dv-lrows">' + rows + '</div>'
+      + '<div class="dv-lchart"><span class="foot">Investors’ cash position by month</span>' + svg + key + '</div>';
   }
   const cumul = (a) => { let c = 0; return a.map((v) => (c += v)); };
   function summaryHtml(res) {
@@ -321,6 +416,7 @@
     const put = (id, html) => { const n = document.getElementById(id); if (n) n.innerHTML = html; };
     put('dv_sum_top', summaryHtml(res));
     put('dv_sum_low', summaryLowerHtml(res));
+    put('dv_live', liveHtml(res));
     if (view === 'cash') put('dv_cash', cashflowTable(res));
     if (view === 'analysis') put('dv_an', analysisHtml(res));
     const nm = document.getElementById('dv_name'); if (nm) nm.textContent = S.name || 'Development';
@@ -335,7 +431,7 @@
       + '<span class="spacer"></span>'
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<button type="button" data-act="save">Save to a file</button><label>Open a saved file<input type="file" accept=".json,application/json" data-act="open" hidden></label>'
-      + '<button type="button" data-act="csv">Download the cash flow (Excel)</button><hr><button type="button" data-act="example">Load the example</button><button type="button" data-act="blank">Start blank</button></div></details>'
+      + '<button type="button" data-act="csv">Download the cash flow (Excel)</button><hr><button type="button" data-act="example">Load the example</button><button type="button" data-act="exampleff">Load the forward funding example</button><button type="button" data-act="blank">Start blank</button></div></details>'
       + '</div><p class="foot" id="dv_msg"></p>';
   }
   function showView(el) {
@@ -394,6 +490,17 @@
     renderAll(el);
     el.addEventListener('input', (e) => {
       const t = e.target;
+      if (t.dataset.lever) {
+        // A slider: set the figure, show it beside the slider, and redraw on the next frame so results follow the drag.
+        const path = t.dataset.lever, v = Number(t.value);
+        set(S, path, v);
+        const lever = levers().find((l) => l.path === path), out = el.querySelector('[data-leverout="' + path + '"]');
+        if (lever && out) out.textContent = lever.show(v);
+        el.querySelectorAll('[data-path="' + path + '"]').forEach((o) => { if (o.tagName !== 'SELECT') o.value = t.value; });
+        clearTimeout(timer); timer = setTimeout(store, 250);
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(renderResults);
+        return;
+      }
       if (t.dataset.path) {
         const v = t.type === 'number' ? (t.value === '' ? null : Number(t.value)) : t.value;
         set(S, t.dataset.path, v);
@@ -415,7 +522,7 @@
       if (t.tagName === 'SELECT') changed(el, true);
       if (t.dataset.act === 'open' && t.files && t.files[0]) {
         const r = new FileReader();
-        r.onload = () => { try { const s = JSON.parse(r.result); if (!s || !Array.isArray(s.units)) throw new Error('not a development file'); S = D.normalise(s); store(); renderAll(el); msg('Opened ' + t.files[0].name + '.'); } catch (err) { msg('Could not open that file: ' + err.message); } };
+        r.onload = () => { try { const s = JSON.parse(r.result); if (!s || !Array.isArray(s.units)) throw new Error('not a development file'); S = D.normalise(s); base0 = null; store(); renderAll(el); msg('Opened ' + t.files[0].name + '.'); } catch (err) { msg('Could not open that file: ' + err.message); } };
         r.readAsText(t.files[0]);
       }
     });
@@ -429,9 +536,11 @@
       else if (b.dataset.period) { period = b.dataset.period; renderResults(); }
       else if (b.dataset.view) { view = b.dataset.view; showView(el); renderResults(); }
       else if (b.dataset.scn) { S.scenario = b.dataset.scn; store(); el.querySelectorAll('select[data-path="scenario"]').forEach((o) => { o.value = S.scenario; }); renderResults(); }
-      else if (b.dataset.act === 'levers0') { S.adjust = {salesPct: 0, buildPct: 0}; store(); renderAll(el); msg('Levers reset. Land, borrowing, base rate and build end keep their values.'); }
-      else if (b.dataset.act === 'example') { S = D.normalise(D.example()); store(); renderAll(el); msg('Example loaded.'); }
-      else if (b.dataset.act === 'blank') { S = D.normalise({name: 'New development', units: []}); store(); renderAll(el); msg('Blank appraisal started.'); }
+      else if (b.dataset.act === 'levers0') { Object.keys(base0 || {}).forEach((path) => set(S, path, base0[path])); store(); renderAll(el); msg('Sliders are back at the base.'); }
+      else if (b.dataset.act === 'leverskeep') { rebase(); renderAll(el); msg('These figures are now the base.'); }
+      else if (b.dataset.act === 'exampleff') { S = D.normalise(D.exampleForward()); base0 = null; view = 'summary'; store(); renderAll(el); msg('Forward funding example loaded.'); }
+      else if (b.dataset.act === 'example') { S = D.normalise(D.example()); base0 = null; store(); renderAll(el); msg('Example loaded.'); }
+      else if (b.dataset.act === 'blank') { S = D.normalise({name: 'New development', units: []}); base0 = null; store(); renderAll(el); msg('Blank appraisal started.'); }
       else if (b.dataset.act === 'save') { download(fileName() + '.json', JSON.stringify(S, null, 2), 'application/json'); msg('Saved to your downloads.'); }
       else if (b.dataset.act === 'csv') { download(fileName() + '_cash_flow.csv', csv(compute()), 'text/csv'); msg('Cash flow downloaded.'); }
     });
@@ -471,8 +580,9 @@
     + '.dv-menubody{position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;display:grid;min-width:240px;z-index:6}'
     + '.dv-menubody button,.dv-menubody label{border:0;background:none;text-align:left;padding:8px 10px;cursor:pointer;font:inherit;border-radius:6px}.dv-menubody button:hover,.dv-menubody label:hover{background:#f2f5fa}.dv-menubody hr{border:0;border-top:1px solid var(--line);margin:4px 0}'
     + '#dev_body [data-pane]{display:grid;gap:14px}#dev_body [data-pane][hidden]{display:none}#dv_sum_top,#dv_sum_low{display:grid;gap:14px}'
-    + '.dv-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#dev_body .dv-big b{font-size:26px}.dv-glance td{text-align:left}.dv-glance td+td{text-align:right;font-weight:600}'
+    + '.dv-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#dev_body .dv-big b{font-size:26px}#dev_body table.dv-glance{width:100%;table-layout:fixed}#dev_body .dv-glance td{text-align:left;white-space:normal;overflow-wrap:anywhere}.dv-glance td+td{text-align:right;font-weight:600}'
     + '.dv-sec>summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:none}.dv-sec>summary::before{content:"▸";color:var(--mut)}.dv-sec[open]>summary::before{content:"▾"}.dv-sec>summary::-webkit-details-marker{display:none}.dv-secbody{margin-top:10px}.dv-intro{margin:0}'
+    + '.dv-pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}@media(max-width:900px){.dv-pgrid{grid-template-columns:minmax(0,1fr)}}.dv-pgroup{margin:14px 0 6px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.dv-pgroup:first-child{margin-top:0}.dv-slide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:7px 0}.dv-slab{font-size:14px;color:var(--ink)}.dv-slide output{font-size:14px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}#dev_body .dv-slide input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 0;height:28px;min-height:0;padding:0;border:0;background:none;accent-color:#257de0;cursor:pointer}.dv-live{position:sticky;top:76px;background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.dv-lhead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}.dv-lhead b{font-size:15px}.dv-lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:6px 0;border-top:1px solid #e3e9f1}.dv-lrow:first-child{border-top:0}.dv-lrow span{font-size:13px;color:var(--mut)}.dv-lrow b{font-size:17px;font-variant-numeric:tabular-nums;text-align:right}.dv-lrow small.dv-d{grid-column:1/-1;text-align:right;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;min-height:15px}.dv-lrow small.dv-d.up{color:#0a6b3d}.dv-lrow small.dv-d.down{color:#b3261e}.dv-lchart{margin-top:10px;border-top:1px solid #e3e9f1;padding-top:8px}.dv-lkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-top:4px}.dv-lkey i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.dv-lkey i.dash{background:repeating-linear-gradient(90deg,#9aa3ad 0 5px,transparent 5px 9px)}.dv-link{border:0;background:none;padding:0;font:inherit;color:#1748b5;text-decoration:underline;cursor:pointer}.dv-pnone{margin:0 0 8px}'
     + '.dv-chartwrap{position:relative}.dv-chart{width:100%;height:auto;display:block}.dv-chart .dv-bar{fill:#257de0}.dv-chart .dv-bar.neg{fill:#257de0;opacity:.55}.dv-chart .dv-grid{stroke:#eef0f3;stroke-width:1}'
     + '.dv-chart .dv-base{stroke:#9aa3ad;stroke-width:1}.dv-chart .dv-ax{font-size:10px;fill:var(--mut)}.dv-tip{position:absolute;pointer-events:none;background:#1a1f2b;color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;white-space:nowrap}';
 

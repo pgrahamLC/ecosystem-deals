@@ -33,6 +33,7 @@
   }
   function plain(text, n) { const t = String(text || '').trim(); if (!t || /^unknown$/i.test(t)) return 'Unknown'; if (/^not published/i.test(t)) return 'Not published'; return cut(t, n); }
   function basisLabel(b) { return {guide: 'guide', 'guide text': 'guide', asking: 'asking price', estimate: 'estimated from sold prices'}[b] || b; }
+  const PEND = '<i class="pend" aria-label="working out"></i>';
   function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function vsGuide(u) {
     if (u.ceiling === undefined) return '<span class="faint">…</span>';
@@ -108,8 +109,7 @@
   }
   function setStatus() {
     // One plain line: when the data was last updated, and whether figures are still being worked out.
-    const busy = S.ceil.done < S.ceil.total || S.simBusy ? ' · updating figures…' : '';
-    statusEl.textContent = 'Updated ' + day(String(S.data.lots.updated_at || '').slice(0, 10)) + busy;
+    statusEl.textContent = 'Updated ' + day(String(S.data.lots.updated_at || '').slice(0, 10));
   }
 
   // ---------- navigation ----------
@@ -125,15 +125,25 @@
     window.scrollTo(0, 0);
   }
   // Every page opens the same way: a small section label, the title, one line on what it is for.
-  function pageHead(kicker, title, line) {
-    return '<p class="bd-kicker">' + esc(kicker) + '</p><h1 class="page">' + esc(title) + '</h1>' + (line ? '<p class="sub lede">' + esc(line) + '</p>' : '');
+  function pageHead(kicker, title, line, side) { return band(esc(kicker), esc(title), line ? esc(line) : '', side); }
+  // The same head from ready-made HTML, for a title that is a sentence with its figures picked out.
+  function band(kicker, title, line, side) {
+    return '<div class="page-band"><div><p class="bd-kicker">' + kicker + '</p><h1 class="page">' + title + '</h1>' + (line ? '<p class="sub lede">' + line + '</p>' : '') + '</div>' + (side || '') + '</div>';
   }
+  // Pick out the figures in a sentence (counts, pounds, percentages), leaving years alone.
+  function gold(text) {
+    return esc(text).replace(/£?\d[\d,]*(?:\.\d+)?(?:k|m|%)?/g, function (n) { return /^(19|20)\d\d$/.test(n) ? n : '<em class="num">' + n + '</em>'; });
+  }
+  // The same, leaving the name at the front of the sentence plain so a house number is not picked out.
+  function goldAfter(text, lead) { return text.indexOf(lead) === 0 ? esc(lead) + gold(text.slice(lead.length)) : gold(text); }
+  // A section opens with its title on the left and a short note on the right.
+  function secHead(title, note) { return '<div class="sec-head"><h2>' + esc(title) + '</h2>' + (note ? '<span>' + note + '</span>' : '') + '</div>'; }
   // Under Buy, one small switch between the buy list and the contracts.
   function buyBar() {
     const b = (v, label) => '<button type="button" data-goview="' + v + '" class="' + (S.view === v ? 'on' : '') + '">' + label + '</button>';
     return '<div class="subbar">' + b('buy', 'Properties') + b('contracts', 'Contracts') + '</div>';
   }
-  function render() { if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.') + buyBar() : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.') + buyBar() : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  function render() { app.dataset.view = S.view; if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.', buyBar()) : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.', buyBar()) : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
   app.addEventListener('click', function (e) { const b = e.target.closest('[data-goview]'); if (b) show(b.dataset.goview); });
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
@@ -205,19 +215,19 @@
     const towns = Array.from(new Set(all.map(function (s) { return s.site.town; }).filter(Boolean))).sort();
     const lv = live();
     const soon = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; }).length;
-    const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
+    const tile = function (v, l) { return '<div class="tile' + (v === 0 ? ' nil' : '') + '"><b>' + v + '</b><span>' + l + '</span></div>'; };
     let h = '<div class="tiles">' + tile(lv.length, 'live contracts' + (soon ? ', ' + soon + ' closing soon' : '')) + tile(all.length, 'properties checked') + tile(counts.pass, 'pass') + tile(counts.lower, 'pass at a lower bid') + '</div>';
     h += '<div class="ctl">' + Object.keys(LISTS).map(function (key) { return '<button type="button" class="chip' + (S.list === key ? ' on' : '') + '" data-list="' + key + '">' + LISTS[key][0] + ' <b>' + counts[key] + '</b></button>'; }).join('')
       + '<span class="spacer"></span><select data-f="town"><option value="">All towns</option>' + towns.map(function (t) { return '<option' + (S.town === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>'
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
     if (auto) h += '<p class="sub" style="margin:-4px 0 8px">' + esc(auto) + '</p>';
     h += noteBar();
-    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n opt">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th class="opt">Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
       h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (s.site.channel === 'auction' && s.site.checked === false ? ' · <span class="bad" title="' + esc(s.site.uncheckedWhy || '') + '">figures not checked on lot page</span>' : '') + (u.mix && u.mix.assumed ? ' · <span class="bad">beds guessed</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + (s.site.edited ? ' · <span class="good">your figures</span>' : '') + '</div></td>'
-        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? '…' : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? '…' : '')) + '</td>'
-        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
+        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? PEND : k(u.ceiling)) + '</b></td><td class="n opt">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? PEND : '')) + '</td>'
+        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td class="opt">' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="9" class="faint">Nothing here.</td></tr>';
@@ -252,7 +262,7 @@
     if (S.cview === 'forecast') return h + forecastView();
     if (S.cview === 'analytics') return h + analyticsView();
     h += '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
-    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage and evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage and evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th class="opt">Partners</th></tr></thead><tbody>';
     const list = [];
     ORDER.forEach(function (g) {
       if (S.cf !== 'all' && S.cf !== g) return;
@@ -270,7 +280,7 @@
       h += '<tr class="click" data-contract="' + esc(c.id) + '"><td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
         + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '<div class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</div></td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
         + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
-        + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
+        + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub opt">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
       if (S.open === c.id) h += '<tr class="open"><td colspan="7">' + contractDetail(c) + '</td></tr>';
     });
     return h + '</tbody></table></div>';
@@ -580,14 +590,21 @@
   }
 
   // The Monday briefing (scripts/briefing/weekly.mjs): written by Claude from the engine's facts, or facts only.
-  function briefCard() {
+  function plainDates(text) { return String(text || '').replace(/\b\d{4}-\d{2}-\d{2}\b/g, function (d) { return day(d); }); }
+  function briefAge() { const b = S.briefing; return b && b.headline ? Math.round((Date.parse(S.R.today + 'T00:00:00Z') - Date.parse(String(b.generated) + 'T00:00:00Z')) / 86400000) : null; }
+  // headless: the headline is already the page title, so the card carries only the points and the action.
+  function briefCard(headless) {
     const b = S.briefing;
     if (!b || !b.headline) return '';
-    const age = Math.round((Date.parse(S.R.today + 'T00:00:00Z') - Date.parse(String(b.generated) + 'T00:00:00Z')) / 86400000);
-    return '<div class="card brief"><div class="brief-k">This week · ' + esc(b.generated) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
-      + '<h2>' + esc(b.headline) + '</h2>'
-      + (b.points && b.points.length ? '<ul>' + b.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '')
-      + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(b.action) + '</p>' : '')
+    const age = briefAge();
+    // Notes on how the collection ran belong in the system guide, not on Home.
+    const points = (b.points || []).filter(function (p) { return !/^Auction coverage/i.test(p); });
+    if (headless && !points.length && !b.action) return '';
+    return (headless ? secHead('This week', 'Written ' + esc(day(b.generated))) + '<div class="card brief">'
+      : '<div class="card brief"><div class="brief-k">This week · ' + esc(day(b.generated)) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
+      + '<h2>' + esc(plainDates(b.headline)) + '</h2>')
+      + (points.length ? '<ul>' + points.map(function (p) { return '<li>' + esc(plainDates(p)) + '</li>'; }).join('') + '</ul>' : '')
+      + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(plainDates(b.action)) + '</p>' : '')
       + '</div>';
   }
 
@@ -601,23 +618,50 @@
     const now = fc[0].rows, soon = fc[1].rows;
     const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
     const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
-    const tile = function (v, l) { return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-    let h = pageHead('Home', 'This week', 'What is ready to buy, what needs checking, and which contracts open or close soon.');
-    h += '<div class="tiles">' + tile(pass.length, 'properties pass our hurdles') + tile(all.filter(LISTS.check[1]).length, 'pass, but check first') + tile(lower.length, 'pass at a lower bid') + tile(now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : '')) + tile(soon.length, 'contracts opening in the next 6 months') + '</div>';
-    h += briefCard();
+    const check = all.filter(LISTS.check[1]);
+    // The page title is the news: this week's brief while it is fresh, otherwise the counts as a sentence.
+    const age = briefAge(), fresh = age != null && age <= 8;
+    const plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+    const said = fresh ? plainDates(S.briefing.headline)
+      : pass.length ? plural(pass.length, 'property passes', 'properties pass') + ' our hurdles and ' + plural(now.length, 'contract is', 'contracts are') + ' open for bids.'
+      : 'Nothing passes our hurdles yet: ' + plural(check.length, 'property needs', 'properties need') + ' checking and ' + plural(now.length, 'contract is', 'contracts are') + ' open for bids.';
+    let h = band('Home · ' + esc(day(fresh ? S.briefing.generated : S.R.today)), gold(said), 'What is ready to buy, what needs checking, and which contracts open or close soon.');
+    // Lead with what there is to act on: a count of nought goes to the end of the row, never the front.
+    const figs = [[pass.length, 'properties pass our hurdles', 'data-golist="pass"'], [check.length, 'pass, but check first', 'data-golist="check"'], [lower.length, 'pass at a lower bid', 'data-golist="lower"'],
+      [now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : ''), 'data-go="contracts"'], [soon.length, 'contracts opening in the next 6 months', 'data-go="contracts"']];
+    const lead = figs.filter(function (f) { return f[0] > 0; }).concat(figs.filter(function (f) { return !(f[0] > 0); }));
+    h += '<div class="tiles lead">' + lead.map(function (f, i) { return '<button type="button" class="tile' + (i === 0 ? ' hero' : '') + (f[0] > 0 ? '' : ' nil') + '" ' + f[2] + '><b>' + f[0] + '</b><span>' + f[1] + '</span></button>'; }).join('') + '</div>';
+    h += briefCard(fresh);
     const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
     if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
-    h += '<div class="two"><div class="card"><h2>This month</h2>'
-      + (top.length ? top.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '<p class="faint">No property passes yet.</p>')
-      + '</div><div class="card"><h2>Closing and opening soon</h2>'
+    // With nothing passing yet, show the nearest ones instead of an empty card.
+    const byRoom = function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); };
+    const near = top.length ? top : check.concat(lower).sort(byRoom).slice(0, 3);
+    h += secHead('On the list', '<a href="#" data-go="buy">All properties →</a>') + '<div class="' + (near.length ? 'two' : 'one') + '">' + (!near.length ? '' : '<div class="card"><h2>' + (top.length ? 'Ready to buy' : 'Nearest to a pass') + '</h2>'
+      + (near.length ? near.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '')
+      + '</div>') + '<div class="card"><h2>Closing and opening soon</h2>'
       + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
       + '</div></div>';
-    h += '<div class="shortcuts"><span class="sub">Go to:</span>'
-      + '<button type="button" class="chip" data-go="buy">What to buy and the max bid</button>'
-      + '<button type="button" class="chip" data-go="contracts">Contracts, now and next</button>'
-      + '<button type="button" class="chip" data-go="property">A property and its IC note</button>'
-      + '<a class="chip" href="../index.html#leads">Who has to sell</a>'
-      + '<a class="chip" href="../index.html#board">Market by area</a></div>';
+    // Where everything lives: one card for each part of the site.
+    const ICON = {
+      buy: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/>',
+      contracts: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/>',
+      property: '<path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9 20v-6h6v6M4 20h16"/>',
+      leads: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+      model: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/>',
+      market: '<path d="M4 20V4M4 20h16"/><path d="m7.5 15 3.5-4 3 2.5 4.5-6.5"/>'};
+    const hub = function (key, title, text, attr) {
+      const inner = '<i class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[key] + '</svg></i><b>' + title + '</b><span>' + text + '</span><em>Open →</em>';
+      return attr.indexOf('href') === 0 ? '<a class="hub" ' + attr + '>' + inner + '</a>' : '<button type="button" class="hub" ' + attr + '>' + inner + '</button>';
+    };
+    h += secHead('Where to go', '<a href="../landing/">Everything on one page →</a>') + '<div class="hubs">'
+      + hub('buy', 'What to buy', 'Every live property, with the most to pay for each.', 'data-go="buy"')
+      + hub('contracts', 'Contracts', 'The public contracts we could lease homes into, now and next.', 'data-go="contracts"')
+      + hub('property', 'A property', 'One property against its contract, and the note for committee.', 'data-go="property"')
+      + hub('leads', 'Leads', 'Owners who may have to sell, and what each could fit.', 'href="../index.html#leads"')
+      + hub('model', 'Model', 'Test a deal or a development against our hurdles.', 'href="../index.html#deal"')
+      + hub('market', 'Market', 'Prices, rents and yields by area, with the map.', 'href="../index.html#board"')
+      + '</div>';
     // Assumptions and exclusions are explained in the Guide, not under every page.
     return h;
   }
@@ -638,22 +682,29 @@
     const ceil = tg.lines[3].price;
     const alts = E.alternatives(S.R, s.site.id);
     const fails = g.gates.filter(function (x) { return x.status === 'fail'; }).map(function (x) { return x.n; });
-    let h = '<div class="ctl"><select data-pick="site">' + list.slice(0, 400).map(function (x) { return '<option value="' + esc(x.site.id) + '"' + (x === s ? ' selected' : '') + '>' + esc((passes(x.uw) ? '✓ ' : '✕ ') + x.site.address.split(',').slice(0, 2).join(',') + ' · ' + k(x.uw.price)) + '</option>'; }).join('') + '</select>'
-      + '<span class="spacer"></span><button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '">' + (inNote(s.site.id) ? '✓ In note' : '+ Add to note') + '</button>'
-      + '<button type="button" class="btn" data-note="1">Export note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button></div>' + noteBar();
     const ok = u.verdict.key !== 'fail';
-    h += '<div class="banner ' + (ok ? (unready(s) ? 'wait' : 'ok') : 'no') + '"><div><b>' + esc(s.site.address) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : '') + '</div></div>'
-      + '<div class="verdict">' + (ok ? (unready(s) ? '⚠ Numbers pass, figures not ready' : '✓ Passes at guide') : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term')) + '</div></div>';
-    if (s.site.channel === 'auction' && s.site.checked === false) h += '<p class="warn"><b>Figures not checked.</b> ' + esc(s.site.uncheckedWhy || '') + ' Until then this property is not recommended, however good the numbers look.</p>';
-    else if (s.site.corrections) h += '<p class="note">Corrected from the auctioneer\'s lot page: ' + esc(s.site.corrections.join('; ')) + '.</p>';
-    if (u.mix && u.mix.assumed) h += '<p class="warn"><b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' The rent and the max bid depend on the bedroom count, so confirm it on the listing.</p>';
-    if (u.priceFlag) h += '<p class="warn">Guide is far below the area median. Check tenure before bidding.</p>';
-    else if (u.noMedian) h += '<p class="warn">No sold-price data for this postcode district (Land Registry Price Paid does not cover Scotland), so the guide has not been checked against recent sales. Check tenure and comparable sales before bidding.</p>';
-    else if (ceil != null && ceil > 2 * u.price) h += '<p class="warn">Max bid is over twice the guide. A guide this low usually means a short lease, shared ownership or a part interest. Check before bidding.</p>';
-    const fig = function (l, v, sub) { return '<div class="tile"><span>' + l + '</span><b>' + v + '</b><span>' + (sub || '&nbsp;') + '</span></div>'; };
-    h += '<div class="tiles">' + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
-      + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
+    // The head says the result in one sentence; the property picker sits beside it and the four figures follow.
+    const parts = s.site.address.split(','), name = (/[a-z]{3}/i.test(parts[0]) || parts.length < 2 ? parts[0] : parts[0] + ',' + parts[1]), basis = u.priceBasis === 'asking' ? 'price' : 'guide';
+    const said = ceil ? (ceil >= u.price ? name + ': pay up to ' + k(ceil) + ' against a ' + basis + ' of ' + k(u.price) + '.' : name + ': worth ' + k(ceil) + ' at most, below the ' + basis + ' of ' + k(u.price) + '.') : name + ': no price works on this contract.';
+    const verdict = ok ? (unready(s) ? '⚠ Numbers pass, figures not ready' : '✓ Passes at guide') : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term');
+    let h = band('Property · ' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source),
+      goldAfter(said, name),
+      '<span class="verdict ' + (ok ? (unready(s) ? 'wait' : 'ok') : 'no') + '">' + verdict + '</span> ' + esc(s.site.address) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : ''),
+      '<label class="band-pick"><span>Property</span><select data-pick="site">' + list.slice(0, 400).map(function (x) { return '<option value="' + esc(x.site.id) + '"' + (x === s ? ' selected' : '') + '>' + esc((passes(x.uw) ? '✓ ' : '✕ ') + x.site.address.split(',').slice(0, 2).join(',') + ' · ' + k(x.uw.price)) + '</option>'; }).join('') + '</select></label>');
+    const fig = function (l, v, sub) { return '<div class="tile"><b>' + v + '</b><span>' + l + (sub ? ' · ' + sub : '') + '</span></div>'; };
+    h += '<div class="tiles">' + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
+      + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
       + fig('Rent to us', money(u.rent), 'a year') + fig('Yield on cost', pct(netYield(u)), 'NOI on all-in ' + k(u.allIn)) + '</div>';
+    h += '<div class="ctl"><span class="spacer"></span>' + '<button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '">' + (inNote(s.site.id) ? '✓ In note' : '+ Add to note') + '</button>'
+      + '<button type="button" class="btn" data-note="1">Export note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button></div>' + noteBar();
+    // What to settle before a bid, as one short list. How the figures were collected is left to the system guide.
+    const todo = [];
+    if (s.site.channel === 'auction' && s.site.checked === false) todo.push('<b>Figures not checked</b> against the auctioneer\'s page. Not recommended until they are.');
+    if (u.mix && u.mix.assumed) todo.push('<b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' Confirm on the listing: the rent and the max bid depend on it.');
+    if (u.priceFlag) todo.push('<b>Guide far below local sold prices.</b> Check tenure.');
+    else if (u.noMedian) todo.push('<b>No sold prices for this district.</b> Check tenure and comparable sales.');
+    else if (ceil != null && ceil > 2 * u.price) todo.push('<b>Max bid is over twice the guide.</b> A guide this low usually means a short lease, shared ownership or a part interest.');
+    if (todo.length) h += '<div class="warn todo"><b>Check before bidding</b><ul>' + todo.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
     const br = E.bridge(u);
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
     const withPartner = alts.filter(function (a) { return a.partners.length; }).length;
