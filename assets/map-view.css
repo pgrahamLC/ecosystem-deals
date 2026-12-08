@@ -59,3 +59,11 @@ html body div#app #map_view>main{padding-top:0!important;padding-bottom:24px!imp
   #map_view .mv-layers>summary{display:flex;justify-content:space-between}
   #map_view .mv-layers-panel{left:0;right:0;width:auto}
 }
+
+/* Hover label on the map: the area's name and its figure for the chosen colouring. */
+#map_tip{position:absolute;z-index:900;pointer-events:none;background:#021a2b;color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.35;box-shadow:0 6px 20px rgba(2,26,43,.28);white-space:nowrap}
+#map_tip b{display:block;font-size:13px}#map_tip span{display:block;font-variant-numeric:tabular-nums}#map_tip small{display:block;color:#9dc8ed;font-size:11px;margin-top:1px}
+#map_canvas .leaflet-container,#map_canvas.leaflet-container{background:#e9ecef}
+#map_view .mv-stage{position:relative}
+#map_empty{position:absolute;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(244,246,248,.92);color:#021a2b;font-size:16px;font-weight:600;line-height:1.4;border-radius:inherit}
+#map_empty[hidden]{display:none}
