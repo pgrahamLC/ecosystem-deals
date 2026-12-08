@@ -95,6 +95,7 @@
     sub.innerHTML = MARKET.map(function (pair) { return '<button type="button" data-v="' + pair[0] + '">' + pair[1] + '</button>'; }).join('')
       + '<div class="lc-more"><button type="button" id="lc_more_btn" aria-expanded="false">More ▾</button><div class="lc-more-menu" hidden>'
       + MARKET_MORE.map(function (row) { return '<button type="button" data-v="' + row[0] + '"><b>' + row[1] + '</b><span>' + row[2] + '</span></button>'; }).join('')
+      + '<a href="rates/"><b>Rates and debt</b><span>Gilt yields, Bank Rate and a cost and leverage check</span></a>'
       + '<a href="engine/#checks"><b>Model checks</b><span>How accurate the valuations and bids have been</span></a>'
       + '<a href="' + esc(partnerHref) + '" target="_blank" rel="noopener"><b>Partner site ↗</b><span>Operators, frameworks and contracts</span></a></div></div>';
     bar.parentNode.insertBefore(sub, bar.nextSibling);

@@ -69,3 +69,6 @@ footer a{color:var(--on-brand)}
 
 @media(max-width:980px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.part.wide{grid-column:span 2}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:1fr}}
 @media(max-width:620px){.hero-top{margin-bottom:34px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.parts{grid-template-columns:1fr}.part.wide{grid-column:auto;flex-direction:column;align-items:flex-start;gap:12px}.flow{grid-template-columns:1fr}section{padding-top:44px}}
+
+.part .gos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 20px}
+.part .gos a.go{margin-top:0}

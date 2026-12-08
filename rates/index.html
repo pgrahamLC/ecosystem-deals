@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rates and debt · Laurito Capital</title>
+<link rel="icon" href="../assets/laurito-mark.png">
+<link rel="stylesheet" href="rates.css?v=20261262">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="../landing/" title="Laurito Capital"><img src="../assets/laurito-lockup.png" alt="Laurito Capital" width="119" height="32"></a>
+  <nav aria-label="Site"><a href="../engine/#start">Home</a><a href="../engine/#buy">Buy</a><a href="../index.html#leads">Leads</a><a href="../index.html#deal">Model</a><a href="../index.html#board" aria-current="page">Market</a><a href="../guide/">Guide</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="kicker">Market</p>
+  <h1>Rates and debt</h1>
+  <p class="sub" id="asat">Loading the Bank of England figures…</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2>The long view</h2>
+    <p class="sub">Month averages since 2006. The dashed line is the gilt yield the deal model assumes.</p>
+    <div class="card">
+      <div class="chart-head"><div class="legend" id="legend"></div><div class="ranges" id="ranges" role="group" aria-label="Period"></div></div>
+      <div class="chart" id="chart"></div>
+      <details class="tablefold"><summary>Show as a table</summary><div class="scroll" id="chart_table"></div></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Does the model still match the market?</h2>
+    <p class="sub" id="model_sub">The deal model sets its return hurdles as a margin over one gilt yield. This compares that assumption with today.</p>
+    <div class="card scroll" id="model_check"></div>
+  </section>
+
+  <section>
+    <h2>Cost and leverage check</h2>
+    <p class="sub">Does borrowing add to the return or take from it? Interest-only, yearly figures. Every box can be changed.</p>
+    <div class="lev">
+      <form class="card levform" id="lev_form" onsubmit="return false">
+        <label><span>Yield on cost</span><div class="in"><input id="i_yield" type="number" step="0.05" min="0" inputmode="decimal"><i>%</i></div><small id="n_yield"></small></label>
+        <label><span>Reference rate</span><select id="i_ref"></select><small id="n_ref"></small></label>
+        <label><span>Lender margin</span><div class="in"><input id="i_margin" type="number" step="0.05" min="0" inputmode="decimal"><i>% pts</i></div><small id="n_margin"></small></label>
+        <label><span>Loan to cost</span><div class="in"><input id="i_ltv" type="number" step="1" min="0" max="95" inputmode="decimal"><i>%</i></div><small id="n_ltv"></small></label>
+        <label><span>Arrangement fee</span><div class="in"><input id="i_fee" type="number" step="0.25" min="0" inputmode="decimal"><i>% of loan</i></div></label>
+        <label><span>Loan term</span><div class="in"><input id="i_term" type="number" step="1" min="1" inputmode="numeric"><i>years</i></div><small>The fee is spread over the term.</small></label>
+      </form>
+      <div class="levout">
+        <div class="verdict" id="verdict"></div>
+        <div class="results" id="results"></div>
+      </div>
+    </div>
+    <div class="card gridcard">
+      <h3>Return on equity as rates and loan size move</h3>
+      <p class="sub small" id="grid_sub"></p>
+      <div class="scroll" id="grid"></div>
+    </div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</main>
+<footer><div class="wrap"><span>Laurito Capital · Acquisitions</span><span>Rates: Bank of England Statistical Interactive Database. Hurdles: the deal model's own settings.</span></div></footer>
+<script src="../assets/quick-model.js"></script>
+<script src="../assets/gates-model.js"></script>
+<script src="../assets/leverage-model.js?v=20261262"></script>
+<script src="rates.js?v=20261262"></script>
+</body>
+</html>
