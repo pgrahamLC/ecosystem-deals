@@ -1,0 +1,21 @@
+{
+  "updated": "2026-12-08",
+  "source": "Mack Living / Laurito Capital Dashboard and Tech Platform Workshop: the fifteen priorities as listed in the platform brief. Owners and deadlines were not recorded in the brief, so each starts unassigned; set them on the Decisions and Actions page.",
+  "actions": [
+    {"id": "W01", "rank": 1, "title": "Finalise three core objectives: distress, valuation and occupational demand", "priority": "Critical", "deliverable": "Signed-off objectives note, one page per objective with success measures", "dependsOn": [], "modules": ["intel", "analysis"]},
+    {"id": "W02", "rank": 2, "title": "Define target asset characteristics and acquisition criteria", "priority": "Critical", "deliverable": "Approved buy box: asset type, size, location, price band, tenure, condition", "dependsOn": ["W01"], "modules": ["pipeline", "analysis"]},
+    {"id": "W03", "rank": 3, "title": "Build a structured distress signal taxonomy", "priority": "Critical", "deliverable": "Signal register with definitions, sources, reliability and the four distress classes", "dependsOn": ["W01"], "modules": ["intel"]},
+    {"id": "W04", "rank": 4, "title": "Develop off-market sourcing relationships", "priority": "High", "deliverable": "Relationship register with owners and an engagement cadence for IPs, receivers, lenders and agents", "dependsOn": ["W03"], "modules": ["intel"]},
+    {"id": "W05", "rank": 5, "title": "Investigate distressed debt providers", "priority": "High", "deliverable": "Shortlist of lenders with stressed residential books and an approach plan", "dependsOn": ["W03"], "modules": ["intel"]},
+    {"id": "W06", "rank": 6, "title": "Improve property-specific valuation", "priority": "High", "deliverable": "Comparable-sales valuation on every IC deal with a backtested accuracy figure", "dependsOn": ["W02"], "modules": ["analysis"]},
+    {"id": "W07", "rank": 7, "title": "Validate occupational demand and lease sustainability", "priority": "High", "deliverable": "Demand evidence pack per target area linking need, operator, contract and rent", "dependsOn": ["W01"], "modules": ["intel", "analysis"]},
+    {"id": "W08", "rank": 8, "title": "Map operating and property management requirements", "priority": "High", "deliverable": "PM and FM requirement matrix by contract type, with Mack Living capacity", "dependsOn": ["W07"], "modules": ["analysis", "decisions"]},
+    {"id": "W09", "rank": 9, "title": "Test functionality against live opportunities", "priority": "Medium", "deliverable": "Test log of at least ten live deals run end to end, with issues raised", "dependsOn": ["W02", "W06"], "modules": ["pipeline", "analysis"]},
+    {"id": "W10", "rank": 10, "title": "Identify false-positive signals and refine screening rules", "priority": "Medium", "deliverable": "False-positive review with rule changes recorded in the requirements register", "dependsOn": ["W03", "W09"], "modules": ["intel"]},
+    {"id": "W11", "rank": 11, "title": "Introduce expert review of assumptions", "priority": "Medium", "deliverable": "Named reviewer sign-off on underwriting assumptions before each IC", "dependsOn": ["W06"], "modules": ["analysis", "decisions"]},
+    {"id": "W12", "rank": 12, "title": "Establish a monthly two-hour product and IC workshop", "priority": "Medium", "deliverable": "Recurring workshop with agenda template and minutes", "dependsOn": [], "modules": ["decisions"]},
+    {"id": "W13", "rank": 13, "title": "Maintain a controlled requirements register", "priority": "Medium", "deliverable": "Versioned requirements register with owner and status per item", "dependsOn": ["W12"], "modules": ["decisions"]},
+    {"id": "W14", "rank": 14, "title": "Assign ownership of product decisions", "priority": "Medium", "deliverable": "Named product owner and decision rights recorded", "dependsOn": ["W12"], "modules": ["decisions"]},
+    {"id": "W15", "rank": 15, "title": "Introduce human verification of AI-generated analysis", "priority": "High", "deliverable": "Verification step: every AI-written figure or note marked reviewed by a named person", "dependsOn": ["W14"], "modules": ["decisions", "analysis"]}
+  ]
+}
