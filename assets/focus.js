@@ -83,7 +83,13 @@
     const partner = document.querySelector('#nav2 a.mainb');
     const partnerHref = partner ? partner.href : 'https://pgraham974.github.io/ecosystem-partners/';
     bar.dataset.focus = '1';
-    bar.innerHTML = '<a class="mainb" href="platform/" style="text-decoration:none">IC Platform</a>'
+    // On a wide screen this menu is the left rail, laid out like the IC Platform's (assets/platform-skin.css):
+    // the platform's five sections first, then the analyst tools. On a narrow screen only "IC Platform" shows.
+    const SECTIONS = [['overview', '01', 'IC Overview'], ['pipeline', '02', 'Deal Pipeline'], ['deal', '03', 'Deal Analysis'], ['intel', '04', 'Market Intelligence'], ['decisions', '05', 'Decisions &amp; Actions']];
+    bar.innerHTML = '<span class="lcp-grp">Investment</span>'
+      + SECTIONS.map(function (s) { return '<a class="mainb lcp-sec" href="platform/#' + s[0] + '" style="text-decoration:none"><span class="n">' + s[1] + '</span>' + s[2] + '</a>'; }).join('')
+      + '<span class="lcp-grp lcp-tools">Analyst tools</span>'
+      + '<a class="mainb lcp-home" href="platform/" style="text-decoration:none">IC Platform</a>'
       + '<a class="mainb" href="engine/#start" style="text-decoration:none">Home</a>'
       + '<a class="mainb" href="engine/#buy" style="text-decoration:none">Buy</a>'
       + '<button class="mainb" type="button" data-v="distress">Leads</button>'
