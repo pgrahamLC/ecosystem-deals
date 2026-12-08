@@ -996,6 +996,150 @@
     const figures = lastFigures || {};
     return '<article class="bd-chart"><h2>Desktop screen</h2><p class="bd-src">' + esc(deal.caution || 'Example deal from a desktop screen, not Red Book, tax or legal advice.') + '</p><p>Our engine: unlevered ' + pctText(figures.unlevered) + ', levered ' + pctText(figures.levered) + ', multiple ' + timesText(figures.multiple) + '. Worse case unlevered ' + pctText(figures.downUnlevered) + ', levered ' + pctText(figures.downLevered) + ', multiple ' + timesText(figures.downMultiple) + '.</p><p>Desktop screen: unlevered ' + esc(screen.unlevered || '') + ', levered ' + esc(screen.levered || '') + ', multiple ' + esc(screen.multiple || '') + '. Worse case unlevered ' + esc(screen.downUnlevered || '') + ', levered ' + esc(screen.downLevered || '') + ', multiple ' + esc(screen.downMultiple || '') + '. ' + esc(screen.verdict || '') + '</p><div class="scroll"><table><thead><tr><th>Hurdle</th><th>This site</th><th>Desktop screen</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><ul class="bd-take">' + (deal.notes || []).map((line) => '<li>' + esc(line) + '</li>').join('') + '</ul></article>';
   }
+  // ---------- Pull the assumptions: sliders on the Summary that move every figure as they are dragged ----------
+  // pullBase holds each slider's starting value; changes are shown against the model run at those values.
+  let pullBase = null;
+  let pullMark = '';
+  let pullBaseOut = null;
+  let pullFrame = 0;
+  function pullLevers(file) {
+    const state = typeof UW !== 'undefined' && UW.state ? UW.state : {};
+    const sch = file && file._schedule;
+    const schWhole = !!(sch && file.portfolio.schedulePrice === 'whole');
+    const lha = engaged && rentFromLha(file), direct = engaged && isDirect(file);
+    const from = (id, now) => (pullBase && pullBase[id] != null ? pullBase[id] : now);
+    const money = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
+    const pct = (dp) => (v) => Number(v).toFixed(dp) + '%';
+    const list = [];
+    // A money slider runs 40% either side of where it started, in round steps.
+    const around = (id, now) => {
+      const b = Math.max(1, from(id, now));
+      const step = b >= 2e6 ? 25000 : b >= 4e5 ? 5000 : b >= 1e5 ? 1000 : b >= 2e4 ? 250 : b >= 4000 ? 50 : 10;
+      return {min: Math.max(0, Math.floor(b * 0.6 / step) * step), max: Math.ceil(b * 1.4 / step) * step, step: step};
+    };
+    const add = (l) => { l.value = Number(l.value); if (!Number.isFinite(l.value)) return; l.min = Math.min(l.min, l.value); l.max = Math.max(l.max, l.value); list.push(l); };
+    if (!sch || schWhole) {
+      if (file.portfolio.priceBasis === 'yield') add({id: 'entry', group: 'Price and rent', label: 'Entry NIY', min: 3, max: 12, step: 0.05, value: numOr(file.portfolio.entryYieldPct, 6), show: pct(2), apply: (d, v) => { d.portfolio.entryYieldPct = v; d.portfolio.priceBasis = 'yield'; }});
+      else if (Number(file.portfolio.price) > 0) add(Object.assign({id: 'price', group: 'Price and rent', label: 'Purchase price', value: file.portfolio.price, show: money, apply: (d, v) => { d.portfolio.price = v; d.portfolio.priceBasis = 'price'; }}, around('price', Number(file.portfolio.price))));
+    }
+    if (!sch && !lha && Number(file.portfolio.annualRent) > 0) add(Object.assign({id: 'rent', group: 'Price and rent', label: 'Year one rent', value: file.portfolio.annualRent, show: (v) => money(v) + ' a year', apply: (d, v) => { d.portfolio.annualRent = v; }}, around('rent', Number(file.portfolio.annualRent))));
+    if (!sch && !direct) {
+      if (file.costs.runningCostsBasis === 'gbp') { if (Number(file.costs.runningCostsGbp) > 0) add(Object.assign({id: 'opexGbp', group: 'Price and rent', label: 'Running costs', value: file.costs.runningCostsGbp, show: (v) => money(v) + ' a year', apply: (d, v) => { d.costs.runningCostsGbp = v; }}, around('opexGbp', Number(file.costs.runningCostsGbp)))); }
+      else add({id: 'opex', group: 'Price and rent', label: 'Running costs, share of rent', min: 0, max: 60, step: 0.5, value: numOr(file.costs.runningCostsPct, Number(state.opexMargin) || 0), show: pct(1), apply: (d, v) => { d.costs.runningCostsPct = v; }});
+    }
+    add({id: 'ltv', group: 'Borrowing', label: 'Loan, share of the price', min: 0, max: 85, step: 1, value: numOr(file.debt.ltvPct, Number(state.ltv) || 0), show: pct(0), apply: (d, v) => { d.debt.ltvPct = v; }});
+    add({id: 'rate', group: 'Borrowing', label: 'Interest rate', min: 2, max: 12, step: 0.05, value: numOr(file.debt.debtRatePct, Number(state.interest) || 0), show: pct(2), apply: (d, v) => { d.debt.debtRatePct = v; }});
+    if (file.portfolio.route !== 'vacant') {
+      add({id: 'exit', group: 'Exit', label: 'Exit NIY', min: 3, max: 12, step: 0.05, value: exitSameAsEntry && entryYield != null ? Math.round(entryYield * 20) / 20 : numOr(file.assumptions.exitYieldPct, Number(state.exitYield) || 6), show: pct(2), apply: (d, v) => { d.assumptions.exitYieldPct = v; d.assumptions.exitYieldBasis = 'typed'; }});
+      add({id: 'hold', group: 'Exit', label: 'Hold', min: 12, max: 120, step: 3, value: numOr(file.debt.holdMonths, 36), show: (v) => v + ' months (' + (v / 12).toFixed(v % 12 ? 1 : 0) + (v === 12 ? ' year)' : ' years)'), apply: (d, v) => { d.debt.holdMonths = v; }});
+    }
+    add({id: 'growth', group: 'Exit', label: 'Rent growth', min: 0, max: 6, step: 0.25, value: numOr(file.assumptions.rentGrowthPct, Number(state.rentGrowth) || 0), show: (v) => Number(v).toFixed(2) + '% a year', apply: (d, v) => { d.assumptions.rentGrowthPct = v; }});
+    return list;
+  }
+  // Everything in the deal the sliders do not touch. When that changes (a new file, an edit in Inputs), the base starts again.
+  function pullFinger(levers) {
+    const c = JSON.parse(JSON.stringify(deal));
+    levers.forEach((l) => l.apply(c, 0));
+    c.portfolio.price = 0; c.portfolio.entryYieldPct = 0;
+    delete c.evidence; delete c.scenario; delete c.hurdles;
+    return levers.map((l) => l.id).join(',') + JSON.stringify(c);
+  }
+  function pullReady() {
+    if (!engaged || !deal) return null;
+    let levers = pullLevers(viewDeal());
+    const mark = pullFinger(levers);
+    if (!pullBase || mark !== pullMark) {
+      pullBase = null; levers = pullLevers(viewDeal());
+      pullBase = {}; levers.forEach((l) => { pullBase[l.id] = l.value; });
+      pullMark = mark; pullBaseOut = null;
+    }
+    return levers;
+  }
+  function pullMoved(levers) { return levers.some((l) => pullBase && pullBase[l.id] != null && Math.abs(l.value - pullBase[l.id]) > 1e-9); }
+  function pullFigures(result) {
+    const lf = lastFigures || {};
+    return {cleared: result && result.gates ? result.gates.filter((g) => g.status === 'pass').length : null, price: lf.price, noi: lf.noi, entry: entryYield == null ? null : entryYield / 100,
+      yoc: lf.yoc, unlevered: lf.unlevered, levered: lf.levered, multiple: lf.multiple, dscr: lf.dscr};
+  }
+  // The model run at the starting values, kept until the deal or the base changes.
+  function pullBaseRun(levers) {
+    if (!engaged || !deal || !pullBase) return null;
+    const copy = JSON.parse(JSON.stringify(deal));
+    levers.forEach((l) => { if (pullBase[l.id] != null) l.apply(copy, pullBase[l.id]); });
+    const key = JSON.stringify(copy) + '|' + scenario + '|' + JSON.stringify(evidence);
+    if (pullBaseOut && pullBaseOut.key === key) return pullBaseOut.figs;
+    const keep = holdAll();
+    try { deal = copy; const result = current(); pullBaseOut = {key: key, figs: result && !result.error ? pullFigures(result) : null}; }
+    catch (error) { pullBaseOut = {key: key, figs: null}; }
+    finally { putBack(keep); }
+    return pullBaseOut.figs;
+  }
+  function pullDelta(now, was, kind, betterUp) {
+    if (was == null || now == null || !isFinite(now) || !isFinite(was)) return '';
+    const d = now - was;
+    const tiny = kind === 'money' ? Math.abs(d) < 0.5 : kind === 'count' ? d === 0 : kind === 'x' ? Math.abs(d) < 0.005 : Math.abs(d) < 0.00005;
+    if (tiny) return '<small class="dp-d">No change</small>';
+    const size = kind === 'money' ? '£' + Math.round(Math.abs(d)).toLocaleString('en-GB') : kind === 'count' ? String(Math.abs(d)) : kind === 'x' ? Math.abs(d).toFixed(2) + 'x' : Math.abs(d * 100).toFixed(1) + ' pts';
+    return '<small class="dp-d' + (betterUp == null ? '' : (d > 0) === betterUp ? ' up' : ' down') + '">' + (d > 0 ? '▲ +' : '▼ −') + size + '</small>';
+  }
+  // The band at the top of the Summary: the verdict in one sentence, and the four figures to watch.
+  function pullBandHtml(result, verdictWord, tone, levers) {
+    const f = pullFigures(result), base = levers && pullMoved(levers) ? pullBaseRun(levers) : null;
+    const num = (t) => '<em class="num">' + esc(t) + '</em>';
+    const gbp = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
+    const pc = (v) => (v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%');
+    const fails = result.gates.filter((g) => g.status === 'fail'), waits = result.gates.filter((g) => g.status === 'amber');
+    const at = f.price > 0 ? ' at ' + num(gbp(f.price)) : '';
+    const tight = result.binding ? (PLAIN[result.binding.n] ? PLAIN[result.binding.n][0] : result.binding.name) : '';
+    const said = verdictWord === 'PASS' ? 'This deal clears all ' + num('14') + ' hurdles' + at + ', returning ' + num(pc(f.levered)) + ' a year after the loan.'
+      : verdictWord === 'FAIL' ? 'This deal fails ' + num(fails.length + ' of 14') + ' hurdles' + at + '.' + (tight ? ' Tightest: ' + esc(tight.charAt(0).toLowerCase() + tight.slice(1)) + '.' : '')
+      : 'The numbers clear every hurdle' + at + '; ' + num(String(waits.length)) + ' still ' + (waits.length === 1 ? 'needs' : 'need') + ' evidence on file.';
+    const box = (label, value, d) => '<div class="deal-box"><span>' + esc(label) + '</span><b>' + esc(value) + '</b>' + (d || '') + '</div>';
+    const b = base || {};
+    return '<section class="deal-band ' + tone + '" id="deal-band"><div class="deal-band-say"><p class="bd-kicker">Verdict <b class="deal-pill ' + tone + '">' + esc(verdictWord) + '</b></p><h2>' + said + '</h2><p>' + esc(nextStep(result)) + '</p></div>'
+      + '<div class="deal-band-figs">' + box('Hurdles cleared', f.cleared == null ? '—' : f.cleared + ' of 14', pullDelta(f.cleared, b.cleared, 'count', true))
+      + box('Return before the loan', pc(f.unlevered), pullDelta(f.unlevered, b.unlevered, 'pts', true))
+      + box('Return after the loan', pc(f.levered), pullDelta(f.levered, b.levered, 'pts', true))
+      + box('Interest cover', f.dscr == null ? '—' : Number(f.dscr).toFixed(2) + 'x', pullDelta(f.dscr, b.dscr, 'x', true)) + '</div></section>';
+  }
+  function pullHtml(result, levers) {
+    const f = pullFigures(result), moved = pullMoved(levers), b = (moved ? pullBaseRun(levers) : null) || {};
+    const gbp = (v) => (v == null || !isFinite(v) ? '—' : '£' + Math.round(Number(v) || 0).toLocaleString('en-GB'));
+    const pc = (v) => (v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%');
+    let group = '';
+    const rows = levers.map((l) => {
+      const head = l.group !== group ? '<h4 class="dp-group">' + esc(group = l.group) + '</h4>' : '';
+      const was = pullBase && pullBase[l.id] != null && Math.abs(l.value - pullBase[l.id]) > 1e-9 ? '<small class="dp-was">was ' + esc(l.show(pullBase[l.id])) + '</small>' : '<small class="dp-was"></small>';
+      return head + '<label class="dp-slide"><span>' + esc(l.label) + '</span><span data-pullwas="' + l.id + '">' + was + '</span><output data-pullout="' + l.id + '">' + esc(l.show(l.value)) + '</output>'
+        + '<input type="range" id="deal-pull-' + l.id + '" data-pull="' + l.id + '" min="' + l.min + '" max="' + l.max + '" step="' + l.step + '" value="' + l.value + '" aria-label="' + esc(l.label) + '"></label>';
+    }).join('');
+    const row = (label, value, d) => '<div class="dp-row"><span>' + esc(label) + '</span><b>' + esc(value) + '</b>' + (d || '<small class="dp-d"></small>') + '</div>';
+    const live = '<h2>Results</h2><p class="foot">' + (moved ? 'Each change is measured from the figures you started with.' : 'Drag a slider and each figure shows its change.') + '</p>'
+      + row('Purchase price', gbp(f.price), pullDelta(f.price, b.price, 'money', null))
+      + row('Rent after costs (NOI)', gbp(f.noi), pullDelta(f.noi, b.noi, 'money', true))
+      + row('Entry NIY', pc(f.entry), pullDelta(f.entry, b.entry, 'pts', true))
+      + row('Yield on cost', pc(f.yoc), pullDelta(f.yoc, b.yoc, 'pts', true))
+      + row('Return before the loan', pc(f.unlevered), pullDelta(f.unlevered, b.unlevered, 'pts', true))
+      + row('Return after the loan', pc(f.levered), pullDelta(f.levered, b.levered, 'pts', true))
+      + row('Equity multiple', f.multiple == null ? '—' : Number(f.multiple).toFixed(2) + 'x', pullDelta(f.multiple, b.multiple, 'x', true))
+      + row('Interest cover', f.dscr == null ? '—' : Number(f.dscr).toFixed(2) + 'x', pullDelta(f.dscr, b.dscr, 'x', true))
+      + row('Hurdles cleared', f.cleared == null ? '—' : f.cleared + ' of 14', pullDelta(f.cleared, b.cleared, 'count', true));
+    const locked = viewDeal()._schedule ? '<p class="foot">The price, rent and costs come from the property schedule, so they have no slider here.</p>' : '';
+    return '<div class="dp-grid"><section class="bd-chart dp-pull"><div class="dp-head"><h2>Pull the assumptions</h2><span class="spacer"></span>'
+      + '<button type="button" class="btn sec dv-mini" id="deal-pull-reset"' + (moved ? '' : ' disabled') + '>Reset</button><button type="button" class="btn sec dv-mini" id="deal-pull-keep"' + (moved ? '' : ' disabled') + ' title="Treat the figures as they are now as the starting point.">Keep as the base</button></div>'
+      + '<p class="foot">Drag a slider. The verdict and every figure on this page follow as you move it.</p>' + rows + locked + '</section>'
+      + '<section class="bd-chart dp-live" id="deal-live">' + live + '</section></div>';
+  }
+  // While a slider is being dragged: run the model and swap in the new figures, leaving the sliders where they are.
+  function pullLive(node) {
+    const result = current();
+    const next = document.createElement('div');
+    next.innerHTML = html(result);
+    ['#deal-band', '#deal-live', '#deal-rest'].forEach((sel) => { const a = node.querySelector(sel), b = next.querySelector(sel); if (a && b) { a.className = b.className; a.innerHTML = b.innerHTML; } });
+    next.querySelectorAll('[data-pullout]').forEach((out) => { const a = node.querySelector('[data-pullout="' + out.dataset.pullout + '"]'); if (a) a.textContent = out.textContent; });
+    next.querySelectorAll('[data-pullwas]').forEach((out) => { const a = node.querySelector('[data-pullwas="' + out.dataset.pullwas + '"]'); if (a) a.innerHTML = out.innerHTML; });
+    ['#deal-pull-reset', '#deal-pull-keep'].forEach((sel) => { const a = node.querySelector(sel), b = next.querySelector(sel); if (a && b) a.disabled = b.disabled; });
+  }
   function viewDeal() {
     return engaged && deal ? resolve(deal) : blankDeal();
   }
@@ -1194,9 +1338,10 @@
         + '</div></section>';
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
-      pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + niyWork + strip + needs + storyHtml(lease) + sensitivityHtml(lf.exitSens) + gridHtml() + yearsHtml(lf.years) + rentsHtml()
-        + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
+      const pull = pullReady();
+      pane = pullBandHtml(result, verdictWord, tone, pull) + (pull ? pullHtml(result, pull) : figs)
+        + '<div class="deal-rest" id="deal-rest">' + niyWork + strip + needs + storyHtml(lease) + sensitivityHtml(lf.exitSens) + gridHtml() + yearsHtml(lf.years) + rentsHtml()
+        + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article></div>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
   }
@@ -1613,6 +1758,27 @@
       apply(deal);
       remember();
     };
+    // Sliders: every movement runs the model and swaps in the figures; letting go saves the deal and redraws the page.
+    node.querySelectorAll('[data-pull]').forEach((input) => {
+      const move = (final) => {
+        const lever = (engaged && deal ? pullLevers(viewDeal()) : []).find((l) => l.id === input.dataset.pull);
+        if (!lever) return;
+        lever.apply(deal, Number(input.value));
+        if (final) { cancelAnimationFrame(pullFrame); pullFrame = 0; remember(); if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint(); }
+        else if (!pullFrame) pullFrame = requestAnimationFrame(() => { pullFrame = 0; pullLive(node); });
+      };
+      input.oninput = () => move(false);
+      input.onchange = () => move(true);
+    });
+    const pullReset = node.querySelector('#deal-pull-reset');
+    if (pullReset) pullReset.onclick = () => {
+      if (!engaged || !deal || !pullBase) return;
+      pullLevers(viewDeal()).forEach((l) => { if (pullBase[l.id] != null) l.apply(deal, pullBase[l.id]); });
+      remember();
+      if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint();
+    };
+    const pullKeep = node.querySelector('#deal-pull-keep');
+    if (pullKeep) pullKeep.onclick = () => { pullBase = null; schedulePaint(); };
     // Property schedule: one row per home. Every change is written to the deal file and the model runs again.
     const S = window.DealSchedule;
     const rerun = () => setTimeout(() => { if (typeof uwUpdate === 'function') uwUpdate(); else schedulePaint(); }, 0);
