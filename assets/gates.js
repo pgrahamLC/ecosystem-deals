@@ -738,6 +738,20 @@
   };
 
   // Rents, home by home: what is paid today, the scheme bracket from the landlord rent card, and any repositioned screen rent.
+  // Lease profile, rental income and where the value comes from, drawn from the model's own monthly schedule.
+  function storyHtml(route) {
+    if (!window.DealStory || typeof UW === 'undefined' || !UW.compute || !UW.state) return '';
+    let base = null;
+    try { base = UW.compute(UW.state); } catch (error) { return ''; }
+    const out = window.DealStory.fromSchedule(base, {entryYieldPct: entryYield, exitYieldPct: Number(UW.state.exitYield), purchaserPct: Number(UW.state.exitPurchaserPct) || 0});
+    if (!out.ok) return '';
+    const term = leaseTerm === '' || !Number.isFinite(Number(leaseTerm)) ? null : Number(leaseTerm);
+    return window.DealStory.html({route: route, growthPct: UW.state.rentGrowth}, out, {
+      leaseYears: term, leaseMin: config && Number(config.leaseTermMin) > 0 ? Number(config.leaseTermMin) : null, leaseHint: 'Type it in Hurdle settings.',
+      breakMonths: engaged && deal && deal.incomeHold ? numOr(deal.incomeHold.leaseBreakMonths, 0) : null, rentStatus: UW.state.rent_status || '',
+      width: (document.querySelector('.deal-pane') || document.getElementById('deal_view') || document.body).clientWidth
+    });
+  }
   function rentsHtml() {
     const src = engaged ? ((catalogue && catalogue.homes) || (deal && deal.homes)) : null;
     if (!Array.isArray(src) || !src.length || !window.RentCard) return '';
@@ -1181,7 +1195,7 @@
     } else {
       const worseLine = engaged && (file.assumptions.downsideExitYieldPct !== '' || file.assumptions.downsideRentCutPct !== '') ? 'The worse case uses the exit NIY and the rent cut you typed.' : 'The worse case is an exit NIY 0.5 points higher and rent 10% lower.';
       pane = '<section class="deal-verdict2 ' + tone + '"><b class="verdict-badge lg ' + tone + '">' + esc(verdictWord) + '</b><div><h2>' + esc(verdictWord === 'PASS' ? 'This deal clears all 14 hurdles.' : verdictWord === 'FAIL' ? 'This deal does not clear the hurdles.' : verdictWord === 'NEEDS EVIDENCE' ? 'The numbers clear every hurdle; the evidence is still needed.' : 'This deal is not decided yet.') + '</h2><p>' + esc(nextStep(result)) + '</p></div></section>'
-        + figs + niyWork + strip + needs + sensitivityHtml(lf.exitSens) + gridHtml() + yearsHtml(lf.years) + rentsHtml()
+        + figs + niyWork + strip + needs + storyHtml(lease) + sensitivityHtml(lf.exitSens) + gridHtml() + yearsHtml(lf.years) + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article>';
     }
     return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';

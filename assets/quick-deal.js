@@ -5,7 +5,7 @@
   const body = document.getElementById('deal_body');
   if (!body || !document.getElementById('deal_view') || !window.QuickModel) return;
   const KEY = 'ed_quick_model';
-  const DEFAULTS = {name: '', route: 'LHA', basis: 'price', price: '', niyPct: '', rent1: '', opexPct: '', growthPct: '', costsPct: '6.8', ltvPct: '50', ratePct: '6.5', loanType: 'io', termYears: '25', entryMonth: '', exitMonth: '', exitYieldPct: '6', saleCostsPct: '3', reviewEvery: '', reviewType: 'off', reviewUpliftPct: '', reviewCapPct: '', reviewCollarPct: '', rentFreeMonths: '', rentFreeOpex: 'off', headlease: 'off', headleaseRent: '', headleaseEvery: '', headleaseUpliftPct: '', headleaseTerm: '', groundBasis: 'off', groundRent: '', groundPct: '', groundEvery: '', groundUpliftPct: '', scBasis: 'off', scPsf: '', scTotal: '', scRecoverPct: '', nia: '', gia: '', capexBasis: 'amount', capexAmount: '', capexPct: '', renoPsf: '', renoArea: 'gia', capexFrom: '', capexTo: '', acqAmount: '', acqFeePct: '', acqExitFeePct: '', acqDraw: '', acqRepay: '', acqInterest: 'serviced', acqRefiMonth: '', acqRefiAmount: '', acqRefiLtvPct: '', acqRefiRatePct: '', acqRefiFeePct: '', devBasis: 'off', devAmount: '', devLtcPct: '', devRatePct: '', devFeePct: '', devExitFeePct: '', devDrawFrom: '', devDrawTo: '', devRepay: '', devInterest: 'rolled'};
+  const DEFAULTS = {name: '', route: 'LHA', basis: 'price', price: '', niyPct: '', rent1: '', opexPct: '', growthPct: '', costsPct: '6.8', ltvPct: '50', ratePct: '6.5', loanType: 'io', termYears: '25', entryMonth: '', exitMonth: '', exitYieldPct: '6', saleCostsPct: '3', reviewEvery: '', reviewType: 'off', reviewUpliftPct: '', reviewCapPct: '', reviewCollarPct: '', leaseYears: '', rentFreeMonths: '', rentFreeOpex: 'off', headlease: 'off', headleaseRent: '', headleaseEvery: '', headleaseUpliftPct: '', headleaseTerm: '', groundBasis: 'off', groundRent: '', groundPct: '', groundEvery: '', groundUpliftPct: '', scBasis: 'off', scPsf: '', scTotal: '', scRecoverPct: '', nia: '', gia: '', capexBasis: 'amount', capexAmount: '', capexPct: '', renoPsf: '', renoArea: 'gia', capexFrom: '', capexTo: '', acqAmount: '', acqFeePct: '', acqExitFeePct: '', acqDraw: '', acqRepay: '', acqInterest: 'serviced', acqRefiMonth: '', acqRefiAmount: '', acqRefiLtvPct: '', acqRefiRatePct: '', acqRefiFeePct: '', devBasis: 'off', devAmount: '', devLtcPct: '', devRatePct: '', devFeePct: '', devExitFeePct: '', devDrawFrom: '', devDrawTo: '', devRepay: '', devInterest: 'rolled'};
   const ROUTES = ['LHA', 'Council lease', 'Home Office provider', 'Mack Living', 'Office', 'Other'];
   let state = Object.assign({}, DEFAULTS);
   let holdOpen = false;
@@ -86,6 +86,7 @@
       choice('reviewType', 'Rent review', [['off', 'Off, use annual growth'], ['fixed', 'Fixed uplift'], ['index', 'RPI or CPI']]) +
       (reviewOn ? field('reviewEvery', 'Years between reviews', 'For example 5') + field('reviewUpliftPct', indexed ? 'Assumed RPI or CPI, % a year' : 'Uplift at each review, %', indexed ? 'For example 3' : 'For example 10') + field('reviewCapPct', indexed ? 'Cap, % a year' : 'Cap on the uplift, %', 'Optional') + field('reviewCollarPct', indexed ? 'Collar, % a year' : 'Collar on the uplift, %', 'Optional. 0 is upwards only') : '') +
       '<p class="qm-hint">A review replaces the annual growth box. On an RPI or CPI review the cap and collar limit the annual rate, which is then compounded to the review. On a fixed uplift they limit the increase at the review itself.</p>' +
+      field('leaseYears', 'Lease length from rent start, years', 'For example 25') +
       field('rentFreeMonths', 'Rent-free at the start, months', '0 if none') +
       choice('rentFreeOpex', 'Opex during rent-free', [['off', 'Nil, it is a % of rent received'], ['passing', 'Accrue on the passing rent']]) +
       '<p class="qm-hint">Opex is a percentage of the rent received, so a rent-free month has no opex unless you accrue it on the passing rent. Headlease rent, a fixed ground rent and unrecovered service charge are paid either way.</p>' +
@@ -222,6 +223,13 @@
     if (flags.dev || flags.rolled) bits.push('Interest cover uses the interest accrued on both loans, including interest rolled up. Cash debt cover uses the cash interest and any scheduled principal, not a bullet repayment.');
     return bits.join(' ');
   }
+  // Lease length: what is typed here, or else the figure already in the hurdle settings below.
+  function leaseLength() {
+    const typed = String(state.leaseYears == null ? '' : state.leaseYears).trim();
+    const other = document.getElementById('deal-lease-term');
+    const raw = typed !== '' ? typed : other ? String(other.value || '').trim() : '';
+    return raw === '' ? null : Q.num(raw);
+  }
   function results() {
     const out = window.QuickModel.compute(state);
     if (!out.ok) {
@@ -302,7 +310,8 @@
         (amort ? 'Debt service cover ' + times(out.debtCover) + ' (interest alone ' + times(out.interestCover) + '). ' : coverDiff ? 'Interest cover ' + times(out.interestCover) + ' is accrued interest on both loans, including interest that is rolled up. Cash debt cover ' + times(out.debtCover) + ' is the cash interest and any scheduled principal. ' : 'Interest cover ' + times(out.interestCover) + '. ') +
         'Loan at exit ' + pct(out.exitLtv) + ' of value. Break even exit yield ' + pct(out.breakEvenYield) + '.'
       : 'Year one cash on cash ' + pct(out.cashOnCash) + ', ' + (amort ? 'debt service cover ' + times(out.debtCover) + ' (interest alone ' + times(out.interestCover) + ')' : 'interest cover ' + times(out.interestCover)) + ', loan at exit ' + pct(out.exitLtv) + ' of value, break even exit yield ' + pct(out.breakEvenYield) + '.';
-    return warn + tiles + areaLine(out) + table + screen +
+    const story = window.DealStory ? window.DealStory.html(state, out, {leaseYears: leaseLength(), leaseMin: config && Number(config.leaseTermMin) > 0 ? Number(config.leaseTermMin) : null, width: (host.querySelector('#qm_out') || host).clientWidth || 0}) : '';
+    return warn + tiles + areaLine(out) + story + table + screen +
       '<p class="qm-note">Monthly model, ' + out.months + ' months: in at the start of ' + esc(out.entryLabel) + ', last rent ' + esc(out.exitLabel) + ', sold at the start of ' + esc(out.saleLabel) + '. ' + rhythm + debtSentence + ' ' + exitText + ' IRR is the monthly rate compounded to a year. ' + tail +
       (checks.length ? ' The quick screen covers the numeric hurdles only. The lease, operator and evidence hurdles are in the full test below.' : '') + (extra ? ' ' + extra : '') + ' Screening research, not an investment recommendation.</p>';
   }
@@ -320,6 +329,11 @@
         save();
         if (rebuild.has(key)) { holdOpen = holdOpen || !!host.querySelector('.qm-more[open]'); paint(); }
         else paintResults();
+        if (key === 'leaseYears') {
+          // Keep hurdle 14 on the same lease length.
+          const other = document.getElementById('deal-lease-term');
+          if (other && String(other.value) !== String(el.value) && (el.value === '' || Number(el.value) >= 0)) { other.value = el.value; other.dispatchEvent(new Event('change', {bubbles: true})); }
+        }
       };
       el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', on);
     });
