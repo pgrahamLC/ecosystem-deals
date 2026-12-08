@@ -1587,6 +1587,15 @@
       if (!catalogue && keepDeal(deal.title || String(fileName || '').replace(/\.json$/i, '').replace(/[_-]+/g, ' '))) {
         fileMessage += ' It is saved on this computer as "' + deal.title + '": find it under File, Saved on this computer.';
         schedulePaint();
+        // With the team store on and a passcode already given here, the file is saved for the team too, so it
+        // shows on every computer without a second step.
+        if (team.on && teamPass()) {
+          const title = deal.title;
+          teamSave(title).then((out) => {
+            fileMessage += out.error ? ' Not saved for the team: ' + teamErr(out.error) : ' Also saved for the team: find it under File, Team deals.';
+            return teamRefresh();
+          });
+        }
       }
     } catch (error) {
       fileMessage = 'That file could not be read. Use a deal file with schema ed-deal-1.';
