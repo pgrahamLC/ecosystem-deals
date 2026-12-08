@@ -75,3 +75,15 @@ details p{margin:8px 0 0;color:var(--mut)}
 
 @media print{details>summary{font-weight:700}figure img{max-height:8.2in;width:auto;max-width:100%}.grid2{display:block}a{text-decoration:none}}
 @media print{tr,.q,.rule,.note,ol.steps li,.flow .col,dl>dt{break-inside:avoid}.flow{grid-template-columns:repeat(5,minmax(0,1fr))!important;break-inside:avoid}.flow .col{font-size:11px}figure{margin:10px 0}figure img{max-height:6.3in}.card{padding:10px 14px}body{line-height:1.45}}
+
+/* ---------- IC Platform look (assets/platform-chrome.css gives the bar and rail) ---------- */
+:root:not([data-theme="dark"]){--bg:#f5f6f8;--line:#e3e6ea;--mut:#6a7784;--faint:#98a3ae;--ink:#0f1b26;--grid:#eef0f3}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px}
+h1,h2,h3{font-family:"Site Serif","Iowan Old Style",Georgia,serif;font-weight:600;letter-spacing:-.005em}
+:root:not([data-theme="dark"]) h1,:root:not([data-theme="dark"]) h2,:root:not([data-theme="dark"]) h3{color:#021726}
+h1{font-size:26px}h2{font-size:20px}
+.wrap{max-width:1240px;margin:0;padding:24px 28px 64px}
+@media (max-width:860px){.wrap{padding:16px 18px 48px}}
+.toc{top:72px}
+html{scroll-padding-top:72px}
+@media (max-width:1100px){.toc{top:120px}html{scroll-padding-top:120px}}

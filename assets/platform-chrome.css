@@ -1,0 +1,39 @@
+/* Platform chrome for the stand-alone pages (Rates, the guides): the IC Platform's navy bar and left rail, the same
+   as platform/, the main site and Acquisitions. Only .lcp-bar and .lcp-rail are styled here, plus the page offset;
+   each page keeps its own content styles, brought to the platform's tokens in its own stylesheet. */
+@font-face{font-family:"Site Serif";src:url(fonts/source-serif-4-600.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+:root{--lcp-navy:#021726;--lcp-navy-2:#0b2a41;--lcp-navy-3:#183c58;--lcp-ink-2:#3d4b58;--lcp-mut:#6a7784;--lcp-faint:#98a3ae;--lcp-line:#e3e6ea;--lcp-sel:#eaf2fa;--lcp-rail:232px;
+  --lcp-serif:"Site Serif","Iowan Old Style",Georgia,serif;--lcp-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.lcp-bar{position:sticky;top:0;z-index:1200;display:flex;align-items:center;gap:16px;height:56px;padding:0 20px 0 18px;background:var(--lcp-navy);color:#fff;border-bottom:1px solid var(--lcp-navy-3);box-sizing:border-box;font-family:var(--lcp-sans)}
+.lcp-bar .brand img{height:28px;width:auto;display:block}
+.lcp-bar .prod{font:600 15px/1.2 var(--lcp-serif);color:#fff;padding-left:16px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap}
+.lcp-bar .prod em{font-style:normal;color:#9DC8ED}
+.lcp-bar .asof{margin-left:auto;font-size:12px;color:#b7c6d3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lcp-bar .btn-ghost{flex:none;border:1px solid rgba(255,255,255,.35);color:#fff;height:30px;line-height:28px;padding:0 12px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.lcp-bar .btn-ghost:hover{background:var(--lcp-navy-2)}
+.lcp-rail{font-family:var(--lcp-sans);box-sizing:border-box;background:#fff}
+.lcp-rail a{text-decoration:none}
+.lcp-rail .grp{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lcp-faint);margin:6px 10px 8px;display:block}
+.lcp-rail .sep{height:1px;background:var(--lcp-line);margin:14px 6px}
+.lcp-rail a.nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--lcp-ink-2);font-weight:600;font-size:14px;line-height:1.3;margin-bottom:2px}
+.lcp-rail a.nav .n{display:inline;font-size:11px;font-weight:600;color:var(--lcp-faint);width:16px;height:auto;flex:none;background:none;border-radius:0}
+.lcp-rail a.tool{display:block;padding:9px 10px 9px 36px;border-radius:8px;color:var(--lcp-mut);font-weight:500;font-size:13.5px;line-height:1.3;margin-bottom:2px}
+.lcp-rail a.subl{display:block;padding:6px 10px 6px 48px;border-radius:6px;color:var(--lcp-mut);font-size:13px;line-height:1.3}
+.lcp-rail a:hover{background:#f7f9fb;color:#0f1b26}
+.lcp-rail a.on{background:var(--lcp-navy);color:#fff;font-weight:600}
+.lcp-rail a.subl.on{background:var(--lcp-sel);color:var(--lcp-navy);font-weight:600}
+.lcp-rail a.home{display:none}
+@media (min-width:1101px){
+  body{padding-left:var(--lcp-rail)}
+  .lcp-bar{margin-left:calc(-1 * var(--lcp-rail))}
+  .lcp-rail{position:fixed;top:56px;left:0;bottom:0;width:var(--lcp-rail);z-index:1100;padding:18px 12px 24px;border-right:1px solid var(--lcp-line);overflow-y:auto}
+}
+@media (max-width:1100px){
+  .lcp-bar .prod em{display:none}
+  .lcp-rail{position:sticky;top:56px;z-index:1100;display:flex;gap:2px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--lcp-line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .lcp-rail .grp,.lcp-rail .sep,.lcp-rail a.nav,.lcp-rail a.subl:not(.on){display:none}
+  .lcp-rail a.home{display:block}
+  .lcp-rail a.tool,.lcp-rail a.home,.lcp-rail a.subl.on{flex:none;padding:8px 12px;margin:0;white-space:nowrap}
+}
+@media (max-width:560px){.lcp-bar .asof{display:none}.lcp-bar .btn-ghost{margin-left:auto}.lcp-bar{padding:0 14px;gap:12px}}
+@media print{.lcp-bar,.lcp-rail{display:none!important}body{padding-left:0!important}}
