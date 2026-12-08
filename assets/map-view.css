@@ -1,0 +1,61 @@
+/* Market > Map. The map is the page: one toolbar row, layer switches in a panel, the legend on the map,
+   and the area panel beside it at the same height. Light only, like the rest of the site. */
+/* The site caps every view at --site-width; this view sets the cap and gutter aside so the map can run edge to edge. */
+#map_view{--site-width:none;--site-gutter:0px}
+html body div#app #map_view>.sheet-head,html body div#app #map_view>main{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:max(24px,env(safe-area-inset-left,0px))!important;padding-right:max(24px,env(safe-area-inset-right,0px))!important;box-sizing:border-box}
+html body div#app #map_view>main{padding-top:0!important;padding-bottom:24px!important}
+#map_view>.sheet-head h1{font-size:24px!important;margin:0!important}
+#map_view>.sheet-head .bd-kicker{margin:0 0 2px!important}
+
+#map_view .mv-bar{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:12px!important;margin:10px 0 12px!important}
+#map_view .mv-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+#map_view .mv-field>span{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#52606d}
+#map_view .mv-field select{min-height:42px!important;min-width:190px;max-width:100%;border:1px solid #cfd9e2;border-radius:10px;background-color:#fff;font-size:14px;padding:0 12px}
+#map_view .mv-grow{flex:1 1 280px;max-width:440px}
+#map_view .mv-grow select{width:100%}
+
+#map_view .mv-layers{position:relative;margin-left:auto}
+#map_view .mv-layers>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-radius:10px;background:#021726;color:#fff;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+#map_view .mv-layers>summary::-webkit-details-marker{display:none}
+#map_view .mv-layers>summary:focus-visible{outline:2px solid #9DC8ED;outline-offset:2px}
+#map_view .mv-layers>summary b{background:#9DC8ED;color:#021726;border-radius:999px;padding:1px 8px;font-size:12px}
+#map_view .mv-layers>summary b:empty{display:none}
+#map_view .mv-layers-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:1200;width:min(360px,calc(100vw - 32px));display:grid;gap:2px;padding:8px;background:#fff;border:1px solid #dde4ea;border-radius:14px;box-shadow:0 18px 40px rgba(2,23,38,.18)}
+#map_view .mv-layers-panel label{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;font-size:13.5px;line-height:1.3;color:#021726;cursor:pointer;white-space:normal}
+#map_view .mv-layers-panel label:hover{background:#f4f6f8}
+
+#map_view .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px;align-items:stretch}
+#map_view .mv-stage{position:relative;min-width:0}
+#map_view #map_canvas{height:calc(100vh - 322px)!important;min-height:540px;border:1px solid #dde4ea!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(2,23,38,.08);isolation:isolate;background:#e9eef2}
+#map_view #map_canvas:focus{outline:none}
+#map_view #map_canvas:focus-visible{outline:2px solid #9DC8ED;outline-offset:2px}
+#map_view #map_side{height:calc(100vh - 322px);min-height:540px;max-height:none;overflow:auto;border-radius:16px;box-shadow:0 10px 30px rgba(2,23,38,.06);box-sizing:border-box}
+
+#map_view .mv-legend{position:absolute;left:12px;bottom:12px;z-index:2;max-width:min(560px,calc(100% - 24px));display:grid;gap:4px;padding:8px 12px;background:rgba(255,255,255,.95);border:1px solid #dde4ea;border-radius:12px;box-shadow:0 6px 20px rgba(2,23,38,.14);font-size:12px;color:#021726}
+#map_view .mv-legend>div{margin:0!important}
+#map_view .mv-legend>div:empty{display:none}
+#map_view .mv-legend #map_hint{color:#52606d}
+#map_view .mv-legend .grade-legend{margin:0!important;padding:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px}
+
+#map_view #map_side>h3{font-size:20px!important;margin:0 0 12px!important}
+#map_view #map_side>dl.kv:first-of-type:not(:has(dt:nth-of-type(4))){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto;grid-auto-flow:row;gap:0 8px!important;margin:0 0 16px!important}
+#map_view #map_side>dl.kv:first-of-type:not(:has(dt:nth-of-type(4)))>dt{grid-row:2;align-self:stretch;margin:0!important;padding:2px 10px 10px!important;background:#f4f6f8;border-radius:0 0 10px 10px;font-size:11px!important;line-height:1.35!important;color:#52606d!important;text-align:left!important}
+#map_view #map_side>dl.kv:first-of-type:not(:has(dt:nth-of-type(4)))>dd{grid-row:1;margin:0!important;padding:10px 10px 0!important;background:#f4f6f8;border-radius:10px 10px 0 0;font-size:24px!important;font-weight:700!important;color:#021726!important;text-align:left!important}
+#map_view #map_side>dl.kv:first-of-type:not(:has(dt:nth-of-type(4)))>:nth-of-type(1){grid-column:1}
+#map_view #map_side>dl.kv:first-of-type:not(:has(dt:nth-of-type(4)))>:nth-of-type(2){grid-column:2}
+#map_view #map_side>dl.kv:first-of-type:not(:has(dt:nth-of-type(4)))>:nth-of-type(3){grid-column:3}
+
+@media(max-width:1100px){
+  html body div#app #map_view>.sheet-head,html body div#app #map_view>main{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}
+  #map_view .mapgrid{grid-template-columns:minmax(0,1fr)}
+  #map_view #map_canvas{height:62vh!important;min-height:420px}
+  #map_view #map_side{height:auto;min-height:0}
+  #map_view .mv-legend{position:static;max-width:none;margin-top:8px;box-shadow:none}
+}
+@media(max-width:700px){
+  #map_view .mv-field,#map_view .mv-grow{flex:1 1 100%;max-width:none}
+  #map_view .mv-field select{width:100%;min-width:0}
+  #map_view .mv-layers{margin-left:0;width:100%}
+  #map_view .mv-layers>summary{display:flex;justify-content:space-between}
+  #map_view .mv-layers-panel{left:0;right:0;width:auto}
+}
