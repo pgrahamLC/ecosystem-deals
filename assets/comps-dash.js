@@ -160,6 +160,48 @@
       + (rows.length > 12 ? '<button type="button" class="cx-link" data-all="1">' + (ui.all ? 'Show the first 12' : 'Show all ' + rows.length) + '</button>' : '')
       + (hidden ? '<p class="cx-note">' + hidden + ' more ' + (hidden === 1 ? 'area has' : 'areas have') + ' fewer than 5 sales of this type in ' + cal.full + ' and are not ranked.</p>' : '') + '</div>';
   }
+  // ---------- five-year outlook (assets/forecast-model.js, assets/forecast-view.js) ----------
+  // Estimates from published regional forecasts, started from this cut's last full-year median rolled forward with the
+  // area's Land Registry index. Shown as an estimate, never as recorded data.
+  let fc = null, fcTried = false;
+  function loadForecast() {
+    if (fcTried || !window.ForecastView || !window.ForecastModel) return;
+    fcTried = true;
+    window.ForecastView.load('').then(function (d) { fc = d; paint(); }).catch(function () { fc = {missing: true}; paint(); });
+  }
+  // The postcode area behind the current cut: the district's letters, or the busiest area across a place's districts.
+  function areaCode(cal) {
+    const s = C().state, p = C().place();
+    if (s.level !== 'la') return (s.area.match(/^[A-Z]{1,2}/) || [''])[0];
+    const tally = {};
+    Object.keys((p && p.postcode_districts) || {}).forEach(function (d) { const a = (d.match(/^[A-Z]{1,2}/) || [''])[0], st = stat(p.postcode_districts[d], cal.full, 'all'); tally[a] = (tally[a] || 0) + (st ? st.n : 0); });
+    return Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; })[0] || '';
+  }
+  function fcType(type) { return type === 'F' ? 'F' : type === 'all' ? 'all' : 'H'; }
+  function outlook(years, cal, type) {
+    loadForecast();
+    const FM = window.ForecastModel, FV = window.ForecastView;
+    if (!FM || !FV) return '';
+    const title = 'Five-year outlook to ' + ((fc && fc.F && fc.F.horizon && fc.F.horizon.slice(-1)[0]) || 2031);
+    if (!fc) return '<div class="cx-card"><h2>' + title + '</h2><p class="cx-note">Loading published forecasts…</p></div>';
+    if (fc.missing) return '<div class="cx-card"><h2>' + title + '</h2><p class="cx-note">The forecast file could not be loaded, so no outlook is shown.</p></div>';
+    const area = areaCode(cal), t = fcType(type), now = stat(years, cal.full, type);
+    const roll = area && FM.rollForward(fc.hpi, area, t, cal.full);
+    const hist = cal.all.filter(function (y) { return y !== cal.partial; }).map(function (y) { const st = stat(years, y, type); return st ? {label: y, v: st.median} : null; }).filter(Boolean);
+    const start = now && roll ? now.median * roll.factor : now ? now.median : null;
+    const f = FM.priceForecast(fc.F, fc.hpi, {area: area, type: t, start: start, startLabel: roll ? 'Now' : cal.full});
+    const host = document.getElementById('cx_root');
+    const width = host && host.clientWidth ? Math.max(320, Math.min(980, host.clientWidth - 38)) : 720;
+    return FV.card({f: f, hist: hist, width: width, title: title + ', ' + areaLabel(),
+      sub: 'Median sold price for ' + esc({all: 'all homes', F: 'flats', T: 'terraced houses', S: 'semi-detached houses', D: 'detached houses'}[type]) + ', projected with published ' + esc(f.region || '') + ' forecasts (Savills, Knight Frank, JLL, OBR). The shaded side of the chart is an estimate. Downside and upside use this area\'s own price history.',
+      startNote: now ? cal.full + ' median ' + money(now.median) + (roll ? ', rolled forward to ' + roll.to + ' with the ' + area + ' Land Registry index' : '') : ''});
+  }
+  function rentOutlook(monthly) {
+    const FM = window.ForecastModel;
+    if (!FM || !fc || !fc.F || monthly == null) return null;
+    return FM.rentForecast(fc.F, {area: areaCode(calendar()), start: monthly});
+  }
+
   // Rent beside price: the open-market rent and the housing allowance for a 2-bed, both official monthly figures.
   function rentStrip() {
     const s = C().state, rents = s.rents, lha = s.lha;
@@ -169,11 +211,13 @@
     const allow = rate ? C().lhaAmount(rate, '2') : null;
     if (!area && allow == null) return '';
     const gap = area && allow != null ? area.b2 - allow : null;
+    const rf = area ? rentOutlook(area.b2) : null;
     const tile = function (label, value, sub) { return '<div class="cx-tile"><span>' + label + '</span><b>' + value + '</b><small>' + sub + '</small></div>'; };
     return '<div class="cx-card"><h2>Rent on a 2-bed, a month</h2><p class="cx-sub">Official figures for the area, not a rent for one street. The by-bedroom table is in the detail below.</p><div class="cx-tiles cx-tiles-3">'
       + (area ? tile('Open-market rent', money(area.b2), esc(council) + ' council, ' + esc(area.month || '') + (area.b2_annual_change != null ? ', ' + change(area.b2_annual_change / 100) + ' on the year' : '')) : '')
       + (allow != null ? tile('Housing allowance', money(allow), esc(brma) + ' rate, ' + esc((lha && lha.period) || '')) : '')
       + (gap != null ? tile('Allowance covers', Math.round(allow / area.b2 * 100) + '%', 'of the open-market rent. Gap ' + money(Math.abs(gap)) + ' a month') : '')
+      + (rf && rf.ok ? tile('Open-market rent, ' + rf.years[rf.years.length - 1] + ' <em class="cx-est">Estimate</em>', money(rf.base[rf.base.length - 1]), money(rf.low[rf.low.length - 1]) + ' to ' + money(rf.high[rf.high.length - 1]) + ' a month. ' + (rf.place === 'UK' ? 'UK' : esc(rf.place)) + ' forecasts from ' + esc(rf.sources.map(function (x) { return x.name; }).join(', ')) + ', Nov 2026. The housing allowance is set by government and not forecast.') : '')
       + '</div></div>';
   }
 
@@ -190,6 +234,7 @@
       + crumb()
       + tiles(years, cal, s.type)
       + '<div class="cx-two">' + trend(years, cal, s.type) + typeBars(years, cal, s.type) + '</div>'
+      + outlook(years, cal, s.type)
       + ranking(cal, s.type)
       + rentStrip()
       + '<div class="cx-foot"><button type="button" class="cx-btn" data-sales="1">See the individual sales</button></div>'
@@ -265,7 +310,7 @@
     '.cx-link{border:0;background:none;padding:8px 0 0;font:inherit;font-size:13.5px;color:' + HUE + ';text-decoration:underline;cursor:pointer}',
     '.cx-rank-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.cx-rank{display:grid;margin-top:4px}.cx-rank-row{display:grid;grid-template-columns:76px minmax(120px,1fr) 92px 92px 90px;gap:12px;align-items:center;border:0;border-top:1px solid #eef2f5;background:none;padding:8px 8px;margin:0 -8px;border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.cx-rank-h{cursor:default;border-top:0;font-size:11.5px;color:' + MUT + ';font-weight:600;padding-bottom:4px}.cx-rank-h span:nth-child(3),.cx-rank-h span:nth-child(4){text-align:right}.cx-rank-row.on{background:#eaf1f9}.cx-num{text-align:right;font-variant-numeric:tabular-nums}.cx-spark{width:84px;height:22px;display:block}',
     '@media(max-width:720px){.cx-rank-row{grid-template-columns:58px minmax(110px,1fr) 78px}.cx-rank-row>span:nth-child(4),.cx-rank-row>span:nth-child(5){display:none}.cx h1{font-size:22px}.cx-search input{width:150px}}',
-    '.cx-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:' + MUT + '}.cx-foot span{flex:1;min-width:260px}.cx-btn{padding:10px 16px;border-radius:10px;border:0;background:' + INK + ';color:#fff;font:inherit;font-weight:600;cursor:pointer}'
+    '.cx-est{font-style:normal;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;background:#fff6e0;color:#7a5200;margin-left:4px}.cx-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:' + MUT + '}.cx-foot span{flex:1;min-width:260px}.cx-btn{padding:10px 16px;border-radius:10px;border:0;background:' + INK + ';color:#fff;font:inherit;font-weight:600;cursor:pointer}'
   ].join('');
   document.head.appendChild(css);
 

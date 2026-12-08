@@ -7,7 +7,7 @@ The institutional front end for Investment Committee, senior management and inve
 1. **IC Overview**: position in 30 seconds, headline KPIs, priority opportunities, management priorities, pipeline by stage, geography and strategy.
 2. **Deal Pipeline**: every live opportunity, filterable by geography, asset type, strategy, partner, stage, risk and recommendation; table or stage board; CSV export.
 3. **Deal Analysis**: per deal, five tabs: investment summary, interactive underwriting (11 levers, base/downside/upside, sensitivities, max acceptable price, annual cash flow export), IC assessment (14 hurdles, conditions precedent, independent challenge, decision record), demand and readiness, evidence and audit.
-4. **Market Intelligence**: distress signals in four classes with source, date, reliability and verification; taxonomy coverage; debt-provider research; housing demand and rents by area; relationship register; data freshness and AI controls.
+4. **Market Intelligence**: distress signals in four classes with source, date, reliability and verification; taxonomy coverage; debt-provider research; housing demand and rents by area; a five-year price and rent outlook (estimates); relationship register; data freshness and AI controls.
 5. **Decisions and Actions**: IC register and decision log, workshop action tracker, governance (approved hurdles, house and platform assumptions, roles, register export/import, audit trail).
 
 Plus **presentation mode** (`#present`, one decision per screen, arrow keys) and the **IC paper** (`#paper/<deal>`, print or save as PDF).
@@ -20,6 +20,10 @@ No return is calculated here. `platform-model.js` calls `EngineModel` (`engine/e
 
 - `data/platform/assumptions.json`: stage probabilities (weighted pipeline), the hold band (Hold vs Decline) and the upside scenario. Labelled "not IC-approved" on screen.
 - `data/platform/workshop-actions.json`: the fifteen workshop priorities. Owners and deadlines start blank because none were recorded.
+
+## Five-year outlook (estimates)
+
+`assets/forecast-model.js` (tested in `assets/forecast-model.test.cjs`) projects prices and rents to 2031 from published forecasts in `data/market/forecasts.json` (Savills, Knight Frank, JLL, OBR, each with its date and link), starting from the HM Land Registry index in `data/valuation/hpi.json`. Base is the average of the forecasts for the region; downside and upside are one standard deviation of the area's own annual Land Registry change, widening with the square root of years, and never narrower than the published range. `assets/forecast-view.js` draws it on Sold prices, Market Intelligence → Price and rent outlook, and each deal's Investment summary. It is labelled as an estimate and does not feed the underwriting. Refresh `forecasts.json` when the houses publish new forecasts (usually November and spring).
 
 ## The register
 

@@ -419,10 +419,20 @@
     }).catch(function () { S.val.areas[r.area] = {missing: true}; }).then(function () { if (location.hash.indexOf('#deal/') === 0) route(); });
   }
   LCP.valueOf = valueOf;
+  // Five-year outlook on the comparable-sales valuation (assets/forecast-model.js). An estimate shown beside, never inside, the underwriting.
+  function outlookOf(d, val) {
+    const FM = window.ForecastModel, fc = LCP.outlookData && LCP.outlookData();
+    if (!FM || !fc) return {ok: false, reason: 'Loading published forecasts…'};
+    if (fc.missing) return {ok: false, reason: 'Forecast file not loaded.'};
+    if (val.state !== 'ok') return {ok: false, reason: 'No comparable-sales valuation to project: ' + val.text};
+    const type = window.ValuationModel.subjectOf(d.site).type === 'F' ? 'F' : 'H';
+    return FM.priceForecast(fc.F, fc.hpi, {area: window.ValuationModel.areaOf(d.postcode), type: type, start: val.value, startLabel: 'Now'});
+  }
+  LCP.outlookOf = outlookOf;
 
   function summaryTab(d) {
     const u = d.uw, r = u.run.result, a = u.assumptions, c = P.caseFor(d, {ok: true, irrLev: d.irrLev, netYield: d.netYield, gates: u.run.gates}, S.data.gates);
-    const val = valueOf(d);
+    const val = valueOf(d), fo = outlookOf(d, val);
     const failing = c.gates.filter(function (g) { return g.status === 'fail'; });
     const row = function (l, v, tag) { return '<tr><td>' + l + '</td><td class="n">' + v + '</td><td style="width:1%">' + (tag || '') + '</td></tr>'; };
     const est = '<span class="tag est">Assumed</span>', mod = '<span class="tag">Model</span>', ver = '<span class="tag ver">Listing</span>';
@@ -438,6 +448,7 @@
       + row('Acquisition price', money(d.asking, true), d.askingBasis === 'estimate' ? est : ver)
       + row('Recommended maximum price (all 14 hurdles, none failing)', d.ceiling == null ? (u.ceiling === undefined ? '<span class="missing">Working out…</span>' : 'No price clears') : money(d.ceiling, true), mod)
       + row('Market valuation (comparable sales)', val.state === 'ok' ? money(val.value, true) + ' <span style="color:var(--mut);font-weight:400">(' + money(val.low) + '–' + money(val.high) + ')</span>' : '<span class="missing">' + esc(val.text) + '</span>', val.state === 'ok' ? '<span class="tag">' + esc(val.v.confidence) + '</span>' : '')
+      + row('Market value in ' + (fo.ok ? fo.years[fo.years.length - 1] : '5 years') + ' (published forecasts)', fo.ok ? money(fo.base[fo.base.length - 1], true) + ' <span style="color:var(--mut);font-weight:400">(' + money(fo.low[fo.low.length - 1]) + '–' + money(fo.high[fo.high.length - 1]) + ')</span>' : '<span class="missing">' + esc(fo.reason) + '</span>', '<span class="tag est">Estimate</span>')
       + row('All-in cost (price, tax, fees, works)', money(u.allIn, true), mod)
       + row('Gross rent to Laurito, year one', money(u.rent, true), /^Rent stated/.test(u.incomeWhy) ? ver : est)
       + row('Net operating income, year one', money(u.noi, true), mod)
@@ -450,6 +461,7 @@
       + row('Hurdles', u.cleared + ' pass · ' + u.fails + ' fail · ' + (14 - u.cleared - u.fails) + ' conditional', mod)
       + row('Investment recommendation', LCP.recPill(d.rec), '<span class="tag">Platform rule</span>')
       + '</tbody></table><p style="font-size:12px;color:var(--mut);margin:10px 0 0">Income basis: ' + esc(u.incomeWhy) + ' Data confidence ' + esc(u.confidence) + ': ' + esc(u.confidenceWhy) + '.</p></div>'
+      + (fo.ok && window.ForecastView ? '<div style="margin-bottom:16px">' + window.ForecastView.card({f: fo, hist: [], width: 640, title: 'Five-year value outlook', sub: 'The comparable-sales valuation projected with published ' + esc(fo.region) + ' forecasts. For context only: the underwriting exit value (' + money(r.exitValue, true) + ' at ' + esc(r.exitLabel) + ') comes from the exit yield and is unchanged.', startNote: 'Comparable-sales valuation'}) + '</div>' : '')
       + '<div class="card"><div class="card-h"><h2>Outstanding diligence</h2><span class="note">' + c.diligence.length + ' items</span></div><ul class="bul">' + c.diligence.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
       + '</div><div>'
       + '<div class="card"><div class="card-h"><h2>Recommendation</h2>' + LCP.recPill(d.rec) + '</div><ul class="bul">' + d.rec.why.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'

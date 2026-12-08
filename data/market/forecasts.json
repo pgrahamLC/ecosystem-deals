@@ -1,0 +1,96 @@
+{
+  "updated": "2026-12-08",
+  "status": "Estimate. Published third-party forecasts, not verified data and not IC-approved.",
+  "horizon": [2027, 2028, 2029, 2030, 2031],
+  "start": "The latest HM Land Registry level on the site (data to October 2026) is taken as the end-2026 starting point.",
+  "method": [
+    "Base: the average of the published forecasts below for the region, year by year.",
+    "A forecaster that publishes only a UK figure is given a regional figure by adding Savills' regional differential for that year (Savills region minus Savills UK).",
+    "A forecaster that publishes a one-year figure and a five-year total is spread evenly over the remaining four years so that it compounds to the total it published.",
+    "Downside and upside: base minus and plus one standard deviation of this area's own annual Land Registry price change (from data/valuation/hpi.json), widening with the square root of years, and never narrower than the lowest and highest published forecast.",
+    "Rents: no regional rent forecast is published by Savills; UK figures are used, with JLL's Manchester figure for Greater Manchester postcodes. Downside and upside are the lowest and highest published forecast."
+  ],
+  "regions": {
+    "North West": ["M", "OL", "BL", "WN", "SK", "WA", "L", "PR", "CH", "CW", "BB", "FY", "LA", "CA"],
+    "West Midlands": ["B", "DY", "WS", "WV", "CV", "ST", "TF", "WR", "HR"],
+    "South West": ["BS", "BA", "GL", "EX", "PL", "TQ", "TA", "TR", "SN", "SP", "DT", "BH"]
+  },
+  "prices": [
+    {
+      "key": "savills",
+      "name": "Savills",
+      "title": "Mainstream residential forecasts 2027-2031 (average second-hand values)",
+      "published": "2026-11-04",
+      "url": "https://pdf.savills.com/HMU+-+November+2026.pdf",
+      "url_alt": "https://www.savills.co.uk/research_articles/229130/396135-0",
+      "annual": {
+        "UK": [-1.5, 3.5, 5.0, 5.0, 3.0],
+        "North West": [1.0, 5.0, 6.0, 6.0, 3.5],
+        "West Midlands": [-1.5, 4.0, 5.0, 5.0, 3.0],
+        "South West": [-3.0, 3.0, 5.0, 5.0, 3.0]
+      },
+      "five_year": {"UK": 15.8, "North West": 23.3, "West Midlands": 16.3, "South West": 13.5}
+    },
+    {
+      "key": "knightfrank",
+      "name": "Knight Frank",
+      "title": "UK Housing Market Forecast: Q4 2026 (second-hand, UK)",
+      "published": "2026-11-23",
+      "url": "https://www.knightfrank.co.uk/research/article/2026/11/uk-housing-market-forecast-q4-2026",
+      "first_year": {"UK": 1.0},
+      "five_year": {"UK": 14.2}
+    },
+    {
+      "key": "jll",
+      "name": "JLL",
+      "title": "Residential forecasts 2027-2031, as reported by Mortgage Solutions",
+      "published": "2026-11-19",
+      "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/19/rental-growth-expected-to-outperform-house-prices-over-next-five-years/",
+      "first_year": {"UK": 1.0, "North West": 3.0},
+      "five_year": {"UK": 16.5, "North West": 19.3}
+    },
+    {
+      "key": "obr",
+      "name": "OBR",
+      "title": "Economic and fiscal outlook, October 2026 (UK house prices), as reported by Mortgage Solutions",
+      "published": "2026-10-28",
+      "url": "https://obr.uk/efo/economic-and-fiscal-outlook-october-2026/",
+      "url_alt": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/10/28/autumn-budget-2026-obr-expects-mortgage-payments-to-reach-highest-share-of-disposable-income-since-2009/",
+      "annual": {"UK": [2.5, 2.75, 2.75, 2.75, 2.75]},
+      "note": "2.5% in 2027, then an average of 2.75% a year from 2028; the OBR does not publish regional forecasts."
+    }
+  ],
+  "rents": [
+    {
+      "key": "savills",
+      "name": "Savills",
+      "title": "Mainstream rental forecasts 2027-2031 (UK)",
+      "published": "2026-11-04",
+      "url": "https://pdf.savills.com/HMU+-+November+2026.pdf",
+      "annual": {"UK": [2.5, 2.75, 3.0, 3.0, 3.0]},
+      "five_year": {"UK": 15.1}
+    },
+    {
+      "key": "knightfrank",
+      "name": "Knight Frank",
+      "title": "UK Housing Market Forecast: Q4 2026 (UK rents)",
+      "published": "2026-11-23",
+      "url": "https://www.knightfrank.co.uk/research/article/2026/11/uk-housing-market-forecast-q4-2026",
+      "five_year": {"UK": 18.1}
+    },
+    {
+      "key": "jll",
+      "name": "JLL",
+      "title": "Residential forecasts 2027-2031, as reported by Mortgage Solutions",
+      "published": "2026-11-19",
+      "url": "https://www.mortgagesolutions.co.uk/mortgage-news/2026/11/19/rental-growth-expected-to-outperform-house-prices-over-next-five-years/",
+      "five_year": {"UK": 18.2, "Manchester": 22.3}
+    }
+  ],
+  "rent_places": {"Manchester": ["M"]},
+  "caveats": [
+    "Forecasts are other organisations' published views of average regional prices. They are not a forecast for one street or one property.",
+    "The local band uses a smoothed quarterly median from Land Registry sales, which understates true price volatility; a mix shift in what sold can move it as much as prices do.",
+    "Housing allowance (LHA) rates are set by government and are not forecast here. The underwriting model's rent and exit value are unchanged by this page."
+  ]
+}
