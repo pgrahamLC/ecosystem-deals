@@ -2,12 +2,15 @@
    the same header, menu, page width, cards, tiles, buttons, chips and tables. Rules are prefixed with "html body"
    so they win over the older per-app styles without rewriting them. */
 :root{
-  --site-bg:#f4f6f8;--site-card:#fff;--site-ink:#021726;--site-mut:#52606d;--site-faint:#8a97a3;--site-line:#e1e7ed;
+  --site-bg:#f2f3f7;--site-card:#fff;--site-ink:#021726;--site-mut:#52606d;--site-faint:#8a97a3;--site-line:#e2e5ea;
+  --site-hair:rgba(60,60,67,.13);--site-fill:rgba(118,118,128,.12);--site-shadow:0 0 0 1px rgba(2,23,38,.035),0 1px 3px rgba(2,23,38,.05);
   --site-brand:#021726;--site-accent:#9DC8ED;--site-soft:#eef3f9;
   --site-good:#1f6b4f;--site-goodbg:#e3f1ea;--site-bad:#a33b3b;--site-badbg:#f7e3e3;--site-warn:#8a5600;--site-warnbg:#fbefd6;
-  --site-radius:12px;--site-width:1280px;--site-gutter:24px;
-  --site-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --site-radius:14px;--site-width:1280px;--site-gutter:24px;
+  --site-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+/* The older stylesheets all set type through --sans, so the whole site follows the system typeface. */
+html:root{--sans:var(--site-font)}
 
 /* ---------- page ---------- */
 html body{background:var(--site-bg);color:var(--site-ink);font:14px/1.45 var(--site-font);font-variant-numeric:tabular-nums}
@@ -20,17 +23,21 @@ html body .lc-product span,html body .top .product span{display:none}
 html body .top .status,html body header #status,html body header .lc-status{margin-left:auto;color:#c5d5e2;font-size:12px}
 
 /* ---------- menu: one bar, one tab style ---------- */
-html body #nav2,html body nav.tabs{background:#fff;border-bottom:1px solid var(--site-line);margin:0}
-html body .mainnav,html body nav.tabs{display:flex;align-items:stretch;gap:2px;padding:0 calc(var(--site-gutter) - 12px);min-height:48px;border-bottom:0;position:static}
+html body #nav2,html body nav.tabs{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--site-hair);margin:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:1100}
+html body .mainnav{position:static}
+html body .mainnav,html body nav.tabs{display:flex;align-items:stretch;gap:2px;padding:0 calc(var(--site-gutter) - 12px);min-height:48px}
 html body .mainnav .mainb,html body nav.tabs > button,html body nav.tabs > .tab-link{display:inline-flex;align-items:center;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--site-mut);font:600 14px var(--site-font)!important;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;border-radius:0}
 html body .mainnav .mainb:hover,html body nav.tabs > button:hover,html body nav.tabs > .tab-link:hover{color:var(--site-ink)}
 html body .mainnav .mainb.on,html body nav.tabs > button.on{color:var(--site-ink)!important;border-bottom-color:var(--site-brand)!important}
 html body .mainnav .lc-guide{margin-left:auto}
 /* Market's own small bar and Buy's switch: the same pill style. */
 html body #lc_sub{padding:8px var(--site-gutter);background:#fff;border-bottom:1px solid var(--site-line);gap:4px}
-html body #lc_sub > button,html body #lc_sub .lc-more > button,html body .subbar button{height:30px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--site-mut);font:600 13px var(--site-font);cursor:pointer}
-html body #lc_sub > button.on,html body #lc_sub .lc-more > button.on,html body .subbar button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
-html body .subbar{display:inline-flex;gap:4px;margin:0 0 14px;padding:3px;border:1px solid var(--site-line);border-radius:999px;background:#fff}
+html body #lc_sub > button,html body #lc_sub .lc-more > button{height:30px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--site-mut);font:600 13px var(--site-font);cursor:pointer}
+html body #lc_sub > button.on,html body #lc_sub .lc-more > button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
+/* Segmented controls: a soft track with a white thumb, the same on every switch. */
+html body .subbar,html body .dv-seg,html body #deal_mode .dm-switch{display:inline-flex;gap:0;margin:0 0 14px;padding:2px;border:0;border-radius:10px;background:var(--site-fill);overflow:visible}
+html body .subbar button,html body .dv-seg button{height:32px;padding:0 16px;border:0!important;border-radius:8px;background:transparent;color:var(--site-ink);font:600 13px var(--site-font);cursor:pointer}
+html body .subbar button.on,html body .dv-seg button.on{background:#fff;color:var(--site-ink);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
 
 /* ---------- page width: content centred at one width on every page ---------- */
 html body main,html body #lc_screen,html body #distress_view,html body #deal_mode,html body #dev_body,html body .sheet-head{max-width:var(--site-width);margin-left:auto;margin-right:auto;box-sizing:border-box}
@@ -45,33 +52,33 @@ html body h3{font:700 15px/1.3 var(--site-font);color:var(--site-ink)}
 html body .bd-kicker,html body .kicker,html body .lc-kicker{font:600 11px var(--site-font);letter-spacing:.08em;text-transform:uppercase;color:var(--site-mut);margin:0 0 4px}
 
 /* ---------- cards and figure tiles ---------- */
-html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:none}
-html body .tile,html body .bd-tile,html body .kpi{background:var(--site-card);border:1px solid var(--site-line);border-radius:var(--site-radius);box-shadow:none;padding:14px 16px;text-align:left}
+html body .card,html body .bd-chart,html body article.bd-chart,html body .dv-sec{background:var(--site-card);border:1px solid transparent;border-radius:var(--site-radius);box-shadow:var(--site-shadow)}
+html body .tile,html body .bd-tile,html body .kpi,html body .cx-tile{background:var(--site-card);border:1px solid transparent;border-radius:var(--site-radius);box-shadow:var(--site-shadow);padding:14px 16px;text-align:left}
 html body .tile b,html body .bd-tile > b,html body .kpi b{display:block;font:700 24px/1.15 var(--site-font);color:var(--site-ink)}
 html body .tile span,html body .bd-tile > span,html body .kpi small{font-size:12.5px;color:var(--site-mut)}
 html body .tiles,html body .bd-kpis,html body .kpis{gap:12px}
 
 /* ---------- buttons ---------- */
-html body .btn,html body button.btn,html body a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-height:36px;padding:0 16px;border-radius:8px;border:1px solid var(--site-brand);background:var(--site-brand);color:#fff;font:600 13.5px var(--site-font);text-decoration:none;cursor:pointer;box-shadow:none}
-html body .btn.sec,html body .btn.alt{background:#fff;color:var(--site-ink);border-color:var(--site-line)}
-html body .btn.sec:hover,html body .btn.alt:hover{border-color:var(--site-mut)}
+html body .btn,html body button.btn,html body a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--site-brand);background:var(--site-brand);color:#fff;font:600 13.5px var(--site-font);text-decoration:none;cursor:pointer;box-shadow:none}
+html body .btn.sec,html body .btn.alt{background:var(--site-fill);color:var(--site-ink);border-color:transparent}
+html body .btn.sec:hover,html body .btn.alt:hover{background:rgba(118,118,128,.2)}
 html body .btn.sm,html body .btn.dv-mini{height:28px;min-height:28px;padding:0 10px;font-size:12.5px}
 
 /* ---------- filter chips ---------- */
-html body .chip,html body .src-chips button,html body .bd-row.chip{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--site-line);background:#fff;color:var(--site-ink);font:500 13px var(--site-font);cursor:pointer}
+html body .chip,html body .src-chips button,html body .bd-row.chip{height:32px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:var(--site-fill);color:var(--site-ink);font:500 13px var(--site-font);cursor:pointer}
 html body .chip.on,html body .src-chips button.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff}
 html body .chip b,html body .src-chips button b{font-weight:700;margin-left:4px}
 
 /* ---------- form fields outside the models' own grids ---------- */
-html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:36px;min-height:36px!important;padding:0 10px!important;border:1px solid var(--site-line);border-radius:8px;background:#fff;font:14px var(--site-font);color:var(--site-ink)}
+html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:36px;min-height:36px!important;padding:0 10px!important;border:1px solid var(--site-line);border-radius:10px;background:#fff;font:14px var(--site-font);color:var(--site-ink)}
 
 /* ---------- tables ---------- */
 html body table{font-size:13.5px}
-html body th{font:600 11.5px var(--site-font);letter-spacing:.04em;text-transform:uppercase;color:var(--site-mut);background:transparent}
-html body td,html body th{border-bottom:1px solid var(--site-line)}
+html body th{font:600 12px var(--site-font);letter-spacing:0;text-transform:none;color:var(--site-mut);background:transparent}
+html body td,html body th{border-bottom:1px solid var(--site-hair)}
 
 /* ---------- folds ---------- */
-html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid var(--site-line);border-radius:var(--site-radius);background:var(--site-card)}
+html body details.fold,html body details.how,html body details.bd-fold,html body details.lc-fold,html body details.tidy-fold{border:1px solid transparent;border-radius:var(--site-radius);background:var(--site-card);box-shadow:var(--site-shadow)}
 html body details.fold > summary,html body details.how > summary,html body details.bd-fold > summary,html body details.tidy-fold > summary{padding:12px 16px;font:600 14px var(--site-font);color:var(--site-ink);cursor:pointer}
 
 /* ---------- status colours, the same words and tints everywhere ---------- */
@@ -195,11 +202,14 @@ html body .page-band .bd-kicker,html body .bd-top .bd-kicker,html body .bd-top .
 html body .page-band .lede,html body .bd-top .lc-purpose,html body #entry_view .me-hero .me-purpose{font-size:14.5px;line-height:1.45;color:#c5d5e2;margin:8px 0 0;max-width:720px}
 html body .bd-top label,html body .cx-top label{color:#c5d5e2}
 html body .bd-top select,html body .cx-top input{border-color:transparent}
-html body .page-band .subbar{margin:0;border-color:transparent}
+html body .page-band .subbar,html body #deal_mode .dm-switch{margin:0;background:rgba(255,255,255,.14)}
+html body .page-band .subbar button{color:#fff}
+html body .page-band .subbar button.on{color:var(--site-ink)}
 /* Model: the title on the left, the Acquisition | Development switch on the right of the band. */
-html body #deal_mode .dm-switch{border-color:transparent}
-html body #deal_mode .dm-switch button.on{background:var(--site-accent);color:var(--site-ink)}
-html body #deal_mode .dm-switch button.on small{color:#21455f}
+html body #deal_mode .dm-switch button{border:0!important;border-radius:8px;background:transparent;color:#fff}
+html body #deal_mode .dm-switch button small{color:#c5d5e2}
+html body #deal_mode .dm-switch button.on{background:#fff;color:var(--site-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+html body #deal_mode .dm-switch button.on small{color:var(--site-mut)}
 html body #gates_root .dv-top .dv-title{display:none}
 
 /* Figures: larger numbers everywhere, and the first tile of a page's first row is the one to read. */
@@ -229,3 +239,69 @@ html body .tile.navy span{color:#c5d5e2}
 html body main#app .ctl{flex-wrap:wrap}
 html body main#app .ctl select{max-width:100%;min-width:0}
 html body #cx_root .cx-hero{font-size:clamp(26px,2.2vw,32px);color:#fff!important}
+
+/* ---------- calm, Apple-like detail ---------- */
+/* Lists read as rows: a hairline between, room to tap, a quiet chevron where a row opens something. */
+html body main#app .line{padding:11px 0;border-bottom:1px solid var(--site-hair);align-items:center}
+html body main#app .line:last-child{border-bottom:0}
+html body main#app .line > span:last-child{flex:none;white-space:nowrap;text-align:right}
+html body main#app .line .said{white-space:normal;flex:initial}
+html body main#app .card > .line.click > span:last-child::after{content:"›";margin-left:10px;color:var(--site-faint);font-size:18px;line-height:1;vertical-align:-1px}
+html body main#app .card > h2{margin:0 0 6px}
+/* The weekly brief: no coloured edge, the action in a soft inset. */
+html body .brief{border-left:1px solid transparent;padding:18px 20px}
+html body .brief h2{font-size:19px;line-height:1.3;margin:4px 0 10px}
+html body .brief-k{font:600 11px var(--site-font);letter-spacing:.08em;color:var(--site-mut)}
+html body .brief-a{background:var(--site-bg);border-radius:10px;padding:11px 14px;margin:10px 0 0}
+/* Folds: the arrow sits on the right like a disclosure row. */
+html body details.fold > summary{padding:14px 16px;border-radius:var(--site-radius)}
+html body details.fold > summary:hover{background:rgba(118,118,128,.06);border-radius:var(--site-radius)}
+html body tr.click:hover{background:rgba(118,118,128,.06)}
+html body .shortcuts .chip{display:inline-flex;align-items:center}
+
+/* ---------- figure rows never leave one tile alone on a line (tablet widths) ---------- */
+@media (min-width:700px) and (max-width:1100px){
+  html body .tiles:has(> :nth-child(5):last-child),html body .bd-kpis:has(> :nth-child(5):last-child),html body .kpis:has(> :nth-child(5):last-child),html body .cx-tiles:has(> :nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body .tiles:has(> :nth-child(6):last-child),html body .bd-kpis:has(> :nth-child(6):last-child),html body .kpis:has(> :nth-child(6):last-child),html body .cx-tiles:has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body .tiles:has(> :nth-child(5):last-child) > * ,html body .kpis:has(> :nth-child(5):last-child) > *{padding:12px}
+  /* Wide tables: drop the least-used column and give the name room. */
+  html body main#app .opt{display:none}
+  html body main#app .card.scroll > table td:first-child{min-width:200px}
+}
+@media (max-width:1100px){html body .scroll,html body .card.scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}}
+
+/* ---------- touch: every control is big enough for a finger, and nothing zooms on focus ---------- */
+@media (pointer:coarse){
+  html body a,html body button,html body summary,html body select,html body label,html body [data-site],html body [data-contract]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  html body .chip,html body .src-chips button,html body #lc_sub > button,html body #lc_sub .lc-more > button,html body .btn.sm,html body .btn.dv-mini{height:40px;min-height:40px}
+  html body .subbar button,html body .dv-seg button{height:38px}
+  html body .btn,html body button.btn,html body a.btn{height:44px;min-height:44px}
+  html body .btn.sm,html body .btn.dv-mini{padding:0 14px}
+  html body .ctl select,html body .ctl input[type=search],html body .ctl input[type=text],html body .ctl input:not([type]){height:44px;min-height:44px!important}
+  html body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),html body select,html body textarea{font-size:16px!important;min-height:40px}
+  html body input[type=checkbox],html body input[type=radio]{width:20px;height:20px}
+  html body input[type=range]{min-height:36px}
+  html body details > summary{min-height:44px;box-sizing:border-box}
+  html body .bd-bar,html body .bd-pair,html body .cx-bar-row,html body .tl-chip,html body .cx-link{min-height:40px}
+  html body main#app .line.click{min-height:48px}
+  html body td,html body th{padding-top:11px;padding-bottom:11px}
+  /* Nothing depends on hovering. */
+  html body tr.click:hover,html body details.fold > summary:hover{background:transparent}
+  html body tr.click:active,html body .line.click:active,html body details.fold > summary:active{background:rgba(118,118,128,.1)}
+}
+
+/* ---------- safe areas: the header clears the status bar when the site is on an iPad home screen ---------- */
+html body > header,html body > header.top,html body div#app > header{padding-top:env(safe-area-inset-top,0px);min-height:calc(56px + env(safe-area-inset-top,0px));padding-left:max(var(--site-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--site-gutter),env(safe-area-inset-right,0px))}
+html body #askd-fab{bottom:max(18px,env(safe-area-inset-bottom,0px))}
+html body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--site-brand);z-index:1300;pointer-events:none}
+/* Ask Deals opens above the menu bar. */
+html body #askd-fab{z-index:1150}
+html body #askd-pane{z-index:1200}
+/* Map on a tablet held sideways: with the controls under the menu, the map fills the rest of the screen. */
+@media (pointer:coarse) and (min-width:1101px){#map_view #map_canvas{height:calc(100dvh - 190px)!important;min-height:420px}#map_view #map_side{height:calc(100dvh - 190px);min-height:420px}}
+html body .btn{white-space:nowrap}
+html body .dv-seg{margin:0}
+/* Sold prices uses its own chips: give them the same look as every other filter chip. */
+html body .cx-chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid transparent;background:var(--site-fill);color:var(--site-ink);font:500 13px var(--site-font)}
+html body .cx-chip.on{background:var(--site-brand);border-color:var(--site-brand);color:#fff;font-weight:600}
+@media (pointer:coarse){html body .cx-chip{height:40px}}

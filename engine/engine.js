@@ -212,12 +212,12 @@
       + '<input type="search" data-f="q" placeholder="Search" value="' + esc(S.q) + '"><button type="button" class="btn sec" data-csv="1">CSV</button></div>';
     if (auto) h += '<p class="sub" style="margin:-4px 0 8px">' + esc(auto) + '</p>';
     h += noteBar();
-    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th>Partner</th><th></th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Property</th><th class="n">Guide</th><th class="n">Max bid</th><th class="n opt">vs guide</th><th class="n">Yield on cost</th><th class="n" title="Share of 300 simulations in which no hurdle fails at the guide price">Passes in</th><th>For contract</th><th class="opt">Partner</th><th></th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (s) {
       const c = bestContract(s), p = partnerFor(s, c), u = s.uw;
       h += '<tr class="click" data-site="' + esc(s.site.id) + '"><td><b>' + esc(s.site.address.split(',')[0]) + '</b><div class="sub">' + esc(s.site.town + ' · ' + homesText(s)) + (u.noMedian && !u.priceFlag ? ' · <span class="bad">no sold-price check</span>' : suspect(u) ? ' · <span class="bad">check tenure</span>' : '') + (s.site.channel === 'auction' && s.site.checked === false ? ' · <span class="bad" title="' + esc(s.site.uncheckedWhy || '') + '">figures not checked on lot page</span>' : '') + (u.mix && u.mix.assumed ? ' · <span class="bad">beds guessed</span>' : '') + (!matched(s) && passes(u) ? ' · <span class="good">numbers pass</span>' : '') + (s.site.edited ? ' · <span class="good">your figures</span>' : '') + '</div></td>'
-        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? PEND : k(u.ceiling)) + '</b></td><td class="n">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? PEND : '')) + '</td>'
-        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td>' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
+        + '<td class="n">' + k(u.price) + '</td><td class="n"><b>' + (u.ceiling === undefined ? PEND : k(u.ceiling)) + '</b></td><td class="n opt">' + vsGuide(u) + '</td><td class="n">' + pct(netYield(u)) + '</td><td class="n">' + (S.simRate[s.site.id] !== undefined ? chance(S.simRate[s.site.id]) : (passes(u) || (u.ceiling != null && u.ceiling >= u.price * 0.8) ? PEND : '')) + '</td>'
+        + '<td>' + (c ? esc(cut(short(c.req.name), 40)) + ' ' + stageTag(c.stage) : '<span class="faint">No contract on file for ' + esc(s.site.town || 'this town') + '</span>') + '</td><td class="opt">' + (p ? esc(p.name) + (p.calledOff ? ' ✓' : '') : '<span class="faint">—</span>') + '</td>'
         + '<td><button type="button" class="btn sec sm" data-noteadd="' + esc(s.site.id) + '">' + (inNote(s.site.id) ? '✓ Note' : '+ Note') + '</button></td></tr>';
     });
     if (!rows.length) h += '<tr><td colspan="9" class="faint">Nothing here.</td></tr>';
@@ -252,7 +252,7 @@
     if (S.cview === 'forecast') return h + forecastView();
     if (S.cview === 'analytics') return h + analyticsView();
     h += '<div class="ctl">' + chip('all', 'All', all.length) + ORDER.map(function (g) { return chip(g, E.GROUPS[g], n(g)); }).join('') + '</div>';
-    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage and evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th>Partners</th></tr></thead><tbody>';
+    h += '<div class="card scroll"><table><thead><tr><th>Contract</th><th>Stage and evidence</th><th class="n">Value</th><th>Rent</th><th>Term</th><th class="n">Pass</th><th class="opt">Partners</th></tr></thead><tbody>';
     const list = [];
     ORDER.forEach(function (g) {
       if (S.cf !== 'all' && S.cf !== g) return;
@@ -270,7 +270,7 @@
       h += '<tr class="click" data-contract="' + esc(c.id) + '"><td><b>' + esc(short(c.req.name)) + '</b>' + (src ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener" class="ext">↗</a>' : '') + '<div class="sub">' + esc(c.req.buyer) + '</div></td>'
         + '<td>' + stageTag(c.stage) + (c.stage.deadline ? '<div class="sub">closes ' + esc(day(c.stage.deadline)) + '</div>' : '') + '<div class="sub">' + (c.evidence.evidenced ? '<span class="good">✓</span> ' : '') + esc(c.evidence.label) + '</div></td><td class="n">' + k(+c.fw.value_gbp || null) + '</td>'
         + '<td class="sub" title="' + esc(lt.rent_basis || '') + '">' + esc(plain(lt.rent_basis, 44)) + '</td><td class="sub" title="' + esc(lt.term || '') + '">' + esc(plain(lt.term, 30)) + '</td>'
-        + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
+        + '<td class="n">' + (c.group === 'closed' ? '<span class="faint">—</span>' : good ? '<b class="good">' + good + '</b>' : '0') + '</td><td class="sub opt">' + c.req.holders.length + (placed ? ', ' + placed + ' with homes placed' : '') + '</td></tr>';
       if (S.open === c.id) h += '<tr class="open"><td colspan="7">' + contractDetail(c) + '</td></tr>';
     });
     return h + '</tbody></table></div>';
