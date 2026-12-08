@@ -143,7 +143,13 @@
     const b = (v, label) => '<button type="button" data-goview="' + v + '" class="' + (S.view === v ? 'on' : '') + '">' + label + '</button>';
     return '<div class="subbar">' + b('buy', 'Properties') + b('contracts', 'Contracts') + '</div>';
   }
-  function render() { app.dataset.view = S.view; if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.', buyBar()) : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.', buyBar()) : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view](); }
+  function render() {
+    if (PULL.drag) { PULL.later = true; return; }
+    // A redraw replaces the page, so a slider that had the keyboard is handed it back.
+    const act = document.activeElement, held = act && act.dataset && app.contains(act) ? act.dataset.pl : '';
+    app.dataset.view = S.view; if (S.R) app.innerHTML = (S.view === 'buy' ? pageHead('Buy', 'What to buy', 'Every live property, underwritten against the contracts it could serve, with the most to pay.', buyBar()) : S.view === 'contracts' ? pageHead('Buy', 'Contracts', 'The public contracts we could lease homes into: where each stands and when it opens.', buyBar()) : '') + {start: startPage, buy: buy, contracts: contracts, property: property, checks: checks}[S.view]();
+    if (held) { const again = app.querySelector('[data-pl="' + held + '"]'); if (again) again.focus({preventScroll: true}); }
+  }
   app.addEventListener('click', function (e) { const b = e.target.closest('[data-goview]'); if (b) show(b.dataset.goview); });
   function siteRow(id) { return S.R.sites.find(function (s) { return s.site.id === id; }); }
   // Monte Carlo pass rate for the shortlist (passes, or passes at a lower bid), one property at a time in the background.
@@ -590,59 +596,15 @@
   }
 
   // The Monday briefing (scripts/briefing/weekly.mjs): written by Claude from the engine's facts, or facts only.
-  function plainDates(text) { return String(text || '').replace(/\b\d{4}-\d{2}-\d{2}\b/g, function (d) { return day(d); }); }
-  function briefAge() { const b = S.briefing; return b && b.headline ? Math.round((Date.parse(S.R.today + 'T00:00:00Z') - Date.parse(String(b.generated) + 'T00:00:00Z')) / 86400000) : null; }
-  // headless: the headline is already the page title, so the card carries only the points and the action.
-  function briefCard(headless) {
-    const b = S.briefing;
-    if (!b || !b.headline) return '';
-    const age = briefAge();
-    // Notes on how the collection ran belong in the system guide, not on Home.
-    const points = (b.points || []).filter(function (p) { return !/^Auction coverage/i.test(p); });
-    if (headless && !points.length && !b.action) return '';
-    return (headless ? secHead('This week', 'Written ' + esc(day(b.generated))) + '<div class="card brief">'
-      : '<div class="card brief"><div class="brief-k">This week · ' + esc(day(b.generated)) + (age > 8 ? ' · <span class="bad">' + age + ' days old</span>' : '') + '</div>'
-      + '<h2>' + esc(plainDates(b.headline)) + '</h2>')
-      + (points.length ? '<ul>' + points.map(function (p) { return '<li>' + esc(plainDates(p)) + '</li>'; }).join('') + '</ul>' : '')
-      + (b.action ? '<p class="brief-a"><b>Do this week:</b> ' + esc(plainDates(b.action)) + '</p>' : '')
-      + '</div>';
-  }
-
-  // ---------- Start: who uses this, for what ----------
+  // ---------- Home: what the site does and where to go ----------
   function startPage() {
-    const lv = live();
     const all = pool();
     const pass = all.filter(LISTS.pass[1]);
-    const lower = all.filter(LISTS.lower[1]);
     const fc = E.forecast(S.R, S.data.bip);
     const now = fc[0].rows, soon = fc[1].rows;
-    const closing = lv.filter(function (c) { return c.daysLeft != null && c.daysLeft >= 0 && c.daysLeft <= 45; });
-    const top = pass.slice().sort(function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); }).slice(0, 3);
-    const check = all.filter(LISTS.check[1]);
-    // The page title is the news: this week's brief while it is fresh, otherwise the counts as a sentence.
-    const age = briefAge(), fresh = age != null && age <= 8;
     const plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
-    const said = fresh ? plainDates(S.briefing.headline)
-      : pass.length ? plural(pass.length, 'property passes', 'properties pass') + ' our hurdles and ' + plural(now.length, 'contract is', 'contracts are') + ' open for bids.'
-      : 'Nothing passes our hurdles yet: ' + plural(check.length, 'property needs', 'properties need') + ' checking and ' + plural(now.length, 'contract is', 'contracts are') + ' open for bids.';
-    let h = band('Home · ' + esc(day(fresh ? S.briefing.generated : S.R.today)), gold(said), 'What is ready to buy, what needs checking, and which contracts open or close soon.');
-    // Lead with what there is to act on: a count of nought goes to the end of the row, never the front.
-    const figs = [[pass.length, 'properties pass our hurdles', 'data-golist="pass"'], [check.length, 'pass, but check first', 'data-golist="check"'], [lower.length, 'pass at a lower bid', 'data-golist="lower"'],
-      [now.length, 'contracts open now' + (closing.length ? ', ' + closing.length + ' closing in 45 days' : ''), 'data-go="contracts"'], [soon.length, 'contracts opening in the next 6 months', 'data-go="contracts"']];
-    const lead = figs.filter(function (f) { return f[0] > 0; }).concat(figs.filter(function (f) { return !(f[0] > 0); }));
-    h += '<div class="tiles lead">' + lead.map(function (f, i) { return '<button type="button" class="tile' + (i === 0 ? ' hero' : '') + (f[0] > 0 ? '' : ' nil') + '" ' + f[2] + '><b>' + f[0] + '</b><span>' + f[1] + '</span></button>'; }).join('') + '</div>';
-    h += briefCard(fresh);
-    const loose = all.filter(function (s) { return !matched(s) && passes(s.uw); });
-    if (loose.length) h += '<p class="sub"><a href="#" data-golist="nocontract"><b>' + loose.length + ' more</b> clear the numbers in towns with no contract on file</a>: ' + esc(Array.from(new Set(loose.map(function (s) { return s.site.town; }))).join(', ')) + '.</p>';
-    // With nothing passing yet, show the nearest ones instead of an empty card.
-    const byRoom = function (a, b) { return ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); };
-    const near = top.length ? top : check.concat(lower).sort(byRoom).slice(0, 3);
-    h += secHead('On the list', '<a href="#" data-go="buy">All properties →</a>') + '<div class="' + (near.length ? 'two' : 'one') + '">' + (!near.length ? '' : '<div class="card"><h2>' + (top.length ? 'Ready to buy' : 'Nearest to a pass') + '</h2>'
-      + (near.length ? near.map(function (s) { const c = bestContract(s); return '<div class="line click" data-site="' + esc(s.site.id) + '"><span><b>' + esc(s.site.address.split(',')[0]) + '</b>, ' + esc(s.site.town) + '<div class="sub">' + esc(c ? short(c.req.name) : '') + '</div></span><span>' + k(s.uw.price) + ' → max ' + k(s.uw.ceiling) + '</span></div>'; }).join('') : '')
-      + '</div>') + '<div class="card"><h2>Closing and opening soon</h2>'
-      + now.concat(soon).slice(0, 6).map(function (r) { return '<div class="line click" data-contract="' + esc(r.contract.id) + '" data-goc="1"><span><b>' + esc(cut(short(r.contract.req.name), 52)) + '</b><div class="sub">' + esc(r.contract.req.buyer) + '</div></span><span class="sub">' + esc(nice(r.label)) + '</span></div>'; }).join('')
-      + '</div></div>';
-    // Where everything lives: one card for each part of the site.
+    let h = band('Acquisitions', 'Find, price and place homes for public housing contracts',
+      'Each property is priced against the contract it could serve and tested against our 14 hurdles.');
     const ICON = {
       buy: '<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/>',
       contracts: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/>',
@@ -650,54 +612,169 @@
       leads: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
       model: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/>',
       market: '<path d="M4 20V4M4 20h16"/><path d="m7.5 15 3.5-4 3 2.5 4.5-6.5"/>'};
-    const hub = function (key, title, text, attr) {
-      const inner = '<i class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[key] + '</svg></i><b>' + title + '</b><span>' + text + '</span><em>Open →</em>';
-      return attr.indexOf('href') === 0 ? '<a class="hub" ' + attr + '>' + inner + '</a>' : '<button type="button" class="hub" ' + attr + '>' + inner + '</button>';
+    let step = 0;
+    const hub = function (key, title, text, attr, count) {
+      step += 1;
+      const inner = '<i class="hub-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[key] + '</svg></i><small>' + (step === 1 ? 'Start here' : 'Step ' + step) + '</small><b>' + title + '</b><span>' + text + '</span>'
+        + '<em>' + (count ? '<i>' + esc(count) + '</i>' : '') + 'Open →</em>';
+      const cls = 'hub' + (step === 1 ? ' first' : '');
+      return attr.indexOf('href') === 0 ? '<a class="' + cls + '" ' + attr + '>' + inner + '</a>' : '<button type="button" class="' + cls + '" ' + attr + '>' + inner + '</button>';
     };
-    h += secHead('Where to go', '<a href="../landing/">Everything on one page →</a>') + '<div class="hubs">'
-      + hub('buy', 'What to buy', 'Every live property, with the most to pay for each.', 'data-go="buy"')
-      + hub('contracts', 'Contracts', 'The public contracts we could lease homes into, now and next.', 'data-go="contracts"')
-      + hub('property', 'A property', 'One property against its contract, and the note for committee.', 'data-go="property"')
-      + hub('leads', 'Leads', 'Owners who may have to sell, and what each could fit.', 'href="../index.html#leads"')
-      + hub('model', 'Model', 'Test a deal or a development against our hurdles.', 'href="../index.html#deal"')
-      + hub('market', 'Market', 'Prices, rents and yields by area, with the map.', 'href="../index.html#board"')
+    h += secHead('Where to go', '<a href="../guide/">How it works →</a>') + '<div class="hubs">'
+      + hub('buy', 'What to buy', 'Every property on the market, with the most we could pay for each.', 'data-go="buy"', plural(all.length, 'property', 'properties') + (pass.length ? ' · ' + pass.length + ' ready' : ''))
+      + hub('property', 'One property', 'Move the price, rent and loan and watch the result change.', 'data-go="property"')
+      + hub('contracts', 'Contracts', 'The public contracts we could lease homes into, now and next.', 'data-go="contracts"', now.length + ' open · ' + soon.length + ' opening soon')
+      + hub('leads', 'Leads', 'A map of owners who may have to sell, and what each could fit.', 'href="../index.html#leads"')
+      + hub('model', 'Model', 'Test a whole deal or a development against our hurdles.', 'href="../index.html#deal"')
+      + hub('market', 'Market', 'Prices, rents and yields by area.', 'href="../index.html#board"')
       + '</div>';
-    // Assumptions and exclusions are explained in the Guide, not under every page.
     return h;
   }
 
-  // ---------- Property ----------
+  // ---------- Property: inputs on the left, results on the right ----------
+  // The sliders are a what-if on this one property. The results follow the pointer; nothing is saved until Keep is pressed.
+  // drag: a slider is held, so a redraw asked for by something else (a simulation finishing) waits until it is let go.
+  const PULL = {id: null, v: {}, frame: 0, live: null, drag: false, later: false};
+  function pullCtx(v) {
+    const as = Object.assign({}, S.assumptions);
+    ['ltvPct', 'ratePct', 'exitYieldPct', 'holdYears'].forEach(function (key) { if (v[key] != null) as[key] = v[key]; });
+    return {gates: S.data.gates, rents: S.data.rents, prices: S.data.prices, assumptions: as};
+  }
+  function pullSite(site, v) {
+    if (v.price == null && v.rentPa == null && v.works == null) return site;
+    const x = Object.assign({}, site);
+    if (v.price != null) { x.guide = v.price; x.guideBasis = x.guideBasis || 'guide'; }
+    if (v.rentPa != null) x.rentPa = v.rentPa;
+    if (v.works != null) x.worksTotal = v.works;
+    return x;
+  }
+  // One slider per figure that moves the answer. Each range is built round the saved figure so it sits on a step.
+  function pullLevers(u) {
+    const a = u.assumptions, homes = Math.max(1, (u.mix && u.mix.units) || 1);
+    const span = function (base, step, share) { const n = Math.max(1, Math.floor(base * share / step)); return {min: Math.max(0, base - n * step), max: base + n * step, step: step}; };
+    const ps = u.price >= 2e6 ? 10000 : u.price >= 400000 ? 5000 : u.price >= 100000 ? 1000 : 500;
+    const rs = u.rent >= 100000 ? 500 : 100;
+    const works = (u.costs && u.costs.works && u.costs.works.total) || 0, ws = works >= 100000 ? 1000 : 500, wn = Math.floor(works / ws), wup = Math.max(wn, Math.ceil(20000 * homes / ws));
+    const pcShow = function (v) { return (+v).toFixed(2).replace(/\.?0+$/, '') + '%'; };
+    return [
+      Object.assign({id: 'price', group: 'This property', label: u.priceBasis === 'asking' ? 'Asking price' : 'Price', base: u.price, show: money}, span(u.price, ps, 0.5)),
+      Object.assign({id: 'rentPa', group: 'This property', label: 'Rent to us, a year', base: u.rent, show: money}, span(u.rent, rs, 0.4)),
+      {id: 'works', group: 'This property', label: 'Works cost', base: works, show: money, min: works - wn * ws, max: works + wup * ws, step: ws},
+      {id: 'ltvPct', group: 'Loan and exit', label: 'Loan to value', base: +a.ltvPct, show: pcShow, min: 0, max: 85, step: 1},
+      {id: 'ratePct', group: 'Loan and exit', label: 'Interest rate', base: +a.ratePct, show: pcShow, min: 2, max: 12, step: 0.05},
+      {id: 'exitYieldPct', group: 'Loan and exit', label: 'Exit yield', base: +a.exitYieldPct, show: pcShow, min: 3, max: 12, step: 0.05},
+      {id: 'holdYears', group: 'Loan and exit', label: 'Hold', base: +a.holdYears, show: function (v) { return v + ' year' + (+v === 1 ? '' : 's'); }, min: 1, max: 10, step: 1}
+    ].filter(function (l) { return isFinite(l.base) && l.max > l.min; });
+  }
+  function pullFigs(s, u, ceil) {
+    const r = u.run.result, g = u.run.gates, br = E.bridge(u);
+    const fails = g.gates.filter(function (x) { return x.status === 'fail'; }).map(function (x) { return x.n; });
+    return {ceil: ceil, price: u.price, room: ceil && u.price ? ceil / u.price - 1 : null, allIn: u.allIn, yoc: netYield(u), netCash: br.netCash, coc: br.cashOnCash,
+      levered: r.leveredIrr, multiple: r.multiple, cleared: g.cleared, fails: fails, ok: u.verdict.key !== 'fail', wait: unready({uw: u, site: s.site})};
+  }
+  function pullVerdict(f) {
+    const v = f.ok ? (f.wait ? ['wait', '⚠ Numbers pass, figures not ready'] : ['ok', '✓ Passes at ' + k(f.price)]) : ['no', f.fails.length ? '✕ Fails hurdle ' + f.fails.join(', ') : '✕ Fails on lease term'];
+    return '<span class="verdict ' + v[0] + '">' + v[1] + '</span>';
+  }
+  function pullSaid(name, basis, f) {
+    return f.ceil ? (f.ceil >= f.price ? name + ': pay up to ' + k(f.ceil) + ' against a ' + basis + ' of ' + k(f.price) + '.' : name + ': worth ' + k(f.ceil) + ' at most, below the ' + basis + ' of ' + k(f.price) + '.') : name + ': no price works on this contract.';
+  }
+  function pullDelta(now, was, kind, betterUp) {
+    if (was == null || now == null || !isFinite(now) || !isFinite(was)) return '<small class="dp-d"></small>';
+    const d = now - was, tiny = kind === 'money' ? 0.5 : kind === 'x' ? 0.005 : kind === 'count' ? 0.5 : 0.0005;
+    if (Math.abs(d) < tiny) return '<small class="dp-d"></small>';
+    const size = Math.abs(d), text = (d > 0 ? '+' : '−') + (kind === 'money' ? money(size) : kind === 'x' ? size.toFixed(2) + 'x' : kind === 'count' ? size : (size * 100).toFixed(1) + ' pts');
+    return '<small class="dp-d ' + ((d > 0) === betterUp ? 'up' : 'down') + '">' + text + '</small>';
+  }
+  function pullOut(f, b) {
+    b = b || {};
+    const row = function (label, value, d, lead) { return '<div class="dp-row' + (lead ? ' lead' : '') + '"><span>' + label + '</span><b>' + value + '</b>' + d + '</div>'; };
+    return row('Max bid', f.ceil ? k(f.ceil) : 'none', pullDelta(f.ceil, b.ceil, 'money', true), true)
+      + row('Max bid against the price', f.room == null ? '—' : Math.round(Math.abs(f.room) * 100) + '% ' + (f.room >= 0 ? 'above' : 'below'), pullDelta(f.room, b.room, 'pts', true))
+      + row('All-in cost', money(f.allIn), pullDelta(f.allIn, b.allIn, 'money', false))
+      + row('Yield on cost', pct(f.yoc), pullDelta(f.yoc, b.yoc, 'pts', true))
+      + row('Net cash a year', money(f.netCash), pullDelta(f.netCash, b.netCash, 'money', true))
+      + row('Cash on cash', pct(f.coc), pullDelta(f.coc, b.coc, 'pts', true))
+      + row('Return after the loan', pct(f.levered), pullDelta(f.levered, b.levered, 'pts', true))
+      + row('Equity multiple', f.multiple == null || !isFinite(f.multiple) ? '—' : Number(f.multiple).toFixed(2) + 'x', pullDelta(f.multiple, b.multiple, 'x', true))
+      + row('Hurdles passed', f.cleared + ' of 14' + (f.fails.length ? ' · ' + f.fails.length + ' fail' : ''), pullDelta(f.cleared, b.cleared, 'count', true));
+  }
+  function pullMoved() { return Object.keys(PULL.v).length > 0; }
+  // While a slider is being dragged: rerun this one property and swap the sentence, the verdict and the results.
+  function pullLive() {
+    PULL.frame = 0;
+    const st = PULL.live;
+    if (!st || S.view !== 'property') return;
+    const ctx = pullCtx(PULL.v), u = E.underwrite(pullSite(st.s.site, PULL.v), ctx, st.req, st.ev);
+    if (!u.ok) return;
+    const f = pullFigs(st.s, u, E.bidCeiling(u.rent, u.assumptions, ctx.gates, Object.assign({}, st.ev), u.deal));
+    const set = function (id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    set('pl-said', goldAfter(pullSaid(st.name, st.basis, f), st.name));
+    set('pl-verdict', pullVerdict(f));
+    set('pl-out', pullOut(f, st.base));
+    st.levers.forEach(function (l) {
+      const v = PULL.v[l.id] != null ? PULL.v[l.id] : l.base;
+      const out = app.querySelector('[data-plout="' + l.id + '"]'), was = app.querySelector('[data-plwas="' + l.id + '"]');
+      if (out) out.textContent = l.show(v);
+      if (was) was.textContent = PULL.v[l.id] != null ? 'was ' + l.show(l.base) : '';
+    });
+    app.querySelectorAll('[data-plreset],[data-plkeep]').forEach(function (b) { b.disabled = !pullMoved(); });
+  }
   function property() {
     const list = pool().sort(function (a, b) { return (passes(b.uw) ? 1 : 0) - (passes(a.uw) ? 1 : 0) || (unready(a) ? 1 : 0) - (unready(b) ? 1 : 0) || ((b.uw.ceiling || 0) / b.uw.price) - ((a.uw.ceiling || 0) / a.uw.price); });
     if (!list.length) return '<p class="faint">No properties.</p>';
     let s = S.siteId ? siteRow(S.siteId) : null;
     if (!s || !s.uw.ok) { s = list[0]; S.siteId = s.site.id; }
+    if (PULL.id !== s.site.id) { PULL.id = s.site.id; PULL.v = {}; }
     const c = s.contracts.find(function (x) { return x.id === S.contractId; }) || bestContract(s);
-    const ctx = {gates: S.data.gates, rents: S.data.rents, prices: S.data.prices, assumptions: S.assumptions};
+    const req = c ? c.req : null;
     const ev = S.evidence[s.site.id] || {};
-    const u = E.underwrite(s.site, ctx, c ? c.req : null, ev);
-    if (!u.ok) return '<p class="faint">' + esc(u.verdict.why) + '</p>';
+    // The saved figures first: they set the slider ranges and are what each change is measured from.
+    const ctx0 = pullCtx({});
+    const u0 = E.underwrite(s.site, ctx0, req, ev);
+    if (!u0.ok) return '<p class="faint">' + esc(u0.verdict.why) + '</p>';
+    const levers = pullLevers(u0);
+    let ctx = ctx0, u = u0;
+    if (pullMoved()) { ctx = pullCtx(PULL.v); u = E.underwrite(pullSite(s.site, PULL.v), ctx, req, ev); if (!u.ok) { PULL.v = {}; ctx = ctx0; u = u0; } }
+    const moved = pullMoved();
     const r = u.run.result, g = u.run.gates;
     const tg = E.priceTargets(u, ctx, ev);
     const ceil = tg.lines[3].price;
     const alts = E.alternatives(S.R, s.site.id);
-    const fails = g.gates.filter(function (x) { return x.status === 'fail'; }).map(function (x) { return x.n; });
-    const ok = u.verdict.key !== 'fail';
-    // The head says the result in one sentence; the property picker sits beside it and the four figures follow.
+    const f = pullFigs(s, u, ceil);
+    const base = moved ? pullFigs(s, u0, E.bidCeiling(u0.rent, u0.assumptions, ctx0.gates, Object.assign({}, ev), u0.deal)) : null;
     const parts = s.site.address.split(','), name = (/[a-z]{3}/i.test(parts[0]) || parts.length < 2 ? parts[0] : parts[0] + ',' + parts[1]), basis = u.priceBasis === 'asking' ? 'price' : 'guide';
-    const said = ceil ? (ceil >= u.price ? name + ': pay up to ' + k(ceil) + ' against a ' + basis + ' of ' + k(u.price) + '.' : name + ': worth ' + k(ceil) + ' at most, below the ' + basis + ' of ' + k(u.price) + '.') : name + ': no price works on this contract.';
-    const verdict = ok ? (unready(s) ? '⚠ Numbers pass, figures not ready' : '✓ Passes at guide') : (fails.length ? '✕ Fails hurdle ' + fails.join(', ') : '✕ Fails on lease term');
+    PULL.live = {s: s, req: req, ev: ev, name: name, basis: basis, levers: levers, base: base || f};
     let h = band('Property · ' + esc(s.site.town + ' · ' + homesText({uw: u, site: s.site}) + ' · ' + s.site.source),
-      goldAfter(said, name),
-      '<span class="verdict ' + (ok ? (unready(s) ? 'wait' : 'ok') : 'no') + '">' + verdict + '</span> ' + esc(s.site.address) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : ''),
+      '<span id="pl-said">' + goldAfter(pullSaid(name, basis, f), name) + '</span>',
+      '<span id="pl-verdict">' + pullVerdict(f) + '</span> ' + esc(s.site.address) + (s.site.url ? ' · <a href="' + esc(s.site.url) + '" target="_blank" rel="noopener">listing ↗</a>' : ''),
       '<label class="band-pick"><span>Property</span><select data-pick="site">' + list.slice(0, 400).map(function (x) { return '<option value="' + esc(x.site.id) + '"' + (x === s ? ' selected' : '') + '>' + esc((passes(x.uw) ? '✓ ' : '✕ ') + x.site.address.split(',').slice(0, 2).join(',') + ' · ' + k(x.uw.price)) + '</option>'; }).join('') + '</select></label>');
-    const fig = function (l, v, sub) { return '<div class="tile"><b>' + v + '</b><span>' + l + (sub ? ' · ' + sub : '') + '</span></div>'; };
-    h += '<div class="tiles">' + fig('Max bid', k(ceil), ceil ? Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : 'no price works')
-      + fig(u.priceBasis === 'asking' ? 'Asking' : 'Guide', k(u.price), u.priceBasis === 'estimate' ? basisLabel(u.priceBasis) : '')
-      + fig('Rent to us', money(u.rent), 'a year') + fig('Yield on cost', pct(netYield(u)), 'NOI on all-in ' + k(u.allIn)) + '</div>';
+    // Left: the inputs. Sliders for the figures, switches for the facts.
+    let group = '';
+    const sliders = levers.map(function (l) {
+      const v = PULL.v[l.id] != null ? PULL.v[l.id] : l.base;
+      const head = l.group !== group ? '<h4 class="dp-group">' + esc(group = l.group) + '</h4>' : '';
+      return head + '<label class="dp-slide"><span>' + esc(l.label) + '</span><span><small class="dp-was" data-plwas="' + l.id + '">' + (PULL.v[l.id] != null ? 'was ' + esc(l.show(l.base)) : '') + '</small></span><output data-plout="' + l.id + '">' + esc(l.show(v)) + '</output>'
+        + '<input type="range" data-pl="' + l.id + '" min="' + l.min + '" max="' + l.max + '" step="' + l.step + '" value="' + v + '" aria-label="' + esc(l.label) + '"></label>';
+    }).join('');
+    const form = s.site.form;
+    const typeSeg = '<div class="pl-toggle"><span>Type</span><div class="subbar">' + [['flat', 'Flat'], ['house', 'House'], ['hmo', 'HMO']].map(function (o) { return '<button type="button" data-plform="' + o[0] + '"' + (form === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div></div>';
+    const leaseSw = '<label class="pl-toggle pl-switch"><span>Signed lease of 7+ years on file</span><input type="checkbox" data-ev="term"' + (ev.term ? ' checked' : '') + '><i></i></label>';
+    const priced = s.contracts.length > 1 ? '<div class="pl-toggle pl-stack"><span>Priced against</span><div class="pl-chips">' + s.contracts.slice(0, 4).map(function (x) { return '<button type="button" class="chip' + (c && x.id === c.id ? ' on' : '') + '" data-plc="' + esc(x.id) + '" title="' + esc(x.req.name) + '">' + esc(cut(short(x.req.name), 34)) + '</button>'; }).join('') + '</div></div>' : '';
+    const inputs = '<section class="card dp-pull"><div class="dp-head"><h2>Inputs</h2><span class="spacer"></span>'
+      + '<button type="button" class="btn sec sm" data-plreset="1"' + (moved ? '' : ' disabled') + '>Reset</button><button type="button" class="btn sec sm" data-plkeep="1"' + (moved ? '' : ' disabled') + ' title="Save the price, rent and works cost shown here for this property.">Keep</button></div>'
+      + sliders + '<h4 class="dp-group">Facts</h4>' + typeSeg + leaseSw + priced + '</section>';
+    // Right: the results, then the contracts this property could serve.
+    const altRow = function (x) {
+      return '<div class="alt"><div class="line"><span>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><b>' + esc(short(x.name)) + '</b> ↗</a>' : '<b>' + esc(short(x.name)) + '</b>') + '</span>' + stageTag(x.stage) + '</div>'
+        + '<div class="sub">Rent: ' + esc(plain(x.rentBasis, 70)) + ' · Term: ' + esc(plain(x.term, 40)) + (x.partners.length ? ' · ' + esc(x.partners[0].name) + (x.partners[0].calledOff ? ' ✓' : '') : '') + '</div></div>';
+    };
+    const serve = '<section class="card pl-serve"><div class="dp-head"><h2>Contracts it could serve</h2><span class="spacer"></span><span class="sub">' + (alts.length ? alts.length + ' live' : '') + '</span></div>'
+      + (alts.length ? alts.slice(0, 4).map(altRow).join('') + (alts.length > 4 ? '<details class="how"><summary>' + (alts.length - 4) + ' more</summary>' + alts.slice(4).map(altRow).join('') + '</details>' : '') : '<p class="faint">None live in this town.</p>') + '</section>';
+    h += '<div class="dp-grid pl-grid">' + inputs + '<div class="pl-right"><section class="card dp-live"><div class="dp-head"><h2>Results</h2></div><div id="pl-out">' + pullOut(f, base) + '</div></section>' + serve + '</div></div>';
     h += '<div class="ctl"><span class="spacer"></span>' + '<button type="button" class="btn sec" data-noteadd="' + esc(s.site.id) + '" data-c="' + esc(c ? c.id : '') + '">' + (inNote(s.site.id) ? '✓ In note' : '+ Add to note') + '</button>'
       + '<button type="button" class="btn" data-note="1">Export note' + (S.note.length ? ' (' + S.note.length + ')' : '') + '</button></div>' + noteBar();
-    // What to settle before a bid, as one short list. How the figures were collected is left to the system guide.
+    // What to settle before a bid, as one short list.
     const todo = [];
     if (s.site.channel === 'auction' && s.site.checked === false) todo.push('<b>Figures not checked</b> against the auctioneer\'s page. Not recommended until they are.');
     if (u.mix && u.mix.assumed) todo.push('<b>Bedrooms guessed.</b> ' + esc(u.mix.why) + ' Confirm on the listing: the rent and the max bid depend on it.');
@@ -705,6 +782,7 @@
     else if (u.noMedian) todo.push('<b>No sold prices for this district.</b> Check tenure and comparable sales.');
     else if (ceil != null && ceil > 2 * u.price) todo.push('<b>Max bid is over twice the guide.</b> A guide this low usually means a short lease, shared ownership or a part interest.');
     if (todo.length) h += '<div class="warn todo"><b>Check before bidding</b><ul>' + todo.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+    h += secHead('The working', '');
     const br = E.bridge(u);
     const nFail = g.gates.filter(function (x) { return x.status === 'fail'; }).length;
     const withPartner = alts.filter(function (a) { return a.partners.length; }).length;
@@ -721,26 +799,18 @@
     h += fold('price', 'Price that works', ceil ? 'Max bid <b>' + k(ceil) + '</b> · ' + Math.round(Math.abs(ceil / u.price - 1) * 100) + '% ' + (ceil >= u.price ? 'above' : 'below') + ' guide' : '<span class="bad">No price works on this rent</span>',
       tg.lines.map(function (l) { return '<div class="line"><span>' + esc(l.label.replace('All 14 hurdles, none failing', 'All 14 hurdles')) + '</span><span>' + (l.price == null ? '—' : k(l.price)) + '</span></div>'; }).join('')
       + '<div class="line"><span>10–12% gross</span><span>' + k(tg.grossBand.low) + '–' + k(tg.grossBand.high) + '</span></div>');
-    h += riskFold(s, c, u, ctx, ev, ceil);
+    if (!moved) h += riskFold(s, c, u, ctx, ev, ceil);
     h += fold('hurdles', '14 hurdles', '<span class="good">' + g.cleared + ' pass</span> · <span class="' + (nFail ? 'bad' : '') + '">' + nFail + ' fail</span> · ' + (14 - g.cleared - nFail) + ' open',
       g.gates.map(function (x) {
         const st = x.status === 'pass' ? tag('pass', 'Pass') : x.status === 'fail' ? tag('fail', 'Fail') : tag('amber', x.ratify ? 'IC' : 'Evidence');
         return '<div class="line" title="' + esc(x.valueText + ' · needs ' + x.thresholdText) + '"><span><span class="faint">' + x.n + '</span> ' + esc(x.name) + '<div class="sub">' + esc(cut(String(x.valueText).replace(/,?\s*Not testable yet LTC/, '').replace(/Not testable yet/g, 'n/a'), 60)) + ' · needs ' + esc(cut(x.thresholdText, 60)) + '</div></span>' + st + '</div>';
       }).join('') + '<p class="sub">IC: waiting on IC sign-off. Evidence: needs the signed lease on file.</p>');
-    const altRow = function (x) {
-      return '<div class="alt"><div class="line"><span>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><b>' + esc(short(x.name)) + '</b> ↗</a>' : '<b>' + esc(short(x.name)) + '</b>') + '</span>' + stageTag(x.stage) + '</div>'
-        + '<div class="sub">Rent: ' + esc(plain(x.rentBasis, 70)) + ' · Term: ' + esc(plain(x.term, 40)) + (x.partners.length ? ' · ' + esc(x.partners[0].name) + (x.partners[0].calledOff ? ' ✓' : '') : '') + '</div></div>';
-    };
-    h += fold('contracts', 'Contracts it could serve', alts.length ? '<b>' + alts.length + '</b> live · ' + withPartner + ' with a partner in this town' : 'None live in this town',
-      alts.length ? alts.map(altRow).join('') : '<p class="faint">None live in this town.</p>');
     h += ownFold(s, u);
     h += fold('assume', 'Assumptions', a.ownerSharePct + '% of allowance · costs ' + pct(br.opexRatio) + ' of rent · ' + a.ltvPct + '% loan at ' + (+a.ratePct).toFixed(1) + '%', assumptionsForm(a));
     h += fold('cash', 'Cash flow', 'Equity ' + k(r.equity) + ' · exit value ' + k(r.exitValue) + ' after ' + a.holdYears + ' years',
       '<div class="scroll"><table><thead><tr><th>Year</th><th class="n">Rent</th><th class="n">Costs</th><th class="n">NOI</th><th class="n">Interest</th><th class="n">Cash</th><th class="n">Sale</th></tr></thead><tbody>' + r.years.map(function (y) {
         return '<tr><td>' + y.year + '</td><td class="n">' + money(y.rent) + '</td><td class="n">' + money(y.opex) + '</td><td class="n">' + money(y.noi) + '</td><td class="n">' + money(y.interest) + '</td><td class="n">' + money(y.cash) + '</td><td class="n">' + money(y.sale) + '</td></tr>';
       }).join('') + '</tbody></table></div><p class="sub">Loan ' + money(r.debt) + '</p>');
-    h += fold('lease', 'Lease evidence', ev.term ? '<span class="good">Signed 7+ year lease on file</span>' : 'Not on file (hurdle 14 open)',
-      '<label class="sub"><input type="checkbox" data-ev="term"' + (ev.term ? ' checked' : '') + '> Signed lease of 7+ years with no break is on file (clears hurdle 14)</label>');
     return h;
   }
   function fold(key, title, summary, body) {
@@ -926,7 +996,7 @@
   // ---------- events ----------
   app.addEventListener('click', function (e) {
     if (e.target.closest('a[target="_blank"]')) return;
-    const el = e.target.closest('[data-go],[data-golist],[data-ownapply],[data-ownclear],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract],[data-x]');
+    const el = e.target.closest('[data-plreset],[data-plkeep],[data-plform],[data-plc],[data-go],[data-golist],[data-ownapply],[data-ownclear],[data-cview],[data-grp],[data-list],[data-cf],[data-csv],[data-apply],[data-reset],[data-noteadd],[data-notedel],[data-note],[data-site],[data-contract],[data-x]');
     if (!el) return;
     const d = el.dataset;
     if (d.x) { e.preventDefault(); if (S.x[d.x]) delete S.x[d.x]; else S.x[d.x] = true; render(); return; }
@@ -935,6 +1005,17 @@
     if (d.goc) { S.cview = 'status'; S.cf = 'all'; S.open = d.contract; show('contracts'); return; }
     if (d.grp) { S.shut[d.grp] = !S.shut[d.grp]; save('shut', S.shut); render(); return; }
     if (d.golist) { e.preventDefault(); S.list = d.golist; S.listChosen = true; show('buy'); return; }
+    if (d.plreset) { PULL.v = {}; render(); return; }
+    if (d.plc) { S.contractId = d.plc; render(); return; }
+    if (d.plkeep || d.plform) {
+      const row = siteRow(S.siteId);
+      if (!row) return;
+      const key = E.stableKey(row.site), next = Object.assign({}, S.siteEdits[key] || {});
+      if (d.plform) next.form = d.plform;
+      else [['price', 'price'], ['rentPa', 'rentPa'], ['works', 'works']].forEach(function (m) { if (PULL.v[m[0]] != null) { next[m[1]] = PULL.v[m[0]]; delete PULL.v[m[0]]; } });
+      S.siteEdits[key] = next; save('site-edits', S.siteEdits);
+      rebuild(); render(); return;
+    }
     if (d.ownapply || d.ownclear) {
       const row = siteRow(S.siteId);
       if (!row) return;
@@ -963,6 +1044,8 @@
     const t = e.target;
     if (t.dataset.f === 'town') { S.town = t.value; render(); return; }
     if (t.dataset.pick === 'site') { S.siteId = t.value; S.contractId = null; render(); return; }
+    // A slider let go: redraw the whole page on the new figures.
+    if (t.dataset.pl) { PULL.drag = false; PULL.later = false; render(); return; }
     if (t.dataset.ev) {
       const ev = S.evidence[S.siteId] || (S.evidence[S.siteId] = {});
       ev[t.dataset.ev] = t.checked; save('evidence', S.evidence);
@@ -979,11 +1062,22 @@
   }, true);
   let qTimer = null;
   app.addEventListener('input', function (e) {
+    if (e.target.dataset.pl && PULL.live) {
+      const l = PULL.live.levers.find(function (x) { return x.id === e.target.dataset.pl; }), v = Number(e.target.value);
+      if (!l || !isFinite(v)) return;
+      PULL.drag = true;
+      if (Math.abs(v - l.base) < l.step / 1000) delete PULL.v[l.id]; else PULL.v[l.id] = v;
+      if (!PULL.frame) PULL.frame = requestAnimationFrame(pullLive);
+      return;
+    }
     if (e.target.dataset.f !== 'q') return;
     clearTimeout(qTimer);
     const v = e.target.value;
     qTimer = setTimeout(function () { S.q = v; render(); const i = app.querySelector('[data-f="q"]'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } }, 250);
   });
+
+  // A slider dragged away and back fires no change event: release it here so the page can redraw again.
+  window.addEventListener('pointerup', function () { if (PULL.drag) setTimeout(function () { if (PULL.drag) { PULL.drag = false; PULL.later = false; render(); } }, 0); });
 
   start();
 })();

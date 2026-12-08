@@ -129,24 +129,25 @@
   function day(d) { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? (+m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + m[1] : String(d || ''); }
   function k(v) { return v == null || !isFinite(v) ? '—' : v >= 1e6 ? '£' + (v / 1e6).toFixed(1) + 'm' : '£' + Math.round(v / 1000) + 'k'; }
 
+  // Pop-up box: three contracts at most, three figures, and the working behind one fold.
   function html(r) {
     if (r.skip) return '<div class="lf-box"><b>Contracts and offer</b><div class="foot">' + esc(r.skip) + '</div></div>';
     const c = r.contracts;
     const list = c.length
-      ? '<ul class="lf-list">' + c.slice(0, 4).map(function (x) {
-        return '<li><b>' + esc(x.name) + '</b><span class="foot"> · ' + esc(x.stage) + (x.deadline ? ', closes ' + esc(day(x.deadline)) : '') + (x.holders ? ' · ' + x.holders + ' partner' + (x.holders === 1 ? '' : 's') + ' on it' : '') + '</span></li>';
-      }).join('') + '</ul>' + (c.length > 4 ? '<div class="foot">' + (c.length - 4) + ' more in Acquisitions → Contracts.</div>' : '')
-      : '<div class="foot">No live contract covers this town and home type on file.</div>';
+      ? '<ul class="lf-list">' + c.slice(0, 3).map(function (x) {
+        const tone = CHIP[x.key] || ['lf-live', x.stage];
+        return '<li><span class="lf-chip ' + tone[0] + '">' + esc(tone[1]) + '</span> <span title="' + esc(x.name) + '">' + esc(shortName(x.name)) + '</span>' + (x.deadline ? '<span class="foot"> · closes ' + esc(day(x.deadline)) + '</span>' : '') + '</li>';
+      }).join('') + '</ul>' + (c.length > 3 ? '<a class="foot lf-all" href="engine/#contracts" target="_blank" rel="noopener">+' + (c.length - 3) + ' more contracts →</a>' : '')
+      : '<div class="foot">No live contract for this town and home type.</div>';
     let offer;
-    if (!r.ok) offer = '<div class="foot">Not underwritten: missing ' + esc(r.missing.join(' and ')) + '.</div>';
+    if (!r.ok) offer = '<div class="foot">Not underwritten: no ' + esc(r.missing.join(' and ').replace(/\s*\([^)]*\)/g, '')) + ' on file.</div>';
     else {
-      offer = '<div class="lf-offer"><div><span class="foot">Max offer that passes</span><b>' + k(r.maxOffer) + '</b>' + (r.units > 1 ? '<span class="foot">' + k(r.perHome) + ' a home × ' + r.units + '</span>' : '') + '</div>'
-        + '<div><span class="foot">Estimated value</span><b>' + k(r.value) + '</b><span class="foot">' + (r.passesAtValue ? 'passes at this value' : 'fails at this value') + '</span></div>'
+      offer = '<div class="lf-offer"><div><span class="foot">Max offer</span><b>' + k(r.maxOffer) + '</b>' + (r.units > 1 ? '<span class="foot">' + k(r.perHome) + ' a home</span>' : '') + '</div>'
+        + '<div><span class="foot">Value</span><b>' + k(r.value) + '</b><span class="foot">' + (r.passesAtValue ? 'passes' : 'fails') + ' here</span></div>'
         + '<div><span class="foot">Rent to us</span><b>' + k(r.rent) + '</b><span class="foot">a year</span></div></div>'
-        + '<div class="foot">' + esc([r.rentWhy, r.mixWhy, r.formWhy, r.valueWhy].filter(Boolean).join(' ')) + ' Use the max offer as the ceiling for an approach to the owner, receiver or administrator. Not a valuation.</div>';
+        + '<details class="lf-how"><summary class="foot">How this is worked out</summary><div class="foot">' + esc([r.rentWhy, r.mixWhy, r.formWhy, r.valueWhy].filter(Boolean).join(' ')) + ' The max offer is the ceiling for an approach. Not a valuation.</div></details>';
     }
-    return '<div class="lf-box"><b>Contracts it could serve' + (c.length ? ' (' + c.length + ')' : '') + '</b>' + list + '<b style="display:block;margin-top:8px">What we could pay</b>' + offer
-      + '<div style="margin-top:6px"><a href="engine/#contracts" target="_blank" rel="noopener">Open contracts in Acquisitions</a></div></div>';
+    return '<div class="lf-box"><b>Contracts it could serve' + (c.length ? ' (' + c.length + ')' : '') + '</b>' + list + '<b class="lf-pay">What we could pay</b>' + offer + '</div>';
   }
 
   // Leads list: one colour-coded chip per row for the best contract, plus how many more fit.
@@ -159,15 +160,14 @@
         if (!s || s.kind === 'epc') return;
         const box = document.createElement('div');
         box.className = 'lf-chips';
-        if (s.s106) { box.innerHTML = '<span class="foot">S106: not matched to contracts</span>'; row.appendChild(box); return; }
+        if (s.s106) return;
         const key = 'c|' + (s.pc || '') + '|' + (s.addr || '') + '|' + (s.n || 1);
         const memo = root.LCLeadFit._memo = root.LCLeadFit._memo || {};
         const list = memo[key] || (memo[key] = contractsFor({addr: s.addr, pc: s.pc, city: s.city, n: s.n, commercial: s.auction && s.auction.type === 'Commercial'}, P));
         if (!list.length) { box.innerHTML = '<span class="lf-chip lf-none">No live contract here</span>'; row.appendChild(box); return; }
         const c = list[0], tone = CHIP[c.key] || ['lf-live', c.stage];
-        const now = list.filter(function (x) { return x.key === 'tender' || x.key === 'open'; }).length;
-        box.innerHTML = '<span class="foot">Could serve:</span> <span class="lf-chip ' + tone[0] + '" title="' + esc(c.name + ' · ' + c.stage) + '">' + esc(tone[1]) + ' · ' + esc(shortName(c.name)) + '</span>'
-          + (list.length > 1 ? ' <span class="foot">+' + (list.length - 1) + ' more' + (now > 1 || (now === 1 && !(c.key === 'tender' || c.key === 'open')) ? ' (' + now + ' open now)' : '') + '</span>' : '');
+        box.innerHTML = '<span class="lf-chip ' + tone[0] + '" title="' + esc(c.name + ' · ' + c.stage) + '">' + esc(tone[1]) + ' · ' + esc(shortName(c.name)) + '</span>'
+          + (list.length > 1 ? ' <span class="foot">+' + (list.length - 1) + ' more</span>' : '');
         row.appendChild(box);
       });
     }).catch(function () { /* the list still works without chips */ });
@@ -189,7 +189,7 @@
   if (typeof document !== 'undefined' && document.createElement && document.getElementById && !document.getElementById('lf-css')) {
     const css = document.createElement('style');
     css.id = 'lf-css';
-    css.textContent = '.lf-box{margin-top:10px;padding:10px 12px;border:1px solid #dde4ea;border-radius:8px;background:#f7f9fb}.lf-list{margin:4px 0 0;padding-left:18px}.lf-list li{margin:2px 0}'
+    css.textContent = '.lf-box{margin-top:8px;padding:9px 11px;border:1px solid #dde4ea;border-radius:8px;background:#f7f9fb}.lf-list{margin:5px 0 2px;padding:0;list-style:none}.lf-list li{margin:3px 0;line-height:1.35}.lf-pay{display:block;margin-top:8px}.lf-how{margin-top:2px}.lf-how summary{cursor:pointer}'
       + '.lf-chips{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.lf-chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:10px;padding:1px 8px;line-height:1.5;border:1px solid transparent}'
       + '.lf-open{background:#e3f1ea;color:#1f6b4f;border-color:#bfe0cf}.lf-soon{background:#fdf2dc;color:#7a4b00;border-color:#f0d9a8}.lf-live{background:#eef1f4;color:#33414e;border-color:#d8dee5}.lf-none{background:#fff;color:#8a97a3;border-color:#e3e7ee}'
       + '.lf-offer{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}.lf-offer>div{display:flex;flex-direction:column}.lf-offer b{font-size:16px}';
