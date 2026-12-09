@@ -1,0 +1,641 @@
+{
+  "key": "teesside",
+  "name": "Teesside",
+  "region": "North East",
+  "postcode_area": "TS",
+  "forecast_area": "TS",
+  "brma": "Teesside",
+  "districts_spec": "TS1-TS29",
+  "councils": [
+    {"code": "E06000002", "name": "Middlesbrough"},
+    {"code": "E06000003", "name": "Redcar and Cleveland"},
+    {"code": "E06000004", "name": "Stockton-on-Tees"},
+    {"code": "E06000001", "name": "Hartlepool"}
+  ],
+  "updated": "2026-12-09",
+  "scope": "Area-level market intelligence for the four Teesside unitary councils. No deal, address, asking price or contract rent is held here.",
+  "sources": {
+    "ppd": {
+      "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+      "publisher": "HM Land Registry",
+      "published": null,
+      "period": "1 Jan 2021 to 28 Oct 2026 (latest registered sale)",
+      "retrieved": "2026-12-09",
+      "url": "https://landregistry.data.gov.uk/app/ppd",
+      "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+    },
+    "ons_local": {"title": "Housing prices and private rents in your local area", "publisher": "ONS", "published": "2026-11-18", "period": "Prices Sep 2026 (provisional), rents Oct 2026", "retrieved": "2026-12-09", "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000002/"},
+    "lha": {"title": "Universal Credit Local Housing Allowance rates 2026 to 2027", "publisher": "DWP / VOA", "published": null, "period": "1 Apr 2026 to 31 Mar 2027", "retrieved": "2026-12-09", "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"},
+    "lha_freeze": {"title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027", "publisher": "DWP", "published": "2026-01-30", "period": "2026/27", "retrieved": "2026-12-09", "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"},
+    "listings": {"title": "Rental prices by postcode district (asking rents)", "publisher": "home.co.uk", "published": null, "period": "Listings live 3 to 4 Jun 2026 (date shown per district)", "retrieved": "2026-12-09", "url": "https://home.co.uk/rental-prices/postcode/ts1/current"},
+    "hclic": {
+      "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+      "publisher": "MHCLG",
+      "published": "2026-11-26",
+      "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+      "retrieved": "2026-12-09",
+      "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+      "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+    },
+    "asylum": {
+      "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+      "publisher": "Home Office",
+      "published": "2026-11-26",
+      "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+      "retrieved": "2026-12-09",
+      "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+      "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+    },
+    "lahs": {
+      "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+      "publisher": "MHCLG",
+      "published": "2026-06-25",
+      "period": "31 Mar 2025 and year 2024-25",
+      "retrieved": "2026-12-09",
+      "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+      "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+    },
+    "prp": {
+      "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+      "publisher": "Regulator of Social Housing",
+      "published": "2026-10-27",
+      "period": "31 Mar 2017 to 31 Mar 2026",
+      "retrieved": "2026-12-09",
+      "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+      "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+    },
+    "iod": {
+      "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+      "publisher": "MHCLG",
+      "published": "2025-11-17",
+      "period": "IoD 2025",
+      "retrieved": "2026-12-09",
+      "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+      "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+    },
+    "pop": {
+      "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+      "publisher": "ONS via Nomis (NM_2002_1)",
+      "published": "2026-07-29",
+      "period": "Mid-2020 and mid-2025",
+      "retrieved": "2026-12-09",
+      "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E06000001,E06000002,E06000003,E06000004,E12000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+    },
+    "claimant": {"title": "Claimant count by local authority", "publisher": "ONS via Nomis (NM_162_1)", "published": "2026-11-17", "period": "October 2026", "retrieved": "2026-12-09", "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E06000001,E06000002,E06000003,E06000004,E12000001,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"},
+    "bip": {"title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)", "publisher": "BIP Solutions", "published": null, "period": "Searched 1 Jan to 9 Dec 2026, awards from 2021", "retrieved": "2026-12-09", "url": "https://app.bipintelligence.com/"},
+    "mbro_supply": {"title": "Middlesbrough Council Executive: Housing Supply report", "publisher": "Middlesbrough Council", "published": "2024-12-04", "period": "2018 to 2024", "retrieved": "2026-12-09", "url": "https://moderngov.middlesbrough.gov.uk/documents/s26493/Report.pdf"},
+    "stockton_ta": {"title": "Stockton-on-Tees Cabinet: Procurement of Temporary and Supported Accommodation Contracts", "publisher": "Stockton-on-Tees Borough Council", "published": "2026-06-18", "period": "2025/26", "retrieved": "2026-12-09", "url": "https://moderngov.stockton.gov.uk/documents/s22611/Procurement of Temporary and Supported Accommodation Contracts.pdf"},
+    "frameworks": {"title": "Accommodation frameworks register (weekly framework sweep), region TEES", "publisher": "Ecosystem Partners site", "published": null, "period": "Live", "retrieved": "2026-12-09", "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"},
+    "forecasts": {"title": "Published house price and rent forecasts (data/market/forecasts.json)", "publisher": "Savills, Knight Frank, JLL, OBR", "published": "2026-11-23", "period": "2027 to 2031", "retrieved": "2026-12-09", "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"}
+  },
+  "prices": {
+    "area_by_year": {
+      "source": "ppd",
+      "rows": [
+        {"year": 2021, "n": 10210, "all": 148275, "D": [3041, 250000], "S": [4033, 141995], "T": [2767, 88000], "F": [369, 79000]},
+        {"year": 2022, "n": 9129, "all": 156000, "D": [2594, 274475], "S": [3531, 155000], "T": [2575, 95000], "F": [429, 82000]},
+        {"year": 2023, "n": 7415, "all": 160000, "D": [2094, 279973], "S": [2968, 157300], "T": [1987, 95000], "F": [366, 85000]},
+        {"year": 2024, "n": 7715, "all": 165000, "D": [2317, 280000], "S": [3096, 156500], "T": [2001, 100000], "F": [301, 85000]},
+        {"year": 2025, "n": 8487, "all": 170000, "D": [2567, 289995], "S": [3396, 162000], "T": [2199, 105000], "F": [325, 82500]},
+        {"year": "Latest 12 months", "n": 5645, "all": 170000, "D": [1597, 282995], "S": [2386, 165750], "T": [1435, 110000], "F": [227, 84529]}
+      ]
+    },
+    "council_by_year": {
+      "source": "ppd",
+      "rows": [
+        {"council": "Middlesbrough", "year": 2021, "n": 2316, "all": 141973, "D": [616, 245000], "S": [974, 141995], "T": [649, 75000], "F": [77, 72000]},
+        {"council": "Middlesbrough", "year": 2022, "n": 2091, "all": 150000, "D": [522, 260475], "S": [831, 155000], "T": [640, 88000], "F": [98, 70000]},
+        {"council": "Middlesbrough", "year": 2023, "n": 1607, "all": 152000, "D": [403, 254950], "S": [654, 155000], "T": [476, 88500], "F": [74, 65525]},
+        {"council": "Middlesbrough", "year": 2024, "n": 1696, "all": 154000, "D": [429, 270000], "S": [712, 155000], "T": [474, 90000], "F": [81, 77500]},
+        {"council": "Middlesbrough", "year": 2025, "n": 1827, "all": 160000, "D": [462, 279950], "S": [761, 160000], "T": [518, 98000], "F": [86, 78000]},
+        {"council": "Middlesbrough", "year": "Latest 12 months", "n": 1144, "all": 161000, "D": [271, 270000], "S": [510, 168000], "T": [319, 93000], "F": [44, 81500]},
+        {"council": "Redcar and Cleveland", "year": 2021, "n": 2511, "all": 145000, "D": [676, 243000], "S": [1079, 145000], "T": [661, 87500], "F": [95, 85000]},
+        {"council": "Redcar and Cleveland", "year": 2022, "n": 2160, "all": 156000, "D": [543, 257500], "S": [905, 158000], "T": [606, 99725], "F": [106, 99000]},
+        {"council": "Redcar and Cleveland", "year": 2023, "n": 1867, "all": 160000, "D": [410, 267498], "S": [887, 161500], "T": [487, 96000], "F": [83, 96000]},
+        {"council": "Redcar and Cleveland", "year": 2024, "n": 1795, "all": 165000, "D": [431, 275000], "S": [836, 161000], "T": [470, 107000], "F": [58, 112250]},
+        {"council": "Redcar and Cleveland", "year": 2025, "n": 2045, "all": 170000, "D": [516, 274748], "S": [914, 166000], "T": [540, 110000], "F": [75, 113000]},
+        {"council": "Redcar and Cleveland", "year": "Latest 12 months", "n": 1415, "all": 170000, "D": [324, 280000], "S": [686, 170000], "T": [360, 111000], "F": [45, 115000]},
+        {"council": "Stockton-on-Tees", "year": 2021, "n": 3645, "all": 159950, "D": [1207, 259950], "S": [1442, 142000], "T": [877, 112000], "F": [119, 85000]},
+        {"council": "Stockton-on-Tees", "year": 2022, "n": 3203, "all": 165000, "D": [1029, 285000], "S": [1269, 153500], "T": [769, 110000], "F": [136, 85000]},
+        {"council": "Stockton-on-Tees", "year": 2023, "n": 2630, "all": 173750, "D": [892, 295000], "S": [1046, 157000], "T": [581, 110000], "F": [111, 88500]},
+        {"council": "Stockton-on-Tees", "year": 2024, "n": 2791, "all": 180000, "D": [1023, 294995], "S": [1088, 156250], "T": [579, 119000], "F": [101, 87000]},
+        {"council": "Stockton-on-Tees", "year": 2025, "n": 3121, "all": 182000, "D": [1096, 300000], "S": [1245, 163000], "T": [667, 120000], "F": [113, 80000]},
+        {"council": "Stockton-on-Tees", "year": "Latest 12 months", "n": 2091, "all": 180000, "D": [705, 295000], "S": [858, 165000], "T": [435, 125000], "F": [93, 83500]},
+        {"council": "Hartlepool", "year": 2021, "n": 1738, "all": 137250, "D": [542, 250500], "S": [538, 139000], "T": [580, 78500], "F": [78, 80500]},
+        {"council": "Hartlepool", "year": 2022, "n": 1675, "all": 148000, "D": [500, 277245], "S": [526, 150000], "T": [560, 83000], "F": [89, 83500]},
+        {"council": "Hartlepool", "year": 2023, "n": 1311, "all": 150396, "D": [389, 276995], "S": [381, 152000], "T": [443, 85000], "F": [98, 96000]},
+        {"council": "Hartlepool", "year": 2024, "n": 1433, "all": 152000, "D": [434, 274998], "S": [460, 154000], "T": [478, 90000], "F": [61, 85000]},
+        {"council": "Hartlepool", "year": 2025, "n": 1494, "all": 161724, "D": [493, 285000], "S": [476, 158323], "T": [474, 92000], "F": [51, 80000]},
+        {"council": "Hartlepool", "year": "Latest 12 months", "n": 995, "all": 156000, "D": [297, 275000], "S": [332, 157250], "T": [321, 97500], "F": [45, 80000]}
+      ]
+    },
+    "districts": {
+      "source": "ppd",
+      "latest": "1 Nov 2025 to 28 Oct 2026",
+      "prior": "1 Nov 2024 to 31 Oct 2025",
+      "rows": [
+        {
+          "district": "TS1",
+          "council": "Middlesbrough",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 83, "all": 73000, "D": [0, null], "S": [1, 80000], "T": [78, 73033], "F": [4, 61500]},
+          "prior": {"n": 129, "all": 72500, "D": [0, null], "S": [2, 82500], "T": [122, 74000], "F": [5, 62500]}
+        },
+        {
+          "district": "TS3",
+          "council": "Middlesbrough",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 129, "all": 94950, "D": [4, 180500], "S": [57, 100000], "T": [67, 83999], "F": [1, 66000]},
+          "prior": {"n": 216, "all": 89999, "D": [6, 194375], "S": [95, 105000], "T": [103, 80000], "F": [12, 78000]}
+        },
+        {
+          "district": "TS4",
+          "council": "Middlesbrough",
+          "council_share": 0.999,
+          "other_councils": [],
+          "latest": {"n": 112, "all": 135000, "D": [21, 243500], "S": [53, 135000], "T": [35, 100000], "F": [3, 69000]},
+          "prior": {"n": 185, "all": 138000, "D": [49, 280000], "S": [73, 127000], "T": [54, 116500], "F": [9, 107000]}
+        },
+        {
+          "district": "TS5",
+          "council": "Middlesbrough",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 424, "all": 170000, "D": [56, 256250], "S": [246, 177750], "T": [99, 122000], "F": [23, 66500]},
+          "prior": {"n": 647, "all": 160000, "D": [82, 263750], "S": [361, 170995], "T": [158, 120000], "F": [46, 85000]}
+        },
+        {
+          "district": "TS6",
+          "council": "Redcar and Cleveland",
+          "council_share": 0.997,
+          "other_councils": [],
+          "latest": {"n": 292, "all": 147000, "D": [59, 240995], "S": [166, 145000], "T": [67, 90000], "F": [0, null]},
+          "prior": {"n": 461, "all": 156000, "D": [119, 245000], "S": [239, 146300], "T": [98, 93750], "F": [5, 151667]}
+        },
+        {
+          "district": "TS7",
+          "council": "Middlesbrough",
+          "council_share": 0.687,
+          "other_councils": ["Redcar and Cleveland"],
+          "latest": {"n": 243, "all": 230000, "D": [113, 322500], "S": [101, 190000], "T": [15, 110000], "F": [14, 94000]},
+          "prior": {"n": 409, "all": 217000, "D": [187, 315000], "S": [171, 185000], "T": [34, 122500], "F": [17, 70000]}
+        },
+        {
+          "district": "TS8",
+          "council": "Middlesbrough",
+          "council_share": 0.979,
+          "other_councils": ["Stockton-on-Tees", "North Yorkshire"],
+          "latest": {"n": 239, "all": 192500, "D": [112, 258201], "S": [88, 170750], "T": [37, 121000], "F": [2, 127500]},
+          "prior": {"n": 382, "all": 190000, "D": [189, 249950], "S": [122, 152500], "T": [64, 143250], "F": [7, 70000]}
+        },
+        {
+          "district": "TS10",
+          "council": "Redcar and Cleveland",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 365, "all": 165000, "D": [71, 258000], "S": [201, 169995], "T": [82, 118000], "F": [11, 62500]},
+          "prior": {"n": 509, "all": 167000, "D": [121, 255000], "S": [266, 164250], "T": [107, 113000], "F": [15, 62500]}
+        },
+        {
+          "district": "TS11",
+          "council": "Redcar and Cleveland",
+          "council_share": 0.999,
+          "other_councils": [],
+          "latest": {"n": 170, "all": 190500, "D": [47, 291995], "S": [100, 180000], "T": [22, 105000], "F": [1, 128750]},
+          "prior": {"n": 198, "all": 192750, "D": [61, 313000], "S": [103, 175500], "T": [33, 147500], "F": [1, 150000]}
+        },
+        {
+          "district": "TS12",
+          "council": "Redcar and Cleveland",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 271, "all": 180000, "D": [60, 271495], "S": [88, 186750], "T": [102, 118250], "F": [21, 165000]},
+          "prior": {"n": 351, "all": 180000, "D": [75, 285000], "S": [114, 175000], "T": [131, 123000], "F": [31, 152500]}
+        },
+        {
+          "district": "TS13",
+          "council": "Redcar and Cleveland",
+          "council_share": 0.751,
+          "other_councils": ["North Yorkshire"],
+          "latest": {"n": 82, "all": 146000, "D": [12, 280000], "S": [20, 170000], "T": [49, 115000], "F": [1, 34000]},
+          "prior": {"n": 142, "all": 126500, "D": [21, 247500], "S": [35, 145000], "T": [85, 89995], "F": [1, 172000]}
+        },
+        {
+          "district": "TS14",
+          "council": "Redcar and Cleveland",
+          "council_share": 0.999,
+          "other_councils": [],
+          "latest": {"n": 179, "all": 205000, "D": [51, 325000], "S": [78, 197500], "T": [42, 120000], "F": [8, 117500]},
+          "prior": {"n": 290, "all": 190000, "D": [83, 310000], "S": [109, 190000], "T": [87, 123000], "F": [11, 104000]}
+        },
+        {
+          "district": "TS15",
+          "council": "Stockton-on-Tees",
+          "council_share": 0.855,
+          "other_councils": ["North Yorkshire"],
+          "latest": {"n": 235, "all": 300000, "D": [153, 370000], "S": [51, 205000], "T": [17, 240000], "F": [14, 140000]},
+          "prior": {"n": 288, "all": 305498, "D": [190, 390000], "S": [51, 220000], "T": [32, 175000], "F": [15, 165000]}
+        },
+        {
+          "district": "TS16",
+          "council": "Stockton-on-Tees",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 153, "all": 215000, "D": [56, 317500], "S": [60, 207250], "T": [21, 155000], "F": [16, 115975]},
+          "prior": {"n": 315, "all": 250000, "D": [148, 323000], "S": [129, 210000], "T": [29, 167000], "F": [9, 110000]}
+        },
+        {
+          "district": "TS17",
+          "council": "Stockton-on-Tees",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 512, "all": 185000, "D": [212, 289000], "S": [172, 162000], "T": [99, 126000], "F": [29, 80000]},
+          "prior": {"n": 692, "all": 187250, "D": [329, 280000], "S": [200, 150000], "T": [130, 123625], "F": [33, 79000]}
+        },
+        {
+          "district": "TS18",
+          "council": "Stockton-on-Tees",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 258, "all": 185000, "D": [47, 262750], "S": [124, 194000], "T": [75, 95000], "F": [12, 65000]},
+          "prior": {"n": 353, "all": 170000, "D": [68, 262000], "S": [152, 180000], "T": [119, 86500], "F": [14, 70500]}
+        },
+        {
+          "district": "TS19",
+          "council": "Stockton-on-Tees",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 282, "all": 150000, "D": [64, 243500], "S": [154, 148375], "T": [63, 109000], "F": [1, 50000]},
+          "prior": {"n": 456, "all": 150000, "D": [100, 246000], "S": [237, 150000], "T": [112, 102500], "F": [7, 73000]}
+        },
+        {
+          "district": "TS20",
+          "council": "Stockton-on-Tees",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 241, "all": 152000, "D": [30, 286375], "S": [133, 155000], "T": [63, 125000], "F": [15, 78000]},
+          "prior": {"n": 318, "all": 152500, "D": [48, 301500], "S": [167, 157500], "T": [83, 120000], "F": [20, 69750]}
+        },
+        {
+          "district": "TS22",
+          "council": "Stockton-on-Tees",
+          "council_share": 0.711,
+          "other_councils": ["Hartlepool"],
+          "latest": {"n": 162, "all": 326000, "D": [105, 435000], "S": [48, 186000], "T": [7, 230000], "F": [2, 151250]},
+          "prior": {"n": 308, "all": 331000, "D": [202, 399474], "S": [89, 190000], "T": [13, 226095], "F": [4, 202500]}
+        },
+        {
+          "district": "TS23",
+          "council": "Stockton-on-Tees",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 256, "all": 137500, "D": [53, 227500], "S": [112, 137750], "T": [86, 120000], "F": [5, 70000]},
+          "prior": {"n": 370, "all": 135625, "D": [67, 217000], "S": [188, 134500], "T": [109, 120000], "F": [6, 75500]}
+        },
+        {
+          "district": "TS24",
+          "council": "Hartlepool",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 166, "all": 108875, "D": [23, 204950], "S": [37, 125000], "T": [86, 98500], "F": [20, 78250]},
+          "prior": {"n": 239, "all": 118703, "D": [35, 214950], "S": [60, 135000], "T": [121, 99000], "F": [23, 65000]}
+        },
+        {
+          "district": "TS25",
+          "council": "Hartlepool",
+          "council_share": 1.0,
+          "other_councils": [],
+          "latest": {"n": 347, "all": 148000, "D": [66, 230000], "S": [155, 160000], "T": [120, 97998], "F": [6, 84000]},
+          "prior": {"n": 522, "all": 140000, "D": [95, 233000], "S": [235, 155000], "T": [181, 90000], "F": [11, 73000]}
+        },
+        {
+          "district": "TS26",
+          "council": "Hartlepool",
+          "council_share": 0.999,
+          "other_councils": [],
+          "latest": {"n": 345, "all": 175000, "D": [131, 299950], "S": [96, 165500], "T": [100, 92499], "F": [18, 80750]},
+          "prior": {"n": 536, "all": 183250, "D": [219, 289995], "S": [131, 167000], "T": [166, 89000], "F": [20, 84765]}
+        },
+        {
+          "district": "TS27",
+          "council": "Hartlepool",
+          "council_share": 0.502,
+          "other_councils": ["County Durham"],
+          "latest": {"n": 180, "all": 153850, "D": [50, 260000], "S": [61, 154995], "T": [67, 90000], "F": [2, 95350]},
+          "prior": {"n": 321, "all": 179995, "D": [132, 267500], "S": [102, 150396], "T": [86, 85999], "F": [1, 262000]}
+        }
+      ],
+      "note": "Districts are assigned to the council with most sales since 2021. TS9 (North Yorkshire), TS21 (mostly County Durham), TS28 and TS29 (County Durham) are left out. The latest twelve months are short of late-registered sales."
+    },
+    "ons": {
+      "source": "ons_local",
+      "rows": [
+        {"council": "Middlesbrough", "avg_price": 140000, "price_change_12m": 0.02, "D": 251000, "S": 152000, "T": 110000, "F": 75000, "avg_rent": 698, "rent_1b": 497, "rent_2b": 633, "rent_3b": 754, "rent_4b": 989, "rent_change_12m": 0.035, "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000002/"},
+        {"council": "Redcar and Cleveland", "avg_price": 151000, "price_change_12m": 0, "D": 253000, "S": 156000, "T": 119000, "F": 80000, "avg_rent": 647, "rent_1b": 458, "rent_2b": 612, "rent_3b": 728, "rent_4b": 1062, "rent_change_12m": 0.022, "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000003/"},
+        {"council": "Stockton-on-Tees", "avg_price": 172000, "price_change_12m": 0.023, "D": 280000, "S": 166000, "T": 129000, "F": 87000, "avg_rent": 737, "rent_1b": 537, "rent_2b": 671, "rent_3b": 801, "rent_4b": 1170, "rent_change_12m": 0.031, "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000004/"},
+        {"council": "Hartlepool", "avg_price": 139000, "price_change_12m": 0.072, "D": 248000, "S": 152000, "T": 109000, "F": 77000, "avg_rent": 567, "rent_1b": 407, "rent_2b": 517, "rent_3b": 619, "rent_4b": 818, "rent_change_12m": 0.024, "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000001/"}
+      ]
+    }
+  },
+  "rents": {
+    "ons": {"source": "ons_local"},
+    "lha": {
+      "source": "lha",
+      "brma": "Teesside",
+      "monthly": {"shared": 288.96, "1": 410, "2": 475, "3": 550, "4": 750},
+      "frozen": "2026/27 rates equal those in force from 1 April 2024",
+      "freeze_source": "lha_freeze"
+    },
+    "listings": {
+      "source": "listings",
+      "rows": [
+        {"district": "TS1", "listings": 376, "b1": 450, "b2": 650, "b3": 585, "b4": 455, "data_date": "3 Jun 2026", "url": "https://home.co.uk/rental-prices/postcode/ts1/current"},
+        {"district": "TS5", "listings": 61, "b1": 525, "b2": 685, "b3": 900, "b4": 572, "data_date": "4 Jun 2026", "url": "https://home.co.uk/rental-prices/postcode/ts5/current"},
+        {"district": "TS10", "listings": 77, "b1": 558, "b2": 625, "b3": 875, "b4": 1300, "data_date": "4 Jun 2026", "url": "https://home.co.uk/rental-prices/postcode/ts10/current"},
+        {"district": "TS17", "listings": 632, "b1": 540, "b2": 678, "b3": 822, "b4": 1253, "data_date": "Not stated", "url": "https://home.co.uk/rental-prices/postcode/ts17/current"},
+        {"district": "TS23", "listings": 318, "b1": 557, "b2": 659, "b3": 735, "b4": 870, "data_date": "Not stated", "url": "https://home.co.uk/rental-prices/postcode/ts23/current"},
+        {"district": "TS24", "listings": 19, "b1": 450, "b2": 550, "b3": 675, "b4": 450, "data_date": "Not stated", "url": "https://home.co.uk/rental-prices/postcode/ts24/current"},
+        {"district": "TS3", "listings": null, "note": "Source page could not be read", "url": "https://home.co.uk/rental-prices/postcode/ts3/current"},
+        {"district": "TS1", "listings": "4 bed medians are low (£455) because many 4+ bed listings in TS1 are let by the room (HMOs).", "b1": null, "b2": null, "b3": null, "b4": null, "data_date": null, "url": null},
+        {"district": "TS24", "listings": "19 listings only; small sample.", "b1": null, "b2": null, "b3": null, "b4": null, "data_date": null, "url": null}
+      ],
+      "note": "Asking rents, not achieved rents. TS1 4-bed figures are pulled down by rooms let in HMOs; TS24 has 19 listings."
+    }
+  },
+  "yields": {
+    "evidence": {
+      "source": "bip",
+      "rows": [
+        {"source": "Knight Frank", "metric": "Prime regional single family housing (BTR SFH), NIY", "value": "4.50% - 4.75%", "basis": "Prime, stabilised institutional stock", "published": "19 Nov 2026", "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"},
+        {"source": "Knight Frank", "metric": "Prime build to rent, tier 2 regional cities, NIY", "value": "5.25%", "basis": "Prime, stabilised", "published": "19 Nov 2026", "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"},
+        {
+          "source": "Living REIT (formerly Social Housing REIT)",
+          "metric": "Specialised supported housing portfolio, NIY",
+          "value": "6.54% (from 6.42%)",
+          "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+          "published": "24 Sep 2026 (press report)",
+          "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+        },
+        {"source": "Allsop", "metric": "Jesmond School Apartments, Hartlepool (38 flats + 1 house), £2.075m", "value": "11.88% gross on ERV", "basis": "Sold Dec 2025; tenant type not stated", "published": "2025", "url": "https://www.allsop.co.uk/media/uf5hzl33/northern-residential-investment-development-transactions-2025.pdf"},
+        {"source": "Allsop", "metric": "Hadrian's Tower, Newcastle (57 flats), c.£12.5m", "value": "10.62% gross on rent passing", "basis": "Sold Jun 2025", "published": "2025", "url": "https://www.allsop.co.uk/media/uf5hzl33/northern-residential-investment-development-transactions-2025.pdf"},
+        {"source": "Allsop", "metric": "Walker Riverside, Newcastle (9 houses + 1 flat), £1.215m", "value": "9.38% gross on ERV", "basis": "Sold Mar 2025", "published": "2025", "url": "https://www.allsop.co.uk/media/uf5hzl33/northern-residential-investment-development-transactions-2025.pdf"},
+        {"source": "Avison Young / LSH", "metric": "Three Teesside residential portfolios (Middlesbrough, Stockton), 317 bedrooms, over £7m", "value": "Not stated", "basis": "One portfolio with indexed government income; date not stated", "published": "Not stated", "url": "https://www.inkl.com/news/trio-of-teesside-residential-portfolios-sold-in-7m-investment-deal"},
+        {"source": "Savills", "metric": "Affordable housing investment market (Market in Minutes)", "value": "Not stated", "basis": "No yield figures published", "published": "Jul 2026", "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"}
+      ]
+    }
+  },
+  "demand": {
+    "population": {
+      "source": "pop",
+      "rows": [
+        {"council": "Middlesbrough", "mid2020": 142459, "mid2025": 152795},
+        {"council": "Redcar and Cleveland", "mid2020": 136571, "mid2025": 139541},
+        {"council": "Stockton-on-Tees", "mid2020": 196388, "mid2025": 207158},
+        {"council": "Hartlepool", "mid2020": 92202, "mid2025": 99656}
+      ],
+      "region": {"name": "North East", "mid2020": 2637426, "mid2025": 2762746}
+    },
+    "deprivation": {
+      "source": "iod",
+      "of": 296,
+      "rows": [
+        {"council": "Middlesbrough", "imd_rank_avg_score": 2, "imd_avg_score": 40.037, "share_lsoas_most_deprived_10pc": 0.5, "income_rank": 8, "employment_rank": 3, "health_rank": 7, "crime_rank": 2},
+        {"council": "Hartlepool", "imd_rank_avg_score": 6, "imd_avg_score": 37.58, "share_lsoas_most_deprived_10pc": 0.4211, "income_rank": 18, "employment_rank": 2, "health_rank": 4, "crime_rank": 12},
+        {"council": "Redcar and Cleveland", "imd_rank_avg_score": 37, "imd_avg_score": 30.336, "share_lsoas_most_deprived_10pc": 0.25, "income_rank": 41, "employment_rank": 10, "health_rank": 26, "crime_rank": 40},
+        {"council": "Stockton-on-Tees", "imd_rank_avg_score": 69, "imd_avg_score": 25.83, "share_lsoas_most_deprived_10pc": 0.1935, "income_rank": 84, "employment_rank": 47, "health_rank": 29, "crime_rank": 87}
+      ]
+    },
+    "claimant": {
+      "source": "claimant",
+      "rows": [
+        {"council": "Middlesbrough", "count": 5020, "rate": 0.051},
+        {"council": "Redcar and Cleveland", "count": 3115, "rate": 0.038},
+        {"council": "Stockton-on-Tees", "count": 4970, "rate": 0.039},
+        {"council": "Hartlepool", "count": 2680, "rate": 0.045}
+      ],
+      "compare": [
+        {"name": "North East", "count": 63755, "rate": 0.037},
+        {"name": "England", "count": 1497710, "rate": 0.041}
+      ]
+    },
+    "homelessness": {
+      "source": "hclic",
+      "quarter": "Apr to Jun 2026",
+      "ta_date": "30 Jun 2026",
+      "rows": [
+        {"council": "Middlesbrough", "assessments": 412, "owed_duty": 401, "prevention": 216, "relief": 185, "main_duty_acceptances": 13, "ta_total": 91, "ta_per_1000": 1.4, "ta_with_children": 30, "children_in_ta": 66, "ta_bnb": 44, "ta_nightly_paid": 47, "ta_hostel": 0, "ta_leased_psl": 0, "ta_la_ha": 0, "ta_other": 1, "asylum_support_ended": 27},
+        {
+          "council": "Redcar and Cleveland",
+          "assessments": null,
+          "owed_duty": null,
+          "prevention": null,
+          "relief": null,
+          "main_duty_acceptances": null,
+          "ta_total": null,
+          "ta_per_1000": null,
+          "ta_with_children": null,
+          "children_in_ta": null,
+          "ta_bnb": null,
+          "ta_nightly_paid": null,
+          "ta_hostel": null,
+          "ta_leased_psl": null,
+          "ta_la_ha": null,
+          "ta_other": null,
+          "asylum_support_ended": null,
+          "note": "Not submitted: every Redcar and Cleveland cell is [x] (missing) in the Apr to Jun 2026 tables."
+        },
+        {"council": "Stockton-on-Tees", "assessments": 596, "owed_duty": 432, "prevention": 232, "relief": 200, "main_duty_acceptances": 6, "ta_total": 44, "ta_per_1000": 0.5, "ta_with_children": 11, "children_in_ta": 22, "ta_bnb": 12, "ta_nightly_paid": 11, "ta_hostel": 20, "ta_leased_psl": 1, "ta_la_ha": 0, "ta_other": 0, "asylum_support_ended": 32},
+        {"council": "Hartlepool", "assessments": 123, "owed_duty": 102, "prevention": 55, "relief": 47, "main_duty_acceptances": 1, "ta_total": 19, "ta_per_1000": 0.4, "ta_with_children": 5, "children_in_ta": 12, "ta_bnb": 6, "ta_nightly_paid": 8, "ta_hostel": 0, "ta_leased_psl": 0, "ta_la_ha": 4, "ta_other": 1, "asylum_support_ended": 9}
+      ],
+      "compare": [
+        {"name": "North East", "ta_total": 1060, "ta_per_1000": 0.9},
+        {"name": "England", "ta_total": 136280, "ta_per_1000": 5.5}
+      ],
+      "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+    },
+    "asylum": {
+      "source": "asylum",
+      "quarters": ["30 Sep 2024", "31 Dec 2024", "31 Mar 2025", "30 Jun 2025", "30 Sep 2025", "31 Dec 2025", "31 Mar 2026", "30 Jun 2026", "30 Sep 2026"],
+      "rows": [
+        {"council": "Middlesbrough", "total": [664, 669, 722, 699, 673, 699, 677, 671, 700], "dispersal": [664, 669, 706, 681, 651, 675, 651, 651, 680], "contingency": [0, 0, 0, 0, 0, 0, 0, 0, 0]},
+        {"council": "Redcar and Cleveland", "total": [264, 257, 263, 260, 254, 260, 275, 243, 245], "dispersal": [264, 257, 258, 259, 253, 259, 273, 238, 242], "contingency": [0, 0, 0, 0, 0, 0, 0, 0, 0]},
+        {"council": "Stockton-on-Tees", "total": [808, 830, 800, 779, 805, 832, 837, 822, 827], "dispersal": [786, 803, 778, 759, 769, 806, 804, 786, 793], "contingency": [22, 27, 19, 18, 31, 23, 27, 29, 28]},
+        {"council": "Hartlepool", "total": [460, 462, 443, 440, 431, 405, 403, 379, 406], "dispersal": [460, 462, 442, 439, 430, 405, 403, 379, 406], "contingency": [0, 0, 0, 0, 0, 0, 0, 0, 0]}
+      ],
+      "region": {"name": "North East", "dispersal": [6999, 7183, 7052, 6891, 6829, 6937, 6906, 6754, 6844]},
+      "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+    },
+    "waiting_list": {
+      "source": "lahs",
+      "date": "31 Mar 2025",
+      "rows": [
+        {"council": "Middlesbrough", "households": 2878, "b1": 1395, "b2": 848, "b3": 447, "b4plus": 188, "with_children": 1096, "reasonable_preference": 829, "rp_homeless": 93},
+        {"council": "Redcar and Cleveland", "households": 2267, "b1": 1173, "b2": 617, "b3": 372, "b4plus": 105, "with_children": 844, "reasonable_preference": 309, "rp_homeless": 95},
+        {"council": "Stockton-on-Tees", "households": 2961, "b1": 1504, "b2": 891, "b3": 435, "b4plus": 131, "with_children": 1029, "reasonable_preference": 957, "rp_homeless": 53},
+        {"council": "Hartlepool", "households": 2650, "b1": 1192, "b2": 921, "b3": 406, "b4plus": 131, "with_children": null, "reasonable_preference": 702, "rp_homeless": 55}
+      ]
+    }
+  },
+  "supply": {
+    "council_stock": {
+      "source": "lahs",
+      "date": "31 Mar 2025",
+      "rows": [
+        {"council": "Middlesbrough", "la_owned_in_area": 67, "hra_stock": null, "hra_new_builds": null, "hra_acquisitions": null, "rtb_sales": 0, "note": "No Housing Revenue Account (stock transferred); 67 council-owned homes outside the HRA."},
+        {"council": "Redcar and Cleveland", "la_owned_in_area": 0, "hra_stock": null, "hra_new_builds": null, "hra_acquisitions": null, "rtb_sales": 0, "note": "No council-owned homes reported."},
+        {"council": "Stockton-on-Tees", "la_owned_in_area": 0, "hra_stock": null, "hra_new_builds": null, "hra_acquisitions": null, "rtb_sales": 0, "note": "No council-owned homes reported."},
+        {"council": "Hartlepool", "la_owned_in_area": 356, "hra_stock": 356, "hra_new_builds": 0, "hra_acquisitions": 0, "rtb_sales": 2, "note": "Housing Revenue Account reopened after stock transfer."}
+      ]
+    },
+    "rp_stock": {
+      "source": "prp",
+      "years": [2017, 2025, 2026],
+      "rows": [
+        {"council": "Middlesbrough", "rental": [15214, 14953, 15285], "general_needs": [13171, 12987, 13272], "supported": [526, 588, 636], "older_people": [1517, 1378, 1377], "avg_gn_net_rent_week": [86.76, 106.66, 109.74]},
+        {"council": "Redcar and Cleveland", "rental": [12159, 12917, 13009], "general_needs": [11349, 11788, 11877], "supported": [200, 426, 424], "older_people": [610, 703, 708], "avg_gn_net_rent_week": [88.23, 107.83, 111.04]},
+        {"council": "Stockton-on-Tees", "rental": [13804, 14172, 14206], "general_needs": [12704, 13101, 13121], "supported": [298, 295, 309], "older_people": [802, 776, 776], "avg_gn_net_rent_week": [81.95, 101.91, 105.09]},
+        {"council": "Hartlepool", "rental": [9932, 10123, 10115], "general_needs": [7811, 7863, 7882], "supported": [142, 269, 269], "older_people": [1979, 1991, 1964], "avg_gn_net_rent_week": [82.6, 102.14, 105.32]}
+      ],
+      "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+    },
+    "programmes": [
+      {"council": "Middlesbrough", "item": "Council purchase programme", "date": "4 Dec 2024", "detail": "£6.141m to buy 60 homes (25 complex-needs singles, 20 care leavers, 15 families); forecast savings £2.09m over five years. TA spend 2023/24 £1.29m.", "source": "mbro_supply"},
+      {"council": "Middlesbrough", "item": "Market engagement: property purchases and associated services", "date": "17 Jan 2025", "detail": "BIP notice 4797486427.", "source": "bip", "url": "https://app.bipintelligence.com/ui/opportunities/notice/4797486427?utm_source=mcp"},
+      {"council": "Stockton-on-Tees", "item": "Accelerated affordable housing on council-owned sites", "date": "2 Jul 2026", "detail": "Tender £5.4m (BIP 5931281168).", "source": "bip", "url": "https://app.bipintelligence.com/ui/opportunities/notice/5931281168?utm_source=mcp"},
+      {"council": "Stockton-on-Tees", "item": "Temporary and supported accommodation spend", "date": "18 Jun 2026", "detail": "Adult TA spend 2025/26 £880k (commissioned £702k); 418 singles and 78 families placed outside commissioned provision in 2025/26.", "source": "stockton_ta"}
+    ]
+  },
+  "contracts": {
+    "frameworks_region": "TEES",
+    "frameworks_source": "frameworks",
+    "awards": {
+      "source": "bip",
+      "rows": [
+        {"id": "2733049565", "type": "Award", "title": "AASC - Asylum Accommodation & Support Services Contract NEYH", "buyer": "Home Office", "supplier": "Mears Limited", "value": 821000000, "published": "11 Apr 2021", "amended": "None", "start": "1 Mar 2019", "end": "31 Aug 2029", "url": "https://app.bipintelligence.com/ui/opportunities/award/2733049565?utm_source=mcp"},
+        {
+          "id": "4226968138",
+          "type": "Award",
+          "title": "Temporary Accommodation and Private Rented Sector for Homeless Clients (ASC016/2023, framework)",
+          "buyer": "Middlesbrough Borough Council",
+          "supplier": "Alexandra Jayne, Ezzi Letting, MIG, New Chapter Housing, TDE Developments, TKB Housing CIC, Yoko Property",
+          "value": 304000,
+          "published": "5 Feb 2024",
+          "amended": "None",
+          "start": "Not stated",
+          "end": "31 Jan 2034",
+          "url": "https://app.bipintelligence.com/ui/opportunities/award/4226968138?utm_source=mcp"
+        },
+        {"id": "5443845384", "type": "Award", "title": "R074 - Temporary Reduction Programme - Pilot 12 months", "buyer": "Middlesbrough Council", "supplier": "Beam Up Ltd", "value": 110880, "published": "8 Dec 2025", "amended": "None", "start": "2 Jan 2026", "end": "1 Jan 2027", "url": "https://app.bipintelligence.com/ui/opportunities/award/5443845384?utm_source=mcp"},
+        {"id": "5505392706", "type": "Award", "title": "R080 - Homeless Service - Broadcasting House", "buyer": "Middlesbrough Council", "supplier": "Hobson Smith (Construction) Limited", "value": 725000, "published": "19 Jan 2026", "amended": "None", "start": "1 Feb 2026", "end": "31 May 2026", "url": "https://app.bipintelligence.com/ui/opportunities/award/5505392706?utm_source=mcp"},
+        {"id": "5708581464", "type": "Award", "title": "ASC116 - Rough Sleeping Accommodation Programme - Move on Accommodation", "buyer": "Middlesbrough Council", "supplier": "Thirteen Housing Group", "value": 140000, "published": "17 Apr 2026", "amended": "None", "start": "1 Apr 2026", "end": "31 Mar 2030", "url": "https://app.bipintelligence.com/ui/opportunities/award/5708581464?utm_source=mcp"},
+        {"id": "5741146408", "type": "Award", "title": "ASC117 - Rough Sleeping Accommodation Programme - Move on Accommodation", "buyer": "Middlesbrough Council", "supplier": "North Star Housing Group", "value": 145184, "published": "5 May 2026", "amended": "None", "start": "1 Apr 2026", "end": "31 Mar 2030", "url": "https://app.bipintelligence.com/ui/opportunities/award/5741146408?utm_source=mcp"},
+        {"id": "5725851502", "type": "Award", "title": "ASC118 - Rough Sleeping Accommodation Programme - Move on Accommodation", "buyer": "Middlesbrough Council", "supplier": "Depaul UK", "value": 78600, "published": "27 Apr 2026", "amended": "None", "start": "1 Apr 2026", "end": "31 Mar 2030", "url": "https://app.bipintelligence.com/ui/opportunities/award/5725851502?utm_source=mcp"},
+        {"id": "5770750432", "type": "Award", "title": "ASC119 - Complex Females Service", "buyer": "Middlesbrough Council", "supplier": "New Walk Property Management CIC", "value": 72000, "published": "20 May 2026", "amended": "None", "start": "1 May 2026", "end": "30 Apr 2030", "url": "https://app.bipintelligence.com/ui/opportunities/award/5770750432?utm_source=mcp"},
+        {"id": "4851417099", "type": "Award", "title": "Children's Provision of Supported Accommodation", "buyer": "Middlesbrough Council", "supplier": "Home Group Developments Limited", "value": 7973347, "published": "20 Feb 2025", "amended": "None", "start": "Not stated", "end": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/award/4851417099?utm_source=mcp"},
+        {"id": "4849178276", "type": "Award", "title": "Supported Accommodation for People with Mental Health Conditions", "buyer": "Middlesbrough Council", "supplier": "Humankind Ltd", "value": 3313433, "published": "19 Feb 2025", "amended": "None", "start": "Not stated", "end": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/award/4849178276?utm_source=mcp"},
+        {"id": "4849178371", "type": "Award", "title": "Supported Accommodation for People with Mental Health Conditions", "buyer": "Middlesbrough Council", "supplier": "Salvation Army Housing Association", "value": 1762856, "published": "19 Feb 2025", "amended": "None", "start": "Not stated", "end": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/award/4849178371?utm_source=mcp"},
+        {"id": "5073209106", "type": "Award", "title": "Hardwick House - Supported Accommodation for Veterans", "buyer": "Middlesbrough Council", "supplier": "The Riverside Group", "value": 504503.96, "published": "4 Jun 2025", "amended": "None", "start": "1 Apr 2025", "end": "31 Mar 2026", "url": "https://app.bipintelligence.com/ui/opportunities/award/5073209106?utm_source=mcp"}
+      ]
+    },
+    "notices": {
+      "source": "bip",
+      "rows": [
+        {
+          "id": "6022107531",
+          "title": "Provision of Asylum Support and Accommodation Services (FACT, replaces AASC)",
+          "buyer": "Home Office",
+          "stage": "Preliminary market engagement",
+          "value": null,
+          "published": "28 May 2025",
+          "amended": "29 Sep 2026",
+          "deadline": "No tender notice published as at 9 Dec 2026 (BIP search); earlier estimate was 16 Nov 2026",
+          "contract": "1 Sep 2029 to 31 Aug 2036, extendable to 31 Aug 2039",
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/6022107531?utm_source=mcp"
+        },
+        {
+          "id": "5981574669",
+          "title": "Temporary Accommodation Services for Homeless Clients (framework)",
+          "buyer": "Redcar & Cleveland Borough Council",
+          "stage": "Preliminary market engagement",
+          "value": 4000000,
+          "published": "1 Sep 2026",
+          "amended": "None",
+          "deadline": "Engagement closed 2 Oct 2026",
+          "contract": "1 Apr 2027 to 31 Mar 2031",
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5981574669?utm_source=mcp"
+        },
+        {
+          "id": "5937100964",
+          "title": "Open Framework for Supported and Temporary Accommodation (Lot 6 TA adults and families)",
+          "buyer": "Stockton-On-Tees Borough Council",
+          "stage": "Tender, open framework",
+          "value": 75000000,
+          "published": "7 Aug 2026",
+          "amended": "None",
+          "deadline": "7 Sep 2026 (open framework, can reopen)",
+          "contract": "1 Oct 2026 to 30 Sep 2034",
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5937100964?utm_source=mcp"
+        },
+        {
+          "id": "5877337106",
+          "title": "Supported Accommodation, accommodation-based and dispersed, homeless",
+          "buyer": "Hartlepool Borough Council",
+          "stage": "Tender",
+          "value": 1750000,
+          "published": "8 Jul 2026",
+          "amended": "None",
+          "deadline": "10 Aug 2026",
+          "contract": "18 Jan 2027 to 17 Jan 2030, extendable to 17 Jan 2032",
+          "url": "https://app.bipintelligence.com/ui/opportunities/notice/5877337106?utm_source=mcp"
+        },
+        {"id": "6048862729", "title": "Supported Living Services Framework", "buyer": "Redcar & Cleveland Borough Council", "stage": "Tender", "value": 7800000, "published": "1 Dec 2026", "amended": "None", "deadline": "13 Jan 2027", "contract": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/notice/6048862729?utm_source=mcp"},
+        {"id": "5859535118", "title": "Ofsted Registered Supported Accommodation 16-17 - Lot 3 reopening", "buyer": "Redcar & Cleveland Borough Council", "stage": "Tender, pseudo-framework", "value": 36990000, "published": "1 Jul 2026", "amended": "None", "deadline": "31 Dec 2026", "contract": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/notice/5859535118?utm_source=mcp"},
+        {"id": "5819842198", "title": "ASC026/2026 Domestic Abuse Safe Accommodation", "buyer": "Middlesbrough Council", "stage": "Tender", "value": 1479167, "published": "9 Jun 2026", "amended": "10 Jun 2026", "deadline": "10 Jul 2026", "contract": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/notice/5819842198?utm_source=mcp"},
+        {"id": "5931281168", "title": "Accelerated Affordable Housing on Council Owned Sites", "buyer": "Stockton-On-Tees Borough Council", "stage": "Tender", "value": 5400000, "published": "2 Jul 2026", "amended": "5 Aug 2026", "deadline": "10 Aug 2026", "contract": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/notice/5931281168?utm_source=mcp"},
+        {"id": "4797486427", "title": "Market Engagement Event - Property Purchases and Commissioning of the Associated Services", "buyer": "Middlesbrough Borough Council", "stage": "Notice", "value": null, "published": "17 Jan 2025", "amended": "None", "deadline": "Deadline 23 Jan 2025", "contract": "Not stated", "url": "https://app.bipintelligence.com/ui/opportunities/notice/4797486427?utm_source=mcp"},
+        {"id": "4999623143", "title": "Temporary Accommodation and PRS for Homeless Clients (framework reopened)", "buyer": "Middlesbrough Borough Council", "stage": "Notice", "value": null, "published": "6 May 2025", "amended": "None", "deadline": "Deadline 9 May 2025", "contract": "31 Jan 2034", "url": "https://app.bipintelligence.com/ui/opportunities/notice/4999623143?utm_source=mcp"}
+      ]
+    },
+    "evidence": {
+      "source": "bip",
+      "rows": [
+        {
+          "council": "Middlesbrough",
+          "document": "Housing Supply report to Executive",
+          "date": "4 Dec 2024",
+          "detail": "TA spend 2023/24 £1.29m (highest to date). Households owed a homeless duty 135 (Apr-Jun 2018) to 493 (Jan-Mar 2024). £6.141m to buy 60 homes (25 complex singles, 20 care leavers, 15 families); savings £2.09m over 5 years. No nightly rates or lease terms.",
+          "url": "https://moderngov.middlesbrough.gov.uk/documents/s26493/Report.pdf"
+        },
+        {"council": "Middlesbrough", "document": "R074 Temporary Reduction Programme (Beam Up)", "date": "8 Dec 2025", "detail": "£92,400 ex VAT, 2 Jan 2026 to 1 Jan 2027: moving households from TA into private tenancies.", "url": "https://www.find-tender.service.gov.uk/Notice/080529-2025"},
+        {"council": "Middlesbrough", "document": "Social Lettings Agency (Erimus Housing)", "date": "26 Apr 2023", "detail": "Bond / bond guarantee scheme. No guaranteed rent or lease terms published.", "url": "https://crisis.org.uk/ending-homelessness/resources-for-practitioners/prs-database/social-lettings-agency-middlesbrough"},
+        {
+          "council": "Stockton-on-Tees",
+          "document": "Procurement of Temporary and Supported Accommodation Contracts (Cabinet)",
+          "date": "18 Jun 2026",
+          "detail": "Adult TA spend 2025/26 £880k (commissioned £702k). Non-commissioned placements 2025/26: 418 singles, 78 families. Proposed contract value £648k (2027/28), £678k (2028/29). Young people weekly rates £125 to £947 per person. No lease terms.",
+          "url": "https://moderngov.stockton.gov.uk/documents/s22611/Procurement of Temporary and Supported Accommodation Contracts.pdf"
+        },
+        {"council": "Hartlepool", "document": "ODR 20/44 Temporary asylum accommodation", "date": "19 Jun 2020", "detail": "8 council houses let for asylum accommodation: 6-month FRI lettings, mutual break after 3 months on 1 month notice. Rent not stated.", "url": "https://www.hartlepool.gov.uk/download/downloads/id/6331/2044_-_temporary_asylum_accommodation.pdf"},
+        {"council": "Hartlepool", "document": "22128 Letting of 8 houses to NACRO", "date": "18 May 2022", "detail": "8 houses let to NACRO, guaranteed income for 3 years. Rent not stated.", "url": "https://www.hartlepool.gov.uk/download/downloads/id/8148/22128_-_letting_of_8_houses_to_nacro.pdf"},
+        {"council": "Redcar and Cleveland", "document": "TA Services for Homeless Clients (BIP 5981574669)", "date": "1 Sep 2026", "detail": "£4.0m ex VAT over 4 years from 1 Apr 2027, framework. No rates published.", "url": "https://www.find-tender.service.gov.uk/Notice/082844-2026"},
+        {"council": "Market", "document": "FRELIF / SimplyPhi TA leasing partnership", "date": "14 Apr 2023", "detail": "£30m to buy homes let to local authorities on 20-year-plus CPI-linked leases. Yield not stated.", "url": "https://insidehousing.co.uk/news/new-30m-partnership-targets-lease-based-temporary-accommodation-81155"}
+      ]
+    }
+  },
+  "outlook": {"source": "forecasts", "price_start": "prices.area_by_year latest 12 months median", "rent_start": "ONS average private rent, 2-bed"},
+  "gaps": [
+    {"item": "Council TA lease or nightly rates", "status": "Not published by any of the four councils; the Middlesbrough framework refers to LHA but gives no rates."},
+    {"item": "Redcar and Cleveland homelessness and TA, Apr to Jun 2026", "status": "Not submitted to MHCLG (all cells [x])."},
+    {"item": "Council payments to TA landlords", "status": "Not visible in BIP spend data for 2026; likely redacted."},
+    {"item": "January 2011 Teesside LHA rates", "status": "Not retrieved; they set the housing benefit subsidy ceiling on leased TA (90% of Jan 2011 LHA, max £375 a week)."},
+    {"item": "Hartlepool BRMA", "status": "Not confirmed that all of Hartlepool sits in the Teesside BRMA."},
+    {"item": "North East yields for affordable, supported or council-leased housing", "status": "No published regional figure found."},
+    {"item": "Knight Frank, JLL and CBRE North East price forecasts", "status": "Not published; the North East outlook uses Savills plus UK figures adjusted by the Savills regional differential."},
+    {"item": "TS3 asking rents", "status": "Source page could not be read."},
+    {"item": "Achieved (not asking) rents by postcode district", "status": "Not public at district level."},
+    {"item": "Housing register by postcode district", "status": "Councils publish borough totals only."},
+    {"item": "Land Registry lag", "status": "Price Paid runs to 28 Oct 2026; late registrations will add to the latest twelve months."}
+  ]
+}

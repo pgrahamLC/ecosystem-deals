@@ -1,0 +1,6 @@
+{
+  "updated": "2026-12-09",
+  "areas": [
+    {"key": "teesside", "name": "Teesside", "region": "North East", "file": "teesside.json", "councils": ["Middlesbrough", "Redcar and Cleveland", "Stockton-on-Tees", "Hartlepool"], "updated": "2026-12-09"}
+  ]
+}

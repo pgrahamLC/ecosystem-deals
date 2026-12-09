@@ -1,0 +1,193 @@
+{
+  "key": "<key>",
+  "name": "<Area name>",
+  "region": "",
+  "postcode_area": "",
+  "forecast_area": "",
+  "brma": "",
+  "districts_spec": "",
+  "councils": [
+    {"code": "", "name": ""}
+  ],
+  "updated": "",
+  "scope": "",
+  "sources": {
+    "ppd": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": "", "query": ""},
+    "ons_local": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "lha": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "lha_freeze": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "listings": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "hclic": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": "", "page": ""},
+    "asylum": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": "", "page": ""},
+    "lahs": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": "", "page": ""},
+    "prp": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": "", "page": ""},
+    "iod": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": "", "page": ""},
+    "pop": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "claimant": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "bip": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "mbro_supply": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "stockton_ta": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "frameworks": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""},
+    "forecasts": {"title": "", "publisher": "", "published": "", "period": "", "retrieved": "", "url": ""}
+  },
+  "prices": {
+    "area_by_year": {
+      "source": "ppd",
+      "rows": [
+        {"year": null, "n": null, "all": null, "D": [null, null], "S": [null, null], "T": [null, null], "F": [null, null]}
+      ]
+    },
+    "council_by_year": {
+      "source": "ppd",
+      "rows": [
+        {"council": "", "year": null, "n": null, "all": null, "D": [null, null], "S": [null, null], "T": [null, null], "F": [null, null]}
+      ]
+    },
+    "districts": {
+      "source": "ppd",
+      "latest": "",
+      "prior": "",
+      "rows": [
+        {
+          "district": "",
+          "council": "",
+          "council_share": null,
+          "other_councils": [],
+          "latest": {"n": null, "all": null, "D": [null, null], "S": [null, null], "T": [null, null], "F": [null, null]},
+          "prior": {"n": null, "all": null, "D": [null, null], "S": [null, null], "T": [null, null], "F": [null, null]}
+        }
+      ],
+      "note": ""
+    },
+    "ons": {
+      "source": "ons_local",
+      "rows": [
+        {"council": "", "avg_price": null, "price_change_12m": null, "D": null, "S": null, "T": null, "F": null, "avg_rent": null, "rent_1b": null, "rent_2b": null, "rent_3b": null, "rent_4b": null, "rent_change_12m": null, "url": ""}
+      ]
+    }
+  },
+  "rents": {
+    "ons": {"source": "ons_local"},
+    "lha": {
+      "source": "lha",
+      "brma": "",
+      "monthly": {"shared": null, "1": null, "2": null, "3": null, "4": null},
+      "frozen": "",
+      "freeze_source": "lha_freeze"
+    },
+    "listings": {
+      "source": "listings",
+      "rows": [
+        {"district": "", "listings": null, "b1": null, "b2": null, "b3": null, "b4": null, "data_date": "", "url": ""}
+      ],
+      "note": ""
+    }
+  },
+  "yields": {
+    "evidence": {
+      "source": "bip",
+      "rows": [
+        {"source": "Knight Frank", "metric": "", "value": "", "basis": "", "published": "", "url": ""}
+      ]
+    }
+  },
+  "demand": {
+    "population": {
+      "source": "pop",
+      "rows": [
+        {"council": "", "mid2020": null, "mid2025": null}
+      ],
+      "region": {"name": "", "mid2020": null, "mid2025": null}
+    },
+    "deprivation": {
+      "source": "iod",
+      "of": null,
+      "rows": [
+        {"council": "", "imd_rank_avg_score": null, "imd_avg_score": null, "share_lsoas_most_deprived_10pc": null, "income_rank": null, "employment_rank": null, "health_rank": null, "crime_rank": null}
+      ]
+    },
+    "claimant": {
+      "source": "claimant",
+      "rows": [
+        {"council": "", "count": null, "rate": null}
+      ],
+      "compare": [
+        {"name": "", "count": null, "rate": null}
+      ]
+    },
+    "homelessness": {
+      "source": "hclic",
+      "quarter": "",
+      "ta_date": "",
+      "rows": [
+        {"council": "", "assessments": null, "owed_duty": null, "prevention": null, "relief": null, "main_duty_acceptances": null, "ta_total": null, "ta_per_1000": null, "ta_with_children": null, "children_in_ta": null, "ta_bnb": null, "ta_nightly_paid": null, "ta_hostel": null, "ta_leased_psl": null, "ta_la_ha": null, "ta_other": null, "asylum_support_ended": null}
+      ],
+      "compare": [
+        {"name": "", "ta_total": null, "ta_per_1000": null}
+      ],
+      "note": ""
+    },
+    "asylum": {
+      "source": "asylum",
+      "quarters": [null, null, null, null, null, null, null, null, null],
+      "rows": [
+        {"council": "", "total": [null, null, null, null, null, null, null, null, null], "dispersal": [null, null, null, null, null, null, null, null, null], "contingency": [null, null, null, null, null, null, null, null, null]}
+      ],
+      "region": {"name": "", "dispersal": [null, null, null, null, null, null, null, null, null]},
+      "note": ""
+    },
+    "waiting_list": {
+      "source": "lahs",
+      "date": "",
+      "rows": [
+        {"council": "", "households": null, "b1": null, "b2": null, "b3": null, "b4plus": null, "with_children": null, "reasonable_preference": null, "rp_homeless": null}
+      ]
+    }
+  },
+  "supply": {
+    "council_stock": {
+      "source": "lahs",
+      "date": "",
+      "rows": [
+        {"council": "", "la_owned_in_area": null, "hra_stock": null, "hra_new_builds": null, "hra_acquisitions": null, "rtb_sales": null, "note": ""}
+      ]
+    },
+    "rp_stock": {
+      "source": "prp",
+      "years": [null, null, null],
+      "rows": [
+        {"council": "", "rental": [null, null, null], "general_needs": [null, null, null], "supported": [null, null, null], "older_people": [null, null, null], "avg_gn_net_rent_week": [null, null, null]}
+      ],
+      "note": ""
+    },
+    "programmes": [
+      {"council": "", "item": "", "date": "", "detail": "", "source": "mbro_supply"}
+    ]
+  },
+  "contracts": {
+    "frameworks_region": "<REGION CODE>",
+    "frameworks_source": "frameworks",
+    "awards": {
+      "source": "bip",
+      "rows": [
+        {"id": "", "type": "", "title": "", "buyer": "", "supplier": "", "value": null, "published": "", "amended": "", "start": "", "end": "", "url": ""}
+      ]
+    },
+    "notices": {
+      "source": "bip",
+      "rows": [
+        {"id": "", "title": "", "buyer": "", "stage": "", "value": null, "published": "", "amended": "", "deadline": "", "contract": "", "url": ""}
+      ]
+    },
+    "evidence": {
+      "source": "bip",
+      "rows": [
+        {"council": "", "document": "", "date": "", "detail": "", "url": ""}
+      ]
+    }
+  },
+  "outlook": {"source": "forecasts", "price_start": "", "rent_start": ""},
+  "gaps": [
+    {"item": "", "status": ""}
+  ]
+}

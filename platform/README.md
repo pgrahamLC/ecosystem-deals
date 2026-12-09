@@ -25,10 +25,14 @@ No return is calculated here. `platform-model.js` calls `EngineModel` (`engine/e
 
 `assets/forecast-model.js` (tested in `assets/forecast-model.test.cjs`) projects prices and rents to 2031 from published forecasts in `data/market/forecasts.json` (Savills, Knight Frank, JLL, OBR, each with its date and link), starting from the HM Land Registry index in `data/valuation/hpi.json`. Base is the average of the forecasts for the region; downside and upside are one standard deviation of the area's own annual Land Registry change, widening with the square root of years, and never narrower than the published range. `assets/forecast-view.js` draws it on Sold prices, Market Intelligence → Price and rent outlook, and each deal's Investment summary. It is labelled as an estimate and does not feed the underwriting. Refresh `forecasts.json` when the houses publish new forecasts (usually November and spring).
 
+## Area profiles
+
+Market Intelligence → Area profiles (`#intel/areas/<key>/<section>`) shows area-level market intelligence: sold prices by type and postcode district, rents and LHA, indicative yields, demand (homelessness and TA, asylum support, housing register, population, deprivation, claimants), supply (registered provider and council stock, council programmes), contracts and tenders, the five-year outlook and the gaps. Data: `data/market/areas/<key>.json` (one per area, listed in `index.json`; how to add one is in `data/market/areas/README.md`). Arithmetic: `assets/area-model.js`. Frameworks are read live from the weekly sweep register and filtered by the area's region code. Teesside is the first area. Area files hold no deal data.
+
 ## The register
 
 Stages set by the team, owners, decisions, challenges, conditions, verifications, actions and relationships are kept in the browser (`platform-store.js`) with an append-only audit trail, and can be exported and imported as JSON. Roles change which tools are shown; they are not a security control on a static site.
 
 ## Tests
 
-`node --test platform/platform-model.test.cjs`
+`node --test platform/platform-model.test.cjs assets/area-model.test.cjs platform/areas.page.test.cjs`
