@@ -1312,7 +1312,7 @@
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? (deal && deal.title ? deal.title : 'Your deal') : 'Test a deal');
     const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
-      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + '</div><span class="spacer"></span>'
+      + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + tabBtn('compare', 'Compare') + '</div><span class="spacer"></span>'
       + (engaged ? '<button type="button" id="deal-quick-save" class="btn" title="Saves this deal under its name so you can open it again from File.">Save deal</button>' : '')
       + '<details class="dv-menu"><summary class="btn sec">File ▾</summary><div class="dv-menubody">'
       + '<label class="deal-ex">Example<select id="deal-example">' + exampleOptions + '</select></label>'
@@ -1326,7 +1326,9 @@
       + '<p class="foot deal-msg"><span id="deal-export-msg"></span>' + (fileMessage ? esc(fileMessage) : '') + '</p>';
     const strip = '<div class="deal-strip"><span>Price ' + gbp(priceShown) + '</span><span>Rent ' + gbp(rent) + ' a year</span><span>' + esc(lease) + '</span><span>Loan ' + esc(loanShown || 0) + '%</span></div>';
     let pane = '';
-    if (dealTab === 'inputs') {
+    if (dealTab === 'compare') {
+      pane = compareHtml();
+    } else if (dealTab === 'inputs') {
       pane = scheduleHtml(file) + step1.replace('<p class="bd-kicker">Step 1</p><h2>Inputs</h2><p class="bd-src">Type the portfolio here, or load a deal file. A grey Default tag is a starting figure, and you can change it.</p>', '<h2>Inputs</h2><p class="foot">A grey Default tag is a starting figure; change any of them. The verdict updates when you leave a box.</p>');
     } else if (dealTab === 'hurdles') {
       if (!ready) pane = hurdleSettingsHtml(file) + '<section class="bd-chart"><h2>Results</h2><p>The 14 hurdles run once the purchase price, the year one rent and the running costs are filled in. <button type="button" class="btn sec" data-deal-tab="inputs">Go to Inputs</button></p></section>';
@@ -1380,6 +1382,129 @@
   function remember() {
     if (!engaged || !deal) return;
     try { localStorage.setItem(FILEKEY, JSON.stringify({catalogue: catalogue, activeScenario: deal.activeScenario || '', deal: deal})); } catch (error) { /* private mode */ }
+  }
+  // ---------- Compare: saved deals side by side ----------
+  // Each picked deal is run through the same model and hurdles as the deal on screen (the hurdle settings in use
+  // now, so the columns are like for like), one at a time, and the deal on screen is put back afterwards.
+  const cmp = {picked: [], cols: null, busy: false, msg: ''};
+  const CMP_MAX = 4;
+  function cmpChoices() {
+    const out = [];
+    (team.list || []).forEach((item) => out.push({key: 'team:' + item.name, name: item.name, where: 'Team', by: [item.savedBy, item.savedAt].filter(Boolean).join(', ')}));
+    library().forEach((item) => { if (!out.some((o) => o.name === item.name)) out.push({key: 'local:' + item.name, name: item.name, where: 'This computer', by: [item.by, item.savedAt].filter(Boolean).join(', ')}); });
+    return out;
+  }
+  function cmpPasses(price) {
+    const out = evaluate(null, {price: price});
+    return !!(out && out.result && out.result.gates && !out.result.gates.some((g) => g.status === 'fail'));
+  }
+  // The highest price at which no hurdle fails, everything else as saved. Hurdles that need evidence are not fails.
+  function cmpMaxBid(price) {
+    if (!(price > 0)) return null;
+    let lo = price * 0.2, hi = price * 3;
+    if (!cmpPasses(lo)) return null;
+    if (cmpPasses(hi)) return {price: hi, capped: true};
+    for (let i = 0; i < 30 && hi - lo > 500; i += 1) { const mid = (lo + hi) / 2; if (cmpPasses(mid)) lo = mid; else hi = mid; }
+    return {price: Math.floor(lo / 1000) * 1000, capped: false};
+  }
+  function cmpRun(name, raw) {
+    if (typeof UW === 'undefined' || !UW.state || !config) return {name: name, error: 'The model is not ready.'};
+    const keep = holdAll();
+    const keepEngaged = engaged, keepCatalogue = catalogue;
+    try {
+      catalogue = raw && raw.scenarios ? raw : null;
+      deal = raw && raw.scenarios ? mergeScenario(raw, raw.activeScenario) : normaliseDeal(raw);
+      engaged = true;
+      const out = evaluate(null, {});
+      if (!out || out.error || !out.result || !out.result.gates) return {name: name, error: (out && out.error) || 'This deal could not be run.'};
+      const g = out.result.gates;
+      const f = out.figures || {};
+      const bid = cmpMaxBid(out.price);
+      return {name: name, homes: out.homes, price: out.price, entry: out.entryYield == null ? null : out.entryYield / 100, exit: out.exitYield > 0 ? out.exitYield / 100 : null,
+        exitValue: f.exitValue, rent: out.rent, noi: out.noi, unlevered: f.unlevered, levered: f.levered, multiple: f.multiple, dscr: f.dscr, equity: out.equity,
+        rate: out.ratePct > 0 ? out.ratePct / 100 : null, loan: out.loanPct > 0 ? out.loanPct / 100 : null,
+        passed: g.filter((x) => x.status === 'pass').length, fails: g.filter((x) => x.status === 'fail').map((x) => x.n), waits: g.filter((x) => x.status !== 'pass' && x.status !== 'fail').map((x) => x.n),
+        maxBid: bid};
+    } catch (error) {
+      return {name: name, error: String(error && error.message || error)};
+    } finally {
+      putBack(keep); engaged = keepEngaged; catalogue = keepCatalogue;
+    }
+  }
+  async function cmpGo() {
+    if (cmp.picked.length < 2) { cmp.msg = 'Pick at least two deals.'; schedulePaint(); return; }
+    cmp.busy = true; cmp.msg = 'Running ' + cmp.picked.length + ' deals through the model…'; schedulePaint();
+    const cols = [];
+    for (const key of cmp.picked) {
+      const name = key.slice(key.indexOf(':') + 1);
+      let raw = null;
+      if (key.indexOf('team:') === 0) {
+        const got = await teamCall('deals.get', {name: name});
+        if (got.error || !got.deal) { cols.push({name: name, error: teamErr(got.error)}); continue; }
+        raw = got.deal;
+      } else {
+        const item = library().find((x) => x.name === name);
+        raw = item ? item.deal : null;
+        if (!raw) { cols.push({name: name, error: 'No longer saved on this computer.'}); continue; }
+      }
+      cols.push(cmpRun(name, raw));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    cmp.cols = cols; cmp.busy = false; cmp.msg = ''; schedulePaint();
+  }
+  const CMP_ROWS = [
+    ['homes', 'Homes', 'n', 0], ['price', 'Purchase price', 'gbp', 0], ['entry', 'Entry NIY', 'pct2', 1], ['rent', 'Rent, year one', 'gbp', 0], ['noi', 'Rent after costs (NOI)', 'gbp', 0],
+    ['exit', 'Exit NIY', 'pct2', -1], ['exitValue', 'Sale price', 'gbp', 0], ['loan', 'Loan, share of price', 'pct1', 0], ['rate', 'Loan interest rate', 'pct2', -1],
+    ['unlevered', 'Return before the loan', 'pct1', 1], ['levered', 'Return after the loan', 'pct1', 1], ['multiple', 'Equity multiple', 'x', 1], ['dscr', 'Interest cover', 'x', 1],
+    ['equity', 'Peak equity', 'gbp', 0], ['passed', 'Hurdles passed (of 14)', 'n', 1], ['fails', 'Hurdles failed', 'list', 0], ['waits', 'Need evidence', 'list', 0], ['maxBid', 'Most we can pay (no hurdle fails)', 'bid', 0]
+  ];
+  function cmpShow(kind, v) {
+    if (kind === 'list') return v && v.length ? v.join(', ') : 'None';
+    if (kind === 'bid') return v ? (v.capped ? 'Over ' : '') + '£' + Math.round(v.price).toLocaleString('en-GB') : 'Fails at any price';
+    if (v == null || (typeof v === 'number' && !Number.isFinite(v))) return '—';
+    if (kind === 'gbp') return (v < 0 ? '−' : '') + '£' + Math.round(Math.abs(v)).toLocaleString('en-GB');
+    if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+    if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+    if (kind === 'x') return Number(v).toFixed(2) + 'x';
+    return String(Math.round(v * 100) / 100);
+  }
+  function cmpNum(kind, v) { return kind === 'bid' ? (v ? v.price : null) : (typeof v === 'number' && Number.isFinite(v) ? v : null); }
+  function cmpDelta(kind, d) {
+    if (kind === 'gbp' || kind === 'bid') return (d > 0 ? '+' : '−') + '£' + Math.round(Math.abs(d)).toLocaleString('en-GB');
+    if (kind === 'pct1' || kind === 'pct2') return (d > 0 ? '+' : '−') + Math.round(Math.abs(d) * 10000) + 'bp';
+    if (kind === 'x') return (d > 0 ? '+' : '−') + Math.abs(d).toFixed(2) + 'x';
+    return (d > 0 ? '+' : '−') + Math.abs(Math.round(d * 100) / 100);
+  }
+  function compareHtml() {
+    const choices = cmpChoices();
+    cmp.picked = cmp.picked.filter((key) => choices.some((c) => c.key === key));
+    const pickList = choices.length
+      ? '<div class="cmp-pick">' + choices.map((c) => '<label class="cmp-opt"><input type="checkbox" data-cmp="' + esc(c.key) + '"' + (cmp.picked.indexOf(c.key) >= 0 ? ' checked' : '') + (cmp.picked.indexOf(c.key) < 0 && cmp.picked.length >= CMP_MAX ? ' disabled' : '') + '><span>' + esc(c.name) + '<small>' + esc(c.where + (c.by ? ' · ' + c.by : '')) + '</small></span></label>').join('') + '</div>'
+      : '<p class="foot">No saved deals yet. Save a deal, or ' + (team.on && !team.list ? '<button type="button" class="btn sec" id="cmp-team">show team deals</button>' : 'open one from File') + ', then compare it here.</p>';
+    let table = '';
+    const cols = cmp.cols;
+    if (cols && cols.length) {
+      const base = cols[0];
+      table = '<div class="scroll"><table class="year-table cmp-table"><thead><tr><th></th>' + cols.map((c, i) => '<th>' + esc(c.name) + (i === 0 ? '<small>Base for the differences</small>' : '') + '</th>').join('') + '</tr></thead><tbody>'
+        + CMP_ROWS.map(([key, label, kind, better]) => '<tr><th scope="row">' + esc(label) + '</th>' + cols.map((c, i) => {
+          if (c.error) return i === 0 && key === 'homes' ? '<td>' + esc(c.error) + '</td>' : '<td>' + (key === 'homes' ? esc(c.error) : '') + '</td>';
+          const v = c[key];
+          let extra = '', cls = '';
+          if (i > 0 && !base.error) {
+            const a = cmpNum(kind, base[key]), b = cmpNum(kind, v);
+            if (a != null && b != null && cmpShow(kind, base[key]) !== cmpShow(kind, v)) {
+              extra = '<small>' + cmpDelta(kind, b - a) + '</small>';
+              if (better) cls = (b - a) * better > 0 ? 'cmp-up' : 'cmp-down';
+            } else if (kind === 'list' && JSON.stringify(v || []) !== JSON.stringify(base[key] || [])) cls = 'cmp-diff';
+          }
+          return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(cmpShow(kind, v)) + extra + '</td>';
+        }).join('') + '</tr>').join('')
+        + '</tbody></table></div><p class="foot">Each deal runs through the same model and the hurdle settings in use now, with its own saved inputs. Differences are against the first deal. On yields, returns, cover and hurdles, green is better and red is worse; sizes (price, rent, equity) are shown without colour, because a bigger deal is not a better one. '
+        + '"Most we can pay" moves only the price until a hurdle fails; hurdles that need evidence do not count as fails. Before tax, on the monthly cash flow.</p>';
+    }
+    return '<section class="bd-chart cmp"><h2>Compare deals</h2><p class="foot">Pick two to four saved deals. The first one you tick is the base the others are measured against.</p>'
+      + pickList + '<div class="cmp-go"><button type="button" class="btn" id="cmp-run"' + (cmp.busy || cmp.picked.length < 2 ? ' disabled' : '') + '>Compare ' + (cmp.picked.length || '') + ' deals</button>'
+      + (cmp.msg ? '<span class="foot">' + esc(cmp.msg) + '</span>' : '') + '</div>' + table + '</section>';
   }
   function useParsed(parsed, scenarioId) {
     catalogue = parsed && parsed.scenarios ? parsed : null;
@@ -2010,6 +2135,16 @@
     const teamShow = node.querySelector('#deal-team-show');
     if (teamShow) teamShow.onclick = async () => { const out = await teamRefresh(); if (out.error) { fileMessage = teamErr(out.error); schedulePaint(); } };
     node.querySelectorAll('[data-team-open]').forEach((button) => button.onclick = () => teamOpen(button.dataset.teamOpen));
+    node.querySelectorAll('[data-cmp]').forEach((box) => box.onchange = () => {
+      const key = box.dataset.cmp;
+      cmp.picked = box.checked ? cmp.picked.concat([key]).slice(0, CMP_MAX) : cmp.picked.filter((k) => k !== key);
+      cmp.msg = '';
+      paint();
+    });
+    const cmpRunBtn = node.querySelector('#cmp-run');
+    if (cmpRunBtn) cmpRunBtn.onclick = () => cmpGo();
+    const cmpTeam = node.querySelector('#cmp-team');
+    if (cmpTeam) cmpTeam.onclick = async () => { const out = await teamRefresh(); if (out.error) { cmp.msg = teamErr(out.error); schedulePaint(); } };
     const teamDropBtn = node.querySelector('#deal-team-drop');
     if (teamDropBtn) teamDropBtn.onclick = () => teamDrop(deal && deal.title);
     const clearBtn = node.querySelector('#deal-clear');
@@ -2055,6 +2190,6 @@
   }
   boot();
   window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, grid: (axis) => sensitivityGrid(axis || gridAxis), need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
-    evaluate, raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
+    evaluate, compareRun: (name, raw) => cmpRun(name, raw), raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
     loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: resolve(deal).portfolio.price, rent: resolve(deal).portfolio.annualRent, scheduleRows: Array.isArray(deal.schedule) ? deal.schedule.length : 0} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();
