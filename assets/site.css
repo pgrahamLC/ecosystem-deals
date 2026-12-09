@@ -587,3 +587,22 @@ html body .deal-v2 .cmp-table tbody th.cmp-sub{padding-left:22px;color:#6b7280;f
 html body .deal-v2 .deal-schedule.sch-drop{outline:2px dashed #1f4fd1;outline-offset:4px}
 html body .deal-v2 .sch-preview td,html body .deal-v2 .sch-preview th{padding:4px 8px;font-size:12.5px;text-align:left}
 html body .deal-v2 .sch-filebox{margin:10px 0}
+/* Deal model: what is on screen (deal, scenario, unit mix, price basis, exit, hurdle set). */
+html body .deal-v2 .deal-showing{background:#021726;color:#fff;border-radius:12px;padding:12px 16px 14px;margin:10px 0 14px}
+html body .deal-v2 .dsh-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}
+html body .deal-v2 .dsh-k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9DC8ED}
+html body .deal-v2 .dsh-t{font:600 18px/1.2 "Site Serif","Source Serif 4",Georgia,serif;color:#fff}
+html body .deal-v2 .dsh-s{font-size:14px;font-weight:600;color:#fff;background:#183c58;border-radius:999px;padding:2px 10px}
+html body .deal-v2 .dsh-e{font-size:12px;font-weight:700;color:#7a5300;background:#fff4dc;border-radius:999px;padding:2px 10px}
+html body .deal-v2 .dsh-f{font-size:12px;color:#b7c6d3;margin-left:auto}
+html body .deal-v2 .dsh-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+html body .deal-v2 .dsh-i{display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(255,255,255,.15);padding-left:10px;min-width:0}
+html body .deal-v2 .dsh-i:first-child{border-left:0;padding-left:0}
+html body .deal-v2 .dsh-i span{font-size:11px;color:#b7c6d3}
+html body .deal-v2 .dsh-i b{font-size:13.5px;font-weight:600;color:#fff;line-height:1.3}
+html body .deal-v2 .dsh-i.warn b{color:#ffd27a}
+html body .deal-v2 .dsh-scn{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}
+html body .deal-v2 .dsh-scn button{font:inherit;font-size:12.5px;font-weight:600;color:#d5e3ef;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:5px 10px;cursor:pointer}
+html body .deal-v2 .dsh-scn button:hover{background:#0b2a41}
+html body .deal-v2 .dsh-scn button.on{background:#9DC8ED;border-color:#9DC8ED;color:#021726}
+@media (max-width:1000px){html body .deal-v2 .dsh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body .deal-v2 .dsh-i:nth-child(odd){border-left:0;padding-left:0}}

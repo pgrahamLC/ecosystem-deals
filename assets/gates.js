@@ -732,6 +732,7 @@
       dscr: base.dscr,
       noi: base.noi,
       price: base.price,
+      allIn: base.allIn,
       exitNoi: base.exitNoi,
       exitValue: base.exitValue,
       purchaserPct: Number(UW.state.exitPurchaserPct) || 0,
@@ -1194,6 +1195,66 @@
   function choice(id, label, value, options, help) {
     return '<label class="deal-field"><span>' + label + '</span><select id="' + id + '">' + options.map((option) => '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>').join('') + '</select><small class="deal-help">' + help + '</small></label>';
   }
+  // Count the hurdle settings that differ from the plan as loaded from gates.json.
+  function hurdleChanges() {
+    if (!originalHurdles) return 0;
+    const now = hurdlesNow();
+    let n = 0;
+    Object.keys(Object.assign({}, originalHurdles, now)).forEach((key) => {
+      const a = originalHurdles[key], b = now[key];
+      if (a && b && typeof a === 'object') Object.keys(Object.assign({}, a, b)).forEach((k) => { if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) n += 1; });
+      else if (JSON.stringify(a) !== JSON.stringify(b)) n += 1;
+    });
+    return n;
+  }
+  // What is on screen: which deal and scenario, where it came from, the unit mix, how the price is set, the exit
+  // and the hurdle set. Shown on every tab so a figure can always be traced to the scenario it belongs to.
+  function showingHtml(file, result, holdMonths, savedNow, teamNow) {
+    if (!engaged || !deal) return '';
+    const lf = result && !result.error ? (lastFigures || {}) : {};
+    const gbp = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
+    const scenarios = catalogue && Array.isArray(catalogue.scenarios) ? catalogue.scenarios : [];
+    const active = scenarios.find((x) => x.id === deal.activeScenario) || null;
+    // Edited since the scenario was loaded: any input group differs from the scenario as published in the file.
+    let edited = false;
+    if (active) {
+      const clean = mergeScenario(catalogue, active.id);
+      // Keys the model fills in on first paint are not edits, so only the scenario's own keys are compared.
+      const same = (a, b) => (a == null || a === '' ? '' : String(a)) === (b == null || b === '' ? '' : String(b));
+      edited = ['portfolio', 'incomeHold', 'vacantPossession', 'costs', 'debt', 'assumptions'].some((g) => Object.keys(clean[g] || {}).some((k) => {
+        // A price worked from the entry NIY is the model's output, not something typed.
+        if (g === 'portfolio' && k === 'price' && (deal.portfolio || {}).priceBasis === 'yield') return false;
+        return !same(clean[g][k], (deal[g] || {})[k]);
+      }));
+    }
+    const from = teamNow ? 'Team deal' : savedNow ? 'Saved on this computer' : (catalogue && catalogue.id && EXAMPLES.some((x) => x.id === catalogue.id)) ? 'Example' : 'Typed here or opened from a file';
+    const sch = file._schedule;
+    const rows = Array.isArray(deal.schedule) ? deal.schedule.filter((r) => r && String(r.label || '').trim()) : [];
+    const homesIn = rows.filter((r) => r.on !== false).length;
+    const mix = sch && rows.length ? sch.units + ' home' + (sch.units === 1 ? '' : 's') + ' (' + homesIn + ' of ' + rows.length + ' schedule rows in)' : numOr(file.portfolio.homes, 1) + ' home' + (Number(file.portfolio.homes) === 1 ? '' : 's');
+    const price = lf.price > 0 ? lf.price : Number(file.portfolio.price) || 0;
+    let priceText;
+    if (pricedFromYield && entryYield != null) priceText = 'Entry NIY ' + entryYield.toFixed(2) + '%, giving ' + gbp(price);
+    else if (sch && file.portfolio.schedulePrice !== 'whole') priceText = 'Sum of the schedule, ' + gbp(price);
+    else priceText = price > 0 ? 'Typed, ' + gbp(price) : 'Not set';
+    const exitNiy = typeof UW !== 'undefined' && UW.state && Number(UW.state.exitYield) > 0 ? Number(UW.state.exitYield) : null;
+    const exitText = file.portfolio.route === 'vacant' ? 'Sell vacant at ' + gbp(file.vacantPossession.value) : (exitNiy == null ? 'Not set' : exitNiy.toFixed(2) + '% NIY' + (exitSameAsEntry ? ', same as entry' : ''));
+    const changes = hurdleChanges();
+    const giltOwn = originalAnchors && Number(file.assumptions.giltPct) > 0 && Math.abs(Number(file.assumptions.giltPct) / 100 - originalAnchors.gilt) > 1e-9;
+    const debtOwn = originalAnchors && Number(file.assumptions.testDebtRatePct) > 0 && Math.abs(Number(file.assumptions.testDebtRatePct) / 100 - originalAnchors.debtCost) > 1e-9;
+    const hurdleText = changes || giltOwn || debtOwn
+      ? 'Changed from the plan: ' + [changes ? changes + ' setting' + (changes === 1 ? '' : 's') : '', giltOwn ? 'gilt ' + Number(file.assumptions.giltPct).toFixed(2) + '%' : '', debtOwn ? 'test rate ' + Number(file.assumptions.testDebtRatePct).toFixed(2) + '%' : ''].filter(Boolean).join(', ')
+      : 'The plan' + (config && config.updated ? ', gates.json ' + config.updated : '');
+    const item = (k, v, cls) => '<div class="dsh-i' + (cls ? ' ' + cls : '') + '"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>';
+    const picker = scenarios.length > 1 ? '<div class="dsh-scn" role="group" aria-label="Scenario">' + scenarios.map((x) => '<button type="button" data-deal-scenario="' + esc(x.id) + '" class="' + (active && active.id === x.id ? 'on' : '') + '"' + (active && active.id === x.id ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(x.name || x.id) + '</button>').join('') + '</div>' : '';
+    return '<section class="deal-showing" id="deal-showing" aria-label="What is on screen">'
+      + '<div class="dsh-head"><span class="dsh-k">Showing</span><b class="dsh-t">' + esc(deal.title || (catalogue && catalogue.title) || 'Untitled deal') + '</b>'
+      + (active ? '<span class="dsh-s">Scenario: ' + esc(active.name || active.id) + '</span>' : '')
+      + (edited ? '<span class="dsh-e">Edited since loaded</span>' : '') + '<span class="dsh-f">' + esc(from) + '</span></div>'
+      + '<div class="dsh-grid">' + item('Homes', mix) + item('Price set by', priceText) + item('All-in cost', lf.allIn > 0 ? gbp(lf.allIn) : 'Not run yet')
+      + item('Exit', exitText) + item('Hold', numOr(holdMonths, 36) + ' months') + item('Hurdles', hurdleText, changes || giltOwn || debtOwn ? 'warn' : '') + '</div>'
+      + picker + '</section>';
+  }
   function html(result) {
     const anchors = config.anchors;
     const state = typeof UW !== 'undefined' && UW.state ? UW.state : {};
@@ -1390,7 +1451,7 @@
         + '<div class="deal-rest" id="deal-rest">' + niyWork + strip + needs + storyHtml(lease) + sensitivityHtml(lf.exitSens) + gridHtml() + yearsHtml(lf.years) + rentsHtml()
         + '<article class="bd-chart"><h2>Why</h2><ul class="bd-take"><li>' + esc(G.takeaway(result)) + '</li><li>' + esc(worseLine) + '</li></ul><button type="button" class="btn sec" data-deal-tab="hurdles">See the 14 hurdles</button></article></div>';
     }
-    return '<div class="bd deal-v2">' + bar2 + '<div class="deal-pane">' + pane + '</div></div>';
+    return '<div class="bd deal-v2">' + bar2 + showingHtml(file, result, holdMonths, savedNow, teamNow) + '<div class="deal-pane">' + pane + '</div></div>';
   }
   let dealTab = 'summary';
   try { dealTab = localStorage.getItem('ed_deal_tab') || 'summary'; } catch (error) { /* private mode */ }
