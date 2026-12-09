@@ -41,10 +41,10 @@
   const IF = {cls: '', cat: '', past: false, ver: ''};
   LCP.view('intel', function (args) {
     const tab = args[0] || 'distress';
-    const tabs = [['distress', 'Distress and acquisition'], ['demand', 'Occupational demand'], ['outlook', 'Price and rent outlook'], ['network', 'Network sourcing'], ['sources', 'Data sources and AI controls']];
+    const tabs = [['distress', 'Distress and acquisition'], ['demand', 'Occupational demand'], ['outlook', 'Price and rent outlook'], ['areas', 'Area profiles'], ['network', 'Network sourcing'], ['sources', 'Data sources and AI controls']];
     return LCP.head('04 · Market Intelligence', 'Market intelligence', 'Distress before it reaches the open market, the occupational demand behind the rent, and the relationships that bring deals in. Each item shows its source and date; unverified items are labelled.', '')
       + '<nav class="tabs">' + tabs.map(function (t) { return '<a href="#intel/' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>'
-      + ({distress: distressTab, demand: demandTab, outlook: outlookTab, network: networkTab, sources: sourcesTab}[tab] || distressTab)();
+      + (tab === 'areas' && LCP.areasTab ? LCP.areasTab(args) : ({distress: distressTab, demand: demandTab, outlook: outlookTab, network: networkTab, sources: sourcesTab}[tab] || distressTab)());
   });
   LCP.view('intel').after = function (args) {
     const tab = args[0] || 'distress';
@@ -52,6 +52,7 @@
     document.querySelectorAll('[data-sig]').forEach(function (s) { s.onchange = function () { ST.setSignal(s.dataset.sig, 'status', s.value); LCP.route(); }; });
     document.querySelectorAll('[data-of]').forEach(function (s) { s.onchange = function () { OF[s.dataset.of] = s.value; LCP.route(); }; });
     if (tab === 'network') bindNetwork();
+    if (tab === 'areas' && LCP.areasAfter) LCP.areasAfter(args);
     if (tab === 'sources') { const b = document.getElementById('brief-ok'); if (b) b.onclick = function () { ST.setSignal('briefing:' + (S.files.briefing.generated || ''), 'status', 'Human reviewed'); LCP.route(); }; }
     const ex = document.getElementById('sig-csv');
     if (ex) ex.onclick = function () {
@@ -159,7 +160,7 @@
   const CITY_AREA = {Bristol: 'BS', Manchester: 'M', Birmingham: 'B', Liverpool: 'L', Cheltenham: 'GL', Coventry: 'CV', Wolverhampton: 'WV', Bolton: 'BL', Wigan: 'WN', Oldham: 'OL', Stockport: 'SK', Warrington: 'WA', Preston: 'PR', Bath: 'BA'};
   function outlookData() {
     if (!window.ForecastView || !window.ForecastModel) return {missing: true};
-    if (!S.fc && !S.fcLoading) { S.fcLoading = true; window.ForecastView.load('../').then(function (d) { S.fc = d; }).catch(function () { S.fc = {missing: true}; }).then(function () { if (/^#(intel\/outlook|deal\/)/.test(location.hash)) LCP.route(); }); }
+    if (!S.fc && !S.fcLoading) { S.fcLoading = true; window.ForecastView.load('../').then(function (d) { S.fc = d; }).catch(function () { S.fc = {missing: true}; }).then(function () { if (/^#(intel\/outlook|intel\/areas|deal\/)/.test(location.hash)) LCP.route(); }); }
     return S.fc;
   }
   LCP.outlookData = outlookData;

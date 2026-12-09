@@ -41,7 +41,8 @@ test('postcode areas map to regions; Scotland and unmapped areas are refused wit
   const sc = M.priceForecast(F, HPI, {area: 'EH', type: 'F', start: 200000});
   assert.equal(sc.ok, false);
   assert.match(sc.reason, /England/);
-  assert.equal(M.priceForecast(F, HPI, {area: 'NE', type: 'F', start: 1}).ok, false);
+  assert.equal(M.priceForecast(F, HPI, {area: 'CB', type: 'F', start: 1}).ok, false);
+  assert.equal(M.regionOf(F, 'TS'), 'North East');
 });
 
 test('UK-only forecasts take the Savills regional differential; JLL North West uses its own regional figures', () => {

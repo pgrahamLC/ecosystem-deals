@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "status": "Estimate. Published third-party forecasts, not verified data and not IC-approved.",
   "horizon": [2027, 2028, 2029, 2030, 2031],
   "start": "The latest HM Land Registry level on the site (data to October 2026) is taken as the end-2026 starting point.",
@@ -13,7 +13,8 @@
   "regions": {
     "North West": ["M", "OL", "BL", "WN", "SK", "WA", "L", "PR", "CH", "CW", "BB", "FY", "LA", "CA"],
     "West Midlands": ["B", "DY", "WS", "WV", "CV", "ST", "TF", "WR", "HR"],
-    "South West": ["BS", "BA", "GL", "EX", "PL", "TQ", "TA", "TR", "SN", "SP", "DT", "BH"]
+    "South West": ["BS", "BA", "GL", "EX", "PL", "TQ", "TA", "TR", "SN", "SP", "DT", "BH"],
+    "North East": ["NE", "SR", "DH", "DL", "TS"]
   },
   "prices": [
     {
@@ -27,9 +28,10 @@
         "UK": [-1.5, 3.5, 5.0, 5.0, 3.0],
         "North West": [1.0, 5.0, 6.0, 6.0, 3.5],
         "West Midlands": [-1.5, 4.0, 5.0, 5.0, 3.0],
-        "South West": [-3.0, 3.0, 5.0, 5.0, 3.0]
+        "South West": [-3.0, 3.0, 5.0, 5.0, 3.0],
+        "North East": [1.0, 5.0, 5.5, 5.5, 3.5]
       },
-      "five_year": {"UK": 15.8, "North West": 23.3, "West Midlands": 16.3, "South West": 13.5}
+      "five_year": {"UK": 15.8, "North West": 23.3, "West Midlands": 16.3, "South West": 13.5, "North East": 22.2}
     },
     {
       "key": "knightfrank",
