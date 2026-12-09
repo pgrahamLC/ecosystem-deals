@@ -1306,7 +1306,7 @@
     teamCheck();
     const teamNow = team.list && engaged && deal && deal.title && team.list.some((item) => item.name === deal.title) ? deal.title : '';
     const teamMenu = !team.on ? '' : '<hr>'
-      + (team.list ? '<label class="deal-ex">Team deals<select id="deal-team"><option value="">' + (team.list.length ? 'Choose a team deal' : 'None saved yet') + '</option>' + team.list.map((item) => '<option value="' + esc(item.name) + '"' + (teamNow === item.name ? ' selected' : '') + '>' + esc(item.name) + (item.savedBy || item.savedAt ? ' (' + esc([item.savedBy, item.savedAt].filter(Boolean).join(', ')) + ')' : '') + '</option>').join('') + '</select></label>'
+      + (team.list ? '<div class="deal-team"><b>Team deals (' + team.list.length + ')</b>' + (team.list.length ? '<div class="deal-team-list">' + team.list.map((item) => '<button type="button" class="deal-team-item' + (teamNow === item.name ? ' on' : '') + '" data-team-open="' + esc(item.name) + '" title="' + esc(item.name) + '"><span>' + esc(item.name) + '</span>' + (item.savedBy || item.savedAt ? '<small>' + esc([item.savedBy, item.savedAt].filter(Boolean).join(', ')) + (teamNow === item.name ? ' · open now' : '') + '</small>' : '') + '</button>').join('') + '</div>' : '<span class="foot">None saved yet</span>') + '</div>'
         : '<button type="button" id="deal-team-show">Show team deals</button>')
       + (teamNow ? '<button type="button" id="deal-team-drop">Remove from team deals</button>' : '');
     const title = catalogue && catalogue.title ? catalogue.title : (engaged ? (deal && deal.title ? deal.title : 'Your deal') : 'Test a deal');
@@ -2009,8 +2009,7 @@
     if (quickSave) quickSave.onclick = () => saveDeal();
     const teamShow = node.querySelector('#deal-team-show');
     if (teamShow) teamShow.onclick = async () => { const out = await teamRefresh(); if (out.error) { fileMessage = teamErr(out.error); schedulePaint(); } };
-    const teamPick = node.querySelector('#deal-team');
-    if (teamPick) teamPick.onchange = () => { if (teamPick.value) teamOpen(teamPick.value); };
+    node.querySelectorAll('[data-team-open]').forEach((button) => button.onclick = () => teamOpen(button.dataset.teamOpen));
     const teamDropBtn = node.querySelector('#deal-team-drop');
     if (teamDropBtn) teamDropBtn.onclick = () => teamDrop(deal && deal.title);
     const clearBtn = node.querySelector('#deal-clear');
