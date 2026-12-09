@@ -32,7 +32,12 @@
     ltvPct: 50,
     ratePct: null,            // null = the gate debt-cost anchor.
     exitYieldPct: null,       // null = the gate exit-yield anchor.
-    exitBasis: 'anchor',      // 'anchor' = sell at exitYieldPct. 'entry' = sell occupied at the yield we bought at (NOI over price).
+    exitBasis: 'anchor',      // 'anchor' = sell at exitYieldPct. 'entry' = sell occupied at the yield we bought at (NOI over price). 'value' = sell at exitValue.
+    exitValue: null,          // with exitBasis 'value': the stated sale value (after-repair or vacant possession), in pounds.
+    leaseUpMonths: 0,         // months with no rent at the start (vacant or letting up). Running costs are still paid.
+    cheque: null,             // approved equity cheque, for gate 6. Blank = not entered.
+    leaseYears: null,         // operator lease length from rent start, for gate 14. Blank = not entered.
+    vpValue: null,            // vacant possession value, for gate 14 when the lease left at sale is short.
     holdYears: null,          // null = the gate hold anchor, so profit on cost is tested on the same hold.
     saleCostsPct: 3,          // same as the Deal tab's quick model and hurdle test.
     entryMonth: '2027-01',
@@ -685,7 +690,11 @@
     const c = costModel(price, rent, deal, a);
     // Same yield in and out: the sale is priced at the entry yield, so no gain or loss comes from yield movement.
     const entryYield = price > 0 ? (rent - c.opex.total) / price * 100 : null;
-    const exitYield = a.exitBasis === 'entry' && entryYield > 0 ? entryYield : a.exitYieldPct;
+    // 'value' = sell at a stated value (after-repair or vacant possession): the exit yield is the stabilised NOI over it.
+    const valueYield = a.exitBasis === 'value' && a.exitValue > 0 && rent - c.opex.total > 0 ? (rent - c.opex.total) / a.exitValue * 100 : null;
+    const exitYield = valueYield != null ? valueYield : a.exitBasis === 'entry' && entryYield > 0 ? entryYield : a.exitYieldPct;
+    // Lease-up: months with no rent at the start of the hold. The running costs are still paid while the homes are empty.
+    const leaseUp = Math.max(0, Math.round(Number(a.leaseUpMonths) || 0));
     return {
       name: '', basis: 'price', price: String(Math.round(price)), rent1: String(Math.round(rent)),
       opexPct: String(c.opexPctAt(rent)), growthPct: '0',
@@ -694,6 +703,7 @@
       ltvPct: String(a.ltvPct), ratePct: String(a.ratePct), loanType: 'io', termYears: '25',
       entryMonth: a.entryMonth, exitMonth: Q.monthText(start + Math.round(a.holdYears * 12)),
       exitYieldPct: String(exitYield), saleCostsPct: String(a.saleCostsPct),
+      rentFreeMonths: leaseUp > 0 ? String(leaseUp) : '', rentFreeOpex: leaseUp > 0 ? 'passing' : '',
       _costs: c
     };
   }
@@ -726,18 +736,27 @@
     else if (r.multiple != null && r.multiple >= 1) payback = r.holdYears;
     else payback = r.holdYears + 1;
     const share = a.ownerSharePct / 100;
+    // With a lease-up the first year is part empty, so the gates on yield and cover use the stabilised NOI (rent less
+    // the running costs), as the hurdles define them. The cash flow, and so every IRR and multiple, keeps the empty months.
+    const leaseUp = Number(input.rentFreeMonths) > 0;
+    const stabNoi = rent - costs.opex.total;
+    const stabDown = downRent - (costs.opex.fixed + costs.opex.varPct * downRent);
+    const noiUse = leaseUp ? stabNoi : r.noi1;
+    const leaseYears = Number(a.leaseYears) > 0 ? Number(a.leaseYears) : null;
     const metrics = {
-      noi: r.noi1, annualRent: rent, annualOpex: costs.opex.total,
+      noi: noiUse, annualRent: rent, annualOpex: costs.opex.total,
       fees: r.purchaseCosts, allIn: r.allIn, price: r.price, debt: r.debt, interestRate: a.ratePct / 100,
-      annualInterest: r.interest, yieldOnCost: r.yieldOnCost, profitOnCost: r.profitOnCost,
+      annualInterest: r.interest, yieldOnCost: leaseUp ? (r.allIn > 0 ? stabNoi / r.allIn : null) : r.yieldOnCost, profitOnCost: r.profitOnCost,
       // Exit value net of the buyer's purchase costs (plan convention c.6.8%), for profit on cost and the sale LTV.
       exitValue: r.exitValue > 0 ? r.exitValue / 1.068 : null,
       unleveredIrr: r.unleveredIrr, leveredIrr: r.leveredIrr, leveredMultiple: r.multiple,
-      peakEquity: r.equity, cheque: null, paybackYears: payback, holdYears: r.holdYears,
-      cashOnCash: r.cashOnCash, ltv: r.ltv, ltc: r.ltc, dscr: r.interestCover,
+      peakEquity: r.equity, cheque: Number(a.cheque) > 0 ? Number(a.cheque) : null, paybackYears: payback, holdYears: r.holdYears,
+      cashOnCash: r.cashOnCash, ltv: r.ltv, ltc: r.ltc, dscr: leaseUp ? (r.interest > 0 ? stabNoi / r.interest : null) : r.interestCover,
+      // Gate 14 facts, when typed: lease length from rent start and the vacant possession value.
+      leaseRemaining: leaseYears != null ? leaseYears - r.holdYears : null, vpValue: Number(a.vpValue) > 0 ? Number(a.vpValue) : null,
       breakEvenLev: beL, breakEvenUnlev: beU, annualLevered: annualLevered,
       operatorCover: share > 0 ? 1 / share : null,
-      downside: d.ok ? {multiple: d.multiple, dscr: d.interestCover, unleveredIrr: d.unleveredIrr, ltv: d.ltv} : null
+      downside: d.ok ? {multiple: d.multiple, dscr: leaseUp ? (d.interest > 0 ? stabDown / d.interest : null) : d.interestCover, unleveredIrr: d.unleveredIrr, ltv: d.ltv} : null
     };
     const evidence = Object.assign({attribution: true, bridge: true, fees: true, term: false, cashOut: false}, ev || {});
     const g = G.score(metrics, evidence, gatesCfg);
