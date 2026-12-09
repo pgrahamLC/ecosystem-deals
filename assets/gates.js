@@ -159,6 +159,8 @@
         return income === '' || income == null || !(result.annualRent > 0) ? null : Number(income) / result.annualRent;
       })(),
       directLet: engaged && deal ? isDirect(deal) : false,
+      // Ticked on the Hurdles tab: Mack is paid by a head operator, so hurdle 13 is not applicable. Nothing else changes.
+      headOperator: !!evidence.headOp,
       exitValue: result.exitValue,
       vpValue: engaged && deal ? numOr(resolve(deal).vacantPossession.value, 0) : 0,
       incomeReturn: result.schedule ? result.schedule.reduce((sum, row) => sum + (row.noi || 0), 0) : null,
@@ -230,7 +232,7 @@
         completionMonth: s.completionMonth == null ? 0 : s.completionMonth
       },
       scenario: scenario,
-      evidence: {attribution: !!evidence.attribution, bridge: !!evidence.bridge, fees: !!evidence.fees, term: !!evidence.term, cashOut: !!evidence.cashOut}
+      evidence: {attribution: !!evidence.attribution, bridge: !!evidence.bridge, fees: !!evidence.fees, term: !!evidence.term, cashOut: !!evidence.cashOut, headOp: !!evidence.headOp}
     };
   }
   // Who collects the rent, and where the rent comes from.
@@ -437,7 +439,7 @@
     cheque = file.assumptions.cheque == null ? '' : String(file.assumptions.cheque);
     leaseTerm = file.assumptions.leaseTermYears == null ? '' : String(file.assumptions.leaseTermYears);
     scenario = 'base';
-    evidence = Object.assign({attribution: false, bridge: false, fees: false, term: false, cashOut: false}, file.evidence || {});
+    evidence = Object.assign({attribution: false, bridge: false, fees: false, term: false, cashOut: false, headOp: false}, file.evidence || {});
   }
   function downsideExit(state) {
     // With the exit tied to the entry yield, the worse case is always the standard step above it.
@@ -988,7 +990,7 @@
     const plain = PLAIN[row.n] || [row.name, row.name];
     const head = row.headroom == null || !row.unit ? '' : (row.unit === 'x' ? row.headroom + 'x' : (row.headroom > 0 ? '+' : '') + row.headroom + 'bp');
     const shown = row.status === 'pass' ? (row.notApplicable ? 'Not applicable' : 'Pass') : (row.status === 'fail' ? 'Fail' : 'Needs evidence');
-    return '<button type="button" class="bd-bar ' + row.status + '" data-gate="' + row.n + '" title="' + esc(plain[1] + (head ? ' Gap ' + head + '.' : '')) + '"><span>' + row.n + ' ' + esc(plain[0]) + '</span><i><b style="width:' + width + '%"></b></i><em>' + esc(shown) + '</em></button>';
+    return '<button type="button" class="bd-bar ' + row.status + '" data-gate="' + row.n + '" title="' + esc(plain[1] + (head ? ' Gap ' + head + '.' : '')) + '"><span>' + row.n + ' ' + esc(plain[0]) + '</span><i><b style="width:' + width + '%"></b></i><em>' + esc(shown) + (head && !row.notApplicable && !row.qualitative && (row.status === 'pass') === (row.headroom >= 0) ? ' · ' + (row.headroom >= 0 ? 'headroom ' : 'short by ') + (row.unit === 'x' ? Math.abs(row.headroom).toFixed(2) + 'x' : Math.abs(Math.round(row.headroom)) + 'bp') : '') + '</em></button>';
   }
   function mergeScenario(raw, id) {
     const base = normaliseDeal(raw);
@@ -1479,6 +1481,7 @@
         }).join('');
         const drill = open && result.gates.find((gate) => gate.n === open);
         const ticks = [
+          ['headOp', 'Sub-operator: Mack is paid by a head operator, not out of our rent (hurdle 13 not applicable)'],
           ['term', 'Direct let: the valuation basis for selling with the tenants in place is on file (hurdle 14)'],
           ['cashOut', 'The investment committee has approved a loan above 80% of the full cost (hurdle 8)']
         ].filter(([id]) => id !== 'term' || (engaged && deal && isDirect(deal))).map(([id, label]) => '<label class="gn-check"><input type="checkbox" data-ev="' + id + '"' + (evidence[id] ? ' checked' : '') + '> ' + label + '</label>').join('');

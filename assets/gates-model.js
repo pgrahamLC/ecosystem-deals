@@ -331,15 +331,15 @@
     } : {};
     // Mack as a sub-operator under a head operator (for example Mears): Mack is paid by the head operator, not out of
     // our rent, so there is no margin of ours to test. Cleared as not applicable; the head operator is the real risk.
-    const head = m.headOperator ? String(m.headOperator) : '';
+    const head = m.headOperator ? (m.headOperator === true ? 'the head operator' : String(m.headOperator)) : '';
     const head13 = head && !m.directLet ? {
       status: 'pass',
       qualitative: true,
       notApplicable: true,
-      valueText: 'Not applicable: Mack is paid by the head operator (' + head + '), not out of our rent',
+      valueText: 'Not applicable: Mack is paid by ' + (m.headOperator === true ? 'a head operator' : 'the head operator (' + head + ')') + ', not out of our rent',
       thresholdText: t.operatorCover.toFixed(2) + 'x contract income over the rent, when Mack is paid out of our rent',
       calc: 'Mack is paid by the head operator, so there is no cover of ours to test.',
-      evidence: 'The risk is the head operator: check ' + head + '\'s covenant and its contract end date' + (m.headOperatorEnd ? ' (' + m.headOperatorEnd + ')' : ', which is not entered yet') + '.',
+      evidence: 'The risk is the head operator: check ' + (m.headOperator === true ? 'its' : head + '\'s') + ' covenant and its contract end date' + (m.headOperatorEnd ? ' (' + m.headOperatorEnd + ')' : ', which is not entered yet') + '.',
       headroom: null, unit: 'x', ratio: null
     } : {};
     gates.push(gate(Object.assign({
