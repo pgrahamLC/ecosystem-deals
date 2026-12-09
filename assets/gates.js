@@ -14,6 +14,8 @@
   let originalHurdles = null;
   let leaseTerm = '';
   let schPasteOpen = false;
+  // A unit mix file dropped on the schedule: its sheets as tab-separated text, and the sheet being previewed.
+  let schFile = null;
   let schNote = '';
   let LOCKED = new Set();
   let FIELD_NOTE = {};
@@ -850,11 +852,24 @@
     const t = file._schedule || null;
     const money0 = (v) => (v === '' || v == null ? '' : '£' + Math.round(Number(v)).toLocaleString('en-GB'));
     const cell = (i, key, value, cls) => '<td><input class="hurdle-in sch-in' + (cls ? ' ' + cls : '') + '" data-sch="' + i + '|' + key + '" value="' + esc(value == null ? '' : value) + '"' + (key === 'label' || key === 'renewal' ? '' : ' inputmode="decimal"') + ' aria-label="' + key + '"></td>';
-    const buttons = '<div class="sch-tools"><button type="button" class="btn sec" id="sch-paste-open">' + (schPasteOpen ? 'Close paste' : 'Paste from a spreadsheet') + '</button><button type="button" class="btn sec" id="sch-add">Add a home</button>'
+    const buttons = '<div class="sch-tools"><button type="button" class="btn" id="sch-file-pick">Drop in a unit mix (Excel, ODS or CSV)</button><input type="file" id="sch-file" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" hidden><button type="button" class="btn sec" id="sch-paste-open">' + (schPasteOpen ? 'Close paste' : 'Paste from a spreadsheet') + '</button><button type="button" class="btn sec" id="sch-add">Add a home</button>'
       + (homes.length && !rows.length ? '<button type="button" class="btn sec" id="sch-from-homes">Use the ' + homes.length + ' homes in this file</button>' : '')
       + (rows.length ? '<button type="button" class="btn sec" id="sch-clear">Clear the schedule</button>' : '') + '</div>';
     const paste = schPasteOpen ? '<div class="sch-paste"><p class="foot">Copy the rows from Excel or LibreOffice, with the header row if you can, and paste them here. Columns are matched by name: address, units, price, works or refurb, rent (a year or pcm), voids %, costs %, months to first rent, vacant possession or estimated value, renewal. Reading stops at the first row with no address, so a totals line is left out.</p><textarea id="sch-paste" rows="6" placeholder="Paste here"></textarea><div class="sch-tools"><button type="button" class="btn" id="sch-paste-replace">Use these rows</button>' + (rows.length ? '<button type="button" class="btn sec" id="sch-paste-add">Add to the list</button>' : '') + '</div></div>' : '';
     const note = schNote ? '<p class="bd-src">' + esc(schNote) + '</p>' : '';
+    let filePreview = '';
+    if (schFile) {
+      const sheet = schFile.sheets[schFile.pick] || schFile.sheets[0];
+      const got = S.parse(sheet ? sheet.text : '');
+      const head = '<p class="foot"><b>' + esc(schFile.name) + '</b>' + (schFile.sheets.length > 1 ? ', sheet <select id="sch-file-sheet">' + schFile.sheets.map((x, i) => '<option value="' + i + '"' + (i === schFile.pick ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select>' : '') + ': '
+        + (got.rows.length ? got.rows.length + (got.rows.length === 1 ? ' home' : ' homes') + ' found. ' + esc((got.notes || []).join(' ')) : 'no homes found on this sheet. It needs a header row with an address column, or pick another sheet.') + '</p>';
+      const money = (v) => (v === '' || v == null ? '' : '£' + Math.round(Number(v)).toLocaleString('en-GB'));
+      const table = got.rows.length ? '<div class="scroll"><table class="sch-table sch-preview"><thead><tr><th>Address</th><th>Beds</th><th>Price</th><th>Rent a year</th><th>Contract rent a year</th><th>Vacant possession</th><th>Renewal</th></tr></thead><tbody>'
+        + got.rows.map((r) => '<tr><td>' + esc(r.label) + '</td><td>' + esc(r.beds) + '</td><td>' + money(r.price) + '</td><td>' + money(r.rent) + '</td><td>' + money(r.contract) + '</td><td>' + money(r.vp) + '</td><td>' + esc(r.renewal) + '</td></tr>').join('')
+        + '</tbody></table></div>' : '';
+      filePreview = '<div class="sch-paste sch-filebox">' + head + table + '<div class="sch-tools">' + (got.rows.length ? '<button type="button" class="btn" id="sch-file-use">Use these ' + got.rows.length + ' homes</button>' + (rows.length ? '<button type="button" class="btn sec" id="sch-file-add">Add to the list</button>' : '') : '') + '<button type="button" class="btn sec" id="sch-file-cancel">Cancel</button></div>'
+        + '<p class="foot">Nothing changes until you press Use. Every home comes in ticked; untick the ones you are not buying.</p></div>';
+    }
     let table = '';
     if (rows.length) {
       const body = rows.map((row, i) => {
@@ -873,7 +888,7 @@
     }
     return '<section class="bd-chart deal-schedule"><h2>Property schedule <span class="foot">optional</span></h2>'
       + (rows.length ? '' : '<p class="foot">Type the portfolio totals below, or list the homes one by one here. Paste rows straight from a spreadsheet; tick or untick a home to include it.</p>')
-      + buttons + paste + note + table + '</section>';
+      + buttons + filePreview + paste + note + table + '</section>';
   }
   function pathGet(obj, path) {
     return path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
@@ -1980,6 +1995,63 @@
         rerun();
       };
       schBtn('sch-paste-replace', () => usePaste(true));
+      const filePick = node.querySelector('#sch-file');
+      const readUnitMix = async (picked) => {
+        if (!picked) return;
+        try {
+          const lower = String(picked.name || '').toLowerCase();
+          let sheets;
+          if (/\.(csv|txt)$/.test(lower)) {
+            const text = await picked.text();
+            sheets = [{name: picked.name, text: text.indexOf('\t') >= 0 ? text : text.split(/\r?\n/).map((line) => line.split(',').join('\t')).join('\n')}];
+          } else {
+            if (typeof XLSX === 'undefined') await new Promise((resolve, reject) => { const tag = document.createElement('script'); tag.src = 'assets/vendor/xlsx.full.min.js'; tag.onload = resolve; tag.onerror = () => reject(new Error('The spreadsheet reader did not load.')); document.head.appendChild(tag); });
+            const bytes = new Uint8Array(await picked.arrayBuffer());
+            let book;
+            try { book = XLSX.read(bytes, {type: 'array'}); } catch (error) {
+              // LibreOffice saves a formula error (#N/A) as its own cell type, which the reader rejects. Read those
+              // cells as text instead and try again.
+              if (!/\.ods$/.test(lower) || !XLSX.CFB) throw error;
+              const zip = XLSX.CFB.read(bytes, {type: 'array'});
+              const part = XLSX.CFB.find(zip, 'content.xml');
+              if (!part) throw error;
+              part.content = new TextEncoder().encode(new TextDecoder().decode(part.content).replace(/office:value-type="error"/g, 'office:value-type="string"'));
+              book = XLSX.read(XLSX.CFB.write(zip, {fileType: 'zip', type: 'array'}), {type: 'array'});
+            }
+            sheets = book.SheetNames.filter((name) => book.Sheets[name] && !/^'?file:/i.test(name)).map((name) => ({name: name, text: XLSX.utils.sheet_to_csv(book.Sheets[name], {FS: '\t', blankrows: true})}));
+          }
+          // Start on the sheet that looks like a unit mix, else the first sheet with homes on it.
+          let pick = sheets.findIndex((x) => /unit\s*mix|schedule|properties/i.test(x.name) && S.parse(x.text).rows.length);
+          if (pick < 0) pick = sheets.findIndex((x) => S.parse(x.text).rows.length);
+          schFile = {name: picked.name, sheets: sheets, pick: Math.max(0, pick)};
+          schNote = '';
+        } catch (error) {
+          schFile = null;
+          schNote = 'That file could not be read: ' + String(error && error.message || error);
+        }
+        schedulePaint();
+      };
+      schBtn('sch-file-pick', () => { if (filePick) filePick.click(); });
+      if (filePick) filePick.onchange = () => { readUnitMix(filePick.files && filePick.files[0]); filePick.value = ''; };
+      const dropZone = node.querySelector('.deal-schedule');
+      if (dropZone) {
+        dropZone.ondragover = (event) => { event.preventDefault(); dropZone.classList.add('sch-drop'); };
+        dropZone.ondragleave = () => dropZone.classList.remove('sch-drop');
+        dropZone.ondrop = (event) => { event.preventDefault(); dropZone.classList.remove('sch-drop'); readUnitMix(event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0]); };
+      }
+      const sheetPick = node.querySelector('#sch-file-sheet');
+      if (sheetPick) sheetPick.onchange = () => { schFile.pick = Number(sheetPick.value) || 0; schedulePaint(); };
+      const useFile = (replace) => {
+        const got = S.parse(schFile.sheets[schFile.pick].text);
+        if (!got.rows.length) return;
+        write((file) => { file.schedule = replace ? got.rows : schRows().concat(got.rows); });
+        schNote = got.rows.length + (got.rows.length === 1 ? ' home' : ' homes') + ' brought in from ' + schFile.name + ' (' + schFile.sheets[schFile.pick].name + '). ' + (got.notes || []).join(' ') + ' Untick any you are not buying.';
+        schFile = null;
+        rerun();
+      };
+      schBtn('sch-file-use', () => useFile(true));
+      schBtn('sch-file-add', () => useFile(false));
+      schBtn('sch-file-cancel', () => { schFile = null; schedulePaint(); });
       schBtn('sch-paste-add', () => usePaste(false));
       schBtn('sch-add', () => { write(() => { schRows().push(S.blankRow()); }); schNote = ''; rerun(); });
       schBtn('sch-from-homes', () => {
