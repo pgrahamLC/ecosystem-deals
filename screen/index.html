@@ -7,7 +7,7 @@
 <link rel="icon" href="../assets/laurito-mark.png">
 <meta name="theme-color" content="#021726"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Laurito"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/platform-chrome.css?v=20261208b">
-<link rel="stylesheet" href="screen.css?v=20261209b">
+<link rel="stylesheet" href="screen.css?v=20261209c">
 </head>
 <body>
 <header class="lcp-bar">
@@ -46,59 +46,22 @@
   </div>
   <div class="scr-body">
     <form class="inputs" id="form" autocomplete="off">
-      <fieldset><legend>Asset</legend>
-        <label class="wide">Deal name<input name="name" type="text" maxlength="80"></label>
-        <label>Type<select name="form"><option value="house">House</option><option value="flat">Flat</option><option value="hmo">HMO</option><option value="other">Other</option></select></label>
-        <label><span id="homes-label">Homes</span><input name="homes" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
-        <label>Country<select name="country"><option>England</option><option>Wales</option><option>Scotland</option></select></label>
-        <label>Route<select name="channel"><option value="auction">Auction</option><option value="agent">Private treaty</option></select></label>
-      </fieldset>
-      <fieldset><legend>Price and works</legend>
-        <label>Purchase price, £<input name="price" type="text" inputmode="decimal" required></label>
-        <label>Works and capex, £<input name="works" type="text" inputmode="decimal" placeholder="House allowance"></label>
-      </fieldset>
-      <fieldset><legend>Income</legend>
-        <label>Stabilised rent to us, £ a year<input name="rent" type="text" inputmode="decimal" required></label>
-        <label data-direct>Operator contract income, £ a year<input name="contractIncome" type="text" inputmode="decimal"></label>
-        <label>Vacant or lease-up, months<input name="leaseUpMonths" type="number" min="0" max="36" step="1" inputmode="numeric" value="0"></label>
+      <fieldset><legend>Deal from the Model</legend>
+        <label class="wide">Deal<select id="pick"><option value="open">Open in the Model now</option></select></label>
+        <div class="actions wide"><button type="button" id="team" class="btn-line">Show team deals</button><a class="btn-line" href="../index.html#deal">Edit in the Model</a></div>
       </fieldset>
       <fieldset><legend>Operator</legend>
-        <label class="wide tick"><input type="checkbox" name="structure" value="sub">Mack is paid by a head operator, not out of our rent</label>
-        <label data-sub hidden>Head operator<input name="headOperator" type="text" maxlength="60" placeholder="Mears"></label>
-        <label data-sub hidden>Head operator contract ends<input name="headOperatorEnd" type="text" maxlength="20" placeholder="Aug 2029"></label>
+        <label class="wide tick"><input type="checkbox" id="sub">Mack is paid by a head operator, not out of our rent</label>
       </fieldset>
-      <fieldset><legend>Exit</legend>
-        <div class="seg wide" role="radiogroup" aria-label="Exit basis">
-          <label><input type="radio" name="exitMode" value="yield" checked>Exit yield</label>
-          <label><input type="radio" name="exitMode" value="value">ARV or VP value</label>
-        </div>
-        <label data-exit="yield">Exit yield, %<input name="exitYieldPct" type="text" inputmode="decimal"></label>
-        <label data-exit="value" hidden>Exit value, £<input name="exitValue" type="text" inputmode="decimal"></label>
-        <label>Hold, years<input name="holdYears" type="text" inputmode="decimal"></label>
-      </fieldset>
-      <fieldset><legend>Debt</legend>
-        <label>LTV, %<input name="ltvPct" type="text" inputmode="decimal"></label>
-        <label>Interest rate, %<input name="ratePct" type="text" inputmode="decimal"></label>
-      </fieldset>
-      <fieldset><legend>Evidence</legend>
-        <label>Approved equity cheque, £<input name="cheque" type="text" inputmode="decimal"></label>
-        <label>Operator lease length, years<input name="leaseYears" type="text" inputmode="decimal"></label>
-        <label>Vacant possession value, £<input name="vpValue" type="text" inputmode="decimal"></label>
-      </fieldset>
-      <div class="actions"><button type="button" id="save" class="btn-line solid">Save</button><button type="button" id="save-as" class="btn-line">Save as new</button><button type="button" id="reset" class="btn-line">Clear</button></div>
-      <label class="wide saved">Saved deals<select id="saved"><option value="">Choose a saved deal</option></select></label>
       <p class="msg" id="msg" aria-live="polite"></p>
     </form>
     <section class="out" id="out" aria-live="polite"></section>
   </div>
 </main>
-<script src="../assets/quick-model.js"></script>
-<script src="../assets/gates-model.js?v=20261203-excel"></script>
-<script src="../assets/purchase-tax.js?v=20261206"></script>
-<script src="../engine/engine-model.js?v=20261209"></script>
-<script src="../assets/pass-levers.js?v=20261209"></script>
-<script src="screen-model.js?v=20261209b"></script>
+<iframe id="model" title="Model" src="../index.html#deal" tabindex="-1" aria-hidden="true" style="position:absolute;width:1200px;height:800px;left:-10000px;top:0;border:0;visibility:hidden"></iframe>
+<script src="../assets/gates-model.js?v=20261209-head"></script>
+<script src="screen-model.js?v=20261209c"></script>
 <script src="team-config.js?v=20261209"></script>
-<script src="screen.js?v=20261209b"></script>
+<script src="screen.js?v=20261209c"></script>
 </body>
 </html>

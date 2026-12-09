@@ -2421,7 +2421,7 @@
     };
   }
   boot();
-  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, grid: (axis) => sensitivityGrid(axis || gridAxis), need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
+  window.lcGates = {paint, current, loadExample, yields: () => ({entry: entryYield, exit: typeof UW !== 'undefined' && UW.state ? Number(UW.state.exitYield) : null, same: exitSameAsEntry}), load: (obj, scenarioId) => useParsed(obj, scenarioId), figures: () => lastFigures, pass: () => passWork(), grid: (axis) => sensitivityGrid(axis || gridAxis), need: NEED, plain: PLAIN, rentCard: () => rentCard, model: () => (typeof UW !== 'undefined' ? UW : null),
     evaluate, compareRun: (name, raw) => cmpRun(name, raw), raw: () => (engaged && deal ? JSON.parse(JSON.stringify(catalogue || deal)) : null),
     loaded: () => (engaged && deal ? {title: deal.title || (catalogue && catalogue.title) || '', scenario: deal.activeScenario || '', scenarios: catalogue && catalogue.scenarios ? catalogue.scenarios.map((x) => ({id: x.id, name: x.name, why: x.why || '', result: x.result || null})) : [], price: resolve(deal).portfolio.price, rent: resolve(deal).portfolio.annualRent, scheduleRows: Array.isArray(deal.schedule) ? deal.schedule.length : 0} : null), examples: () => EXAMPLES.map((item) => ({id: item.id, title: item.title})), exampleId: () => (engaged && catalogue && catalogue.id) || ''};
 })();

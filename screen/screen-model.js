@@ -334,5 +334,21 @@
     return out;
   }
 
-  root.ScreenModel = Object.freeze({howToPass: howToPass, clearAt: clearAt, needs: needs, grid: grid, scenarios: scenarios, LEVERS: LEVERS, TIME_SENSITIVE: TIME_SENSITIVE, defaults: defaults, prepare: prepare, screen: screen, statusOf: statusOf, gapText: gapText, EVIDENCE_GATES: EVIDENCE_GATES});
+
+  // Cards from a gate result the Model has already scored (lcGates.current()). With headOperator, gate 13 is shown
+  // as not applicable: Mack is paid by the head operator, so there is no cover of ours to test.
+  function fromGates(g, opts) {
+    if (!g || !Array.isArray(g.gates)) return null;
+    const head = !!(opts && opts.headOperator);
+    const cards = g.gates.map(function (x) {
+      const row = head && x.n === 13 ? Object.assign({}, x, {status: 'pass', notApplicable: true}) : x;
+      const st = statusOf(row);
+      return {n: row.n, group: row.group, name: row.name, value: row.valueText, threshold: row.thresholdText, status: st.key, label: st.label,
+        gap: row.notApplicable ? '' : gapText(row), headroom: row.headroom, binding: !!(g.binding && g.binding.n === row.n && row.status !== 'pass')};
+    });
+    const count = function (k) { return cards.filter(function (c) { return c.status === k; }).length; };
+    return {cards: cards, groups: g.groups, passed: count('pass'), failed: count('fail'), evidence: count('evidence'), open: count('open')};
+  }
+
+  root.ScreenModel = Object.freeze({fromGates: fromGates, howToPass: howToPass, clearAt: clearAt, needs: needs, grid: grid, scenarios: scenarios, LEVERS: LEVERS, TIME_SENSITIVE: TIME_SENSITIVE, defaults: defaults, prepare: prepare, screen: screen, statusOf: statusOf, gapText: gapText, EVIDENCE_GATES: EVIDENCE_GATES});
 })(typeof globalThis !== 'undefined' ? globalThis : this);
