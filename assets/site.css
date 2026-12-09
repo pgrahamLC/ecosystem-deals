@@ -583,3 +583,7 @@ html body .deal-v2 .cmp-table tbody th{text-align:left}
 html body .deal-v2 .cmp-table td.cmp-up{background:#e7f6ea}
 html body .deal-v2 .cmp-table td.cmp-down{background:#fdeaea}
 html body .deal-v2 .cmp-table td.cmp-diff{background:#fff6dc}
+html body .deal-v2 .cmp-table tbody th.cmp-sub{padding-left:22px;color:#6b7280;font-weight:400}
+html body .deal-v2 .deal-schedule.sch-drop{outline:2px dashed #1f4fd1;outline-offset:4px}
+html body .deal-v2 .sch-preview td,html body .deal-v2 .sch-preview th{padding:4px 8px;font-size:12.5px;text-align:left}
+html body .deal-v2 .sch-filebox{margin:10px 0}

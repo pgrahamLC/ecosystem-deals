@@ -187,8 +187,64 @@
 
   // ---------- Excel ----------
   // Extra sheets for the formula workbook. Styles are the workbook's own: 4 money, 7 percent, 19 multiple, 14 note.
+  // The two front sheets follow the team's own investment model template: an Executive Summary (header block,
+  // scenario comparison, hurdles and assumptions) and a Unit Mix. Ratios are live formulas on the sheet.
+  function templateSheets(d) {
+    const out = [], raw = d.raw || {};
+    const A = function (n) { let t = ''; n += 1; while (n > 0) { const m = (n - 1) % 26; t = String.fromCharCode(65 + m) + t; n = Math.floor((n - 1) / 26); } return t; };
+    const N = function (v) { return v == null || !isFinite(v) ? '' : Math.round(v); };
+    const P = function (v) { return v == null || !isFinite(v) ? '' : {v: v, s: 7}; };
+    const M = function (v) { return v == null || !isFinite(v) ? '' : {v: v, s: 19}; };
+    const H = function (v) { return {v: v, s: 2}; };
+    const project = String(raw.title || 'Deal').split(/[:(]/)[0].trim();
+    const holdM = Number(raw.debt && raw.debt.holdMonths) || 0;
+    const duration = holdM ? (holdM % 12 === 0 ? holdM / 12 + ' years' : holdM + ' months') : '';
+    const rows = [];
+    rows.push(['Project', project, 'Location', String(raw.portfolio && raw.portfolio.lhaArea || ''), 'Asset Type', 'Portfolio', 'Version', 1, 'Date', day(d.today)]);
+    rows.push([]);
+    rows.push([H('SCENARIO COMPARISON'), H(''), H('Acquisition Price'), H('Duration'), H('Annual Rental Income'), H('Exit Value'), H('Total Costs'), H('Profit'), H('Profit Margin'), H('Equity Invested'), H('MOIC'), H('Return on Costs'), H('IRR')]);
+    d.cols.forEach(function (q, i) {
+      const r = 4 + rows.length; // sheet row of this line
+      const f = q.f, x = q.x;
+      const profit = f.multiple != null && x.equity > 0 ? (f.multiple - 1) * x.equity : null;
+      rows.push([String.fromCharCode(65 + i), q.name, N(q.price), duration, N(x.annualRent), N(f.exitValue), N(x.allIn), N(profit),
+        {f: 'IFERROR(H' + r + '/F' + r + ',"")', v: profit != null && f.exitValue ? profit / f.exitValue : '', s: 7}, N(x.equity),
+        {f: 'IFERROR(1+H' + r + '/J' + r + ',"")', v: profit != null && x.equity ? 1 + profit / x.equity : '', s: 19},
+        {f: 'IFERROR(H' + r + '/G' + r + ',"")', v: profit != null && x.allIn ? profit / x.allIn : '', s: 7}, P(f.levered)]);
+    });
+    rows.push([]);
+    const c = d.cols[0], t = c.t || {}, f0 = c.f;
+    rows.push([H('HURDLES'), H(''), H('Target'), H('Deal'), H('Result')]);
+    [['Levered IRR', t.leveredIrr, f0.levered, P], ['Equity multiple (levered)', t.multiple, f0.multiple, M], ['Return before the loan', t.unleveredIrr, f0.unlevered, P], ['Yield on cost', t.yoc, f0.yoc, P], ['Interest cover', t.dscr || 1.25, f0.dscr, M]].forEach(function (h) {
+      const r = 4 + rows.length;
+      rows.push([h[0], '', h[3](h[1]), h[3](h[2]), {f: 'IF(D' + r + '="","",IF(D' + r + '>=C' + r + ',"Surpasses Target","Below Target"))', v: h[2] != null && h[1] != null ? (h[2] >= h[1] ? 'Surpasses Target' : 'Below Target') : '', s: 0}]);
+    });
+    rows.push(['Hurdles passed', '', 14, c.x.result.gates.filter(function (g) { return g.status === 'pass'; }).length, c.fails.length ? 'Fails ' + c.fails.map(function (g) { return g.n; }).join(', ') : (c.open.length ? 'Evidence needed: ' + c.open.map(function (g) { return g.n; }).join(', ') : 'All pass')]);
+    rows.push(['Maximum price, no hurdle failing', '', '', N(c.nofail)]);
+    rows.push([]);
+    const costs = raw.costs || {}, debt = raw.debt || {};
+    rows.push([H('ASSUMPTIONS'), H(''), H('')]);
+    [['LTV', P((Number(debt.ltvPct) || 0) / 100)], ['Financing type', 'Senior only'], ['Interest Rate', P((Number(debt.debtRatePct) || 0) / 100)], ['Entry NIY', P(c.x.entryYield == null ? null : c.x.entryYield / 100)], ['Exit NIY', P(c.x.exitYield / 100)],
+      ['Purchasing Costs (excl. SDLT)', P((Number(costs.purchaseCostsPct) || 0) / 100)], ['SDLT', N(c.x.duty)], ['Exit Costs', P((Number(costs.saleCostsPct) || 0) / 100)], ['Hold', duration]].forEach(function (a) { rows.push([a[0], '', a[1]]); });
+    out.push({name: 'Executive Summary', front: true, freeze: 0, title: project + ' - Investor Dashboard', widths: [30, 44, 16, 12, 18, 16, 16, 16, 14, 16, 10, 14, 10], header: [], rows: rows});
+    const sch = Array.isArray(raw.schedule) ? raw.schedule : [];
+    if (sch.length) {
+      const um = [[H('Property'), H('Beds'), H('Renewal Date'), H('Asking Price'), H('Estimated Value'), H('LL PA Rent'), H('Contract Rent PA'), H('Included')]];
+      sch.forEach(function (h) {
+        const num = function (v) { return v === '' || v == null || !isFinite(Number(v)) ? '' : Number(v); };
+        um.push([h.label || '', num(h.beds) === '' ? '' : {v: num(h.beds), s: 0}, h.renewal || '', num(h.price), num(h.vp), num(h.rent), num(h.contract), h.on === false ? 'No' : 'Yes']);
+      });
+      const first = 5, last = 4 + sch.length;
+      const sumIf = function (col) { return {f: 'SUMIF($I$' + first + ':$I$' + last + ',"Yes",' + col + first + ':' + col + last + ')', v: '', s: 4}; };
+      um.push([{v: 'Total (included)', s: 0}, {f: 'SUMIF($I$' + first + ':$I$' + last + ',"Yes",C' + first + ':C' + last + ')', v: '', s: 0}, {f: 'COUNTIF($I$' + first + ':$I$' + last + ',"Yes")&" homes"', v: '', s: 0}, sumIf('E'), sumIf('F'), sumIf('G'), sumIf('H'), '']);
+      // Columns start at B on the template; here A is the property, so the formulas above point one column right.
+      um.forEach(function (row) { row.unshift(''); });
+      out.push({name: 'Unit Mix', front: true, freeze: 4, title: project + ' - Unit Mix', widths: [2, 44, 8, 14, 14, 16, 14, 16, 10], header: [], rows: um});
+    }
+    return out;
+  }
   function sheets(d) {
-    const c = d.cols[0], out = [];
+    const c = d.cols[0], out = templateSheets(d);
     const P = function (v) { return v == null || !isFinite(v) ? '' : {v: v, s: 7}; };
     const M = function (v) { return v == null || !isFinite(v) ? '' : {v: v, s: 19}; };
     const N = function (v) { return v == null || !isFinite(v) ? '' : Math.round(v); };
@@ -197,7 +253,6 @@
       return [q.name, N(q.price), N(q.x.annualRent), N(q.x.noi), P(q.x.entryYield == null ? null : q.x.entryYield / 100), P(q.x.exitYield / 100), P(f.yoc), P(f.unlevered), P(f.levered), M(f.multiple), M(f.dscr),
         q.x.result.verdict === 'PASS' ? 'Pass' : q.fails.length ? 'Fail' : 'Needs evidence', q.fails.map(function (g) { return g.n; }).join(', '), q.open.map(function (g) { return g.n; }).join(', '), N(q.nofail), q.six ? N(q.six.price) : ''];
     });
-    rows.push([], [{v: 'Run ' + day(d.today) + '. Figures are Laurito Deal model outputs for each scenario. The homes are sold occupied at the exit yield shown. The other sheets are the formula model for the first scenario only.', s: 14}]);
     out.push({name: 'Deal results', title: 'DEAL RESULTS | ' + String(d.raw.title || 'Deal').toUpperCase(), widths: [44, 14, 14, 14, 12, 12, 13, 14, 14, 12, 12, 16, 20, 20, 18, 18],
       header: ['Scenario', 'Price', 'Rent a year', 'NOI a year', 'Entry yield', 'Exit yield', 'Yield on cost', 'Return before loan', 'Return after loan', 'Equity multiple', 'Interest cover', 'Verdict', 'Hurdles failed', 'Needs evidence', 'Max price, numbers pass', 'Price at 6% entry'], rows: rows});
     out.push({name: 'Hurdles', title: 'THE 14 HURDLES | ' + String(c.name).toUpperCase(), widths: [6, 40, 16, 26, 46, 90],
@@ -207,7 +262,6 @@
       const two = function (v) { return v == null || !isFinite(v) ? '' : Math.round(v * 100) / 100; };
       const r = d.rents.rows.map(function (h) { return [h.label, h.paidBy, two(h.today), h.bracket ? two(h.bracket.lower) : '', h.bracket ? two(h.bracket.upper) : '', h.bracket ? h.bracket.scheme : 'No bracket', h.position || '', two(h.screen)]; });
       r.push([{v: 'Total a year', s: 0}, '', N(d.rents.totals.todayPa), N(d.rents.totals.lowerPa), N(d.rents.totals.upperPa), '', '', N(d.rents.totals.screenPa)]);
-      r.push([], [{v: 'Monthly rents, except the total row. Screen rents are not contracted.', s: 14}]);
       out.push({name: 'Rents', title: 'RENTS, HOME BY HOME', widths: [40, 22, 16, 16, 16, 24, 18, 22], header: ['Home', 'Paid by', 'Today, a month', 'Bracket lower', 'Bracket upper', 'Scheme', 'Position', 'Repositioned screen, a month'], rows: r});
     }
     return out;
