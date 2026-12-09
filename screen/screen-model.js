@@ -50,7 +50,10 @@
     set('leaseYears', num(f.leaseYears) > 0 ? num(f.leaseYears) : null);
     set('vpValue', num(f.vpValue) > 0 ? num(f.vpValue) : null);
     // Operator contract income, when typed, sets the rent share and so gate 13. Blank keeps the house share.
-    const income = num(f.contractIncome);
+    // Mack as sub-operator: the head operator pays Mack, our rent is the head-lease rent, and gate 13 does not apply.
+    const sub = f.structure === 'sub';
+    if (sub) { over.headOperator = String(f.headOperator || '').trim() || 'the head operator'; over.headOperatorEnd = String(f.headOperatorEnd || '').trim(); }
+    const income = sub ? null : num(f.contractIncome);
     if (income > 0) over.ownerSharePct = rent / income * 100;
     over.nonUk = f.nonUk === true || f.nonUk === 'on';
 
@@ -76,6 +79,7 @@
     return '';
   }
   function statusOf(g) {
+    if (g.status === 'pass' && g.notApplicable) return {key: 'pass', label: 'Not applicable'};
     if (g.status === 'pass') return {key: 'pass', label: 'Pass'};
     if (g.status === 'fail') return {key: 'fail', label: 'Fail'};
     if (EVIDENCE_GATES.indexOf(g.n) >= 0) return {key: 'evidence', label: 'Awaiting evidence'};
@@ -268,5 +272,67 @@
     });
   }
 
-  root.ScreenModel = Object.freeze({clearAt: clearAt, needs: needs, grid: grid, scenarios: scenarios, LEVERS: LEVERS, TIME_SENSITIVE: TIME_SENSITIVE, defaults: defaults, prepare: prepare, screen: screen, statusOf: statusOf, gapText: gapText, EVIDENCE_GATES: EVIDENCE_GATES});
+  // ---------- how a failing deal can pass ----------
+  // Each lever moved on its own through the engine (PassLevers), so every figure reconciles with the Model.
+  function howToPass(form, cfg) {
+    const PL = root.PassLevers;
+    const p = prepare(form, cfg);
+    if (!p.ok || !PL) return null;
+    const E = root.EngineModel;
+    const base = E.runGates(p.price, p.rent, p.a, cfg, {}, p.deal);
+    if (!base.ok) return null;
+    const income = form.structure === 'sub' ? null : num(form.contractIncome);
+    const gbp = PL.money;
+    const run = function (changes) {
+      const f = Object.assign({}, form);
+      changes.forEach(function (c) { f[c[0].field] = String(c[1]); });
+      const q = prepare(f, cfg);
+      if (!q.ok) return null;
+      const u = E.runGates(q.price, q.rent, q.a, cfg, {}, q.deal);
+      return u.ok ? u.gates.gates : null;
+    };
+    const roundTo = function (step) { return function (v, dir) { return dir > 0 ? Math.ceil(v / step - 1e-9) * step : Math.floor(v / step + 1e-9) * step; }; };
+    const levers = [];
+    levers.push({key: 'price', field: 'price', label: 'Purchase price', cur: p.price, lo: p.price * 0.3, dir: 'down', tol: 100, round: roundTo(500),
+      say: function (v, c) { return 'Price ' + gbp(v) + ' or below' + PL.change(v, c); }});
+    if (p.a.ltvPct > 0) {
+      levers.push({key: 'rate', field: 'ratePct', label: 'Loan rate', cur: p.a.ratePct, lo: 0.5, dir: 'down', tol: 0.005, round: roundTo(0.05),
+        say: function (v) { return 'Debt at ' + v.toFixed(2) + '% or below, from ' + p.a.ratePct.toFixed(2) + '%'; }});
+    }
+    levers.push({key: 'ltv', field: 'ltvPct', label: 'Loan to value', cur: p.a.ltvPct, lo: 0, hi: (cfg.ltvMax || 0.6) * 100, dir: 'both', tol: 0.1, scale: Math.max(p.a.ltvPct, 10),
+      round: function (v, dir) { return dir > 0 ? Math.ceil(v - 1e-9) : Math.floor(v + 1e-9); },
+      say: function (v, c) { return v <= 0 ? 'No debt, from ' + c + '% LTV' : 'LTV ' + v + '% ' + (v < c ? 'or below' : 'or above') + ', from ' + c + '%'; }});
+    if (p.exitMode === 'value') {
+      const ev = num(form.exitValue);
+      levers.push({key: 'exitValue', field: 'exitValue', label: 'Exit value', cur: ev, hi: ev * 2, dir: 'up', tol: 250, round: roundTo(1000),
+        say: function (v, c) { return 'Exit value ' + gbp(v) + ' or above' + PL.change(v, c) + ', with sales evidence'; }});
+    } else {
+      levers.push({key: 'exit', field: 'exitYieldPct', label: 'Exit yield', cur: p.a.exitYieldPct, lo: 2, dir: 'down', tol: 0.005, round: roundTo(0.05),
+        say: function (v) { return 'Exit yield ' + v.toFixed(2) + '% or below, from ' + p.a.exitYieldPct.toFixed(2) + '%, with sales evidence'; }});
+    }
+    levers.push({key: 'hold', field: 'holdYears', label: 'Hold', cur: p.a.holdYears, lo: 1, hi: 10, dir: 'both', step: 1, discrete: true,
+      say: function (v, c) { return 'Hold ' + v + ' years, from ' + c; }});
+    const shareText = function (v) {
+      if (!(income > 0)) return '';
+      const sh = v / income * 100, now = p.rent / income * 100;
+      return ', owner share ' + sh.toFixed(1) + '% of the contract income (' + (sh < now ? 'pay Mack more' : 'pay Mack less') + ')';
+    };
+    levers.push({key: 'rent', field: 'rent', label: income > 0 ? 'Rent to us, so the share paid to Mack' : 'Rent to us', cur: p.rent, lo: p.rent * 0.5, hi: p.rent * 2, dir: 'both', tol: 10, round: roundTo(50),
+      say: function (v, c) { return 'Rent to us ' + gbp(v) + ' a year ' + (v > c ? 'or above' : 'or below') + PL.change(v, c) + shareText(v); }});
+    const works = base.costs.works.total;
+    if (works > 0) {
+      levers.push({key: 'works', field: 'works', label: 'Works', cur: works, lo: 0, dir: 'down', tol: 100, round: roundTo(500),
+        say: function (v, c) { return 'Works ' + gbp(v) + ' or below' + PL.change(v, c); }});
+    }
+    const lu = p.a.leaseUpMonths || 0;
+    if (lu > 0) {
+      levers.push({key: 'leaseUp', field: 'leaseUpMonths', label: 'Lease-up', cur: lu, lo: 0, dir: 'down', step: 1, discrete: true, scale: Math.max(lu, 12),
+        say: function (v) { return 'Lease-up ' + v + ' months or less, from ' + lu; }});
+    }
+    const out = PL.solve(base.gates.gates, levers, run);
+    out.evidence = base.gates.gates.filter(function (g) { return g.status === 'amber' && g.n !== 1; }).map(function (g) { return {n: g.n, name: g.name, need: g.evidence}; });
+    return out;
+  }
+
+  root.ScreenModel = Object.freeze({howToPass: howToPass, clearAt: clearAt, needs: needs, grid: grid, scenarios: scenarios, LEVERS: LEVERS, TIME_SENSITIVE: TIME_SENSITIVE, defaults: defaults, prepare: prepare, screen: screen, statusOf: statusOf, gapText: gapText, EVIDENCE_GATES: EVIDENCE_GATES});
 })(typeof globalThis !== 'undefined' ? globalThis : this);

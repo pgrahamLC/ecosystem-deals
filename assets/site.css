@@ -606,3 +606,13 @@ html body .deal-v2 .dsh-scn button{font:inherit;font-size:12.5px;font-weight:600
 html body .deal-v2 .dsh-scn button:hover{background:#0b2a41}
 html body .deal-v2 .dsh-scn button.on{background:#9DC8ED;border-color:#9DC8ED;color:#021726}
 @media (max-width:1000px){html body .deal-v2 .dsh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body .deal-v2 .dsh-i:nth-child(odd){border-left:0;padding-left:0}}
+/* Deal model: why it fails and how to pass */
+html body .deal-v2 .deal-pass{border-left:4px solid #c0392b}
+html body .deal-v2 .deal-pass h3{margin:12px 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6a7784}
+html body .deal-v2 .deal-pass ul{margin:0;padding-left:18px;font-size:13px;line-height:1.55}
+html body .deal-v2 .pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+html body .deal-v2 .pass-g{border:1px solid #e3e6ea;border-radius:8px;padding:8px 10px}
+html body .deal-v2 .pass-g b{display:block;font-size:13px;color:#021726}
+html body .deal-v2 .pass-g span{display:block;font-size:12px;color:#6a7784;margin-bottom:4px}
+html body .deal-v2 .pass-ok{font-size:11px;background:#e6f3ec;color:#1f5e3a;border-radius:5px;padding:1px 6px}
+html body .deal-v2 .pass-brk{font-size:11px;background:#fbe9e7;color:#9b2c1f;border-radius:5px;padding:1px 6px}

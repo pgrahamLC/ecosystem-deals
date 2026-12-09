@@ -329,6 +329,19 @@
       evidence: 'None. The tenants pay us; their arrears are in the bad debt allowance.',
       headroom: null, unit: 'x', ratio: null
     } : {};
+    // Mack as a sub-operator under a head operator (for example Mears): Mack is paid by the head operator, not out of
+    // our rent, so there is no margin of ours to test. Cleared as not applicable; the head operator is the real risk.
+    const head = m.headOperator ? String(m.headOperator) : '';
+    const head13 = head && !m.directLet ? {
+      status: 'pass',
+      qualitative: true,
+      notApplicable: true,
+      valueText: 'Not applicable: Mack is paid by the head operator (' + head + '), not out of our rent',
+      thresholdText: t.operatorCover.toFixed(2) + 'x contract income over the rent, when Mack is paid out of our rent',
+      calc: 'Mack is paid by the head operator, so there is no cover of ours to test.',
+      evidence: 'The risk is the head operator: check ' + head + '\'s covenant and its contract end date' + (m.headOperatorEnd ? ' (' + m.headOperatorEnd + ')' : ', which is not entered yet') + '.',
+      headroom: null, unit: 'x', ratio: null
+    } : {};
     gates.push(gate(Object.assign({
       n: 13, group: 'risk', name: 'Operator rent cover',
       status: cover == null ? 'amber' : (cover + 1e-8 >= t.operatorCover ? 'pass' : 'fail'),
@@ -338,7 +351,7 @@
       evidence: 'Enter the contract rent paid to Mack, or fill the contract rent column in the property schedule. A blank is not a pass.',
       headroom: cover == null ? null : Math.round((cover - t.operatorCover) * 100) / 100, unit: 'x',
       ratio: minRatio(cover, t.operatorCover)
-    }, direct13)));
+    }, direct13, head13)));
 
     const direct14 = m.directLet ? {
       status: ev.term ? 'pass' : 'amber',

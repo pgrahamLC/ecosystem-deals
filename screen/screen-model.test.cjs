@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 globalThis.window = globalThis;
-['assets/purchase-tax.js', 'assets/quick-model.js', 'assets/gates-model.js', 'engine/engine-model.js', 'screen/screen-model.js'].forEach((f) => require(path.join(ROOT, f)));
+['assets/purchase-tax.js', 'assets/quick-model.js', 'assets/gates-model.js', 'engine/engine-model.js', 'assets/pass-levers.js', 'screen/screen-model.js'].forEach((f) => require(path.join(ROOT, f)));
 const cfg = require(path.join(ROOT, 'data/market-entry/gates.json'));
 const S = globalThis.ScreenModel, E = globalThis.EngineModel;
 // Illustrative figures only: not a real deal.
@@ -138,4 +138,43 @@ test('market references are dated and linked, and never in the gate settings', (
     assert.ok(r.gates.length);
   });
   assert.ok(!JSON.stringify(cfg).includes('Knight Frank'));
+});
+
+test('how to pass: every solved move clears its gate in a fresh run, and flags gates it breaks', () => {
+  const f = Object.assign({}, base, {contractIncome: '19000'});
+  const h = S.howToPass(f, cfg);
+  assert.ok(h.failing.length > 0);
+  const field = {price: 'price', rate: 'ratePct', ltv: 'ltvPct', exit: 'exitYieldPct', hold: 'holdYears', rent: 'rent', works: 'works'};
+  h.gates.forEach((g) => g.options.forEach((o) => {
+    const r = S.screen(Object.assign({}, f, {[field[o.key]]: String(o.value)}), cfg, {skipCeiling: true});
+    assert.notEqual(r.cards[g.n - 1].status, 'fail', 'gate ' + g.n + ' via ' + o.key);
+    const now = r.cards.filter((c) => c.status === 'fail').map((c) => c.n);
+    assert.deepEqual(o.breaks, now.filter((n) => h.failing.indexOf(n) < 0));
+  }));
+  // Gate 13 fails at this contract income: the fix pays Mack more (a lower rent share).
+  const g13 = h.gates.find((g) => g.n === 13);
+  assert.ok(g13.options.some((o) => o.key === 'rent' && /pay Mack more/.test(o.text)));
+});
+
+test('how to pass: when no single move clears all, two moves together do', () => {
+  const f = Object.assign({}, base, {contractIncome: '19000'});
+  const h = S.howToPass(f, cfg);
+  if (!h.all.length && h.pairs.length) {
+    const x = h.pairs[0];
+    const field = {price: 'price', rate: 'ratePct', ltv: 'ltvPct', exit: 'exitYieldPct', hold: 'holdYears', rent: 'rent', works: 'works'};
+    const r = S.screen(Object.assign({}, f, {[field[x.first.key]]: String(x.first.value), [field[x.second.key]]: String(x.second.value)}), cfg, {skipCeiling: true});
+    assert.equal(r.failed, 0);
+  }
+});
+
+test('sub-operator: gate 13 is not applicable, counted cleared, and the head operator is the risk', () => {
+  const r = S.screen(Object.assign({}, base, {structure: 'sub', headOperator: 'Mears', headOperatorEnd: 'Aug 2029', contractIncome: '15000'}), cfg, {skipCeiling: true});
+  const g13 = r.cards.find((c) => c.n === 13);
+  assert.equal(g13.status, 'pass');
+  assert.equal(g13.label, 'Not applicable');
+  assert.match(g13.value, /Mears/);
+  const run = S.prepare(Object.assign({}, base, {structure: 'sub', headOperator: 'Mears', headOperatorEnd: 'Aug 2029'}), cfg);
+  assert.equal(run.rent, 14000);
+  const g = E.runGates(run.price, run.rent, run.a, cfg, {}, run.deal).gates.gates[12];
+  assert.match(g.evidence, /Aug 2029/);
 });
