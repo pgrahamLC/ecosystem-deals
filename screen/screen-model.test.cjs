@@ -90,3 +90,52 @@ test('a gap is hidden when it contradicts the status', () => {
   assert.equal(S.gapText({status: 'fail', headroom: -49, unit: 'bp'}), '-49bp');
   assert.equal(S.gapText({status: 'pass', headroom: 0.15, unit: 'x'}), '+0.15x');
 });
+
+test('all gates clear at: no gate fails at the price, the rent or the exit yield found', () => {
+  const ca = S.clearAt(base, cfg);
+  assert.ok(ca.price != null && ca.rent != null);
+  const none = (f) => S.screen(f, cfg, {skipCeiling: true}).failed === 0;
+  assert.ok(none(Object.assign({}, base, {price: String(ca.price)})));
+  assert.ok(none(Object.assign({}, base, {rent: String(ca.rent)})));
+  assert.ok(!none(Object.assign({}, base, {rent: String(ca.rent - 200)})));
+  if (ca.exitYield != null) assert.ok(none(Object.assign({}, base, {exitYieldPct: String(ca.exitYield * 100)})));
+  else assert.ok(ca.exitBlockers.length > 0);
+});
+
+test('each gate gives the price at which it clears on its own, with levers', () => {
+  const nd = S.needs(base, cfg);
+  assert.equal(nd.length, 14);
+  nd.forEach((x) => assert.ok(x.levers.length > 0));
+  const g2 = nd[1];
+  assert.ok(g2.price != null);
+  const at = S.screen(Object.assign({}, base, {price: String(g2.price)}), cfg, {skipCeiling: true});
+  assert.notEqual(at.cards[1].status, 'fail');
+  assert.equal(nd[13].evidence.length > 0, true);
+});
+
+test('sensitivity grid: the asking cell matches the base run', () => {
+  const g = S.grid(base, cfg, 'rent');
+  const row = g.rows.find((r) => r.base);
+  assert.equal(row.cells[2].fails, S.screen(base, cfg, {skipCeiling: true}).failed);
+  const e = S.grid(base, cfg, 'exit');
+  assert.equal(e.rows.find((r) => r.base).cells[2].fails, S.screen(base, cfg, {skipCeiling: true}).failed);
+});
+
+test('scenarios leave the base case alone and mark the market-linked ones', () => {
+  const list = S.scenarios(base, cfg, {gilt5: 0.048, giltDay: 'x', bankRateNow: 0.04, bankRateFwd: 0.0425, bankRateSource: 's', marketExitYield: 0.0475, marketExitSource: 's'});
+  assert.equal(list[0].key, 'base');
+  assert.equal(list[0].failed, S.screen(base, cfg, {skipCeiling: true}).failed);
+  assert.ok(list.find((s) => s.key === 'gilt5').timeSensitive);
+  assert.ok(list.find((s) => s.key === 'exit3'));
+  assert.equal(cfg.anchors.gilt, 0.05);
+});
+
+test('market references are dated and linked, and never in the gate settings', () => {
+  const F = require(path.join(ROOT, 'data/market/forecasts.json'));
+  F.references.items.forEach((r) => {
+    assert.match(r.published, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(r.url, /^https:\/\//);
+    assert.ok(r.gates.length);
+  });
+  assert.ok(!JSON.stringify(cfg).includes('Knight Frank'));
+});

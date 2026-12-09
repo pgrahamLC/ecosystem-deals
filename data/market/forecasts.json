@@ -92,5 +92,120 @@
     "Forecasts are other organisations' published views of average regional prices. They are not a forecast for one street or one property.",
     "The local band uses a smoothed quarterly median from Land Registry sales, which understates true price volatility; a mix shift in what sold can move it as much as prices do.",
     "Housing allowance (LHA) rates are set by government and are not forecast here. The underwriting model's rent and exit value are unchanged by this page."
-  ]
+  ],
+  "references": {
+    "status": "Market references for the Deal screen. Published third-party figures with dates and links. Shown beside the gates as context; never used in the underwriting or the gate tests.",
+    "updated": "2026-12-09",
+    "items": [
+      {
+        "key": "kf_sfh_regional",
+        "metric": "Prime regional single family housing yield (NIY)",
+        "value": "4.50% to 4.75%",
+        "low": 0.045,
+        "high": 0.0475,
+        "kind": "yield",
+        "source": "Knight Frank",
+        "title": "UK Living Sectors Prime Yield Guide, November 2026",
+        "published": "2026-11-19",
+        "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf",
+        "note": "Prime, stabilised institutional stock. A secondary or single-asset exit will price wider.",
+        "gates": [
+          3,
+          11,
+          12
+        ]
+      },
+      {
+        "key": "kf_sfh_se",
+        "metric": "Prime South East single family housing yield (NIY)",
+        "value": "4.15% to 4.25%",
+        "low": 0.0415,
+        "high": 0.0425,
+        "kind": "yield",
+        "source": "Knight Frank",
+        "title": "UK Living Sectors Prime Yield Guide, November 2026",
+        "published": "2026-11-19",
+        "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf",
+        "gates": [
+          3,
+          11
+        ]
+      },
+      {
+        "key": "kf_btr_t2",
+        "metric": "Prime build to rent yield, tier 2 regional cities (NIY)",
+        "value": "5.25%",
+        "low": 0.0525,
+        "high": 0.0525,
+        "kind": "yield",
+        "source": "Knight Frank",
+        "title": "UK Living Sectors Prime Yield Guide, November 2026",
+        "published": "2026-11-19",
+        "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf",
+        "gates": [
+          3,
+          11,
+          12
+        ]
+      },
+      {
+        "key": "gs_bank_rate",
+        "metric": "Bank Rate forecast",
+        "value": "One rise to 4.25%, probably February 2027, then on hold for 2027",
+        "kind": "rate",
+        "source": "Goldman Sachs",
+        "title": "Just one 2027 BoE rate rise ahead: Goldman Sachs (Mortgage Professional)",
+        "published": "2026-11-19",
+        "url": "https://www.mpamag.com/uk/mortgage-industry/market-trends/just-one-2027-boe-rate-rise-ahead-goldman-sachs/598130",
+        "note": "Goldman research notes are client-only. Figure as reported by the press.",
+        "bankRate": 0.0425,
+        "gates": [
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "key": "gs_gilt_10y",
+        "metric": "10-year gilt yield forecast",
+        "value": "4.85% at end-2027, from 5.00% at end-2026",
+        "kind": "rate",
+        "source": "Goldman Sachs",
+        "title": "UK Gilt Yield Forecast: Goldman Sees 4.85% By End-2027 (Exchange Rates UK)",
+        "published": "2026-10-16",
+        "url": "https://www.exchangerates.org.uk/news/47486/2026-10-16-uk-gilt-yield-forecast-goldman-sees-4-85-by-end-2027.html",
+        "url_alt": "https://ca.investing.com/news/stock-market-news/goldman-raises-gilt-yield-forecast-as-energy-prices-curb-ratecut-hopes-4837400",
+        "note": "Goldman research notes are client-only. Figures as reported by the press.",
+        "gilt": 0.0485,
+        "gates": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "key": "cbre_midyear",
+        "metric": "CBRE view on rates and prime yields",
+        "value": "Bank Rate held through the rest of 2026; prime yields in most sectors within 25bp of their 10-year high; living investment forecast £13.1bn in 2026",
+        "kind": "view",
+        "source": "CBRE",
+        "title": "UK Real Estate Market Outlook Midyear Review 2026",
+        "published": "2026-08-01",
+        "url": "https://mediaassets.cbre.com/-/media/project/cbre/shared-site/insights/books/2026-book-media-folder/uk-real-estate-market-outlook-midyear-review-2026/uk-real-estate-market-outlook-midyear-review-2026-report.pdf",
+        "note": "CBRE's living yields appear only as a chart; no residential yield figure is published in the text, so none is shown.",
+        "gates": [
+          7,
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "not_public": [
+      "CBRE residential yield figures: chart only in the public report.",
+      "Goldman Sachs research notes: client-only. Press reports of the headline figures are used instead.",
+      "JLL and Savills residential investment yields for single homes let to councils: not published.",
+      "Market evidence for operator rent cover (gate 13) and lease length (gate 14): these depend on the signed contract, not on the market."
+    ]
+  }
 }
