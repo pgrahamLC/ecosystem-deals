@@ -640,8 +640,6 @@
     // Rent to us is the largest share of the contract income that still clears gate 13 (operator cover), unless typed.
     const cover = gatesCfg && Number(gatesCfg.operatorCoverMin) > 0 ? Number(gatesCfg.operatorCoverMin) : null;
     if (cover && !(overrides && overrides.ownerSharePct != null)) a.ownerSharePct = Math.floor(1000 / cover) / 10;
-    // Sub-operator: our rent is the head-lease rent, with no Mack share taken off.
-    if (a.headOperator && !(overrides && overrides.ownerSharePct != null)) a.ownerSharePct = 100;
     return a;
   }
 

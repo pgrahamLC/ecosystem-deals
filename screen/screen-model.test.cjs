@@ -174,7 +174,7 @@ test('sub-operator: gate 13 is not applicable, counted cleared, and the head ope
   assert.equal(g13.label, 'Not applicable');
   assert.match(g13.value, /Mears/);
   const run = S.prepare(Object.assign({}, base, {structure: 'sub', headOperator: 'Mears', headOperatorEnd: 'Aug 2029'}), cfg);
-  assert.equal(run.a.ownerSharePct, 100);
+  assert.equal(run.rent, 14000);
   const g = E.runGates(run.price, run.rent, run.a, cfg, {}, run.deal).gates.gates[12];
   assert.match(g.evidence, /Aug 2029/);
 });

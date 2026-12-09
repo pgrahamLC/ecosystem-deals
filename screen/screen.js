@@ -75,7 +75,7 @@
       + '</details>';
   }
   function card(c, nd) {
-    return '<article class="gate ' + c.status + (c.binding ? ' binding' : '') + '" data-n="' + c.n + '">'
+    return '<article class="gate ' + c.status + (c.binding ? ' binding' : '') + (c.label === 'Not applicable' ? ' na' : '') + '" data-n="' + c.n + '">'
       + '<header><span class="no">' + c.n + '</span><h3>' + esc(c.name) + '</h3><span class="pill ' + c.status + '">' + esc(c.label) + '</span></header>'
       + '<dl><dt>Deal</dt><dd>' + esc(c.value) + '</dd><dt>Gate</dt><dd>' + esc(c.threshold) + '</dd></dl>'
       + '<footer>' + (c.gap ? '<span class="gap ' + (c.headroom >= 0 ? 'up' : 'down') + '">' + (c.headroom >= 0 ? 'Headroom ' : 'Short by ') + esc(c.gap.replace(/^[+-]/, '')) + '</span>' : '') + (c.binding ? '<span class="bind">Binding gate</span>' : '') + '<span class="tag ' + (S.TIME_SENSITIVE[c.n] ? 'time' : 'fixed') + '" title="' + esc(S.TIME_SENSITIVE[c.n] || 'Set by the deal, not the market') + '">' + (S.TIME_SENSITIVE[c.n] ? 'Market-linked' : 'Fixed') + '</span></footer>'

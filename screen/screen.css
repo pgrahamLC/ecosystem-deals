@@ -142,3 +142,4 @@ table.grid,table.scn{border-collapse:collapse;width:100%;font-size:12.5px}
 .msg{margin:8px 0 0;font-size:12.5px;color:var(--lcp-ink-2);min-height:1em}
 .dname{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--lcp-ink-2)}
 .inputs label.tick{flex-direction:row;align-items:center;gap:8px;font-size:13px}.inputs label.tick input{width:auto;height:auto;margin:0}
+.gate.na{opacity:.45;filter:blur(1.2px)}.gate.na:hover{filter:none;opacity:.8}

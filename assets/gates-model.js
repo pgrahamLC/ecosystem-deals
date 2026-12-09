@@ -338,7 +338,7 @@
       notApplicable: true,
       valueText: 'Not applicable: Mack is paid by the head operator (' + head + '), not out of our rent',
       thresholdText: t.operatorCover.toFixed(2) + 'x contract income over the rent, when Mack is paid out of our rent',
-      calc: 'Our rent is the head-lease rent, with no Mack share taken off.',
+      calc: 'Mack is paid by the head operator, so there is no cover of ours to test.',
       evidence: 'The risk is the head operator: check ' + head + '\'s covenant and its contract end date' + (m.headOperatorEnd ? ' (' + m.headOperatorEnd + ')' : ', which is not entered yet') + '.',
       headroom: null, unit: 'x', ratio: null
     } : {};
