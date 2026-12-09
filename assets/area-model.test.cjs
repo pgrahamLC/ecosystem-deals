@@ -118,3 +118,35 @@ test('the outlook uses the North East forecasts now in forecasts.json', () => {
   assert.equal(o.councils.length, 4);
   assert.ok(o.councils.every((c) => c.rent.ok));
 });
+
+test('contract analytics count each procurement once and split it by buyer, type and end year', () => {
+  const reg = {items: [
+    {name: 'Teesside temporary accommodation framework', buyer: 'Middlesbrough Council', regions: ['TEES'], value_gbp: 1000000, status: 'Open', sources: [{url: 'https://app.bipintelligence.com/ui/opportunities/notice/' + T.contracts.notices.rows[0].id}]},
+    {name: 'Elsewhere framework', regions: ['GM']}
+  ]};
+  const ca = M.contractAnalytics(T, reg, '2026-12-09');
+  const nA = T.contracts.awards.rows.length, nN = T.contracts.notices.rows.length;
+  assert.equal(ca.totals.frameworks, 1);
+  assert.equal(ca.totals.awards + ca.totals.notices + ca.merged.length, nA + nN);
+  assert.ok(ca.merged.some((m) => m.id === T.contracts.notices.rows[0].id));
+  assert.equal(ca.totals.items, ca.items.length);
+  assert.equal(ca.byBuyer.reduce((s, g) => s + g.count, 0), ca.items.length);
+  assert.equal(ca.byCategory.reduce((s, g) => s + g.count, 0), ca.items.length);
+  const awarded = T.contracts.awards.rows.filter((r) => typeof r.value === 'number' && !ca.merged.some((m) => m.id === r.id)).reduce((s, r) => s + r.value, 0);
+  assert.equal(ca.totals.awardedValue, awarded);
+  assert.equal(ca.byBuyer[0].label, 'Middlesbrough');
+  ca.pipeline.forEach((p, i) => { assert.ok(p.year >= 2026); if (i) assert.ok(p.year > ca.pipeline[i - 1].year); });
+  ca.deadlines.forEach((d) => assert.ok(d.deadline >= '2026-12-09'));
+  assert.equal(M.categoryOf('Temporary accommodation framework').key, 'ta');
+  assert.equal(M.categoryOf('Asylum accommodation and support').key, 'asylum');
+  assert.equal(M.firstDate('Deadline 13 Jan 2027'), '2027-01-13');
+});
+
+test('region analytics count the register by region code', () => {
+  const reg = {items: [{name: 'A', regions: ['TEES'], value_gbp: 5}, {name: 'B', regions: ['GM', 'TEES']}, {name: 'C', regions: ['GM']}, {name: 'D', regions: ['GM']}]};
+  const ra = M.regionAnalytics(reg);
+  assert.deepEqual(ra.map((g) => [g.code, g.count]), [['GM', 3], ['TEES', 2]]);
+  assert.equal(ra.find((g) => g.code === 'TEES').value, 5);
+  assert.equal(ra.find((g) => g.code === 'TEES').name, 'Teesside');
+  assert.deepEqual(M.regionAnalytics(null), []);
+});

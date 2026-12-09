@@ -256,3 +256,7 @@ table.scen td:first-child{white-space:nowrap}
 .area-card .up{color:var(--good);font-weight:600}.area-card .down{color:var(--bad);font-weight:600}
 .area-card tr.tot td{border-top:2px solid var(--line);font-weight:600}
 .aline{width:100%;height:auto;display:block;margin:4px 0 12px}
+.area-card .bars .row.one{grid-template-columns:minmax(40px,1fr) auto}
+.area-card tr.me td{background:var(--line-2)}
+.area-h3{font:600 18px/1.3 var(--serif);color:var(--navy);margin:8px 0 12px}
+.area-card .bars .row{grid-template-columns:minmax(120px,220px) minmax(40px,1fr) auto}

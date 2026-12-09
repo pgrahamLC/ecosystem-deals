@@ -172,6 +172,51 @@
     return rpCard + csCard + pgCard;
   }
 
+
+  // Horizontal bar list, one hue: the bar is the count, the value column carries the money. Title gives the hover detail.
+  function barRows(rows, max) {
+    return '<div class="bars">' + rows.map(function (r) {
+      const w = max ? Math.max(2, Math.round(r.n / max * 100)) : 0;
+      return '<div class="row" title="' + esc(r.tip || '') + '"><span class="lab">' + esc(r.label) + '</span><span class="trk"><span class="fill" style="width:' + w + '%"></span></span><span class="val">' + r.val + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function contractsAnalytics(a) {
+    const reg = S.files && S.files.frameworks;
+    const E = window.EngineModel;
+    const srcLine = '<p class="src">Source: counts and sums of the frameworks, awards and notices listed below, from ' + link(AM.source(a, 'bip').url, 'BIP Tracker') + ' (retrieved ' + day(AM.source(a, 'bip').retrieved) + ') and the ' + link(AM.source(a, a.contracts.frameworks_source).url, 'weekly framework sweep') + '. Values are as published: some are ceilings across all lots and years, and many notices state none.</p>';
+    const ca = AM.contractAnalytics(a, reg, LCP.today, E && E.stageOf), T = ca.totals;
+    const next = ca.deadlines[0];
+    const biggest = ca.items.filter(function (x) { return x.kind === 'award' && typeof x.value === 'number'; }).sort(function (x, y) { return y.value - x.value; })[0];
+    const kp = '<div class="kpis">'
+      + LCP.kpi('Procurements tracked', n0(T.items), T.frameworks + ' frameworks · ' + T.awards + ' awards · ' + T.notices + ' notices', 'lead')
+      + LCP.kpi('Open or upcoming now', n0(T.open), (T.openValue ? money(T.openValue) + ' stated value' : 'No value stated'))
+      + LCP.kpi('Awarded value stated', money(T.awardedValue), biggest ? esc(biggest.buyer) + ' ' + money(biggest.value) + ' of it' : '')
+      + LCP.kpi('Next deadline', next ? day(next.deadline) : 'None ahead', next ? esc(next.buyer) : 'In the notices on file')
+      + LCP.kpi('Ending by 2030', n0(ca.pipeline.filter(function (p) { return p.year <= 2030; }).reduce(function (s, p) { return s + p.count; }, 0)), 'Awards and frameworks to re-procure')
+      + LCP.kpi('No value stated', n0(T.unvalued), 'Counted, not valued')
+      + '</div>';
+    const maxB = Math.max.apply(null, ca.byBuyer.map(function (g) { return g.count; }));
+    const buyerTable = table([H('Buyer'), H('Procurements'), N('Frameworks'), N('Awards'), N('Notices'), N('Open now'), N('Stated value'), N('No value')],
+      ca.byBuyer.map(function (g) {
+        const w = Math.max(2, Math.round(g.count / maxB * 100));
+        return '<tr><td><b>' + esc(g.label) + '</b></td><td style="min-width:160px"><div class="bars"><div class="row one" title="' + esc(g.label + ': ' + g.count + ' procurements, ' + g.open + ' open now') + '"><span class="trk"><span class="fill" style="width:' + w + '%"></span></span><span class="val">' + g.count + '</span></div></div></td>'
+          + td(n0(g.frameworks)) + td(n0(g.awards)) + td(n0(g.notices)) + td(n0(g.open)) + td(g.valued ? money(g.value) : GAP) + td(n0(g.unvalued)) + '</tr>';
+      }));
+    const buyerCard = card('By council and buyer', esc(a.name) + ' · frameworks, awards and notices on file', buyerTable
+      + (ca.merged.length ? '<p class="src">' + ca.merged.length + ' notices or awards are the same procurement as a framework in the sweep and are counted once, as the framework: ' + esc(ca.merged.map(function (m) { return m.id; }).join(', ')) + '.</p>' : '') + srcLine, a, null);
+    const maxC = Math.max.apply(null, ca.byCategory.map(function (g) { return g.count; }));
+    const catCard = card('By type of accommodation or service', 'Classified from each title', barRows(ca.byCategory.map(function (g) { return {label: g.label, n: g.count, val: g.count + ' · ' + (g.valued ? money(g.value) : 'no value'), tip: g.label + ': ' + g.count + ' procurements (' + g.frameworks + ' frameworks, ' + g.awards + ' awards, ' + g.notices + ' notices), ' + g.open + ' open now'}; }), maxC) + srcLine, a, null);
+    const maxP = Math.max.apply(null, ca.pipeline.map(function (p) { return p.count; }).concat([1]));
+    const pipeCard = card('Renewal pipeline', 'Awards and frameworks by year they end', barRows(ca.pipeline.map(function (p) { return {label: String(p.year), n: p.count, val: p.count + ' · ' + (p.value ? money(p.value) : 'no value'), tip: p.items.map(function (x) { return x.title + ' (' + x.buyer + ', ends ' + x.end + ')'; }).join('; ')}; }), maxP)
+      + '<p class="src">' + ca.noEnd + ' awards or frameworks state no end date and are not shown.</p>' + srcLine, a, null);
+    const dl = ca.deadlines;
+    const dlCard = card('Deadlines ahead', dl.length + ' on file', (dl.length ? '<ul class="list">' + dl.map(function (x) { return '<li><div class="main"><b>' + day(x.deadline) + '</b> · ' + (x.url ? link(x.url, x.title) : esc(x.title)) + '<div class="d">' + esc(x.buyer) + ' · ' + esc(x.categoryLabel) + (typeof x.value === 'number' ? ' · ' + money(x.value) : '') + '</div></div></li>'; }).join('') + '</ul>' : '<p class="gapv">No deadline ahead in the notices on file.</p>') + srcLine, a, null);
+    const ra = AM.regionAnalytics(reg, E && E.stageOf), maxR = Math.max.apply(null, ra.map(function (g) { return g.count; }).concat([1]));
+    const regCard = card('Frameworks by area, all regions', 'Weekly sweep register' + (reg && reg.updated ? ' · updated ' + day(reg.updated) : ''), (ra.length ? table([H('Area'), H('Frameworks'), N('Open now'), N('Upcoming'), N('Live, closed to new'), N('Closed or unknown'), N('Stated value')],
+      ra.map(function (g) { const w = Math.max(2, Math.round(g.count / maxR * 100)); const me = g.code === a.contracts.frameworks_region; return '<tr' + (me ? ' class="me"' : '') + '><td><b>' + esc(g.name) + '</b>' + (me ? ' ' + pill('neutral', 'This area', true) : '') + '</td><td style="min-width:160px"><div class="bars"><div class="row one" title="' + esc(g.name + ': ' + g.count + ' frameworks') + '"><span class="trk"><span class="fill" style="width:' + w + '%"></span></span><span class="val">' + g.count + '</span></div></div></td>' + td(n0(g.open)) + td(n0(g.upcoming)) + td(n0(g.live)) + td(n0(g.other)) + td(g.valued ? money(g.value) : GAP) + '</tr>'; })) : '<p class="gapv">The framework register did not load.</p>') + '<p class="src">Source: ' + link(AM.source(a, a.contracts.frameworks_source).url, 'frameworks.json, weekly framework sweep') + ', read live. Values are as published and many frameworks state none.</p>', a, null);
+    return kp + buyerCard + '<div class="grid g2">' + catCard + pipeCard + '</div>' + dlCard + regCard;
+  }
+
   function contractsSection(a) {
     const fw = AM.frameworks(a, S.files && S.files.frameworks), reg = S.files && S.files.frameworks;
     const fs = AM.source(a, a.contracts.frameworks_source);
@@ -188,7 +233,7 @@
     const ev = a.contracts.evidence.rows;
     const evCard = card('Council papers on temporary accommodation', '', table([H('Council'), H('Document'), H('Date'), H('Key figures')],
       ev.map(function (r) { return '<tr><td><b>' + esc(r.council) + '</b></td><td>' + link(r.url, r.document) + '</td><td>' + esc(r.date) + '</td><td>' + esc(r.detail) + '</td></tr>'; })) + ROWSRC, a, null);
-    return fwCard + ntCard + awCard + evCard;
+    return contractsAnalytics(a) + '<h3 class="area-h3">Frameworks, tenders and awards</h3>' + fwCard + ntCard + awCard + evCard;
   }
 
   function outlookSection(a) {

@@ -147,6 +147,114 @@
     return items.map(function (x, i) { return Object.assign({index: i}, x); }).filter(function (x) { return (x.regions || []).indexOf(code) >= 0; });
   }
 
+
+  // ---------- contracts analytics: who buys what, how much, and when it comes round again ----------
+  const MON = {jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11};
+  function firstDate(text) {
+    const s = String(text || '');
+    let m = /(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (m) return m[0];
+    m = /(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/.exec(s);
+    if (m && MON[m[2].toLowerCase()] != null) return m[3] + '-' + String(MON[m[2].toLowerCase()] + 1).padStart(2, '0') + '-' + String(+m[1]).padStart(2, '0');
+    return null;
+  }
+  const CATEGORIES = [
+    ['asylum', 'Asylum', /asylum/i],
+    ['children', 'Children and young people', /child|16-17|16 ?- ?17|young|care leaver|uasc/i],
+    ['domestic', 'Domestic abuse', /domestic abuse|refuge/i],
+    ['homeless', 'Rough sleeping and homeless services', /rough sleep|homeless service|temporary reduction|move on|complex females/i],
+    ['ta', 'Temporary accommodation', /temporary accommodation|emergency accommodation|\bTA\b|private rented sector/i],
+    ['supported', 'Supported housing and living', /supported|veterans|mental health|community accommodation/i],
+    ['supply', 'Housing supply and purchases', /property purchase|affordable housing|acquisition|purchase/i]
+  ];
+  function categoryOf(text) {
+    const c = CATEGORIES.find(function (x) { return x[2].test(String(text || '')); });
+    return c ? {key: c[0], label: c[1]} : {key: 'other', label: 'Other'};
+  }
+  function buyerOf(area, name) {
+    const s = String(name || '');
+    const c = (area.councils || []).find(function (x) { const first = x.name.split(/[\s-]/)[0]; return new RegExp(first, 'i').test(s); });
+    if (c) return c.name;
+    if (/home office/i.test(s)) return 'Home Office';
+    if (/ministry of justice|hmpps/i.test(s)) return 'Ministry of Justice';
+    return s.replace(/\s+(Borough )?Council$/i, '').trim() || 'Not stated';
+  }
+  const STAGE_LABEL = {tender: 'Tender open', open: 'Open to join', forthcoming: 'Upcoming', live: 'Live, closed to new', unknown: 'Unknown', closed: 'Closed'};
+  function fallbackStage(fw) {
+    const s = String(fw.status_n || ''), t = String(fw.status || '');
+    let key = 'unknown';
+    if (/tender open/i.test(t)) key = 'tender';
+    else if (/forthcoming/i.test(s) || /^forthcoming/i.test(t)) key = 'forthcoming';
+    else if (/open to join/i.test(s)) key = 'open';
+    else if (/live/i.test(s)) key = 'live';
+    else if (/closed|ended|not found/i.test(s) || /^ended|^closed/i.test(t)) key = 'closed';
+    return {key: key, label: STAGE_LABEL[key]};
+  }
+  // register: frameworks.json from the weekly sweep; today: yyyy-mm-dd; stageOf: EngineModel.stageOf when loaded.
+  function contractAnalytics(area, register, today, stageOf) {
+    const st = stageOf || fallbackStage;
+    const fws = frameworks(area, register);
+    const items = [];
+    fws.forEach(function (x) { const s = st(x); items.push({kind: 'framework', title: x.name, text: x.name, buyer: buyerOf(area, x.buyer), value: typeof x.value_gbp === 'number' ? x.value_gbp : null, stage: s.key, stageLabel: s.label, end: firstDate(x.end), start: firstDate(x.start), deadline: s.deadline || null}); });
+    // A notice or award that a framework already cites (BIP id in its sources) is the same procurement: count it once, as the framework.
+    const cited = {};
+    fws.forEach(function (x) { (x.sources || []).forEach(function (s) { const m = /bipintelligence\.com\/ui\/opportunities\/(?:notice|award)\/(\d+)/.exec(s.url || ''); if (m) cited[m[1]] = x.name; }); });
+    const merged = [];
+    area.contracts.awards.rows.forEach(function (r) { if (cited[r.id]) { merged.push({id: r.id, title: r.title, framework: cited[r.id]}); return; } items.push({kind: 'award', id: r.id, title: r.title, text: r.title, buyer: buyerOf(area, r.buyer), value: r.value, end: firstDate(r.end), start: firstDate(r.start), url: r.url}); });
+    area.contracts.notices.rows.forEach(function (r) { if (cited[r.id]) { merged.push({id: r.id, title: r.title, framework: cited[r.id]}); return; } const dl = /^(deadline |engagement closed )?\d{1,2} [A-Za-z]{3}/i.test(String(r.deadline || '')) ? firstDate(r.deadline) : null; items.push({kind: 'notice', id: r.id, title: r.title, text: r.title, buyer: buyerOf(area, r.buyer), value: r.value, stage: r.stage, deadline: dl, start: firstDate(r.contract), end: firstDate(String(r.contract || '').split(/ to /)[1]), url: r.url}); });
+    items.forEach(function (x) { const c = categoryOf(x.text); x.category = c.key; x.categoryLabel = c.label; x.open = x.kind === 'notice' ? !!(x.deadline && x.deadline >= today) || /engagement|open framework|reopen/i.test(x.stage || '') && !(x.deadline && x.deadline < today && !/open framework|reopen/i.test(x.stage || '')) : (x.stage === 'tender' || x.stage === 'open' || x.stage === 'forthcoming'); });
+    // Notices and frameworks often describe the same procurement; a notice whose id appears in a framework's sources is not counted twice.
+    const group = function (key, order) {
+      const m = {};
+      items.forEach(function (x) {
+        const k = x[key];
+        const g = m[k] || (m[k] = {key: k, label: key === 'category' ? x.categoryLabel : k, frameworks: 0, awards: 0, notices: 0, open: 0, value: 0, valued: 0, unvalued: 0, items: []});
+        g[x.kind === 'framework' ? 'frameworks' : x.kind === 'award' ? 'awards' : 'notices']++;
+        if (x.open) g.open++;
+        if (typeof x.value === 'number') { g.value += x.value; g.valued++; } else g.unvalued++;
+        g.items.push(x);
+      });
+      const out = Object.keys(m).map(function (k) { const g = m[k]; g.count = g.frameworks + g.awards + g.notices; return g; });
+      return out.sort(order || function (a, b) { return b.count - a.count || b.value - a.value; });
+    };
+    const councils = (area.councils || []).map(function (c) { return c.name; });
+    const byBuyer = group('buyer', function (a, b) {
+      const ia = councils.indexOf(a.key), ib = councils.indexOf(b.key);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || b.count - a.count;
+    });
+    const byCategory = group('category');
+    // Renewal pipeline: when awarded contracts and live frameworks end, by year.
+    const ending = items.filter(function (x) { return (x.kind === 'award' || x.kind === 'framework') && x.end && x.end >= today; });
+    const years = {};
+    ending.forEach(function (x) { const y = x.end.slice(0, 4); (years[y] = years[y] || {year: +y, count: 0, value: 0, items: []}); years[y].count++; if (typeof x.value === 'number') years[y].value += x.value; years[y].items.push(x); });
+    const pipeline = Object.keys(years).sort().map(function (y) { return years[y]; });
+    const noEnd = items.filter(function (x) { return (x.kind === 'award' || x.kind === 'framework') && !x.end; }).length;
+    const deadlines = items.filter(function (x) { return x.deadline && x.deadline >= today; }).sort(function (a, b) { return a.deadline < b.deadline ? -1 : 1; });
+    const totals = {items: items.length, frameworks: fws.length, awards: items.filter(function (x) { return x.kind === 'award'; }).length, notices: items.filter(function (x) { return x.kind === 'notice'; }).length,
+      open: items.filter(function (x) { return x.open; }).length,
+      awardedValue: items.filter(function (x) { return x.kind === 'award' && typeof x.value === 'number'; }).reduce(function (t, x) { return t + x.value; }, 0),
+      openValue: items.filter(function (x) { return x.open && typeof x.value === 'number'; }).reduce(function (t, x) { return t + x.value; }, 0),
+      unvalued: items.filter(function (x) { return typeof x.value !== 'number'; }).length};
+    return {items: items, merged: merged, totals: totals, byBuyer: byBuyer, byCategory: byCategory, pipeline: pipeline, noEnd: noEnd, deadlines: deadlines};
+  }
+
+  // Every region in the weekly sweep register: frameworks by stage, for comparing areas.
+  const REGION_NAMES = {GM: 'Greater Manchester', LIV: 'Liverpool City Region', CHS: 'Cheshire', BIR: 'Birmingham', BRS: 'Bristol', GLA: 'Glasgow', EDI: 'Edinburgh', GLOS: 'Gloucestershire', TEES: 'Teesside', National: 'National'};
+  function regionAnalytics(register, stageOf) {
+    const st = stageOf || fallbackStage;
+    const m = {};
+    ((register && register.items) || []).forEach(function (x) {
+      const s = st(x);
+      (x.regions || []).forEach(function (r) {
+        const g = m[r] || (m[r] = {code: r, name: REGION_NAMES[r] || r, count: 0, stages: {}, value: 0, valued: 0});
+        g.count++; g.stages[s.key] = (g.stages[s.key] || 0) + 1;
+        if (typeof x.value_gbp === 'number') { g.value += x.value_gbp; g.valued++; }
+      });
+    });
+    return Object.keys(m).map(function (k) { const g = m[k]; g.open = (g.stages.tender || 0) + (g.stages.open || 0); g.upcoming = g.stages.forthcoming || 0; g.live = g.stages.live || 0; g.other = g.count - g.open - g.upcoming - g.live; return g; })
+      .sort(function (a, b) { return b.count - a.count; });
+  }
+
   // ---------- outlook (needs window.ForecastModel or require('./forecast-model.js')) ----------
   function outlook(area, FM, F, hpi) {
     if (!FM || !F) return {ok: false, reason: 'Forecasts not loaded.'};
@@ -168,5 +276,5 @@
 
   return {TYPES: TYPES, validate: validate, source: source, councilNames: councilNames, change: change, priceTrend: priceTrend, districts: districts,
     councilMedian: councilMedian, lhaVsMarket: lhaVsMarket, grossYields: grossYields, population: population, homelessness: homelessness, asylum: asylum,
-    waitingList: waitingList, rpStock: rpStock, frameworks: frameworks, outlook: outlook, headline: headline, latestYear: latestYear};
+    waitingList: waitingList, rpStock: rpStock, frameworks: frameworks, contractAnalytics: contractAnalytics, regionAnalytics: regionAnalytics, categoryOf: categoryOf, buyerOf: buyerOf, firstDate: firstDate, REGION_NAMES: REGION_NAMES, outlook: outlook, headline: headline, latestYear: latestYear};
 });
