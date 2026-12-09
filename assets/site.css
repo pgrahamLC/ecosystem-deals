@@ -583,3 +583,4 @@ html body .deal-v2 .cmp-table tbody th{text-align:left}
 html body .deal-v2 .cmp-table td.cmp-up{background:#e7f6ea}
 html body .deal-v2 .cmp-table td.cmp-down{background:#fdeaea}
 html body .deal-v2 .cmp-table td.cmp-diff{background:#fff6dc}
+html body .deal-v2 .cmp-table tbody th.cmp-sub{padding-left:22px;color:#6b7280;font-weight:400}

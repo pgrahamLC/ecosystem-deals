@@ -1394,19 +1394,18 @@
     library().forEach((item) => { if (!out.some((o) => o.name === item.name)) out.push({key: 'local:' + item.name, name: item.name, where: 'This computer', by: [item.by, item.savedAt].filter(Boolean).join(', ')}); });
     return out;
   }
-  function cmpPasses(price) {
-    const out = evaluate(null, {price: price});
-    return !!(out && out.result && out.result.gates && !out.result.gates.some((g) => g.status === 'fail'));
-  }
-  // The highest price at which no hurdle fails, everything else as saved. Hurdles that need evidence are not fails.
-  function cmpMaxBid(price) {
+  function cmpNoFail(out) { return !!(out && out.result && out.result.gates && !out.result.gates.some((g) => g.status === 'fail')); }
+  // The highest price at which test(run) still holds, everything else as saved. Returns fall as the price rises.
+  function cmpHighest(price, test) {
     if (!(price > 0)) return null;
+    const ok = (p) => test(evaluate(null, {price: p}));
     let lo = price * 0.2, hi = price * 3;
-    if (!cmpPasses(lo)) return null;
-    if (cmpPasses(hi)) return {price: hi, capped: true};
-    for (let i = 0; i < 30 && hi - lo > 500; i += 1) { const mid = (lo + hi) / 2; if (cmpPasses(mid)) lo = mid; else hi = mid; }
+    if (!ok(lo)) return null;
+    if (ok(hi)) return {price: hi, capped: true};
+    for (let i = 0; i < 30 && hi - lo > 500; i += 1) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
     return {price: Math.floor(lo / 1000) * 1000, capped: false};
   }
+  function cmpMaxBid(price) { return cmpHighest(price, cmpNoFail); }
   function cmpRun(name, raw) {
     if (typeof UW === 'undefined' || !UW.state || !config) return {name: name, error: 'The model is not ready.'};
     const keep = holdAll();
@@ -1420,11 +1419,21 @@
       const g = out.result.gates;
       const f = out.figures || {};
       const bid = cmpMaxBid(out.price);
+      const t = out.result.thresholds || {};
+      const fig = (key, min) => (e) => !!(e && e.figures && e.figures[key] != null && e.figures[key] >= min);
+      const six = evaluate(null, {entryYieldPct: 6});
+      const cash = out.noi != null ? out.noi - (out.interest || 0) : null;
       return {name: name, homes: out.homes, price: out.price, entry: out.entryYield == null ? null : out.entryYield / 100, exit: out.exitYield > 0 ? out.exitYield / 100 : null,
         exitValue: f.exitValue, rent: out.rent, noi: out.noi, unlevered: f.unlevered, levered: f.levered, multiple: f.multiple, dscr: f.dscr, equity: out.equity,
         rate: out.ratePct > 0 ? out.ratePct / 100 : null, loan: out.loanPct > 0 ? out.loanPct / 100 : null,
         passed: g.filter((x) => x.status === 'pass').length, fails: g.filter((x) => x.status === 'fail').map((x) => x.n), waits: g.filter((x) => x.status !== 'pass' && x.status !== 'fail').map((x) => x.n),
-        maxBid: bid};
+        maxBid: bid, verdict: out.result.verdict === 'PASS' ? 'Passes all 14' : (g.some((x) => x.status === 'fail') ? 'Fails ' + g.filter((x) => x.status === 'fail').length + ' on the numbers' : 'No fails; ' + g.filter((x) => x.status !== 'pass').length + ' need evidence'),
+        gross: out.price > 0 ? out.rent / out.price : null, net: out.price > 0 && out.noi != null ? out.noi / out.price : null, yoc: f.yoc,
+        running: out.runningCosts, runningPct: out.rent > 0 && out.runningCosts != null ? out.runningCosts / out.rent : null, interest: out.interest, cash: cash,
+        coc: out.equity > 0 && cash != null ? cash / out.equity : null, allIn: out.allIn, duty: out.duty,
+        tLev: t.leveredIrr, tUnlev: t.unleveredIrr, tYoc: t.yoc, tMult: t.multiple,
+        atLev: cmpHighest(out.price, fig('levered', t.leveredIrr || 0.15)), atMult: cmpHighest(out.price, fig('multiple', t.multiple || 1.5)), atYoc: cmpHighest(out.price, fig('yoc', t.yoc || 0.075)),
+        atSix: six && six.price > 0 ? {price: six.price, capped: false} : null, sixFails: six && six.result && six.result.gates ? six.result.gates.filter((x) => x.status === 'fail').map((x) => x.n) : []};
     } catch (error) {
       return {name: name, error: String(error && error.message || error)};
     } finally {
@@ -1453,12 +1462,23 @@
     cmp.cols = cols; cmp.busy = false; cmp.msg = ''; schedulePaint();
   }
   const CMP_ROWS = [
-    ['homes', 'Homes', 'n', 0], ['price', 'Purchase price', 'gbp', 0], ['entry', 'Entry NIY', 'pct2', 1], ['rent', 'Rent, year one', 'gbp', 0], ['noi', 'Rent after costs (NOI)', 'gbp', 0],
-    ['exit', 'Exit NIY', 'pct2', -1], ['exitValue', 'Sale price', 'gbp', 0], ['loan', 'Loan, share of price', 'pct1', 0], ['rate', 'Loan interest rate', 'pct2', -1],
-    ['unlevered', 'Return before the loan', 'pct1', 1], ['levered', 'Return after the loan', 'pct1', 1], ['multiple', 'Equity multiple', 'x', 1], ['dscr', 'Interest cover', 'x', 1],
-    ['equity', 'Peak equity', 'gbp', 0], ['passed', 'Hurdles passed (of 14)', 'n', 1], ['fails', 'Hurdles failed', 'list', 0], ['waits', 'Need evidence', 'list', 0], ['maxBid', 'Most we can pay (no hurdle fails)', 'bid', 0]
+    ['verdict', 'Verdict', 'text', 0],
+    ['homes', 'Homes', 'n', 0], ['price', 'Purchase price', 'gbp', 0], ['duty', 'Purchase tax', 'gbp', 0], ['allIn', 'All-in cost', 'gbp', 0],
+    ['entry', 'Entry NIY', 'pct2', 1], ['gross', 'Gross yield on price', 'pct1', 1], ['net', 'Net yield on price', 'pct1', 1],
+    ['rent', 'Gross rent, year one', 'gbp', 0], ['running', 'Running costs and fees', 'gbp', 0], ['runningPct', 'Running costs, share of rent', 'pct1', -1], ['noi', 'NOI', 'gbp', 0],
+    ['loan', 'Loan, share of price', 'pct1', 0], ['rate', 'Loan interest rate', 'pct2', -1], ['interest', 'Interest, year one', 'gbp', 0], ['cash', 'Net cash to equity, year one', 'gbp', 0],
+    ['equity', 'Peak equity', 'gbp', 0], ['coc', 'Cash on cash', 'pct1', 1],
+    ['exit', 'Exit NIY', 'pct2', -1], ['exitValue', 'Sale price', 'gbp', 0],
+    ['yoc', 'Yield on cost', 'pct1', 1], ['tYoc', '  hurdle', 'pct1', 0],
+    ['unlevered', 'Return before the loan', 'pct1', 1], ['tUnlev', '  hurdle', 'pct1', 0],
+    ['levered', 'Return after the loan (levered IRR)', 'pct1', 1], ['tLev', '  hurdle', 'pct1', 0],
+    ['multiple', 'Equity multiple', 'x', 1], ['tMult', '  hurdle', 'x', 0], ['dscr', 'Interest cover', 'x', 1],
+    ['passed', 'Hurdles passed (of 14)', 'n', 1], ['fails', 'Hurdles failed', 'list', 0], ['waits', 'Need evidence', 'list', 0],
+    ['atLev', 'Price for the levered IRR hurdle', 'bid', 0], ['atMult', 'Price for the multiple hurdle', 'bid', 0], ['atYoc', 'Price for the yield on cost hurdle', 'bid', 0],
+    ['maxBid', 'Most we can pay (no hurdle fails)', 'bid', 0], ['atSix', 'Price at a 6% entry NIY', 'bid', 0], ['sixFails', '  hurdles failed at 6%', 'list', 0]
   ];
   function cmpShow(kind, v) {
+    if (kind === 'text') return v || '—';
     if (kind === 'list') return v && v.length ? v.join(', ') : 'None';
     if (kind === 'bid') return v ? (v.capped ? 'Over ' : '') + '£' + Math.round(v.price).toLocaleString('en-GB') : 'Fails at any price';
     if (v == null || (typeof v === 'number' && !Number.isFinite(v))) return '—';
@@ -1486,7 +1506,7 @@
     if (cols && cols.length) {
       const base = cols[0];
       table = '<div class="scroll"><table class="year-table cmp-table"><thead><tr><th></th>' + cols.map((c, i) => '<th>' + esc(c.name) + (i === 0 ? '<small>Base for the differences</small>' : '') + '</th>').join('') + '</tr></thead><tbody>'
-        + CMP_ROWS.map(([key, label, kind, better]) => '<tr><th scope="row">' + esc(label) + '</th>' + cols.map((c, i) => {
+        + CMP_ROWS.map(([key, label, kind, better]) => '<tr><th scope="row"' + (label.indexOf('  ') === 0 ? ' class="cmp-sub"' : '') + '>' + esc(label.trim()) + '</th>' + cols.map((c, i) => {
           if (c.error) return i === 0 && key === 'homes' ? '<td>' + esc(c.error) + '</td>' : '<td>' + (key === 'homes' ? esc(c.error) : '') + '</td>';
           const v = c[key];
           let extra = '', cls = '';
@@ -1495,7 +1515,7 @@
             if (a != null && b != null && cmpShow(kind, base[key]) !== cmpShow(kind, v)) {
               extra = '<small>' + cmpDelta(kind, b - a) + '</small>';
               if (better) cls = (b - a) * better > 0 ? 'cmp-up' : 'cmp-down';
-            } else if (kind === 'list' && JSON.stringify(v || []) !== JSON.stringify(base[key] || [])) cls = 'cmp-diff';
+            } else if ((kind === 'list' || kind === 'text') && JSON.stringify(v || '') !== JSON.stringify(base[key] || '')) cls = 'cmp-diff';
           }
           return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(cmpShow(kind, v)) + extra + '</td>';
         }).join('') + '</tr>').join('')
