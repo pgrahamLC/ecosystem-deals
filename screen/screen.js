@@ -17,6 +17,7 @@
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name) return;
       if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; return; }
+      if (el.type === 'checkbox') { o[el.name] = el.checked ? el.value : ''; return; }
       o[el.name] = el.value;
     });
     return o;
@@ -24,7 +25,7 @@
   function write(o) {
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name || o[el.name] == null) return;
-      if (el.type === 'radio') el.checked = el.value === o[el.name];
+      if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === o[el.name];
       else el.value = o[el.name];
     });
   }
@@ -35,6 +36,9 @@
   function syncExit() {
     const mode = (read().exitMode) || 'yield';
     form.querySelectorAll('[data-exit]').forEach(function (el) { el.hidden = el.getAttribute('data-exit') !== mode; });
+    const sub = !!(form.elements.structure && form.elements.structure.checked);
+    form.querySelectorAll('[data-sub]').forEach(function (el) { el.hidden = !sub; });
+    form.querySelectorAll('[data-direct]').forEach(function (el) { el.hidden = sub; });
     document.getElementById('homes-label').textContent = form.elements.form.value === 'hmo' ? 'Rooms' : 'Homes';
   }
 
@@ -45,8 +49,17 @@
   function refLine(r) {
     return '<li><b>' + esc(r.metric) + ':</b> ' + esc(r.value) + ' · <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.source) + ', ' + esc(dayText(r.published)) + '</a></li>';
   }
+  let passBy = {};
+  function optLine(o) {
+    return '<li>' + esc(o.text) + (o.clearsAll ? ' <span class="ok">clears every gate</span>' : '') + (o.breaks.length ? ' <span class="brk">breaks gate ' + o.breaks.join(', ') + '</span>' : '') + '</li>';
+  }
   function needHtml(nd, c) {
     if (!nd) return '';
+    const solved = passBy[c.n];
+    if (solved && solved.options.length) {
+      return '<details class="more" open><summary>How it can pass</summary><p class="need">Any one of these, everything else as typed:</p><ul class="opts">' + solved.options.slice(0, 5).map(optLine).join('') + '</ul>'
+        + (solved.noLever.length ? '<p class="need">No change in ' + esc(solved.noLever.join(', ').toLowerCase()) + ' clears it on its own.</p>' : '') + '</details>';
+    }
     const lines = [];
     if (nd.price != null) {
       if (nd.capped) lines.push('Clears at any price up to ' + money(nd.price) + '.');
@@ -73,6 +86,9 @@
     syncExit();
     const f = read();
     try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) { /* private mode */ }
+    const nm = String(f.name || '').trim();
+    document.getElementById('dname').textContent = nm ? 'Showing: ' + nm + (f.structure === 'sub' ? ' · Mack as sub-operator under ' + (String(f.headOperator || '').trim() || 'a head operator') : '') : '';
+    document.title = (nm ? nm + ' · ' : '') + 'Deal screen · Laurito Capital';
     const res = S.screen(f, cfg);
     if (!res.ok) {
       verdict.innerHTML = '';
@@ -96,13 +112,33 @@
       return '<div class="grp"><h2>' + esc(g[1]) + '<span>' + list.filter(function (c) { return c.status === 'pass'; }).length + ' of ' + list.length + '</span></h2><div class="cards">' + list.map(function (c) { return card(c, null); }).join('') + '</div></div>';
     }).join('');
     const costs = '<p class="basis">Acquisition costs ' + money(x.acquisition) + ' · works ' + money(x.works) + (res.worksTyped ? '' : ' (house allowance)') + ' · running costs ' + money(x.opex) + ' a year · rent share ' + (+x.ownerSharePct).toFixed(1) + '% of contract income' + (x.leaseUpMonths ? ' · ' + x.leaseUpMonths + ' months empty at the start' : '') + '</p>';
-    out.innerHTML = ceil + '<div class="kpis">' + kpis + '</div><p class="take">' + esc(res.takeaway) + '</p>' + groups + costs
+    out.innerHTML = (res.failed ? '<section class="why" id="why"><h2>Why it fails and how to pass</h2><p class="wait">Working out each move…</p></section>' : '') + ceil + '<div class="kpis">' + kpis + '</div><p class="take">' + esc(res.takeaway) + '</p>' + groups + costs
       + '<section class="panel" id="sens"></section><section class="panel" id="scen"></section><section class="panel" id="mkt"></section>';
     clearTimeout(extraTimer);
     extraTimer = setTimeout(function () { extras(f, res); }, 30);
   }
 
+  function whyHtml(h) {
+    if (!h) return '';
+    const parts = ['<h2>Why it fails and how to pass</h2>'];
+    parts.push('<p>Fails on gate ' + h.failing.join(', ') + '. Each move below is worked through the model on its own, with everything else as typed.</p>');
+    if (h.all.length) parts.push('<h3>One move that clears every gate on the numbers</h3><ul class="opts">' + h.all.slice(0, 4).map(function (o) { return '<li>' + esc(o.text) + '</li>'; }).join('') + '</ul>');
+    else if (h.pairs.length) parts.push('<h3>No single move clears every gate. Two moves together do</h3><ul class="opts">' + h.pairs.map(function (x) { return '<li>' + esc(x.first.text) + ', and ' + esc(x.second.text.charAt(0).toLowerCase() + x.second.text.slice(1)) + '</li>'; }).join('') + '</ul>');
+    else parts.push('<h3>No one or two moves tested here clear every gate</h3>');
+    parts.push('<h3>Gate by gate</h3><div class="whyg">' + h.gates.map(function (g) {
+      const best = g.options.slice(0, 3);
+      return '<div class="wg"><b>' + g.n + ' · ' + esc(g.name) + '</b><span class="wv">' + esc(g.value) + ' against ' + esc(g.threshold) + '</span>'
+        + (best.length ? '<ul class="opts">' + best.map(optLine).join('') + '</ul>' : '<p class="need">No single change tested here clears it.</p>') + '</div>';
+    }).join('') + '</div>');
+    if (h.evidence.length) parts.push('<h3>Then evidence on file</h3><ul class="opts">' + h.evidence.map(function (e) { return '<li><b>' + e.n + ' · ' + esc(e.name) + ':</b> ' + esc(e.need) + '</li>'; }).join('') + '</ul>');
+    return parts.join('');
+  }
   function extras(f, res) {
+    const h = res.failed ? S.howToPass(f, cfg) : null;
+    passBy = {};
+    if (h) h.gates.forEach(function (g) { passBy[g.n] = g; });
+    const why = document.getElementById('why');
+    if (why) why.innerHTML = whyHtml(h);
     const ca = S.clearAt(f, cfg);
     const el = document.getElementById('clear');
     if (el && ca) {
@@ -194,6 +230,83 @@
   }
   function schedule() { clearTimeout(timer); timer = setTimeout(render, 250); }
 
+  // ---------- Saving: named deals on this computer and, with the team passcode, for the team ----------
+  // Team saves share the Model's team store, under names that start "Screen · " so each page lists only its own.
+  const LIB = 'lc.screen.library.v1', PASSKEY = 'dealsAskPass', WHOKEY = 'ed-deal-user', PREFIX = 'Screen · ';
+  const msg = document.getElementById('msg');
+  const pick = document.getElementById('saved');
+  let teamList = null;
+  function lib() { try { return JSON.parse(localStorage.getItem(LIB) || '[]'); } catch (e) { return []; } }
+  function say(t) { msg.textContent = t; }
+  function teamCfg() { return window.SCREEN_TEAM && window.SCREEN_TEAM.url ? window.SCREEN_TEAM : null; }
+  async function teamCall(action, extra) {
+    const c = teamCfg();
+    if (!c) return {error: 'off'};
+    let pass = ''; try { pass = localStorage.getItem(PASSKEY) || ''; } catch (e) { pass = ''; }
+    if (!pass) { pass = String(window.prompt('Team passcode (the same one Ask Deals uses). It is asked once on this computer.') || '').trim(); if (!pass) return {error: 'no_passcode'}; }
+    let r;
+    try { r = await fetch(c.url, {method: 'POST', headers: {'content-type': 'application/json', apikey: c.key, Authorization: 'Bearer ' + c.key}, body: JSON.stringify(Object.assign({passcode: pass, action: action}, extra || {}))}); } catch (e) { return {error: 'unreachable'}; }
+    let data = null; try { data = await r.json(); } catch (e) { data = null; }
+    if (r.status === 401) { try { localStorage.removeItem(PASSKEY); } catch (e) { /* ignore */ } return {error: 'wrong_passcode'}; }
+    if (!r.ok) return {error: (data && data.error) || 'failed'};
+    try { localStorage.setItem(PASSKEY, pass); } catch (e) { /* ignore */ }
+    return data || {};
+  }
+  function fillSaved(current) {
+    const local = lib();
+    const team = (teamList || []).filter(function (x) { return String(x.name).indexOf(PREFIX) === 0; });
+    pick.innerHTML = '<option value="">' + (local.length || team.length ? 'Choose a saved deal' : 'None saved yet') + '</option>'
+      + (team.length ? '<optgroup label="Team">' + team.map(function (x) { const n = x.name.slice(PREFIX.length); return '<option value="team:' + esc(n) + '"' + (current === n ? ' selected' : '') + '>' + esc(n) + (x.savedBy ? ' (' + esc(x.savedBy) + ')' : '') + '</option>'; }).join('') + '</optgroup>' : '')
+      + (local.length ? '<optgroup label="This computer">' + local.map(function (x) { return '<option value="local:' + esc(x.name) + '"' + (current === x.name && !team.some(function (t) { return t.name === PREFIX + x.name; }) ? ' selected' : '') + '>' + esc(x.name) + ' (' + esc(x.savedAt) + ')</option>'; }).join('') + '</optgroup>' : '');
+  }
+  async function refreshTeam() {
+    let pass = ''; try { pass = localStorage.getItem(PASSKEY) || ''; } catch (e) { pass = ''; }
+    if (!teamCfg() || !pass) { fillSaved(read().name); return; }
+    const out = await teamCall('deals.list');
+    if (!out.error) teamList = Array.isArray(out.deals) ? out.deals : [];
+    fillSaved(read().name);
+  }
+  async function saveAs(asNew) {
+    let name = String(form.elements.name.value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!name || asNew) {
+      const asked = window.prompt('Name this deal', asNew && name ? name + ' (copy)' : name);
+      if (asked == null) return;
+      name = String(asked).replace(/\s+/g, ' ').trim().slice(0, 80);
+    }
+    if (!name) { say('Not saved. Give the deal a name.'); return; }
+    // The name is the deal's own: a copy gets the new name on screen, in the list and in the team store.
+    form.elements.name.value = name;
+    const f = read();
+    let by = ''; try { by = localStorage.getItem(WHOKEY) || ''; } catch (e) { by = ''; }
+    if (!by) { by = String(window.prompt('Your name, so the list shows who saved it') || '').trim(); if (by) try { localStorage.setItem(WHOKEY, by); } catch (e) { /* ignore */ } }
+    const list = lib().filter(function (x) { return x.name !== name; });
+    list.unshift({name: name, savedAt: new Date().toISOString().slice(0, 10), by: by, form: f});
+    try { localStorage.setItem(LIB, JSON.stringify(list.slice(0, 150))); } catch (e) { say('Not saved: this browser blocked saving.'); return; }
+    try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (e) { /* ignore */ }
+    if (!teamCfg()) { say('Saved "' + name + '" on this computer.'); fillSaved(name); return; }
+    const out = await teamCall('deals.save', {name: PREFIX + name, by: by, deal: {schema: 'ed-screen-1', title: name, form: f, thresholds: cfg && cfg.updated}});
+    say(out.error ? 'Saved "' + name + '" on this computer, but not for the team (' + out.error.replace(/_/g, ' ') + ').' : 'Saved "' + name + '" for the team and on this computer.');
+    await refreshTeam();
+    render();
+  }
+  async function openSaved(v) {
+    if (!v) return;
+    let f = null;
+    if (v.indexOf('local:') === 0) { const x = lib().find(function (i) { return i.name === v.slice(6); }); f = x && x.form; }
+    else if (v.indexOf('team:') === 0) {
+      const out = await teamCall('deals.get', {name: PREFIX + v.slice(5)});
+      if (out.error || !out.deal) { say('That team deal did not open (' + String(out.error || 'not found').replace(/_/g, ' ') + ').'); return; }
+      f = out.deal.form;
+    }
+    if (!f) { say('That deal did not open.'); return; }
+    form.reset(); fillDefaults(); write(f);
+    say('Opened "' + (f.name || '') + '".');
+    render();
+  }
+  document.getElementById('save').addEventListener('click', function () { saveAs(false); });
+  document.getElementById('save-as').addEventListener('click', function () { saveAs(true); });
+  pick.addEventListener('change', function () { openSaved(pick.value); });
+
   form.addEventListener('input', schedule);
   form.addEventListener('change', schedule);
   form.addEventListener('submit', function (e) { e.preventDefault(); render(); });
@@ -211,6 +324,7 @@
     try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
     if (saved) write(saved);
     render();
+    refreshTeam();
     const opt = function (url) { return fetch(url, {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     Promise.all([opt('../data/market/forecasts.json'), opt('../data/market/rates.json')]).then(function (x) {
       refs = buildRefs(x[0], x[1]);

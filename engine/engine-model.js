@@ -38,6 +38,8 @@
     cheque: null,             // approved equity cheque, for gate 6. Blank = not entered.
     leaseYears: null,         // operator lease length from rent start, for gate 14. Blank = not entered.
     vpValue: null,            // vacant possession value, for gate 14 when the lease left at sale is short.
+    headOperator: '',         // Mack as sub-operator: the head operator that pays Mack (for example Mears). Blank = Mack direct.
+    headOperatorEnd: '',      // the head operator's contract end date, shown as the risk on gate 13.
     holdYears: null,          // null = the gate hold anchor, so profit on cost is tested on the same hold.
     saleCostsPct: 3,          // same as the Deal tab's quick model and hurdle test.
     entryMonth: '2027-01',
@@ -638,6 +640,8 @@
     // Rent to us is the largest share of the contract income that still clears gate 13 (operator cover), unless typed.
     const cover = gatesCfg && Number(gatesCfg.operatorCoverMin) > 0 ? Number(gatesCfg.operatorCoverMin) : null;
     if (cover && !(overrides && overrides.ownerSharePct != null)) a.ownerSharePct = Math.floor(1000 / cover) / 10;
+    // Sub-operator: our rent is the head-lease rent, with no Mack share taken off.
+    if (a.headOperator && !(overrides && overrides.ownerSharePct != null)) a.ownerSharePct = 100;
     return a;
   }
 
@@ -756,6 +760,7 @@
       leaseRemaining: leaseYears != null ? leaseYears - r.holdYears : null, vpValue: Number(a.vpValue) > 0 ? Number(a.vpValue) : null,
       breakEvenLev: beL, breakEvenUnlev: beU, annualLevered: annualLevered,
       operatorCover: share > 0 ? 1 / share : null,
+      headOperator: a.headOperator || '', headOperatorEnd: a.headOperatorEnd || '',
       downside: d.ok ? {multiple: d.multiple, dscr: leaseUp ? (d.interest > 0 ? stabDown / d.interest : null) : d.interestCover, unleveredIrr: d.unleveredIrr, ltv: d.ltv} : null
     };
     const evidence = Object.assign({attribution: true, bridge: true, fees: true, term: false, cashOut: false}, ev || {});

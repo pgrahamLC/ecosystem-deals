@@ -173,15 +173,17 @@
       + '<div class="foot">Figures are Laurito Deal model outputs (14 hurdles), run ' + esc(day(d.today)) + '. The homes are sold occupied at the exit yield shown. Running costs include the Laurito annual fee. ' + esc(d.raw.caution || 'Not a valuation, survey, tax or legal advice.') + '</div></div>';
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + css
       + '.card table th,.card table td{padding:5px 8px 5px 0;text-align:left;vertical-align:top}.case{color:#6b6a66;font-size:12.5px}</style></head><body>' + body
-      + '<script>document.getElementById("dl").onclick=function(){var b=new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="deal-decision-note.html";a.click();};<\/script></body></html>';
+      + '<script>document.getElementById("dl").onclick=function(){var b=new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=' + JSON.stringify(fileName(d, ' - Decision note.html')).replace(/</g, '\\u003c') + ';a.click();};<\/script></body></html>';
   }
+  // The file name follows the deal's current name, so a renamed copy never downloads under the old one.
+  function fileName(d, suffix) { return (String(d && d.raw && d.raw.title || 'Deal').replace(/[<>:"/\\|?*\x00-\x1F]/g, '').replace(/\s+/g, ' ').trim().slice(0, 90) || 'Deal') + suffix; }
   function save(url, name) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
   function openNote() {
     const d = gather();
     if (!d || !d.cols.length) { alert('Fill the price, the rent and the running costs first. The results export needs a deal that runs.'); return null; }
     const page = html(d);
     const url = URL.createObjectURL(new Blob([page], {type: 'text/html'}));
-    if (!window.open(url, '_blank')) save(url, 'deal-decision-note.html');
+    if (!window.open(url, '_blank')) save(url, fileName(d, ' - Decision note.html'));
     return page;
   }
 

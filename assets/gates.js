@@ -987,7 +987,7 @@
     const width = row.status === 'pass' ? 100 : (row.status === 'fail' ? 70 : 36);
     const plain = PLAIN[row.n] || [row.name, row.name];
     const head = row.headroom == null || !row.unit ? '' : (row.unit === 'x' ? row.headroom + 'x' : (row.headroom > 0 ? '+' : '') + row.headroom + 'bp');
-    const shown = row.status === 'pass' ? 'Pass' : (row.status === 'fail' ? 'Fail' : 'Needs evidence');
+    const shown = row.status === 'pass' ? (row.notApplicable ? 'Not applicable' : 'Pass') : (row.status === 'fail' ? 'Fail' : 'Needs evidence');
     return '<button type="button" class="bd-bar ' + row.status + '" data-gate="' + row.n + '" title="' + esc(plain[1] + (head ? ' Gap ' + head + '.' : '')) + '"><span>' + row.n + ' ' + esc(plain[0]) + '</span><i><b style="width:' + width + '%"></b></i><em>' + esc(shown) + '</em></button>';
   }
   function mergeScenario(raw, id) {
@@ -1195,6 +1195,64 @@
   function choice(id, label, value, options, help) {
     return '<label class="deal-field"><span>' + label + '</span><select id="' + id + '">' + options.map((option) => '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>').join('') + '</select><small class="deal-help">' + help + '</small></label>';
   }
+  // ---------- How it can pass: each lever solved on its own through evaluate() (assets/pass-levers.js) ----------
+  let passOut = null;
+  let passKey = '';
+  let passShown = '';
+  function passWork() {
+    const PL = window.PassLevers;
+    if (!PL || !engaged || !deal) return null;
+    const base = evaluate(null, {});
+    if (!base || !base.result || !base.result.gates) return null;
+    const f = base;
+    const gbp = PL.money;
+    const income = Number(contractIncome()) > 0 ? Number(contractIncome()) : null;
+    // A price worked from the entry NIY would move with the rent and costs, so it is held at today's figure unless
+    // the lever is the price or the entry NIY itself.
+    const yieldPriced = !!f.pricedFromYield;
+    const price = Number(f.figures && f.figures.price) || Number(f.price) || 0;
+    const run = (changes) => {
+      const o = {};
+      changes.forEach(([lv, v]) => { o[lv.field] = v; });
+      if (yieldPriced && o.price == null && o.entryYieldPct == null && price > 0) o.price = price;
+      const r = evaluate(null, o);
+      return r && r.result && r.result.gates ? r.result.gates : null;
+    };
+    const roundTo = (step) => (v, dir) => (dir > 0 ? Math.ceil(v / step - 1e-9) * step : Math.floor(v / step + 1e-9) * step);
+    const levers = [];
+    if (price > 0) levers.push({key: 'price', field: 'price', label: 'Purchase price', cur: price, lo: price * 0.3, dir: 'down', tol: 1000, round: roundTo(5000), say: (v, c) => 'Price ' + gbp(v) + ' or below' + PL.change(v, c)});
+    const ey = Number(f.entryYield);
+    if (yieldPriced && ey > 0) levers.push({key: 'entry', field: 'entryYieldPct', label: 'Entry NIY', cur: ey, hi: 15, dir: 'up', tol: 0.005, round: roundTo(0.05), say: (v) => 'Buy at an entry NIY of ' + v.toFixed(2) + '% or above, from ' + ey.toFixed(2) + '%'});
+    const rate = Number(f.ratePct), ltv = Number(f.loanPct) || 0;
+    if (ltv > 0 && rate > 0) levers.push({key: 'rate', field: 'debtRatePct', label: 'Loan rate', cur: rate, lo: 0.5, dir: 'down', tol: 0.005, round: roundTo(0.05), say: (v) => 'Debt at ' + v.toFixed(2) + '% or below, from ' + rate.toFixed(2) + '%'});
+    levers.push({key: 'ltv', field: 'ltvPct', label: 'Loan to value', cur: ltv, lo: 0, hi: (config.ltvMax || 0.6) * 100, dir: 'both', tol: 0.1, scale: Math.max(ltv, 10), round: (v, dir) => (dir > 0 ? Math.ceil(v - 1e-9) : Math.floor(v + 1e-9)), say: (v, c) => (v <= 0 ? 'No debt, from ' + c + '% LTV' : 'LTV ' + v + '% ' + (v < c ? 'or below' : 'or above') + ', from ' + c + '%')});
+    const exitY = Number(f.exitYield);
+    if (exitY > 0 && viewDeal().portfolio.route !== 'vacant') levers.push({key: 'exit', field: 'exitYieldPct', label: 'Exit NIY', cur: exitY, lo: 2, dir: 'down', tol: 0.005, round: roundTo(0.05), say: (v) => 'Exit NIY ' + v.toFixed(2) + '% or below, from ' + exitY.toFixed(2) + '%, with sales evidence'});
+    const hold = numOr(viewDeal().debt.holdMonths, 36);
+    levers.push({key: 'hold', field: 'holdMonths', label: 'Hold', cur: hold, lo: 12, hi: 120, dir: 'both', step: 6, discrete: true, say: (v, c) => 'Hold ' + v + ' months, from ' + c});
+    const rent = Number(f.annualRent) || 0;
+    const share = (v) => (income ? ', ' + (v / income * 100).toFixed(1) + '% of the contract rent paid to Mack (' + (v < rent ? 'pay Mack more' : 'pay Mack less') + ')' : '');
+    if (rent > 0) levers.push({key: 'rent', field: 'annualRent', label: income ? 'Rent to us, so the share paid to Mack' : 'Year one rent', cur: rent, lo: rent * 0.5, hi: rent * 2, dir: 'both', tol: 50, round: roundTo(100), say: (v, c) => 'Rent ' + gbp(v) + ' a year ' + (v > c ? 'or above' : 'or below') + PL.change(v, c) + share(v)});
+    const run0 = Number(f.runningPct);
+    if (run0 > 0) levers.push({key: 'opex', field: 'runningCostsPct', label: 'Running costs', cur: run0, lo: 0, dir: 'down', tol: 0.05, round: roundTo(0.5), say: (v) => 'Running costs ' + v.toFixed(1) + '% of rent or below, from ' + run0.toFixed(1) + '%'});
+    const out = PL.solve(base.result.gates, levers, run);
+    out.evidence = base.result.gates.filter((g) => g.status === 'amber').map((g) => ({n: g.n, name: (PLAIN[g.n] || [g.name])[0], need: NEED[g.n] || g.evidence}));
+    return out;
+  }
+  function passHtml(result) {
+    if (!result || !result.gates || !result.gates.some((g) => g.status === 'fail') || !window.PassLevers) return '';
+    const key = JSON.stringify([deal, result.gates.map((g) => g.status)]);
+    passShown = key;
+    const h = passKey === key ? passOut : null;
+    const line = (o) => '<li>' + esc(o.text) + (o.clearsAll ? ' <b class="pass-ok">clears every hurdle</b>' : '') + (o.breaks.length ? ' <b class="pass-brk">breaks hurdle ' + o.breaks.join(', ') + '</b>' : '') + '</li>';
+    if (!h) return '<section class="bd-chart deal-pass"><h2>Why it fails and how to pass</h2><p class="foot">Works out, through the model, how far each lever has to move on its own for each failing hurdle to pass: price, loan rate, LTV, exit NIY, hold, rent and the share paid to Mack, and running costs.</p><button type="button" class="btn" id="deal-pass-run">Work out how it can pass</button></section>';
+    const top = h.all.length ? '<h3>One move that clears every hurdle on the numbers</h3><ul>' + h.all.slice(0, 4).map((o) => '<li>' + esc(o.text) + '</li>').join('') + '</ul>'
+      : h.pairs.length ? '<h3>No single move clears every hurdle. Two moves together do</h3><ul>' + h.pairs.map((x) => '<li>' + esc(x.first.text) + ', and ' + esc(x.second.text.charAt(0).toLowerCase() + x.second.text.slice(1)) + '</li>').join('') + '</ul>'
+        : '<h3>No one or two moves tested here clear every hurdle</h3>';
+    const each = h.gates.map((g) => '<div class="pass-g"><b>' + g.n + ' · ' + esc((PLAIN[g.n] || [g.name])[0]) + '</b><span>' + esc(g.value) + ' against ' + esc(g.threshold) + '</span>' + (g.options.length ? '<ul>' + g.options.slice(0, 4).map(line).join('') + '</ul>' : '<p class="foot">No single change tested here clears it.</p>') + '</div>').join('');
+    const ev = h.evidence.length ? '<h3>Then evidence on file</h3><ul>' + h.evidence.map((e) => '<li><b>' + e.n + ' · ' + esc(e.name) + ':</b> ' + esc(e.need) + '</li>').join('') + '</ul>' : '';
+    return '<section class="bd-chart deal-pass"><h2>Why it fails and how to pass</h2><p class="foot">Fails on hurdle ' + h.failing.join(', ') + '. Each move is worked through the model on its own, with everything else as it is now.</p>' + top + '<h3>Hurdle by hurdle</h3><div class="pass-grid">' + each + '</div>' + ev + '</section>';
+  }
   // Count the hurdle settings that differ from the plan as loaded from gates.json.
   function hurdleChanges() {
     if (!originalHurdles) return 0;
@@ -1386,7 +1444,8 @@
       + (team.list ? '<div class="deal-team"><b>Team deals (' + team.list.length + ')</b>' + (team.list.length ? '<div class="deal-team-list">' + team.list.map((item) => '<button type="button" class="deal-team-item' + (teamNow === item.name ? ' on' : '') + '" data-team-open="' + esc(item.name) + '" title="' + esc(item.name) + '"><span>' + esc(item.name) + '</span>' + (item.savedBy || item.savedAt ? '<small>' + esc([item.savedBy, item.savedAt].filter(Boolean).join(', ')) + (teamNow === item.name ? ' · open now' : '') + '</small>' : '') + '</button>').join('') + '</div>' : '<span class="foot">None saved yet</span>') + '</div>'
         : '<button type="button" id="deal-team-show">Show team deals</button>')
       + (teamNow ? '<button type="button" id="deal-team-drop">Remove from team deals</button>' : '');
-    const title = catalogue && catalogue.title ? catalogue.title : (engaged ? (deal && deal.title ? deal.title : 'Your deal') : 'Test a deal');
+    const title = engaged && deal && deal.title ? deal.title : (catalogue && catalogue.title ? catalogue.title : (engaged ? 'Your deal' : 'Test a deal'));
+    try { if (/^#deal/.test(String(location.hash)) && engaged) document.title = title + ' · Model · Laurito Capital'; } catch (error) { /* no document */ }
     const subtitle = engaged ? 'Results for the figures in Inputs' : 'Buy and lease existing homes';
     const bar2 = '<div class="dv-top deal-top"><div class="dv-title"><b>' + esc(title) + '</b><span class="foot">' + esc(subtitle) + '</span></div>'
       + '<div class="dv-seg dv-tabs" role="tablist">' + tabBtn('hurdles', 'Hurdles') + tabBtn('inputs', 'Inputs') + tabBtn('summary', 'Summary') + tabBtn('compare', 'Compare') + '</div><span class="spacer"></span>'
@@ -1427,6 +1486,7 @@
         pane = hurdleSettingsHtml(file) + '<div class="deal-hurdles-head"><h2>Results: the 14 hurdles</h2></div>'
           + '<p class="foot">All 14 must pass; one fail stops the deal. Click a hurdle to see why.</p>' + breakNote
           + '<div class="bd-kpis">' + tiles.map((row) => '<div class="bd-tile"><span>' + esc(row[0]) + '</span><b>' + esc(row[1]) + '</b></div>').join('') + '</div>'
+          + passHtml(result)
           + (drill ? '<section class="bd-drill bd-chart"><p class="bd-kicker">Hurdle ' + drill.n + '</p><button type="button" class="btn sec" id="gate-back">Back to the hurdles</button><h2>' + esc(plainD[0]) + '</h2><p>' + esc(drill.valueText) + ' against ' + esc(drill.thresholdText) + '</p><p>' + esc(drill.calc) + '</p></section>' : '')
           + '<div class="bd-charts">' + charts + '</div>'
           + (result.limits && result.limits.length ? '<div class="bd-chart"><h2>Other plan limits (not gates)</h2><div class="scroll"><table><thead><tr><th>Limit</th><th>This deal</th><th>Limit</th><th>Status</th></tr></thead><tbody>' + result.limits.map((row) => '<tr><td>' + esc(row.name) + '</td><td>' + esc(row.value) + '</td><td>' + esc(row.limit) + '</td><td>' + esc(row.status === 'within' ? 'Within' : row.status === 'outside' ? 'Outside' : 'Not set') + '</td></tr>').join('') + '</tbody></table></div></div>' : '')
@@ -1653,6 +1713,9 @@
       if (o.runningCostsPct != null) { base.costs.runningCostsPct = Number(o.runningCostsPct); base.costs.runningCostsBasis = 'pct'; }
       if (o.exitYieldPct != null) { base.assumptions.exitYieldPct = Number(o.exitYieldPct); base.assumptions.exitYieldBasis = 'typed'; }
       if (o.ltvPct != null) base.debt.ltvPct = Number(o.ltvPct);
+      if (o.debtRatePct != null) base.debt.debtRatePct = Number(o.debtRatePct);
+      if (o.holdMonths != null) base.debt.holdMonths = Number(o.holdMonths);
+      if (o.handbackCapex != null) base.costs.handbackCapex = Number(o.handbackCapex);
       base.evidence = Object.assign({}, keep.evidence);
       deal = base;
       const result = current();
@@ -1700,6 +1763,9 @@
     const title = String(name || deal.title || '').trim().slice(0, 80);
     if (!title) return false;
     deal.title = title;
+    // A copy saved under a new name is a new file: its scenarios carry the new name too, so switching scenario or
+    // reloading never brings the old name back.
+    if (catalogue) catalogue = Object.assign({}, catalogue, {title: title});
     const copy = JSON.parse(JSON.stringify(deal));
     copy.hurdles = hurdlesNow();
     const list = library().filter((item) => item.name !== title);
@@ -1745,7 +1811,8 @@
   }
   async function teamRefresh() {
     const out = await teamCall('deals.list');
-    if (!out.error) team.list = Array.isArray(out.deals) ? out.deals : [];
+    // Deal screen saves share the store under "Screen · " names; they open on the Deal screen, not here.
+    if (!out.error) team.list = (Array.isArray(out.deals) ? out.deals : []).filter((item) => String(item && item.name || '').indexOf('Screen · ') !== 0);
     schedulePaint();
     return out;
   }
@@ -2229,6 +2296,17 @@
     bindSelect('deal-price-basis', (file) => { file.portfolio.priceBasis = node.querySelector('#deal-price-basis').value === 'An entry NIY' ? 'yield' : 'price'; if (file.portfolio.priceBasis === 'yield' && !(Number(file.portfolio.entryYieldPct) > 0)) file.portfolio.entryYieldPct = 6; });
     bindSelect('deal-exit-basis', (file) => { file.assumptions.exitYieldBasis = node.querySelector('#deal-exit-basis').value === 'Same as the entry NIY' ? 'entry' : 'typed'; if (file.assumptions.exitYieldBasis === 'typed' && !(Number(file.assumptions.exitYieldPct) > 0)) file.assumptions.exitYieldPct = 6; });
     bindSelect('deal-route', (file) => { file.portfolio.route = node.querySelector('#deal-route').value === 'Sell vacant' ? 'vacant' : 'income'; });
+    const passBtn = node.querySelector('#deal-pass-run');
+    if (passBtn) passBtn.onclick = () => {
+      passBtn.disabled = true;
+      passBtn.textContent = 'Working it out…';
+      setTimeout(() => {
+        const key = passShown;
+        passOut = passWork();
+        passKey = key;
+        schedulePaint();
+      }, 20);
+    };
     const example = node.querySelector('#deal-example');
     if (example) example.onchange = () => {
       if (!loadExample(example.value)) clearDeal();

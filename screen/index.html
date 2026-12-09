@@ -7,7 +7,7 @@
 <link rel="icon" href="../assets/laurito-mark.png">
 <meta name="theme-color" content="#021726"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Laurito"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/platform-chrome.css?v=20261208b">
-<link rel="stylesheet" href="screen.css?v=20261209">
+<link rel="stylesheet" href="screen.css?v=20261209b">
 </head>
 <body>
 <header class="lcp-bar">
@@ -41,7 +41,7 @@
 </nav>
 <main class="scr">
   <div class="scr-head">
-    <div><p class="kick">Value-add and distressed assets</p><h1>Deal screen</h1></div>
+    <div><p class="kick">Value-add and distressed assets</p><h1>Deal screen</h1><p class="dname" id="dname"></p></div>
     <div class="verdict" id="verdict" aria-live="polite"></div>
   </div>
   <div class="scr-body">
@@ -59,8 +59,13 @@
       </fieldset>
       <fieldset><legend>Income</legend>
         <label>Stabilised rent to us, £ a year<input name="rent" type="text" inputmode="decimal" required></label>
-        <label>Operator contract income, £ a year<input name="contractIncome" type="text" inputmode="decimal"></label>
+        <label data-direct>Operator contract income, £ a year<input name="contractIncome" type="text" inputmode="decimal"></label>
         <label>Vacant or lease-up, months<input name="leaseUpMonths" type="number" min="0" max="36" step="1" inputmode="numeric" value="0"></label>
+      </fieldset>
+      <fieldset><legend>Operator</legend>
+        <label class="wide tick"><input type="checkbox" name="structure" value="sub">Mack is paid by a head operator, not out of our rent</label>
+        <label data-sub hidden>Head operator<input name="headOperator" type="text" maxlength="60" placeholder="Mears"></label>
+        <label data-sub hidden>Head operator contract ends<input name="headOperatorEnd" type="text" maxlength="20" placeholder="Aug 2029"></label>
       </fieldset>
       <fieldset><legend>Exit</legend>
         <div class="seg wide" role="radiogroup" aria-label="Exit basis">
@@ -80,7 +85,9 @@
         <label>Operator lease length, years<input name="leaseYears" type="text" inputmode="decimal"></label>
         <label>Vacant possession value, £<input name="vpValue" type="text" inputmode="decimal"></label>
       </fieldset>
-      <div class="actions"><button type="button" id="reset" class="btn-line">Clear</button><a class="btn-line" href="../index.html#deal">Open the Model</a></div>
+      <div class="actions"><button type="button" id="save" class="btn-line solid">Save</button><button type="button" id="save-as" class="btn-line">Save as new</button><button type="button" id="reset" class="btn-line">Clear</button></div>
+      <label class="wide saved">Saved deals<select id="saved"><option value="">Choose a saved deal</option></select></label>
+      <p class="msg" id="msg" aria-live="polite"></p>
     </form>
     <section class="out" id="out" aria-live="polite"></section>
   </div>
@@ -89,7 +96,9 @@
 <script src="../assets/gates-model.js?v=20261203-excel"></script>
 <script src="../assets/purchase-tax.js?v=20261206"></script>
 <script src="../engine/engine-model.js?v=20261209"></script>
-<script src="screen-model.js?v=20261209"></script>
-<script src="screen.js?v=20261209"></script>
+<script src="../assets/pass-levers.js?v=20261209"></script>
+<script src="screen-model.js?v=20261209b"></script>
+<script src="team-config.js?v=20261209"></script>
+<script src="screen.js?v=20261209b"></script>
 </body>
 </html>
