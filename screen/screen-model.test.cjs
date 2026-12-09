@@ -178,3 +178,18 @@ test('sub-operator: gate 13 is not applicable, counted cleared, and the head ope
   const g = E.runGates(run.price, run.rent, run.a, cfg, {}, run.deal).gates.gates[12];
   assert.match(g.evidence, /Aug 2029/);
 });
+
+test('cards from a gate result the Model scored, with gate 13 blurred when Mack is paid by a head operator', () => {
+  const run = S.prepare(base, cfg);
+  const g = E.runGates(run.price, run.rent, run.a, cfg, {}, run.deal).gates;
+  const plain = S.fromGates(g);
+  assert.equal(plain.cards.length, 14);
+  plain.cards.forEach((c, i) => assert.equal(c.value, g.gates[i].valueText));
+  const head = S.fromGates(g, {headOperator: true});
+  assert.equal(head.cards[12].label, 'Not applicable');
+  assert.equal(head.cards[12].status, 'pass');
+  assert.equal(head.cards[12].gap, '');
+  const others = (r) => r.cards.filter((c) => c.n !== 13).map((c) => c.label);
+  assert.deepEqual(others(head), others(plain));
+  assert.equal(S.fromGates(null), null);
+});
