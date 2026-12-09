@@ -1353,7 +1353,8 @@
     const numericFail = !!(result && result.gates && result.gates.some((g) => g.status === 'fail'));
     const verdictWord = result && result.verdict ? (result.verdict === 'PASS' ? 'PASS' : (numericFail ? 'FAIL' : 'NEEDS EVIDENCE')) : 'Not ready';
     const tone = verdictWord === 'PASS' ? 'pass' : (verdictWord === 'FAIL' ? 'fail' : 'wait');
-    const priceShown = engaged ? file.portfolio.price : state.price;
+    // A price worked from the entry NIY lives in the model, not in the saved file, which can hold an old typed price.
+    const priceShown = engaged ? (pricedFromYield && Number(state.price) > 0 ? state.price : file.portfolio.price) : state.price;
     const loanShown = engaged ? file.debt.ltvPct : state.ltv;
     const gbp = (v) => '£' + Math.round(Number(v) || 0).toLocaleString('en-GB');
     const pc = (v) => v == null || !isFinite(v) ? '—' : (v * 100).toFixed(1) + '%';
