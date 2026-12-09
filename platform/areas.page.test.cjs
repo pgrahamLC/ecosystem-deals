@@ -60,8 +60,20 @@ test('Area profiles render every section for Teesside with sources and no italic
       cards.forEach((c) => assert.ok(c.src, s + ': ' + c.title + ' names no source'));
       const italic = await page.$$eval('#app *', (els) => els.filter((e) => getComputedStyle(e).fontStyle === 'italic' && e.textContent.trim()).map((e) => e.textContent.trim().slice(0, 60)));
       assert.deepEqual(italic, [], s + ' has italic text');
-      if (s === 'contracts') assert.match(cards[0].text, /Test Teesside temporary accommodation framework/);
-      if (s === 'contracts') assert.match(cards[0].text, /1 tagged TEES/);
+      if (s === 'contracts') {
+        const byTitle = (t) => cards.find((c) => c.title === t);
+        const fw = byTitle('Frameworks from the weekly sweep');
+        assert.match(fw.text, /Test Teesside temporary accommodation framework/);
+        assert.match(fw.text, /1 tagged TEES/);
+        assert.match(byTitle('By council and buyer').text, /Middlesbrough/);
+        assert.match(byTitle('By council and buyer').text, /Hartlepool/);
+        assert.ok(byTitle('By type of accommodation or service'));
+        assert.ok(byTitle('Renewal pipeline'));
+        assert.ok(byTitle('Deadlines ahead'));
+        assert.match(byTitle('Frameworks by area, all regions').text, /Teesside\s*This area/);
+        const kpis = await page.$$eval('.kpis .kpi', (els) => els.length);
+        assert.ok(kpis >= 6, 'contracts KPI strip');
+      }
       if (s === 'demand') assert.match(cards.map((c) => c.text).join(' '), /Not published/);
       if (process.env.AREA_SHOTS) await page.screenshot({path: path.join(process.env.AREA_SHOTS, s + '.png'), fullPage: true});
     }
