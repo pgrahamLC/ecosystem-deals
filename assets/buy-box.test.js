@@ -88,3 +88,13 @@ assert.equal(card.includes('\u2014'), false);
 assert.equal(card.includes('£'), false);
 
 console.log('buy box tests passed');
+
+assert.equal(Box.ruleFor('Liverpool').status, 'Market engagement on file');
+assert.equal(Box.ruleFor('Cheshire').status, 'Market engagement on file');
+assert.equal(Box.ruleFor('Cheltenham').status, 'No RFI yet');
+assert.equal(Box.rfisFor('Bristol').length, 3);
+assert.equal(Box.rfisFor('Bristol')[0].council, 'South Gloucestershire Council');
+assert.equal(Box.rfisFor('Liverpool').every((row) => row.noticeUrl.startsWith('https://')), true);
+assert.equal(JSON.stringify(book.rfis).includes('@'), false);
+assert.equal(Box.cardHtml('Glasgow', {}).includes('Published RFIs and market engagement (1)'), true);
+assert.equal(Box.cardHtml('Manchester', {}).includes('Published RFIs'), false);

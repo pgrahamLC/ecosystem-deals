@@ -177,6 +177,17 @@
   function half(title, help, pairs) {
     return '<div><h3>' + title + '</h3><p class="deal-help">' + help + '</p><ul class="bd-take">' + pairs.map((pair) => '<li><b>' + esc(pair[0]) + ':</b> ' + esc(pair[1]) + '</li>').join('') + '</ul></div>';
   }
+  function rfisFor(area, source) {
+    const data = source || book;
+    const code = data && data.rfiRegions && data.rfiRegions[area];
+    if (!code || !Array.isArray(data.rfis)) return [];
+    return data.rfis.filter((row) => row.region === code).slice().sort((x, y) => String(y.published).localeCompare(String(x.published)));
+  }
+  function rfiHtml(area, source) {
+    const rows = rfisFor(area, source);
+    if (!rows.length) return '';
+    return '<details class="bd-fold"><summary>Published RFIs and market engagement (' + rows.length + ')</summary><ul class="bd-take">' + rows.map((row) => '<li><a href="' + esc(row.noticeUrl) + '" target="_blank" rel="noopener">' + esc(row.title) + '</a>. ' + esc(row.council) + ', ' + esc(ukDate(row.published)) + '. Beds: ' + esc(row.beds) + '. Term: ' + esc(row.lease) + '. Rent: ' + esc(row.rentBasis) + '.' + (row.framework ? ' Framework: ' + esc(row.framework) + '.' : '') + ' Documents: ' + esc(row.documents) + '. <a href="' + esc(row.sourceUrl) + '" target="_blank" rel="noopener">Source record</a></li>').join('') + '</ul></details>';
+  }
   function cardHtml(area, tally, source) {
     const rule = ruleFor(area, source);
     const dateBits = [];
@@ -203,9 +214,9 @@
       + half('The lease', 'What the council or operator will offer.', leasePairs)
       + half('The homes', 'What tenants will occupy.', homePairs)
       + '</div>'
-      + wants + missing + open
+      + wants + missing + open + rfiHtml(area, source)
       + '<div class="bd-buy-counts">' + countsHtml + '</div></article>';
   }
 
-  root.BuyBox = Object.freeze({use, ukDate, ruleFor, classify, counts, cardHtml, TAGS, bedCounts, accessibleHome});
+  root.BuyBox = Object.freeze({use, ukDate, ruleFor, classify, counts, cardHtml, rfisFor, TAGS, bedCounts, accessibleHome});
 })(typeof globalThis !== 'undefined' ? globalThis : this);
