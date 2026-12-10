@@ -94,3 +94,14 @@ console.log('cleared', result.cleared, 'fails', result.fails, 'binding', result.
   assert.equal(at(direct)(14).status, 'amber');
   assert.equal(at(direct, {term: true})(14).status, 'pass');
 }
+
+// The Model's sub-operator tick passes headOperator: true. Hurdle 13 is not applicable; nothing else moves.
+{
+  const ticked = G.score(Object.assign({}, metrics, {operatorCover: 1.1, headOperator: true}), evidence, config);
+  const plain = G.score(Object.assign({}, metrics, {operatorCover: 1.1}), evidence, config);
+  assert.equal(plain.gates[12].status, 'fail');
+  assert.equal(ticked.gates[12].status, 'pass');
+  assert.equal(ticked.gates[12].notApplicable, true);
+  assert.match(ticked.gates[12].valueText, /a head operator/);
+  assert.deepEqual(ticked.gates.filter((g) => g.n !== 13).map((g) => g.status), plain.gates.filter((g) => g.n !== 13).map((g) => g.status));
+}
