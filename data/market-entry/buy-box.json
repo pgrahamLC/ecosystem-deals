@@ -1,14 +1,27 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-12-10",
   "howToUpdate": "Each area has a lease half and a homes half. A lot matches only when the home fits and a lease of 7 years or more is on offer. Leave a half as Needs evidence when it is not on file. Do not add rates, names or emails.",
+  "leaseRule": {
+    "rule": "A lease of 7 years or more, with no break before year 7.",
+    "source": "LC BP - 2 PAGES.pdf (Laurito Capital business plan, Gavin Morgan), uploaded 1 Nov 2026, page 1 (Exit) and Section 4 (No break before year seven)",
+    "basis": "sourced"
+  },
   "base": {
-    "summary": "Until a council brief is on file, the Laurito screen is 3 to 4 bed homes where reserved matters have been discharged.",
+    "summary": "Until a council brief is on file, Patrick's stated criteria are 3 to 4 bed homes where reserved matters have been discharged.",
+    "note": "Applying these to every area is a working default, not something Patrick specified.",
     "bedsMin": 3,
     "bedsMax": 4,
     "priorityBeds": [3, 4],
     "lowerBeds": [],
     "requireReserved": true,
-    "excludeShared": false
+    "excludeShared": false,
+    "sources": {
+      "bedsMin": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
+      "bedsMax": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
+      "priorityBeds": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
+      "requireReserved": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
+      "excludeShared": {"source": "None", "basis": "assumed", "reason": "Patrick's message does not mention shared homes."}
+    }
   },
   "areas": {
     "Manchester": {
@@ -31,7 +44,7 @@
       "lease": {
         "length": "10 years and a day",
         "sevenNote": "Break option can cut below the 7 year gate 14 base: Needs evidence on chosen option",
-        "rentBasis": "Guaranteed rent, set by zone and bed size, with an extra payment for adapted homes. It moves with inflation each year. Subject to break and maintenance.",
+        "rentBasis": "Guaranteed rent, set by zone and bed size, with an extra payment for adapted homes. Rent increases each year by CPI plus 1%. Subject to the break clause and maintenance.",
         "manager": "Needs evidence. The council is the tenant and furnishes the home.",
         "programme": "Not stated",
         "start": "Needs evidence",
@@ -45,20 +58,41 @@
         "shops": "Needs evidence",
         "condition": "The landlord keeps up maintenance, holds a valid EPC, gas and electrical certificates, has mortgagee consent and their own solicitor, and has no council tax debt on the property.",
         "clustering": "Needs evidence"
+      },
+      "sources": {
+        "note": {"source": "MCC_Private_Sector_Leasing_RFI.xlsx, 16 Nov 2026, cell B10", "basis": "sourced"},
+        "qualifyingLease": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, About the Scheme and Break Clauses", "basis": "inferred", "reason": "Set from the 10 year headline term. Both break options let the lease end before year 7."},
+        "bedsMin": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables", "basis": "inferred", "reason": "The rent tables run from one bed to five bed. The email does not set a bed range."},
+        "bedsMax": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables", "basis": "inferred", "reason": "The rent tables run from one bed to five bed. The email does not set a bed range."},
+        "priorityBeds": {"source": "None", "basis": "assumed", "reason": "The email does not rank bed sizes."},
+        "requireReserved": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026", "basis": "inferred", "reason": "The email does not ask for reserved matters."},
+        "districts": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables, Postcodes", "basis": "sourced"},
+        "partDistricts": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables, Postcodes", "basis": "sourced"},
+        "zones": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables, North Manchester and South Manchester", "basis": "sourced"},
+        "lease.length": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Important information for non-property owners, and MCC precedent 10 year lease PDF, 17 Nov 2026, clause 1 (Term)", "basis": "sourced"},
+        "lease.sevenNote": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Break Clauses (Option 1 after 5 years, Option 2 at any time, 6 months' notice)", "basis": "inferred", "reason": "The 7 year test is applied to the break options. The email does not mention 7 years."},
+        "lease.rentBasis": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Guaranteed Rent, Annual Rent Increases and Adapted Property Levels and Rates, and MCC precedent 10 year lease PDF, 17 Nov 2026, Schedule 3 paragraph 2.2", "basis": "sourced"},
+        "lease.manager": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Property Furnishing", "basis": "inferred", "reason": "Council is the tenant is inferred. The email says the council will furnish the property."},
+        "lease.whoCanLet": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Important information for non-property owners", "basis": "sourced"},
+        "lease.councilRole": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, About the Scheme", "basis": "sourced"},
+        "accommodation.type": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Your responsibilities as a landlord (flat or house) and Adapted Property Levels and Rates", "basis": "inferred", "reason": "In demand for adapted homes is inferred. The email offers an extra payment for adapted homes but does not say they are in demand."},
+        "accommodation.beds": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables", "basis": "inferred", "reason": "The rent tables run from one bed to five bed. The email does not set a bed range."},
+        "accommodation.boundary": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Rent Rates tables, Postcodes", "basis": "sourced"},
+        "accommodation.condition": {"source": "Manchester City Council 10 Year Leasing email, 17 Nov 2026, Your responsibilities as a landlord", "basis": "sourced"}
       }
     },
     "Glasgow": {
       "status": "Bidding",
       "priority": true,
-      "source": "Pipeline meeting",
+      "source": "Meeting notes, 18 Nov 2026",
       "evidenceDate": "2026-11-18",
       "note": "The bid needs a credible pipeline of suitable homes, not completed purchases.",
       "qualifyingLease": false,
       "pipelineTarget": 25,
       "programmeHomes": 250,
       "accessibleNeed": 13,
-      "bedsMin": 0,
-      "bedsMax": 20,
+      "bedsMin": "Not specified",
+      "bedsMax": "Not specified",
       "priorityBeds": [],
       "requireReserved": false,
       "lease": {
@@ -76,6 +110,21 @@
         "shops": "Needs evidence",
         "condition": "Needs evidence",
         "clustering": "Needs evidence"
+      },
+      "sources": {
+        "priority": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "sourced"},
+        "note": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "sourced"},
+        "pipelineTarget": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA (indicative, not fixed)", "basis": "sourced"},
+        "programmeHomes": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "sourced"},
+        "accessibleNeed": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "inferred", "reason": "Worked out as 5% of 250. The notes give the 5% only."},
+        "bedsMin": {"source": "None", "basis": "assumed", "reason": "No bed range in the source. Replaces the old 0 to 20."},
+        "bedsMax": {"source": "None", "basis": "assumed", "reason": "No bed range in the source. Replaces the old 0 to 20."},
+        "requireReserved": {"source": "Meeting notes, 18 Nov 2026", "basis": "inferred", "reason": "The notes do not ask for reserved matters."},
+        "qualifyingLease": {"source": "Meeting notes, 18 Nov 2026", "basis": "inferred", "reason": "No lease length in the notes."},
+        "lease.programme": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "sourced"},
+        "lease.start": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "sourced"},
+        "accommodation.type": {"source": "Meeting notes, 18 Nov 2026, section 1 Glasgow PRSA", "basis": "inferred", "reason": "The 5% is sourced. About 13 homes is worked out as 5% of 250."},
+        "accommodation.boundary": {"source": "None", "basis": "assumed", "reason": "No boundary in the notes. Uses the area tag on the feed."}
       }
     },
     "Edinburgh": {
@@ -94,9 +143,9 @@
       "supportedMax": 16,
       "excludePlaces": ["Midlothian", "East Lothian", "West Lothian", "Fife", "Scottish Borders"],
       "lease": {
-        "length": "Needs evidence",
-        "sevenNote": "Lease length is not on file, so the 7 year rule is Needs evidence.",
-        "rentBasis": "Needs evidence",
+        "length": "Historically 5 to 10 years, but the standard framework lease can be ended at any time by the council or the owner on at least two months of written notice.",
+        "sevenNote": "Does not meet the 7 year rule. The standard lease can be ended at any time on two months of notice.",
+        "rentBasis": "Rates are in COM-06 of the RFI.",
         "manager": "Needs evidence",
         "programme": "No homes placed yet",
         "start": "Live. A start date is not on file."
@@ -114,21 +163,55 @@
         "Strongest demand is 1, 3 and 4 bed. 2 bed is lower priority.",
         "Within 1.5 miles of a grocery shop and public transport.",
         "More than 2 temporary accommodation properties in one stair, or more than 20% in one street, needs a management strategy.",
-        "Larger buildings and conversions are considered case by case. The council is seeking 12 to 16 bed supported accommodation that is HMO compliant, with en-suite rooms and staff space.",
+        "Larger buildings and conversions are considered case by case. The council is seeking 12 to 16 bed supported accommodation that is MHO compliant, with en-suite rooms and staff space.",
         "Home Share and Shared House intake is currently suspended.",
         "The home must be capable of full compliance before call-off."
       ],
-      "notSpecified": ["Minimum EPC", "Floor area or space standards", "Accessibility standard", "Lease length", "Rent basis"]
+      "notSpecified": ["Minimum EPC", "Floor area or space standards", "Accessibility standard"],
+      "sources": {
+        "note": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol, and Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, DEM-02, cell F41", "basis": "sourced"},
+        "qualifyingLease": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, TERM-02, cell F29", "basis": "sourced"},
+        "bedsMin": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-02, cell F16", "basis": "sourced"},
+        "bedsMax": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-02, cell F16", "basis": "sourced"},
+        "priorityBeds": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-02, cell F16", "basis": "sourced"},
+        "lowerBeds": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-02, cell F16", "basis": "inferred", "reason": "The RFI says the council appears to have more 2 bed supply. It does not call 2 bed lower priority."},
+        "requireReserved": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026", "basis": "inferred", "reason": "The RFI does not ask for reserved matters."},
+        "excludeShared": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, STD-05, cell F24", "basis": "sourced"},
+        "supportedMin": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-05, cell F19", "basis": "sourced"},
+        "supportedMax": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-05, cell F19", "basis": "sourced"},
+        "excludePlaces": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, LOC-03, cell F14", "basis": "inferred", "reason": "The source only says outside the City of Edinburgh boundary. The named councils are not in it."},
+        "lease.length": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, TERM-02, cell F29", "basis": "sourced"},
+        "lease.sevenNote": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, TERM-02, cell F29, and LC BP - 2 PAGES.pdf (Laurito Capital business plan, Gavin Morgan), uploaded 1 Nov 2026, page 1 (Exit) and Section 4 (No break before year seven)", "basis": "sourced"},
+        "lease.rentBasis": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, COM-06, cell F38", "basis": "sourced"},
+        "lease.programme": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol", "basis": "sourced"},
+        "lease.start": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, DEM-02, cell F41", "basis": "sourced"},
+        "accommodation.type": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-01 cell F15, STD-05 cell F24 and PROP-05 cell F19", "basis": "sourced"},
+        "accommodation.beds": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-02, cell F16", "basis": "inferred", "reason": "2 bed is lower priority is inferred from the council having more 2 bed supply."},
+        "accommodation.boundary": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, LOC-01, cell F12, and LOC-03, cell F14", "basis": "inferred", "reason": "City of Edinburgh only is sourced. The named councils are not in the source."},
+        "accommodation.shops": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, LOC-01, cell F12", "basis": "sourced"},
+        "accommodation.condition": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, STD-01 cell F20, STD-03 cell F22 and PROP-04 cell F18", "basis": "sourced"},
+        "accommodation.clustering": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-04, cell F18", "basis": "sourced"},
+        "wants": [
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-01 cell F15 and LOC-01 cell F12", "basis": "sourced"},
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-02, cell F16", "basis": "inferred", "reason": "2 bed is lower priority is inferred from the council having more 2 bed supply."},
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, LOC-01, cell F12", "basis": "sourced"},
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-04, cell F18", "basis": "sourced"},
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, PROP-05, cell F19", "basis": "sourced", "check": "The source says MHO compliant. Check whether this means HMO."},
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, STD-05, cell F24", "basis": "sourced"},
+          {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, STD-01, cell F20", "basis": "sourced"}
+        ],
+        "notSpecified": {"source": "Edinburgh_Temporary_Accommodation_RFI_Schedule_Populated_2026-11-09.xlsx, 9 Nov 2026, STD-03 cell F22, PROP-04 cell F18 and STD-04 cell F23", "basis": "sourced"}
+      }
     },
     "Bristol": {
       "status": "Live",
-      "source": "Bristol framework",
+      "source": "Meeting notes, 18 Nov 2026",
       "evidenceDate": "2026-11-18",
       "note": "Standard capacity is filled. Only accessible or adapted homes are wanted. No homes have been placed yet.",
       "qualifyingLease": false,
       "requireAccessible": true,
-      "bedsMin": 0,
-      "bedsMax": 20,
+      "bedsMin": "Not specified",
+      "bedsMax": "Not specified",
       "priorityBeds": [],
       "requireReserved": false,
       "lease": {
@@ -146,6 +229,18 @@
         "shops": "Needs evidence",
         "condition": "Needs evidence",
         "clustering": "Needs evidence"
+      },
+      "sources": {
+        "note": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol", "basis": "sourced"},
+        "requireAccessible": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol", "basis": "sourced"},
+        "bedsMin": {"source": "None", "basis": "assumed", "reason": "No bed range in the source. Replaces the old 0 to 20."},
+        "bedsMax": {"source": "None", "basis": "assumed", "reason": "No bed range in the source. Replaces the old 0 to 20."},
+        "requireReserved": {"source": "Meeting notes, 18 Nov 2026", "basis": "inferred", "reason": "The notes do not ask for reserved matters."},
+        "qualifyingLease": {"source": "Meeting notes, 18 Nov 2026", "basis": "inferred", "reason": "No lease length in the notes."},
+        "lease.programme": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol", "basis": "sourced"},
+        "lease.start": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol", "basis": "sourced"},
+        "accommodation.type": {"source": "Meeting notes, 18 Nov 2026, section 3 Edinburgh and Bristol", "basis": "sourced"},
+        "accommodation.boundary": {"source": "None", "basis": "assumed", "reason": "No boundary in the notes. Uses the area name."}
       }
     },
     "Birmingham": {
@@ -153,7 +248,7 @@
       "source": "BCC Long Income RFI",
       "issued": "2026-11-16",
       "due": "2026-11-30",
-      "note": "Buy box awaiting RFI response, due 30 Nov 2026.",
+      "note": "The open fields are Laurito's questions to Mack Living in the RFI (BCC-10 and BCC-11), not criteria. The response was due 30 Nov 2026.",
       "qualifyingLease": false,
       "openFields": ["Eligible locations", "Property types", "Bedroom mix", "Condition", "Furnishing", "EPC", "Accessibility", "Compliance", "Demand by geography", "Demand by bedroom"],
       "lease": {
@@ -171,10 +266,15 @@
         "shops": "Needs evidence",
         "condition": "Needs evidence",
         "clustering": "Needs evidence"
+      },
+      "sources": {
+        "issued": {"source": "Birmingham_City_Council_Long_Income_RFI.xlsx, 16 Nov 2026, cell B9", "basis": "sourced"},
+        "due": {"source": "Birmingham_City_Council_Long_Income_RFI.xlsx, 16 Nov 2026, cell B10", "basis": "sourced"},
+        "openFields": {"source": "Birmingham_City_Council_Long_Income_RFI.xlsx, 16 Nov 2026, BCC-10 cell C22 and BCC-11 cell C23", "basis": "sourced", "reason": "Laurito's questions to Mack Living, not criteria."}
       }
     },
-    "Liverpool": {"status": "No RFI yet", "source": "Laurito base criteria", "note": "No RFI yet.", "qualifyingLease": false},
-    "Cheltenham": {"status": "No RFI yet", "source": "Laurito base criteria", "note": "No RFI yet.", "qualifyingLease": false},
-    "Cheshire": {"status": "No RFI yet", "source": "Laurito base criteria", "note": "No RFI yet.", "qualifyingLease": false}
+    "Liverpool": {"status": "No RFI yet", "source": "Patrick's stated criteria", "note": "No RFI yet.", "qualifyingLease": false},
+    "Cheltenham": {"status": "No RFI yet", "source": "Patrick's stated criteria", "note": "No RFI yet.", "qualifyingLease": false},
+    "Cheshire": {"status": "No RFI yet", "source": "Patrick's stated criteria", "note": "No RFI yet.", "qualifyingLease": false}
   }
 }
