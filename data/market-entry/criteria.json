@@ -2,15 +2,11 @@
   "updated": "2026-12-10",
   "file": "criteria.json",
   "default": {
-    "summary": "Sites with planning where reserved matters have been discharged, and 3 to 4 bed homes.",
-    "bedsMin": 3,
-    "bedsMax": 4,
+    "summary": "Sites with planning where reserved matters have been discharged.",
     "planning": "Reserved matters discharged",
     "notes": "Applying these to every area is a working default, not something Patrick specified.",
     "sources": {
       "summary": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
-      "bedsMin": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
-      "bedsMax": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."},
       "planning": {"source": "Patrick, message, 17 Nov 2026 16:28", "basis": "sourced", "check": "To be verified. The message was not found in Gmail."}
     }
   }

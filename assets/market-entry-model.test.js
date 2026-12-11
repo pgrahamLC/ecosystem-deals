@@ -80,9 +80,9 @@ assert.equal(deal.state.intake[0].guide, '250000');
 assert.equal(deal.state.intake[0].planning, 'Not stated');
 assert.equal(M.saveIntake(state, {area: 'Edinburgh', planning: 'Reserved matters discharged', beds: 'maybe'}).error.includes('Beds'), true);
 
-assert.equal(state.criteria.Birmingham.summary, 'Sites with planning where reserved matters have been discharged, and 3 to 4 bed homes.');
-assert.equal(state.criteria.Birmingham.bedsMin, 3);
-assert.equal(state.criteria.Birmingham.bedsMax, 4);
+assert.equal(state.criteria.Birmingham.summary, 'Sites with planning where reserved matters have been discharged.');
+assert.equal(state.criteria.Birmingham.bedsMin, null);
+assert.equal(state.criteria.Birmingham.bedsMax, null);
 const tuned = M.setCriteria(state, 'Birmingham', {summary: '4 bed only', bedsMin: 4, bedsMax: 4, planning: 'Reserved matters discharged', notes: ''});
 assert.deepEqual(M.bedCounts('A 3 bedroom house and a 4-bed home'), [3, 4]);
 assert.equal(M.reservedDischarged('planning permission for 12 apartments'), false);
