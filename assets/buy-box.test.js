@@ -98,3 +98,27 @@ assert.equal(Box.rfisFor('Liverpool').every((row) => row.noticeUrl.startsWith('h
 assert.equal(JSON.stringify(book.rfis).includes('@'), false);
 assert.equal(Box.cardHtml('Glasgow', {}).includes('Published RFIs and market engagement (1)'), true);
 assert.equal(Box.cardHtml('Manchester', {}).includes('Published RFIs'), false);
+
+const fw = book.frameworks;
+const register = JSON.parse(readFileSync(new URL('../frameworks.json', import.meta.url))).items;
+fw.items.forEach((row, i) => {
+  assert.equal(row.index, i);
+  if (register[i]) assert.equal(row.name, register[i].name);
+  const copy = JSON.stringify(row);
+  assert.equal(copy.includes(';'), false, row.name);
+  assert.equal(copy.includes('—'), false, row.name);
+  assert.equal(copy.includes('@'), false, row.name);
+  if (row.gap) assert.equal(Object.keys(row.criteria).length, 0, row.name);
+  else assert.equal(Object.keys(row.criteria).length > 0, true, row.name);
+  Object.keys(row.criteria).forEach((key) => {
+    const src = row.sources[key];
+    assert.ok(fw.labels[key], key);
+    assert.ok(src && src.source, row.name + ' ' + key);
+    assert.ok(['sourced', 'inferred'].includes(src.basis), row.name + ' ' + key);
+    if (src.basis === 'inferred') assert.ok(src.reason, row.name + ' ' + key);
+  });
+});
+assert.equal(Box.frameworksFor('Bristol').some((row) => row.name.startsWith('Supported Temporary Accommodation Framework')), true);
+assert.equal(Box.frameworksFor('Manchester').every((row) => row.regions.includes('GM')), true);
+assert.equal(Box.cardHtml('Liverpool', {}).includes('Framework buy boxes'), true);
+assert.equal(Box.cardHtml('Liverpool', {}).includes('<i>'), false);

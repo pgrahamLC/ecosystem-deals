@@ -193,6 +193,31 @@
     if (!rows.length) return '';
     return '<details class="bd-fold"><summary>Published RFIs and market engagement (' + rows.length + ')</summary><ul class="bd-take">' + rows.map((row) => '<li><a href="' + esc(row.noticeUrl) + '" target="_blank" rel="noopener">' + esc(row.title) + '</a>. ' + esc(row.council) + ', ' + esc(ukDate(row.published)) + '. Beds: ' + esc(row.beds) + '. Term: ' + esc(row.lease) + '. Rent: ' + esc(row.rentBasis) + '.' + (row.framework ? ' Framework: ' + esc(row.framework) + '.' : '') + ' Documents: ' + esc(row.documents) + '. <a href="' + esc(row.sourceUrl) + '" target="_blank" rel="noopener">Source record</a></li>').join('') + '</ul></details>';
   }
+  function frameworksFor(area, source) {
+    const data = source || book;
+    const code = data && data.rfiRegions && data.rfiRegions[area];
+    const block = data && data.frameworks;
+    if (!code || !block || !Array.isArray(block.items)) return [];
+    return block.items.filter((row) => Array.isArray(row.regions) && row.regions.includes(code));
+  }
+  function frameworkHtml(area, source) {
+    const data = source || book;
+    const rows = frameworksFor(area, source);
+    if (!rows.length) return '';
+    const labels = (data.frameworks && data.frameworks.labels) || {};
+    const found = rows.filter((row) => !row.gap).length;
+    const item = (row) => {
+      const head = (row.url ? '<a href="' + esc(row.url) + '" target="_blank" rel="noopener">' + esc(row.name) + '</a>' : esc(row.name)) + '. ' + esc(row.buyer) + '.';
+      if (row.gap) return '<li>' + head + ' ' + esc(row.gap) + '</li>';
+      const lines = Object.keys(row.criteria).map((key) => {
+        const src = row.sources[key] || {};
+        const tail = src.basis === 'inferred' ? ' Inferred: ' + src.reason : '';
+        return '<li title="' + esc(src.source || '') + '"><b>' + esc(labels[key] || key) + ':</b> ' + esc(row.criteria[key]) + esc(tail) + '</li>';
+      }).join('');
+      return '<li>' + head + '<ul class="bd-take">' + lines + '</ul></li>';
+    };
+    return '<details class="bd-fold"><summary>Framework buy boxes (' + found + ' of ' + rows.length + ' with criteria)</summary><ul class="bd-take">' + rows.map(item).join('') + '</ul></details>';
+  }
   function cardHtml(area, tally, source) {
     const rule = ruleFor(area, source);
     const dateBits = [];
@@ -219,9 +244,9 @@
       + half('The lease', 'What the council or operator will offer.', leasePairs)
       + half('The homes', 'What tenants will occupy.', homePairs)
       + '</div>'
-      + wants + missing + open + rfiHtml(area, source)
+      + wants + missing + open + rfiHtml(area, source) + frameworkHtml(area, source)
       + '<div class="bd-buy-counts">' + countsHtml + '</div></article>';
   }
 
-  root.BuyBox = Object.freeze({use, ukDate, ruleFor, classify, counts, cardHtml, rfisFor, TAGS, bedCounts, accessibleHome});
+  root.BuyBox = Object.freeze({use, ukDate, ruleFor, classify, counts, cardHtml, rfisFor, frameworksFor, TAGS, bedCounts, accessibleHome});
 })(typeof globalThis !== 'undefined' ? globalThis : this);
