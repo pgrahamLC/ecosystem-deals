@@ -129,9 +129,9 @@
   function blankCriteria(seed) {
     const base = (seed && seed.default) || {};
     return {
-      summary: clip(base.summary || 'Sites with planning where reserved matters have been discharged, and 3 to 4 bed homes.', 500),
-      bedsMin: numberIn(base.bedsMin, 0, 20, 3),
-      bedsMax: numberIn(base.bedsMax, 0, 20, 4),
+      summary: clip(base.summary || 'Sites with planning where reserved matters have been discharged.', 500),
+      bedsMin: numberIn(base.bedsMin, 0, 20, null),
+      bedsMax: numberIn(base.bedsMax, 0, 20, null),
       planning: clip(base.planning || 'Reserved matters discharged', 160),
       notes: clip(base.notes, 2000)
     };
@@ -237,9 +237,9 @@
   }
   function normaliseCriteria(raw) {
     const row = raw && typeof raw === 'object' ? raw : {};
-    const bedsMin = numberIn(row.bedsMin, 0, 20, 3);
-    let bedsMax = numberIn(row.bedsMax, 0, 20, 4);
-    if (bedsMax < bedsMin) bedsMax = bedsMin;
+    const bedsMin = numberIn(row.bedsMin, 0, 20, null);
+    let bedsMax = numberIn(row.bedsMax, 0, 20, null);
+    if (bedsMin !== null && bedsMax !== null && bedsMax < bedsMin) bedsMax = bedsMin;
     return {
       summary: clip(row.summary, 500),
       bedsMin,
@@ -563,9 +563,9 @@
   function classifyLot(lot, criteria) {
     const text = lotText(lot);
     const beds = bedCounts(text);
-    const min = criteria && Number.isInteger(criteria.bedsMin) ? criteria.bedsMin : 3;
-    const max = criteria && Number.isInteger(criteria.bedsMax) ? criteria.bedsMax : 4;
-    const bedMatch = beds.some((n) => n >= min && n <= max);
+    const min = criteria && Number.isInteger(criteria.bedsMin) ? criteria.bedsMin : 0;
+    const max = criteria && Number.isInteger(criteria.bedsMax) ? criteria.bedsMax : Infinity;
+    const bedMatch = (min === 0 && max === Infinity) || beds.some((n) => n >= min && n <= max);
     const reserved = reservedDischarged(text);
     const mentionsPlanning = /\bplanning\b/i.test(text) || /\bconsent\b/i.test(text);
     let planning = 'Not stated';

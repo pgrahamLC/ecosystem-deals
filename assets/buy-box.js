@@ -25,18 +25,18 @@
     const row = (data && data.areas && data.areas[area]) || {};
     const lease = Object.assign({}, BLANK_LEASE, row.lease || {});
     const home = Object.assign({}, BLANK_HOME, row.accommodation || {});
-    if (!row.accommodation && !row.lease) home.beds = (Number.isInteger(row.bedsMin) ? row.bedsMin : base.bedsMin || 3) + ' to ' + (Number.isInteger(row.bedsMax) ? row.bedsMax : base.bedsMax || 4) + ' on the Laurito base screen';
+    if (!row.accommodation && !row.lease) home.beds = Number.isInteger(row.bedsMin) && Number.isInteger(row.bedsMax) ? row.bedsMin + ' to ' + row.bedsMax : 'Not specified';
     return {
       status: row.status || 'No RFI yet',
-      source: row.source || 'Laurito base criteria',
+      source: row.source || 'Patrick\'s stated criteria',
       evidenceDate: row.evidenceDate || '',
       issued: row.issued || '',
       due: row.due || '',
       note: row.note || (row.status === 'No RFI yet' || !row.status ? 'No RFI yet.' : ''),
       summary: base.summary || '',
-      bedsMin: Number.isInteger(row.bedsMin) ? row.bedsMin : (Number.isInteger(base.bedsMin) ? base.bedsMin : 3),
-      bedsMax: Number.isInteger(row.bedsMax) ? row.bedsMax : (Number.isInteger(base.bedsMax) ? base.bedsMax : 4),
-      priorityBeds: row.priorityBeds || base.priorityBeds || [3, 4],
+      bedsMin: Number.isInteger(row.bedsMin) ? row.bedsMin : (Number.isInteger(base.bedsMin) ? base.bedsMin : null),
+      bedsMax: Number.isInteger(row.bedsMax) ? row.bedsMax : (Number.isInteger(base.bedsMax) ? base.bedsMax : null),
+      priorityBeds: row.priorityBeds || base.priorityBeds || [],
       lowerBeds: row.lowerBeds || base.lowerBeds || [],
       requireReserved: row.requireReserved != null ? row.requireReserved === true : base.requireReserved !== false,
       excludeShared: row.excludeShared === true,
@@ -148,6 +148,11 @@
       const extra = {accessible: adapted, pipeline: true};
       if (rule.requireAccessible) return leaseGate(rule, 'match', 'The listing says the home is accessible or adapted.', extra);
       return leaseGate(rule, 'match', 'The home can sit in the pipeline. This is not a completed purchase.', extra);
+    }
+    if (rule.bedsMin === null) {
+      if (rule.requireReserved && !reserved(text)) return leaseGate(rule, 'partial', 'Reserved matters are not stated.', {accessible: adapted});
+      if (rule.requireReserved) return leaseGate(rule, 'match', 'The listing says reserved matters have been discharged.', {accessible: adapted});
+      return leaseGate(rule, 'match', 'The home fits the accommodation brief.', {accessible: adapted});
     }
     if (!beds.length) return leaseGate(rule, 'partial', 'Bed count is not stated.', {accessible: adapted});
     const priority = beds.filter((n) => rule.priorityBeds.indexOf(n) >= 0);
