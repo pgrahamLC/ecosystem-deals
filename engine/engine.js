@@ -76,7 +76,9 @@
       S.briefing = v[11];
       S.data = {frameworks: E.applyCoverage(v[0], v[10]), partners: v[1], presence: v[2], offers: v[3], lots: v[4], blocks: v[5], gates: v[6], rents: v[7], prices: v[8], bip: v[9], official: v[12]};
       rebuild();
-      show((location.hash.replace('#', '') || 'start').split('/')[0]);
+      const hp = (location.hash.replace('#', '') || 'start').split('/');
+      if (hp[0] === 'contracts' && ['status', 'forecast', 'analytics'].indexOf(hp[1]) >= 0) S.cview = hp[1];
+      show(hp[0]);
     }).catch(function (err) {
       app.innerHTML = '<div class="card">Could not load the data: ' + esc(err.message) + '</div>';
       statusEl.textContent = 'Load failed';
