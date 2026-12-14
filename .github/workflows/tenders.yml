@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - name: Test the collector
         run: node --test scripts/tenders/official.test.mjs
+      - name: Trust the certificate Public Contracts Scotland leaves out
+        run: bash scripts/tenders/pcs-cert.sh || echo 'Could not fetch it; Scottish notices may be missed this week'
       - name: Read the official notices
         run: node scripts/tenders/official.mjs
       - name: Commit the notices
