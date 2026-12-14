@@ -48,9 +48,9 @@ test('register roll-up counts each framework once per supplier', () => {
   ach.frameworks.forEach((f) => assert.equal(typeof reg.items[f.index].name, 'string'));
   const mears = all.find((s) => s.key === 'mears');
   assert.equal(new Set(mears.frameworks.map((f) => f.index)).size, mears.frameworks.length);
-  // Unverified names are not counted as suppliers.
-  const moj = reg.items.findIndex((x) => /MoJ Community Accommodation/.test(x.name));
-  if (moj >= 0) assert.ok(!all.some((s) => s.frameworks.some((f) => f.index === moj)));
+  // Unverified notes are not counted as suppliers.
+  const fake = {items: [{name: 'X', regions: ['GM'], suppliers: ['Awardee list not verified: Acme - UNVERIFIED']}]};
+  assert.deepEqual(M.suppliers(fake), []);
   const brs = M.suppliers(reg, (fw) => (fw.regions || []).includes('BRS'));
   assert.ok(brs.every((s) => s.frameworks.every((f) => f.regions.includes('BRS'))));
 });
