@@ -8,8 +8,9 @@
   const LCP = window.LCP, S = LCP.S, AM = window.AreaModel, FS = window.FrameworkSuppliers;
   const esc = LCP.esc, money = LCP.money, day = LCP.day, pill = LCP.pill;
   const GAP = '<span class="gapv">Not published</span>';
-  const FF = {region: '', sup: '', win: '', term: '', winBy: 'awards'};
+  const FF = {region: '', sup: '', win: '', term: '', winBy: 'awards', period: 'all'};
   const link = function (url, text) { return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + ' ↗</a>' : esc(text); };
+  const big = function (v) { return v >= 1e9 ? '£' + (v / 1e9).toFixed(2) + 'bn' : money(v); };
   const n0 = function (v) { return Number(v || 0).toLocaleString('en-GB'); };
   function card(title, note, body) {
     return '<div class="card area-card"><div class="card-h"><h2>' + title + '</h2>' + (note ? '<span class="note">' + note + '</span>' : '') + '</div>' + body + '</div>';
@@ -145,8 +146,8 @@
   function tenders() {
     if (!S.tenderFiles && !S.tenderLoading) {
       S.tenderLoading = true;
-      Promise.all([LCP.getJson('../data/tenders/bip.json').catch(function () { return null; }), LCP.getJson('../data/tenders/official.json').catch(function () { return null; })])
-        .then(function (v) { S.tenderFiles = {bip: v[0], official: v[1]}; if (/^#intel\/(contracts|frameworks)/.test(location.hash)) LCP.route(); });
+      Promise.all([LCP.getJson('../data/tenders/bip.json').catch(function () { return null; }), LCP.getJson('../data/tenders/official.json').catch(function () { return null; }), LCP.getJson('../data/tenders/history.json').catch(function () { return null; })])
+        .then(function (v) { S.tenderFiles = {bip: v[0], official: v[1], history: v[2]}; if (/^#intel\/(contracts|frameworks)/.test(location.hash)) LCP.route(); });
     }
     return S.tenderFiles || null;
   }
@@ -160,17 +161,28 @@
     const panel = pickT ? card(esc(pickT.label), pickT.count + ' of ' + book.current + ' contracts state it', pickT.items.length ? '<ul class="list">' + pickT.items.map(function (it) { return '<li><div class="main"><b>' + esc(it.name) + '</b><div class="d">' + esc(it.buyer || '') + '</div></div><div class="said">' + esc(it.text) + '</div></li>'; }).join('') + '</ul>' : '<p class="gapv">No contract states it.</p>') : '';
     return '<div class="grid g2">' + card('Lease terms: what is published', 'Of ' + book.current + ' live and upcoming contracts · click a bar', chart + '<p class="src">Source: the lease terms recorded on each framework in the weekly sweep. A term not listed was not published by the buyer.</p>') + panel + '</div>';
   }
+  function lotsOf(a, key) {
+    const lots = Object.keys(a.lot_suppliers || {}).filter(function (l) { return (a.lot_suppliers[l] || []).some(function (n) { return FS.keyOf(n) === key; }); });
+    return lots.length ? ' · ' + esc(lots.map(function (l) { return l.split(':')[0]; }).join(', ')) : '';
+  }
   function winnersRow(t, reg) {
     const E = window.EngineModel;
     if (!t) return card('Who is winning contract awards', '', '<p class="gapv">Loading the tender notices.</p>');
     if (!E || !E.tenderBook || !S.R) return '';
     const book = E.tenderBook(S.R, t.bip, t.official);
+    // The full archive (history.json, every award since the backfill start) when it is on file; otherwise the live review list.
+    const hist = t.history && Array.isArray(t.history.notices) ? t.history : null;
+    const since = {all: '', y2: LCP.today ? String(+LCP.today.slice(0, 4) - 2) + LCP.today.slice(4) : '', y1: LCP.today ? String(+LCP.today.slice(0, 4) - 1) + LCP.today.slice(4) : ''}[FF.period || 'all'] || '';
+    const when = function (a) { return a.awarded || a.published || ''; };
+    let all = hist ? hist.notices.filter(function (n) { return n.kind === 'award' && (n.suppliers || []).length; }) : (book.awards || []);
+    if (hist && since) all = all.filter(function (a) { return when(a) >= since; });
+    const first = all.map(when).filter(Boolean).sort()[0];
     const onFw = {};
     FS.suppliers(reg).forEach(function (x) { onFw[x.key] = x; });
     const m = {};
     let total = 0;
-    (book.awards || []).forEach(function (a) {
-      const list = a.suppliers || [];
+    all.forEach(function (a) {
+      const list = FS.parse({suppliers: a.suppliers || []}).names.map(function (x) { return x.name; });
       if (list.length === 1) total += +a.value || 0;
       list.forEach(function (name) {
         const key = FS.keyOf(name);
@@ -186,17 +198,18 @@
     const by = FF.winBy === 'value' ? 'value' : 'awards';
     ws.sort(by === 'value' ? function (a, b) { return b.value - a.value || b.awards.length - a.awards.length; } : function (a, b) { return b.awards.length - a.awards.length || b.value - a.value || a.name.localeCompare(b.name); });
     const top5 = ws.slice().sort(function (a, b) { return b.value - a.value; }).slice(0, 5).reduce(function (s, w) { return s + w.value; }, 0);
-    const kp = '<div class="kpis k4">' + LCP.kpi('Awards', n0((book.awards || []).length), 'Last four months') + LCP.kpi('Suppliers', n0(ws.length), 'Named on the awards')
-      + LCP.kpi('Value, sole awards', money(total), 'Shared awards not split') + LCP.kpi('Top 5 share', total ? Math.round(top5 / total * 100) + '%' : 'Not stated', 'Of sole-award value') + '</div>';
+    const kp = '<div class="kpis k4">' + LCP.kpi('Awards', n0(all.length), hist ? (first ? 'Since ' + day(first) : 'None in this period') : 'Last four months') + LCP.kpi('Suppliers', n0(ws.length), 'Named on the awards')
+      + LCP.kpi('Value, sole awards', big(total), 'Shared awards not split') + LCP.kpi('Top 5 share', total ? Math.round(top5 / total * 100) + '%' : 'Not stated', 'Of sole-award value') + '</div>';
     const pickW = ws.find(function (x) { return x.key === FF.win; }) || ws[0];
     const seg = '<div class="seg"><button type="button" data-ff-by="awards"' + (by === 'awards' ? ' class="on"' : '') + '>By awards</button><button type="button" data-ff-by="value"' + (by === 'value' ? ' class="on"' : '') + '>By value</button></div>';
-    const rows = ws.slice(0, 10).map(function (w) { return {key: w.key, label: w.name, n: by === 'value' ? w.value : w.awards.length, val: by === 'value' ? (w.value ? money(w.value) : 'Shared only') : w.awards.length + (w.value ? ' · ' + money(w.value) : ''), tip: w.name + ': ' + w.awards.length + ' awards, ' + w.buyers.join(', ')}; });
-    const chart = '<div style="margin-bottom:10px">' + seg + '</div>' + rank(rows, 'ff-win', pickW.key)
-      + fold('All ' + ws.length + ' suppliers', table([H('Supplier'), N('Awards'), N('Value'), H('Buyers')], ws.map(function (w) { return '<tr><td><a href="#" data-ff-win="' + esc(w.key) + '">' + esc(w.name) + '</a></td>' + td(w.awards.length) + td(w.value ? money(w.value) : GAP) + '<td>' + esc(w.buyers.join(', ')) + '</td></tr>'; })))
-      + '<p class="src">Source: award notices from Find a Tender and Contracts Finder' + (book.checked && book.checked.official ? ', checked ' + day(book.checked.official) : '') + '. A shared award is counted for each supplier and its value is not split or added.</p>';
+    const rows = ws.slice(0, 10).map(function (w) { return {key: w.key, label: w.name, n: by === 'value' ? w.value : w.awards.length, val: by === 'value' ? (w.value ? big(w.value) : 'Shared only') : w.awards.length + (w.value ? ' · ' + big(w.value) : ''), tip: w.name + ': ' + w.awards.length + ' awards, ' + w.buyers.join(', ')}; });
+    const per = hist ? ' <div class="seg">' + [['all', 'All on file'], ['y2', 'Last 2 years'], ['y1', 'Last 12 months']].map(function (o) { return '<button type="button" data-ff-period="' + o[0] + '"' + ((FF.period || 'all') === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>' : '';
+    const chart = '<div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">' + seg + per + '</div>' + rank(rows, 'ff-win', pickW.key)
+      + fold('All ' + ws.length + ' suppliers', table([H('Supplier'), N('Awards'), N('Value'), H('Buyers')], ws.map(function (w) { return '<tr><td><a href="#" data-ff-win="' + esc(w.key) + '">' + esc(w.name) + '</a></td>' + td(w.awards.length) + td(w.value ? big(w.value) : GAP) + '<td>' + esc(w.buyers.join(', ')) + '</td></tr>'; })))
+      + '<p class="src">Source: award notices from Find a Tender, Contracts Finder and Public Contracts Scotland' + (hist ? ' (data/tenders/history.json, built ' + day(hist.built) + ')' : (book.checked && book.checked.official ? ', checked ' + day(book.checked.official) : '')) + '. A shared award is counted for each supplier and its value is not split or added.</p>';
     const fw = onFw[pickW.key];
-    const panel = card(esc(pickW.name), pickW.awards.length + ' award' + (pickW.awards.length === 1 ? '' : 's') + (pickW.value ? ' · ' + money(pickW.value) : '') + (fw ? ' · also on <a href="#intel/contracts/supplier/' + esc(fw.key) + '">' + fw.count + ' framework' + (fw.count === 1 ? '' : 's') + '</a>' : ''),
-      '<ul class="list">' + pickW.awards.map(function (a) { return '<li><div class="main">' + link(a.url, a.title) + '<div class="d">' + esc(a.buyer || '') + (a.awarded || a.published ? ' · awarded ' + day(a.awarded || a.published) : '') + ((a.suppliers || []).length > 1 ? ' · shared with ' + (a.suppliers.length - 1) + ' other' + (a.suppliers.length > 2 ? 's' : '') : '') + '</div></div><div>' + (typeof a.value === 'number' && a.value ? money(a.value) : GAP) + '</div></li>'; }).join('') + '</ul>');
+    const panel = card(esc(pickW.name), pickW.awards.length + ' award' + (pickW.awards.length === 1 ? '' : 's') + (pickW.value ? ' · ' + big(pickW.value) : '') + (fw ? ' · also on <a href="#intel/contracts/supplier/' + esc(fw.key) + '">' + fw.count + ' framework' + (fw.count === 1 ? '' : 's') + '</a>' : ''),
+      '<ul class="list">' + pickW.awards.map(function (a) { return '<li><div class="main">' + link(a.url, a.title) + '<div class="d">' + esc(a.buyer || '') + (a.awarded || a.published ? ' · awarded ' + day(a.awarded || a.published) : '') + (a.lot_suppliers ? lotsOf(a, pickW.key) : '') + ((a.suppliers || []).length > 1 ? ' · shared with ' + (a.suppliers.length - 1) + ' other' + (a.suppliers.length > 2 ? 's' : '') : '') + '</div></div><div>' + (typeof a.value === 'number' && a.value ? big(a.value) : GAP) + '</div></li>'; }).join('') + '</ul>');
     return '<h3 class="area-h3">Who is winning contract awards</h3>' + kp + '<div class="grid g2">' + card('Top suppliers', 'Click a bar for its awards', chart) + panel + '</div>';
   }
 
@@ -212,6 +225,6 @@
     document.querySelectorAll('[data-ff]').forEach(function (s) { s.onchange = function () { FF[s.dataset.ff] = s.value; LCP.route(); }; });
     document.querySelectorAll('[data-ff-region]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); FF.region = FF.region === a.dataset.ffRegion ? '' : a.dataset.ffRegion; LCP.route(); }; });
     const set = function (attr, k, toggle) { document.querySelectorAll('[data-' + attr + ']').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); const v = a.getAttribute('data-' + attr); FF[k] = toggle && FF[k] === v ? '' : v; LCP.route(); }; }); };
-    set('ff-sup', 'sup'); set('ff-win', 'win'); set('ff-term', 'term'); set('ff-by', 'winBy');
+    set('ff-sup', 'sup'); set('ff-win', 'win'); set('ff-term', 'term'); set('ff-by', 'winBy'); set('ff-period', 'period');
   };
 })();
