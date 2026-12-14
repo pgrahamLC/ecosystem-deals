@@ -1,6 +1,7 @@
 name: Tender history backfill
 
-# Reads every notice Find a Tender (from its start in January 2021) and Contracts Finder (from 2019) published or
+# Reads every notice Find a Tender (from its start in January 2021), Contracts Finder and Public Contracts Scotland
+# (from 2019) published or
 # updated, keeps the ones about housing people in our regions, and writes data/tenders/history.json: the full
 # archive behind Contracts and tenders. Nothing ages out of it. Each slice of time runs as its own job, so one
 # slow year does not hold up the rest, and the last job folds them together and commits the file.
@@ -26,7 +27,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
         include:
           - {source: fts, from: '2021-01-01', to: '2021-06-30'}
@@ -49,6 +50,14 @@ jobs:
           - {source: cf, from: '2024-01-01', to: '2024-12-31'}
           - {source: cf, from: '2025-01-01', to: '2025-12-31'}
           - {source: cf, from: '2026-01-01', to: '2026-12-31'}
+          - {source: pcs, from: '2019-01-01', to: '2019-12-31'}
+          - {source: pcs, from: '2020-01-01', to: '2020-12-31'}
+          - {source: pcs, from: '2021-01-01', to: '2021-12-31'}
+          - {source: pcs, from: '2022-01-01', to: '2022-12-31'}
+          - {source: pcs, from: '2023-01-01', to: '2023-12-31'}
+          - {source: pcs, from: '2024-01-01', to: '2024-12-31'}
+          - {source: pcs, from: '2025-01-01', to: '2025-12-31'}
+          - {source: pcs, from: '2026-01-01', to: '2026-12-31'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -91,4 +100,3 @@ jobs:
           git commit -m 'data: tender history backfill'
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
-# Backfill run 2: 2026-12-14

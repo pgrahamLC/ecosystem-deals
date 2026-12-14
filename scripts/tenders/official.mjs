@@ -28,8 +28,12 @@ export const OUT = 'data/tenders/official.json';
 export const REVIEWED = 'data/tenders/reviewed.json';
 export const SOURCES = {
   fts: {name: 'Find a Tender', short: 'FTS', api: 'https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages', from: 'updatedFrom', to: 'updatedTo'},
-  cf: {name: 'Contracts Finder', short: 'CF', api: 'https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search', from: 'publishedFrom', to: 'publishedTo'}
+  cf: {name: 'Contracts Finder', short: 'CF', api: 'https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search', from: 'publishedFrom', to: 'publishedTo'},
+  // Scottish notices, including the lower-value ones that never reach Find a Tender. Read a month and a notice type at a time.
+  pcs: {name: 'Public Contracts Scotland', short: 'PCS', api: 'https://api.publiccontractsscotland.gov.uk/v1/Notices', monthly: true}
 };
+// PCS notice types: 1 prior information, 2 contract notice, 3 award, 101-104 the website-only (lower value) notices and awards.
+export const PCS_TYPES = [1, 2, 3, 101, 102, 103, 104];
 
 // What we are looking for. Each entry is [label shown to the reviewer, pattern].
 export const TERMS = [
@@ -167,6 +171,10 @@ export function matchOf(text) {
 export function urlOf(release, source) {
   const doc = list((release.tender || {}).documents).find((d) => d && /find-tender\.service\.gov\.uk\/Notice\//i.test(String(d.url || '')));
   if (doc) return doc.url;
+  if (source === 'pcs') {
+    const page = list((release.tender || {}).documents).concat(list(release.awards).flatMap((a) => list(a.documents))).find((d) => d && /publiccontractsscotland\.gov\.uk/i.test(String(d.url || '')));
+    return page ? page.url : 'https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=' + encodeURIComponent(String(release.id || ''));
+  }
   if (source === 'fts') return 'https://www.find-tender.service.gov.uk/Notice/' + encodeURIComponent(String(release.id || ''));
   // Contracts Finder: the notice page is keyed by the id at the start of the release id.
   const guid = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i.exec(String(release.id || ''));
@@ -228,7 +236,9 @@ export function normalise(release, source, today) {
   if (!title) return {skip: 'no title'};
   const matched = matchOf(textOf(release));
   if (!matched.length) return {skip: 'no keyword'};
-  const kind = kindOf(release);
+  let kind = kindOf(release);
+  // Scottish notices: an award with suppliers counts as an award even when the tag is missing.
+  if (kind === 'other' && list(release.awards).some((a) => list(a.suppliers).length)) kind = 'award';
   if (kind === 'other') return {skip: 'not a tender or award'};
   const cpv = cpvOf(release);
   if (cpv.length && cpv.every((code) => SKIP_CPV.indexOf(code.slice(0, 2)) >= 0)) return {skip: 'works or goods'};
@@ -236,6 +246,7 @@ export function normalise(release, source, today) {
   const buyer = buyerOf(release) || {};
   let regions = regionsOf(release);
   if (NATIONAL.test(String(buyer.name || ''))) regions = ['UK'];
+  if (!regions.length && source === 'pcs') regions = ['UKM'];
   if (!regions.length) return {skip: 'outside our regions'};
   const awards = list(release.awards).filter((a) => a && !/cancel|unsuccessful/i.test(String(a.status || '')));
   const suppliers = [...new Set(awards.flatMap((a) => list(a.suppliers).map((s) => clean(s && s.name))).filter(Boolean))];
@@ -350,7 +361,39 @@ const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 // Every release a service published in the window, newest first, 100 at a time, following its "next" link.
 // Contracts Finder stops handing out pages after about 1,900 notices, so when a run of pages ends the job asks
 // again for everything up to the oldest notice it has, and stops only when that brings nothing new.
+// Public Contracts Scotland: every month in the window, every notice type. A month that will not load is noted, not fatal.
+export async function readMonths(source, from, to, opts) {
+  const o = opts || {};
+  const get = o.fetch || fetch;
+  const s = SOURCES[source];
+  const releases = [], seen = new Set(), missed = [];
+  let pages = 0;
+  const start = new Date(String(from).slice(0, 7) + '-01T00:00:00Z'), end = new Date(String(to).slice(0, 10) + 'T00:00:00Z');
+  for (let m = new Date(start); m <= end; m.setUTCMonth(m.getUTCMonth() + 1)) {
+    const mm = String(m.getUTCMonth() + 1).padStart(2, '0') + '-' + m.getUTCFullYear();
+    for (const type of PCS_TYPES) {
+      const url = s.api + '?dateFrom=' + mm + '&noticeType=' + type + '&outputType=0';
+      let body = null;
+      for (let attempt = 0; attempt < 6 && !body; attempt++) {
+        let response;
+        try { response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}}); } catch (error) { response = {ok: false, status: 599, headers: {get: () => null}}; }
+        if (response.ok) { body = await response.json(); break; }
+        if (response.status !== 429 && response.status < 500) break;
+        await sleep(Math.min(60, 5 * (attempt + 1)) * (o.pause === 0 ? 0 : 1000));
+      }
+      pages++;
+      if (!body) { missed.push(mm + ' type ' + type); continue; }
+      const rows = list(body.releases).length ? list(body.releases) : list(body.records).map((r) => r.compiledRelease).filter(Boolean);
+      rows.forEach((r) => { const key = String(r.id || '') + '|' + String(r.date || ''); if (!seen.has(key)) { seen.add(key); releases.push(r); } });
+      await sleep(o.pause == null ? 300 : o.pause);
+    }
+    if (o.log) o.log(s.name + ': ' + mm + ' read, ' + releases.length + ' notices so far');
+  }
+  return {releases: releases, pages: pages, complete: missed.length === 0, missed: missed};
+}
+
 export async function readWindow(source, from, to, opts) {
+  if (SOURCES[source] && SOURCES[source].monthly) return readMonths(source, from, to, opts);
   const o = opts || {};
   const get = o.fetch || fetch;
   const s = SOURCES[source];
@@ -495,7 +538,7 @@ async function main() {
     const skip = new Set(list(reviewed.not_relevant).map(String));
     rows = rows.filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
     const out = {
-      source: 'Find a Tender and Contracts Finder, official open data (Open Government Licence v3.0)',
+      source: 'Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)',
       built: today,
       window: {from: from, to: to},
       search: 'Every notice published or updated in the window, kept when its title or description mentions: ' + TERMS.map((t) => t[0]).join(', ')
@@ -535,7 +578,7 @@ async function main() {
   const found = collect(bySource, today);
   const notices = merge(stored && stored.notices, found.notices, today, reviewed.not_relevant);
   const out = {
-    source: 'Find a Tender and Contracts Finder, official open data (Open Government Licence v3.0)',
+    source: 'Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)',
     fetched: today,
     window: {from: from, to: today},
     search: 'Every notice published in the window, kept when its title or description mentions: ' + TERMS.map((t) => t[0]).join(', ')

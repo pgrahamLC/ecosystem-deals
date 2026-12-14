@@ -1,7 +1,7 @@
 // node --test scripts/tenders/official.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, mergeHistory, lotSuppliersOf, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
+import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, mergeHistory, lotSuppliersOf, readMonths, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
 
 const TODAY = '2026-12-07';
 // A Find a Tender release, cut down to the fields the job reads.
@@ -287,4 +287,24 @@ test('the archive keeps every procurement whatever its age, and the newest notic
   assert.equal(row.first_published, '2021-03-01');
   assert.deepEqual(row.detail, {lots: 3, starts: '2021-10-01'});
   assert.deepEqual(row.kinds.sort(), ['award', 'open']);
+});
+
+test('Public Contracts Scotland is read a month and a notice type at a time, and a month that fails is noted', async () => {
+  const calls = [];
+  const fake = async (url) => {
+    calls.push(url);
+    if (/dateFrom=02-2025&noticeType=3&/.test(url)) return {ok: false, status: 404, headers: {get: () => null}};
+    const m = /dateFrom=(\d\d-\d{4})&noticeType=(\d+)/.exec(url);
+    return {ok: true, status: 200, json: async () => ({releases: m[2] === '2' ? [{id: 'p-' + m[1], date: '2025-01-10T00:00:00Z'}] : []})};
+  };
+  const got = await readMonths('pcs', '2025-01-01', '2025-02-28', {fetch: fake, pause: 0});
+  assert.equal(calls.length, 14);
+  assert.deepEqual(got.releases.map((r) => r.id), ['p-01-2025', 'p-02-2025']);
+  assert.equal(got.complete, false);
+  assert.deepEqual(got.missed, ['02-2025 type 3']);
+  const n = normalise({id: 'JAN123', ocid: 'ocds-r6ebe6-1', date: '2025-01-10T00:00:00Z', tag: ['award'], parties: [{name: 'Fife Council', roles: ['buyer'], address: {postalCode: 'KY7 5LT'}}],
+    tender: {title: 'Temporary accommodation framework', description: ''}, awards: [{status: 'active', suppliers: [{name: 'Guest House Ltd'}]}]}, 'pcs', TODAY).notice;
+  assert.equal(n.source, 'Public Contracts Scotland');
+  assert.equal(n.region, 'UKM');
+  assert.match(n.url, /publiccontractsscotland\.gov\.uk/);
 });
