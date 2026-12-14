@@ -64,7 +64,8 @@ test('Area profiles render every section for Teesside with sources and no italic
         const byTitle = (t) => cards.find((c) => c.title === t);
         const fw = byTitle('Frameworks from the weekly sweep');
         assert.match(fw.text, /Test Teesside temporary accommodation framework/);
-        assert.match(fw.text, /1 tagged TEES/);
+        const tees = JSON.parse(fs.readFileSync(path.join(ROOT, 'frameworks.json'), 'utf8')).items.filter((i) => (i.regions || []).includes('TEES')).length + 1;
+        assert.match(fw.text, new RegExp(tees + ' tagged TEES'));
         assert.match(byTitle('By council and buyer').text, /Middlesbrough/);
         assert.match(byTitle('By council and buyer').text, /Hartlepool/);
         assert.ok(byTitle('By type of accommodation or service'));

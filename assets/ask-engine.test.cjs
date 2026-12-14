@@ -51,7 +51,8 @@ test('which properties pass the hurdles goes to the buy list, not the hurdle lis
 });
 
 test('max bid for a named street', () => {
-  const s = R.sites.find((x) => x.uw.ok && x.uw.ceiling);
+  // A flat number such as "0/2" is not a street name, so take the first site whose first address line names a street.
+  const s = R.sites.find((x) => x.uw.ok && x.uw.ceiling && /[a-z]{3}/i.test(String(x.site.address).split(',')[0]));
   const street = String(s.site.address).split(',')[0];
   const r = A.answer('What is the max bid for ' + street + '?', e);
   assert.deepEqual(r.trace, ['one_property']);
