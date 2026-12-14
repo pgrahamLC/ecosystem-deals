@@ -6,13 +6,14 @@ name: Tender history backfill
 # archive behind Contracts and tenders. Nothing ages out of it. Each slice of time runs as its own job, so one
 # slow year does not hold up the rest, and the last job folds them together and commits the file.
 # Run it by hand (Actions > Tender history backfill > Run workflow) or by pushing a change to this file on a
-# claude/ branch, which commits the result to that branch for review.
+# claude/ branch, which commits the result to that branch for review. scripts/tenders/backfill-sources.txt names the
+# sources to read (fts, cf, pcs); the others are skipped and the archive keeps what it already has for them.
 
 on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/tenders-history.yml']
+    paths: ['.github/workflows/tenders-history.yml', 'scripts/tenders/backfill-sources.txt']
 
 permissions:
   contents: write
@@ -63,9 +64,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Skip a source not listed for this run
+        id: want
+        run: if grep -qw '${{ matrix.source }}' scripts/tenders/backfill-sources.txt; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - name: Read ${{ matrix.source }} ${{ matrix.from }} to ${{ matrix.to }}
+        if: steps.want.outputs.run == 'true'
         run: node scripts/tenders/official.mjs --history-part --source ${{ matrix.source }} --from ${{ matrix.from }} --to ${{ matrix.to }} --out part-${{ matrix.source }}-${{ matrix.from }}.json
       - uses: actions/upload-artifact@v4
+        if: steps.want.outputs.run == 'true'
         with:
           name: part-${{ matrix.source }}-${{ matrix.from }}
           path: part-${{ matrix.source }}-${{ matrix.from }}.json
