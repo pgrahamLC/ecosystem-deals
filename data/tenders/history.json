@@ -209,6 +209,70 @@
    },
    "pages": 561,
    "complete": true
+  },
+  "Public Contracts Scotland 2019-01-01 to 2019-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2020-01-01 to 2020-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2021-01-01 to 2021-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2022-01-01 to 2022-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2023-01-01 to 2023-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2024-01-01 to 2024-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2025-01-01 to 2025-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
+  },
+  "Public Contracts Scotland 2026-01-01 to 2026-12-31": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false,
+   "missed": 3
   }
  },
  "notices": [
@@ -426,6 +490,7 @@
    }
   },
   {
+   "first_published": "2025-03-25",
    "id": "117100-2026",
    "ocid": "ocds-h6vhtk-04f82e",
    "source": "Find a Tender",
@@ -463,7 +528,6 @@
     "procedure": "Open procedure",
     "next_tender": "2030-03-01"
    },
-   "first_published": "2025-03-25",
    "kinds": [
     "pre-market",
     "closed",
@@ -5787,6 +5851,7 @@
    ]
   },
   {
+   "first_published": "2025-05-28",
    "id": "091726-2026",
    "ocid": "ocds-h6vhtk-052777",
    "source": "Find a Tender",
@@ -5823,12 +5888,12 @@
     "vcse": true,
     "summary": "The Future Asylum Contracts Transformation (FACT), formerly Asylum Support and Accommodation Programme (ASAP), is a long-term transformation programme in the delivery of asylum support and accommodation services."
    },
-   "first_published": "2025-05-28",
    "kinds": [
     "pre-market"
    ]
   },
   {
+   "first_published": "2025-05-20",
    "id": "092001-2026",
    "ocid": "ocds-h6vhtk-0518ed",
    "source": "Find a Tender",
@@ -5869,7 +5934,6 @@
     "vcse": true,
     "bid_via": "the-chest.org.uk"
    },
-   "first_published": "2025-05-20",
    "kinds": [
     "pre-market",
     "award",
@@ -10566,6 +10630,7 @@
    ]
   },
   {
+   "first_published": "2025-05-23",
    "id": "065812-2026",
    "ocid": "ocds-h6vhtk-052403",
    "source": "Find a Tender",
@@ -10604,7 +10669,6 @@
     "bid_via": "solihull.my.site.com",
     "next_tender": "2030-10-01"
    },
-   "first_published": "2025-05-23",
    "kinds": [
     "pre-market",
     "closed",
@@ -11779,6 +11843,7 @@
    ]
   },
   {
+   "first_published": "2025-05-01",
    "id": "055793-2026",
    "ocid": "ocds-h6vhtk-050b42",
    "source": "Find a Tender",
@@ -11818,7 +11883,6 @@
     "bid_via": "supplyingthesouthwest.org.uk",
     "next_tender": "2030-04-01"
    },
-   "first_published": "2025-05-01",
    "kinds": [
     "pre-market",
     "award",
@@ -18294,6 +18358,7 @@
    ]
   },
   {
+   "first_published": "2025-04-17",
    "id": "012297-2026",
    "ocid": "ocds-h6vhtk-0504da",
    "source": "Find a Tender",
@@ -18330,7 +18395,6 @@
     "procedure": "Open procedure",
     "bid_via": "the-chest.org.uk"
    },
-   "first_published": "2025-04-17",
    "kinds": [
     "pre-market",
     "closed",
@@ -19979,6 +20043,7 @@
    ]
   },
   {
+   "first_published": "2021-02-03",
    "id": "001991-2026",
    "ocid": "ocds-h6vhtk-028fbf",
    "source": "Find a Tender",
@@ -20023,7 +20088,6 @@
     "bid_via": "publiccontractsscotland.gov.uk",
     "lots": 4
    },
-   "first_published": "2021-02-03",
    "kinds": [
     "closed",
     "pre-market",
@@ -22124,6 +22188,7 @@
    }
   },
   {
+   "first_published": "2025-05-27",
    "id": "075887-2025",
    "ocid": "ocds-h6vhtk-052743",
    "source": "Find a Tender",
@@ -22160,7 +22225,6 @@
     "max_end": "2035-08-31",
     "max_term_years": 10
    },
-   "first_published": "2025-05-27",
    "kinds": [
     "closed",
     "pre-market",
@@ -22426,6 +22490,7 @@
    ]
   },
   {
+   "first_published": "2025-03-28",
    "id": "074324-2025",
    "ocid": "ocds-h6vhtk-04f9e4",
    "source": "Find a Tender",
@@ -22460,7 +22525,6 @@
     "sme": true,
     "summary": "Provision of a Supported Living Placement for ID367026"
    },
-   "first_published": "2025-03-28",
    "awarded": "2025-03-25",
    "kinds": [
     "award"
@@ -22870,6 +22934,7 @@
    }
   },
   {
+   "first_published": "2025-03-04",
    "id": "068937-2025",
    "ocid": "ocds-h6vhtk-04e947",
    "source": "Find a Tender",
@@ -22911,7 +22976,6 @@
     "bid_via": "procontract.due-north.com",
     "next_tender": "2030-07-01"
    },
-   "first_published": "2025-03-04",
    "suppliers": [
     "PETERBOROUGH WOMEN'S AID"
    ],
@@ -25684,6 +25748,7 @@
    }
   },
   {
+   "first_published": "2025-04-25",
    "id": "052451-2025",
    "ocid": "ocds-h6vhtk-05074f",
    "source": "Find a Tender",
@@ -25722,7 +25787,6 @@
     "next_tender": "2028-01-17",
     "summary": "This service is for Supported Accommodation and Floating Support for People with Mental Health Needs in Newcastle upon Tyne, for single people and couples who are at risk of or are threatened with homelessness, or who are literally homeless."
    },
-   "first_published": "2025-04-25",
    "kinds": [
     "closed",
     "award"
@@ -26418,6 +26482,7 @@
    ]
   },
   {
+   "first_published": "2025-04-15",
    "id": "048216-2025",
    "ocid": "ocds-h6vhtk-050302",
    "source": "Find a Tender",
@@ -26456,7 +26521,6 @@
     "procedure": "Open procedure",
     "bid_via": "procontract.due-north.com"
    },
-   "first_published": "2025-04-15",
    "kinds": [
     "closed",
     "pre-market",
@@ -26837,6 +26901,7 @@
    }
   },
   {
+   "first_published": "2024-03-15",
    "id": "043874-2025",
    "ocid": "ocds-h6vhtk-0448d8",
    "source": "Find a Tender",
@@ -26866,7 +26931,6 @@
     "procedure": "Open procedure",
     "bid_via": "procontract.due-north.com"
    },
-   "first_published": "2024-03-15",
    "kinds": [
     "open",
     "award"
