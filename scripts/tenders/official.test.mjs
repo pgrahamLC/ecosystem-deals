@@ -178,6 +178,20 @@ test('readWindow follows the next link, retries a busy answer, carries on past a
   assert.equal(got.complete, true);
   assert.match(calls[0], /ocdsReleasePackages\?limit=100&updatedFrom=2026-12-01T00%3A00%3A00&updatedTo=2026-12-07T00%3A00%3A00/);
   assert.ok(calls.some((c) => /updatedTo=2026-12-02T11%3A00%3A00/.test(c)), 'asks again up to the oldest notice it has, plus an hour');
+  // The same five notices served oldest first, two pages at a time from the window start: the job moves the start on.
+  const asc = all.slice().reverse();
+  const fakeAsc = async (url) => {
+    const u = new URL(url);
+    const from = Date.parse(u.searchParams.get('updatedFrom') + 'Z');
+    const rows = asc.filter((r) => Date.parse(r.date) >= from);
+    const page = Number(u.searchParams.get('page') || 1);
+    const body = {releases: rows.slice((page - 1) * 2, page * 2), links: {}};
+    if (page === 1 && rows.length > 2) { u.searchParams.set('page', '2'); body.links.next = u.toString(); }
+    return {ok: true, status: 200, json: async () => body};
+  };
+  const up = await readWindow('fts', '2026-12-01T00:00:00', '2026-12-07T00:00:00', {fetch: fakeAsc, pause: 0});
+  assert.deepEqual(up.releases.map((r) => r.id).sort(), ['a', 'b', 'c', 'd', 'e'], 'oldest-first pages reach the end of the window too');
+  assert.equal(up.complete, true);
   await assert.rejects(readWindow('cf', 'a', 'b', {fetch: async () => ({ok: false, status: 403, headers: {get: () => null}}), pause: 0}), /Contracts Finder answered 403/);
 });
 

@@ -368,14 +368,23 @@ export async function readWindow(source, from, to, opts) {
     }
     throw new Error(s.name + ' did not answer after 8 tries');
   };
-  for (let round = 0; round < 200 && !complete; round++) {
-    let url = s.api + '?limit=100&' + s.from + '=' + encodeURIComponent(from) + '&' + s.to + '=' + encodeURIComponent(upTo);
-    let added = 0, oldest = null;
+  // A service may stop handing out pages partway through a long window. Each round notes the dates it reached, then
+  // asks again for the part of the window it has not reached: up to the oldest notice when the pages run newest
+  // first, from the newest notice when they run oldest first. It stops when a round brings nothing new.
+  let fromNow = from;
+  for (let round = 0; round < 2000 && !complete; round++) {
+    let url = s.api + '?limit=100&' + s.from + '=' + encodeURIComponent(fromNow) + '&' + s.to + '=' + encodeURIComponent(upTo);
+    let added = 0, oldest = null, newest = null, firstSeen = null, lastSeen = null;
     while (url && pages < (o.maxPages || 3000)) {
       const body = await getPage(url);
       list(body.releases).forEach((r) => {
         const when = Date.parse(r.date);
-        if (Number.isFinite(when) && (oldest == null || when < oldest)) oldest = when;
+        if (Number.isFinite(when)) {
+          if (oldest == null || when < oldest) oldest = when;
+          if (newest == null || when > newest) newest = when;
+          if (firstSeen == null) firstSeen = when;
+          lastSeen = when;
+        }
         const key = String(r.id || '') + '|' + String(r.date || '');
         if (seen.has(key)) return;
         seen.add(key);
@@ -390,7 +399,9 @@ export async function readWindow(source, from, to, opts) {
     if (url) break;
     if (!added || oldest == null) { complete = true; break; }
     // An hour's overlap, in case the two ends of the service disagree about time zones; repeats are skipped.
-    upTo = new Date(oldest + 3600000).toISOString().slice(0, 19);
+    if (firstSeen != null && lastSeen != null && lastSeen > firstSeen) fromNow = new Date(newest - 3600000).toISOString().slice(0, 19);
+    else upTo = new Date(oldest + 3600000).toISOString().slice(0, 19);
+    if (o.log) o.log(s.name + ': round ' + (round + 1) + ' reached ' + new Date(oldest).toISOString().slice(0, 16) + ' to ' + new Date(newest).toISOString().slice(0, 16) + ', ' + releases.length + ' notices so far');
     await sleep(o.pause == null ? 500 : o.pause);
   }
   return {releases: releases, pages: pages, complete: complete};
