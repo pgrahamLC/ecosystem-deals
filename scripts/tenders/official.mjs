@@ -391,7 +391,7 @@ export async function readMonths(source, from, to, opts) {
     for (const type of PCS_TYPES) {
       const url = s.api + '?dateFrom=' + mm + '&noticeType=' + type + '&outputType=0';
       let body = null;
-      for (let attempt = 0; attempt < 6 && !body; attempt++) {
+      for (let attempt = 0; attempt < 3 && !body; attempt++) {
         let response;
         try { response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}, signal: AbortSignal.timeout(o.timeoutMs || 60000)}); } catch (error) { if (o.log) o.log(s.name + ' ' + mm + ' type ' + type + ': ' + (error && error.name || 'error')); response = {ok: false, status: 599, headers: {get: () => null}}; }
         if (response.ok) { body = await response.json(); break; }
@@ -400,7 +400,12 @@ export async function readMonths(source, from, to, opts) {
         await sleep(Math.min(60, 5 * (attempt + 1)) * (o.pause === 0 ? 0 : 1000));
       }
       pages++;
-      if (!body) { missed.push(mm + ' type ' + type); continue; }
+      if (!body) {
+        missed.push(mm + ' type ' + type);
+        // If the service has not answered once in the first few tries, it is not reachable from here: say so and stop.
+        if (!releases.length && missed.length >= 3 && missed.length === pages) { if (o.log) o.log(s.name + ' is not answering; stopping'); return {releases: releases, pages: pages, complete: false, missed: missed, unreachable: true}; }
+        continue;
+      }
       const rows = list(body.releases).length ? list(body.releases) : list(body.records).map((r) => r.compiledRelease).filter(Boolean);
       rows.forEach((r) => { const key = String(r.id || '') + '|' + String(r.date || ''); if (!seen.has(key)) { seen.add(key); releases.push(r); } });
       await sleep(o.pause == null ? 300 : o.pause);
@@ -574,9 +579,9 @@ async function main() {
     if (!SOURCES[source] || !pFrom || !pTo) throw new Error('--history-part needs --source fts|cf, --from and --to');
     const got = await readWindow(source, pFrom + 'T00:00:00', pTo + 'T23:59:59', {log: (line) => console.log(line), maxPages: 100000});
     const found = collect({[source]: got.releases}, today);
-    const part = {source: SOURCES[source].name, from: pFrom, to: pTo, read: Object.assign({notices: found.stats[source].read, matched: found.stats[source].kept, left_out: found.stats[source].skipped}, {pages: got.pages, complete: got.complete}), notices: mergeHistory([], found.notices)};
+    const part = {source: SOURCES[source].name, from: pFrom, to: pTo, read: Object.assign({notices: found.stats[source].read, matched: found.stats[source].kept, left_out: found.stats[source].skipped}, {pages: got.pages, complete: got.complete, missed: (got.missed || []).length}), notices: mergeHistory([], found.notices)};
     fs.writeFileSync(arg('--out') || 'part.json', JSON.stringify(part) + '\n');
-    console.log(SOURCES[source].name + ' ' + pFrom + ' to ' + pTo + ': ' + got.releases.length + ' read, ' + part.notices.length + ' kept, complete ' + got.complete);
+    console.log(SOURCES[source].name + ' ' + pFrom + ' to ' + pTo + ': ' + got.releases.length + ' read, ' + part.notices.length + ' kept, complete ' + got.complete + (got.missed ? ', missed ' + got.missed.length + ' month-types' + (got.unreachable ? ', not answering' : '') : ''));
     return;
   }
   // Start two days before the last pull, so nothing published late is missed. First run: 60 days.
