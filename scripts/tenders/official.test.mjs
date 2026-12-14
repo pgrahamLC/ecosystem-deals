@@ -1,7 +1,7 @@
 // node --test scripts/tenders/official.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
+import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, mergeHistory, lotSuppliersOf, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
 
 const TODAY = '2026-12-07';
 // A Find a Tender release, cut down to the fields the job reads.
@@ -232,4 +232,45 @@ test('a re-read fills in the detail and keeps a notice it cannot reach', async (
   assert.equal(out.notices[0].detail.procedure, 'Open procedure');
   assert.equal(out.notices[0].first_seen, '2026-11-01', 'the first sighting is kept');
   assert.equal(out.notices[1].title, 'Gone');
+});
+
+test('Teesside is in: a TS postcode or a North East code counts', () => {
+  assert.equal(regionOfPostcode('TS1 2AA'), 'UKC');
+  assert.equal(regionOfCode('UKC11'), 'UKC');
+  assert.equal(regionOfName('North East'), 'UKC');
+});
+
+test('every supplier is kept, with who won which lot', () => {
+  const r = fts({tag: ['award'], awards: [
+    {id: 'a1', status: 'active', relatedLots: ['1'], suppliers: [{name: 'Alpha Homes'}, {name: 'Beta Living'}]},
+    {id: 'a2', status: 'active', relatedLots: ['2'], suppliers: [{name: 'Beta Living'}, {name: 'C1'}, {name: 'C2'}, {name: 'C3'}, {name: 'C4'}, {name: 'C5'}, {name: 'C6'}, {name: 'C7'}]}
+  ]});
+  r.tender = Object.assign({}, r.tender, {lots: [{id: '1', title: 'Families'}, {id: '2', title: 'Lot 2'}]});
+  const n = normalise(r, 'fts', TODAY).notice;
+  assert.equal(n.suppliers.length, 9);
+  assert.deepEqual(n.lot_suppliers['Lot 1: Families'], ['Alpha Homes', 'Beta Living']);
+  assert.equal(n.lot_suppliers['Lot 2'].length, 8);
+  assert.equal(lotSuppliersOf({tender: {lots: [{id: '1'}]}}, []), null);
+});
+
+test('the wider words catch hostels, refuges, leasing and community accommodation', () => {
+  assert.deepEqual(matchOf('Provision of Community Accommodation Services'), ['community accommodation']);
+  assert.ok(matchOf('Lease and repair scheme').includes('leased accommodation'));
+  assert.ok(matchOf('Domestic abuse refuge').includes('refuge'));
+  assert.ok(matchOf('Young persons hostel').includes('hostel'));
+});
+
+test('the archive keeps every procurement whatever its age, and the newest notice fills in on top of the tender', () => {
+  const tender = {id: 't1', ocid: 'o1', source: 'Find a Tender', kind: 'open', title: 'TA framework', published: '2021-03-01', updated: '2021-03-01T00:00:00Z', deadline: '2021-04-01', value: 5000000, detail: {lots: 3}};
+  const award = {id: 'a1', ocid: 'o1', source: 'Find a Tender', kind: 'award', title: 'TA framework', published: '2021-09-01', updated: '2021-09-01T00:00:00Z', suppliers: ['X'], value: null, detail: {starts: '2021-10-01'}};
+  const old = {id: 'z', ocid: 'o2', source: 'Contracts Finder', kind: 'award', title: 'Hostel', published: '2021-01-05'};
+  const rows = mergeHistory([tender, old], [award]);
+  assert.equal(rows.length, 2);
+  const row = rows.find((r) => r.ocid === 'o1');
+  assert.equal(row.kind, 'award');
+  assert.equal(row.value, 5000000);
+  assert.equal(row.deadline, '2021-04-01');
+  assert.equal(row.first_published, '2021-03-01');
+  assert.deepEqual(row.detail, {lots: 3, starts: '2021-10-01'});
+  assert.deepEqual(row.kinds.sort(), ['award', 'open']);
 });
