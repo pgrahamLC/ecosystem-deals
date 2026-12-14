@@ -66,7 +66,7 @@ jobs:
           node-version: '22'
       - name: Skip a source not listed for this run
         id: want
-        run: if grep -qw '${{ matrix.source }}' scripts/tenders/backfill-sources.txt; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
+        run: if grep -v '^#' scripts/tenders/backfill-sources.txt | grep -qw '${{ matrix.source }}'; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - name: Read ${{ matrix.source }} ${{ matrix.from }} to ${{ matrix.to }}
         if: steps.want.outputs.run == 'true'
         run: node scripts/tenders/official.mjs --history-part --source ${{ matrix.source }} --from ${{ matrix.from }} --to ${{ matrix.to }} --out part-${{ matrix.source }}-${{ matrix.from }}.json
