@@ -8,7 +8,7 @@
   const LCP = window.LCP, S = LCP.S, AM = window.AreaModel, FS = window.FrameworkSuppliers;
   const esc = LCP.esc, money = LCP.money, day = LCP.day, pill = LCP.pill;
   const GAP = '<span class="gapv">Not published</span>';
-  const FF = {region: ''};
+  const FF = {region: '', sup: '', win: '', term: '', winBy: 'awards'};
   const link = function (url, text) { return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(text) + ' ↗</a>' : esc(text); };
   const n0 = function (v) { return Number(v || 0).toLocaleString('en-GB'); };
   function card(title, note, body) {
@@ -19,7 +19,9 @@
   }
   const H = function (t) { return {t: t}; }, N = function (t) { return {t: t, n: true}; };
   const td = function (v) { return '<td class="n">' + v + '</td>'; };
-  const regionName = function (r) { return (AM && AM.REGION_NAMES[r]) || r; };
+  // Wider regions used by data/contract-coverage.json for national contracts.
+  const WIDER = {NW: 'North West (wider)', WM: 'West Midlands (wider)', SC: 'Scotland (wider)'};
+  const regionName = function (r) { return (AM && AM.REGION_NAMES[r]) || WIDER[r] || r; };
   function stage(fw) {
     const E = window.EngineModel;
     if (E && E.stageOf) return E.stageOf(fw);
@@ -59,32 +61,47 @@
       + '</div>';
 
     const pick = '<div class="area-top"><div><h2 class="area-name">Contracts and tenders</h2><div class="sub">' + esc(scope) + '</div></div><select data-ff="region"><option value="">All regions</option>'
-      + regions.map(function (g) { return '<option value="' + esc(g.code) + '"' + (g.code === FF.region ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join('') + '</select></div>';
+      + regions.map(function (g) { return '<option value="' + esc(g.code) + '"' + (g.code === FF.region ? ' selected' : '') + '>' + esc(regionName(g.code)) + '</option>'; }).join('') + '</select></div>';
 
-    const maxR = Math.max.apply(null, regions.map(function (g) { return g.count; }).concat([1]));
-    const regCard = card('Frameworks by area', 'Pick an area to filter the page', table([H('Area'), H('Frameworks'), N('Open now'), N('Upcoming'), N('Live, closed to new'), N('Closed or unknown'), N('Stated value')],
-      regions.map(function (g) {
-        const w = Math.max(2, Math.round(g.count / maxR * 100));
-        return '<tr' + (g.code === FF.region ? ' class="me"' : '') + '><td><a href="#" data-ff-region="' + esc(g.code) + '"><b>' + esc(g.name) + '</b></a></td><td style="min-width:160px"><div class="bars"><div class="row one"><span class="trk"><span class="fill" style="width:' + w + '%"></span></span><span class="val">' + g.count + '</span></div></div></td>'
-          + td(n0(g.open)) + td(n0(g.upcoming)) + td(n0(g.live)) + td(n0(g.other)) + td(g.valued ? money(g.value) : GAP) + '</tr>';
-      })) + srcLine(reg));
+    const byStage = {};
+    shown.forEach(function (x) { const st = stage(x.fw); const g = byStage[st.key] || (byStage[st.key] = {key: st.key, label: st.label, n: 0}); g.n++; });
+    const stageRows = ['tender', 'open', 'forthcoming', 'live', 'unknown', 'closed'].filter(function (k) { return byStage[k]; }).map(function (k) { const g = byStage[k]; return {key: k, label: g.label, n: g.n, val: n0(g.n)}; });
+    const regCard = card('Frameworks by area', 'Click an area to filter the page', rank(regions.map(function (g) {
+      return {key: g.code, label: regionName(g.code), n: g.count, val: g.count + (g.open ? ' · ' + g.open + ' open' : ''), tip: regionName(g.code) + ': ' + g.count + ' frameworks, ' + g.open + ' open now, ' + g.upcoming + ' upcoming, ' + g.live + ' live' + (g.valued ? ', ' + money(g.value) + ' stated' : '')};
+    }), 'ff-region', FF.region) + srcLine(reg));
+    const stageCard = card('Where they stand', esc(scope), rank(stageRows, '', '') + '<p class="src">Stage from each framework\'s status in the weekly sweep.</p>');
 
-    const fwCard = card('Frameworks and who is on them', n0(shown.length) + ' frameworks', table([H('Framework'), H('Buyer'), H('Areas'), H('Stage'), N('Value'), N('Suppliers')],
-      shown.map(function (x) {
-        return '<tr><td><b>' + fwLink(x.i, x.fw.name) + '</b></td><td>' + esc(x.fw.buyer || '') + '</td><td>' + esc((x.fw.regions || []).map(regionName).join(', ')) + '</td><td>' + stagePill(x.fw) + '</td>' + td(value(x.fw)) + td(supplierCell(x.p)) + '</tr>';
-      })) + srcLine(reg));
+    // Suppliers on the most frameworks: ranked chart, the picked one opens beside it.
+    const supPick = sups.find(function (x) { return x.key === FF.sup; }) || sups[0];
+    const supChart = sups.length ? rank(sups.slice(0, 12).map(function (x) { return {key: x.key, label: x.name, n: x.count, val: x.count + ' framework' + (x.count === 1 ? '' : 's'), tip: x.name + ': ' + x.frameworks.map(function (f) { return f.name; }).join('; ')}; }), 'ff-sup', supPick && supPick.key)
+      + fold('All ' + sups.length + ' suppliers', table([H('Supplier'), N('Frameworks'), H('Areas')], sups.map(function (x) { return '<tr><td>' + supLink(x) + '</td>' + td(x.count) + '<td>' + esc(x.regions.map(regionName).join(', ')) + '</td></tr>'; })))
+      : '<p class="gapv">No supplier names are recorded for the frameworks shown.</p>';
+    const supPanel = supPick ? card(esc(supPick.name), 'On ' + supPick.count + ' framework' + (supPick.count === 1 ? '' : 's') + ' · <a href="#intel/contracts/supplier/' + esc(supPick.key) + '">Full page</a>',
+      '<ul class="list">' + supPick.frameworks.map(function (f) { const fw = reg.items[f.index]; return '<li><div class="main">' + fwLink(f.index, fw.name) + '<div class="d">' + esc(fw.buyer || '') + ' · ' + esc((fw.regions || []).map(regionName).join(', ')) + '</div></div><div>' + stagePill(fw) + '</div></li>'; }).join('') + '</ul>') : '';
+    const supRow = '<div class="grid g2">' + card('Suppliers on the most frameworks', sups.length + ' firms named · click a bar', supChart + srcLine(reg)) + supPanel + '</div>';
 
-    const maxS = Math.max.apply(null, sups.map(function (s) { return s.count; }).concat([1]));
-    const supCard = card('Suppliers on the frameworks', n0(sups.length) + ' firms', sups.length ? table([H('Supplier'), H('Frameworks'), H('Areas'), H('On')],
-      sups.map(function (s) {
-        const w = Math.max(2, Math.round(s.count / maxS * 100));
-        return '<tr><td><b>' + supLink(s) + '</b></td><td style="min-width:140px"><div class="bars"><div class="row one"><span class="trk"><span class="fill" style="width:' + w + '%"></span></span><span class="val">' + s.count + '</span></div></div></td><td>' + esc(s.regions.map(regionName).join(', ')) + '</td><td>'
-          + s.frameworks.map(function (f) { return fwLink(f.index, f.name); }).join('<br>') + '</td></tr>';
-      })) + srcLine(reg) : '<p class="gapv">No supplier names are recorded for the frameworks shown.</p>');
+    // Frameworks list: the first rows, the rest in a fold.
+    const fwRow = function (x) { return '<tr><td><b>' + fwLink(x.i, x.fw.name) + '</b><div class="d">' + esc(x.fw.buyer || '') + '</div></td><td>' + esc((x.fw.regions || []).map(regionName).join(', ')) + '</td><td>' + stagePill(x.fw) + '</td>' + td(value(x.fw)) + td(supplierCell(x.p)) + '</tr>'; };
+    const fwHead = [H('Framework'), H('Areas'), H('Stage'), N('Value'), N('Suppliers')];
+    const order = shown.slice().sort(function (a, b) { return (b.p.names.length - a.p.names.length) || ((+b.fw.value_gbp || 0) - (+a.fw.value_gbp || 0)); });
+    const fwCard = card('Frameworks and who is on them', n0(shown.length) + ' frameworks · most suppliers first', table(fwHead, order.slice(0, 10).map(fwRow))
+      + (order.length > 10 ? fold('All ' + order.length + ' frameworks', table(fwHead, order.slice(10).map(fwRow))) : '') + srcLine(reg));
 
     const t = tenders();
-    return pick + kp + regCard + fwCard + supCard + winnersCard(t, reg) + leaseCard(t && t.bip);
+    return pick + kp + '<div class="grid g2">' + regCard + stageCard + '</div>' + winnersRow(t, reg) + supRow + leaseRow(t && t.bip) + fwCard;
   }
+
+  // Ranked horizontal bars, one hue. Each row is a button; the picked row is highlighted.
+  function rank(rows, attr, sel) {
+    const max = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat([1]));
+    return '<div class="bars rank">' + rows.map(function (r) {
+      const w = Math.max(2, Math.round(r.n / max * 100));
+      const inner = '<span class="lab">' + esc(r.label) + '</span><span class="trk"><span class="fill" style="width:' + w + '%"></span></span><span class="val">' + esc(r.val) + '</span>';
+      return attr ? '<button type="button" class="row' + (r.key === sel ? ' sel' : '') + '" data-' + attr + '="' + esc(r.key) + '" title="' + esc(r.tip || r.label) + '">' + inner + '</button>'
+        : '<div class="row" title="' + esc(r.tip || r.label) + '">' + inner + '</div>';
+    }).join('') + '</div>';
+  }
+  function fold(label, body) { return '<details class="fx more"><summary>' + esc(label) + '</summary>' + body + '</details>'; }
 
   function frameworkPage(reg, i) {
     const fw = reg.items[i];
@@ -133,26 +150,28 @@
     }
     return S.tenderFiles || null;
   }
-  function leaseCard(bip) {
+  function leaseRow(bip) {
     const E = window.EngineModel;
     if (!E || !E.contractBook || !S.R) return '';
     const book = E.contractBook(S.R, bip);
-    const rows = book.lease_terms.map(function (t) {
-      const list = t.items.length ? '<ul class="list">' + t.items.map(function (it) { return '<li><div class="main"><b>' + esc(it.name) + '</b><div class="d">' + esc(it.buyer || '') + '</div></div><div style="max-width:55%">' + esc(it.text) + '</div></li>'; }).join('') + '</ul>' : '<p class="gapv">No contract states it.</p>';
-      return '<details class="fx"><summary><b>' + esc(t.label) + '</b> · ' + t.count + ' of ' + book.current + '</summary>' + list + '</details>';
-    }).join('');
-    return card('Lease terms: what is published', 'Of ' + book.current + ' live and upcoming contracts · click a term', rows + '<p class="src">Source: the lease terms recorded on each framework in the weekly sweep. A term not listed was not published by the buyer.</p>');
+    const terms = book.lease_terms.slice().sort(function (a, b) { return b.count - a.count; });
+    const pickT = terms.find(function (x) { return x.key === FF.term; }) || terms[0];
+    const chart = rank(terms.map(function (x) { return {key: x.key, label: x.label, n: x.count, val: x.count + ' of ' + book.current}; }), 'ff-term', pickT && pickT.key);
+    const panel = pickT ? card(esc(pickT.label), pickT.count + ' of ' + book.current + ' contracts state it', pickT.items.length ? '<ul class="list">' + pickT.items.map(function (it) { return '<li><div class="main"><b>' + esc(it.name) + '</b><div class="d">' + esc(it.buyer || '') + '</div></div><div class="said">' + esc(it.text) + '</div></li>'; }).join('') + '</ul>' : '<p class="gapv">No contract states it.</p>') : '';
+    return '<div class="grid g2">' + card('Lease terms: what is published', 'Of ' + book.current + ' live and upcoming contracts · click a bar', chart + '<p class="src">Source: the lease terms recorded on each framework in the weekly sweep. A term not listed was not published by the buyer.</p>') + panel + '</div>';
   }
-  function winnersCard(t, reg) {
+  function winnersRow(t, reg) {
     const E = window.EngineModel;
     if (!t) return card('Who is winning contract awards', '', '<p class="gapv">Loading the tender notices.</p>');
     if (!E || !E.tenderBook || !S.R) return '';
     const book = E.tenderBook(S.R, t.bip, t.official);
     const onFw = {};
-    FS.suppliers(reg).forEach(function (s) { onFw[s.key] = s; });
+    FS.suppliers(reg).forEach(function (x) { onFw[x.key] = x; });
     const m = {};
+    let total = 0;
     (book.awards || []).forEach(function (a) {
       const list = a.suppliers || [];
+      if (list.length === 1) total += +a.value || 0;
       list.forEach(function (name) {
         const key = FS.keyOf(name);
         if (!key) return;
@@ -162,16 +181,23 @@
         if (a.buyer && w.buyers.indexOf(a.buyer) < 0) w.buyers.push(a.buyer);
       });
     });
-    const ws = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.awards.length - a.awards.length || b.value - a.value || a.name.localeCompare(b.name); });
+    const ws = Object.keys(m).map(function (k) { return m[k]; });
     if (!ws.length) return card('Who is winning contract awards', '', '<p class="gapv">No award notice names a supplier yet.</p>');
-    const body = ws.map(function (w) {
-      const fw = onFw[w.key];
-      const lines = '<ul class="list">' + w.awards.map(function (a) { return '<li><div class="main">' + link(a.url, a.title) + '<div class="d">' + esc(a.buyer || '') + (a.awarded || a.published ? ' · awarded ' + day(a.awarded || a.published) : '') + ((a.suppliers || []).length > 1 ? ' · shared with ' + (a.suppliers.length - 1) + ' other' + (a.suppliers.length > 2 ? 's' : '') : '') + '</div></div><div>' + (typeof a.value === 'number' && a.value ? money(a.value) : GAP) + '</div></li>'; }).join('') + '</ul>';
-      return '<details class="fx"><summary><b>' + esc(w.name) + '</b> · ' + w.awards.length + ' award' + (w.awards.length === 1 ? '' : 's') + (w.value ? ' · ' + money(w.value) : '') + (w.shared ? ' · ' + w.shared + ' shared' : '') + ' · ' + esc(w.buyers.slice(0, 2).join(', ')) + (w.buyers.length > 2 ? ' +' + (w.buyers.length - 2) : '')
-        + (fw ? ' · also on <a href="#intel/contracts/supplier/' + esc(fw.key) + '">' + fw.count + ' framework' + (fw.count === 1 ? '' : 's') + '</a>' : '') + '</summary>' + lines + '</details>';
-    }).join('');
-    return card('Who is winning contract awards', ws.length + ' suppliers · ' + (book.awards || []).length + ' awards · click a supplier', body
-      + '<p class="src">Source: award notices from Find a Tender and Contracts Finder' + (book.checked && book.checked.official ? ', checked ' + day(book.checked.official) : '') + '. A shared award is counted for each supplier and its value is not split or added.</p>');
+    const by = FF.winBy === 'value' ? 'value' : 'awards';
+    ws.sort(by === 'value' ? function (a, b) { return b.value - a.value || b.awards.length - a.awards.length; } : function (a, b) { return b.awards.length - a.awards.length || b.value - a.value || a.name.localeCompare(b.name); });
+    const top5 = ws.slice().sort(function (a, b) { return b.value - a.value; }).slice(0, 5).reduce(function (s, w) { return s + w.value; }, 0);
+    const kp = '<div class="kpis k4">' + LCP.kpi('Awards', n0((book.awards || []).length), 'Last four months') + LCP.kpi('Suppliers', n0(ws.length), 'Named on the awards')
+      + LCP.kpi('Value, sole awards', money(total), 'Shared awards not split') + LCP.kpi('Top 5 share', total ? Math.round(top5 / total * 100) + '%' : 'Not stated', 'Of sole-award value') + '</div>';
+    const pickW = ws.find(function (x) { return x.key === FF.win; }) || ws[0];
+    const seg = '<div class="seg"><button type="button" data-ff-by="awards"' + (by === 'awards' ? ' class="on"' : '') + '>By awards</button><button type="button" data-ff-by="value"' + (by === 'value' ? ' class="on"' : '') + '>By value</button></div>';
+    const rows = ws.slice(0, 10).map(function (w) { return {key: w.key, label: w.name, n: by === 'value' ? w.value : w.awards.length, val: by === 'value' ? (w.value ? money(w.value) : 'Shared only') : w.awards.length + (w.value ? ' · ' + money(w.value) : ''), tip: w.name + ': ' + w.awards.length + ' awards, ' + w.buyers.join(', ')}; });
+    const chart = '<div style="margin-bottom:10px">' + seg + '</div>' + rank(rows, 'ff-win', pickW.key)
+      + fold('All ' + ws.length + ' suppliers', table([H('Supplier'), N('Awards'), N('Value'), H('Buyers')], ws.map(function (w) { return '<tr><td><a href="#" data-ff-win="' + esc(w.key) + '">' + esc(w.name) + '</a></td>' + td(w.awards.length) + td(w.value ? money(w.value) : GAP) + '<td>' + esc(w.buyers.join(', ')) + '</td></tr>'; })))
+      + '<p class="src">Source: award notices from Find a Tender and Contracts Finder' + (book.checked && book.checked.official ? ', checked ' + day(book.checked.official) : '') + '. A shared award is counted for each supplier and its value is not split or added.</p>';
+    const fw = onFw[pickW.key];
+    const panel = card(esc(pickW.name), pickW.awards.length + ' award' + (pickW.awards.length === 1 ? '' : 's') + (pickW.value ? ' · ' + money(pickW.value) : '') + (fw ? ' · also on <a href="#intel/contracts/supplier/' + esc(fw.key) + '">' + fw.count + ' framework' + (fw.count === 1 ? '' : 's') + '</a>' : ''),
+      '<ul class="list">' + pickW.awards.map(function (a) { return '<li><div class="main">' + link(a.url, a.title) + '<div class="d">' + esc(a.buyer || '') + (a.awarded || a.published ? ' · awarded ' + day(a.awarded || a.published) : '') + ((a.suppliers || []).length > 1 ? ' · shared with ' + (a.suppliers.length - 1) + ' other' + (a.suppliers.length > 2 ? 's' : '') : '') + '</div></div><div>' + (typeof a.value === 'number' && a.value ? money(a.value) : GAP) + '</div></li>'; }).join('') + '</ul>');
+    return '<h3 class="area-h3">Who is winning contract awards</h3>' + kp + '<div class="grid g2">' + card('Top suppliers', 'Click a bar for its awards', chart) + panel + '</div>';
   }
 
   LCP.frameworksTab = function (args) {
@@ -185,5 +211,7 @@
   LCP.frameworksAfter = function () {
     document.querySelectorAll('[data-ff]').forEach(function (s) { s.onchange = function () { FF[s.dataset.ff] = s.value; LCP.route(); }; });
     document.querySelectorAll('[data-ff-region]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); FF.region = FF.region === a.dataset.ffRegion ? '' : a.dataset.ffRegion; LCP.route(); }; });
+    const set = function (attr, k, toggle) { document.querySelectorAll('[data-' + attr + ']').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); const v = a.getAttribute('data-' + attr); FF[k] = toggle && FF[k] === v ? '' : v; LCP.route(); }; }); };
+    set('ff-sup', 'sup'); set('ff-win', 'win'); set('ff-term', 'term'); set('ff-by', 'winBy');
   };
 })();

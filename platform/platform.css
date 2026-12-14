@@ -264,3 +264,14 @@ details.fx{border-bottom:1px solid var(--line-2);padding:8px 0}
 details.fx>summary{cursor:pointer;font-size:13px;color:var(--ink-2)}
 details.fx>summary b{color:var(--ink)}
 details.fx .list{margin:6px 0 4px 16px}
+.bars.rank{gap:4px}
+.bars.rank .row{grid-template-columns:minmax(120px,210px) minmax(40px,1fr) auto;width:100%;border:0;background:none;padding:4px 6px;border-radius:6px;font:inherit;font-size:13px;text-align:left;cursor:default}
+.bars.rank button.row{cursor:pointer}
+.bars.rank button.row:hover{background:var(--line-2)}
+.bars.rank .row.sel{background:var(--neutral-bg)}
+.bars.rank .row.sel .lab{color:var(--navy);font-weight:600}
+.bars.rank .row.sel .fill{background:var(--accent)}
+details.fx.more{border:0;padding:10px 0 0}
+details.fx.more>summary{color:var(--navy);font-weight:600}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.list .said{max-width:55%;font-size:13px;color:var(--ink-2)}
