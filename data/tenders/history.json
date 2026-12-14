@@ -3,7 +3,7 @@
  "built": "2026-12-14",
  "window": {
   "from": "2021-01-01",
-  "to": "2024-06-30"
+  "to": "2024-12-31"
  },
  "search": "Every notice published or updated in the window, kept when its title or description mentions: temporary accommodation, emergency accommodation, supported accommodation, supported housing, supported lodgings, asylum accommodation, homeless accommodation, nightly paid accommodation, safe accommodation, move-on accommodation, private sector leasing, housing related support, accommodation based support, community accommodation, approved premises, hostel, refuge, housing first, bed and breakfast, hotel accommodation, supported living, leased accommodation, accommodation for young people. Regions: North East, North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. Nothing is dropped for age.",
  "read": {
@@ -66,22 +66,298 @@
    },
    "pages": 23,
    "complete": true
+  },
+  "Find a Tender 2024-07-01 to 2024-12-31": {
+   "notices": 4257,
+   "matched": 25,
+   "left_out": {
+    "outside our regions": 56,
+    "works or goods": 11
+   },
+   "pages": 47,
+   "complete": true
   }
  },
  "notices": [
   {
+   "first_published": "2024-12-23",
+   "id": "041410-2024",
+   "ocid": "ocds-h6vhtk-04cca5",
+   "source": "Find a Tender",
+   "title": "HH108-24-HB Adult Social Care Commissioning Flexible Framework",
+   "buyer": "NHS Highland",
+   "value": 112000000,
+   "published": "2024-12-23",
+   "updated": "2024-12-23T13:40:05Z",
+   "deadline": "2025-03-31",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/041410-2024",
+   "area": "Inverness",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "lots": 4,
+    "procedure": "Procedure involving negotiations",
+    "summary": "NHS Highland, as the Lead Agency for Integrated Health and Social Care for Adults under the Highland Health and Social Care Partnership (HHSCP), is required to commission Adult Social Care Services across the Highland Council area."
+   }
+  },
+  {
+   "first_published": "2024-12-23",
+   "id": "041444-2024",
+   "ocid": "ocds-h6vhtk-04ccb7",
+   "source": "Find a Tender",
+   "title": "GMCA 1386 - Greater Manchester Housing First and Rough Sleepers Accommodation Programme",
+   "buyer": "Greater Manchester Combined Authority",
+   "value": 14000000,
+   "published": "2024-12-23",
+   "updated": "2024-12-23T15:38:23Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/041444-2024",
+   "area": "Manchester",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "homeless accommodation",
+    "housing first"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "summary": "The Greater Manchester Combined Authority (GMCA) is issuing a Prior Information Notice (PIN) for Housing First programme and the Rough Sleeper Accommodation Programme (RSAP)."
+   }
+  },
+  {
+   "first_published": "2024-12-23",
+   "id": "041477-2024",
+   "ocid": "ocds-h6vhtk-04ccca",
+   "source": "Find a Tender",
+   "title": "Provision of Short Term Supported Accommodation Services for People with Complex Needs in Preston",
+   "buyer": "Lancashire County Council",
+   "value": null,
+   "published": "2024-12-23",
+   "updated": "2024-12-23T17:22:32Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/041477-2024",
+   "area": "Preston",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported accommodation",
+    "supported housing"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "summary": "The Complex Needs Housing Contract aims to provide opportunities for behaviour change, health improvements and to deliver positive outcomes for individuals with Complex Needs, families and communities. The Authority is working in partnership with Preston City Council (PCC)."
+   }
+  },
+  {
+   "first_published": "2024-12-11",
+   "id": "039977-2024",
+   "ocid": "ocds-h6vhtk-04c740",
+   "source": "Find a Tender",
+   "title": "Private Rented Sector Leased Accommodation",
+   "buyer": "Sandwell Metropolitan Borough Council",
+   "value": 2000000,
+   "published": "2024-12-11",
+   "updated": "2024-12-11T16:03:43Z",
+   "deadline": "2025-01-15",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/039977-2024",
+   "area": "Oldbury",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "temporary accommodation",
+    "homeless accommodation",
+    "leased accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "55250000",
+    "98341000"
+   ],
+   "detail": {
+    "starts": "2025-03-01",
+    "ends": "2027-02-28",
+    "term_years": 2,
+    "procedure": "Open procedure",
+    "bid_via": "in-tendhost.co.uk",
+    "summary": "The requirement is for the provision of private rented sector properties leased to the council for the provision of short- and medium-term accommodation for families who are homeless. The properties must meet a minimum specification as detailed within this tender."
+   }
+  },
+  {
+   "first_published": "2024-11-28",
+   "id": "038433-2024",
+   "ocid": "ocds-h6vhtk-04959d",
+   "source": "Find a Tender",
+   "title": "Cupar Core and Cluster (Tailabout) Service",
+   "buyer": "Fife Council",
+   "value": 688500,
+   "published": "2024-11-28",
+   "updated": "2024-11-28T12:16:21Z",
+   "deadline": "2025-01-06",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/038433-2024",
+   "area": "Glenrothes",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85300000",
+    "85000000",
+    "85310000"
+   ],
+   "detail": {
+    "starts": "2025-03-17",
+    "ends": "2030-03-16",
+    "term_years": 5,
+    "renewal": "The option to extend for a further 12 months is built into the Contract. This is likely to be an ongoing requirement.",
+    "procedure": "Open procedure",
+    "bid_via": "publiccontractsscotland.gov.uk",
+    "summary": "The H&SCP wishes to commission a service for the provision of care and support of a group of 12 individuals (this includes one vacancy which is in the process of being filled) with a severe and enduring mental illness/disorders that often disrupts major areas of their life, including relationships,…"
+   }
+  },
+  {
+   "first_published": "2024-11-28",
+   "id": "038480-2024",
+   "ocid": "ocds-h6vhtk-04c0d7",
+   "source": "Find a Tender",
+   "title": "Supported Accommodation for Young People aged 16 to 21 Years",
+   "buyer": "Sunderland City Council",
+   "value": 5500000,
+   "published": "2024-11-28",
+   "updated": "2024-11-28T14:57:02Z",
+   "deadline": "2025-01-14",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/038480-2024",
+   "area": "Sunderland",
+   "region": "UKC",
+   "regions": [
+    "UKC"
+   ],
+   "matched": [
+    "supported accommodation",
+    "accommodation for young people"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85311000"
+   ],
+   "detail": {
+    "renewal": "Renewal of Services",
+    "lots": 4,
+    "procedure": "Open procedure",
+    "bid_via": "open-uk.org",
+    "summary": "Together for Children are seeking to award multiple contracts (Accommodation Schemes) for the provision of Supported Accommodation for Young People Aged 16 - 21 Years for Shared or Group Living."
+   }
+  },
+  {
+   "first_published": "2024-11-25",
+   "id": "037983-2024",
+   "ocid": "ocds-h6vhtk-04be5b",
+   "source": "Find a Tender",
+   "title": "The Provision of Temporary Accommodation via a Framework Agreement",
+   "buyer": "Clackmannanshire Council",
+   "value": 857080,
+   "published": "2024-11-25",
+   "updated": "2024-11-25T12:18:42Z",
+   "deadline": "2025-01-10",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/037983-2024",
+   "area": "Alloa",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "70333000"
+   ],
+   "detail": {
+    "renewal": "Up to 12 month extension",
+    "lots": 3,
+    "procedure": "Open procedure",
+    "bid_via": "publiccontractsscotland.gov.uk",
+    "summary": "Clackmannanshire Council are looking to enter into a Framework Agreement with a number of proprietors in order to offer a selection of temporary accommodation provision to individual , couples and occasionally families who present as homeless to the council."
+   }
+  },
+  {
+   "first_published": "2024-11-22",
+   "id": "037930-2024",
+   "ocid": "ocds-h6vhtk-04be41",
+   "source": "Find a Tender",
+   "title": "Tender for Accommodation based support service for children in care and care leavers aged 16-25",
+   "buyer": "Herefordshire Council",
+   "value": 1864765,
+   "published": "2024-11-22",
+   "updated": "2024-11-22T20:16:03Z",
+   "deadline": "2024-12-24",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/037930-2024",
+   "area": "Hereford",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "accommodation based support"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85300000"
+   ],
+   "detail": {
+    "starts": "2025-01-28",
+    "ends": "2028-03-31",
+    "term_years": 3.2,
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "Herefordshire Council is seeking to appoint a service provider to deliver an accommodation based support service for children in care and care leavers aged 16-25."
+   }
+  },
+  {
    "first_published": "2024-06-28",
-   "id": "019738-2024",
+   "id": "036954-2024",
    "ocid": "ocds-h6vhtk-047331",
    "source": "Find a Tender",
    "title": "Supported Living Services for Individuals with a Learning Disability, Autistic Spectrum Conditions and/or Mental Health Conditions (aged 16+)",
    "buyer": "Staffordshire County Council",
    "value": 93860000,
-   "published": "2024-06-28",
-   "updated": "2024-06-28T08:12:03+01:00",
+   "published": "2024-11-15",
+   "updated": "2024-11-15T10:04:41Z",
    "deadline": "2025-06-30",
-   "kind": "closed",
-   "url": "https://www.find-tender.service.gov.uk/Notice/019738-2024",
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/036954-2024",
    "area": "Stafford",
    "region": "UKG",
    "regions": [
@@ -97,444 +373,140 @@
    "detail": {
     "procedure": "Restricted procedure",
     "bid_via": "supplierlive.proactisp2p.com",
-    "summary": "The Council invites suppliers to join a light touch regime dynamic purchasing system (LTR DPS) for supported living services for individuals with a learning disability, autistic spectrum conditions and/or mental health conditions (aged 16+)."
-   }
-  },
-  {
-   "first_published": "2024-06-28",
-   "id": "019839-2024",
-   "ocid": "ocds-h6vhtk-040b20",
-   "source": "Find a Tender",
-   "title": "Flexible Framework for the Provision of Supported Living and Community Based Support Services for Adults with Social Care Needs",
-   "buyer": "Renfrewshire Council",
-   "value": 210000000,
-   "published": "2024-06-28",
-   "updated": "2024-06-28T15:06:15+01:00",
-   "deadline": "2024-07-29",
-   "kind": "closed",
-   "url": "https://www.find-tender.service.gov.uk/Notice/019839-2024",
-   "area": "Paisley",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "supported living"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85000000",
-    "85300000",
-    "85310000",
-    "98000000"
-   ],
-   "detail": {
-    "procedure": "Open procedure",
-    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
-    "summary": "Renfrewshire Council (the Council) is seeking to establish a multi–Provider Flexible Framework Agreement (Flexible Framework) for the Provision of Supported Living and Community Based Support Services for Adults with Social Care Needs."
-   }
-  },
-  {
-   "first_published": "2024-06-28",
-   "id": "019852-2024",
-   "ocid": "ocds-h6vhtk-0448eb",
-   "source": "Find a Tender",
-   "title": "Aberdeen City Adult Supported Living Services",
-   "buyer": "Aberdeen City Council",
-   "value": null,
-   "published": "2024-06-28",
-   "updated": "2024-06-28T15:55:59+01:00",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.find-tender.service.gov.uk/Notice/019852-2024",
-   "area": "Aberdeen",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "supported living"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85000000"
-   ],
-   "suppliers": [
-    "Affinity Trust",
-    "Community Integrated Care",
-    "Cera Care Operations Ltd",
-    "Care UK",
-    "The Richmond Fellowship Scotland",
-    "Cornerstone",
-    "Specialist Resource Solutions",
-    "SAMH (Scottish Association for Mental Health)",
-    "Sense Scotland",
-    "Real Life Options",
-    "Penumbra",
-    "Archway",
-    "Enable Scotland",
-    "Mears Care Ltd",
-    "‘Aberdeen Association of Social Service T/A VSA",
-    "North East Community Care Limited (NECC)",
-    "Leonard Cheshire Disability",
-    "Tanshe care services"
-   ],
-   "detail": {
-    "procedure": "Open procedure",
-    "summary": "Aberdeen City Council requires a Framework of Supported Living Services for people who need support and/or assistance to establish and maintain independent living."
-   }
-  },
-  {
-   "first_published": "2024-06-27",
-   "id": "019620-2024",
-   "ocid": "ocds-h6vhtk-03faef",
-   "source": "Find a Tender",
-   "title": "Support in Safe Accommodation and Outreach Services for Victims and Survivors of Domestic Abuse",
-   "buyer": "Lancashire County Council",
-   "value": null,
-   "published": "2024-06-27",
-   "updated": "2024-06-27T09:31:14+01:00",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.find-tender.service.gov.uk/Notice/019620-2024",
-   "area": "Preston",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "safe accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85311000"
-   ],
-   "suppliers": [
-    "SafeNet Domestic Abuse and Support Services"
-   ],
-   "detail": {
-    "procedure": "Open procedure",
-    "summary": "The Service is a Support in Safe Accommodation and Outreach Services for Victims and Survivors of Domestic Abuse (The Service) and is being commissioned as part of a wider Lancashire County Council response to prevent and minimise the impact of domestic abuse across Lancashire."
-   }
-  },
-  {
-   "first_published": "2024-06-27",
-   "id": "019637-2024",
-   "ocid": "ocds-h6vhtk-02f089",
-   "source": "Find a Tender",
-   "title": "Framework for the Provision of Temporary Accommodation",
-   "buyer": "Torbay Council",
-   "value": null,
-   "published": "2024-06-27",
-   "updated": "2024-06-27T10:37:51+01:00",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.find-tender.service.gov.uk/Notice/019637-2024",
-   "area": "Torquay",
-   "region": "UKK",
-   "regions": [
-    "UKK"
-   ],
-   "matched": [
-    "temporary accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "55200000",
-    "55100000",
-    "98340000"
-   ],
-   "suppliers": [
-    "Dalmeny House (Torquay) Limited",
-    "Greenhaven Properties Ltd",
-    "Salvation Army Housing Association"
-   ],
-   "lot_suppliers": {
-    "Lot 1: Accommodation & Housing Management": [
-     "Dalmeny House (Torquay) Limited",
-     "Greenhaven Properties Ltd"
-    ],
-    "Lot 2: Accommodation Only": [
-     "Salvation Army Housing Association"
-    ]
-   },
-   "detail": {
-    "lots": 2,
-    "procedure": "Open procedure",
-    "summary": "Torbay Council are looking for a range of providers to provide temporary accommodation services, which will form part of a range of measures in Torbay aimed at ensuring our citizens have access to safe, quality temporary and long-term accommodation that meets their needs."
-   }
-  },
-  {
-   "first_published": "2024-06-27",
-   "id": "019641-2024",
-   "ocid": "ocds-h6vhtk-0472ee",
-   "source": "Find a Tender",
-   "title": "TPPH4120 Alliance Agreement for Support Services for Drug & Alcohol Treatment, Domestic Abuse and the Homeless Hostel",
-   "buyer": "Torbay Council",
-   "value": null,
-   "published": "2024-06-27",
-   "updated": "2024-06-27T11:07:22+01:00",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.find-tender.service.gov.uk/Notice/019641-2024",
-   "area": "Torquay",
-   "region": "UKK",
-   "regions": [
-    "UKK"
-   ],
-   "matched": [
-    "safe accommodation",
-    "hostel"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85310000"
-   ],
-   "suppliers": [
-    "Torbay and South Devon NHS Foundation Trust",
-    "Sanctuary Housing Association trading as Sanctuary Supported Living"
-   ],
-   "lot_suppliers": {
-    "Lot 2: Drug and Alcohol Treatment Services": [
-     "Torbay and South Devon NHS Foundation Trust"
-    ],
-    "Lot 3: Domestic and Sexual Violence and Abuse Support Service": [
-     "Sanctuary Housing Association trading as Sanctuary Supported Living"
-    ]
-   },
-   "detail": {
-    "lots": 2,
-    "procedure": "Open procedure",
-    "summary": "Over the last two years Torbay Council commissioners have been working with stakeholders, providers and those with lived experience to develop proposals to commission a range of services using an alliance commissioning approach, as part of a wider programme of projects aimed at improving outcomes…"
-   }
-  },
-  {
-   "first_published": "2024-05-15",
-   "id": "015450-2024",
-   "ocid": "ocds-h6vhtk-0459cc",
-   "source": "Find a Tender",
-   "title": "St Andrews Way - supported living service for adults with severe, enduring and complex mental health challenges",
-   "buyer": "West Dunbartonshire Council",
-   "value": 1540000,
-   "published": "2024-05-15",
-   "updated": "2024-05-15T14:07:24+01:00",
-   "deadline": "2024-06-17",
-   "kind": "closed",
-   "url": "https://www.find-tender.service.gov.uk/Notice/015450-2024",
-   "area": "Dumbarton",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "supported living"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85144000",
-    "33180000",
-    "70333000"
-   ],
-   "detail": {
-    "renewal": "Up to 24 months.",
-    "procedure": "Open procedure",
-    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
-    "summary": "West Dunbartonshire Health and Social Care Partnership (“HSCP”) Community Mental Health Team is looking for a Provider who is experienced in supporting adults with severe, enduring and complex mental health needs in a supported living environment using a rehabilitation model to provide care and…"
-   }
-  },
-  {
-   "first_published": "2024-05-09",
-   "id": "014811-2024",
-   "ocid": "ocds-h6vhtk-045848",
-   "source": "Find a Tender",
-   "title": "TC1193 Framework for Supported Living and Day Opportunities",
-   "buyer": "Manchester City Council",
-   "value": 20000000,
-   "published": "2024-05-09",
-   "updated": "2024-05-09T12:06:24+01:00",
-   "deadline": "2024-06-17",
-   "kind": "closed",
-   "url": "https://www.find-tender.service.gov.uk/Notice/014811-2024",
-   "area": "Manchester",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "supported accommodation",
-    "supported living"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85000000",
-    "85311000",
-    "85312100"
-   ],
-   "detail": {
-    "renewal": "There is an option to extend for up to 12 months",
-    "lots": 4,
-    "procedure": "Open procedure",
-    "bid_via": "the-chest.org.uk",
-    "summary": "Manchester City Council is inviting tenders for Supported Living and Day Opportunities The framework is split into 4 Lots as follows: Lot 1 Supported Living – Outreach and Community Lot 2 Supported Living – Supported Accommodation Lot 3 Day Opportunities Lot 4 Innovation"
-   }
-  },
-  {
-   "first_published": "2024-04-30",
-   "id": "013828-2024",
-   "ocid": "ocds-h6vhtk-0455f8",
-   "source": "Find a Tender",
-   "title": "Homecare and Support Service",
-   "buyer": "Darlington Borough Council",
-   "value": null,
-   "published": "2024-04-30",
-   "updated": "2024-04-30T09:32:05+01:00",
-   "deadline": "2024-06-04",
-   "kind": "closed",
-   "url": "https://www.find-tender.service.gov.uk/Notice/013828-2024",
-   "area": "Darlington",
-   "region": "UKC",
-   "regions": [
-    "UKC"
-   ],
-   "matched": [
-    "supported living"
-   ],
-   "in_title": false,
-   "cpv": [
-    "85000000"
-   ],
-   "detail": {
-    "lots": 6,
-    "procedure": "Open procedure",
-    "bid_via": "procontract.due-north.com",
-    "summary": "Homecare and Support Services Lot 1 - Homecare Service Prime Provider (Guaranteed Hours for Zone 1) Lot 2 - Homecare Service Prime Provider (Guaranteed Hours for Zone 2) Lot 3 – Homecare Service (Non-Guaranteed Hours in the Borough of Darlington) Lot 4 – Specialist Support for Families with…"
-   }
-  },
-  {
-   "first_published": "2023-10-12",
-   "id": "011710-2024",
-   "ocid": "ocds-h6vhtk-040b8a",
-   "source": "Find a Tender",
-   "title": "Independent Approved Premises - Phase 1 London and North West Probation Service Regions",
-   "buyer": "Ministry of Justice",
-   "value": 26790000,
-   "published": "2024-04-11",
-   "updated": "2024-04-11T09:08:20+01:00",
-   "deadline": "2024-04-12",
-   "kind": "open",
-   "url": "https://www.find-tender.service.gov.uk/Notice/011710-2024",
-   "area": "London",
-   "region": "UK",
-   "regions": [
-    "UK"
-   ],
-   "matched": [
-    "approved premises"
-   ],
-   "in_title": true,
-   "cpv": [
-    "98000000"
-   ],
-   "detail": {
-    "summary": "The Ministry of Justice (MoJ) as the contracting authority intends to commission contracts to provide Independent Approved Premise (IAP) across 2 probation regions (London, North West).",
-    "starts": "2025-04-01",
-    "ends": "2030-03-31",
-    "term_years": 5,
-    "renewal": "Possible 1 year extension",
-    "lots": 2,
-    "procedure": "Open procedure",
-    "bid_via": "ministryofjusticecommercial.bravosolution.co.uk"
+    "summary": "Call For Competitions made under the Light Touch Regime Dynamic Purchasing System (LTR DPS) IA949 Supported Living Services for Individuals with a Learning Disability, Autistic Spectrum Conditions and/or Mental Health Conditions (aged 16+)."
    },
    "kinds": [
-    "open",
-    "pre-market",
-    "closed"
+    "closed",
+    "award"
+   ],
+   "suppliers": [
+    "Access Hope Ltd"
    ]
   },
   {
-   "first_published": "2024-04-09",
-   "id": "011380-2024",
-   "ocid": "ocds-h6vhtk-045086",
+   "first_published": "2024-11-15",
+   "id": "037102-2024",
+   "ocid": "ocds-h6vhtk-04b714",
    "source": "Find a Tender",
-   "title": "Independent Approved Premises – Phase Two (Probation Service Regions provided in the Description)",
-   "buyer": "Ministry of Justice",
-   "value": 43710000,
-   "published": "2024-04-09",
-   "updated": "2024-04-09T08:55:00+01:00",
-   "deadline": null,
-   "kind": "pre-market",
-   "url": "https://www.find-tender.service.gov.uk/Notice/011380-2024",
-   "area": "London",
-   "region": "UK",
-   "regions": [
-    "UK"
-   ],
-   "matched": [
-    "supported accommodation",
-    "approved premises"
-   ],
-   "in_title": true,
-   "cpv": [
-    "75231240",
-    "98000000"
-   ],
-   "detail": {
-    "summary": "Approved Premises (APs) provide a critical community-based service to accommodate and manage high risk individuals serving community sentences and on release from custody."
-   }
-  },
-  {
-   "first_published": "2024-03-15",
-   "id": "008293-2024",
-   "ocid": "ocds-h6vhtk-0448d8",
-   "source": "Find a Tender",
-   "title": "Independent Supported Living Service for Adults with High Level Needs Flexible Framework",
-   "buyer": "South Tyneside Council",
-   "value": 124000000,
-   "published": "2024-03-15",
-   "updated": "2024-03-15T07:46:31Z",
-   "deadline": "2028-06-30",
-   "kind": "open",
-   "url": "https://www.find-tender.service.gov.uk/Notice/008293-2024",
-   "area": "South Shields",
+   "title": "Flexible Citywide Supported Accommodation",
+   "buyer": "NEWCASTLE CITY COUNCIL",
+   "value": null,
+   "published": "2024-11-15",
+   "updated": "2024-11-15T16:46:11Z",
+   "deadline": "2024-11-16",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/037102-2024",
+   "area": "Newcastle-Upon-Tyne",
    "region": "UKC",
    "regions": [
     "UKC"
    ],
    "matched": [
-    "supported living"
+    "supported accommodation"
    ],
    "in_title": true,
    "cpv": [
-    "85000000"
+    "85300000"
    ],
    "detail": {
-    "lots": 2,
+    "renewal": "2 x 12 month options to extend",
     "procedure": "Open procedure",
-    "bid_via": "procontract.due-north.com",
-    "summary": "The purpose of this Flexible Framework Agreement (FFA) is to create a list of Providers who can offer high quality independent supported living services for adult with high level care and support needs."
+    "bid_via": "open-uk.org",
+    "summary": "A flexible offer of support and accommodation for people who have a housing need, and for people who present with co-occurring needs (likely experiencing severe and multiple disadvantage) and will require psycho-social support to increase stability and safety in order to help transition to more…"
    }
   },
   {
+   "first_published": "2024-11-15",
+   "id": "037104-2024",
+   "ocid": "ocds-h6vhtk-04b716",
+   "source": "Find a Tender",
+   "title": "Supported Accommodation and Resettlement Support for Young People aged 16-24",
+   "buyer": "NEWCASTLE CITY COUNCIL",
+   "value": 395363,
+   "published": "2024-11-15",
+   "updated": "2024-11-15T16:47:41Z",
+   "deadline": "2024-11-16",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/037104-2024",
+   "area": "Newcastle-Upon-Tyne",
+   "region": "UKC",
+   "regions": [
+    "UKC"
+   ],
+   "matched": [
+    "supported accommodation",
+    "accommodation for young people"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85300000"
+   ],
+   "detail": {
+    "renewal": "2 x 12 month options to extend",
+    "procedure": "Open procedure",
+    "bid_via": "open-uk.org",
+    "summary": "A flexible offer of support and accommodation for young people aged 16-24 years who have a housing need, or co-occurring needs (likely experiencing severe and multiple disadvantages, including care leavers) and will require psycho-social support to increase stability and safety in order to help…"
+   }
+  },
+  {
+   "first_published": "2024-08-15",
+   "id": "036476-2024",
+   "ocid": "ocds-h6vhtk-048b38",
+   "source": "Find a Tender",
+   "title": "Fusion21 Building Safety & Compliance Framework",
+   "buyer": "Fusion21 Members Consortium",
+   "value": 800000000,
+   "published": "2024-11-11",
+   "updated": "2024-11-11T16:17:08Z",
+   "deadline": "2025-01-17",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/036476-2024",
+   "area": "Prescot",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "refuge"
+   ],
+   "in_title": false,
+   "cpv": [
+    "45300000",
+    "71313410",
+    "71315100",
+    "71317210"
+   ],
+   "detail": {
+    "lots": 12,
+    "summary": "Fusion21 is developing a framework for Building Safety and Compliance related works/services. This procurement exercise is inviting tenders from all interested economic operators that meet the criteria set out in the tender documentation for the lot(s) they wish to bid for.",
+    "procedure": "Open procedure",
+    "bid_via": "fusion21.ukp.app.jaggaer.com"
+   },
+   "kinds": [
+    "closed",
+    "pre-market"
+   ]
+  },
+  {
    "first_published": "2021-02-03",
-   "id": "008216-2024",
+   "id": "036272-2024",
    "ocid": "ocds-h6vhtk-028fbf",
    "source": "Find a Tender",
-   "title": "Temporary Accommodation & Associated Services Flexible Purchasing System - Category 4",
+   "title": "Temporary Accommodation & Associated Services Flexible Purchasing System",
    "buyer": "The City of Edinburgh Council",
    "value": 430000000,
-   "published": "2024-03-14",
-   "updated": "2024-03-14T15:04:57Z",
-   "deadline": "2023-07-27",
-   "kind": "award",
-   "url": "https://www.find-tender.service.gov.uk/Notice/008216-2024",
+   "published": "2024-11-08",
+   "updated": "2024-11-08T14:16:38Z",
+   "deadline": "2025-04-01",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/036272-2024",
    "area": "Edinburgh",
    "region": "UKM",
    "regions": [
     "UKM"
    ],
    "matched": [
-    "temporary accommodation",
-    "housing first"
+    "temporary accommodation"
    ],
    "in_title": true,
    "cpv": [
@@ -543,10 +515,10 @@
     "85311000"
    ],
    "detail": {
-    "lots": 4,
-    "summary": "The City of Edinburgh Council established a flexible purchasing system for temporary accommodation in March 2022. This was a long-term opportunity with the aim to increase Edinburgh’s capacity for temporary accommodation.",
-    "procedure": "Open procedure",
-    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk"
+    "procedure": "Procedure involving negotiations",
+    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
+    "summary": "The City of Edinburgh Council is re-opening its flexible purchasing system for temporary accommodation to invite new suppliers to provide services. This is a long-term opportunity with the aim to further increase Edinburgh’s capacity for temporary accommodation.",
+    "lots": 4
    },
    "kinds": [
     "closed",
@@ -632,6 +604,775 @@
    }
   },
   {
+   "first_published": "2024-08-30",
+   "id": "032542-2024",
+   "ocid": "ocds-h6vhtk-0496c3",
+   "source": "Find a Tender",
+   "title": "WAYfinder - Outreach services for people at risk of, experiencing or have experienced homelessness",
+   "buyer": "Glasgow City Council",
+   "value": 73800000,
+   "published": "2024-10-10",
+   "updated": "2024-10-10T10:43:59+01:00",
+   "deadline": "2024-11-26",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/032542-2024",
+   "area": "Glasgow",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "housing first"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85000000",
+    "70333000",
+    "85300000",
+    "85310000"
+   ],
+   "detail": {
+    "lots": 6,
+    "summary": "WAYfinder’s fundamental aim is to support people who are at risk of homelessness, or who are homeless, or who have experienced homelessness - to achieve settled, sustainable and secure housing.",
+    "procedure": "Open procedure",
+    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk"
+   },
+   "kinds": [
+    "closed",
+    "pre-market"
+   ]
+  },
+  {
+   "first_published": "2024-09-17",
+   "id": "029654-2024",
+   "ocid": "ocds-h6vhtk-049b69",
+   "source": "Find a Tender",
+   "title": "Care at Home for Adults with Learning Disabilities and Mental Ill Health - Flexible Framework",
+   "buyer": "East Ayrshire Council",
+   "value": null,
+   "published": "2024-09-17",
+   "updated": "2024-09-17T11:33:00+01:00",
+   "deadline": "2024-10-30",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/029654-2024",
+   "area": "Kilmarnock",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85300000"
+   ],
+   "detail": {
+    "procedure": "Open procedure",
+    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
+    "summary": "Care at Home service for Adults with Learning Disabilities and Mental Ill Health - Flexible Framework"
+   }
+  },
+  {
+   "first_published": "2024-09-13",
+   "id": "029473-2024",
+   "ocid": "ocds-h6vhtk-049af3",
+   "source": "Find a Tender",
+   "title": "Supported Living Framework",
+   "buyer": "Redcar & Cleveland Borough Council",
+   "value": 36000000,
+   "published": "2024-09-13",
+   "updated": "2024-09-13T16:21:18+01:00",
+   "deadline": "2024-10-21",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/029473-2024",
+   "area": "Redcar",
+   "region": "UKC",
+   "regions": [
+    "UKC"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000",
+    "98000000"
+   ],
+   "detail": {
+    "renewal": "On expiry",
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "Redcar & Cleveland Borough Council wish to appoint Providers to the Supported Living framework. The Framework will cover all provision within Redcar & Cleveland for supported living services, including supported living schemes, dispersed properties with care, and outreach support."
+   }
+  },
+  {
+   "first_published": "2024-09-11",
+   "id": "029095-2024",
+   "ocid": "ocds-h6vhtk-0499ee",
+   "source": "Find a Tender",
+   "title": "Care Leavers Group Supported Accommodation - Children",
+   "buyer": "Cheshire west and Chester Borough Council",
+   "value": null,
+   "published": "2024-09-11",
+   "updated": "2024-09-11T13:41:47+01:00",
+   "deadline": "2024-10-14",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/029095-2024",
+   "area": "Ellesmere Port",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported accommodation",
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000",
+    "98000000"
+   ],
+   "detail": {
+    "renewal": "option to extend contract 1+1 years",
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "The service will offer one to one support to help a young person living in Group Accommodation identify and reach their goals. The support should be an approach tailored to the needs of the young person and flexible in terms of tapering up and down the number of hours a week a care leaver may need."
+   }
+  },
+  {
+   "first_published": "2024-09-10",
+   "id": "028989-2024",
+   "ocid": "ocds-h6vhtk-0499b3",
+   "source": "Find a Tender",
+   "title": "Housing Related Support 2024 including Domestic Abuse Refuge C2897",
+   "buyer": "Cheshire East Borough Council",
+   "value": null,
+   "published": "2024-09-10",
+   "updated": "2024-09-10T15:53:09+01:00",
+   "deadline": "2024-10-21",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/028989-2024",
+   "area": "Sandbach",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "emergency accommodation",
+    "supported accommodation",
+    "supported housing",
+    "housing related support",
+    "refuge"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85310000",
+    "70330000"
+   ],
+   "detail": {
+    "lots": 3,
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "Cheshire East Council is seeking provider(s) to deliver Housing Related Support services for local people who are homeless, possibly fleeing domestic abuse situations and in need of strength-based support to regain their independence."
+   }
+  },
+  {
+   "first_published": "2024-09-03",
+   "id": "028197-2024",
+   "ocid": "ocds-h6vhtk-0497dc",
+   "source": "Find a Tender",
+   "title": "Gloucestershire Domestic Abuse Support Service (GDASS)",
+   "buyer": "Gloucestershire County Council",
+   "value": null,
+   "published": "2024-09-03",
+   "updated": "2024-09-03T17:36:01+01:00",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/028197-2024",
+   "area": "Gloucester",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "safe accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "lots": 5,
+    "summary": "Gloucestershire City Council is looking to procure for a one provider multi lots framework agreement and would like to invite interested tenderers to attend a market engagement event via teams, where details of the procurement process, indicative dates and requirement details will be presented."
+   }
+  },
+  {
+   "first_published": "2021-11-01",
+   "id": "025394-2024",
+   "ocid": "ocds-h6vhtk-02f206",
+   "source": "Find a Tender",
+   "title": "Gloucestershire Community and Accommodation Based Support (CABS) - Services for Homelessness and People in Vulnerable Circumstances",
+   "buyer": "Gloucestershire County Council",
+   "value": 100000000,
+   "published": "2024-08-12",
+   "updated": "2024-08-12T11:43:11+01:00",
+   "deadline": "2021-12-01",
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/025394-2024",
+   "area": "Gloucester",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "temporary accommodation",
+    "accommodation based support"
+   ],
+   "in_title": true,
+   "cpv": [
+    "70000000",
+    "85000000",
+    "98340000",
+    "85300000"
+   ],
+   "detail": {
+    "lots": 16,
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "Gloucestershire County Council is acting as a Lead Authority for the 2024 re-opening of its Community and Accommodation Based Support (CABS) - Services for Homelessness and People in Vulnerable Circumstances framework tender."
+   },
+   "suppliers": [
+    "Cheltenham YMCA",
+    "Home Group",
+    "Elim Housing",
+    "P3-People Potential Possibilities"
+   ],
+   "lot_suppliers": {
+    "Lot 1i: Place Based Community Based Support": [
+     "Cheltenham YMCA"
+    ],
+    "Lot 2i: Specialist Community Based Support": [
+     "Home Group",
+     "Cheltenham YMCA"
+    ],
+    "Lot 3i: Rough Sleeper/Entrenched Homeless Assertive Outreach": [
+     "Home Group",
+     "Cheltenham YMCA"
+    ],
+    "Lot 3ii: Somewhere Safe to Stay Hubs": [
+     "Home Group",
+     "Cheltenham YMCA"
+    ],
+    "Lot 3iii: Navigator Service": [
+     "Home Group",
+     "Cheltenham YMCA"
+    ],
+    "Lot 3iv: Rough Sleeper/Entrenched Homeless Intensive Support": [
+     "Home Group",
+     "Cheltenham YMCA"
+    ],
+    "Lot 4i: Homeless Assessment Service (for adults with complex needs and chaotic lifestyles)": [
+     "Home Group"
+    ],
+    "Lot 5i: 16+ Accommodation Based Support": [
+     "Elim Housing",
+     "P3-People Potential Possibilities"
+    ],
+    "Lot 5iii: Crash Pads": [
+     "Cheltenham YMCA",
+     "Elim Housing",
+     "Home Group"
+    ],
+    "Lot 5iv: Edge of Care": [
+     "Home Group",
+     "Cheltenham YMCA"
+    ],
+    "Lot 5v: Care Leavers Accommodation Based Support": [
+     "Cheltenham YMCA",
+     "Elim Housing",
+     "Home Group"
+    ],
+    "Lot 6i: Low Support": [
+     "Cheltenham YMCA",
+     "Elim Housing",
+     "Home Group"
+    ],
+    "Lot 6ii: Emergency/Temporary Accommodation": [
+     "Cheltenham YMCA",
+     "Elim Housing",
+     "Home Group"
+    ]
+   },
+   "kinds": [
+    "closed",
+    "award"
+   ]
+  },
+  {
+   "first_published": "2024-03-15",
+   "id": "024251-2024",
+   "ocid": "ocds-h6vhtk-0448d8",
+   "source": "Find a Tender",
+   "title": "Independent Supported Living Service for Adults with High Level Needs Flexible Framework - Initial Round",
+   "buyer": "South Tyneside Council",
+   "value": 124000000,
+   "published": "2024-08-02",
+   "updated": "2024-08-02T10:40:53+01:00",
+   "deadline": "2028-06-30",
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/024251-2024",
+   "area": "South Shields",
+   "region": "UKC",
+   "regions": [
+    "UKC"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "lots": 2,
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "The purpose of this Flexible Framework Agreement (FFA) is to create a list of Providers who can offer high quality independent supported living services for adult with high level care and support needs."
+   },
+   "kinds": [
+    "open",
+    "award"
+   ],
+   "suppliers": [
+    "Ashdown Care Homes Ltd",
+    "Be Caring Ltd",
+    "Community Integrated Care",
+    "Coquet Trust",
+    "Creative Support Ltd",
+    "Dimensions Personalised Support Ltd",
+    "Essential Care and Support Ltd",
+    "Flexible Support Options Ltd",
+    "Inspired Care Ltd",
+    "Lifeways Community Care Ltd",
+    "Potensial Ltd trading as Potens",
+    "Rethink Trading Ltd",
+    "Sunderland Home Care Associates (20-20) Ltd",
+    "Saint John of God Hospitaller Services",
+    "St Anne's Community Services",
+    "United Response Services Ltd"
+   ]
+  },
+  {
+   "first_published": "2024-06-28",
+   "id": "019839-2024",
+   "ocid": "ocds-h6vhtk-040b20",
+   "source": "Find a Tender",
+   "title": "Flexible Framework for the Provision of Supported Living and Community Based Support Services for Adults with Social Care Needs",
+   "buyer": "Renfrewshire Council",
+   "value": 210000000,
+   "published": "2024-06-28",
+   "updated": "2024-06-28T15:06:15+01:00",
+   "deadline": "2024-07-29",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/019839-2024",
+   "area": "Paisley",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000",
+    "85300000",
+    "85310000",
+    "98000000"
+   ],
+   "detail": {
+    "procedure": "Open procedure",
+    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
+    "summary": "Renfrewshire Council (the Council) is seeking to establish a multi–Provider Flexible Framework Agreement (Flexible Framework) for the Provision of Supported Living and Community Based Support Services for Adults with Social Care Needs."
+   },
+   "kinds": [
+    "closed"
+   ]
+  },
+  {
+   "first_published": "2024-06-28",
+   "id": "019852-2024",
+   "ocid": "ocds-h6vhtk-0448eb",
+   "source": "Find a Tender",
+   "title": "Aberdeen City Adult Supported Living Services",
+   "buyer": "Aberdeen City Council",
+   "value": null,
+   "published": "2024-06-28",
+   "updated": "2024-06-28T15:55:59+01:00",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/019852-2024",
+   "area": "Aberdeen",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "suppliers": [
+    "Affinity Trust",
+    "Community Integrated Care",
+    "Cera Care Operations Ltd",
+    "Care UK",
+    "The Richmond Fellowship Scotland",
+    "Cornerstone",
+    "Specialist Resource Solutions",
+    "SAMH (Scottish Association for Mental Health)",
+    "Sense Scotland",
+    "Real Life Options",
+    "Penumbra",
+    "Archway",
+    "Enable Scotland",
+    "Mears Care Ltd",
+    "‘Aberdeen Association of Social Service T/A VSA",
+    "North East Community Care Limited (NECC)",
+    "Leonard Cheshire Disability",
+    "Tanshe care services"
+   ],
+   "detail": {
+    "procedure": "Open procedure",
+    "summary": "Aberdeen City Council requires a Framework of Supported Living Services for people who need support and/or assistance to establish and maintain independent living."
+   },
+   "kinds": [
+    "award"
+   ]
+  },
+  {
+   "first_published": "2024-06-27",
+   "id": "019620-2024",
+   "ocid": "ocds-h6vhtk-03faef",
+   "source": "Find a Tender",
+   "title": "Support in Safe Accommodation and Outreach Services for Victims and Survivors of Domestic Abuse",
+   "buyer": "Lancashire County Council",
+   "value": null,
+   "published": "2024-06-27",
+   "updated": "2024-06-27T09:31:14+01:00",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/019620-2024",
+   "area": "Preston",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "safe accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85311000"
+   ],
+   "suppliers": [
+    "SafeNet Domestic Abuse and Support Services"
+   ],
+   "detail": {
+    "procedure": "Open procedure",
+    "summary": "The Service is a Support in Safe Accommodation and Outreach Services for Victims and Survivors of Domestic Abuse (The Service) and is being commissioned as part of a wider Lancashire County Council response to prevent and minimise the impact of domestic abuse across Lancashire."
+   },
+   "kinds": [
+    "award"
+   ]
+  },
+  {
+   "first_published": "2024-06-27",
+   "id": "019637-2024",
+   "ocid": "ocds-h6vhtk-02f089",
+   "source": "Find a Tender",
+   "title": "Framework for the Provision of Temporary Accommodation",
+   "buyer": "Torbay Council",
+   "value": null,
+   "published": "2024-06-27",
+   "updated": "2024-06-27T10:37:51+01:00",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/019637-2024",
+   "area": "Torquay",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "55200000",
+    "55100000",
+    "98340000"
+   ],
+   "suppliers": [
+    "Dalmeny House (Torquay) Limited",
+    "Greenhaven Properties Ltd",
+    "Salvation Army Housing Association"
+   ],
+   "lot_suppliers": {
+    "Lot 1: Accommodation & Housing Management": [
+     "Dalmeny House (Torquay) Limited",
+     "Greenhaven Properties Ltd"
+    ],
+    "Lot 2: Accommodation Only": [
+     "Salvation Army Housing Association"
+    ]
+   },
+   "detail": {
+    "lots": 2,
+    "procedure": "Open procedure",
+    "summary": "Torbay Council are looking for a range of providers to provide temporary accommodation services, which will form part of a range of measures in Torbay aimed at ensuring our citizens have access to safe, quality temporary and long-term accommodation that meets their needs."
+   },
+   "kinds": [
+    "award"
+   ]
+  },
+  {
+   "first_published": "2024-06-27",
+   "id": "019641-2024",
+   "ocid": "ocds-h6vhtk-0472ee",
+   "source": "Find a Tender",
+   "title": "TPPH4120 Alliance Agreement for Support Services for Drug & Alcohol Treatment, Domestic Abuse and the Homeless Hostel",
+   "buyer": "Torbay Council",
+   "value": null,
+   "published": "2024-06-27",
+   "updated": "2024-06-27T11:07:22+01:00",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/019641-2024",
+   "area": "Torquay",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "safe accommodation",
+    "hostel"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85310000"
+   ],
+   "suppliers": [
+    "Torbay and South Devon NHS Foundation Trust",
+    "Sanctuary Housing Association trading as Sanctuary Supported Living"
+   ],
+   "lot_suppliers": {
+    "Lot 2: Drug and Alcohol Treatment Services": [
+     "Torbay and South Devon NHS Foundation Trust"
+    ],
+    "Lot 3: Domestic and Sexual Violence and Abuse Support Service": [
+     "Sanctuary Housing Association trading as Sanctuary Supported Living"
+    ]
+   },
+   "detail": {
+    "lots": 2,
+    "procedure": "Open procedure",
+    "summary": "Over the last two years Torbay Council commissioners have been working with stakeholders, providers and those with lived experience to develop proposals to commission a range of services using an alliance commissioning approach, as part of a wider programme of projects aimed at improving outcomes…"
+   },
+   "kinds": [
+    "award"
+   ]
+  },
+  {
+   "first_published": "2024-05-15",
+   "id": "015450-2024",
+   "ocid": "ocds-h6vhtk-0459cc",
+   "source": "Find a Tender",
+   "title": "St Andrews Way - supported living service for adults with severe, enduring and complex mental health challenges",
+   "buyer": "West Dunbartonshire Council",
+   "value": 1540000,
+   "published": "2024-05-15",
+   "updated": "2024-05-15T14:07:24+01:00",
+   "deadline": "2024-06-17",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/015450-2024",
+   "area": "Dumbarton",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85144000",
+    "33180000",
+    "70333000"
+   ],
+   "detail": {
+    "renewal": "Up to 24 months.",
+    "procedure": "Open procedure",
+    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
+    "summary": "West Dunbartonshire Health and Social Care Partnership (“HSCP”) Community Mental Health Team is looking for a Provider who is experienced in supporting adults with severe, enduring and complex mental health needs in a supported living environment using a rehabilitation model to provide care and…"
+   },
+   "kinds": [
+    "closed"
+   ]
+  },
+  {
+   "first_published": "2024-05-09",
+   "id": "014811-2024",
+   "ocid": "ocds-h6vhtk-045848",
+   "source": "Find a Tender",
+   "title": "TC1193 Framework for Supported Living and Day Opportunities",
+   "buyer": "Manchester City Council",
+   "value": 20000000,
+   "published": "2024-05-09",
+   "updated": "2024-05-09T12:06:24+01:00",
+   "deadline": "2024-06-17",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/014811-2024",
+   "area": "Manchester",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported accommodation",
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000",
+    "85311000",
+    "85312100"
+   ],
+   "detail": {
+    "renewal": "There is an option to extend for up to 12 months",
+    "lots": 4,
+    "procedure": "Open procedure",
+    "bid_via": "the-chest.org.uk",
+    "summary": "Manchester City Council is inviting tenders for Supported Living and Day Opportunities The framework is split into 4 Lots as follows: Lot 1 Supported Living – Outreach and Community Lot 2 Supported Living – Supported Accommodation Lot 3 Day Opportunities Lot 4 Innovation"
+   },
+   "kinds": [
+    "closed"
+   ]
+  },
+  {
+   "first_published": "2024-04-30",
+   "id": "013828-2024",
+   "ocid": "ocds-h6vhtk-0455f8",
+   "source": "Find a Tender",
+   "title": "Homecare and Support Service",
+   "buyer": "Darlington Borough Council",
+   "value": null,
+   "published": "2024-04-30",
+   "updated": "2024-04-30T09:32:05+01:00",
+   "deadline": "2024-06-04",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/013828-2024",
+   "area": "Darlington",
+   "region": "UKC",
+   "regions": [
+    "UKC"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "lots": 6,
+    "procedure": "Open procedure",
+    "bid_via": "procontract.due-north.com",
+    "summary": "Homecare and Support Services Lot 1 - Homecare Service Prime Provider (Guaranteed Hours for Zone 1) Lot 2 - Homecare Service Prime Provider (Guaranteed Hours for Zone 2) Lot 3 – Homecare Service (Non-Guaranteed Hours in the Borough of Darlington) Lot 4 – Specialist Support for Families with…"
+   },
+   "kinds": [
+    "closed"
+   ]
+  },
+  {
+   "first_published": "2023-10-12",
+   "id": "011710-2024",
+   "ocid": "ocds-h6vhtk-040b8a",
+   "source": "Find a Tender",
+   "title": "Independent Approved Premises - Phase 1 London and North West Probation Service Regions",
+   "buyer": "Ministry of Justice",
+   "value": 26790000,
+   "published": "2024-04-11",
+   "updated": "2024-04-11T09:08:20+01:00",
+   "deadline": "2024-04-12",
+   "kind": "open",
+   "url": "https://www.find-tender.service.gov.uk/Notice/011710-2024",
+   "area": "London",
+   "region": "UK",
+   "regions": [
+    "UK"
+   ],
+   "matched": [
+    "approved premises"
+   ],
+   "in_title": true,
+   "cpv": [
+    "98000000"
+   ],
+   "detail": {
+    "summary": "The Ministry of Justice (MoJ) as the contracting authority intends to commission contracts to provide Independent Approved Premise (IAP) across 2 probation regions (London, North West).",
+    "starts": "2025-04-01",
+    "ends": "2030-03-31",
+    "term_years": 5,
+    "renewal": "Possible 1 year extension",
+    "lots": 2,
+    "procedure": "Open procedure",
+    "bid_via": "ministryofjusticecommercial.bravosolution.co.uk"
+   },
+   "kinds": [
+    "open",
+    "pre-market",
+    "closed"
+   ]
+  },
+  {
+   "first_published": "2024-04-09",
+   "id": "011380-2024",
+   "ocid": "ocds-h6vhtk-045086",
+   "source": "Find a Tender",
+   "title": "Independent Approved Premises – Phase Two (Probation Service Regions provided in the Description)",
+   "buyer": "Ministry of Justice",
+   "value": 43710000,
+   "published": "2024-04-09",
+   "updated": "2024-04-09T08:55:00+01:00",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/011380-2024",
+   "area": "London",
+   "region": "UK",
+   "regions": [
+    "UK"
+   ],
+   "matched": [
+    "supported accommodation",
+    "approved premises"
+   ],
+   "in_title": true,
+   "cpv": [
+    "75231240",
+    "98000000"
+   ],
+   "detail": {
+    "summary": "Approved Premises (APs) provide a critical community-based service to accommodate and manage high risk individuals serving community sentences and on release from custody."
+   },
+   "kinds": [
+    "pre-market"
+   ]
+  },
+  {
    "first_published": "2023-12-22",
    "id": "037839-2023",
    "ocid": "ocds-h6vhtk-04298d",
@@ -660,7 +1401,10 @@
     "procedure": "Open procedure",
     "bid_via": "lancashire.gov.uk",
     "summary": "The Complex Needs Housing Contract aims to provide opportunities for behaviour change, health improvements and to deliver positive outcomes for individuals with Complex Needs, families and communities."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2023-03-29",
@@ -744,7 +1488,10 @@
     "procedure": "Open procedure",
     "bid_via": "procontract.due-north.com",
     "summary": "Housing Solutions &Support for Single Homeless People & Citywide Prevention & Resettlement Services The Service requirements are outlined in the Service Specification There are 6 Lots included in this opportunity: • Sub Lot 1 – 24 hour services • Sub Lot 2 – HRHN 16-21 years • Sub Lot 3 - HRHN…"
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2023-05-22",
@@ -819,7 +1566,10 @@
    ],
    "detail": {
     "summary": "Crown Commercial Service (CCS) as the Authority intends to put in place an agreement for the provision of Travel, Transport, Accommodation & Venue Solutions to be utilised by Central Government Departments and all other UK Public Sector Bodies, including but not limited to Local Authorities,…"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2023-05-19",
@@ -852,7 +1602,10 @@
     "procedure": "Open procedure",
     "bid_via": "the-chest.org.uk",
     "summary": "The Borough Council of Bolton (“the Authority”) is prepared to receive tenders for Social Inclusion Services: Young Person’s Accommodation Based Support Services, to provide emergency, as well as supported accommodation to homeless and vulnerable young persons, aged 16 to 25."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2022-06-30",
@@ -887,7 +1640,10 @@
     "procedure": "Open procedure",
     "bid_via": "procontract.due-north.com",
     "summary": "Bristol City Council wishes to appoint provider(s) for the provision of 2 Rough Sleeping Initiative services funded by the Department of Levelling Up Housing and Communities."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2022-06-29",
@@ -923,7 +1679,10 @@
     "procedure": "Open procedure",
     "bid_via": "procontract.due-north.com",
     "summary": "Dorset Council Services are required to reduce rough sleeping using the Rough Sleeper Initiative funding provided by the Department of Levelling Up Housing & Communities (DLUHC) to provide services."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2022-01-14",
@@ -1001,59 +1760,9 @@
     "procedure": "Open procedure",
     "bid_via": "delta-esourcing.com",
     "summary": "The Housing Associations’ Legal Alliance includes Advance, BME London, Bromford Housing, CDS Co-operatives, Christian Action Housing, Cross Keys Homes, Eastend Homes, Greatwell Homes, Habinteg, Hastoe Group, Hexagon Housing, HFL Homes, Hightown Housing, Housing for Women, Housing Solutions, ISHA,…"
-   }
-  },
-  {
-   "first_published": "2021-11-01",
-   "id": "004443-2022",
-   "ocid": "ocds-h6vhtk-02f206",
-   "source": "Find a Tender",
-   "title": "Gloucestershire Community and Accommodation Based Support (CABS) - Services for Homelessness and People in Vulnerable Circumstances",
-   "buyer": "Gloucestershire County Council",
-   "value": 100000000,
-   "published": "2022-02-16",
-   "updated": "2022-02-16T15:51:09Z",
-   "deadline": "2021-12-01",
-   "kind": "award",
-   "url": "https://www.find-tender.service.gov.uk/Notice/004443-2022",
-   "area": "Gloucester",
-   "region": "UKK",
-   "regions": [
-    "UKK"
-   ],
-   "matched": [
-    "temporary accommodation",
-    "accommodation based support",
-    "refuge"
-   ],
-   "in_title": true,
-   "cpv": [
-    "70000000",
-    "85000000",
-    "98340000",
-    "85300000"
-   ],
-   "detail": {
-    "lots": 16,
-    "procedure": "Open procedure",
-    "bid_via": "procontract.due-north.com",
-    "summary": "Gloucestershire County Council is acting as a Lead Authority for the re-opening of its Community and Accommodation Based Support (CABS) - Services for Homelessness and People in Vulnerable Circumstances framework tender."
-   },
-   "suppliers": [
-    "The Nelson Trust",
-    "P3 - People Potential Possibilities"
-   ],
-   "lot_suppliers": {
-    "Lot 1i: Lot 1i: Place Based Community Based Support": [
-     "The Nelson Trust"
-    ],
-    "Lot 5ii: 5ii: Young Parents Accommodation Based Support": [
-     "P3 - People Potential Possibilities"
-    ]
    },
    "kinds": [
-    "closed",
-    "award"
+    "closed"
    ]
   },
   {
@@ -1102,7 +1811,10 @@
     "lots": 3,
     "procedure": "Open procedure",
     "summary": "North Lanarkshire Council (the \"Council\") propose to establish contracts for Housing Support Services in North Lanarkshire. . The approach to this procurement is in accordance with Regulation 74 (Social and Other Specific Services)."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2021-12-21",
@@ -1133,7 +1845,10 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Coventry City Council are looking to appoint an experienced Supplier to provide Supported Accommodation and support to young people aged 16-21. The service will be for 24/7 solo placements."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2021-12-20",
@@ -1167,7 +1882,10 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The scheme will provide Housing Led support initially focused on preparing individuals in emergency accommodation/ hostels or in some cases on the streets to take on their own tenancy, ensuring support is in place from relevant agencies and accommodation is suitable and ready for individuals to…"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2021-12-17",
@@ -1201,7 +1919,10 @@
     "procedure": "Open procedure",
     "bid_via": "ministryofjusticecommercial.bravosolution.co.uk",
     "summary": "The Probation Service, part of Her Majesty’s Prison and Probation Service (HMPPS) is responsible for managing all those on a community order or licence following their release from prison in England and Wales."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2021-12-14",
@@ -1236,7 +1957,10 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The Supported Accommodation projects which relate to the proposed tender are: - Flatt Road, Largs (22 units:16 x 1 bed & 6 x 2 bed plus staff base). Anticipated Construction Completion: Summer 2021; and - Caley Court, Stevenston (15 units: 12 x 1 bed & 3 x 2 bed plus staff base)."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2021-05-14",
@@ -1325,7 +2049,10 @@
     "procedure": "Open procedure",
     "bid_via": "publiccontractsscotland.gov.uk",
     "summary": "The City of Edinburgh Council has a statutory duty to look after a client’s personal belongings whilst they take temporary accommodation due to homelessness. This extends to an individual’s pet."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2021-06-29",
@@ -1354,7 +2081,10 @@
    ],
    "detail": {
     "summary": "Bath & North East Somerset Council have been strategically reviewing services commissioned for adults with learning disabilities and/or Autism. We would like to share our emerging 5-year commissioning plan. This will be the first in a series of market sounding events."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2021-06-28",
@@ -1386,7 +2116,10 @@
     "procedure": "Procedure involving negotiations",
     "bid_via": "procontract.due-north.com",
     "summary": "NOTE: THIS OPPORTUNITY IS RE-OPENING BECAUSE SOME OF THE MINIMUM SCORES REQUIRED FOR THE QUALITATIVE QUESTIONS IN PART 5 OF THE SUBMISSION HAVE BEEN REDUCED B&NES Council are looking to identify a partner (or more than one partner) to work with us (and each other) to develop a whole system approach…"
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2021-05-24",
@@ -1420,7 +2153,10 @@
     "procedure": "Restricted procedure",
     "bid_via": "gov.uk",
     "summary": "Homes England is seeking to establish a Dynamic Purchasing System (DPS) to replace the Delivery Partner Panel (DPP3) for housebuilders, contractors and residential developers to work with Homes England and other contracting authorities who may wish to develop homes on land that they own."
-   }
+   },
+   "kinds": [
+    "open"
+   ]
   },
   {
    "first_published": "2021-05-18",
@@ -1452,7 +2188,10 @@
     "procedure": "Open procedure",
     "bid_via": "publiccontractsscotland.gov.uk",
     "summary": "Tenancy Support Services"
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   }
  ]
 }
