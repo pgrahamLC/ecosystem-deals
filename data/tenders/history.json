@@ -15,7 +15,8 @@
     "works or goods": 6
    },
    "pages": 10,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2021-07-01 to 2021-12-31": {
    "notices": 981,
@@ -25,7 +26,8 @@
     "works or goods": 2
    },
    "pages": 15,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2022-01-01 to 2022-06-30": {
    "notices": 938,
@@ -35,7 +37,8 @@
     "works or goods": 2
    },
    "pages": 12,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2023-01-01 to 2023-06-30": {
    "notices": 1085,
@@ -45,27 +48,32 @@
     "outside our regions": 2
    },
    "pages": 15,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2023-07-01 to 2023-12-31": {
    "notices": 1343,
-   "matched": 7,
+   "matched": 6,
    "left_out": {
     "works or goods": 3,
-    "outside our regions": 20
+    "outside our regions": 19,
+    "business travel or events": 2
    },
    "pages": 17,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2024-01-01 to 2024-06-30": {
    "notices": 1810,
    "matched": 17,
    "left_out": {
-    "outside our regions": 16,
-    "works or goods": 1
+    "outside our regions": 15,
+    "works or goods": 1,
+    "business travel or events": 1
    },
    "pages": 23,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2024-07-01 to 2024-12-31": {
    "notices": 4257,
@@ -75,7 +83,8 @@
     "works or goods": 11
    },
    "pages": 47,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Contracts Finder 2019-01-01 to 2019-12-31": {
    "notices": 69999,
@@ -165,7 +174,8 @@
     "outside our regions": 330
    },
    "pages": 312,
-   "complete": true
+   "complete": true,
+   "missed": 0
   },
   "Find a Tender 2025-07-01 to 2025-12-31": {
    "notices": 49943,
@@ -416,7 +426,6 @@
    }
   },
   {
-   "first_published": "2025-03-25",
    "id": "117100-2026",
    "ocid": "ocds-h6vhtk-04f82e",
    "source": "Find a Tender",
@@ -454,6 +463,7 @@
     "procedure": "Open procedure",
     "next_tender": "2030-03-01"
    },
+   "first_published": "2025-03-25",
    "kinds": [
     "pre-market",
     "closed",
@@ -5777,7 +5787,6 @@
    ]
   },
   {
-   "first_published": "2025-05-28",
    "id": "091726-2026",
    "ocid": "ocds-h6vhtk-052777",
    "source": "Find a Tender",
@@ -5814,12 +5823,12 @@
     "vcse": true,
     "summary": "The Future Asylum Contracts Transformation (FACT), formerly Asylum Support and Accommodation Programme (ASAP), is a long-term transformation programme in the delivery of asylum support and accommodation services."
    },
+   "first_published": "2025-05-28",
    "kinds": [
     "pre-market"
    ]
   },
   {
-   "first_published": "2025-05-20",
    "id": "092001-2026",
    "ocid": "ocds-h6vhtk-0518ed",
    "source": "Find a Tender",
@@ -5860,6 +5869,7 @@
     "vcse": true,
     "bid_via": "the-chest.org.uk"
    },
+   "first_published": "2025-05-20",
    "kinds": [
     "pre-market",
     "award",
@@ -6320,17 +6330,17 @@
     "85000000"
    ],
    "detail": {
+    "summary": "Call For Competitions made under the Light Touch Regime Dynamic Purchasing System (LTR DPS) IA949 Supported Living Services for Individuals with a Learning Disability, Autistic Spectrum Conditions and/or Mental Health Conditions (aged 16+).",
     "procedure": "Restricted procedure",
-    "bid_via": "supplierlive.proactisp2p.com",
-    "summary": "Call For Competitions made under the Light Touch Regime Dynamic Purchasing System (LTR DPS) IA949 Supported Living Services for Individuals with a Learning Disability, Autistic Spectrum Conditions and/or Mental Health Conditions (aged 16+)."
+    "bid_via": "supplierlive.proactisp2p.com"
    },
+   "suppliers": [
+    "1 Step Beyond Support Ltd"
+   ],
    "kinds": [
     "closed",
     "award",
     "open"
-   ],
-   "suppliers": [
-    "1 Step Beyond Support Ltd"
    ]
   },
   {
@@ -10556,7 +10566,6 @@
    ]
   },
   {
-   "first_published": "2025-05-23",
    "id": "065812-2026",
    "ocid": "ocds-h6vhtk-052403",
    "source": "Find a Tender",
@@ -10595,6 +10604,7 @@
     "bid_via": "solihull.my.site.com",
     "next_tender": "2030-10-01"
    },
+   "first_published": "2025-05-23",
    "kinds": [
     "pre-market",
     "closed",
@@ -11003,18 +11013,18 @@
    "cpv": [
     "85300000"
    ],
+   "suppliers": [
+    "Thorntoun Limited",
+    "RAMH"
+   ],
    "detail": {
     "procedure": "Open procedure",
-    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
-    "summary": "Care at Home service for Adults with Learning Disabilities and Mental Ill Health - Flexible Framework (Reopening - February 2026) NOTE: Service Providers currently included in the Framework which commenced in April 2025 do not need to re-apply."
+    "summary": "Care at Home service for Adults with Learning Disabilities and Mental Ill Health - Flexible Framework (Reopening - February 2026) NOTE: Service Providers currently included in the Framework which commenced in April 2025 do not need to re-apply.",
+    "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk"
    },
    "kinds": [
     "closed",
     "award"
-   ],
-   "suppliers": [
-    "Thorntoun Limited",
-    "RAMH"
    ]
   },
   {
@@ -11769,7 +11779,6 @@
    ]
   },
   {
-   "first_published": "2025-05-01",
    "id": "055793-2026",
    "ocid": "ocds-h6vhtk-050b42",
    "source": "Find a Tender",
@@ -11809,6 +11818,7 @@
     "bid_via": "supplyingthesouthwest.org.uk",
     "next_tender": "2030-04-01"
    },
+   "first_published": "2025-05-01",
    "kinds": [
     "pre-market",
     "award",
@@ -18284,7 +18294,6 @@
    ]
   },
   {
-   "first_published": "2025-04-17",
    "id": "012297-2026",
    "ocid": "ocds-h6vhtk-0504da",
    "source": "Find a Tender",
@@ -18321,6 +18330,7 @@
     "procedure": "Open procedure",
     "bid_via": "the-chest.org.uk"
    },
+   "first_published": "2025-04-17",
    "kinds": [
     "pre-market",
     "closed",
@@ -19969,7 +19979,6 @@
    ]
   },
   {
-   "first_published": "2021-02-03",
    "id": "001991-2026",
    "ocid": "ocds-h6vhtk-028fbf",
    "source": "Find a Tender",
@@ -20014,6 +20023,7 @@
     "bid_via": "publiccontractsscotland.gov.uk",
     "lots": 4
    },
+   "first_published": "2021-02-03",
    "kinds": [
     "closed",
     "pre-market",
@@ -21798,14 +21808,14 @@
     "75231240"
    ],
    "detail": {
-    "summary": "Contract Award Notice. The Ministry of Justice (MoJ) as the contracting authority is awarding a contract to provide an Independent Approved Premise (IAP).",
     "starts": "2025-04-01",
     "ends": "2030-03-31",
     "term_years": 5,
     "renewal": "Possible 1 year extension",
     "lots": 2,
     "procedure": "Open procedure",
-    "bid_via": "ministryofjusticecommercial.bravosolution.co.uk"
+    "bid_via": "ministryofjusticecommercial.bravosolution.co.uk",
+    "summary": "Contract Award Notice. The Ministry of Justice (MoJ) as the contracting authority is awarding a contract to provide an Independent Approved Premise (IAP)."
    },
    "kinds": [
     "open",
@@ -22114,7 +22124,6 @@
    }
   },
   {
-   "first_published": "2025-05-27",
    "id": "075887-2025",
    "ocid": "ocds-h6vhtk-052743",
    "source": "Find a Tender",
@@ -22151,6 +22160,7 @@
     "max_end": "2035-08-31",
     "max_term_years": 10
    },
+   "first_published": "2025-05-27",
    "kinds": [
     "closed",
     "pre-market",
@@ -22416,7 +22426,6 @@
    ]
   },
   {
-   "first_published": "2025-03-28",
    "id": "074324-2025",
    "ocid": "ocds-h6vhtk-04f9e4",
    "source": "Find a Tender",
@@ -22451,6 +22460,7 @@
     "sme": true,
     "summary": "Provision of a Supported Living Placement for ID367026"
    },
+   "first_published": "2025-03-28",
    "awarded": "2025-03-25",
    "kinds": [
     "award"
@@ -22860,7 +22870,6 @@
    }
   },
   {
-   "first_published": "2025-03-04",
    "id": "068937-2025",
    "ocid": "ocds-h6vhtk-04e947",
    "source": "Find a Tender",
@@ -22902,6 +22911,7 @@
     "bid_via": "procontract.due-north.com",
     "next_tender": "2030-07-01"
    },
+   "first_published": "2025-03-04",
    "suppliers": [
     "PETERBOROUGH WOMEN'S AID"
    ],
@@ -25674,7 +25684,6 @@
    }
   },
   {
-   "first_published": "2025-04-25",
    "id": "052451-2025",
    "ocid": "ocds-h6vhtk-05074f",
    "source": "Find a Tender",
@@ -25713,6 +25722,7 @@
     "next_tender": "2028-01-17",
     "summary": "This service is for Supported Accommodation and Floating Support for People with Mental Health Needs in Newcastle upon Tyne, for single people and couples who are at risk of or are threatened with homelessness, or who are literally homeless."
    },
+   "first_published": "2025-04-25",
    "kinds": [
     "closed",
     "award"
@@ -26408,7 +26418,6 @@
    ]
   },
   {
-   "first_published": "2025-04-15",
    "id": "048216-2025",
    "ocid": "ocds-h6vhtk-050302",
    "source": "Find a Tender",
@@ -26447,6 +26456,7 @@
     "procedure": "Open procedure",
     "bid_via": "procontract.due-north.com"
    },
+   "first_published": "2025-04-15",
    "kinds": [
     "closed",
     "pre-market",
@@ -26827,7 +26837,6 @@
    }
   },
   {
-   "first_published": "2024-03-15",
    "id": "043874-2025",
    "ocid": "ocds-h6vhtk-0448d8",
    "source": "Find a Tender",
@@ -26852,11 +26861,12 @@
     "85000000"
    ],
    "detail": {
+    "summary": "The purpose of this Flexible Framework Agreement (FFA) is to create a list of Providers who can offer high quality independent supported living services for adult with high level care and support needs.",
     "lots": 2,
     "procedure": "Open procedure",
-    "bid_via": "procontract.due-north.com",
-    "summary": "The purpose of this Flexible Framework Agreement (FFA) is to create a list of Providers who can offer high quality independent supported living services for adult with high level care and support needs."
+    "bid_via": "procontract.due-north.com"
    },
+   "first_published": "2024-03-15",
    "kinds": [
     "open",
     "award"
@@ -27700,7 +27710,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "This contract is for the continued provision of a Domestic Violence and Abuse Refuge Service, delivered by Julian House, including enhanced support for survivors of domestic abuse and their children."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-24",
@@ -27738,7 +27751,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Placement of a child in supported accommodation"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-24",
@@ -27779,7 +27795,10 @@
     "vcse": true,
     "bid_via": "the-chest.org.uk",
     "summary": "Stockport Council are aiming to obtain a successful provider to run post-18 supported accommodation consisting of a 3-bed and a 2-bed group living home. Also to support care leavers with living in 7 independent flats. The support levels in each property are described within the specification."
-   }
+   },
+   "kinds": [
+    "open"
+   ]
   },
   {
    "first_published": "2025-06-24",
@@ -27975,7 +27994,10 @@
     "term_years": 0.8,
     "procedure": "Direct award",
     "summary": "This service includes a post that will support delivery of in-reach respiratory clinic and wider healthcare services. This modification under the Provider Selection Regime is to increase the funding for delivery of this contract in the following areas: • Multiple and Complex Needs • Emergency…"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-17",
@@ -28055,7 +28077,10 @@
     "term_years": 4,
     "procedure": "Open procedure",
     "summary": "Nottingham City Council will be an seeking experienced provider to deliver temporary accommodation to homeless households"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-06-16",
@@ -28213,7 +28238,10 @@
     "vcse": true,
     "bid_via": "the-chest.org.uk",
     "summary": "Cumberland Council is committed to supporting people to achieve optimum health, be independent, reduce health inequalities, provide customer choice and improve the health and wellbeing of its customers."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2025-02-14",
@@ -28335,7 +28363,10 @@
     "term_years": 5,
     "sme": true,
     "summary": "Birmingham City Council is seeking to appoint an organisation for the provision of a Facilities Management Managed Service Provider Framework with a single call-off contract under it for Birmingham Science Park, Aston. The contract being for 5 years commencing 1st October 2025."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2024-12-23",
@@ -28408,7 +28439,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Market Interest - Funding Initiative - Social and Sustainable Capital, Homewards, BCP Council Lloyds Banking Group will provide an initial £50 million in new lending to support small and medium-sized housing providers and charities to develop, or purchase supported housing in the 6 Homewards…"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-06-05",
@@ -28441,7 +28475,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Local government across the UK is facing a challenging financial landscape, with rising demand for services, increasing costs, and constraints on funding."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-04",
@@ -28474,7 +28511,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "Hardwick House is accommodation and support for use by Veterans that are either homeless or at risk of homelessness and require some level of support to re-integrate themselves back into civilian life."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-04",
@@ -28507,7 +28547,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "To provide vulnerable service users affected by substance abuse with housing support alongside a recovery programme."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-03",
@@ -28536,6 +28579,9 @@
    ],
    "suppliers": [
     "Pharos Ltd t/a Midway Care Group"
+   ],
+   "kinds": [
+    "award"
    ]
   },
   {
@@ -28565,6 +28611,9 @@
    ],
    "suppliers": [
     "Creative Support"
+   ],
+   "kinds": [
+    "award"
    ]
   },
   {
@@ -28598,7 +28647,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "The programme focusses on high harm, high risk perpetrators aged over 16. Leaning towards majority high risk/high harm perpetrators to create the most impact on the displacement of costs for courts; police; social care; refuge provision; health etc."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-06-03",
@@ -28659,7 +28711,10 @@
    ],
    "detail": {
     "summary": "The provision of Emergency Accommodation and Home Support Services for Adults with Learning Disabilities and/or Autism"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-30",
@@ -28695,7 +28750,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Bath and North East Somerset Council is testing the market to better understand what the market could provide in relation to Homeless Off-the-Streets Direct Access Hostel accommodation, that will also include housing management and support."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2024-08-30",
@@ -29008,7 +29066,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Supported Living contracts for people with a learning disability, autistic people or mental health, to provide facilities for people in the borough of Blackburn with Darwen. The requirement for services in association for supported living and accommodation services."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-24",
@@ -29041,7 +29102,10 @@
     "term_years": 6,
     "procedure": "Open procedure",
     "summary": "This Provider Panel will become the principal mechanism to the used by Durham County Council and Clinical Commissioning Groups for North Durham, and Durham Dales, Easington and Sedgefield, for procuring support services for people with Learning disabilities or people who have Mental Health needs in…"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-23",
@@ -29075,7 +29139,10 @@
     "sme": true,
     "vcse": true,
     "summary": "The provision of Care and Support Services within Supported Living"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-23",
@@ -29107,7 +29174,10 @@
     "ends": "2030-08-31",
     "term_years": 4,
     "summary": "Personal care and/or support services to people with a wide range of needs to support them to live in a community setting as independently as possible; i.e. supported living services, core and cluster housing, shared lives and support provided to people living in their own homes."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-23",
@@ -29143,7 +29213,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Supported living is a person-centred approach to housing and support that enables people to live independently within their communities."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-23",
@@ -29177,7 +29250,10 @@
     "sme": true,
     "vcse": true,
     "summary": "The City of Wolverhampton Council is reviewing the market with a view to re tendering our existing supported living provision."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-23",
@@ -29214,7 +29290,10 @@
     "procedure": "Open procedure",
     "sme": true,
     "summary": "Homeless Hostel provision for single homelessness persons at two locations within the Borough. One at Halton Lodge Hostel in Runcorn and one at Brennan Lodge in Widnes."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-22",
@@ -29247,7 +29326,10 @@
     "ends": "2027-08-31",
     "term_years": 2,
     "summary": "This procurement request seeks to procure on-site housing support for block accommodation buildings. The demand for housing in Liverpool has seen significant increases in recent years."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-22",
@@ -29285,7 +29367,10 @@
     "sme": true,
     "vcse": true,
     "summary": "The service will provide Low Level support services to vulnerable people who are Rochdale Residents (18+) in need of low level support opportunities which promote independent living and housing related support for clients that fall outside Care Act Eligibility Criteria or who can be assisted in…"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-01-24",
@@ -29439,7 +29524,10 @@
     "procedure": "Open procedure",
     "sme": true,
     "summary": "This framework covers comprehensive temporary accommodation solutions, specifically addressing short-term housing requirements arising from emergencies, or decant situations due to significant repairs or health and safety issues."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-22",
@@ -29476,7 +29564,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Care contract to deliver care and support services to individuals living in designated supported living services across Oldham. CQC regulated, registered and inspected as Good, supported living care providers to operate across Oldham delivering. Approx."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-22",
@@ -29549,7 +29640,10 @@
     "max_end": "2030-03-31",
     "max_term_years": 4,
     "summary": "This is a pipeline notice for Flexible Contracting Arrangement For Mental Health and Learning Disability Services. Shropshire Council is only seeking providers for supported living. To view this notice, please click here: https://www.delta-esourcing.com/delta/viewNotice.html?noticeId=951374563"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-22",
@@ -29584,7 +29678,10 @@
     "ends": "2031-04-01",
     "term_years": 4,
     "summary": "support service for single homeless adults accessing short-term accommodation, move-on accommodation and support for individuals who have left the short-term or move-on accommodation."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-21",
@@ -29618,7 +29715,10 @@
     "sme": true,
     "vcse": true,
     "summary": "The City of Wolverhampton Council is reviewing the market with a view to re tendering our existing supported living provision."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-21",
@@ -29654,7 +29754,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "Waiver - 24 hours supported living"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-21",
@@ -29689,7 +29792,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Westmorland and Furness Council is publishing this notice to advise of its future intention to re-commission and procure services for Supported Living and Accommodation Services."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-21",
@@ -29725,7 +29831,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Westmorland and Furness Council are publishing this notice to advise are considering the re-commissioning and procurement intentions for a Technology Enabled Care Service (TEC) to enable an alarm response service for the residents of Westmorland & Furness."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-19",
@@ -29793,7 +29902,10 @@
     "ends": "2031-03-31",
     "term_years": 5,
     "summary": "Domestic Abuse Safe Accommodation & Community Support Services"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-20",
@@ -29826,7 +29938,10 @@
    "detail": {
     "lots": 2,
     "summary": "North Ayrshire Council (“NAC”) are looking to notify the market of a potential future contract opportunity for a provider(s) to deliver care and support for Adults with a Learning Disability, Mental Health and Physical & Sensory Disability within 2 established North Ayrshire Council owned supported…"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-20",
@@ -29859,7 +29974,10 @@
     "ends": "2032-06-30",
     "term_years": 5,
     "summary": "Housing Related Support Services (Housing & Communities)"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-20",
@@ -29891,7 +30009,10 @@
     "ends": "2032-08-31",
     "term_years": 6,
     "summary": "Supported Living Service - Woodlark House - Learning Disabilities"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-20",
@@ -29923,7 +30044,10 @@
     "ends": "2034-10-30",
     "term_years": 9,
     "summary": "Post 16 Supported Living Accommodation."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-20",
@@ -29956,7 +30080,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "Young Persons Supported Accommodation 2025/2026"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-19",
@@ -29992,7 +30119,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Light Touch Framework Agreement for the provision of Support Living Care Services in Staffordshire."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-19",
@@ -30025,7 +30155,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The Council has taken on responsibility to provide Accommodation for the Ukrainian re-settlement scheme previously delivered by the Scottish Government. The procurement is for suitably sized temporary accommodation on short-term lets for adults and families."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-16",
@@ -30061,7 +30194,10 @@
     "sme": true,
     "vcse": true,
     "summary": "The Council is under a statutory duty to provide care and support to eligible adults with identified needs. Where needs have been identified and are considered to be eligible in line with the criteria set out in Part 1, section 13 of the Care Act 2014, including that the adult requesting support…"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-16",
@@ -30607,7 +30743,10 @@
     "sme": true,
     "vcse": true,
     "summary": "ABEN was established in 2018 offering \"no second night out\" access to accommodation for individuals who are currently rough sleeping or at risk of rough sleeping in Greater Manchester."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-13",
@@ -30641,7 +30780,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Supported accommodation for young people"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-13",
@@ -30762,7 +30904,10 @@
    "detail": {
     "procedure": "Below threshold - unknown",
     "summary": "Conference venue and hotel accommodation required for a 4-day workshop funded by the Momentum Partnership"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-09",
@@ -30885,7 +31030,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "The service is designed to support people to return home as soon as they are medically fit for discharge. People will be able to return home safely and supported to prevent readmission into hospital services."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-05-08",
@@ -30918,7 +31066,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "The Learning Disability - Accommodation-Based Services & Training for Independent Living service provides a structured support system, including supported accommodation, warden-assisted housing, and an accredited independent living training program."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-02-10",
@@ -31074,7 +31225,10 @@
     "max_end": "2033-08-31",
     "max_term_years": 8,
     "summary": "In 2023, the Council published its Supported and Specialist Housing Strategy, Cornwall Supported & Specialist Housing Strategy 2023-2050 which sets out the future demand for services."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-05-06",
@@ -31498,7 +31652,10 @@
     "sme": true,
     "vcse": true,
     "summary": "The Council has an immediate requirement to support adults who find themselves homeless in suitable safe accommodation which allows them access to intensive 24/7 support. The Council has identified a property in Sunderland for which the support can be delivered."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2024-12-11",
@@ -31721,7 +31878,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Placement of a child in supported accommodation."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-04-29",
@@ -31759,7 +31919,10 @@
     "max_term_years": 5,
     "procedure": "Open procedure",
     "summary": "New contract for Accommodation based support service for young people."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-04-28",
@@ -31795,7 +31958,10 @@
     "term_years": 8,
     "procedure": "Award under framework",
     "summary": "Home care - lots split by region and Supported Living - community and bedded care"
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-04-25",
@@ -31835,7 +32001,10 @@
     "procedure": "Below threshold - open competition",
     "sme": true,
     "summary": "• WFHA, is a small independent and not-for-profit Registered Provider (PR), providing social homes across the London Borough of Waltham Forest for over sixty years."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2024-04-30",
@@ -32117,7 +32286,10 @@
     "procedure": "Open procedure",
     "bid_via": "in-tendhost.co.uk",
     "summary": "East Suffolk Council is seeking to commission suppliers with suitable and affordable self-contained nightly let temporary accommodation within the East Suffolk area for households presenting as homeless and where the Council owns them a legal duty under Act."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2025-04-08",
@@ -32146,6 +32318,9 @@
    ],
    "suppliers": [
     "Emerging Futures Cic"
+   ],
+   "kinds": [
+    "award"
    ]
   },
   {
@@ -32182,7 +32357,10 @@
     "term_years": 1,
     "procedure": "Below threshold - without competition",
     "summary": "The RSI Navigator service ensures that we are working towards ending rough sleeping within the borough and is based on assisting with the delivering of the three principles identified in the Oldham Rough Sleeping Plan; 1. Prevention - Stopping people sleeping rough for the first time. 2."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-01-28",
@@ -32416,7 +32594,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision for a 10 bedded supported accommodation in Swindon, providing 24-hour support and supervision for service users accepted as being suitable for non-nursing based input, including accommodation in a homely environment."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2024-11-22",
@@ -32585,7 +32766,10 @@
     "sme": true,
     "vcse": true,
     "summary": "To provide an accommodation for young people at risk of homelessness."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-03-27",
@@ -32618,7 +32802,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of community residential placements for people living with Severe Mental Illness to be delivered to NHS GM ICB. This contract will be for 12-months from 1st April 2025 to 31st March 2026. The total value of this contract will be £919.305."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-03-27",
@@ -32823,7 +33010,10 @@
     "max_term_years": 7,
     "procedure": "Direct award",
     "summary": "Supported accommodation is one of several housing options that are used by Cornwall Council to accommodate vulnerable young people."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-02-13",
@@ -32984,7 +33174,10 @@
    "detail": {
     "procedure": "Below threshold - without competition",
     "summary": "Supported Accommodation Placement For Young Person - Waiver"
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-03-17",
@@ -33061,7 +33254,10 @@
     "max_end": "2036-03-31",
     "max_term_years": 10,
     "summary": "Cornwall Council is responsible for commissioning supported accommodation and floating support provision across Cornwall to support homeless households, people at risk of homelessness and rough sleepers."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-03-14",
@@ -33100,7 +33296,10 @@
     "max_end": "2036-03-31",
     "max_term_years": 10,
     "summary": "Cornwall Council is responsible for commissioning supported accommodation and floating support provision across Cornwall to support homeless households, people at risk of homelessness and rough sleepers."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-03-13",
@@ -33207,7 +33406,10 @@
    ],
    "detail": {
     "summary": "Provider Event Date: Wednesday 26th March 2025 10.00am – 11.30am Location: Microsoft Teams Invite Aimed at: All potential service providers of residential rehabilitation and recovery services for people with problematic substance misuse issues."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-03-06",
@@ -33240,7 +33442,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The council required suitably sized temporary accommodation for short-term lets for adults at risk of homelessness."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-03-06",
@@ -33273,7 +33478,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The council required suitably sized temporary accommodation for short-term lets for adults at risk of homelessness."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-03-06",
@@ -33309,7 +33517,10 @@
     "sme": true,
     "vcse": true,
     "summary": "Durham County Council (DCC) is looking to explore the market to understand what provision is available to provide accommodation and support for rough sleepers who present with complex needs."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-03-06",
@@ -33389,7 +33600,10 @@
     "term_years": 5,
     "sme": true,
     "summary": "Staffordshire County Council are recommissioning Supported Living care services, which is the provision of support to individuals with assessed eligible care and support needs living in Supported Living schemes."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2024-09-12",
@@ -33466,7 +33680,10 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2025-02-27",
@@ -33503,7 +33720,10 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Supported Living Accommodation for the provision personal care and support over a 24-hour period to adults aged 18 years and over who are living within supported living accommodation who have been assessed by the Council as being eligible for support under the Care Act 2014."
-   }
+   },
+   "kinds": [
+    "award"
+   ]
   },
   {
    "first_published": "2025-02-27",
@@ -33532,7 +33752,10 @@
    ],
    "detail": {
     "summary": "This notice is placed as a Prior Information Notice (PIN) to seek expressions of interest in being considered as the most suitable provider for the delivery of a 10 bedded Supported Accommodation Service in Swindon for adults with support needs related to their mental health."
-   }
+   },
+   "kinds": [
+    "pre-market"
+   ]
   },
   {
    "first_published": "2025-02-27",
@@ -34689,7 +34912,10 @@
     "procedure": "Open procedure",
     "bid_via": "the-chest.org.uk",
     "summary": "Cumberland Council employs approx. 4,500 staff. The focus of this Procurement is the Council’s 4,500 workforce training requirements. There also may be a requirement for some external partners of the council to access training."
-   }
+   },
+   "kinds": [
+    "closed"
+   ]
   },
   {
    "first_published": "2025-01-10",
