@@ -64,6 +64,22 @@ export const TERMS = [
 // Works, repairs, vehicles, transport, food and goods are not housing supply, whatever words they use.
 export const SKIP_CPV = ['03', '09', '14', '15', '16', '18', '30', '31', '32', '33', '34', '35', '37', '38', '39', '42', '43', '44', '45', '48', '50', '51', '60', '63', '64', '65', '71', '72', '90'];
 export const SKIP_TITLE = /\b(?:repairs?|maintenance\s+(?:works|and\s+repairs?)|refurbishment|cleaning|furniture|furnishings?|white\s+goods|security\s+services|target\s+hardening|sanctuary\s+scheme|catering|laundry|removals?|storage|pest\s+control|scaffold\w*|asbestos|demolition|modular\s+(?:buildings?|units?)|cabins?|classrooms?|decant|software|insurance)\b/i;
+// Business travel and event buying uses hotel words too. Left out unless the title is about housing people.
+export const TRAVEL = /\btravel\s+(?:management|booking|provider|services|solutions)\b|\bcorporate\s+travel\b|\bvenue\s+(?:management|solutions|hire)\b|\bconferences?\b/i;
+export const HOUSING_TITLE = /\b(?:temporary|emergency|asylum|homeless\w*|supported)\s+(?:\w+\s+)?accommodation\b/i;
+// Award rows that name no real supplier.
+export const NO_SUPPLIER = /^(?:n\/?a|none|tbc|no award|not awarded|none awarded\b.*|contract not awarded\b.*|the contract\/lot is not awarded|not applicable)$/i;
+export const isTravel = (title) => TRAVEL.test(String(title || '')) && !HOUSING_TITLE.test(String(title || ''));
+// Applied to rows already in the archive, so a rule added later also clears what came in before it.
+export function tidyHistory(rows) {
+  return list(rows).filter((n) => n && !isTravel(n.title)).map((n) => {
+    if (!n.suppliers && !n.lot_suppliers) return n;
+    const out = Object.assign({}, n);
+    if (out.suppliers) { out.suppliers = out.suppliers.filter((x) => !NO_SUPPLIER.test(clean(x))); if (!out.suppliers.length) delete out.suppliers; }
+    if (out.lot_suppliers) { const m = {}; Object.keys(out.lot_suppliers).forEach((k) => { const v = out.lot_suppliers[k].filter((x) => !NO_SUPPLIER.test(clean(x))); if (v.length) m[k] = v; }); if (Object.keys(m).length) out.lot_suppliers = m; else delete out.lot_suppliers; }
+    return out;
+  });
+}
 export const NATIONAL = /\bhome\s+office\b|\bministry\s+of\s+justice\b|\bprison\s+and\s+probation\b|\bhmpps\b|\bhousing,\s+communities\b|\bhomes\s+england\b/i;
 
 // Our five regions (Teesside sits in the North East), by statistical region code (the old UK* and the newer TL* letters are the same places).
@@ -223,7 +239,7 @@ export function lotSuppliersOf(release, awards) {
   const label = (id) => { const lot = lots.find((l) => String(l.id) === String(id)); const t = clean(lot && lot.title); return 'Lot ' + id + (t && !/^lot\s*\d+$/i.test(t) ? ': ' + t : ''); };
   const out = {};
   list(awards).forEach((a) => {
-    const names = list(a.suppliers).map((s) => clean(s && s.name)).filter(Boolean);
+    const names = list(a.suppliers).map((s) => clean(s && s.name)).filter((x) => x && !NO_SUPPLIER.test(x));
     list(a.relatedLots).forEach((id) => { const k = label(id); out[k] = [...new Set((out[k] || []).concat(names))]; });
   });
   return Object.keys(out).length ? out : null;
@@ -243,13 +259,14 @@ export function normalise(release, source, today) {
   const cpv = cpvOf(release);
   if (cpv.length && cpv.every((code) => SKIP_CPV.indexOf(code.slice(0, 2)) >= 0)) return {skip: 'works or goods'};
   if (SKIP_TITLE.test(title)) return {skip: 'works or goods'};
+  if (isTravel(title)) return {skip: 'business travel or events'};
   const buyer = buyerOf(release) || {};
   let regions = regionsOf(release);
   if (NATIONAL.test(String(buyer.name || ''))) regions = ['UK'];
   if (!regions.length && source === 'pcs') regions = ['UKM'];
   if (!regions.length) return {skip: 'outside our regions'};
   const awards = list(release.awards).filter((a) => a && !/cancel|unsuccessful/i.test(String(a.status || '')));
-  const suppliers = [...new Set(awards.flatMap((a) => list(a.suppliers).map((s) => clean(s && s.name))).filter(Boolean))];
+  const suppliers = [...new Set(awards.flatMap((a) => list(a.suppliers).map((s) => clean(s && s.name))).filter((x) => x && !NO_SUPPLIER.test(x)))];
   // Before VAT where the notice gives both, which is how BiP Tracker shows it.
   const amount = (v) => { const x = v ? (v.amount != null ? v.amount : v.amountGross) : null; return x != null && Number.isFinite(Number(x)) ? Number(x) : null; };
   let value = amount(tender.value);
@@ -537,7 +554,7 @@ async function main() {
       if (!to || part.to > to) to = part.to;
     });
     const skip = new Set(list(reviewed.not_relevant).map(String));
-    rows = rows.filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
+    rows = tidyHistory(rows).filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
     const out = {
       source: 'Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)',
       built: today,
@@ -595,7 +612,7 @@ async function main() {
   const history = read('data/tenders/history.json', null);
   if (history) {
     const skip = new Set(list(reviewed.not_relevant).map(String));
-    history.notices = mergeHistory(history.notices, found.notices).filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
+    history.notices = tidyHistory(mergeHistory(history.notices, found.notices)).filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
     if (!history.window.to || today > history.window.to) history.window.to = today;
     history.built = today;
     fs.writeFileSync(path.join(root, 'data/tenders/history.json'), JSON.stringify(history, null, 1) + '\n');

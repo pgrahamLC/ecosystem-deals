@@ -1,7 +1,7 @@
 // node --test scripts/tenders/official.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, mergeHistory, lotSuppliersOf, readMonths, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
+import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, mergeHistory, lotSuppliersOf, readMonths, tidyHistory, isTravel, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
 
 const TODAY = '2026-12-07';
 // A Find a Tender release, cut down to the fields the job reads.
@@ -307,4 +307,15 @@ test('Public Contracts Scotland is read a month and a notice type at a time, and
   assert.equal(n.source, 'Public Contracts Scotland');
   assert.equal(n.region, 'UKM');
   assert.match(n.url, /publiccontractsscotland\.gov\.uk/);
+});
+
+test('business travel is left out, hotel rooms for homeless households stay, and placeholder suppliers go', () => {
+  assert.equal(isTravel('NEPO507 - Travel Management Services'), true);
+  assert.equal(isTravel('Travel, Transport, Accommodation & Venue Solutions'), true);
+  assert.equal(isTravel('First Stage Emergency Accommodation including a Travel Managed Service'), false);
+  assert.equal(isTravel('GR/HLN Click Travel new contract for Temporary Accommodation 2024'), false);
+  const r = fts({tag: ['award'], awards: [{status: 'active', suppliers: [{name: 'None awarded due to discontinuation of procedure'}, {name: 'Real Homes Ltd'}, {name: 'N/A'}]}]});
+  assert.deepEqual(normalise(r, 'fts', TODAY).notice.suppliers, ['Real Homes Ltd']);
+  const rows = tidyHistory([{id: '1', title: 'Corporate Travel Booking Services'}, {id: '2', title: 'TA', suppliers: ['Not awarded'], lot_suppliers: {'Lot 1': ['NO AWARD']}}]);
+  assert.deepEqual(rows, [{id: '2', title: 'TA'}]);
 });

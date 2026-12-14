@@ -552,45 +552,6 @@
    ]
   },
   {
-   "first_published": "2026-12-09",
-   "id": "dbea8a53-274c-487e-8b5a-dd357ac3979a-924102",
-   "ocid": "ocds-b5fd17-94cb6192-e372-4af7-9818-6ac932c8473c",
-   "source": "Contracts Finder",
-   "title": "Travel Management Services",
-   "buyer": "NHS Business Services Authority",
-   "value": 3163637,
-   "published": "2026-12-09",
-   "updated": "2026-12-09T13:27:39Z",
-   "deadline": "2026-11-01",
-   "kind": "award",
-   "url": "https://www.contractsfinder.service.gov.uk/Notice/dbea8a53-274c-487e-8b5a-dd357ac3979a",
-   "area": "Newcastle upon Tyne",
-   "region": "UKC",
-   "regions": [
-    "UKC"
-   ],
-   "matched": [
-    "hotel accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "63516000",
-    "63515000",
-    "79997000"
-   ],
-   "suppliers": [
-    "CLARITY TRAVEL LIMITED"
-   ],
-   "awarded": "2026-11-30",
-   "detail": {
-    "starts": "2026-12-01",
-    "ends": "2030-11-30",
-    "term_years": 4,
-    "procedure": "Call-off from a framework agreement",
-    "summary": "Provision of travel management services including rail and air travel, and hotel accommodation booking."
-   }
-  },
-  {
    "first_published": "2026-06-10",
    "id": "115852-2026",
    "ocid": "ocds-h6vhtk-06b233",
@@ -1965,9 +1926,7 @@
     ],
     "Lot 6": [
      "Konnect Communities CIC"
-    ],
-    "Lot 5": [],
-    "Lot 2": []
+    ]
    },
    "awarded": "2026-11-18"
   },
@@ -3336,51 +3295,6 @@
    "awarded": "2026-11-04"
   },
   {
-   "first_published": "2026-10-21",
-   "id": "104197-2026",
-   "ocid": "ocds-h6vhtk-05a83e",
-   "source": "Find a Tender",
-   "title": "Global Travel, Accommodation and Venue Management Services",
-   "buyer": "Government Commercial Agency",
-   "value": 36250000000,
-   "published": "2026-11-03",
-   "updated": "2026-11-03T12:39:24Z",
-   "deadline": "2026-12-08",
-   "kind": "closed",
-   "url": "https://www.find-tender.service.gov.uk/Notice/Attachment/A-24442",
-   "area": "Liverpool",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "refuge"
-   ],
-   "in_title": false,
-   "cpv": [
-    "79997000",
-    "63510000",
-    "63515000",
-    "63500000"
-   ],
-   "detail": {
-    "starts": "2027-04-15",
-    "ends": "2030-04-14",
-    "term_years": 3,
-    "max_end": "2033-04-13",
-    "max_term_years": 6,
-    "renewal": "The Framework Contract will be established for 36 months with one possible further extensions of 12 months",
-    "award_due": "2027-04-13",
-    "lots": 8,
-    "procedure": "Open procedure",
-    "bid_via": "crowncommercialservice.bravosolution.co.uk",
-    "summary": "A framework providing comprehensive booking solutions for all UK Public Sector Travel needs, including air, rail, taxis, coaches, car hire, accommodation and venues for meetings, conferences and events, as well as emergency travel and accommodation solutions, including for civilian cohorts under…"
-   },
-   "kinds": [
-    "closed"
-   ]
-  },
-  {
    "first_published": "2026-10-30",
    "id": "104228-2026",
    "ocid": "ocds-h6vhtk-079477",
@@ -4593,11 +4507,7 @@
     ],
     "Lot 8": [
      "HORIZON SUPPORTED ACCOMMODATION LIMITED"
-    ],
-    "Lot 1": [],
-    "Lot 2": [],
-    "Lot 3": [],
-    "Lot 6": []
+    ]
    },
    "awarded": "2026-10-19"
   },
@@ -6279,49 +6189,6 @@
     ]
    },
    "awarded": "2026-07-23"
-  },
-  {
-   "first_published": "2026-09-04",
-   "id": "e766093d-fc24-4c22-9cba-2088983d3dd7-915632",
-   "ocid": "ocds-b5fd17-0226bb87-ed2a-407a-9785-7ecc59faaf7b",
-   "source": "Contracts Finder",
-   "title": "Corporate Travel Booking Services",
-   "buyer": "OFFICE FOR STANDARDS IN EDUCATION, CHILDRENS SERVICES AND SKILLS",
-   "value": 12800000,
-   "published": "2026-09-28",
-   "updated": "2026-09-28T09:38:33+01:00",
-   "deadline": "2026-07-29",
-   "kind": "award",
-   "url": "https://www.contractsfinder.service.gov.uk/Notice/e766093d-fc24-4c22-9cba-2088983d3dd7",
-   "area": "Manchester",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "hotel accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "63515000",
-    "63516000",
-    "79997000"
-   ],
-   "suppliers": [
-    "CLARITY TRAVEL LIMITED"
-   ],
-   "awarded": "2026-07-29",
-   "detail": {
-    "starts": "2026-08-07",
-    "ends": "2028-08-06",
-    "term_years": 2,
-    "procedure": "Call-off from a framework agreement",
-    "sme": true,
-    "summary": "Please note that this contract has already been awarded and that this contract is being published for transparency purposes only. Call Off from the GCA RM6342 Travel, Transport, Accommodation and Venue Solutions Framework Lot 2."
-   },
-   "kinds": [
-    "award"
-   ]
   },
   {
    "first_published": "2026-09-25",
@@ -11893,8 +11760,7 @@
    "lot_suppliers": {
     "Lot 2": [
      "LIVEWEST HOMES LIMITED"
-    ],
-    "Lot 1": []
+    ]
    },
    "awarded": "2026-06-11",
    "kinds": [
@@ -18308,9 +18174,7 @@
     ],
     "Lot 7": [
      "VICTIM SUPPORT"
-    ],
-    "Lot 1": [],
-    "Lot 4": []
+    ]
    },
    "awarded": "2026-02-12"
   },
@@ -18917,45 +18781,6 @@
     "term_years": 3.1,
     "procedure": "Call-off from a framework agreement",
     "summary": "National Highways have procured a specialist supplier to continue to deliver the green car leasing scheme on behalf of National Highways after the expiry of the current contract."
-   }
-  },
-  {
-   "first_published": "2026-02-06",
-   "id": "9aa076fb-2f30-42eb-b679-753f65f8259d-882490",
-   "ocid": "ocds-b5fd17-6efdc786-5d8e-4c0a-acdb-510e484c69e4",
-   "source": "Contracts Finder",
-   "title": "Travel Provider",
-   "buyer": "CENTRE FOR PROCESS INNOVATION LIMITED",
-   "value": 8000000,
-   "published": "2026-02-06",
-   "updated": "2026-02-06T08:55:11Z",
-   "deadline": "2025-04-25",
-   "kind": "award",
-   "url": "https://www.contractsfinder.service.gov.uk/Notice/9aa076fb-2f30-42eb-b679-753f65f8259d",
-   "area": "Redcar",
-   "region": "UKC",
-   "regions": [
-    "UKC"
-   ],
-   "matched": [
-    "hotel accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "63000000",
-    "79997000"
-   ],
-   "suppliers": [
-    "Click Travel Ltd"
-   ],
-   "awarded": "2025-05-12",
-   "detail": {
-    "starts": "2025-06-02",
-    "ends": "2029-06-01",
-    "term_years": 4,
-    "procedure": "Call-off from a framework agreement",
-    "sme": true,
-    "summary": "NEPO procured the framework contract using the open tender procedure. NEPO have established a framework contract for the provision of a travel management service."
    }
   },
   {
@@ -27129,42 +26954,6 @@
    "kinds": [
     "pre-market"
    ]
-  },
-  {
-   "first_published": "2025-07-24",
-   "id": "042803-2025",
-   "ocid": "ocds-h6vhtk-056581",
-   "source": "Find a Tender",
-   "title": "NEPO507 - Travel Management Services",
-   "buyer": "THE ASSOCIATION OF NORTH EAST COUNCILS LIMITED",
-   "value": 1000000000,
-   "published": "2025-07-24",
-   "updated": "2025-07-24T14:21:24+01:00",
-   "deadline": null,
-   "kind": "pre-market",
-   "url": "https://www.find-tender.service.gov.uk/Notice/042803-2025",
-   "area": "Gateshead",
-   "region": "UKC",
-   "regions": [
-    "UKC"
-   ],
-   "matched": [
-    "emergency accommodation",
-    "hotel accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "55100000",
-    "63512000",
-    "63515000",
-    "63516000"
-   ],
-   "detail": {
-    "starts": "2026-08-01",
-    "ends": "2030-07-31",
-    "term_years": 4,
-    "summary": "The Association of North East Councils Limited trading as the North East Procurement Organisation (NEPO) seeks to establish a Framework for the provision of Travel Management Services, covering the booking of all rail and air travel, MICE (Meetings, Incentives, Conferences, and Exhibitions)…"
-   }
   },
   {
    "first_published": "2025-05-13",
@@ -42115,9 +41904,6 @@
     "vcse": true,
     "summary": "Provision of Supported Accommodation for Young People Aged 16 - 21 Years (Including Emergency Accommodation)\\r \\r Services are separated into the following lots:\\r \\r â€¢ Lot 1 - Supported Accommodation - Shared or Group Living\\r \\r â€¢ Lot 2 - Supported Accommodation - Solo Living\\r \\r Tenderers…"
    },
-   "suppliers": [
-    "Not awarded"
-   ],
    "awarded": "2024-02-21",
    "kinds": [
     "closed",
@@ -42254,9 +42040,6 @@
    "in_title": true,
    "cpv": [
     "70333000"
-   ],
-   "suppliers": [
-    "N/a"
    ],
    "awarded": "2023-11-10",
    "detail": {
@@ -44363,9 +44146,6 @@
     "vcse": true,
     "summary": "The procurement is for a Flexible Framework Agreement for the Provision of Supported Living Services (\"the Framework\"). The Framework is divided into four (4) Lots, with Lots 2 to 4 being sub-divided into A and B."
    },
-   "suppliers": [
-    "None awarded due to discontinuation of procedure"
-   ],
    "awarded": "2024-02-06",
    "kinds": [
     "closed",
@@ -45763,9 +45543,6 @@
    "in_title": true,
    "cpv": [
     "70333000"
-   ],
-   "suppliers": [
-    "N/A"
    ],
    "awarded": "2023-11-07",
    "detail": {
@@ -47246,9 +47023,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "N/a"
-   ],
    "awarded": "2023-03-29",
    "detail": {
     "starts": "2023-04-01",
@@ -47320,9 +47094,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "N/a"
    ],
    "awarded": "2023-02-26",
    "detail": {
@@ -48890,9 +48661,6 @@
    "cpv": [
     "98341000"
    ],
-   "suppliers": [
-    "N/a"
-   ],
    "awarded": "2023-01-09",
    "detail": {
     "starts": "2023-01-11",
@@ -49452,41 +49220,6 @@
     "sme": true,
     "summary": "Retrospective\\r ID5524419- Childs supported accommodation care package"
    }
-  },
-  {
-   "first_published": "2023-08-02",
-   "id": "022524-2023",
-   "ocid": "ocds-h6vhtk-03ec93",
-   "source": "Find a Tender",
-   "title": "Travel, Transport, Accommodation & Venue Solutions",
-   "buyer": "The Minister for the Cabinet Office acting through Crown Commercial Service (CCS)",
-   "value": 12000000000,
-   "published": "2023-08-02",
-   "updated": "2023-08-02T17:36:09+01:00",
-   "deadline": null,
-   "kind": "pre-market",
-   "url": "https://www.find-tender.service.gov.uk/Notice/022524-2023",
-   "area": "Liverpool",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "emergency accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "63516000",
-    "30237240",
-    "33140000",
-    "33952000"
-   ],
-   "detail": {
-    "summary": "Crown Commercial Service (CCS) as the Authority intends to put in place an agreement for the provision of Travel, Transport, Accommodation & Venue Solutions to be utilised by Central Government Departments and all other UK Public Sector Bodies, including but not limited to Local Authorities,…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
   },
   {
    "first_published": "2023-08-02",
@@ -52871,9 +52604,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2023-01-03",
    "detail": {
     "starts": "2023-01-05",
@@ -53164,39 +52894,6 @@
     "closed",
     "award"
    ]
-  },
-  {
-   "first_published": "2023-03-10",
-   "id": "39de4d8c-f1fc-4abc-abc9-e8f1080ffea1-623178",
-   "ocid": "ocds-b5fd17-4656c5e6-5143-4872-8c0b-4a6a42f9f36a",
-   "source": "Contracts Finder",
-   "title": "Provision of a Hotel for Student Conference",
-   "buyer": "Warrington & Halton Hospitals NHS Foundation Trust",
-   "value": 90000,
-   "published": "2023-03-10",
-   "updated": "2023-03-10T14:23:21Z",
-   "deadline": "2023-04-07",
-   "kind": "closed",
-   "url": "https://www.contractsfinder.service.gov.uk/Notice/39de4d8c-f1fc-4abc-abc9-e8f1080ffea1",
-   "area": "Warrington",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "bed and breakfast"
-   ],
-   "in_title": false,
-   "cpv": [
-    "55000000"
-   ],
-   "detail": {
-    "starts": "2023-05-22",
-    "ends": "2026-07-31",
-    "term_years": 3.2,
-    "procedure": "Open procedure",
-    "summary": "The North West Skills Development Network is looking to appoint a single hotel venue to enable delivery of an Annual Student Conference which will be run over two consecutive days."
-   }
   },
   {
    "first_published": "2023-03-10",
@@ -54702,9 +54399,6 @@
    "cpv": [
     "70333000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-12-07",
    "detail": {
     "starts": "2022-12-14",
@@ -54738,9 +54432,6 @@
    "in_title": true,
    "cpv": [
     "70333000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-08-14",
    "detail": {
@@ -54776,9 +54467,6 @@
    "cpv": [
     "70333000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-08-14",
    "detail": {
     "starts": "2022-08-19",
@@ -54812,9 +54500,6 @@
    "in_title": true,
    "cpv": [
     "70333000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-08-14",
    "detail": {
@@ -54885,9 +54570,6 @@
    "cpv": [
     "70333000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-07-13",
    "detail": {
     "starts": "2022-07-20",
@@ -54921,9 +54603,6 @@
    "in_title": false,
    "cpv": [
     "70333000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-07-13",
    "detail": {
@@ -54959,9 +54638,6 @@
    "cpv": [
     "70333000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-04-03",
    "detail": {
     "starts": "2022-04-05",
@@ -54995,9 +54671,6 @@
    "in_title": false,
    "cpv": [
     "70333000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-04-05",
    "detail": {
@@ -56518,9 +56191,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-12-02",
    "detail": {
     "starts": "2022-12-05",
@@ -56780,9 +56450,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-07-22",
    "detail": {
     "starts": "2022-07-23",
@@ -56856,9 +56523,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-11-04",
    "detail": {
@@ -57371,9 +57035,6 @@
    "in_title": true,
    "cpv": [
     "55000000"
-   ],
-   "suppliers": [
-    "na"
    ],
    "awarded": "2022-10-26",
    "detail": {
@@ -57972,9 +57633,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-07-10",
    "detail": {
@@ -58650,9 +58308,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-06-01",
    "detail": {
     "starts": "2022-06-02",
@@ -58923,9 +58578,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-05-23",
    "detail": {
     "starts": "2022-05-24",
@@ -58960,9 +58612,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-05-29",
    "detail": {
     "starts": "2022-05-30",
@@ -58995,9 +58644,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-06-27",
    "detail": {
@@ -59033,9 +58679,6 @@
    "cpv": [
     "55100000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-05-09",
    "detail": {
     "starts": "2022-05-10",
@@ -59069,9 +58712,6 @@
    "in_title": true,
    "cpv": [
     "55100000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2021-12-13",
    "detail": {
@@ -59107,9 +58747,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-02-20",
    "detail": {
     "starts": "2022-02-21",
@@ -59143,9 +58780,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2021-11-29",
    "detail": {
@@ -59181,9 +58815,6 @@
    "cpv": [
     "55100000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-01-11",
    "detail": {
     "starts": "2022-01-12",
@@ -59217,9 +58848,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-02-20",
    "detail": {
@@ -59407,9 +59035,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2022-08-07",
    "detail": {
     "starts": "2022-08-11",
@@ -59482,9 +59107,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "n/a"
    ],
    "awarded": "2022-08-07",
    "detail": {
@@ -61220,9 +60842,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2021-11-19",
    "detail": {
     "starts": "2021-11-20",
@@ -61501,9 +61120,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "n/a"
-   ],
    "awarded": "2021-11-02",
    "detail": {
     "starts": "2021-11-03",
@@ -61538,9 +61154,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "N/A"
    ],
    "awarded": "2021-11-02",
    "detail": {
@@ -62524,9 +62137,6 @@
    "cpv": [
     "55110000"
    ],
-   "suppliers": [
-    "N/A"
-   ],
    "awarded": "2021-09-21",
    "detail": {
     "starts": "2021-09-22",
@@ -62560,9 +62170,6 @@
    "in_title": true,
    "cpv": [
     "55110000"
-   ],
-   "suppliers": [
-    "N/A"
    ],
    "awarded": "2021-10-05",
    "detail": {
@@ -63973,9 +63580,6 @@
    "in_title": true,
    "cpv": [
     "55270000"
-   ],
-   "suppliers": [
-    "N/A"
    ],
    "awarded": "2021-08-16",
    "detail": {
@@ -72381,45 +71985,6 @@
    }
   },
   {
-   "first_published": "2020-05-04",
-   "id": "360bf9e0-51c0-403c-bbc5-989eb599d29e-352725",
-   "ocid": "ocds-b5fd17-5ec42c04-8d6c-4a7a-a21a-93c9f2c741c8",
-   "source": "Contracts Finder",
-   "title": "NEPO507 - Travel Management Services",
-   "buyer": "Association Of North East Councils",
-   "value": 1000000000,
-   "published": "2020-05-04",
-   "updated": "2020-05-04T16:06:18+01:00",
-   "deadline": "2019-12-19",
-   "kind": "award",
-   "url": "https://www.contractsfinder.service.gov.uk/Notice/360bf9e0-51c0-403c-bbc5-989eb599d29e",
-   "area": "Newcastle Upon Tyne",
-   "region": "UKC",
-   "regions": [
-    "UKC"
-   ],
-   "matched": [
-    "hotel accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "63000000",
-    "79997000"
-   ],
-   "suppliers": [
-    "Click Travel Ltd"
-   ],
-   "awarded": "2020-04-07",
-   "detail": {
-    "starts": "2020-08-01",
-    "ends": "2026-07-31",
-    "term_years": 6,
-    "procedure": "Open procedure (above threshold)",
-    "sme": true,
-    "summary": "NEPO have established a Framework Contract for the provision of a Travel Management Service. The Framework Contract will provide for booking of all rail and air travel tickets, all hotel accommodation and any other ancillary requirements related to business travel."
-   }
-  },
-  {
    "first_published": "2020-05-01",
    "id": "33a913d0-1771-405f-a29c-3e08b26a0480-357047",
    "ocid": "ocds-b5fd17-19cb9c09-ad25-4719-86f2-8f4c4f8823fb",
@@ -80461,9 +80026,6 @@
    "cpv": [
     "85311000"
    ],
-   "suppliers": [
-    "Contract not awarded see publication details"
-   ],
    "awarded": "2019-03-27",
    "detail": {
     "starts": "2019-04-01",
@@ -81700,9 +81262,6 @@
    "in_title": true,
    "cpv": [
     "98000000"
-   ],
-   "suppliers": [
-    "NO AWARD"
    ],
    "awarded": "2019-01-24",
    "detail": {
