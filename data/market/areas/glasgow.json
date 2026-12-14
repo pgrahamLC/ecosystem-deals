@@ -1,0 +1,418 @@
+{
+ "key": "glasgow",
+ "name": "Glasgow",
+ "region": "Scotland",
+ "postcode_area": "G",
+ "forecast_area": "G",
+ "brma": "Greater Glasgow",
+ "districts_spec": "",
+ "councils": [
+  {
+   "code": "S12000049",
+   "name": "Glasgow City"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Glasgow (Glasgow City). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026 (Greater Glasgow BRMA)",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000049/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=S12000049,S92000003&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=S12000049,S92000003&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region GLA",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "not_applicable": "HM Land Registry Price Paid Data covers England and Wales only; Registers of Scotland sales data is not read into this file yet.",
+   "rows": []
+  },
+  "council_by_year": {
+   "not_applicable": "HM Land Registry Price Paid Data covers England and Wales only; Registers of Scotland sales data is not read into this file yet.",
+   "rows": []
+  },
+  "districts": {
+   "not_applicable": "HM Land Registry Price Paid Data covers England and Wales only; Registers of Scotland sales data is not read into this file yet.",
+   "latest": "",
+   "prior": "",
+   "rows": [],
+   "note": ""
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Glasgow City",
+     "avg_price": 196000,
+     "price_change_12m": 0.015,
+     "D": 510000,
+     "S": 308000,
+     "T": 253000,
+     "F": 165000,
+     "avg_rent": 1264,
+     "rent_1b": 846,
+     "rent_2b": 1090,
+     "rent_3b": 1335,
+     "rent_4b": 2277,
+     "rent_change_12m": 0.005,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000049/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "Greater Glasgow",
+   "monthly": {
+    "shared": 450.0,
+    "1": 695.0,
+    "2": 850.0,
+    "3": 970.0,
+    "4": 1800.0
+   },
+   "frozen": "2026/27 rates",
+   "freeze_source": "lha_freeze",
+   "other_brmas": []
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Glasgow City",
+     "mid2020": 612710,
+     "mid2025": 654330
+    }
+   ],
+   "region": {
+    "name": "Scotland",
+    "mid2020": 5408900,
+    "mid2025": 5545500
+   }
+  },
+  "deprivation": {
+   "not_applicable": "The English indices of deprivation do not cover Scotland; the Scottish Index of Multiple Deprivation is not read into this file yet.",
+   "of": null,
+   "rows": []
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Glasgow City",
+     "count": 21845,
+     "rate": 0.047
+    }
+   ],
+   "compare": [
+    {
+     "name": "Scotland",
+     "count": 108270,
+     "rate": 0.031
+    }
+   ]
+  },
+  "homelessness": {
+   "not_applicable": "MHCLG statutory homelessness tables cover England only; Scottish Government homelessness statistics are not read into this file yet.",
+   "quarter": "",
+   "ta_date": "",
+   "rows": [],
+   "compare": [],
+   "note": ""
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Glasgow City",
+     "total": [
+      4075,
+      4193,
+      4152,
+      3844,
+      3777,
+      3835,
+      3870,
+      3938,
+      4114
+     ],
+     "dispersal": [
+      3883,
+      3953,
+      3857,
+      3523,
+      3389,
+      3426,
+      3489,
+      3535,
+      3755
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "region": {
+    "name": "Scotland",
+    "dispersal": [
+     4129,
+     4262,
+     4227,
+     3978,
+     4045,
+     4483,
+     5164,
+     5584,
+     6299
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "not_applicable": "MHCLG Local Authority Housing Statistics cover England only; Scottish housing lists are not read into this file yet.",
+   "date": "",
+   "rows": []
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "not_applicable": "MHCLG and Regulator of Social Housing statistics cover England only; Scottish Housing Regulator and Scottish Government stock figures are not read into this file yet.",
+   "date": "",
+   "rows": []
+  },
+  "rp_stock": {
+   "not_applicable": "MHCLG and Regulator of Social Housing statistics cover England only; Scottish Housing Regulator and Scottish Government stock figures are not read into this file yet.",
+   "years": [],
+   "rows": [],
+   "note": ""
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "GLA",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": []
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6032361434",
+     "title": "Accommodation Only Services for People Experiencing Homelessness - Private Rented Sector Accommodation",
+     "buyer": "Glasgow City Council",
+     "stage": "Not stated",
+     "value": 177706635,
+     "published": "21 Oct 2026",
+     "amended": "None",
+     "deadline": "20 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6032361434?utm_source=mcp"
+    },
+    {
+     "id": "5770935107",
+     "title": "Private Rented Sector Accommodation",
+     "buyer": "Glasgow City Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "20 May 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5770935107?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Sold prices by district and property type",
+   "status": "HM Land Registry Price Paid Data covers England and Wales only; Registers of Scotland sales data is not read into this file yet."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "BRMA coverage",
+   "status": "Not confirmed that all of the council sits in the Greater Glasgow BRMA."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Deprivation",
+   "status": "The English indices of deprivation do not cover Scotland; the Scottish Index of Multiple Deprivation is not read into this file yet."
+  },
+  {
+   "item": "Homelessness and temporary accommodation",
+   "status": "MHCLG statutory homelessness tables cover England only; Scottish Government homelessness statistics are not read into this file yet."
+  },
+  {
+   "item": "Housing register",
+   "status": "MHCLG Local Authority Housing Statistics cover England only; Scottish housing lists are not read into this file yet."
+  },
+  {
+   "item": "Council and housing association stock",
+   "status": "MHCLG and Regulator of Social Housing statistics cover England only; Scottish Housing Regulator and Scottish Government stock figures are not read into this file yet."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Price and rent outlook",
+   "status": "The published forecasts file holds no Scotland region."
+  }
+ ]
+}
