@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T21:48:38.160Z",
-  "last_successful_refresh": "2026-12-13T21:48:38.160Z",
+  "updated_at": "2026-12-14T14:19:49.772Z",
+  "last_successful_refresh": "2026-12-14T14:19:49.772Z",
   "scope": "Target post towns only, not all properties in surrounding auction regions. Counts are fresh, deduplicated residential lots actually read; not a census. Exclusions refer to inspected records, not site-wide totals.",
   "metadata_only": true,
   "sources": [
@@ -9,7 +9,7 @@
       "id": "auction_house_manchester",
       "name": "Auction House Manchester",
       "url": "https://www.auctionhouse.co.uk/manchester",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
       "lot_count": 66,
@@ -45,10 +45,10 @@
       "id": "auction_house_southwest",
       "name": "Auction House South West (Bristol and Gloucestershire)",
       "url": "https://www.auctionhouse.co.uk/southwest",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail date differs from historical result https://online.auctionhouse.co.uk/lot/redirect/367468; result event date/amount retained.",
-      "lot_count": 36,
+      "lot_count": 35,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 5,
@@ -74,18 +74,18 @@
       ],
       "by_town": {
         "Cheltenham": 12,
-        "Bristol": 23,
+        "Bristol": 22,
         "Birmingham": 1
       },
       "by_tag": {
-        "Auction": 36
+        "Auction": 35
       }
     },
     {
       "id": "auction_house_scotland",
       "name": "Auction House Scotland",
       "url": "https://www.auctionhouse.co.uk/scotland",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
       "lot_count": 26,
@@ -122,9 +122,9 @@
       "id": "auction_house_northwest",
       "name": "Auction House North West",
       "url": "https://www.auctionhouse.co.uk/northwest",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/373083: This operation was aborted; Detail failed https://online.auctionhouse.co.uk/lot/redirect/372195: This operation was aborted; PARTIAL: max_details=200 reached; 24 residential/unknown candidates not detail-verified.",
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. PARTIAL: max_details=200 reached; 24 residential/unknown candidates not detail-verified.",
       "lot_count": 213,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
@@ -139,29 +139,11 @@
         "terms_scope": "Same Auction House site as the Manchester branch. Inspected branch page on 17 Nov 2026. No separate website-reuse terms located."
       },
       "errors": [
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/373083: This operation was aborted",
-        "Detail failed https://online.auctionhouse.co.uk/lot/redirect/372195: This operation was aborted",
         "PARTIAL: max_details=200 reached; 24 residential/unknown candidates not detail-verified."
       ],
       "successful_pages": 16,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382005",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382005; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381791",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381791; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382727",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382727; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/383635",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/383635; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381104",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381104; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/379079",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/379079; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/383172",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/383172; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382935",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382935; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/383995",
         "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/383995; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/383941",
@@ -186,7 +168,7 @@
       "id": "auction_house_cheshire",
       "name": "Auction House Cheshire, Staffordshire and Shropshire",
       "url": "https://www.auctionhouse.co.uk/staffordshire",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/336246: HTTP 404: https://online.auctionhouse.co.uk/lot/details/efc2b6a5-e7e4-4113-a69a-5d59fd9a1e6e; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335984: HTTP 404: https://online.auctionhouse.co.uk/lot/details/c0dd8c9a-6132-4233-bc25-a725899cd74f; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335370: HTTP 404: https://online.auctionhouse.co.uk/lot/details/ac536e87-aaa8-4795-b64f-672d76c1bc74; Detail failed https://online.auctionhouse.co.uk/lot/redirect/313399: HTTP 404: https://online.auctionhouse.co.uk/lot/details/862e1cae-4853-41c2-b70f-4b3ea17e4b89; Detail failed https://online.auctionhouse.co.uk/lot/redirect/296991: HTTP 404: https://online.auctionhouse.co.uk/lot/details/188c7f61-f3bc-435e-9eb8-2653a7986d21; Detail failed https://online.auctionhouse.co.uk/lot/redirect/297899: HTTP 404: https://online.auctionhouse.co.uk/lot/details/9fa49f01-5f39-4227-8c69-377b391e37a7; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295594: HTTP 404: https://online.auctionhouse.co.uk/lot/details/22269e3e-d032-41d7-a294-1467b5bc07cd; Detail failed https://online.auctionhouse.co.uk/lot/redirect/285504: HTTP 404: https://online.auctionhouse.co.uk/lot/details/b694fe02-1053-4d12-8d66-50a58b109421; Detail failed https://online.auctionhouse.co.uk/lot/redirect/283013: HTTP 404: https://online.auctionhouse.co.uk/lot/details/cb0f2e6e-9470-4719-a6ef-5bd0bfa6f9fb; Detail failed https://online.auctionhouse.co.uk/lot/redirect/281639: HTTP 404: https://online.auctionhouse.co.uk/lot/details/74197b3c-936c-44b2-82fc-3ef0de1eddd4",
       "lot_count": 72,
@@ -256,13 +238,13 @@
       "id": "auction_house_birmingham",
       "name": "Auction House Birmingham and Black Country",
       "url": "https://www.auctionhouse.co.uk/birmingham",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/95573: HTTP 404: https://online.auctionhouse.co.uk/lot/details/2c905ce6-0716-401d-9671-4ab6701178bc",
-      "lot_count": 70,
+      "lot_count": 69,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
-      "unknown_excluded": 11,
+      "unknown_excluded": 12,
       "pages": 6,
       "policy": {
         "reviewed_at": "2026-11-17",
@@ -278,16 +260,7 @@
       "successful_pages": 6,
       "warnings": [
         "Policy caveat: public factual metadata only; no published automation-specific/reuse restriction located in audit, but not licensed for reuse.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/381367",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381367; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380615",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/380615; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/383087",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/383087; auction_date left null rather than treating an opening date as the auction end.",
-        "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/380162",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/380162; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382140",
-        "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382140; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382291",
         "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/382291; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/382284",
@@ -296,20 +269,20 @@
         "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/381293; auction_date left null rather than treating an opening date as the auction end.",
         "Current auction date unverified https://online.auctionhouse.co.uk/lot/redirect/383469",
         "Only bidding-opens date public in static HTML https://online.auctionhouse.co.uk/lot/redirect/383469; auction_date left null rather than treating an opening date as the auction end.",
-        "11 records had an unverified field and were still kept when an address and status were present."
+        "12 records had an unverified field and were still kept when an address and status were present."
       ],
       "by_town": {
-        "Birmingham": 70
+        "Birmingham": 69
       },
       "by_tag": {
-        "Auction": 70
+        "Auction": 69
       }
     },
     {
       "id": "future",
       "name": "Future Property Auctions",
       "url": "https://www.futurepropertyauctions.co.uk/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. https://www.futurepropertyauctions.co.uk/auctions.asp: no server-rendered detail links found; JS-only catalogues require a discovered HTML alternative, no AJAX endpoints guessed.; https://www.futurepropertyauctions.co.uk/catalogue_viewall_auction_map.asp?id=10704&: no server-rendered detail links found; JS-only catalogues require a discovered HTML alternative, no AJAX endpoints guessed.; Catalogue page limit reached; collection incomplete.",
       "lot_count": 98,
@@ -347,7 +320,7 @@
       "id": "braveheart",
       "name": "Braveheart Auctions (Edinburgh and Glasgow)",
       "url": "https://braveheartauctions.co.uk/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"13 Bath Street, Full Fir\" on https://braveheartauctions.co.uk/product/13-bath-street-full-first-floor-glasgow-city-centre/",
       "lot_count": 0,
@@ -374,10 +347,10 @@
       "id": "allsop",
       "name": "Allsop",
       "url": "https://www.allsop.co.uk/auctions/residential-auctions/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check: 92 Caldicot Close, Willsbridge, Bristol, Avon, BS30 6UZ from the public Allsop catalogue, page https://www.allsop.co.uk/lot-overview/999152e8-ecd2-11f1-9535-0242ac110002",
-      "lot_count": 32,
+      "lot_count": 31,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -398,14 +371,14 @@
       "by_town": {
         "Bristol": 3,
         "Cheltenham": 6,
-        "Cheshire": 2,
-        "Manchester": 13,
         "Birmingham": 3,
         "Liverpool": 4,
-        "Edinburgh": 1
+        "Manchester": 12,
+        "Edinburgh": 1,
+        "Cheshire": 2
       },
       "by_tag": {
-        "Auction": 28,
+        "Auction": 27,
         "Receiver": 4
       }
     },
@@ -413,7 +386,7 @@
       "id": "savills_auctions",
       "name": "Savills auctions",
       "url": "https://auctions.savills.co.uk/upcoming-auctions",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"76 Harley Street, Marylebone\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/76-harley-street-marylebone-london-w1g-7hh-25334 Spot-check found \"395-405 Brentwood Road, Romf\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/395-405-brentwood-road-romford-rm2-5th-25821",
       "lot_count": 3,
@@ -434,7 +407,7 @@
       "errors": [],
       "successful_pages": 84,
       "warnings": [
-        "Read 59 lots from 2 upcoming Savills catalogues and each catalogue location search. 3 were in Manchester, Glasgow, Edinburgh, Bristol, Cheltenham, Liverpool, Cheshire or Birmingham. 26 January 2027 is on the calendar with no catalogue link.",
+        "Read 60 lots from 2 upcoming Savills catalogues and each catalogue location search. 3 were in Manchester, Glasgow, Edinburgh, Bristol, Cheltenham, Liverpool, Cheshire or Birmingham. 26 January 2027 is on the calendar with no catalogue link.",
         "Spot-check found \"76 Harley Street, Marylebone\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/76-harley-street-marylebone-london-w1g-7hh-25334",
         "Spot-check found \"395-405 Brentwood Road, Romf\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/395-405-brentwood-road-romford-rm2-5th-25821",
         "Spot-check found \"378-392 Brentwood Road, Romf\" on https://auctions.savills.co.uk/auctions/26-january-2027-256/378-392-brentwood-road-romford-rm2-5td-25822"
@@ -452,7 +425,7 @@
       "id": "clive_emson",
       "name": "Clive Emson",
       "url": "https://www.cliveemson.co.uk/properties/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
       "lot_count": 0,
@@ -482,14 +455,14 @@
       "id": "pugh",
       "name": "Pugh",
       "url": "https://www.pugh-auctions.com/property-search",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"WN3 4TJ\" on https://www.pugh-auctions.com/property/202601231232sq_gm55",
-      "lot_count": 124,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"WN3 4TJ\" on https://www.pugh-auctions.com/property/202601231232sq_gm55 This operation was aborted",
+      "lot_count": 95,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
-      "pages": 15,
+      "pages": 13,
       "policy": {
         "reviewed_at": "2026-11-03",
         "status": "public_access_commercial_consent_required",
@@ -501,27 +474,29 @@
         ],
         "robots_url": "https://www.pugh-auctions.com/robots.txt"
       },
-      "errors": [],
-      "successful_pages": 15,
+      "errors": [
+        "This operation was aborted"
+      ],
+      "successful_pages": 12,
       "warnings": [
         "Spot-check found \"WN3 4TJ\" on https://www.pugh-auctions.com/property/202601231232sq_gm55"
       ],
       "by_town": {
-        "Manchester": 83,
-        "Cheshire": 16,
+        "Manchester": 65,
+        "Cheshire": 8,
         "Glasgow": 1,
-        "Liverpool": 22,
+        "Liverpool": 19,
         "Cheltenham": 2
       },
       "by_tag": {
-        "Auction": 124
+        "Auction": 95
       }
     },
     {
       "id": "sdl",
       "name": "SDL",
       "url": "https://www.sdlauctions.co.uk/property-auctions/past-auctions/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "failed",
       "reason": "HTTP 403: https://www.sdlauctions.co.uk/property-auctions/past-auctions/; Login or captcha at https://www.sdlauctions.co.uk/property-auctions/past-auctions/ (page 1)",
       "lot_count": 0,
@@ -552,7 +527,7 @@
       "id": "bond_wolfe",
       "name": "Bond Wolfe",
       "url": "https://www.bondwolfe.com/auctions/properties/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find \"Land Adjacent, 75 Norman Str\" on https://www.bondwolfe.com/auctions/properties/ Login or bot challenge refused",
       "lot_count": 8,
@@ -589,7 +564,7 @@
       "id": "barnard_marcus",
       "name": "Barnard Marcus",
       "url": "https://www.barnardmarcusauctions.co.uk/auctions/current/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check failed: Login or bot challenge refused",
       "lot_count": 45,
@@ -630,10 +605,10 @@
       "id": "mark_jenkinson",
       "name": "Mark Jenkinson",
       "url": "https://www.markjenkinson.co.uk/property-search",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
-      "lot_count": 5,
+      "lot_count": 1,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -652,18 +627,17 @@
       "successful_pages": 15,
       "warnings": [],
       "by_town": {
-        "Liverpool": 2,
-        "Manchester": 3
+        "Liverpool": 1
       },
       "by_tag": {
-        "Auction": 5
+        "Auction": 1
       }
     },
     {
       "id": "strettons",
       "name": "Strettons",
       "url": "https://www.strettons.co.uk/auctions/current-catalogue/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find \"Former Top Ten Bingo, 126 Di\" on https://www.strettons.co.uk/auctions/current-catalogue/ Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (page 1); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Manchester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Glasgow); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Edinburgh); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Bristol); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Cheltenham); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Gloucester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Liverpool); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Wirral)",
       "lot_count": 2,
@@ -708,7 +682,7 @@
       "id": "network_auctions",
       "name": "Network Auctions",
       "url": "https://www.btgeddisonspropertyauctions.com/our-acquisitions/network-auctions",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Login or bot challenge refused",
       "lot_count": 0,
@@ -742,10 +716,10 @@
       "id": "iamsold",
       "name": "iamsold",
       "url": "https://www.iamsold.co.uk/available-properties/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
-      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"WN7 1TH\" on https://www.iamsold.co.uk/available-properties/",
-      "lot_count": 3,
+      "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"CW2 5BU\" on https://www.iamsold.co.uk/available-properties/",
+      "lot_count": 1,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -763,20 +737,20 @@
       "errors": [],
       "successful_pages": 1,
       "warnings": [
-        "Spot-check found \"WN7 1TH\" on https://www.iamsold.co.uk/available-properties/"
+        "Spot-check found \"CW2 5BU\" on https://www.iamsold.co.uk/available-properties/"
       ],
       "by_town": {
-        "Manchester": 3
+        "Cheshire": 1
       },
       "by_tag": {
-        "Auction": 3
+        "Auction": 1
       }
     },
     {
       "id": "eig",
       "name": "EIG",
       "url": "https://www.eigpropertyauctions.co.uk/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
       "lot_count": 0,
@@ -808,7 +782,7 @@
       "id": "countrywide_property_auctions",
       "name": "Countrywide Property Auctions",
       "url": "https://www.countrywidepropertyauctions.co.uk/results.php",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"L15 2HS\" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378006",
       "lot_count": 12,
@@ -841,10 +815,10 @@
       "id": "town_and_country",
       "name": "Town And Country",
       "url": "https://www.townandcountrypropertyauctions.co.uk/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"B92 7BT\" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true",
-      "lot_count": 24,
+      "lot_count": 23,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -871,18 +845,17 @@
         "Edinburgh": 1,
         "Manchester": 7,
         "Liverpool": 1,
-        "Bristol": 2,
-        "Cheltenham": 1
+        "Bristol": 2
       },
       "by_tag": {
-        "Auction": 24
+        "Auction": 23
       }
     },
     {
       "id": "bradleys",
       "name": "Bradleys",
       "url": "https://www.bradleys-estate-agents.co.uk/pages/auctions",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "failed",
       "reason": "Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)",
       "lot_count": 0,
@@ -908,7 +881,7 @@
       "id": "bruton_knowles",
       "name": "Bruton Knowles",
       "url": "https://www.brutonknowles.co.uk/industry-news/property-auction-confirmed-for-3rd-july/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. ",
       "lot_count": 28,
@@ -940,7 +913,7 @@
       "id": "moore_allen_innocent",
       "name": "Moore Allen Innocent",
       "url": "https://www.mooreallen.co.uk/property-auctions",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "failed",
       "reason": "HTTP 403: https://www.mooreallen.co.uk/property-auctions; Login or captcha at https://www.mooreallen.co.uk/property-auctions (page 1)",
       "lot_count": 0,
@@ -970,7 +943,7 @@
       "id": "hollis_morgan",
       "name": "Hollis Morgan",
       "url": "https://www.hollismorgan.co.uk/auctions/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"BS11 0AW\" on https://www.hollismorgan.co.uk/property-details/35039752/bristol-city/bristol/lower-high-street-1?bid=11&showstc=on&orderby=lot_no+asc&extra_2%21=501%2C502",
       "lot_count": 9,
@@ -1003,10 +976,10 @@
       "id": "maggs_and_allen",
       "name": "Maggs And Allen",
       "url": "https://www.maggsandallen.co.uk/auctions/bristol-auctioneers.html",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check found \"BS10 6NG\" on https://www.maggsandallen.co.uk/property-details/35039738/-/bristol/charlton-road-2",
-      "lot_count": 28,
+      "lot_count": 27,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -1026,18 +999,17 @@
         "Spot-check found \"BS10 6NG\" on https://www.maggsandallen.co.uk/property-details/35039738/-/bristol/charlton-road-2"
       ],
       "by_town": {
-        "Bristol": 27,
-        "Cheltenham": 1
+        "Bristol": 27
       },
       "by_tag": {
-        "Auction": 28
+        "Auction": 27
       }
     },
     {
       "id": "bristol_property_auctions_identity_unresolved",
       "name": "Bristol Property Auctions Identity Unresolved",
       "url": null,
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "failed",
       "reason": "No distinct official domain established from searches; no invented URL or block bypass.",
       "lot_count": 0,
@@ -1060,10 +1032,10 @@
       "id": "opa",
       "name": "Online Property Auction Group / OPA Scotland",
       "url": "https://www.opagroup.co.uk/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find \"G72 0NH\" on https://www.opagroup.co.uk/lot/details/35d42e30-1801-4b5b-be0c-739af2cd7705",
-      "lot_count": 10,
+      "lot_count": 9,
       "commercial_excluded": 0,
       "out_of_area_excluded": 0,
       "unknown_excluded": 0,
@@ -1079,19 +1051,19 @@
         "Spot-check did not find \"G72 0NH\" on https://www.opagroup.co.uk/lot/details/35d42e30-1801-4b5b-be0c-739af2cd7705"
       ],
       "by_town": {
-        "Glasgow": 8,
+        "Glasgow": 7,
         "Edinburgh": 1,
         "Manchester": 1
       },
       "by_tag": {
-        "Auction": 10
+        "Auction": 9
       }
     },
     {
       "id": "scotland_property_auction",
       "name": "Scotland Property Auction",
       "url": "https://scotlandpropertyauction.co.uk/",
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "live",
       "reason": "Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.",
       "lot_count": 0,
@@ -1117,7 +1089,7 @@
       "id": "scottish_property_auctions",
       "name": "Scottish Property Auctions (name unresolved)",
       "url": null,
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "failed",
       "reason": "No distinct official operator verified; Auction House Scotland, Future and OPA are tracked separately.",
       "lot_count": 0,
@@ -1140,7 +1112,7 @@
       "id": "sva",
       "name": "SVA Property Auctions",
       "url": null,
-      "checked_at": "2026-12-13T21:48:38.160Z",
+      "checked_at": "2026-12-14T14:19:49.772Z",
       "status": "failed",
       "reason": "Auction business ceased February 2023. The old website is not linked.",
       "lot_count": 0,
@@ -1416,24 +1388,24 @@
     }
   ],
   "counts_by_town": {
-    "Manchester": 300,
-    "Glasgow": 107,
+    "Manchester": 278,
+    "Glasgow": 106,
     "Edinburgh": 27,
-    "Bristol": 76,
-    "Cheltenham": 51,
-    "Liverpool": 160,
-    "Cheshire": 85,
-    "Birmingham": 103
+    "Bristol": 75,
+    "Cheltenham": 49,
+    "Liverpool": 157,
+    "Cheshire": 78,
+    "Birmingham": 102
   },
   "counts_by_town_and_status": {
     "Manchester": {
-      "upcoming": 161,
-      "sold": 122,
+      "upcoming": 138,
+      "sold": 120,
       "unsold": 13,
-      "withdrawn": 4
+      "withdrawn": 7
     },
     "Glasgow": {
-      "upcoming": 104,
+      "upcoming": 103,
       "sold": 2,
       "unsold": 0,
       "withdrawn": 1
@@ -1445,45 +1417,45 @@
       "withdrawn": 0
     },
     "Bristol": {
-      "upcoming": 50,
+      "upcoming": 49,
       "sold": 23,
       "unsold": 2,
       "withdrawn": 1
     },
     "Cheltenham": {
-      "upcoming": 38,
-      "sold": 13,
+      "upcoming": 37,
+      "sold": 12,
       "unsold": 0,
       "withdrawn": 0
     },
     "Liverpool": {
-      "upcoming": 56,
+      "upcoming": 54,
       "sold": 92,
-      "unsold": 10,
+      "unsold": 9,
       "withdrawn": 1
     },
     "Cheshire": {
-      "upcoming": 38,
-      "sold": 44,
+      "upcoming": 30,
+      "sold": 45,
       "unsold": 2,
       "withdrawn": 1
     },
     "Birmingham": {
-      "upcoming": 37,
+      "upcoming": 35,
       "sold": 54,
       "unsold": 10,
-      "withdrawn": 2
+      "withdrawn": 3
     }
   },
-  "total_fresh": 909,
-  "total_stale": 547,
+  "total_fresh": 872,
+  "total_stale": 610,
   "commercial_excluded": 0,
-  "duplicates_removed": 160,
+  "duplicates_removed": 159,
   "verification": {
-    "checked": 176,
-    "corrected": 171,
-    "unreadable": 0,
-    "skipped": 234,
+    "checked": 174,
+    "corrected": 169,
+    "unreadable": 1,
+    "skipped": 201,
     "changes": [
       {
         "address": "1 East Montgomery Place, Hillside, Edinburgh, City Of Edinburgh EH7 5B",
@@ -1535,13 +1507,6 @@
         "changes": [
           "guide none to £75,000",
           "type Flats to 2 bedroom flat"
-        ]
-      },
-      {
-        "address": "114 Guild Close, Birmingham, West Midlands, B16 8DX",
-        "source": "Auction House Birmingham and Black Country",
-        "changes": [
-          "type Flats to 3 bedroom"
         ]
       },
       {
@@ -1934,12 +1899,18 @@
           "guide none to £110,000",
           "type Flats to 1 bedroom flat"
         ]
+      },
+      {
+        "address": "37 St. Gregorys Road, Bristol, Avon BS7 0NF",
+        "source": "Auction House North West",
+        "changes": [
+          "type Houses to 3 bedroom semi-detached"
+        ]
       }
     ],
     "address_not_on_page": 10,
-    "ambiguous": 1,
     "by_hand": 1,
-    "unverified": 361,
-    "at": "2026-12-13T21:48:38.160Z"
+    "unverified": 324,
+    "at": "2026-12-14T14:19:49.772Z"
   }
 }
