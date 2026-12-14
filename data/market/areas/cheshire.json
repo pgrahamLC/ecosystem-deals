@@ -1,0 +1,3313 @@
+{
+ "key": "cheshire",
+ "name": "Cheshire",
+ "region": "North West",
+ "postcode_area": "CW, CH, WA, SK",
+ "forecast_area": "CW",
+ "brma": "East Cheshire",
+ "districts_spec": "CW1-CW12, CH1-CH8, CH60-CH66, WA1-WA16, SK9-SK12, ST7, SY13, SY14, L24, L26",
+ "councils": [
+  {
+   "code": "E06000049",
+   "name": "Cheshire East"
+  },
+  {
+   "code": "E06000050",
+   "name": "Cheshire West and Chester"
+  },
+  {
+   "code": "E06000006",
+   "name": "Halton"
+  },
+  {
+   "code": "E06000007",
+   "name": "Warrington"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Cheshire (Cheshire East, Cheshire West and Chester, Halton, Warrington). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ppd": {
+   "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+   "publisher": "HM Land Registry",
+   "published": null,
+   "period": "1 Jan 2021 to 30 Oct 2026 (latest registered sale)",
+   "retrieved": "2026-12-14",
+   "url": "https://landregistry.data.gov.uk/app/ppd",
+   "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+  },
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000049/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027",
+   "publisher": "DWP",
+   "published": "2026-01-30",
+   "period": "2026/27",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+  },
+  "hclic": {
+   "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+   "publisher": "MHCLG",
+   "published": "2026-11-26",
+   "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+   "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "lahs": {
+   "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+   "publisher": "MHCLG",
+   "published": "2026-06-25",
+   "period": "31 Mar 2025 and year 2024-25",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+   "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+  },
+  "prp": {
+   "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+   "publisher": "Regulator of Social Housing",
+   "published": "2026-10-27",
+   "period": "31 Mar 2017 to 31 Mar 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+   "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+  },
+  "iod": {
+   "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+   "publisher": "MHCLG",
+   "published": "2025-11-17",
+   "period": "IoD 2025",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+   "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E06000049,E06000050,E06000006,E06000007,E12000002,E92000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E06000049,E06000050,E06000006,E06000007,E12000002,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region CHS",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "year": 2021,
+     "n": 23073,
+     "all": 245000,
+     "D": [
+      8363,
+      363000
+     ],
+     "S": [
+      7709,
+      218000
+     ],
+     "T": [
+      5190,
+      169950
+     ],
+     "F": [
+      1811,
+      134000
+     ]
+    },
+    {
+     "year": 2022,
+     "n": 18956,
+     "all": 257000,
+     "D": [
+      6439,
+      390000
+     ],
+     "S": [
+      6348,
+      235995
+     ],
+     "T": [
+      4376,
+      177250
+     ],
+     "F": [
+      1793,
+      136000
+     ]
+    },
+    {
+     "year": 2023,
+     "n": 15298,
+     "all": 260000,
+     "D": [
+      5075,
+      405000
+     ],
+     "S": [
+      5148,
+      240000
+     ],
+     "T": [
+      3559,
+      180000
+     ],
+     "F": [
+      1516,
+      142000
+     ]
+    },
+    {
+     "year": 2024,
+     "n": 16116,
+     "all": 265748,
+     "D": [
+      5279,
+      414000
+     ],
+     "S": [
+      5594,
+      247000
+     ],
+     "T": [
+      3826,
+      185000
+     ],
+     "F": [
+      1417,
+      140000
+     ]
+    },
+    {
+     "year": 2025,
+     "n": 18188,
+     "all": 270000,
+     "D": [
+      6049,
+      420000
+     ],
+     "S": [
+      6254,
+      250000
+     ],
+     "T": [
+      4328,
+      190000
+     ],
+     "F": [
+      1557,
+      147000
+     ]
+    },
+    {
+     "year": "Latest 12 months",
+     "n": 12925,
+     "all": 270000,
+     "D": [
+      4065,
+      420000
+     ],
+     "S": [
+      4560,
+      255000
+     ],
+     "T": [
+      3142,
+      197250
+     ],
+     "F": [
+      1158,
+      136000
+     ]
+    }
+   ]
+  },
+  "council_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "year": 2021,
+     "n": 9913,
+     "all": 270000,
+     "D": [
+      4084,
+      375000
+     ],
+     "S": [
+      2991,
+      225000
+     ],
+     "T": [
+      2100,
+      185000
+     ],
+     "F": [
+      738,
+      150000
+     ]
+    },
+    {
+     "council": "Cheshire East",
+     "year": 2022,
+     "n": 7980,
+     "all": 282995,
+     "D": [
+      3157,
+      402000
+     ],
+     "S": [
+      2411,
+      248844
+     ],
+     "T": [
+      1683,
+      195000
+     ],
+     "F": [
+      729,
+      151000
+     ]
+    },
+    {
+     "council": "Cheshire East",
+     "year": 2023,
+     "n": 6498,
+     "all": 285000,
+     "D": [
+      2456,
+      416998
+     ],
+     "S": [
+      1931,
+      250000
+     ],
+     "T": [
+      1434,
+      200000
+     ],
+     "F": [
+      677,
+      159000
+     ]
+    },
+    {
+     "council": "Cheshire East",
+     "year": 2024,
+     "n": 6775,
+     "all": 297500,
+     "D": [
+      2500,
+      430000
+     ],
+     "S": [
+      2096,
+      264973
+     ],
+     "T": [
+      1597,
+      206000
+     ],
+     "F": [
+      582,
+      160000
+     ]
+    },
+    {
+     "council": "Cheshire East",
+     "year": 2025,
+     "n": 7730,
+     "all": 305000,
+     "D": [
+      2901,
+      455000
+     ],
+     "S": [
+      2436,
+      265873
+     ],
+     "T": [
+      1774,
+      210000
+     ],
+     "F": [
+      619,
+      165000
+     ]
+    },
+    {
+     "council": "Cheshire East",
+     "year": "Latest 12 months",
+     "n": 5265,
+     "all": 295000,
+     "D": [
+      1878,
+      447000
+     ],
+     "S": [
+      1644,
+      270000
+     ],
+     "T": [
+      1275,
+      218000
+     ],
+     "F": [
+      468,
+      155000
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "year": 2021,
+     "n": 7343,
+     "all": 240000,
+     "D": [
+      2573,
+      365000
+     ],
+     "S": [
+      2526,
+      215000
+     ],
+     "T": [
+      1576,
+      176000
+     ],
+     "F": [
+      668,
+      141150
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "year": 2022,
+     "n": 6039,
+     "all": 250000,
+     "D": [
+      2033,
+      385000
+     ],
+     "S": [
+      2047,
+      230000
+     ],
+     "T": [
+      1320,
+      180000
+     ],
+     "F": [
+      639,
+      140000
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "year": 2023,
+     "n": 4856,
+     "all": 250000,
+     "D": [
+      1606,
+      400000
+     ],
+     "S": [
+      1676,
+      230000
+     ],
+     "T": [
+      1056,
+      180000
+     ],
+     "F": [
+      518,
+      140000
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "year": 2024,
+     "n": 5176,
+     "all": 260000,
+     "D": [
+      1693,
+      400000
+     ],
+     "S": [
+      1883,
+      245000
+     ],
+     "T": [
+      1113,
+      190000
+     ],
+     "F": [
+      487,
+      143000
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "year": 2025,
+     "n": 5682,
+     "all": 265000,
+     "D": [
+      1880,
+      395000
+     ],
+     "S": [
+      1997,
+      245000
+     ],
+     "T": [
+      1261,
+      195000
+     ],
+     "F": [
+      544,
+      150000
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "year": "Latest 12 months",
+     "n": 4179,
+     "all": 265000,
+     "D": [
+      1284,
+      400000
+     ],
+     "S": [
+      1539,
+      250000
+     ],
+     "T": [
+      966,
+      200000
+     ],
+     "F": [
+      390,
+      135000
+     ]
+    },
+    {
+     "council": "Halton",
+     "year": 2021,
+     "n": 1807,
+     "all": 162000,
+     "D": [
+      476,
+      308498
+     ],
+     "S": [
+      663,
+      170000
+     ],
+     "T": [
+      553,
+      113000
+     ],
+     "F": [
+      115,
+      89000
+     ]
+    },
+    {
+     "council": "Halton",
+     "year": 2022,
+     "n": 1588,
+     "all": 173000,
+     "D": [
+      350,
+      323498
+     ],
+     "S": [
+      608,
+      185000
+     ],
+     "T": [
+      517,
+      125000
+     ],
+     "F": [
+      113,
+      95000
+     ]
+    },
+    {
+     "council": "Halton",
+     "year": 2023,
+     "n": 1289,
+     "all": 172500,
+     "D": [
+      320,
+      339995
+     ],
+     "S": [
+      448,
+      189750
+     ],
+     "T": [
+      445,
+      123075
+     ],
+     "F": [
+      76,
+      100500
+     ]
+    },
+    {
+     "council": "Halton",
+     "year": 2024,
+     "n": 1490,
+     "all": 187250,
+     "D": [
+      400,
+      349995
+     ],
+     "S": [
+      525,
+      199000
+     ],
+     "T": [
+      458,
+      127000
+     ],
+     "F": [
+      107,
+      120000
+     ]
+    },
+    {
+     "council": "Halton",
+     "year": 2025,
+     "n": 1646,
+     "all": 200000,
+     "D": [
+      477,
+      350000
+     ],
+     "S": [
+      535,
+      210000
+     ],
+     "T": [
+      536,
+      137000
+     ],
+     "F": [
+      98,
+      110000
+     ]
+    },
+    {
+     "council": "Halton",
+     "year": "Latest 12 months",
+     "n": 1098,
+     "all": 195000,
+     "D": [
+      286,
+      354498
+     ],
+     "S": [
+      398,
+      210000
+     ],
+     "T": [
+      359,
+      150000
+     ],
+     "F": [
+      55,
+      100000
+     ]
+    },
+    {
+     "council": "Warrington",
+     "year": 2021,
+     "n": 4010,
+     "all": 237250,
+     "D": [
+      1230,
+      359995
+     ],
+     "S": [
+      1529,
+      225000
+     ],
+     "T": [
+      961,
+      160000
+     ],
+     "F": [
+      290,
+      114900
+     ]
+    },
+    {
+     "council": "Warrington",
+     "year": 2022,
+     "n": 3349,
+     "all": 250000,
+     "D": [
+      899,
+      405000
+     ],
+     "S": [
+      1282,
+      254600
+     ],
+     "T": [
+      856,
+      175600
+     ],
+     "F": [
+      312,
+      125000
+     ]
+    },
+    {
+     "council": "Warrington",
+     "year": 2023,
+     "n": 2655,
+     "all": 258000,
+     "D": [
+      693,
+      422750
+     ],
+     "S": [
+      1093,
+      253000
+     ],
+     "T": [
+      624,
+      180000
+     ],
+     "F": [
+      245,
+      130000
+     ]
+    },
+    {
+     "council": "Warrington",
+     "year": 2024,
+     "n": 2675,
+     "all": 250000,
+     "D": [
+      686,
+      428498
+     ],
+     "S": [
+      1090,
+      249998
+     ],
+     "T": [
+      658,
+      173500
+     ],
+     "F": [
+      241,
+      125590
+     ]
+    },
+    {
+     "council": "Warrington",
+     "year": 2025,
+     "n": 3130,
+     "all": 258000,
+     "D": [
+      791,
+      422500
+     ],
+     "S": [
+      1286,
+      255000
+     ],
+     "T": [
+      757,
+      191000
+     ],
+     "F": [
+      296,
+      130000
+     ]
+    },
+    {
+     "council": "Warrington",
+     "year": "Latest 12 months",
+     "n": 2383,
+     "all": 265000,
+     "D": [
+      617,
+      430000
+     ],
+     "S": [
+      979,
+      265000
+     ],
+     "T": [
+      542,
+      200000
+     ],
+     "F": [
+      245,
+      125000
+     ]
+    }
+   ]
+  },
+  "districts": {
+   "source": "ppd",
+   "latest": "1 Nov 2025 to 30 Oct 2026",
+   "prior": "1 Nov 2024 to 31 Oct 2025",
+   "rows": [
+    {
+     "district": "CH1",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.989,
+     "other_councils": [
+      "Flintshire"
+     ],
+     "latest": {
+      "n": 314,
+      "all": 220000,
+      "D": [
+       43,
+       370000
+      ],
+      "S": [
+       86,
+       226750
+      ],
+      "T": [
+       97,
+       221500
+      ],
+      "F": [
+       88,
+       157000
+      ]
+     },
+     "prior": {
+      "n": 492,
+      "all": 210500,
+      "D": [
+       86,
+       377495
+      ],
+      "S": [
+       113,
+       220000
+      ],
+      "T": [
+       124,
+       190000
+      ],
+      "F": [
+       169,
+       185000
+      ]
+     }
+    },
+    {
+     "district": "CH2",
+     "council": "Cheshire West and Chester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 444,
+      "all": 280000,
+      "D": [
+       91,
+       377500
+      ],
+      "S": [
+       180,
+       316500
+      ],
+      "T": [
+       117,
+       250000
+      ],
+      "F": [
+       56,
+       157500
+      ]
+     },
+     "prior": {
+      "n": 562,
+      "all": 275610,
+      "D": [
+       128,
+       375000
+      ],
+      "S": [
+       218,
+       300000
+      ],
+      "T": [
+       152,
+       238500
+      ],
+      "F": [
+       64,
+       153250
+      ]
+     }
+    },
+    {
+     "district": "CH3",
+     "council": "Cheshire West and Chester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 474,
+      "all": 340000,
+      "D": [
+       159,
+       465000
+      ],
+      "S": [
+       175,
+       328000
+      ],
+      "T": [
+       112,
+       245625
+      ],
+      "F": [
+       28,
+       265000
+      ]
+     },
+     "prior": {
+      "n": 596,
+      "all": 325000,
+      "D": [
+       209,
+       480000
+      ],
+      "S": [
+       207,
+       305000
+      ],
+      "T": [
+       122,
+       225000
+      ],
+      "F": [
+       58,
+       216500
+      ]
+     }
+    },
+    {
+     "district": "CH4",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.53,
+     "other_councils": [
+      "Flintshire"
+     ],
+     "latest": {
+      "n": 411,
+      "all": 265000,
+      "D": [
+       144,
+       375000
+      ],
+      "S": [
+       157,
+       235000
+      ],
+      "T": [
+       75,
+       230000
+      ],
+      "F": [
+       35,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 544,
+      "all": 260000,
+      "D": [
+       191,
+       384000
+      ],
+      "S": [
+       217,
+       230000
+      ],
+      "T": [
+       101,
+       222500
+      ],
+      "F": [
+       35,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "CH64",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.993,
+     "other_councils": [
+      "Wirral"
+     ],
+     "latest": {
+      "n": 235,
+      "all": 315000,
+      "D": [
+       93,
+       458000
+      ],
+      "S": [
+       79,
+       286000
+      ],
+      "T": [
+       44,
+       201250
+      ],
+      "F": [
+       19,
+       155000
+      ]
+     },
+     "prior": {
+      "n": 312,
+      "all": 315000,
+      "D": [
+       137,
+       410000
+      ],
+      "S": [
+       97,
+       280000
+      ],
+      "T": [
+       50,
+       207500
+      ],
+      "F": [
+       28,
+       151500
+      ]
+     }
+    },
+    {
+     "district": "CH65",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 255,
+      "all": 170500,
+      "D": [
+       28,
+       299975
+      ],
+      "S": [
+       111,
+       198000
+      ],
+      "T": [
+       86,
+       145000
+      ],
+      "F": [
+       30,
+       105000
+      ]
+     },
+     "prior": {
+      "n": 358,
+      "all": 174500,
+      "D": [
+       41,
+       295000
+      ],
+      "S": [
+       179,
+       195000
+      ],
+      "T": [
+       111,
+       142500
+      ],
+      "F": [
+       27,
+       96500
+      ]
+     }
+    },
+    {
+     "district": "CH66",
+     "council": "Cheshire West and Chester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 416,
+      "all": 232750,
+      "D": [
+       143,
+       335000
+      ],
+      "S": [
+       189,
+       224000
+      ],
+      "T": [
+       69,
+       173000
+      ],
+      "F": [
+       15,
+       95000
+      ]
+     },
+     "prior": {
+      "n": 556,
+      "all": 220000,
+      "D": [
+       178,
+       325000
+      ],
+      "S": [
+       259,
+       205000
+      ],
+      "T": [
+       97,
+       170000
+      ],
+      "F": [
+       22,
+       120000
+      ]
+     }
+    },
+    {
+     "district": "CW1",
+     "council": "Cheshire East",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 485,
+      "all": 192000,
+      "D": [
+       147,
+       300000
+      ],
+      "S": [
+       208,
+       190000
+      ],
+      "T": [
+       108,
+       139250
+      ],
+      "F": [
+       22,
+       94000
+      ]
+     },
+     "prior": {
+      "n": 653,
+      "all": 190000,
+      "D": [
+       198,
+       300000
+      ],
+      "S": [
+       284,
+       190000
+      ],
+      "T": [
+       148,
+       129000
+      ],
+      "F": [
+       23,
+       87500
+      ]
+     }
+    },
+    {
+     "district": "CW2",
+     "council": "Cheshire East",
+     "council_share": 0.996,
+     "other_councils": [
+      "Staffordshire"
+     ],
+     "latest": {
+      "n": 516,
+      "all": 235000,
+      "D": [
+       208,
+       335000
+      ],
+      "S": [
+       186,
+       213750
+      ],
+      "T": [
+       107,
+       145000
+      ],
+      "F": [
+       15,
+       110000
+      ]
+     },
+     "prior": {
+      "n": 712,
+      "all": 219000,
+      "D": [
+       250,
+       330000
+      ],
+      "S": [
+       302,
+       200000
+      ],
+      "T": [
+       139,
+       142000
+      ],
+      "F": [
+       21,
+       125000
+      ]
+     }
+    },
+    {
+     "district": "CW4",
+     "council": "Cheshire East",
+     "council_share": 0.975,
+     "other_councils": [
+      "Cheshire West and Chester"
+     ],
+     "latest": {
+      "n": 147,
+      "all": 391500,
+      "D": [
+       79,
+       495000
+      ],
+      "S": [
+       46,
+       344500
+      ],
+      "T": [
+       11,
+       279000
+      ],
+      "F": [
+       11,
+       132500
+      ]
+     },
+     "prior": {
+      "n": 227,
+      "all": 384995,
+      "D": [
+       123,
+       485000
+      ],
+      "S": [
+       54,
+       311250
+      ],
+      "T": [
+       28,
+       257500
+      ],
+      "F": [
+       22,
+       106250
+      ]
+     }
+    },
+    {
+     "district": "CW5",
+     "council": "Cheshire East",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 480,
+      "all": 290000,
+      "D": [
+       189,
+       447000
+      ],
+      "S": [
+       136,
+       271750
+      ],
+      "T": [
+       103,
+       220000
+      ],
+      "F": [
+       52,
+       135000
+      ]
+     },
+     "prior": {
+      "n": 729,
+      "all": 293200,
+      "D": [
+       276,
+       418750
+      ],
+      "S": [
+       212,
+       262348
+      ],
+      "T": [
+       165,
+       232000
+      ],
+      "F": [
+       76,
+       136500
+      ]
+     }
+    },
+    {
+     "district": "CW6",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.761,
+     "other_councils": [
+      "Cheshire East"
+     ],
+     "latest": {
+      "n": 156,
+      "all": 417000,
+      "D": [
+       73,
+       540000
+      ],
+      "S": [
+       50,
+       360000
+      ],
+      "T": [
+       27,
+       302000
+      ],
+      "F": [
+       6,
+       159000
+      ]
+     },
+     "prior": {
+      "n": 219,
+      "all": 442500,
+      "D": [
+       114,
+       535000
+      ],
+      "S": [
+       56,
+       344000
+      ],
+      "T": [
+       41,
+       315000
+      ],
+      "F": [
+       8,
+       149975
+      ]
+     }
+    },
+    {
+     "district": "CW7",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.991,
+     "other_councils": [
+      "Cheshire East"
+     ],
+     "latest": {
+      "n": 370,
+      "all": 209500,
+      "D": [
+       131,
+       295000
+      ],
+      "S": [
+       139,
+       195000
+      ],
+      "T": [
+       89,
+       138000
+      ],
+      "F": [
+       11,
+       81000
+      ]
+     },
+     "prior": {
+      "n": 488,
+      "all": 200000,
+      "D": [
+       167,
+       300000
+      ],
+      "S": [
+       197,
+       187500
+      ],
+      "T": [
+       112,
+       143750
+      ],
+      "F": [
+       12,
+       81500
+      ]
+     }
+    },
+    {
+     "district": "CW8",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 579,
+      "all": 268000,
+      "D": [
+       191,
+       420000
+      ],
+      "S": [
+       205,
+       250000
+      ],
+      "T": [
+       142,
+       187750
+      ],
+      "F": [
+       41,
+       147500
+      ]
+     },
+     "prior": {
+      "n": 793,
+      "all": 273000,
+      "D": [
+       296,
+       441000
+      ],
+      "S": [
+       254,
+       254998
+      ],
+      "T": [
+       188,
+       190000
+      ],
+      "F": [
+       55,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "CW9",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.992,
+     "other_councils": [
+      "Cheshire East"
+     ],
+     "latest": {
+      "n": 471,
+      "all": 262000,
+      "D": [
+       166,
+       383923
+      ],
+      "S": [
+       158,
+       245000
+      ],
+      "T": [
+       97,
+       165000
+      ],
+      "F": [
+       50,
+       116375
+      ]
+     },
+     "prior": {
+      "n": 665,
+      "all": 271000,
+      "D": [
+       238,
+       370495
+      ],
+      "S": [
+       242,
+       255995
+      ],
+      "T": [
+       140,
+       170000
+      ],
+      "F": [
+       45,
+       120000
+      ]
+     }
+    },
+    {
+     "district": "CW10",
+     "council": "Cheshire East",
+     "council_share": 0.965,
+     "other_councils": [
+      "Cheshire West and Chester"
+     ],
+     "latest": {
+      "n": 207,
+      "all": 240000,
+      "D": [
+       82,
+       320000
+      ],
+      "S": [
+       67,
+       220000
+      ],
+      "T": [
+       53,
+       165000
+      ],
+      "F": [
+       5,
+       150000
+      ]
+     },
+     "prior": {
+      "n": 269,
+      "all": 230000,
+      "D": [
+       93,
+       312500
+      ],
+      "S": [
+       87,
+       217000
+      ],
+      "T": [
+       79,
+       179950
+      ],
+      "F": [
+       10,
+       142500
+      ]
+     }
+    },
+    {
+     "district": "CW11",
+     "council": "Cheshire East",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 373,
+      "all": 268000,
+      "D": [
+       136,
+       376050
+      ],
+      "S": [
+       142,
+       250000
+      ],
+      "T": [
+       81,
+       226000
+      ],
+      "F": [
+       14,
+       127500
+      ]
+     },
+     "prior": {
+      "n": 545,
+      "all": 269000,
+      "D": [
+       207,
+       415000
+      ],
+      "S": [
+       202,
+       245000
+      ],
+      "T": [
+       122,
+       210000
+      ],
+      "F": [
+       14,
+       139000
+      ]
+     }
+    },
+    {
+     "district": "CW12",
+     "council": "Cheshire East",
+     "council_share": 0.997,
+     "other_councils": [
+      "Staffordshire"
+     ],
+     "latest": {
+      "n": 505,
+      "all": 288000,
+      "D": [
+       192,
+       421248
+      ],
+      "S": [
+       177,
+       265000
+      ],
+      "T": [
+       107,
+       185000
+      ],
+      "F": [
+       29,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 804,
+      "all": 305000,
+      "D": [
+       343,
+       415000
+      ],
+      "S": [
+       265,
+       275000
+      ],
+      "T": [
+       160,
+       185000
+      ],
+      "F": [
+       36,
+       131500
+      ]
+     }
+    },
+    {
+     "district": "SK9",
+     "council": "Cheshire East",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 577,
+      "all": 435000,
+      "D": [
+       174,
+       758975
+      ],
+      "S": [
+       143,
+       425000
+      ],
+      "T": [
+       140,
+       342750
+      ],
+      "F": [
+       120,
+       212500
+      ]
+     },
+     "prior": {
+      "n": 873,
+      "all": 489950,
+      "D": [
+       333,
+       785000
+      ],
+      "S": [
+       204,
+       448750
+      ],
+      "T": [
+       176,
+       350727
+      ],
+      "F": [
+       160,
+       186500
+      ]
+     }
+    },
+    {
+     "district": "SK10",
+     "council": "Cheshire East",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 543,
+      "all": 335000,
+      "D": [
+       171,
+       508000
+      ],
+      "S": [
+       126,
+       350000
+      ],
+      "T": [
+       173,
+       233500
+      ],
+      "F": [
+       73,
+       170000
+      ]
+     },
+     "prior": {
+      "n": 865,
+      "all": 355000,
+      "D": [
+       302,
+       539973
+      ],
+      "S": [
+       190,
+       350000
+      ],
+      "T": [
+       252,
+       240000
+      ],
+      "F": [
+       121,
+       215000
+      ]
+     }
+    },
+    {
+     "district": "SK11",
+     "council": "Cheshire East",
+     "council_share": 0.993,
+     "other_councils": [
+      "Staffordshire"
+     ],
+     "latest": {
+      "n": 517,
+      "all": 265000,
+      "D": [
+       113,
+       440000
+      ],
+      "S": [
+       151,
+       310000
+      ],
+      "T": [
+       205,
+       208000
+      ],
+      "F": [
+       48,
+       128000
+      ]
+     },
+     "prior": {
+      "n": 684,
+      "all": 265000,
+      "D": [
+       173,
+       460000
+      ],
+      "S": [
+       199,
+       300000
+      ],
+      "T": [
+       277,
+       205000
+      ],
+      "F": [
+       35,
+       144000
+      ]
+     }
+    },
+    {
+     "district": "SK12",
+     "council": "Cheshire East",
+     "council_share": 0.986,
+     "other_councils": [
+      "Stockport"
+     ],
+     "latest": {
+      "n": 259,
+      "all": 440000,
+      "D": [
+       103,
+       600000
+      ],
+      "S": [
+       79,
+       430000
+      ],
+      "T": [
+       51,
+       300000
+      ],
+      "F": [
+       26,
+       195250
+      ]
+     },
+     "prior": {
+      "n": 411,
+      "all": 440000,
+      "D": [
+       189,
+       546245
+      ],
+      "S": [
+       142,
+       395000
+      ],
+      "T": [
+       49,
+       305000
+      ],
+      "F": [
+       31,
+       180000
+      ]
+     }
+    },
+    {
+     "district": "SY14",
+     "council": "Cheshire West and Chester",
+     "council_share": 0.916,
+     "other_councils": [
+      "Wrexham",
+      "Cheshire East"
+     ],
+     "latest": {
+      "n": 59,
+      "all": 325000,
+      "D": [
+       32,
+       462500
+      ],
+      "S": [
+       16,
+       248500
+      ],
+      "T": [
+       11,
+       242000
+      ],
+      "F": [
+       0,
+       null
+      ]
+     },
+     "prior": {
+      "n": 96,
+      "all": 380250,
+      "D": [
+       50,
+       508875
+      ],
+      "S": [
+       31,
+       315000
+      ],
+      "T": [
+       13,
+       215000
+      ],
+      "F": [
+       2,
+       382500
+      ]
+     }
+    },
+    {
+     "district": "WA1",
+     "council": "Warrington",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 275,
+      "all": 239500,
+      "D": [
+       48,
+       372500
+      ],
+      "S": [
+       142,
+       245000
+      ],
+      "T": [
+       62,
+       170500
+      ],
+      "F": [
+       23,
+       115000
+      ]
+     },
+     "prior": {
+      "n": 350,
+      "all": 229000,
+      "D": [
+       72,
+       394275
+      ],
+      "S": [
+       146,
+       245000
+      ],
+      "T": [
+       106,
+       171000
+      ],
+      "F": [
+       26,
+       122500
+      ]
+     }
+    },
+    {
+     "district": "WA2",
+     "council": "Warrington",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 355,
+      "all": 200000,
+      "D": [
+       64,
+       337500
+      ],
+      "S": [
+       129,
+       220000
+      ],
+      "T": [
+       132,
+       175000
+      ],
+      "F": [
+       30,
+       111000
+      ]
+     },
+     "prior": {
+      "n": 441,
+      "all": 185000,
+      "D": [
+       62,
+       311000
+      ],
+      "S": [
+       164,
+       208000
+      ],
+      "T": [
+       167,
+       165000
+      ],
+      "F": [
+       48,
+       115000
+      ]
+     }
+    },
+    {
+     "district": "WA4",
+     "council": "Warrington",
+     "council_share": 0.923,
+     "other_councils": [
+      "Halton",
+      "Cheshire West and Chester"
+     ],
+     "latest": {
+      "n": 698,
+      "all": 315000,
+      "D": [
+       178,
+       550000
+      ],
+      "S": [
+       284,
+       315864
+      ],
+      "T": [
+       131,
+       242000
+      ],
+      "F": [
+       105,
+       122500
+      ]
+     },
+     "prior": {
+      "n": 951,
+      "all": 330000,
+      "D": [
+       283,
+       519995
+      ],
+      "S": [
+       353,
+       322420
+      ],
+      "T": [
+       210,
+       235000
+      ],
+      "F": [
+       105,
+       130000
+      ]
+     }
+    },
+    {
+     "district": "WA5",
+     "council": "Warrington",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 683,
+      "all": 262000,
+      "D": [
+       219,
+       385000
+      ],
+      "S": [
+       260,
+       250000
+      ],
+      "T": [
+       151,
+       205000
+      ],
+      "F": [
+       53,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 933,
+      "all": 254000,
+      "D": [
+       279,
+       374000
+      ],
+      "S": [
+       400,
+       245250
+      ],
+      "T": [
+       198,
+       193250
+      ],
+      "F": [
+       56,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "WA6",
+     "council": "Cheshire West and Chester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 213,
+      "all": 285000,
+      "D": [
+       71,
+       500000
+      ],
+      "S": [
+       84,
+       272500
+      ],
+      "T": [
+       29,
+       240000
+      ],
+      "F": [
+       29,
+       136000
+      ]
+     },
+     "prior": {
+      "n": 329,
+      "all": 310000,
+      "D": [
+       139,
+       420000
+      ],
+      "S": [
+       94,
+       291500
+      ],
+      "T": [
+       59,
+       210000
+      ],
+      "F": [
+       37,
+       163000
+      ]
+     }
+    },
+    {
+     "district": "WA7",
+     "council": "Halton",
+     "council_share": 0.992,
+     "other_councils": [
+      "Cheshire West and Chester"
+     ],
+     "latest": {
+      "n": 486,
+      "all": 180000,
+      "D": [
+       105,
+       310000
+      ],
+      "S": [
+       182,
+       195000
+      ],
+      "T": [
+       176,
+       142500
+      ],
+      "F": [
+       23,
+       97000
+      ]
+     },
+     "prior": {
+      "n": 758,
+      "all": 184000,
+      "D": [
+       197,
+       319995
+      ],
+      "S": [
+       265,
+       200000
+      ],
+      "T": [
+       246,
+       128250
+      ],
+      "F": [
+       50,
+       133125
+      ]
+     }
+    },
+    {
+     "district": "WA8",
+     "council": "Halton",
+     "council_share": 0.969,
+     "other_councils": [
+      "Knowsley",
+      "St Helens"
+     ],
+     "latest": {
+      "n": 585,
+      "all": 210000,
+      "D": [
+       156,
+       371000
+      ],
+      "S": [
+       215,
+       215000
+      ],
+      "T": [
+       182,
+       155000
+      ],
+      "F": [
+       32,
+       101500
+      ]
+     },
+     "prior": {
+      "n": 845,
+      "all": 200000,
+      "D": [
+       210,
+       352500
+      ],
+      "S": [
+       296,
+       216500
+      ],
+      "T": [
+       281,
+       140000
+      ],
+      "F": [
+       58,
+       101000
+      ]
+     }
+    },
+    {
+     "district": "WA13",
+     "council": "Warrington",
+     "council_share": 0.959,
+     "other_councils": [
+      "Cheshire East",
+      "Trafford"
+     ],
+     "latest": {
+      "n": 171,
+      "all": 381000,
+      "D": [
+       51,
+       670000
+      ],
+      "S": [
+       71,
+       375000
+      ],
+      "T": [
+       28,
+       330100
+      ],
+      "F": [
+       21,
+       172000
+      ]
+     },
+     "prior": {
+      "n": 227,
+      "all": 375000,
+      "D": [
+       67,
+       615000
+      ],
+      "S": [
+       77,
+       360000
+      ],
+      "T": [
+       49,
+       320000
+      ],
+      "F": [
+       34,
+       173750
+      ]
+     }
+    },
+    {
+     "district": "WA16",
+     "council": "Cheshire East",
+     "council_share": 0.957,
+     "other_councils": [
+      "Cheshire West and Chester"
+     ],
+     "latest": {
+      "n": 324,
+      "all": 489998,
+      "D": [
+       140,
+       750000
+      ],
+      "S": [
+       62,
+       426500
+      ],
+      "T": [
+       80,
+       372000
+      ],
+      "F": [
+       42,
+       180500
+      ]
+     },
+     "prior": {
+      "n": 493,
+      "all": 527500,
+      "D": [
+       235,
+       741000
+      ],
+      "S": [
+       119,
+       440000
+      ],
+      "T": [
+       88,
+       398250
+      ],
+      "F": [
+       51,
+       210000
+      ]
+     }
+    }
+   ],
+   "note": "Districts are assigned to the council with most sales since 2021; districts whose main council is outside Cheshire are left out. The latest twelve months are short of late-registered sales."
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "avg_price": 312000,
+     "price_change_12m": 0.04,
+     "D": 506000,
+     "S": 299000,
+     "T": 230000,
+     "F": 157000,
+     "avg_rent": 1001,
+     "rent_1b": 707,
+     "rent_2b": 914,
+     "rent_3b": 1126,
+     "rent_4b": 1637,
+     "rent_change_12m": 0.073,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000049/"
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "avg_price": 272000,
+     "price_change_12m": 0.033,
+     "D": 442000,
+     "S": 270000,
+     "T": 212000,
+     "F": 136000,
+     "avg_rent": 1010,
+     "rent_1b": 738,
+     "rent_2b": 931,
+     "rent_3b": 1144,
+     "rent_4b": 1644,
+     "rent_change_12m": 0.073,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000050/"
+    },
+    {
+     "council": "Halton",
+     "avg_price": 193000,
+     "price_change_12m": 0.012,
+     "D": 325000,
+     "S": 204000,
+     "T": 158000,
+     "F": 103000,
+     "avg_rent": 756,
+     "rent_1b": 550,
+     "rent_2b": 692,
+     "rent_3b": 835,
+     "rent_4b": 1173,
+     "rent_change_12m": 0.064,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000006/"
+    },
+    {
+     "council": "Warrington",
+     "avg_price": 258000,
+     "price_change_12m": 0.019,
+     "D": 443000,
+     "S": 267000,
+     "T": 206000,
+     "F": 135000,
+     "avg_rent": 909,
+     "rent_1b": 679,
+     "rent_2b": 844,
+     "rent_3b": 1028,
+     "rent_4b": 1471,
+     "rent_change_12m": 0.054,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000007/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "East Cheshire",
+   "monthly": {
+    "shared": 421.5,
+    "1": 550.0,
+    "2": 725.0,
+    "3": 995.0,
+    "4": 1750.0
+   },
+   "frozen": "2026/27 rates equal those in force from 1 April 2024",
+   "freeze_source": "lha_freeze",
+   "other_brmas": [
+    {
+     "brma": "North Cheshire",
+     "monthly": {
+      "shared": 341.5,
+      "1": 475.0,
+      "2": 590.0,
+      "3": 695.0,
+      "4": 1000.0
+     }
+    },
+    {
+     "brma": "South Cheshire",
+     "monthly": {
+      "shared": 325.0,
+      "1": 475.0,
+      "2": 575.0,
+      "3": 680.0,
+      "4": 995.0
+     }
+    },
+    {
+     "brma": "West Cheshire",
+     "monthly": {
+      "shared": 375.86,
+      "1": 550.0,
+      "2": 675.0,
+      "3": 795.0,
+      "4": 1224.0
+     }
+    }
+   ],
+   "note": "BRMA boundaries do not follow council boundaries. The comparison with market rents uses the East Cheshire rates for every council."
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "mid2020": 393203,
+     "mid2025": 425459
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "mid2020": 354738,
+     "mid2025": 373951
+    },
+    {
+     "council": "Halton",
+     "mid2020": 128508,
+     "mid2025": 131912
+    },
+    {
+     "council": "Warrington",
+     "mid2020": 211627,
+     "mid2025": 215425
+    }
+   ],
+   "region": {
+    "name": "North West",
+    "mid2020": 7380605,
+    "mid2025": 7772854
+   }
+  },
+  "deprivation": {
+   "source": "iod",
+   "of": 296,
+   "rows": [
+    {
+     "council": "Halton",
+     "imd_rank_avg_score": 31,
+     "imd_avg_score": 31.117,
+     "share_lsoas_most_deprived_10pc": 0.3125,
+     "income_rank": 46,
+     "employment_rank": 21,
+     "health_rank": 15,
+     "crime_rank": 52
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "imd_rank_avg_score": 163,
+     "imd_avg_score": 17.736,
+     "share_lsoas_most_deprived_10pc": 0.0856,
+     "income_rank": 175,
+     "employment_rank": 142,
+     "health_rank": 134,
+     "crime_rank": 164
+    },
+    {
+     "council": "Warrington",
+     "imd_rank_avg_score": 174,
+     "imd_avg_score": 16.835,
+     "share_lsoas_most_deprived_10pc": 0.0606,
+     "income_rank": 176,
+     "employment_rank": 143,
+     "health_rank": 126,
+     "crime_rank": 153
+    },
+    {
+     "council": "Cheshire East",
+     "imd_rank_avg_score": 212,
+     "imd_avg_score": 14.169,
+     "share_lsoas_most_deprived_10pc": 0.0246,
+     "income_rank": 230,
+     "employment_rank": 206,
+     "health_rank": 187,
+     "crime_rank": 183
+    }
+   ]
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "count": 6090,
+     "rate": 0.024
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "count": 6160,
+     "rate": 0.027
+    },
+    {
+     "council": "Halton",
+     "count": 3505,
+     "rate": 0.043
+    },
+    {
+     "council": "Warrington",
+     "count": 3640,
+     "rate": 0.027
+    }
+   ],
+   "compare": [
+    {
+     "name": "North West",
+     "count": 202795,
+     "rate": 0.042
+    },
+    {
+     "name": "England",
+     "count": 1497710,
+     "rate": 0.04
+    }
+   ]
+  },
+  "homelessness": {
+   "source": "hclic",
+   "quarter": "Apr to Jun 2026",
+   "ta_date": "30 Jun 2026",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "assessments": 354,
+     "owed_duty": 351,
+     "prevention": 216,
+     "relief": 135,
+     "main_duty_acceptances": 24,
+     "ta_total": 41,
+     "ta_per_1000": 0.2,
+     "ta_with_children": 21,
+     "children_in_ta": 50,
+     "ta_bnb": 9,
+     "ta_nightly_paid": 9,
+     "ta_hostel": 23,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 0,
+     "ta_other": 0,
+     "asylum_support_ended": 10
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "assessments": 443,
+     "owed_duty": 388,
+     "prevention": 230,
+     "relief": 158,
+     "main_duty_acceptances": 33,
+     "ta_total": 78,
+     "ta_per_1000": 0.5,
+     "ta_with_children": 30,
+     "children_in_ta": 59,
+     "ta_bnb": 21,
+     "ta_nightly_paid": 0,
+     "ta_hostel": 15,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 42,
+     "ta_other": 0,
+     "asylum_support_ended": 30
+    },
+    {
+     "council": "Halton",
+     "assessments": 368,
+     "owed_duty": 356,
+     "prevention": 159,
+     "relief": 197,
+     "main_duty_acceptances": 38,
+     "ta_total": 126,
+     "ta_per_1000": 2.2,
+     "ta_with_children": 27,
+     "children_in_ta": 51,
+     "ta_bnb": 4,
+     "ta_nightly_paid": 1,
+     "ta_hostel": 95,
+     "ta_leased_psl": 19,
+     "ta_la_ha": 0,
+     "ta_other": 7,
+     "asylum_support_ended": 41
+    },
+    {
+     "council": "Warrington",
+     "assessments": 386,
+     "owed_duty": 320,
+     "prevention": 132,
+     "relief": 188,
+     "main_duty_acceptances": 67,
+     "ta_total": 185,
+     "ta_per_1000": 2,
+     "ta_with_children": 60,
+     "children_in_ta": 105,
+     "ta_bnb": 68,
+     "ta_nightly_paid": 40,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 75,
+     "ta_other": 2,
+     "asylum_support_ended": 21
+    }
+   ],
+   "compare": [
+    {
+     "name": "North West",
+     "ta_total": 9550,
+     "ta_per_1000": 2.9
+    },
+    {
+     "name": "England",
+     "ta_total": 136280,
+     "ta_per_1000": 5.5
+    }
+   ],
+   "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "total": [
+      382,
+      455,
+      431,
+      504,
+      611,
+      465,
+      385,
+      358,
+      396
+     ],
+     "dispersal": [
+      237,
+      227,
+      240,
+      277,
+      305,
+      312,
+      315,
+      344,
+      372
+     ],
+     "contingency": [
+      145,
+      228,
+      177,
+      218,
+      297,
+      145,
+      60,
+      2,
+      14
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "total": [
+      655,
+      643,
+      655,
+      675,
+      657,
+      658,
+      659,
+      654,
+      662
+     ],
+     "dispersal": [
+      655,
+      643,
+      654,
+      673,
+      654,
+      656,
+      657,
+      652,
+      660
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Halton",
+     "total": [
+      988,
+      908,
+      867,
+      607,
+      590,
+      601,
+      604,
+      604,
+      609
+     ],
+     "dispersal": [
+      596,
+      597,
+      593,
+      602,
+      585,
+      596,
+      599,
+      599,
+      603
+     ],
+     "contingency": [
+      392,
+      311,
+      270,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Warrington",
+     "total": [
+      371,
+      401,
+      367,
+      446,
+      469,
+      456,
+      375,
+      397,
+      407
+     ],
+     "dispersal": [
+      156,
+      142,
+      168,
+      201,
+      204,
+      225,
+      247,
+      266,
+      286
+     ],
+     "contingency": [
+      215,
+      259,
+      193,
+      240,
+      261,
+      227,
+      126,
+      127,
+      117
+     ]
+    }
+   ],
+   "region": {
+    "name": "North West",
+    "dispersal": [
+     16647,
+     16534,
+     16610,
+     16820,
+     16497,
+     16614,
+     16447,
+     16349,
+     16699
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "households": 7847,
+     "b1": 4732,
+     "b2": 2063,
+     "b3": 902,
+     "b4plus": 150,
+     "with_children": null,
+     "reasonable_preference": 1605,
+     "rp_homeless": 34
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "households": 5931,
+     "b1": 3220,
+     "b2": 1591,
+     "b3": 833,
+     "b4plus": 287,
+     "with_children": 2351,
+     "reasonable_preference": 1386,
+     "rp_homeless": 93
+    },
+    {
+     "council": "Halton",
+     "households": 1621,
+     "b1": 844,
+     "b2": 601,
+     "b3": 144,
+     "b4plus": 32,
+     "with_children": 609,
+     "reasonable_preference": 563,
+     "rp_homeless": 55
+    },
+    {
+     "council": "Warrington",
+     "households": 8435,
+     "b1": 4915,
+     "b2": 2326,
+     "b3": 906,
+     "b4plus": 288,
+     "with_children": 3382,
+     "reasonable_preference": 1201,
+     "rp_homeless": 180
+    }
+   ]
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "la_owned_in_area": 30,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "la_owned_in_area": 5285,
+     "hra_stock": 5285,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 4,
+     "rtb_sales": 38,
+     "note": ""
+    },
+    {
+     "council": "Halton",
+     "la_owned_in_area": 0,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Warrington",
+     "la_owned_in_area": 116,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    }
+   ]
+  },
+  "rp_stock": {
+   "source": "prp",
+   "years": [
+    2017,
+    2025,
+    2026
+   ],
+   "rows": [
+    {
+     "council": "Cheshire East",
+     "rental": [
+      20156,
+      22503,
+      23089
+     ],
+     "general_needs": [
+      15374,
+      18742,
+      19061
+     ],
+     "supported": [
+      819,
+      933,
+      1159
+     ],
+     "older_people": [
+      3963,
+      2828,
+      2869
+     ],
+     "avg_gn_net_rent_week": [
+      90.28,
+      109.88,
+      113.14
+     ]
+    },
+    {
+     "council": "Cheshire West and Chester",
+     "rental": [
+      17743,
+      19811,
+      20215
+     ],
+     "general_needs": [
+      13912,
+      16137,
+      16409
+     ],
+     "supported": [
+      526,
+      768,
+      845
+     ],
+     "older_people": [
+      3305,
+      2906,
+      2961
+     ],
+     "avg_gn_net_rent_week": [
+      93.33,
+      113.8,
+      117.2
+     ]
+    },
+    {
+     "council": "Halton",
+     "rental": [
+      14216,
+      14584,
+      14658
+     ],
+     "general_needs": [
+      13215,
+      13496,
+      13565
+     ],
+     "supported": [
+      501,
+      500,
+      505
+     ],
+     "older_people": [
+      500,
+      588,
+      588
+     ],
+     "avg_gn_net_rent_week": [
+      84.2,
+      102.22,
+      104.86
+     ]
+    },
+    {
+     "council": "Warrington",
+     "rental": [
+      14429,
+      14931,
+      15031
+     ],
+     "general_needs": [
+      11692,
+      12204,
+      12258
+     ],
+     "supported": [
+      378,
+      516,
+      518
+     ],
+     "older_people": [
+      2359,
+      2211,
+      2255
+     ],
+     "avg_gn_net_rent_week": [
+      84.86,
+      104.75,
+      107.94
+     ]
+    }
+   ],
+   "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "CHS",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6032387966",
+     "type": "Award",
+     "title": "Provision of Short Term Supported Accommodation Service for Domestic Abuse and Homeless Families, Grangeway Court, Runcorn",
+     "buyer": "Halton Borough Council",
+     "supplier": "People Potential Possibilities",
+     "value": 1138447,
+     "published": "21 Oct 2026",
+     "amended": "None",
+     "start": "11 Jan 2027",
+     "end": "10 Jan 2030",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6032387966?utm_source=mcp"
+    },
+    {
+     "id": "6022392634",
+     "type": "Award",
+     "title": "Supported Accommodation 16-25 year olds",
+     "buyer": "Cheshire East Council",
+     "supplier": "People Potential Possibilities, Ymca Cheshire Limited",
+     "value": 20510462,
+     "published": "30 Sep 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "30 Jun 2031",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6022392634?utm_source=mcp"
+    },
+    {
+     "id": "5891663163",
+     "type": "Award",
+     "title": "Warrington Supported Housing Needs Assessment",
+     "buyer": "Warrington Borough Council",
+     "supplier": "Arc4 Limited",
+     "value": 81583,
+     "published": "16 Jul 2026",
+     "amended": "None",
+     "start": "16 Jul 2026",
+     "end": "1 Jul 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5891663163?utm_source=mcp"
+    },
+    {
+     "id": "5794940289",
+     "type": "Award",
+     "title": "Supported Housing Needs Assessment",
+     "buyer": "Cheshire West And Chester Council",
+     "supplier": "Campbell Tickell Limited",
+     "value": 36667,
+     "published": "1 Jun 2026",
+     "amended": "None",
+     "start": "26 May 2026",
+     "end": "30 Nov 2026",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5794940289?utm_source=mcp"
+    },
+    {
+     "id": "5673122270",
+     "type": "Award",
+     "title": "Provision of a Supported Accommodation Block Contract",
+     "buyer": "Halton Borough Council",
+     "supplier": "People Potential Possibilities",
+     "value": 275571,
+     "published": "31 Mar 2026",
+     "amended": "None",
+     "start": "6 Apr 2026",
+     "end": "5 Apr 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5673122270?utm_source=mcp"
+    }
+   ]
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6049525682",
+     "title": "Domestic Abuse Safe Accommodation",
+     "buyer": "Cheshire West & Chester Council",
+     "stage": "Not stated",
+     "value": 4046000,
+     "published": "2 Dec 2026",
+     "amended": "None",
+     "deadline": "22 Jan 2027",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6049525682?utm_source=mcp"
+    },
+    {
+     "id": "6015262670",
+     "title": "Supported Accommodation and HMO Provision for Young People Aged 18-25",
+     "buyer": "Cheshire East Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "23 Sep 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6015262670?utm_source=mcp"
+    },
+    {
+     "id": "5994813788",
+     "title": "Further Market Engagement- Domestic Abuse Accommodation",
+     "buyer": "Cheshire West & Chester Council",
+     "stage": "Preliminary market engagement",
+     "value": null,
+     "published": "11 Sep 2026",
+     "amended": "None",
+     "deadline": "16 Sep 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5994813788?utm_source=mcp"
+    },
+    {
+     "id": "5756483623",
+     "title": "Domestic Abuse Safe Accommodation Provision",
+     "buyer": "Cheshire West & Chester Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "13 May 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5756483623?utm_source=mcp"
+    },
+    {
+     "id": "5744796855",
+     "title": "Short Term Supported Accommodation Service for Domestic Abuse and Homeless Families at Grangeway Court in Runcorn",
+     "buyer": "Halton Borough Council",
+     "stage": "Not stated",
+     "value": 2000000,
+     "published": "7 May 2026",
+     "amended": "None",
+     "deadline": "3 Jun 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5744796855?utm_source=mcp"
+    },
+    {
+     "id": "5620954255",
+     "title": "Homelessness Resettlement Fund",
+     "buyer": "Cheshire East Council",
+     "stage": "Not stated",
+     "value": 773500,
+     "published": "11 Mar 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5620954255?utm_source=mcp"
+    },
+    {
+     "id": "5496611591",
+     "title": "Supported Accommodation 16-25 year olds",
+     "buyer": "Cheshire East Council",
+     "stage": "Not stated",
+     "value": 24649185,
+     "published": "14 Jan 2026",
+     "amended": "None",
+     "deadline": "13 Feb 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5496611591?utm_source=mcp"
+    },
+    {
+     "id": "5317218390",
+     "title": "Domestic Abuse Emergency, Safe and Supported Accommodation",
+     "buyer": "Cheshire East Council",
+     "stage": "Not stated",
+     "value": 1250000,
+     "published": "28 Sep 2025",
+     "amended": "None",
+     "deadline": "27 Oct 2025",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5317218390?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Land Registry lag",
+   "status": "Price Paid runs to 30 Oct 2026; late registrations will add to the latest twelve months."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Main BRMA by council",
+   "status": "BRMA boundaries do not follow council boundaries; the market rent comparison uses the East Cheshire rates throughout."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  }
+ ]
+}

@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "areas": [
-    {"key": "teesside", "name": "Teesside", "region": "North East", "file": "teesside.json", "councils": ["Middlesbrough", "Redcar and Cleveland", "Stockton-on-Tees", "Hartlepool"], "updated": "2026-12-09"}
+    {"key": "teesside", "name": "Teesside", "region": "North East", "file": "teesside.json", "councils": ["Middlesbrough", "Redcar and Cleveland", "Stockton-on-Tees", "Hartlepool"], "updated": "2026-12-09"},
+    {"key": "greater-manchester", "name": "Greater Manchester", "region": "North West", "file": "greater-manchester.json", "councils": ["Bolton", "Bury", "Manchester", "Oldham", "Rochdale", "Salford", "Stockport", "Tameside", "Trafford", "Wigan"], "updated": "2026-12-14"},
+    {"key": "liverpool-city-region", "name": "Liverpool City Region", "region": "North West", "file": "liverpool-city-region.json", "councils": ["Liverpool", "Knowsley", "Sefton", "St Helens", "Wirral"], "updated": "2026-12-14"},
+    {"key": "cheshire", "name": "Cheshire", "region": "North West", "file": "cheshire.json", "councils": ["Cheshire East", "Cheshire West and Chester", "Halton", "Warrington"], "updated": "2026-12-14"},
+    {"key": "birmingham-west-midlands", "name": "Birmingham and West Midlands", "region": "West Midlands", "file": "birmingham-west-midlands.json", "councils": ["Birmingham", "Coventry", "Dudley", "Sandwell", "Solihull", "Walsall", "Wolverhampton"], "updated": "2026-12-14"},
+    {"key": "bristol-west-of-england", "name": "Bristol and West of England", "region": "South West", "file": "bristol-west-of-england.json", "councils": ["Bristol", "South Gloucestershire", "North Somerset", "Bath and North East Somerset"], "updated": "2026-12-14"},
+    {"key": "gloucestershire", "name": "Gloucestershire", "region": "South West", "file": "gloucestershire.json", "councils": ["Gloucester", "Cheltenham", "Tewkesbury", "Stroud", "Forest of Dean", "Cotswold"], "updated": "2026-12-14"},
+    {"key": "glasgow", "name": "Glasgow", "region": "Scotland", "file": "glasgow.json", "councils": ["Glasgow City"], "updated": "2026-12-14"},
+    {"key": "edinburgh", "name": "Edinburgh", "region": "Scotland", "file": "edinburgh.json", "councils": ["City of Edinburgh"], "updated": "2026-12-14"}
   ]
 }

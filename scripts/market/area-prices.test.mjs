@@ -6,6 +6,11 @@ import {parsePpd, median, stats, windows, aggregate} from './area-prices.mjs';
 const row = (price, date, type, council, cat = 'A', pc = 'TS1 1AA') =>
   `"id","${price}","${date}","${pc}","${type}","N","F","1","","STREET","","TOWN","${council}","${council}","${cat}","http://x"`;
 
+test('reads the council from the district column, not the county (metropolitan boroughs)', () => {
+  const line = '"id","200000","2026-02-01","M1 1AA","F","N","L","1","","STREET","","MANCHESTER","SALFORD","GREATER MANCHESTER","A","http://x"';
+  assert.equal(parsePpd(line)[0].council, 'SALFORD');
+});
+
 test('parses Land Registry CSV rows', () => {
   const r = parsePpd(row(100000, '2026-01-05', 'T', 'MIDDLESBROUGH') + '\n' + row(0, 'bad', 'T', 'X'));
   assert.equal(r.length, 1);

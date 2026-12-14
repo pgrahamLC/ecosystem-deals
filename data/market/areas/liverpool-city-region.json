@@ -1,0 +1,4700 @@
+{
+ "key": "liverpool-city-region",
+ "name": "Liverpool City Region",
+ "region": "North West",
+ "postcode_area": "L, CH, PR, WA",
+ "forecast_area": "L",
+ "brma": "Greater Liverpool",
+ "districts_spec": "L1-L75, CH41-CH66, PR8, PR9, WA5, WA8-WA12, WN4, WN5, WN8",
+ "councils": [
+  {
+   "code": "E08000012",
+   "name": "Liverpool"
+  },
+  {
+   "code": "E08000011",
+   "name": "Knowsley"
+  },
+  {
+   "code": "E08000014",
+   "name": "Sefton"
+  },
+  {
+   "code": "E08000013",
+   "name": "St Helens"
+  },
+  {
+   "code": "E08000015",
+   "name": "Wirral"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Liverpool City Region (Liverpool, Knowsley, Sefton, St Helens, Wirral). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ppd": {
+   "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+   "publisher": "HM Land Registry",
+   "published": null,
+   "period": "1 Jan 2021 to 30 Oct 2026 (latest registered sale)",
+   "retrieved": "2026-12-14",
+   "url": "https://landregistry.data.gov.uk/app/ppd",
+   "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+  },
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000012/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027",
+   "publisher": "DWP",
+   "published": "2026-01-30",
+   "period": "2026/27",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+  },
+  "hclic": {
+   "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+   "publisher": "MHCLG",
+   "published": "2026-11-26",
+   "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+   "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "lahs": {
+   "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+   "publisher": "MHCLG",
+   "published": "2026-06-25",
+   "period": "31 Mar 2025 and year 2024-25",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+   "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+  },
+  "prp": {
+   "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+   "publisher": "Regulator of Social Housing",
+   "published": "2026-10-27",
+   "period": "31 Mar 2017 to 31 Mar 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+   "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+  },
+  "iod": {
+   "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+   "publisher": "MHCLG",
+   "published": "2025-11-17",
+   "period": "IoD 2025",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+   "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E08000012,E08000011,E08000014,E08000013,E08000015,E12000002,E92000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E08000012,E08000011,E08000014,E08000013,E08000015,E12000002,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region LIV",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "year": 2021,
+     "n": 22529,
+     "all": 176500,
+     "D": [
+      4040,
+      309498
+     ],
+     "S": [
+      8892,
+      190000
+     ],
+     "T": [
+      6626,
+      127000
+     ],
+     "F": [
+      2971,
+      125000
+     ]
+    },
+    {
+     "year": 2022,
+     "n": 19934,
+     "all": 185000,
+     "D": [
+      3072,
+      331523
+     ],
+     "S": [
+      7637,
+      209995
+     ],
+     "T": [
+      6137,
+      135000
+     ],
+     "F": [
+      3088,
+      129950
+     ]
+    },
+    {
+     "year": 2023,
+     "n": 16142,
+     "all": 185000,
+     "D": [
+      2427,
+      339995
+     ],
+     "S": [
+      6075,
+      213000
+     ],
+     "T": [
+      4886,
+      138000
+     ],
+     "F": [
+      2754,
+      121000
+     ]
+    },
+    {
+     "year": 2024,
+     "n": 17159,
+     "all": 196500,
+     "D": [
+      2897,
+      340000
+     ],
+     "S": [
+      6764,
+      220000
+     ],
+     "T": [
+      5059,
+      145000
+     ],
+     "F": [
+      2439,
+      135000
+     ]
+    },
+    {
+     "year": 2025,
+     "n": 18305,
+     "all": 210000,
+     "D": [
+      3079,
+      359995
+     ],
+     "S": [
+      7460,
+      230000
+     ],
+     "T": [
+      5382,
+      155000
+     ],
+     "F": [
+      2384,
+      140000
+     ]
+    },
+    {
+     "year": "Latest 12 months",
+     "n": 13281,
+     "all": 212000,
+     "D": [
+      2089,
+      368000
+     ],
+     "S": [
+      5415,
+      235000
+     ],
+     "T": [
+      3963,
+      163000
+     ],
+     "F": [
+      1814,
+      135000
+     ]
+    }
+   ]
+  },
+  "council_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "year": 2021,
+     "n": 6251,
+     "all": 155000,
+     "D": [
+      496,
+      333750
+     ],
+     "S": [
+      1708,
+      195000
+     ],
+     "T": [
+      2712,
+      129775
+     ],
+     "F": [
+      1335,
+      132000
+     ]
+    },
+    {
+     "council": "Liverpool",
+     "year": 2022,
+     "n": 5746,
+     "all": 160000,
+     "D": [
+      413,
+      370000
+     ],
+     "S": [
+      1518,
+      205000
+     ],
+     "T": [
+      2514,
+      136000
+     ],
+     "F": [
+      1301,
+      144950
+     ]
+    },
+    {
+     "council": "Liverpool",
+     "year": 2023,
+     "n": 5049,
+     "all": 155000,
+     "D": [
+      337,
+      370000
+     ],
+     "S": [
+      1221,
+      210000
+     ],
+     "T": [
+      2062,
+      137000
+     ],
+     "F": [
+      1429,
+      120500
+     ]
+    },
+    {
+     "council": "Liverpool",
+     "year": 2024,
+     "n": 4835,
+     "all": 170000,
+     "D": [
+      344,
+      330000
+     ],
+     "S": [
+      1275,
+      220000
+     ],
+     "T": [
+      2099,
+      145000
+     ],
+     "F": [
+      1117,
+      145000
+     ]
+    },
+    {
+     "council": "Liverpool",
+     "year": 2025,
+     "n": 4924,
+     "all": 183000,
+     "D": [
+      367,
+      380000
+     ],
+     "S": [
+      1394,
+      240000
+     ],
+     "T": [
+      2140,
+      158000
+     ],
+     "F": [
+      1023,
+      151950
+     ]
+    },
+    {
+     "council": "Liverpool",
+     "year": "Latest 12 months",
+     "n": 3594,
+     "all": 193500,
+     "D": [
+      317,
+      376000
+     ],
+     "S": [
+      1033,
+      248000
+     ],
+     "T": [
+      1521,
+      168500
+     ],
+     "F": [
+      723,
+      148000
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "year": 2021,
+     "n": 2240,
+     "all": 170000,
+     "D": [
+      599,
+      244399
+     ],
+     "S": [
+      975,
+      174000
+     ],
+     "T": [
+      561,
+      117000
+     ],
+     "F": [
+      105,
+      85000
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "year": 2022,
+     "n": 2081,
+     "all": 180000,
+     "D": [
+      463,
+      285000
+     ],
+     "S": [
+      934,
+      185998
+     ],
+     "T": [
+      584,
+      125000
+     ],
+     "F": [
+      100,
+      98500
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "year": 2023,
+     "n": 1806,
+     "all": 190000,
+     "D": [
+      446,
+      311995
+     ],
+     "S": [
+      786,
+      195500
+     ],
+     "T": [
+      468,
+      131050
+     ],
+     "F": [
+      106,
+      90000
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "year": 2024,
+     "n": 1896,
+     "all": 195000,
+     "D": [
+      496,
+      315000
+     ],
+     "S": [
+      823,
+      197000
+     ],
+     "T": [
+      486,
+      137625
+     ],
+     "F": [
+      91,
+      100000
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "year": 2025,
+     "n": 2050,
+     "all": 205000,
+     "D": [
+      510,
+      325000
+     ],
+     "S": [
+      900,
+      210000
+     ],
+     "T": [
+      560,
+      148000
+     ],
+     "F": [
+      80,
+      94000
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "year": "Latest 12 months",
+     "n": 1232,
+     "all": 195000,
+     "D": [
+      253,
+      306515
+     ],
+     "S": [
+      562,
+      210000
+     ],
+     "T": [
+      345,
+      150000
+     ],
+     "F": [
+      72,
+      103250
+     ]
+    },
+    {
+     "council": "Sefton",
+     "year": 2021,
+     "n": 5042,
+     "all": 197500,
+     "D": [
+      1046,
+      340000
+     ],
+     "S": [
+      2397,
+      200000
+     ],
+     "T": [
+      895,
+      140000
+     ],
+     "F": [
+      704,
+      125000
+     ]
+    },
+    {
+     "council": "Sefton",
+     "year": 2022,
+     "n": 4315,
+     "all": 212000,
+     "D": [
+      812,
+      364998
+     ],
+     "S": [
+      1942,
+      223250
+     ],
+     "T": [
+      819,
+      151000
+     ],
+     "F": [
+      742,
+      127000
+     ]
+    },
+    {
+     "council": "Sefton",
+     "year": 2023,
+     "n": 3509,
+     "all": 211500,
+     "D": [
+      615,
+      360000
+     ],
+     "S": [
+      1658,
+      224973
+     ],
+     "T": [
+      653,
+      150000
+     ],
+     "F": [
+      583,
+      129500
+     ]
+    },
+    {
+     "council": "Sefton",
+     "year": 2024,
+     "n": 3857,
+     "all": 225000,
+     "D": [
+      810,
+      359995
+     ],
+     "S": [
+      1777,
+      227500
+     ],
+     "T": [
+      706,
+      160000
+     ],
+     "F": [
+      564,
+      135750
+     ]
+    },
+    {
+     "council": "Sefton",
+     "year": 2025,
+     "n": 4026,
+     "all": 232964,
+     "D": [
+      841,
+      370000
+     ],
+     "S": [
+      1933,
+      235500
+     ],
+     "T": [
+      684,
+      178000
+     ],
+     "F": [
+      568,
+      135000
+     ]
+    },
+    {
+     "council": "Sefton",
+     "year": "Latest 12 months",
+     "n": 2921,
+     "all": 230000,
+     "D": [
+      507,
+      385000
+     ],
+     "S": [
+      1409,
+      240000
+     ],
+     "T": [
+      544,
+      174500
+     ],
+     "F": [
+      461,
+      133000
+     ]
+    },
+    {
+     "council": "St Helens",
+     "year": 2021,
+     "n": 3120,
+     "all": 160000,
+     "D": [
+      616,
+      269995
+     ],
+     "S": [
+      1375,
+      165000
+     ],
+     "T": [
+      1005,
+      112500
+     ],
+     "F": [
+      124,
+      90500
+     ]
+    },
+    {
+     "council": "St Helens",
+     "year": 2022,
+     "n": 2641,
+     "all": 170000,
+     "D": [
+      439,
+      292995
+     ],
+     "S": [
+      1168,
+      186000
+     ],
+     "T": [
+      909,
+      125000
+     ],
+     "F": [
+      125,
+      90000
+     ]
+    },
+    {
+     "council": "St Helens",
+     "year": 2023,
+     "n": 1982,
+     "all": 174000,
+     "D": [
+      321,
+      305995
+     ],
+     "S": [
+      873,
+      190000
+     ],
+     "T": [
+      685,
+      126000
+     ],
+     "F": [
+      103,
+      100000
+     ]
+    },
+    {
+     "council": "St Helens",
+     "year": 2024,
+     "n": 2255,
+     "all": 185000,
+     "D": [
+      434,
+      314995
+     ],
+     "S": [
+      1049,
+      195000
+     ],
+     "T": [
+      678,
+      131250
+     ],
+     "F": [
+      94,
+      100000
+     ]
+    },
+    {
+     "council": "St Helens",
+     "year": 2025,
+     "n": 2486,
+     "all": 195000,
+     "D": [
+      462,
+      335000
+     ],
+     "S": [
+      1165,
+      205000
+     ],
+     "T": [
+      755,
+      140000
+     ],
+     "F": [
+      104,
+      99000
+     ]
+    },
+    {
+     "council": "St Helens",
+     "year": "Latest 12 months",
+     "n": 1853,
+     "all": 192500,
+     "D": [
+      315,
+      350000
+     ],
+     "S": [
+      833,
+      210000
+     ],
+     "T": [
+      623,
+      142500
+     ],
+     "F": [
+      82,
+      102000
+     ]
+    },
+    {
+     "council": "Wirral",
+     "year": 2021,
+     "n": 5876,
+     "all": 195000,
+     "D": [
+      1283,
+      365000
+     ],
+     "S": [
+      2437,
+      205000
+     ],
+     "T": [
+      1453,
+      136000
+     ],
+     "F": [
+      703,
+      120000
+     ]
+    },
+    {
+     "council": "Wirral",
+     "year": 2022,
+     "n": 5151,
+     "all": 200000,
+     "D": [
+      945,
+      365000
+     ],
+     "S": [
+      2075,
+      225000
+     ],
+     "T": [
+      1311,
+      145000
+     ],
+     "F": [
+      820,
+      120000
+     ]
+    },
+    {
+     "council": "Wirral",
+     "year": 2023,
+     "n": 3796,
+     "all": 205000,
+     "D": [
+      708,
+      364498
+     ],
+     "S": [
+      1537,
+      225000
+     ],
+     "T": [
+      1018,
+      145000
+     ],
+     "F": [
+      533,
+      127500
+     ]
+    },
+    {
+     "council": "Wirral",
+     "year": 2024,
+     "n": 4316,
+     "all": 213500,
+     "D": [
+      813,
+      367000
+     ],
+     "S": [
+      1840,
+      231250
+     ],
+     "T": [
+      1090,
+      150000
+     ],
+     "F": [
+      573,
+      130000
+     ]
+    },
+    {
+     "council": "Wirral",
+     "year": 2025,
+     "n": 4819,
+     "all": 222500,
+     "D": [
+      899,
+      385000
+     ],
+     "S": [
+      2068,
+      240000
+     ],
+     "T": [
+      1243,
+      158500
+     ],
+     "F": [
+      609,
+      137000
+     ]
+    },
+    {
+     "council": "Wirral",
+     "year": "Latest 12 months",
+     "n": 3681,
+     "all": 230000,
+     "D": [
+      697,
+      400000
+     ],
+     "S": [
+      1578,
+      248921
+     ],
+     "T": [
+      930,
+      168000
+     ],
+     "F": [
+      476,
+      136750
+     ]
+    }
+   ]
+  },
+  "districts": {
+   "source": "ppd",
+   "latest": "1 Nov 2025 to 30 Oct 2026",
+   "prior": "1 Nov 2024 to 31 Oct 2025",
+   "rows": [
+    {
+     "district": "CH41",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 158,
+      "all": 126500,
+      "D": [
+       4,
+       206500
+      ],
+      "S": [
+       34,
+       182500
+      ],
+      "T": [
+       102,
+       119000
+      ],
+      "F": [
+       18,
+       96500
+      ]
+     },
+     "prior": {
+      "n": 189,
+      "all": 121500,
+      "D": [
+       5,
+       205995
+      ],
+      "S": [
+       38,
+       162000
+      ],
+      "T": [
+       117,
+       120000
+      ],
+      "F": [
+       29,
+       115500
+      ]
+     }
+    },
+    {
+     "district": "CH42",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 308,
+      "all": 164125,
+      "D": [
+       23,
+       480000
+      ],
+      "S": [
+       105,
+       200000
+      ],
+      "T": [
+       158,
+       137000
+      ],
+      "F": [
+       22,
+       111500
+      ]
+     },
+     "prior": {
+      "n": 378,
+      "all": 150000,
+      "D": [
+       22,
+       457500
+      ],
+      "S": [
+       126,
+       190000
+      ],
+      "T": [
+       195,
+       125000
+      ],
+      "F": [
+       35,
+       92500
+      ]
+     }
+    },
+    {
+     "district": "CH43",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 392,
+      "all": 227250,
+      "D": [
+       82,
+       400000
+      ],
+      "S": [
+       173,
+       240000
+      ],
+      "T": [
+       54,
+       184500
+      ],
+      "F": [
+       83,
+       135000
+      ]
+     },
+     "prior": {
+      "n": 524,
+      "all": 210000,
+      "D": [
+       84,
+       347625
+      ],
+      "S": [
+       212,
+       230000
+      ],
+      "T": [
+       95,
+       170000
+      ],
+      "F": [
+       133,
+       130000
+      ]
+     }
+    },
+    {
+     "district": "CH44",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 273,
+      "all": 165000,
+      "D": [
+       16,
+       247750
+      ],
+      "S": [
+       105,
+       205000
+      ],
+      "T": [
+       130,
+       145000
+      ],
+      "F": [
+       22,
+       106500
+      ]
+     },
+     "prior": {
+      "n": 430,
+      "all": 147975,
+      "D": [
+       16,
+       284998
+      ],
+      "S": [
+       154,
+       175250
+      ],
+      "T": [
+       238,
+       135000
+      ],
+      "F": [
+       22,
+       107500
+      ]
+     }
+    },
+    {
+     "district": "CH45",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 397,
+      "all": 230000,
+      "D": [
+       37,
+       380000
+      ],
+      "S": [
+       178,
+       280000
+      ],
+      "T": [
+       101,
+       182500
+      ],
+      "F": [
+       81,
+       126500
+      ]
+     },
+     "prior": {
+      "n": 516,
+      "all": 210000,
+      "D": [
+       33,
+       340000
+      ],
+      "S": [
+       238,
+       250500
+      ],
+      "T": [
+       142,
+       175250
+      ],
+      "F": [
+       103,
+       145000
+      ]
+     }
+    },
+    {
+     "district": "CH46",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 272,
+      "all": 205000,
+      "D": [
+       60,
+       297000
+      ],
+      "S": [
+       142,
+       205000
+      ],
+      "T": [
+       51,
+       173000
+      ],
+      "F": [
+       19,
+       102000
+      ]
+     },
+     "prior": {
+      "n": 393,
+      "all": 205000,
+      "D": [
+       109,
+       272995
+      ],
+      "S": [
+       198,
+       200000
+      ],
+      "T": [
+       67,
+       165000
+      ],
+      "F": [
+       19,
+       105000
+      ]
+     }
+    },
+    {
+     "district": "CH47",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 146,
+      "all": 350000,
+      "D": [
+       29,
+       540000
+      ],
+      "S": [
+       50,
+       385000
+      ],
+      "T": [
+       32,
+       312500
+      ],
+      "F": [
+       35,
+       216000
+      ]
+     },
+     "prior": {
+      "n": 205,
+      "all": 360000,
+      "D": [
+       42,
+       553000
+      ],
+      "S": [
+       74,
+       392500
+      ],
+      "T": [
+       45,
+       285000
+      ],
+      "F": [
+       44,
+       225000
+      ]
+     }
+    },
+    {
+     "district": "CH48",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 230,
+      "all": 360000,
+      "D": [
+       69,
+       645875
+      ],
+      "S": [
+       69,
+       340000
+      ],
+      "T": [
+       39,
+       270000
+      ],
+      "F": [
+       53,
+       237000
+      ]
+     },
+     "prior": {
+      "n": 274,
+      "all": 350000,
+      "D": [
+       79,
+       580000
+      ],
+      "S": [
+       85,
+       333000
+      ],
+      "T": [
+       47,
+       288000
+      ],
+      "F": [
+       63,
+       259995
+      ]
+     }
+    },
+    {
+     "district": "CH49",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 356,
+      "all": 241000,
+      "D": [
+       71,
+       349000
+      ],
+      "S": [
+       186,
+       248750
+      ],
+      "T": [
+       67,
+       165000
+      ],
+      "F": [
+       32,
+       93250
+      ]
+     },
+     "prior": {
+      "n": 448,
+      "all": 240000,
+      "D": [
+       115,
+       342000
+      ],
+      "S": [
+       231,
+       240000
+      ],
+      "T": [
+       66,
+       155000
+      ],
+      "F": [
+       36,
+       100000
+      ]
+     }
+    },
+    {
+     "district": "CH60",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 199,
+      "all": 470000,
+      "D": [
+       104,
+       600000
+      ],
+      "S": [
+       53,
+       355000
+      ],
+      "T": [
+       5,
+       285000
+      ],
+      "F": [
+       37,
+       190000
+      ]
+     },
+     "prior": {
+      "n": 236,
+      "all": 457500,
+      "D": [
+       129,
+       575000
+      ],
+      "S": [
+       74,
+       329500
+      ],
+      "T": [
+       3,
+       200000
+      ],
+      "F": [
+       30,
+       184975
+      ]
+     }
+    },
+    {
+     "district": "CH61",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 234,
+      "all": 276750,
+      "D": [
+       51,
+       420000
+      ],
+      "S": [
+       162,
+       270000
+      ],
+      "T": [
+       11,
+       200000
+      ],
+      "F": [
+       10,
+       165000
+      ]
+     },
+     "prior": {
+      "n": 269,
+      "all": 276500,
+      "D": [
+       59,
+       365000
+      ],
+      "S": [
+       191,
+       260000
+      ],
+      "T": [
+       15,
+       219000
+      ],
+      "F": [
+       4,
+       125500
+      ]
+     }
+    },
+    {
+     "district": "CH62",
+     "council": "Wirral",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 393,
+      "all": 215000,
+      "D": [
+       63,
+       342996
+      ],
+      "S": [
+       161,
+       225000
+      ],
+      "T": [
+       135,
+       185000
+      ],
+      "F": [
+       34,
+       115000
+      ]
+     },
+     "prior": {
+      "n": 456,
+      "all": 205500,
+      "D": [
+       51,
+       340000
+      ],
+      "S": [
+       225,
+       218000
+      ],
+      "T": [
+       144,
+       180000
+      ],
+      "F": [
+       36,
+       106250
+      ]
+     }
+    },
+    {
+     "district": "CH63",
+     "council": "Wirral",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 318,
+      "all": 275000,
+      "D": [
+       87,
+       355000
+      ],
+      "S": [
+       157,
+       272000
+      ],
+      "T": [
+       45,
+       202000
+      ],
+      "F": [
+       29,
+       129000
+      ]
+     },
+     "prior": {
+      "n": 427,
+      "all": 262000,
+      "D": [
+       108,
+       399390
+      ],
+      "S": [
+       235,
+       257000
+      ],
+      "T": [
+       56,
+       198750
+      ],
+      "F": [
+       28,
+       121500
+      ]
+     }
+    },
+    {
+     "district": "L1",
+     "council": "Liverpool",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 89,
+      "all": 145000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       2,
+       304300
+      ],
+      "F": [
+       87,
+       145000
+      ]
+     },
+     "prior": {
+      "n": 210,
+      "all": 152151,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       2,
+       615000
+      ],
+      "F": [
+       208,
+       150975
+      ]
+     }
+    },
+    {
+     "district": "L2",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 17,
+      "all": 112000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       0,
+       null
+      ],
+      "F": [
+       17,
+       112000
+      ]
+     },
+     "prior": {
+      "n": 20,
+      "all": 124500,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       0,
+       null
+      ],
+      "F": [
+       20,
+       124500
+      ]
+     }
+    },
+    {
+     "district": "L3",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 161,
+      "all": 177000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       6,
+       263500
+      ],
+      "T": [
+       5,
+       280000
+      ],
+      "F": [
+       150,
+       172250
+      ]
+     },
+     "prior": {
+      "n": 264,
+      "all": 172750,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       10,
+       203500
+      ],
+      "T": [
+       9,
+       211000
+      ],
+      "F": [
+       245,
+       172500
+      ]
+     }
+    },
+    {
+     "district": "L4",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 184,
+      "all": 131000,
+      "D": [
+       3,
+       265000
+      ],
+      "S": [
+       40,
+       166250
+      ],
+      "T": [
+       134,
+       125000
+      ],
+      "F": [
+       7,
+       30000
+      ]
+     },
+     "prior": {
+      "n": 288,
+      "all": 128975,
+      "D": [
+       3,
+       240000
+      ],
+      "S": [
+       60,
+       171750
+      ],
+      "T": [
+       214,
+       120000
+      ],
+      "F": [
+       11,
+       88000
+      ]
+     }
+    },
+    {
+     "district": "L5",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 51,
+      "all": 115000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       12,
+       210000
+      ],
+      "T": [
+       20,
+       125000
+      ],
+      "F": [
+       19,
+       82500
+      ]
+     },
+     "prior": {
+      "n": 102,
+      "all": 140000,
+      "D": [
+       2,
+       272500
+      ],
+      "S": [
+       25,
+       164645
+      ],
+      "T": [
+       51,
+       137500
+      ],
+      "F": [
+       24,
+       79000
+      ]
+     }
+    },
+    {
+     "district": "L6",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 128,
+      "all": 147000,
+      "D": [
+       6,
+       220500
+      ],
+      "S": [
+       28,
+       177500
+      ],
+      "T": [
+       75,
+       140000
+      ],
+      "F": [
+       19,
+       105000
+      ]
+     },
+     "prior": {
+      "n": 209,
+      "all": 133000,
+      "D": [
+       6,
+       265995
+      ],
+      "S": [
+       39,
+       180000
+      ],
+      "T": [
+       139,
+       130000
+      ],
+      "F": [
+       25,
+       102000
+      ]
+     }
+    },
+    {
+     "district": "L7",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 79,
+      "all": 150000,
+      "D": [
+       3,
+       300000
+      ],
+      "S": [
+       18,
+       185250
+      ],
+      "T": [
+       43,
+       145000
+      ],
+      "F": [
+       15,
+       105000
+      ]
+     },
+     "prior": {
+      "n": 113,
+      "all": 140000,
+      "D": [
+       5,
+       300000
+      ],
+      "S": [
+       27,
+       177500
+      ],
+      "T": [
+       54,
+       141000
+      ],
+      "F": [
+       27,
+       100000
+      ]
+     }
+    },
+    {
+     "district": "L8",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 177,
+      "all": 155000,
+      "D": [
+       1,
+       700000
+      ],
+      "S": [
+       16,
+       215000
+      ],
+      "T": [
+       92,
+       155500
+      ],
+      "F": [
+       68,
+       135500
+      ]
+     },
+     "prior": {
+      "n": 205,
+      "all": 144000,
+      "D": [
+       2,
+       493000
+      ],
+      "S": [
+       10,
+       189250
+      ],
+      "T": [
+       116,
+       146205
+      ],
+      "F": [
+       77,
+       125000
+      ]
+     }
+    },
+    {
+     "district": "L9",
+     "council": "Liverpool",
+     "council_share": 0.96,
+     "other_councils": [
+      "Sefton"
+     ],
+     "latest": {
+      "n": 238,
+      "all": 160000,
+      "D": [
+       27,
+       275000
+      ],
+      "S": [
+       76,
+       205000
+      ],
+      "T": [
+       118,
+       146000
+      ],
+      "F": [
+       17,
+       82000
+      ]
+     },
+     "prior": {
+      "n": 350,
+      "all": 153000,
+      "D": [
+       40,
+       265000
+      ],
+      "S": [
+       120,
+       176500
+      ],
+      "T": [
+       162,
+       140000
+      ],
+      "F": [
+       28,
+       76500
+      ]
+     }
+    },
+    {
+     "district": "L10",
+     "council": "Sefton",
+     "council_share": 0.488,
+     "other_councils": [
+      "Liverpool",
+      "Knowsley"
+     ],
+     "latest": {
+      "n": 122,
+      "all": 205500,
+      "D": [
+       5,
+       287000
+      ],
+      "S": [
+       75,
+       228000
+      ],
+      "T": [
+       38,
+       145000
+      ],
+      "F": [
+       4,
+       94250
+      ]
+     },
+     "prior": {
+      "n": 189,
+      "all": 198000,
+      "D": [
+       13,
+       265000
+      ],
+      "S": [
+       104,
+       221500
+      ],
+      "T": [
+       66,
+       147500
+      ],
+      "F": [
+       6,
+       119500
+      ]
+     }
+    },
+    {
+     "district": "L11",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 146,
+      "all": 170000,
+      "D": [
+       14,
+       272500
+      ],
+      "S": [
+       62,
+       190000
+      ],
+      "T": [
+       65,
+       150000
+      ],
+      "F": [
+       5,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 181,
+      "all": 150000,
+      "D": [
+       12,
+       255000
+      ],
+      "S": [
+       68,
+       169980
+      ],
+      "T": [
+       99,
+       140000
+      ],
+      "F": [
+       2,
+       89750
+      ]
+     }
+    },
+    {
+     "district": "L12",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 281,
+      "all": 240000,
+      "D": [
+       77,
+       325000
+      ],
+      "S": [
+       133,
+       234000
+      ],
+      "T": [
+       49,
+       165000
+      ],
+      "F": [
+       22,
+       115375
+      ]
+     },
+     "prior": {
+      "n": 357,
+      "all": 220000,
+      "D": [
+       79,
+       311500
+      ],
+      "S": [
+       174,
+       213750
+      ],
+      "T": [
+       84,
+       161750
+      ],
+      "F": [
+       20,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "L13",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 231,
+      "all": 165000,
+      "D": [
+       3,
+       350000
+      ],
+      "S": [
+       45,
+       205000
+      ],
+      "T": [
+       163,
+       160000
+      ],
+      "F": [
+       20,
+       87500
+      ]
+     },
+     "prior": {
+      "n": 318,
+      "all": 150000,
+      "D": [
+       4,
+       263250
+      ],
+      "S": [
+       75,
+       180000
+      ],
+      "T": [
+       215,
+       143500
+      ],
+      "F": [
+       24,
+       91500
+      ]
+     }
+    },
+    {
+     "district": "L14",
+     "council": "Liverpool",
+     "council_share": 0.544,
+     "other_councils": [
+      "Knowsley"
+     ],
+     "latest": {
+      "n": 193,
+      "all": 190000,
+      "D": [
+       15,
+       290000
+      ],
+      "S": [
+       97,
+       217000
+      ],
+      "T": [
+       71,
+       160000
+      ],
+      "F": [
+       10,
+       163000
+      ]
+     },
+     "prior": {
+      "n": 276,
+      "all": 171000,
+      "D": [
+       19,
+       365000
+      ],
+      "S": [
+       142,
+       207000
+      ],
+      "T": [
+       99,
+       130000
+      ],
+      "F": [
+       16,
+       147500
+      ]
+     }
+    },
+    {
+     "district": "L15",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 262,
+      "all": 213500,
+      "D": [
+       13,
+       325000
+      ],
+      "S": [
+       60,
+       282000
+      ],
+      "T": [
+       174,
+       187000
+      ],
+      "F": [
+       15,
+       138000
+      ]
+     },
+     "prior": {
+      "n": 336,
+      "all": 190500,
+      "D": [
+       10,
+       319000
+      ],
+      "S": [
+       78,
+       280000
+      ],
+      "T": [
+       222,
+       169250
+      ],
+      "F": [
+       26,
+       119500
+      ]
+     }
+    },
+    {
+     "district": "L16",
+     "council": "Liverpool",
+     "council_share": 0.776,
+     "other_councils": [
+      "Knowsley"
+     ],
+     "latest": {
+      "n": 134,
+      "all": 325000,
+      "D": [
+       21,
+       445000
+      ],
+      "S": [
+       95,
+       317500
+      ],
+      "T": [
+       11,
+       240000
+      ],
+      "F": [
+       7,
+       185000
+      ]
+     },
+     "prior": {
+      "n": 180,
+      "all": 290000,
+      "D": [
+       19,
+       418000
+      ],
+      "S": [
+       127,
+       300000
+      ],
+      "T": [
+       23,
+       282000
+      ],
+      "F": [
+       11,
+       160000
+      ]
+     }
+    },
+    {
+     "district": "L17",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 316,
+      "all": 255000,
+      "D": [
+       21,
+       420000
+      ],
+      "S": [
+       37,
+       365000
+      ],
+      "T": [
+       130,
+       285000
+      ],
+      "F": [
+       128,
+       180000
+      ]
+     },
+     "prior": {
+      "n": 380,
+      "all": 264500,
+      "D": [
+       26,
+       452500
+      ],
+      "S": [
+       53,
+       390000
+      ],
+      "T": [
+       152,
+       284750
+      ],
+      "F": [
+       149,
+       178000
+      ]
+     }
+    },
+    {
+     "district": "L18",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 296,
+      "all": 330250,
+      "D": [
+       33,
+       720000
+      ],
+      "S": [
+       99,
+       460000
+      ],
+      "T": [
+       120,
+       293100
+      ],
+      "F": [
+       44,
+       193375
+      ]
+     },
+     "prior": {
+      "n": 379,
+      "all": 320000,
+      "D": [
+       30,
+       621500
+      ],
+      "S": [
+       140,
+       417500
+      ],
+      "T": [
+       145,
+       280100
+      ],
+      "F": [
+       64,
+       201750
+      ]
+     }
+    },
+    {
+     "district": "L19",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 217,
+      "all": 255000,
+      "D": [
+       19,
+       555000
+      ],
+      "S": [
+       87,
+       320000
+      ],
+      "T": [
+       78,
+       220000
+      ],
+      "F": [
+       33,
+       107000
+      ]
+     },
+     "prior": {
+      "n": 348,
+      "all": 243250,
+      "D": [
+       30,
+       465000
+      ],
+      "S": [
+       133,
+       295000
+      ],
+      "T": [
+       144,
+       212000
+      ],
+      "F": [
+       41,
+       145000
+      ]
+     }
+    },
+    {
+     "district": "L20",
+     "council": "Sefton",
+     "council_share": 0.985,
+     "other_councils": [
+      "Liverpool"
+     ],
+     "latest": {
+      "n": 222,
+      "all": 142500,
+      "D": [
+       4,
+       260000
+      ],
+      "S": [
+       88,
+       180000
+      ],
+      "T": [
+       103,
+       125000
+      ],
+      "F": [
+       27,
+       63000
+      ]
+     },
+     "prior": {
+      "n": 270,
+      "all": 138250,
+      "D": [
+       12,
+       250000
+      ],
+      "S": [
+       108,
+       178750
+      ],
+      "T": [
+       128,
+       116125
+      ],
+      "F": [
+       22,
+       65000
+      ]
+     }
+    },
+    {
+     "district": "L21",
+     "council": "Sefton",
+     "council_share": 0.995,
+     "other_councils": [],
+     "latest": {
+      "n": 199,
+      "all": 177000,
+      "D": [
+       15,
+       276445
+      ],
+      "S": [
+       83,
+       203695
+      ],
+      "T": [
+       88,
+       149000
+      ],
+      "F": [
+       13,
+       124000
+      ]
+     },
+     "prior": {
+      "n": 256,
+      "all": 173500,
+      "D": [
+       41,
+       313371
+      ],
+      "S": [
+       101,
+       193996
+      ],
+      "T": [
+       96,
+       136750
+      ],
+      "F": [
+       18,
+       92500
+      ]
+     }
+    },
+    {
+     "district": "L22",
+     "council": "Sefton",
+     "council_share": 0.996,
+     "other_councils": [],
+     "latest": {
+      "n": 157,
+      "all": 233500,
+      "D": [
+       1,
+       220000
+      ],
+      "S": [
+       48,
+       249500
+      ],
+      "T": [
+       81,
+       245000
+      ],
+      "F": [
+       27,
+       132500
+      ]
+     },
+     "prior": {
+      "n": 204,
+      "all": 227350,
+      "D": [
+       5,
+       332500
+      ],
+      "S": [
+       73,
+       260000
+      ],
+      "T": [
+       85,
+       225000
+      ],
+      "F": [
+       41,
+       136000
+      ]
+     }
+    },
+    {
+     "district": "L23",
+     "council": "Sefton",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 355,
+      "all": 280000,
+      "D": [
+       56,
+       479000
+      ],
+      "S": [
+       185,
+       305000
+      ],
+      "T": [
+       54,
+       207500
+      ],
+      "F": [
+       60,
+       179000
+      ]
+     },
+     "prior": {
+      "n": 554,
+      "all": 294500,
+      "D": [
+       108,
+       448495
+      ],
+      "S": [
+       272,
+       311000
+      ],
+      "T": [
+       81,
+       207000
+      ],
+      "F": [
+       93,
+       175000
+      ]
+     }
+    },
+    {
+     "district": "L24",
+     "council": "Liverpool",
+     "council_share": 0.868,
+     "other_councils": [
+      "Halton"
+     ],
+     "latest": {
+      "n": 131,
+      "all": 175000,
+      "D": [
+       13,
+       260000
+      ],
+      "S": [
+       50,
+       201500
+      ],
+      "T": [
+       62,
+       153750
+      ],
+      "F": [
+       6,
+       112875
+      ]
+     },
+     "prior": {
+      "n": 145,
+      "all": 172000,
+      "D": [
+       13,
+       635000
+      ],
+      "S": [
+       52,
+       216500
+      ],
+      "T": [
+       69,
+       150000
+      ],
+      "F": [
+       11,
+       92000
+      ]
+     }
+    },
+    {
+     "district": "L25",
+     "council": "Liverpool",
+     "council_share": 0.866,
+     "other_councils": [
+      "Knowsley"
+     ],
+     "latest": {
+      "n": 355,
+      "all": 262000,
+      "D": [
+       69,
+       462500
+      ],
+      "S": [
+       150,
+       282000
+      ],
+      "T": [
+       94,
+       210125
+      ],
+      "F": [
+       42,
+       128500
+      ]
+     },
+     "prior": {
+      "n": 442,
+      "all": 267750,
+      "D": [
+       85,
+       460000
+      ],
+      "S": [
+       198,
+       284375
+      ],
+      "T": [
+       116,
+       200000
+      ],
+      "F": [
+       43,
+       123500
+      ]
+     }
+    },
+    {
+     "district": "L26",
+     "council": "Knowsley",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 148,
+      "all": 250000,
+      "D": [
+       54,
+       372500
+      ],
+      "S": [
+       58,
+       231000
+      ],
+      "T": [
+       32,
+       185000
+      ],
+      "F": [
+       4,
+       215000
+      ]
+     },
+     "prior": {
+      "n": 314,
+      "all": 288830,
+      "D": [
+       158,
+       379998
+      ],
+      "S": [
+       107,
+       240000
+      ],
+      "T": [
+       46,
+       176500
+      ],
+      "F": [
+       3,
+       115000
+      ]
+     }
+    },
+    {
+     "district": "L27",
+     "council": "Liverpool",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 44,
+      "all": 151750,
+      "D": [
+       3,
+       210000
+      ],
+      "S": [
+       12,
+       188500
+      ],
+      "T": [
+       27,
+       135000
+      ],
+      "F": [
+       2,
+       111250
+      ]
+     },
+     "prior": {
+      "n": 60,
+      "all": 156500,
+      "D": [
+       1,
+       390000
+      ],
+      "S": [
+       21,
+       191500
+      ],
+      "T": [
+       38,
+       141250
+      ],
+      "F": [
+       0,
+       null
+      ]
+     }
+    },
+    {
+     "district": "L28",
+     "council": "Knowsley",
+     "council_share": 0.747,
+     "other_councils": [
+      "Liverpool"
+     ],
+     "latest": {
+      "n": 15,
+      "all": 125000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       3,
+       167000
+      ],
+      "T": [
+       12,
+       123750
+      ],
+      "F": [
+       0,
+       null
+      ]
+     },
+     "prior": {
+      "n": 36,
+      "all": 121500,
+      "D": [
+       2,
+       157000
+      ],
+      "S": [
+       6,
+       146500
+      ],
+      "T": [
+       27,
+       120000
+      ],
+      "F": [
+       1,
+       80000
+      ]
+     }
+    },
+    {
+     "district": "L30",
+     "council": "Sefton",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 136,
+      "all": 170000,
+      "D": [
+       13,
+       275000
+      ],
+      "S": [
+       57,
+       190000
+      ],
+      "T": [
+       61,
+       145250
+      ],
+      "F": [
+       5,
+       65000
+      ]
+     },
+     "prior": {
+      "n": 184,
+      "all": 165000,
+      "D": [
+       13,
+       230000
+      ],
+      "S": [
+       96,
+       175000
+      ],
+      "T": [
+       67,
+       140000
+      ],
+      "F": [
+       8,
+       76500
+      ]
+     }
+    },
+    {
+     "district": "L31",
+     "council": "Sefton",
+     "council_share": 0.989,
+     "other_councils": [
+      "Knowsley"
+     ],
+     "latest": {
+      "n": 353,
+      "all": 250000,
+      "D": [
+       78,
+       319998
+      ],
+      "S": [
+       203,
+       247950
+      ],
+      "T": [
+       45,
+       202995
+      ],
+      "F": [
+       27,
+       130000
+      ]
+     },
+     "prior": {
+      "n": 580,
+      "all": 249173,
+      "D": [
+       139,
+       330000
+      ],
+      "S": [
+       312,
+       240000
+      ],
+      "T": [
+       85,
+       217000
+      ],
+      "F": [
+       44,
+       128998
+      ]
+     }
+    },
+    {
+     "district": "L32",
+     "council": "Knowsley",
+     "council_share": 0.996,
+     "other_councils": [],
+     "latest": {
+      "n": 113,
+      "all": 150000,
+      "D": [
+       23,
+       285000
+      ],
+      "S": [
+       35,
+       179000
+      ],
+      "T": [
+       50,
+       135000
+      ],
+      "F": [
+       5,
+       76000
+      ]
+     },
+     "prior": {
+      "n": 196,
+      "all": 150000,
+      "D": [
+       24,
+       286250
+      ],
+      "S": [
+       76,
+       172000
+      ],
+      "T": [
+       87,
+       133500
+      ],
+      "F": [
+       9,
+       56000
+      ]
+     }
+    },
+    {
+     "district": "L33",
+     "council": "Knowsley",
+     "council_share": 0.988,
+     "other_councils": [
+      "West Lancashire"
+     ],
+     "latest": {
+      "n": 132,
+      "all": 170000,
+      "D": [
+       23,
+       260000
+      ],
+      "S": [
+       71,
+       175000
+      ],
+      "T": [
+       36,
+       143000
+      ],
+      "F": [
+       2,
+       87500
+      ]
+     },
+     "prior": {
+      "n": 174,
+      "all": 165000,
+      "D": [
+       39,
+       245000
+      ],
+      "S": [
+       92,
+       164500
+      ],
+      "T": [
+       39,
+       134000
+      ],
+      "F": [
+       4,
+       97475
+      ]
+     }
+    },
+    {
+     "district": "L34",
+     "council": "Knowsley",
+     "council_share": 0.885,
+     "other_councils": [
+      "St Helens"
+     ],
+     "latest": {
+      "n": 167,
+      "all": 245000,
+      "D": [
+       51,
+       347000
+      ],
+      "S": [
+       70,
+       247250
+      ],
+      "T": [
+       29,
+       145000
+      ],
+      "F": [
+       17,
+       110000
+      ]
+     },
+     "prior": {
+      "n": 287,
+      "all": 244995,
+      "D": [
+       84,
+       338750
+      ],
+      "S": [
+       121,
+       240555
+      ],
+      "T": [
+       51,
+       157000
+      ],
+      "F": [
+       31,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "L35",
+     "council": "Knowsley",
+     "council_share": 0.629,
+     "other_councils": [
+      "St Helens"
+     ],
+     "latest": {
+      "n": 286,
+      "all": 210000,
+      "D": [
+       53,
+       350000
+      ],
+      "S": [
+       152,
+       220000
+      ],
+      "T": [
+       70,
+       165000
+      ],
+      "F": [
+       11,
+       105000
+      ]
+     },
+     "prior": {
+      "n": 478,
+      "all": 220000,
+      "D": [
+       124,
+       345873
+      ],
+      "S": [
+       236,
+       220000
+      ],
+      "T": [
+       106,
+       150000
+      ],
+      "F": [
+       12,
+       95000
+      ]
+     }
+    },
+    {
+     "district": "L36",
+     "council": "Knowsley",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 352,
+      "all": 190000,
+      "D": [
+       58,
+       285000
+      ],
+      "S": [
+       159,
+       210000
+      ],
+      "T": [
+       104,
+       152250
+      ],
+      "F": [
+       31,
+       88000
+      ]
+     },
+     "prior": {
+      "n": 519,
+      "all": 180000,
+      "D": [
+       100,
+       287845
+      ],
+      "S": [
+       210,
+       199998
+      ],
+      "T": [
+       184,
+       149750
+      ],
+      "F": [
+       25,
+       90000
+      ]
+     }
+    },
+    {
+     "district": "L37",
+     "council": "Sefton",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 300,
+      "all": 330500,
+      "D": [
+       117,
+       480000
+      ],
+      "S": [
+       135,
+       306500
+      ],
+      "T": [
+       13,
+       220000
+      ],
+      "F": [
+       35,
+       193000
+      ]
+     },
+     "prior": {
+      "n": 445,
+      "all": 340000,
+      "D": [
+       195,
+       440000
+      ],
+      "S": [
+       184,
+       284050
+      ],
+      "T": [
+       29,
+       261000
+      ],
+      "F": [
+       37,
+       182000
+      ]
+     }
+    },
+    {
+     "district": "L38",
+     "council": "Sefton",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 28,
+      "all": 333750,
+      "D": [
+       13,
+       490000
+      ],
+      "S": [
+       8,
+       275000
+      ],
+      "T": [
+       5,
+       295000
+      ],
+      "F": [
+       2,
+       199500
+      ]
+     },
+     "prior": {
+      "n": 39,
+      "all": 340000,
+      "D": [
+       24,
+       403250
+      ],
+      "S": [
+       13,
+       263000
+      ],
+      "T": [
+       2,
+       334000
+      ],
+      "F": [
+       0,
+       null
+      ]
+     }
+    },
+    {
+     "district": "PR8",
+     "council": "Sefton",
+     "council_share": 0.963,
+     "other_councils": [
+      "West Lancashire"
+     ],
+     "latest": {
+      "n": 659,
+      "all": 235000,
+      "D": [
+       147,
+       380000
+      ],
+      "S": [
+       318,
+       230000
+      ],
+      "T": [
+       63,
+       195000
+      ],
+      "F": [
+       131,
+       145000
+      ]
+     },
+     "prior": {
+      "n": 866,
+      "all": 240000,
+      "D": [
+       233,
+       365000
+      ],
+      "S": [
+       391,
+       228500
+      ],
+      "T": [
+       81,
+       195000
+      ],
+      "F": [
+       161,
+       135000
+      ]
+     }
+    },
+    {
+     "district": "PR9",
+     "council": "Sefton",
+     "council_share": 0.881,
+     "other_councils": [
+      "West Lancashire"
+     ],
+     "latest": {
+      "n": 515,
+      "all": 208500,
+      "D": [
+       88,
+       325000
+      ],
+      "S": [
+       256,
+       224500
+      ],
+      "T": [
+       35,
+       165000
+      ],
+      "F": [
+       136,
+       114500
+      ]
+     },
+     "prior": {
+      "n": 730,
+      "all": 210000,
+      "D": [
+       139,
+       339995
+      ],
+      "S": [
+       404,
+       215000
+      ],
+      "T": [
+       53,
+       175000
+      ],
+      "F": [
+       134,
+       122000
+      ]
+     }
+    },
+    {
+     "district": "WA9",
+     "council": "St Helens",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 471,
+      "all": 173500,
+      "D": [
+       82,
+       320000
+      ],
+      "S": [
+       201,
+       190000
+      ],
+      "T": [
+       174,
+       130000
+      ],
+      "F": [
+       14,
+       88750
+      ]
+     },
+     "prior": {
+      "n": 782,
+      "all": 191000,
+      "D": [
+       176,
+       311668
+      ],
+      "S": [
+       338,
+       195000
+      ],
+      "T": [
+       241,
+       125000
+      ],
+      "F": [
+       27,
+       93000
+      ]
+     }
+    },
+    {
+     "district": "WA10",
+     "council": "St Helens",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 423,
+      "all": 175000,
+      "D": [
+       61,
+       359950
+      ],
+      "S": [
+       150,
+       219000
+      ],
+      "T": [
+       184,
+       130000
+      ],
+      "F": [
+       28,
+       106250
+      ]
+     },
+     "prior": {
+      "n": 550,
+      "all": 175000,
+      "D": [
+       77,
+       338000
+      ],
+      "S": [
+       236,
+       227500
+      ],
+      "T": [
+       203,
+       122500
+      ],
+      "F": [
+       34,
+       90500
+      ]
+     }
+    },
+    {
+     "district": "WA11",
+     "council": "St Helens",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 388,
+      "all": 191500,
+      "D": [
+       53,
+       335000
+      ],
+      "S": [
+       217,
+       195000
+      ],
+      "T": [
+       104,
+       142250
+      ],
+      "F": [
+       14,
+       97500
+      ]
+     },
+     "prior": {
+      "n": 487,
+      "all": 185000,
+      "D": [
+       73,
+       325000
+      ],
+      "S": [
+       274,
+       188000
+      ],
+      "T": [
+       124,
+       145500
+      ],
+      "F": [
+       16,
+       82500
+      ]
+     }
+    },
+    {
+     "district": "WA12",
+     "council": "St Helens",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 288,
+      "all": 215500,
+      "D": [
+       63,
+       360000
+      ],
+      "S": [
+       104,
+       217500
+      ],
+      "T": [
+       108,
+       175000
+      ],
+      "F": [
+       13,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 343,
+      "all": 212500,
+      "D": [
+       80,
+       339000
+      ],
+      "S": [
+       123,
+       219000
+      ],
+      "T": [
+       121,
+       170000
+      ],
+      "F": [
+       19,
+       125000
+      ]
+     }
+    }
+   ],
+   "note": "Districts are assigned to the council with most sales since 2021; districts whose main council is outside Liverpool City Region are left out. The latest twelve months are short of late-registered sales."
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "avg_price": 189000,
+     "price_change_12m": 0.053,
+     "D": 400000,
+     "S": 240000,
+     "T": 180000,
+     "F": 129000,
+     "avg_rent": 919,
+     "rent_1b": 689,
+     "rent_2b": 842,
+     "rent_3b": 971,
+     "rent_4b": 1303,
+     "rent_change_12m": 0.052,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000012/"
+    },
+    {
+     "council": "Knowsley",
+     "avg_price": 194000,
+     "price_change_12m": 0.02,
+     "D": 312000,
+     "S": 204000,
+     "T": 156000,
+     "F": 99000,
+     "avg_rent": 863,
+     "rent_1b": 604,
+     "rent_2b": 772,
+     "rent_3b": 936,
+     "rent_4b": 1334,
+     "rent_change_12m": 0.107,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000011/"
+    },
+    {
+     "council": "Sefton",
+     "avg_price": 223000,
+     "price_change_12m": 0.03,
+     "D": 393000,
+     "S": 248000,
+     "T": 182000,
+     "F": 126000,
+     "avg_rent": 942,
+     "rent_1b": 624,
+     "rent_2b": 817,
+     "rent_3b": 999,
+     "rent_4b": 1419,
+     "rent_change_12m": 0.047,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000014/"
+    },
+    {
+     "council": "St Helens",
+     "avg_price": 186000,
+     "price_change_12m": 0.047,
+     "D": 306000,
+     "S": 201000,
+     "T": 155000,
+     "F": 98000,
+     "avg_rent": 817,
+     "rent_1b": 600,
+     "rent_2b": 747,
+     "rent_3b": 914,
+     "rent_4b": 1316,
+     "rent_change_12m": 0.074,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000013/"
+    },
+    {
+     "council": "Wirral",
+     "avg_price": 222000,
+     "price_change_12m": 0.037,
+     "D": 397000,
+     "S": 252000,
+     "T": 177000,
+     "F": 125000,
+     "avg_rent": 865,
+     "rent_1b": 575,
+     "rent_2b": 745,
+     "rent_3b": 912,
+     "rent_4b": 1260,
+     "rent_change_12m": 0.065,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000015/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "Greater Liverpool",
+   "monthly": {
+    "shared": 344.36,
+    "1": 500.0,
+    "2": 595.0,
+    "3": 650.0,
+    "4": 875.0
+   },
+   "frozen": "2026/27 rates equal those in force from 1 April 2024",
+   "freeze_source": "lha_freeze",
+   "other_brmas": [
+    {
+     "brma": "Southport",
+     "monthly": {
+      "shared": 369.35,
+      "1": 475.0,
+      "2": 600.0,
+      "3": 775.0,
+      "4": 925.0
+     }
+    },
+    {
+     "brma": "St Helens",
+     "monthly": {
+      "shared": 324.75,
+      "1": 425.0,
+      "2": 525.0,
+      "3": 625.0,
+      "4": 800.0
+     }
+    },
+    {
+     "brma": "Wirral",
+     "monthly": {
+      "shared": 318.71,
+      "1": 425.0,
+      "2": 525.0,
+      "3": 650.0,
+      "4": 825.0
+     }
+    }
+   ],
+   "note": "BRMA boundaries do not follow council boundaries. The comparison with market rents uses the Greater Liverpool rates for every council."
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "mid2020": 483348,
+     "mid2025": 507915
+    },
+    {
+     "council": "Knowsley",
+     "mid2020": 153408,
+     "mid2025": 163723
+    },
+    {
+     "council": "Sefton",
+     "mid2020": 278621,
+     "mid2025": 287583
+    },
+    {
+     "council": "St Helens",
+     "mid2020": 182102,
+     "mid2025": 189890
+    },
+    {
+     "council": "Wirral",
+     "mid2020": 320249,
+     "mid2025": 329896
+    }
+   ],
+   "region": {
+    "name": "North West",
+    "mid2020": 7380605,
+    "mid2025": 7772854
+   }
+  },
+  "deprivation": {
+   "source": "iod",
+   "of": 296,
+   "rows": [
+    {
+     "council": "Liverpool",
+     "imd_rank_avg_score": 9,
+     "imd_avg_score": 37.11,
+     "share_lsoas_most_deprived_10pc": 0.3675,
+     "income_rank": 24,
+     "employment_rank": 7,
+     "health_rank": 2,
+     "crime_rank": 28
+    },
+    {
+     "council": "Knowsley",
+     "imd_rank_avg_score": 13,
+     "imd_avg_score": 36.157,
+     "share_lsoas_most_deprived_10pc": 0.4,
+     "income_rank": 25,
+     "employment_rank": 4,
+     "health_rank": 3,
+     "crime_rank": 72
+    },
+    {
+     "council": "St Helens",
+     "imd_rank_avg_score": 46,
+     "imd_avg_score": 28.953,
+     "share_lsoas_most_deprived_10pc": 0.2314,
+     "income_rank": 63,
+     "employment_rank": 24,
+     "health_rank": 14,
+     "crime_rank": 73
+    },
+    {
+     "council": "Wirral",
+     "imd_rank_avg_score": 58,
+     "imd_avg_score": 27.473,
+     "share_lsoas_most_deprived_10pc": 0.2344,
+     "income_rank": 75,
+     "employment_rank": 28,
+     "health_rank": 17,
+     "crime_rank": 130
+    },
+    {
+     "council": "Sefton",
+     "imd_rank_avg_score": 80,
+     "imd_avg_score": 25.15,
+     "share_lsoas_most_deprived_10pc": 0.1885,
+     "income_rank": 96,
+     "employment_rank": 42,
+     "health_rank": 38,
+     "crime_rank": 127
+    }
+   ]
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "count": 18905,
+     "rate": 0.055
+    },
+    {
+     "council": "Knowsley",
+     "count": 4435,
+     "rate": 0.043
+    },
+    {
+     "council": "Sefton",
+     "count": 6445,
+     "rate": 0.038
+    },
+    {
+     "council": "St Helens",
+     "count": 4385,
+     "rate": 0.037
+    },
+    {
+     "council": "Wirral",
+     "count": 7095,
+     "rate": 0.036
+    }
+   ],
+   "compare": [
+    {
+     "name": "North West",
+     "count": 202795,
+     "rate": 0.042
+    },
+    {
+     "name": "England",
+     "count": 1497710,
+     "rate": 0.04
+    }
+   ]
+  },
+  "homelessness": {
+   "source": "hclic",
+   "quarter": "Apr to Jun 2026",
+   "ta_date": "30 Jun 2026",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "assessments": 1102,
+     "owed_duty": 1033,
+     "prevention": 535,
+     "relief": 498,
+     "main_duty_acceptances": 240,
+     "ta_total": 1933,
+     "ta_per_1000": 8.8,
+     "ta_with_children": 879,
+     "children_in_ta": 1833,
+     "ta_bnb": 254,
+     "ta_nightly_paid": 146,
+     "ta_hostel": 98,
+     "ta_leased_psl": 1434,
+     "ta_la_ha": 1,
+     "ta_other": 0,
+     "asylum_support_ended": 148
+    },
+    {
+     "council": "Knowsley",
+     "assessments": 212,
+     "owed_duty": 212,
+     "prevention": 78,
+     "relief": 134,
+     "main_duty_acceptances": 69,
+     "ta_total": null,
+     "ta_per_1000": null,
+     "ta_with_children": null,
+     "children_in_ta": null,
+     "ta_bnb": null,
+     "ta_nightly_paid": null,
+     "ta_hostel": null,
+     "ta_leased_psl": null,
+     "ta_la_ha": null,
+     "ta_other": null,
+     "asylum_support_ended": 10,
+     "note": "Temporary accommodation not submitted: the TA1 cells are [x] (missing) in the Apr to Jun 2026 tables."
+    },
+    {
+     "council": "Sefton",
+     "assessments": 330,
+     "owed_duty": 321,
+     "prevention": 116,
+     "relief": 205,
+     "main_duty_acceptances": 52,
+     "ta_total": 214,
+     "ta_per_1000": 1.7,
+     "ta_with_children": 51,
+     "children_in_ta": 145,
+     "ta_bnb": 67,
+     "ta_nightly_paid": 105,
+     "ta_hostel": 21,
+     "ta_leased_psl": 7,
+     "ta_la_ha": 10,
+     "ta_other": 4,
+     "asylum_support_ended": 15
+    },
+    {
+     "council": "St Helens",
+     "assessments": 241,
+     "owed_duty": 240,
+     "prevention": 129,
+     "relief": 111,
+     "main_duty_acceptances": 10,
+     "ta_total": 40,
+     "ta_per_1000": 0.5,
+     "ta_with_children": 20,
+     "children_in_ta": 41,
+     "ta_bnb": 18,
+     "ta_nightly_paid": 0,
+     "ta_hostel": 4,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 17,
+     "ta_other": 1,
+     "asylum_support_ended": 12
+    },
+    {
+     "council": "Wirral",
+     "assessments": 382,
+     "owed_duty": 371,
+     "prevention": 174,
+     "relief": 197,
+     "main_duty_acceptances": 89,
+     "ta_total": 179,
+     "ta_per_1000": 1.2,
+     "ta_with_children": 52,
+     "children_in_ta": 116,
+     "ta_bnb": 125,
+     "ta_nightly_paid": 1,
+     "ta_hostel": 2,
+     "ta_leased_psl": 4,
+     "ta_la_ha": 46,
+     "ta_other": 1,
+     "asylum_support_ended": 28
+    }
+   ],
+   "compare": [
+    {
+     "name": "North West",
+     "ta_total": 9550,
+     "ta_per_1000": 2.9
+    },
+    {
+     "name": "England",
+     "ta_total": 136280,
+     "ta_per_1000": 5.5
+    }
+   ],
+   "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Liverpool",
+     "total": [
+      2612,
+      2423,
+      2385,
+      2361,
+      2358,
+      2189,
+      2053,
+      1961,
+      2071
+     ],
+     "dispersal": [
+      1711,
+      1582,
+      1608,
+      1533,
+      1422,
+      1397,
+      1385,
+      1390,
+      1417
+     ],
+     "contingency": [
+      485,
+      461,
+      390,
+      395,
+      482,
+      415,
+      289,
+      208,
+      232
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "total": [
+      302,
+      317,
+      320,
+      322,
+      312,
+      320,
+      312,
+      309,
+      294
+     ],
+     "dispersal": [
+      302,
+      317,
+      316,
+      319,
+      307,
+      314,
+      309,
+      307,
+      291
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Sefton",
+     "total": [
+      396,
+      422,
+      430,
+      426,
+      414,
+      434,
+      417,
+      411,
+      444
+     ],
+     "dispersal": [
+      396,
+      422,
+      426,
+      424,
+      411,
+      425,
+      406,
+      399,
+      430
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "St Helens",
+     "total": [
+      626,
+      626,
+      592,
+      628,
+      644,
+      668,
+      576,
+      560,
+      574
+     ],
+     "dispersal": [
+      574,
+      582,
+      545,
+      577,
+      546,
+      579,
+      576,
+      560,
+      574
+     ],
+     "contingency": [
+      52,
+      44,
+      45,
+      48,
+      95,
+      86,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Wirral",
+     "total": [
+      774,
+      755,
+      734,
+      717,
+      756,
+      789,
+      705,
+      701,
+      671
+     ],
+     "dispersal": [
+      672,
+      681,
+      669,
+      675,
+      647,
+      693,
+      664,
+      658,
+      638
+     ],
+     "contingency": [
+      102,
+      74,
+      60,
+      39,
+      104,
+      91,
+      37,
+      30,
+      20
+     ]
+    }
+   ],
+   "region": {
+    "name": "North West",
+    "dispersal": [
+     16647,
+     16534,
+     16610,
+     16820,
+     16497,
+     16614,
+     16447,
+     16349,
+     16699
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "households": 14520,
+     "b1": 7069,
+     "b2": 4644,
+     "b3": 2216,
+     "b4plus": 591,
+     "with_children": null,
+     "reasonable_preference": 8452,
+     "rp_homeless": 613
+    },
+    {
+     "council": "Knowsley",
+     "households": 2802,
+     "b1": 1288,
+     "b2": 952,
+     "b3": 420,
+     "b4plus": 142,
+     "with_children": null,
+     "reasonable_preference": 1613,
+     "rp_homeless": 332
+    },
+    {
+     "council": "Sefton",
+     "households": 3382,
+     "b1": 1597,
+     "b2": 1121,
+     "b3": 485,
+     "b4plus": 179,
+     "with_children": 1428,
+     "reasonable_preference": 1576,
+     "rp_homeless": 155
+    },
+    {
+     "council": "St Helens",
+     "households": 8946,
+     "b1": 4818,
+     "b2": 2537,
+     "b3": 1286,
+     "b4plus": 305,
+     "with_children": 3565,
+     "reasonable_preference": 646,
+     "rp_homeless": 86
+    },
+    {
+     "council": "Wirral",
+     "households": 5228,
+     "b1": 2572,
+     "b2": 1561,
+     "b3": 855,
+     "b4plus": 240,
+     "with_children": null,
+     "reasonable_preference": 1728,
+     "rp_homeless": 331
+    }
+   ]
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Liverpool",
+     "la_owned_in_area": 109,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Knowsley",
+     "la_owned_in_area": 23,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Sefton",
+     "la_owned_in_area": 66,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "St Helens",
+     "la_owned_in_area": 1,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Wirral",
+     "la_owned_in_area": 53,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    }
+   ]
+  },
+  "rp_stock": {
+   "source": "prp",
+   "years": [
+    2017,
+    2025,
+    2026
+   ],
+   "rows": [
+    {
+     "council": "Liverpool",
+     "rental": [
+      58358,
+      58485,
+      58361
+     ],
+     "general_needs": [
+      52360,
+      52070,
+      51965
+     ],
+     "supported": [
+      2045,
+      2536,
+      2604
+     ],
+     "older_people": [
+      3953,
+      3879,
+      3792
+     ],
+     "avg_gn_net_rent_week": [
+      84.7,
+      103.12,
+      106.07
+     ]
+    },
+    {
+     "council": "Knowsley",
+     "rental": [
+      18050,
+      18292,
+      18479
+     ],
+     "general_needs": [
+      16127,
+      16080,
+      16243
+     ],
+     "supported": [
+      619,
+      793,
+      829
+     ],
+     "older_people": [
+      1304,
+      1419,
+      1407
+     ],
+     "avg_gn_net_rent_week": [
+      85.41,
+      103.85,
+      106.91
+     ]
+    },
+    {
+     "council": "Sefton",
+     "rental": [
+      18567,
+      19151,
+      19334
+     ],
+     "general_needs": [
+      15367,
+      15905,
+      16071
+     ],
+     "supported": [
+      1555,
+      1632,
+      1648
+     ],
+     "older_people": [
+      1645,
+      1614,
+      1615
+     ],
+     "avg_gn_net_rent_week": [
+      88,
+      105.85,
+      108.65
+     ]
+    },
+    {
+     "council": "St Helens",
+     "rental": [
+      17302,
+      17346,
+      17369
+     ],
+     "general_needs": [
+      14593,
+      14616,
+      14628
+     ],
+     "supported": [
+      638,
+      632,
+      642
+     ],
+     "older_people": [
+      2071,
+      2098,
+      2099
+     ],
+     "avg_gn_net_rent_week": [
+      89.88,
+      109.1,
+      112.17
+     ]
+    },
+    {
+     "council": "Wirral",
+     "rental": [
+      22768,
+      23525,
+      23621
+     ],
+     "general_needs": [
+      17910,
+      18289,
+      18354
+     ],
+     "supported": [
+      1138,
+      1415,
+      1377
+     ],
+     "older_people": [
+      3720,
+      3821,
+      3890
+     ],
+     "avg_gn_net_rent_week": [
+      87.37,
+      105.35,
+      108.35
+     ]
+    }
+   ],
+   "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "LIV",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6046501858",
+     "type": "Award",
+     "title": "Rough Sleeping Outreach and Single Homelessness Navigation Support Service",
+     "buyer": "Knowsley Council",
+     "supplier": "The Whitechapel Centre",
+     "value": 1148521,
+     "published": "25 Nov 2026",
+     "amended": "None",
+     "start": "3 Nov 2026",
+     "end": "31 Mar 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6046501858?utm_source=mcp"
+    },
+    {
+     "id": "5951990611",
+     "type": "Award",
+     "title": "Direct Access Homeless Hostel Accommodation (25) (Riv)",
+     "buyer": "Wirral Council",
+     "supplier": "The Riverside Group Limited",
+     "value": 217000,
+     "published": "16 Aug 2026",
+     "amended": "None",
+     "start": "1 May 2026",
+     "end": "31 Oct 2026",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5951990611?utm_source=mcp"
+    },
+    {
+     "id": "5951017997",
+     "type": "Award",
+     "title": "Supported Lodgings for Homeless 16-21 year olds",
+     "buyer": "Wirral Council",
+     "supplier": "Local Solutions",
+     "value": 145640.52,
+     "published": "14 Aug 2026",
+     "amended": "None",
+     "start": "1 Apr 2026",
+     "end": "31 Dec 2026",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5951017997?utm_source=mcp"
+    },
+    {
+     "id": "5950298832",
+     "type": "Award",
+     "title": "Semi-Independent Supported Housing for Homeless People",
+     "buyer": "Wirral Council",
+     "supplier": "The Riverside Group Limited, Wirral Churches Ark Project",
+     "value": 204325,
+     "published": "14 Aug 2026",
+     "amended": "None",
+     "start": "1 Jun 2026",
+     "end": "31 May 2028",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5950298832?utm_source=mcp"
+    },
+    {
+     "id": "5950127318",
+     "type": "Award",
+     "title": "Temporary and Permanent Accommodation",
+     "buyer": "Liverpool City Council",
+     "supplier": "Clear Path Homes Limited, Regency Hotel Group Limited, Unity Investment Group Ltd, We Regenerate Limited",
+     "value": 182511000,
+     "published": "14 Aug 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "30 Jun 2031",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5950127318?utm_source=mcp"
+    },
+    {
+     "id": "5941711561",
+     "type": "Award",
+     "title": "Direct Access Homeless Hostel Accommodation (25) (YMCA)",
+     "buyer": "Wirral Council",
+     "supplier": "Birkenhead Young Mens Christian Association",
+     "value": 487828,
+     "published": "10 Aug 2026",
+     "amended": "None",
+     "start": "1 May 2026",
+     "end": "31 Oct 2026",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5941711561?utm_source=mcp"
+    },
+    {
+     "id": "5907814786",
+     "type": "Award",
+     "title": "Temporary accommodation 11 Group Holdings",
+     "buyer": "Sefton Council",
+     "supplier": "11 Group Holdings Limited",
+     "value": 140160,
+     "published": "24 Jul 2026",
+     "amended": "None",
+     "start": "28 Jul 2026",
+     "end": "28 Jul 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5907814786?utm_source=mcp"
+    }
+   ]
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6051875392",
+     "title": "First Step from the Street",
+     "buyer": "Liverpool City Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "8 Dec 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6051875392?utm_source=mcp"
+    },
+    {
+     "id": "6048595746",
+     "title": "Homelessness Prevention Pilot Service",
+     "buyer": "St Helens Borough Council",
+     "stage": "Not stated",
+     "value": 1500000,
+     "published": "30 Nov 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6048595746?utm_source=mcp"
+    },
+    {
+     "id": "6052438841",
+     "title": "Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service",
+     "buyer": "Knowsley Council",
+     "stage": "Not stated",
+     "value": 2540000,
+     "published": "27 Nov 2026",
+     "amended": "9 Dec 2026",
+     "deadline": "6 Jan 2027",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6052438841?utm_source=mcp"
+    },
+    {
+     "id": "6031857857",
+     "title": "Rough Sleeping Assertive Outreach and Support Service",
+     "buyer": "Liverpool City Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "20 Oct 2026",
+     "amended": "None",
+     "deadline": "8 Dec 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6031857857?utm_source=mcp"
+    },
+    {
+     "id": "6015326849",
+     "title": "Supported Lodgings Knowsley",
+     "buyer": "Knowsley Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "23 Sep 2026",
+     "amended": "23 Sep 2026",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6015326849?utm_source=mcp"
+    },
+    {
+     "id": "5983560095",
+     "title": "Open Framework Agreement for Temporary Hotel Accommodation for the Homeless",
+     "buyer": "Knowsley Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "3 Sep 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5983560095?utm_source=mcp"
+    },
+    {
+     "id": "5962605451",
+     "title": "Homeless Prevention and Accommodation Services",
+     "buyer": "Knowsley Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "21 Aug 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5962605451?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Land Registry lag",
+   "status": "Price Paid runs to 30 Oct 2026; late registrations will add to the latest twelve months."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Main BRMA by council",
+   "status": "BRMA boundaries do not follow council boundaries; the market rent comparison uses the Greater Liverpool rates throughout."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Knowsley temporary accommodation, 30 Jun 2026",
+   "status": "Not submitted to MHCLG (TA1 cells [x])."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  }
+ ]
+}

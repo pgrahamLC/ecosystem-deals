@@ -16,7 +16,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export function parsePpd(text) {
   return String(text || '').trim().split('\n').filter(Boolean).map((l) => {
     const c = l.replace(/^"|"\r?$/g, '').split('","');
-    return {price: Number(c[1]), date: c[2], postcode: c[3], type: c[4], council: c[13], category: c[14]};
+    return {price: Number(c[1]), date: c[2], postcode: c[3], type: c[4], council: c[12], category: c[14]};
   }).filter((r) => r.price > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date));
 }
 
