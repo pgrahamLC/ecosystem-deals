@@ -393,7 +393,7 @@ export async function readMonths(source, from, to, opts) {
       let body = null;
       for (let attempt = 0; attempt < 3 && !body; attempt++) {
         let response;
-        try { response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}, signal: AbortSignal.timeout(o.timeoutMs || 60000)}); } catch (error) { if (o.log) o.log(s.name + ' ' + mm + ' type ' + type + ': ' + (error && error.name || 'error')); response = {ok: false, status: 599, headers: {get: () => null}}; }
+        try { response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}, signal: AbortSignal.timeout(o.timeoutMs || 60000)}); } catch (error) { if (o.log) o.log(s.name + ' ' + mm + ' type ' + type + ': ' + (error && error.name || 'error') + (error && error.cause ? ' (' + (error.cause.code || error.cause.message || error.cause) + ')' : '')); response = {ok: false, status: 599, headers: {get: () => null}}; }
         if (response.ok) { body = await response.json(); break; }
         if (o.log && response.status !== 599) o.log(s.name + ' ' + mm + ' type ' + type + ' answered ' + response.status);
         if (response.status !== 429 && response.status < 500) break;
