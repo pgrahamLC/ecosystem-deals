@@ -39,7 +39,7 @@
     (fw && Array.isArray(fw.suppliers) ? fw.suppliers : []).forEach(function (raw) {
       const s = String(raw == null ? '' : raw).trim();
       if (!s) return;
-      if (/^(n\/a|none( yet)?|not applicable)\.?$/i.test(s)) { gaps.push('No suppliers awarded or not applicable'); return; }
+      if (/^(n\/a|none( yet)?|not applicable|tbc|unknown)\.?$/i.test(s) || /^(not yet|award not|no award|awardees? not)/i.test(s)) { gaps.push('No suppliers awarded or not applicable'); return; }
       if (/unverified|not verified/i.test(s)) { gaps.push(s); return; }
       if (/^\(.*\)$/.test(s) || /^\d+\+?\s*others?$/i.test(s) || /full list/i.test(s)) { gaps.push(s.replace(/^\(|\)$/g, '')); return; }
       let area = '', rest = s;

@@ -13,6 +13,7 @@ test('names are taken as recorded; notes become gaps', () => {
   assert.equal(p.state, 'listed');
   assert.equal(M.parse({suppliers: ['None yet']}).state, 'none');
   assert.equal(M.parse({suppliers: ['n/a']}).names.length, 0);
+  assert.equal(M.parse({suppliers: ['Not yet procured', 'Award not yet published']}).state, 'none');
   assert.equal(M.parse({suppliers: []}).state, 'none');
   const u = M.parse({suppliers: ['Awardee list not verified. Incumbent firms likely: Mears, Serco - UNVERIFIED']});
   assert.equal(u.names.length, 0);
