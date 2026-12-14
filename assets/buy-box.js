@@ -25,18 +25,18 @@
     const row = (data && data.areas && data.areas[area]) || {};
     const lease = Object.assign({}, BLANK_LEASE, row.lease || {});
     const home = Object.assign({}, BLANK_HOME, row.accommodation || {});
-    if (!row.accommodation && !row.lease) home.beds = (Number.isInteger(row.bedsMin) ? row.bedsMin : base.bedsMin || 3) + ' to ' + (Number.isInteger(row.bedsMax) ? row.bedsMax : base.bedsMax || 4) + ' on the Laurito base screen';
+    if (!row.accommodation && !row.lease) home.beds = Number.isInteger(row.bedsMin) && Number.isInteger(row.bedsMax) ? row.bedsMin + ' to ' + row.bedsMax : 'Not specified';
     return {
       status: row.status || 'No RFI yet',
-      source: row.source || 'Laurito base criteria',
+      source: row.source || 'Patrick\'s stated criteria',
       evidenceDate: row.evidenceDate || '',
       issued: row.issued || '',
       due: row.due || '',
       note: row.note || (row.status === 'No RFI yet' || !row.status ? 'No RFI yet.' : ''),
       summary: base.summary || '',
-      bedsMin: Number.isInteger(row.bedsMin) ? row.bedsMin : (Number.isInteger(base.bedsMin) ? base.bedsMin : 3),
-      bedsMax: Number.isInteger(row.bedsMax) ? row.bedsMax : (Number.isInteger(base.bedsMax) ? base.bedsMax : 4),
-      priorityBeds: row.priorityBeds || base.priorityBeds || [3, 4],
+      bedsMin: Number.isInteger(row.bedsMin) ? row.bedsMin : (Number.isInteger(base.bedsMin) ? base.bedsMin : null),
+      bedsMax: Number.isInteger(row.bedsMax) ? row.bedsMax : (Number.isInteger(base.bedsMax) ? base.bedsMax : null),
+      priorityBeds: row.priorityBeds || base.priorityBeds || [],
       lowerBeds: row.lowerBeds || base.lowerBeds || [],
       requireReserved: row.requireReserved != null ? row.requireReserved === true : base.requireReserved !== false,
       excludeShared: row.excludeShared === true,
@@ -149,6 +149,11 @@
       if (rule.requireAccessible) return leaseGate(rule, 'match', 'The listing says the home is accessible or adapted.', extra);
       return leaseGate(rule, 'match', 'The home can sit in the pipeline. This is not a completed purchase.', extra);
     }
+    if (rule.bedsMin === null) {
+      if (rule.requireReserved && !reserved(text)) return leaseGate(rule, 'partial', 'Reserved matters are not stated.', {accessible: adapted});
+      if (rule.requireReserved) return leaseGate(rule, 'match', 'The listing says reserved matters have been discharged.', {accessible: adapted});
+      return leaseGate(rule, 'match', 'The home fits the accommodation brief.', {accessible: adapted});
+    }
     if (!beds.length) return leaseGate(rule, 'partial', 'Bed count is not stated.', {accessible: adapted});
     const priority = beds.filter((n) => rule.priorityBeds.indexOf(n) >= 0);
     const lower = beds.filter((n) => rule.lowerBeds.indexOf(n) >= 0);
@@ -177,6 +182,42 @@
   function half(title, help, pairs) {
     return '<div><h3>' + title + '</h3><p class="deal-help">' + help + '</p><ul class="bd-take">' + pairs.map((pair) => '<li><b>' + esc(pair[0]) + ':</b> ' + esc(pair[1]) + '</li>').join('') + '</ul></div>';
   }
+  function rfisFor(area, source) {
+    const data = source || book;
+    const code = data && data.rfiRegions && data.rfiRegions[area];
+    if (!code || !Array.isArray(data.rfis)) return [];
+    return data.rfis.filter((row) => row.region === code).slice().sort((x, y) => String(y.published).localeCompare(String(x.published)));
+  }
+  function rfiHtml(area, source) {
+    const rows = rfisFor(area, source);
+    if (!rows.length) return '';
+    return '<details class="bd-fold"><summary>Published RFIs and market engagement (' + rows.length + ')</summary><ul class="bd-take">' + rows.map((row) => '<li><a href="' + esc(row.noticeUrl) + '" target="_blank" rel="noopener">' + esc(row.title) + '</a>. ' + esc(row.council) + ', ' + esc(ukDate(row.published)) + '. Beds: ' + esc(row.beds) + '. Term: ' + esc(row.lease) + '. Rent: ' + esc(row.rentBasis) + '.' + (row.framework ? ' Framework: ' + esc(row.framework) + '.' : '') + ' Documents: ' + esc(row.documents) + '. <a href="' + esc(row.sourceUrl) + '" target="_blank" rel="noopener">Source record</a></li>').join('') + '</ul></details>';
+  }
+  function frameworksFor(area, source) {
+    const data = source || book;
+    const code = data && data.rfiRegions && data.rfiRegions[area];
+    const block = data && data.frameworks;
+    if (!code || !block || !Array.isArray(block.items)) return [];
+    return block.items.filter((row) => Array.isArray(row.regions) && row.regions.includes(code));
+  }
+  function frameworkHtml(area, source) {
+    const data = source || book;
+    const rows = frameworksFor(area, source);
+    if (!rows.length) return '';
+    const labels = (data.frameworks && data.frameworks.labels) || {};
+    const found = rows.filter((row) => !row.gap).length;
+    const item = (row) => {
+      const head = (row.url ? '<a href="' + esc(row.url) + '" target="_blank" rel="noopener">' + esc(row.name) + '</a>' : esc(row.name)) + '. ' + esc(row.buyer) + '.';
+      if (row.gap) return '<li>' + head + ' ' + esc(row.gap) + '</li>';
+      const lines = Object.keys(row.criteria).map((key) => {
+        const src = row.sources[key] || {};
+        const tail = src.basis === 'inferred' ? ' Inferred: ' + src.reason : '';
+        return '<li title="' + esc(src.source || '') + '"><b>' + esc(labels[key] || key) + ':</b> ' + esc(row.criteria[key]) + esc(tail) + '</li>';
+      }).join('');
+      return '<li>' + head + '<ul class="bd-take">' + lines + '</ul></li>';
+    };
+    return '<details class="bd-fold"><summary>Framework buy boxes (' + found + ' of ' + rows.length + ' with criteria)</summary><ul class="bd-take">' + rows.map(item).join('') + '</ul></details>';
+  }
   function cardHtml(area, tally, source) {
     const rule = ruleFor(area, source);
     const dateBits = [];
@@ -203,9 +244,9 @@
       + half('The lease', 'What the council or operator will offer.', leasePairs)
       + half('The homes', 'What tenants will occupy.', homePairs)
       + '</div>'
-      + wants + missing + open
+      + wants + missing + open + rfiHtml(area, source) + frameworkHtml(area, source)
       + '<div class="bd-buy-counts">' + countsHtml + '</div></article>';
   }
 
-  root.BuyBox = Object.freeze({use, ukDate, ruleFor, classify, counts, cardHtml, TAGS, bedCounts, accessibleHome});
+  root.BuyBox = Object.freeze({use, ukDate, ruleFor, classify, counts, cardHtml, rfisFor, frameworksFor, TAGS, bedCounts, accessibleHome});
 })(typeof globalThis !== 'undefined' ? globalThis : this);
