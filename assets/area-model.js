@@ -53,6 +53,7 @@
       'demand.deprivation', 'demand.claimant', 'supply.council_stock', 'supply.rp_stock', 'contracts.awards', 'contracts.notices'].forEach(function (p) {
       const b = p.split('.').reduce(function (o, k) { return o && o[k]; }, area);
       if (!b) { problems.push('Missing block ' + p + '.'); return; }
+      if (b.not_applicable && !(b.rows || []).length) return;
       if (!b.source || !src[b.source]) problems.push('Block ' + p + ' has no known source.');
     });
     ((area.yields && area.yields.evidence && area.yields.evidence.rows) || []).forEach(function (r, i) { if (!/^https:\/\//.test(r.url || '')) problems.push('Yield evidence row ' + i + ' has no link.'); if (!r.published) problems.push('Yield evidence row ' + i + ' has no date.'); });

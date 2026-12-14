@@ -1,0 +1,7526 @@
+{
+ "key": "greater-manchester",
+ "name": "Greater Manchester",
+ "region": "North West",
+ "postcode_area": "M, BL, OL, SK, WN",
+ "forecast_area": "M",
+ "brma": "Central Greater Manchester",
+ "districts_spec": "M1-M99, BL0-BL9, OL1-OL16, SK1-SK17, WN1-WN8, WA3, WA12-WA15",
+ "councils": [
+  {
+   "code": "E08000001",
+   "name": "Bolton"
+  },
+  {
+   "code": "E08000002",
+   "name": "Bury"
+  },
+  {
+   "code": "E08000003",
+   "name": "Manchester"
+  },
+  {
+   "code": "E08000004",
+   "name": "Oldham"
+  },
+  {
+   "code": "E08000005",
+   "name": "Rochdale"
+  },
+  {
+   "code": "E08000006",
+   "name": "Salford"
+  },
+  {
+   "code": "E08000007",
+   "name": "Stockport"
+  },
+  {
+   "code": "E08000008",
+   "name": "Tameside"
+  },
+  {
+   "code": "E08000009",
+   "name": "Trafford"
+  },
+  {
+   "code": "E08000010",
+   "name": "Wigan"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Greater Manchester (Bolton, Bury, Manchester, Oldham, Rochdale, Salford, Stockport, Tameside, Trafford, Wigan). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ppd": {
+   "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+   "publisher": "HM Land Registry",
+   "published": null,
+   "period": "1 Jan 2021 to 29 Oct 2026 (latest registered sale)",
+   "retrieved": "2026-12-14",
+   "url": "https://landregistry.data.gov.uk/app/ppd",
+   "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+  },
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000001/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027",
+   "publisher": "DWP",
+   "published": "2026-01-30",
+   "period": "2026/27",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+  },
+  "hclic": {
+   "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+   "publisher": "MHCLG",
+   "published": "2026-11-26",
+   "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+   "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "lahs": {
+   "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+   "publisher": "MHCLG",
+   "published": "2026-06-25",
+   "period": "31 Mar 2025 and year 2024-25",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+   "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+  },
+  "prp": {
+   "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+   "publisher": "Regulator of Social Housing",
+   "published": "2026-10-27",
+   "period": "31 Mar 2017 to 31 Mar 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+   "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+  },
+  "iod": {
+   "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+   "publisher": "MHCLG",
+   "published": "2025-11-17",
+   "period": "IoD 2025",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+   "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E08000001,E08000002,E08000003,E08000004,E08000005,E08000006,E08000007,E08000008,E08000009,E08000010,E12000002,E92000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E08000001,E08000002,E08000003,E08000004,E08000005,E08000006,E08000007,E08000008,E08000009,E08000010,E12000002,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region GM",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "year": 2021,
+     "n": 46823,
+     "all": 208000,
+     "D": [
+      7823,
+      330000
+     ],
+     "S": [
+      16545,
+      219995
+     ],
+     "T": [
+      14645,
+      158000
+     ],
+     "F": [
+      7810,
+      185000
+     ]
+    },
+    {
+     "year": 2022,
+     "n": 39297,
+     "all": 222500,
+     "D": [
+      5890,
+      362500
+     ],
+     "S": [
+      13808,
+      240000
+     ],
+     "T": [
+      12710,
+      173000
+     ],
+     "F": [
+      6889,
+      185280
+     ]
+    },
+    {
+     "year": 2023,
+     "n": 31077,
+     "all": 222500,
+     "D": [
+      4585,
+      375000
+     ],
+     "S": [
+      10945,
+      245000
+     ],
+     "T": [
+      10062,
+      175000
+     ],
+     "F": [
+      5485,
+      176500
+     ]
+    },
+    {
+     "year": 2024,
+     "n": 33510,
+     "all": 235000,
+     "D": [
+      5354,
+      375000
+     ],
+     "S": [
+      12317,
+      250000
+     ],
+     "T": [
+      10270,
+      182000
+     ],
+     "F": [
+      5569,
+      183000
+     ]
+    },
+    {
+     "year": 2025,
+     "n": 36314,
+     "all": 245000,
+     "D": [
+      5969,
+      390000
+     ],
+     "S": [
+      13541,
+      260000
+     ],
+     "T": [
+      11226,
+      194000
+     ],
+     "F": [
+      5578,
+      185000
+     ]
+    },
+    {
+     "year": "Latest 12 months",
+     "n": 26198,
+     "all": 245000,
+     "D": [
+      4057,
+      395000
+     ],
+     "S": [
+      9759,
+      265000
+     ],
+     "T": [
+      8535,
+      199950
+     ],
+     "F": [
+      3847,
+      177000
+     ]
+    }
+   ]
+  },
+  "council_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "council": "Bolton",
+     "year": 2021,
+     "n": 4503,
+     "all": 165000,
+     "D": [
+      944,
+      305000
+     ],
+     "S": [
+      1514,
+      180000
+     ],
+     "T": [
+      1717,
+      125000
+     ],
+     "F": [
+      328,
+      105000
+     ]
+    },
+    {
+     "council": "Bolton",
+     "year": 2022,
+     "n": 4017,
+     "all": 180000,
+     "D": [
+      788,
+      335000
+     ],
+     "S": [
+      1340,
+      209995
+     ],
+     "T": [
+      1515,
+      138000
+     ],
+     "F": [
+      374,
+      110500
+     ]
+    },
+    {
+     "council": "Bolton",
+     "year": 2023,
+     "n": 3061,
+     "all": 182000,
+     "D": [
+      564,
+      350000
+     ],
+     "S": [
+      1056,
+      205000
+     ],
+     "T": [
+      1149,
+      140000
+     ],
+     "F": [
+      292,
+      107050
+     ]
+    },
+    {
+     "council": "Bolton",
+     "year": 2024,
+     "n": 3291,
+     "all": 200500,
+     "D": [
+      749,
+      349995
+     ],
+     "S": [
+      1188,
+      216500
+     ],
+     "T": [
+      1089,
+      150000
+     ],
+     "F": [
+      265,
+      114000
+     ]
+    },
+    {
+     "council": "Bolton",
+     "year": 2025,
+     "n": 3646,
+     "all": 211000,
+     "D": [
+      806,
+      360498
+     ],
+     "S": [
+      1371,
+      225000
+     ],
+     "T": [
+      1179,
+      160000
+     ],
+     "F": [
+      290,
+      115000
+     ]
+    },
+    {
+     "council": "Bolton",
+     "year": "Latest 12 months",
+     "n": 2589,
+     "all": 205000,
+     "D": [
+      520,
+      357500
+     ],
+     "S": [
+      920,
+      225000
+     ],
+     "T": [
+      935,
+      162500
+     ],
+     "F": [
+      214,
+      119000
+     ]
+    },
+    {
+     "council": "Bury",
+     "year": 2021,
+     "n": 3234,
+     "all": 215500,
+     "D": [
+      731,
+      340000
+     ],
+     "S": [
+      1152,
+      230000
+     ],
+     "T": [
+      1093,
+      165000
+     ],
+     "F": [
+      258,
+      122250
+     ]
+    },
+    {
+     "council": "Bury",
+     "year": 2022,
+     "n": 2764,
+     "all": 229000,
+     "D": [
+      531,
+      380000
+     ],
+     "S": [
+      981,
+      249995
+     ],
+     "T": [
+      941,
+      180000
+     ],
+     "F": [
+      311,
+      130000
+     ]
+    },
+    {
+     "council": "Bury",
+     "year": 2023,
+     "n": 2127,
+     "all": 225000,
+     "D": [
+      384,
+      381000
+     ],
+     "S": [
+      766,
+      247250
+     ],
+     "T": [
+      757,
+      178000
+     ],
+     "F": [
+      220,
+      130000
+     ]
+    },
+    {
+     "council": "Bury",
+     "year": 2024,
+     "n": 2382,
+     "all": 240000,
+     "D": [
+      476,
+      376425
+     ],
+     "S": [
+      905,
+      260000
+     ],
+     "T": [
+      803,
+      185000
+     ],
+     "F": [
+      198,
+      128000
+     ]
+    },
+    {
+     "council": "Bury",
+     "year": 2025,
+     "n": 2533,
+     "all": 255000,
+     "D": [
+      520,
+      380000
+     ],
+     "S": [
+      958,
+      270000
+     ],
+     "T": [
+      855,
+      195000
+     ],
+     "F": [
+      200,
+      140500
+     ]
+    },
+    {
+     "council": "Bury",
+     "year": "Latest 12 months",
+     "n": 1900,
+     "all": 245500,
+     "D": [
+      361,
+      393000
+     ],
+     "S": [
+      685,
+      267000
+     ],
+     "T": [
+      673,
+      195000
+     ],
+     "F": [
+      181,
+      135000
+     ]
+    },
+    {
+     "council": "Manchester",
+     "year": 2021,
+     "n": 6743,
+     "all": 225000,
+     "D": [
+      276,
+      330000
+     ],
+     "S": [
+      1810,
+      245000
+     ],
+     "T": [
+      1975,
+      199950
+     ],
+     "F": [
+      2682,
+      226225
+     ]
+    },
+    {
+     "council": "Manchester",
+     "year": 2022,
+     "n": 6043,
+     "all": 243318,
+     "D": [
+      229,
+      350000
+     ],
+     "S": [
+      1587,
+      275000
+     ],
+     "T": [
+      1643,
+      220000
+     ],
+     "F": [
+      2584,
+      238000
+     ]
+    },
+    {
+     "council": "Manchester",
+     "year": 2023,
+     "n": 4558,
+     "all": 249100,
+     "D": [
+      181,
+      379995
+     ],
+     "S": [
+      1252,
+      276000
+     ],
+     "T": [
+      1384,
+      222250
+     ],
+     "F": [
+      1741,
+      239950
+     ]
+    },
+    {
+     "council": "Manchester",
+     "year": 2024,
+     "n": 4997,
+     "all": 255000,
+     "D": [
+      184,
+      408500
+     ],
+     "S": [
+      1322,
+      282000
+     ],
+     "T": [
+      1338,
+      230000
+     ],
+     "F": [
+      2153,
+      250000
+     ]
+    },
+    {
+     "council": "Manchester",
+     "year": 2025,
+     "n": 5148,
+     "all": 260000,
+     "D": [
+      212,
+      395000
+     ],
+     "S": [
+      1427,
+      305000
+     ],
+     "T": [
+      1458,
+      244000
+     ],
+     "F": [
+      2051,
+      230000
+     ]
+    },
+    {
+     "council": "Manchester",
+     "year": "Latest 12 months",
+     "n": 3908,
+     "all": 263683,
+     "D": [
+      157,
+      385000
+     ],
+     "S": [
+      1088,
+      305000
+     ],
+     "T": [
+      1129,
+      255000
+     ],
+     "F": [
+      1534,
+      225000
+     ]
+    },
+    {
+     "council": "Oldham",
+     "year": 2021,
+     "n": 3288,
+     "all": 173000,
+     "D": [
+      540,
+      319998
+     ],
+     "S": [
+      1199,
+      190000
+     ],
+     "T": [
+      1383,
+      133000
+     ],
+     "F": [
+      166,
+      119500
+     ]
+    },
+    {
+     "council": "Oldham",
+     "year": 2022,
+     "n": 2747,
+     "all": 185000,
+     "D": [
+      378,
+      347498
+     ],
+     "S": [
+      953,
+      215000
+     ],
+     "T": [
+      1247,
+      142000
+     ],
+     "F": [
+      169,
+      141000
+     ]
+    },
+    {
+     "council": "Oldham",
+     "year": 2023,
+     "n": 2125,
+     "all": 185000,
+     "D": [
+      280,
+      353748
+     ],
+     "S": [
+      761,
+      215000
+     ],
+     "T": [
+      976,
+      147250
+     ],
+     "F": [
+      108,
+      145000
+     ]
+    },
+    {
+     "council": "Oldham",
+     "year": 2024,
+     "n": 2331,
+     "all": 200000,
+     "D": [
+      376,
+      365000
+     ],
+     "S": [
+      886,
+      220000
+     ],
+     "T": [
+      965,
+      157000
+     ],
+     "F": [
+      104,
+      135000
+     ]
+    },
+    {
+     "council": "Oldham",
+     "year": 2025,
+     "n": 2609,
+     "all": 215000,
+     "D": [
+      430,
+      383750
+     ],
+     "S": [
+      954,
+      236000
+     ],
+     "T": [
+      1108,
+      170000
+     ],
+     "F": [
+      117,
+      148000
+     ]
+    },
+    {
+     "council": "Oldham",
+     "year": "Latest 12 months",
+     "n": 1931,
+     "all": 217500,
+     "D": [
+      311,
+      373900
+     ],
+     "S": [
+      699,
+      244000
+     ],
+     "T": [
+      851,
+      175000
+     ],
+     "F": [
+      70,
+      147500
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "year": 2021,
+     "n": 3384,
+     "all": 170500,
+     "D": [
+      768,
+      290000
+     ],
+     "S": [
+      1236,
+      180000
+     ],
+     "T": [
+      1232,
+      129950
+     ],
+     "F": [
+      148,
+      100225
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "year": 2022,
+     "n": 2981,
+     "all": 185000,
+     "D": [
+      536,
+      320000
+     ],
+     "S": [
+      1137,
+      202000
+     ],
+     "T": [
+      1154,
+      143750
+     ],
+     "F": [
+      154,
+      102725
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "year": 2023,
+     "n": 2276,
+     "all": 182750,
+     "D": [
+      423,
+      335000
+     ],
+     "S": [
+      854,
+      205000
+     ],
+     "T": [
+      859,
+      145000
+     ],
+     "F": [
+      140,
+      115250
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "year": 2024,
+     "n": 2440,
+     "all": 205000,
+     "D": [
+      550,
+      330000
+     ],
+     "S": [
+      914,
+      220000
+     ],
+     "T": [
+      871,
+      152000
+     ],
+     "F": [
+      105,
+      118500
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "year": 2025,
+     "n": 2754,
+     "all": 213750,
+     "D": [
+      610,
+      355000
+     ],
+     "S": [
+      972,
+      230500
+     ],
+     "T": [
+      1010,
+      163000
+     ],
+     "F": [
+      162,
+      118000
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "year": "Latest 12 months",
+     "n": 2019,
+     "all": 215000,
+     "D": [
+      414,
+      350000
+     ],
+     "S": [
+      724,
+      230000
+     ],
+     "T": [
+      774,
+      170000
+     ],
+     "F": [
+      107,
+      125250
+     ]
+    },
+    {
+     "council": "Salford",
+     "year": 2021,
+     "n": 5084,
+     "all": 210000,
+     "D": [
+      550,
+      332748
+     ],
+     "S": [
+      1427,
+      224500
+     ],
+     "T": [
+      1198,
+      180000
+     ],
+     "F": [
+      1909,
+      189786
+     ]
+    },
+    {
+     "council": "Salford",
+     "year": 2022,
+     "n": 4072,
+     "all": 229000,
+     "D": [
+      408,
+      388000
+     ],
+     "S": [
+      1223,
+      251050
+     ],
+     "T": [
+      1035,
+      201500
+     ],
+     "F": [
+      1406,
+      193000
+     ]
+    },
+    {
+     "council": "Salford",
+     "year": 2023,
+     "n": 3387,
+     "all": 220000,
+     "D": [
+      334,
+      389995
+     ],
+     "S": [
+      986,
+      251750
+     ],
+     "T": [
+      898,
+      210000
+     ],
+     "F": [
+      1169,
+      175000
+     ]
+    },
+    {
+     "council": "Salford",
+     "year": 2024,
+     "n": 3448,
+     "all": 225000,
+     "D": [
+      309,
+      378400
+     ],
+     "S": [
+      1074,
+      260000
+     ],
+     "T": [
+      888,
+      208300
+     ],
+     "F": [
+      1177,
+      160000
+     ]
+    },
+    {
+     "council": "Salford",
+     "year": 2025,
+     "n": 3699,
+     "all": 240000,
+     "D": [
+      349,
+      395000
+     ],
+     "S": [
+      1186,
+      265000
+     ],
+     "T": [
+      889,
+      210000
+     ],
+     "F": [
+      1275,
+      202361
+     ]
+    },
+    {
+     "council": "Salford",
+     "year": "Latest 12 months",
+     "n": 2416,
+     "all": 238212,
+     "D": [
+      250,
+      387000
+     ],
+     "S": [
+      832,
+      270000
+     ],
+     "T": [
+      696,
+      220000
+     ],
+     "F": [
+      638,
+      164998
+     ]
+    },
+    {
+     "council": "Stockport",
+     "year": 2021,
+     "n": 5852,
+     "all": 270000,
+     "D": [
+      1317,
+      450000
+     ],
+     "S": [
+      2382,
+      275000
+     ],
+     "T": [
+      1569,
+      205000
+     ],
+     "F": [
+      584,
+      160000
+     ]
+    },
+    {
+     "council": "Stockport",
+     "year": 2022,
+     "n": 4656,
+     "all": 290000,
+     "D": [
+      898,
+      500000
+     ],
+     "S": [
+      1925,
+      305000
+     ],
+     "T": [
+      1219,
+      220000
+     ],
+     "F": [
+      614,
+      170000
+     ]
+    },
+    {
+     "council": "Stockport",
+     "year": 2023,
+     "n": 3808,
+     "all": 288000,
+     "D": [
+      752,
+      510000
+     ],
+     "S": [
+      1564,
+      305000
+     ],
+     "T": [
+      930,
+      220000
+     ],
+     "F": [
+      562,
+      167500
+     ]
+    },
+    {
+     "council": "Stockport",
+     "year": 2024,
+     "n": 4237,
+     "all": 296000,
+     "D": [
+      884,
+      504995
+     ],
+     "S": [
+      1756,
+      310000
+     ],
+     "T": [
+      1065,
+      232000
+     ],
+     "F": [
+      532,
+      165250
+     ]
+    },
+    {
+     "council": "Stockport",
+     "year": 2025,
+     "n": 4766,
+     "all": 312000,
+     "D": [
+      1054,
+      490875
+     ],
+     "S": [
+      1946,
+      325250
+     ],
+     "T": [
+      1242,
+      240000
+     ],
+     "F": [
+      524,
+      167750
+     ]
+    },
+    {
+     "council": "Stockport",
+     "year": "Latest 12 months",
+     "n": 3556,
+     "all": 310000,
+     "D": [
+      721,
+      525000
+     ],
+     "S": [
+      1493,
+      328000
+     ],
+     "T": [
+      945,
+      245000
+     ],
+     "F": [
+      397,
+      169950
+     ]
+    },
+    {
+     "council": "Tameside",
+     "year": 2021,
+     "n": 3943,
+     "all": 179995,
+     "D": [
+      528,
+      305500
+     ],
+     "S": [
+      1555,
+      203000
+     ],
+     "T": [
+      1647,
+      148000
+     ],
+     "F": [
+      213,
+      110000
+     ]
+    },
+    {
+     "council": "Tameside",
+     "year": 2022,
+     "n": 3240,
+     "all": 198250,
+     "D": [
+      373,
+      340000
+     ],
+     "S": [
+      1231,
+      230000
+     ],
+     "T": [
+      1397,
+      170000
+     ],
+     "F": [
+      239,
+      120000
+     ]
+    },
+    {
+     "council": "Tameside",
+     "year": 2023,
+     "n": 2657,
+     "all": 196250,
+     "D": [
+      332,
+      350000
+     ],
+     "S": [
+      955,
+      234500
+     ],
+     "T": [
+      1138,
+      165000
+     ],
+     "F": [
+      232,
+      127000
+     ]
+    },
+    {
+     "council": "Tameside",
+     "year": 2024,
+     "n": 2799,
+     "all": 212000,
+     "D": [
+      382,
+      355000
+     ],
+     "S": [
+      1077,
+      240000
+     ],
+     "T": [
+      1139,
+      177000
+     ],
+     "F": [
+      201,
+      125000
+     ]
+    },
+    {
+     "council": "Tameside",
+     "year": 2025,
+     "n": 3024,
+     "all": 220000,
+     "D": [
+      406,
+      365000
+     ],
+     "S": [
+      1191,
+      249500
+     ],
+     "T": [
+      1234,
+      185000
+     ],
+     "F": [
+      193,
+      130000
+     ]
+    },
+    {
+     "council": "Tameside",
+     "year": "Latest 12 months",
+     "n": 2101,
+     "all": 220000,
+     "D": [
+      284,
+      360000
+     ],
+     "S": [
+      788,
+      250000
+     ],
+     "T": [
+      896,
+      189975
+     ],
+     "F": [
+      133,
+      135000
+     ]
+    },
+    {
+     "council": "Trafford",
+     "year": 2021,
+     "n": 4823,
+     "all": 300000,
+     "D": [
+      621,
+      599950
+     ],
+     "S": [
+      1902,
+      340000
+     ],
+     "T": [
+      1061,
+      287500
+     ],
+     "F": [
+      1239,
+      194995
+     ]
+    },
+    {
+     "council": "Trafford",
+     "year": 2022,
+     "n": 3345,
+     "all": 340000,
+     "D": [
+      480,
+      620000
+     ],
+     "S": [
+      1290,
+      385000
+     ],
+     "T": [
+      830,
+      325000
+     ],
+     "F": [
+      745,
+      197000
+     ]
+    },
+    {
+     "council": "Trafford",
+     "year": 2023,
+     "n": 2889,
+     "all": 335050,
+     "D": [
+      432,
+      625000
+     ],
+     "S": [
+      1067,
+      384000
+     ],
+     "T": [
+      652,
+      315000
+     ],
+     "F": [
+      738,
+      200000
+     ]
+    },
+    {
+     "council": "Trafford",
+     "year": 2024,
+     "n": 3113,
+     "all": 356000,
+     "D": [
+      460,
+      652500
+     ],
+     "S": [
+      1282,
+      387000
+     ],
+     "T": [
+      755,
+      325000
+     ],
+     "F": [
+      616,
+      208750
+     ]
+    },
+    {
+     "council": "Trafford",
+     "year": 2025,
+     "n": 3295,
+     "all": 370000,
+     "D": [
+      506,
+      650000
+     ],
+     "S": [
+      1406,
+      395000
+     ],
+     "T": [
+      825,
+      335000
+     ],
+     "F": [
+      558,
+      200000
+     ]
+    },
+    {
+     "council": "Trafford",
+     "year": "Latest 12 months",
+     "n": 2483,
+     "all": 388000,
+     "D": [
+      363,
+      695000
+     ],
+     "S": [
+      1066,
+      415000
+     ],
+     "T": [
+      643,
+      350000
+     ],
+     "F": [
+      411,
+      196000
+     ]
+    },
+    {
+     "council": "Wigan",
+     "year": 2021,
+     "n": 5969,
+     "all": 167000,
+     "D": [
+      1548,
+      278973
+     ],
+     "S": [
+      2368,
+      168000
+     ],
+     "T": [
+      1770,
+      118700
+     ],
+     "F": [
+      283,
+      97000
+     ]
+    },
+    {
+     "council": "Wigan",
+     "year": 2022,
+     "n": 5432,
+     "all": 185000,
+     "D": [
+      1269,
+      312500
+     ],
+     "S": [
+      2141,
+      190000
+     ],
+     "T": [
+      1729,
+      133500
+     ],
+     "F": [
+      293,
+      105000
+     ]
+    },
+    {
+     "council": "Wigan",
+     "year": 2023,
+     "n": 4189,
+     "all": 180000,
+     "D": [
+      903,
+      315000
+     ],
+     "S": [
+      1684,
+      190000
+     ],
+     "T": [
+      1319,
+      133000
+     ],
+     "F": [
+      283,
+      105000
+     ]
+    },
+    {
+     "council": "Wigan",
+     "year": 2024,
+     "n": 4472,
+     "all": 190000,
+     "D": [
+      984,
+      319975
+     ],
+     "S": [
+      1913,
+      200000
+     ],
+     "T": [
+      1357,
+      140000
+     ],
+     "F": [
+      218,
+      110000
+     ]
+    },
+    {
+     "council": "Wigan",
+     "year": 2025,
+     "n": 4840,
+     "all": 200000,
+     "D": [
+      1076,
+      325000
+     ],
+     "S": [
+      2130,
+      210000
+     ],
+     "T": [
+      1426,
+      150000
+     ],
+     "F": [
+      208,
+      114975
+     ]
+    },
+    {
+     "council": "Wigan",
+     "year": "Latest 12 months",
+     "n": 3295,
+     "all": 200000,
+     "D": [
+      676,
+      337500
+     ],
+     "S": [
+      1464,
+      215000
+     ],
+     "T": [
+      993,
+      150000
+     ],
+     "F": [
+      162,
+      115000
+     ]
+    }
+   ]
+  },
+  "districts": {
+   "source": "ppd",
+   "latest": "1 Nov 2025 to 29 Oct 2026",
+   "prior": "1 Nov 2024 to 31 Oct 2025",
+   "rows": [
+    {
+     "district": "BL0",
+     "council": "Bury",
+     "council_share": 0.79,
+     "other_councils": [
+      "Rossendale"
+     ],
+     "latest": {
+      "n": 207,
+      "all": 270000,
+      "D": [
+       58,
+       457500
+      ],
+      "S": [
+       40,
+       284000
+      ],
+      "T": [
+       96,
+       230000
+      ],
+      "F": [
+       13,
+       145000
+      ]
+     },
+     "prior": {
+      "n": 298,
+      "all": 262750,
+      "D": [
+       66,
+       440000
+      ],
+      "S": [
+       72,
+       285000
+      ],
+      "T": [
+       133,
+       225000
+      ],
+      "F": [
+       27,
+       160000
+      ]
+     }
+    },
+    {
+     "district": "BL1",
+     "council": "Bolton",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 564,
+      "all": 195000,
+      "D": [
+       85,
+       380000
+      ],
+      "S": [
+       168,
+       240000
+      ],
+      "T": [
+       243,
+       155000
+      ],
+      "F": [
+       68,
+       107500
+      ]
+     },
+     "prior": {
+      "n": 786,
+      "all": 190000,
+      "D": [
+       118,
+       366250
+      ],
+      "S": [
+       250,
+       233380
+      ],
+      "T": [
+       306,
+       150000
+      ],
+      "F": [
+       112,
+       105000
+      ]
+     }
+    },
+    {
+     "district": "BL2",
+     "council": "Bolton",
+     "council_share": 0.917,
+     "other_councils": [
+      "Bury"
+     ],
+     "latest": {
+      "n": 430,
+      "all": 208500,
+      "D": [
+       74,
+       315900
+      ],
+      "S": [
+       194,
+       220000
+      ],
+      "T": [
+       145,
+       160000
+      ],
+      "F": [
+       17,
+       170000
+      ]
+     },
+     "prior": {
+      "n": 595,
+      "all": 210000,
+      "D": [
+       119,
+       337000
+      ],
+      "S": [
+       268,
+       220000
+      ],
+      "T": [
+       191,
+       160000
+      ],
+      "F": [
+       17,
+       160000
+      ]
+     }
+    },
+    {
+     "district": "BL3",
+     "council": "Bolton",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 401,
+      "all": 185000,
+      "D": [
+       65,
+       325000
+      ],
+      "S": [
+       136,
+       217000
+      ],
+      "T": [
+       175,
+       150000
+      ],
+      "F": [
+       25,
+       90600
+      ]
+     },
+     "prior": {
+      "n": 546,
+      "all": 185000,
+      "D": [
+       95,
+       305000
+      ],
+      "S": [
+       200,
+       210500
+      ],
+      "T": [
+       225,
+       146000
+      ],
+      "F": [
+       26,
+       91225
+      ]
+     }
+    },
+    {
+     "district": "BL4",
+     "council": "Bolton",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 301,
+      "all": 186000,
+      "D": [
+       25,
+       305000
+      ],
+      "S": [
+       140,
+       210000
+      ],
+      "T": [
+       111,
+       167100
+      ],
+      "F": [
+       25,
+       105000
+      ]
+     },
+     "prior": {
+      "n": 370,
+      "all": 180000,
+      "D": [
+       17,
+       255000
+      ],
+      "S": [
+       211,
+       195000
+      ],
+      "T": [
+       123,
+       152500
+      ],
+      "F": [
+       19,
+       100000
+      ]
+     }
+    },
+    {
+     "district": "BL5",
+     "council": "Bolton",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 321,
+      "all": 230000,
+      "D": [
+       97,
+       370496
+      ],
+      "S": [
+       117,
+       230000
+      ],
+      "T": [
+       86,
+       179000
+      ],
+      "F": [
+       21,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 539,
+      "all": 248000,
+      "D": [
+       191,
+       360000
+      ],
+      "S": [
+       196,
+       230000
+      ],
+      "T": [
+       122,
+       185000
+      ],
+      "F": [
+       30,
+       119000
+      ]
+     }
+    },
+    {
+     "district": "BL6",
+     "council": "Bolton",
+     "council_share": 0.993,
+     "other_councils": [
+      "Chorley"
+     ],
+     "latest": {
+      "n": 401,
+      "all": 220000,
+      "D": [
+       114,
+       379998
+      ],
+      "S": [
+       126,
+       220000
+      ],
+      "T": [
+       134,
+       175500
+      ],
+      "F": [
+       27,
+       132000
+      ]
+     },
+     "prior": {
+      "n": 617,
+      "all": 250000,
+      "D": [
+       215,
+       378095
+      ],
+      "S": [
+       194,
+       245000
+      ],
+      "T": [
+       176,
+       166750
+      ],
+      "F": [
+       32,
+       118750
+      ]
+     }
+    },
+    {
+     "district": "BL7",
+     "council": "Bolton",
+     "council_share": 0.77,
+     "other_councils": [
+      "Blackburn with Darwen"
+     ],
+     "latest": {
+      "n": 187,
+      "all": 275000,
+      "D": [
+       69,
+       442500
+      ],
+      "S": [
+       31,
+       265000
+      ],
+      "T": [
+       65,
+       220000
+      ],
+      "F": [
+       22,
+       172750
+      ]
+     },
+     "prior": {
+      "n": 264,
+      "all": 278000,
+      "D": [
+       91,
+       435000
+      ],
+      "S": [
+       63,
+       295000
+      ],
+      "T": [
+       84,
+       220000
+      ],
+      "F": [
+       26,
+       182000
+      ]
+     }
+    },
+    {
+     "district": "BL8",
+     "council": "Bury",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 392,
+      "all": 255000,
+      "D": [
+       101,
+       385000
+      ],
+      "S": [
+       126,
+       267000
+      ],
+      "T": [
+       143,
+       190000
+      ],
+      "F": [
+       22,
+       127750
+      ]
+     },
+     "prior": {
+      "n": 511,
+      "all": 260000,
+      "D": [
+       142,
+       379750
+      ],
+      "S": [
+       182,
+       261250
+      ],
+      "T": [
+       163,
+       185000
+      ],
+      "F": [
+       24,
+       126000
+      ]
+     }
+    },
+    {
+     "district": "BL9",
+     "council": "Bury",
+     "council_share": 0.97,
+     "other_councils": [
+      "Rochdale"
+     ],
+     "latest": {
+      "n": 500,
+      "all": 215000,
+      "D": [
+       80,
+       362500
+      ],
+      "S": [
+       171,
+       250000
+      ],
+      "T": [
+       191,
+       171500
+      ],
+      "F": [
+       58,
+       123500
+      ]
+     },
+     "prior": {
+      "n": 657,
+      "all": 217500,
+      "D": [
+       111,
+       380000
+      ],
+      "S": [
+       242,
+       249995
+      ],
+      "T": [
+       248,
+       171750
+      ],
+      "F": [
+       56,
+       134500
+      ]
+     }
+    },
+    {
+     "district": "M1",
+     "council": "Manchester",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 143,
+      "all": 228100,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       0,
+       null
+      ],
+      "F": [
+       143,
+       228100
+      ]
+     },
+     "prior": {
+      "n": 211,
+      "all": 240550,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       1,
+       381500
+      ],
+      "F": [
+       210,
+       240275
+      ]
+     }
+    },
+    {
+     "district": "M3",
+     "council": "Salford",
+     "council_share": 0.724,
+     "other_councils": [
+      "Manchester"
+     ],
+     "latest": {
+      "n": 467,
+      "all": 293951,
+      "D": [
+       1,
+       308000
+      ],
+      "S": [
+       4,
+       270500
+      ],
+      "T": [
+       13,
+       375000
+      ],
+      "F": [
+       449,
+       293550
+      ]
+     },
+     "prior": {
+      "n": 690,
+      "all": 261180,
+      "D": [
+       2,
+       158750
+      ],
+      "S": [
+       6,
+       267500
+      ],
+      "T": [
+       16,
+       398000
+      ],
+      "F": [
+       666,
+       259313
+      ]
+     }
+    },
+    {
+     "district": "M4",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 278,
+      "all": 220000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       4,
+       335000
+      ],
+      "T": [
+       11,
+       305000
+      ],
+      "F": [
+       263,
+       215000
+      ]
+     },
+     "prior": {
+      "n": 421,
+      "all": 246000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       5,
+       380000
+      ],
+      "T": [
+       17,
+       370000
+      ],
+      "F": [
+       399,
+       245000
+      ]
+     }
+    },
+    {
+     "district": "M5",
+     "council": "Salford",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 241,
+      "all": 220160,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       22,
+       262000
+      ],
+      "T": [
+       44,
+       242500
+      ],
+      "F": [
+       175,
+       209950
+      ]
+     },
+     "prior": {
+      "n": 287,
+      "all": 205000,
+      "D": [
+       1,
+       308000
+      ],
+      "S": [
+       13,
+       250000
+      ],
+      "T": [
+       40,
+       256250
+      ],
+      "F": [
+       233,
+       191500
+      ]
+     }
+    },
+    {
+     "district": "M6",
+     "council": "Salford",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 286,
+      "all": 240000,
+      "D": [
+       13,
+       380000
+      ],
+      "S": [
+       106,
+       288250
+      ],
+      "T": [
+       122,
+       217500
+      ],
+      "F": [
+       45,
+       131000
+      ]
+     },
+     "prior": {
+      "n": 597,
+      "all": 177000,
+      "D": [
+       18,
+       361200
+      ],
+      "S": [
+       154,
+       270000
+      ],
+      "T": [
+       165,
+       210000
+      ],
+      "F": [
+       260,
+       124995
+      ]
+     }
+    },
+    {
+     "district": "M7",
+     "council": "Salford",
+     "council_share": 0.914,
+     "other_councils": [
+      "Bury",
+      "Manchester"
+     ],
+     "latest": {
+      "n": 138,
+      "all": 280000,
+      "D": [
+       16,
+       400000
+      ],
+      "S": [
+       59,
+       330000
+      ],
+      "T": [
+       28,
+       277500
+      ],
+      "F": [
+       35,
+       136000
+      ]
+     },
+     "prior": {
+      "n": 207,
+      "all": 270000,
+      "D": [
+       24,
+       452500
+      ],
+      "S": [
+       66,
+       322500
+      ],
+      "T": [
+       54,
+       282500
+      ],
+      "F": [
+       63,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "M8",
+     "council": "Manchester",
+     "council_share": 0.981,
+     "other_councils": [
+      "Bury"
+     ],
+     "latest": {
+      "n": 120,
+      "all": 186500,
+      "D": [
+       6,
+       285000
+      ],
+      "S": [
+       45,
+       260000
+      ],
+      "T": [
+       44,
+       180750
+      ],
+      "F": [
+       25,
+       120750
+      ]
+     },
+     "prior": {
+      "n": 146,
+      "all": 195000,
+      "D": [
+       4,
+       405000
+      ],
+      "S": [
+       50,
+       248750
+      ],
+      "T": [
+       72,
+       180500
+      ],
+      "F": [
+       20,
+       121250
+      ]
+     }
+    },
+    {
+     "district": "M9",
+     "council": "Manchester",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 224,
+      "all": 212000,
+      "D": [
+       21,
+       300000
+      ],
+      "S": [
+       99,
+       241000
+      ],
+      "T": [
+       83,
+       185000
+      ],
+      "F": [
+       21,
+       115200
+      ]
+     },
+     "prior": {
+      "n": 286,
+      "all": 200000,
+      "D": [
+       30,
+       332500
+      ],
+      "S": [
+       122,
+       222500
+      ],
+      "T": [
+       99,
+       182000
+      ],
+      "F": [
+       35,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "M11",
+     "council": "Manchester",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 110,
+      "all": 198750,
+      "D": [
+       3,
+       325000
+      ],
+      "S": [
+       26,
+       240000
+      ],
+      "T": [
+       55,
+       205000
+      ],
+      "F": [
+       26,
+       125750
+      ]
+     },
+     "prior": {
+      "n": 130,
+      "all": 180000,
+      "D": [
+       6,
+       275000
+      ],
+      "S": [
+       38,
+       220000
+      ],
+      "T": [
+       54,
+       187500
+      ],
+      "F": [
+       32,
+       139000
+      ]
+     }
+    },
+    {
+     "district": "M12",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 55,
+      "all": 215000,
+      "D": [
+       5,
+       290000
+      ],
+      "S": [
+       21,
+       250000
+      ],
+      "T": [
+       25,
+       175000
+      ],
+      "F": [
+       4,
+       127750
+      ]
+     },
+     "prior": {
+      "n": 76,
+      "all": 191000,
+      "D": [
+       4,
+       332500
+      ],
+      "S": [
+       22,
+       236500
+      ],
+      "T": [
+       45,
+       183802
+      ],
+      "F": [
+       5,
+       135000
+      ]
+     }
+    },
+    {
+     "district": "M13",
+     "council": "Manchester",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 47,
+      "all": 250000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       10,
+       290000
+      ],
+      "T": [
+       25,
+       275000
+      ],
+      "F": [
+       12,
+       152500
+      ]
+     },
+     "prior": {
+      "n": 71,
+      "all": 215000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       18,
+       242500
+      ],
+      "T": [
+       35,
+       230000
+      ],
+      "F": [
+       18,
+       151725
+      ]
+     }
+    },
+    {
+     "district": "M14",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 166,
+      "all": 240000,
+      "D": [
+       1,
+       292000
+      ],
+      "S": [
+       41,
+       310000
+      ],
+      "T": [
+       94,
+       237000
+      ],
+      "F": [
+       30,
+       172500
+      ]
+     },
+     "prior": {
+      "n": 235,
+      "all": 225000,
+      "D": [
+       5,
+       375000
+      ],
+      "S": [
+       54,
+       316750
+      ],
+      "T": [
+       126,
+       222500
+      ],
+      "F": [
+       50,
+       155500
+      ]
+     }
+    },
+    {
+     "district": "M15",
+     "council": "Manchester",
+     "council_share": 0.991,
+     "other_councils": [
+      "Trafford"
+     ],
+     "latest": {
+      "n": 203,
+      "all": 210000,
+      "D": [
+       1,
+       315000
+      ],
+      "S": [
+       5,
+       240000
+      ],
+      "T": [
+       11,
+       260000
+      ],
+      "F": [
+       186,
+       210000
+      ]
+     },
+     "prior": {
+      "n": 281,
+      "all": 230000,
+      "D": [
+       1,
+       337000
+      ],
+      "S": [
+       4,
+       262500
+      ],
+      "T": [
+       13,
+       233000
+      ],
+      "F": [
+       263,
+       230000
+      ]
+     }
+    },
+    {
+     "district": "M16",
+     "council": "Trafford",
+     "council_share": 0.566,
+     "other_councils": [
+      "Manchester"
+     ],
+     "latest": {
+      "n": 241,
+      "all": 300000,
+      "D": [
+       7,
+       540000
+      ],
+      "S": [
+       68,
+       422000
+      ],
+      "T": [
+       85,
+       330000
+      ],
+      "F": [
+       81,
+       172500
+      ]
+     },
+     "prior": {
+      "n": 297,
+      "all": 315000,
+      "D": [
+       12,
+       494975
+      ],
+      "S": [
+       92,
+       435000
+      ],
+      "T": [
+       98,
+       327000
+      ],
+      "F": [
+       95,
+       195000
+      ]
+     }
+    },
+    {
+     "district": "M18",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 110,
+      "all": 195000,
+      "D": [
+       6,
+       355000
+      ],
+      "S": [
+       27,
+       236000
+      ],
+      "T": [
+       73,
+       183850
+      ],
+      "F": [
+       4,
+       117500
+      ]
+     },
+     "prior": {
+      "n": 148,
+      "all": 185000,
+      "D": [
+       4,
+       347000
+      ],
+      "S": [
+       52,
+       221250
+      ],
+      "T": [
+       83,
+       169000
+      ],
+      "F": [
+       9,
+       115000
+      ]
+     }
+    },
+    {
+     "district": "M19",
+     "council": "Manchester",
+     "council_share": 0.969,
+     "other_councils": [
+      "Stockport"
+     ],
+     "latest": {
+      "n": 303,
+      "all": 275000,
+      "D": [
+       5,
+       285000
+      ],
+      "S": [
+       121,
+       345000
+      ],
+      "T": [
+       152,
+       261250
+      ],
+      "F": [
+       25,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 392,
+      "all": 284500,
+      "D": [
+       11,
+       389950
+      ],
+      "S": [
+       170,
+       335000
+      ],
+      "T": [
+       179,
+       255500
+      ],
+      "F": [
+       32,
+       151500
+      ]
+     }
+    },
+    {
+     "district": "M20",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 580,
+      "all": 352250,
+      "D": [
+       32,
+       750000
+      ],
+      "S": [
+       204,
+       418000
+      ],
+      "T": [
+       131,
+       411250
+      ],
+      "F": [
+       213,
+       248000
+      ]
+     },
+     "prior": {
+      "n": 729,
+      "all": 345150,
+      "D": [
+       44,
+       790000
+      ],
+      "S": [
+       231,
+       423000
+      ],
+      "T": [
+       164,
+       412000
+      ],
+      "F": [
+       290,
+       243551
+      ]
+     }
+    },
+    {
+     "district": "M21",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 322,
+      "all": 421625,
+      "D": [
+       10,
+       750000
+      ],
+      "S": [
+       126,
+       518500
+      ],
+      "T": [
+       107,
+       450000
+      ],
+      "F": [
+       79,
+       225000
+      ]
+     },
+     "prior": {
+      "n": 364,
+      "all": 419000,
+      "D": [
+       8,
+       637500
+      ],
+      "S": [
+       153,
+       485000
+      ],
+      "T": [
+       134,
+       423250
+      ],
+      "F": [
+       69,
+       221000
+      ]
+     }
+    },
+    {
+     "district": "M22",
+     "council": "Manchester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 285,
+      "all": 250000,
+      "D": [
+       12,
+       427500
+      ],
+      "S": [
+       124,
+       271500
+      ],
+      "T": [
+       92,
+       250000
+      ],
+      "F": [
+       57,
+       152000
+      ]
+     },
+     "prior": {
+      "n": 403,
+      "all": 245000,
+      "D": [
+       23,
+       384995
+      ],
+      "S": [
+       169,
+       272000
+      ],
+      "T": [
+       140,
+       240000
+      ],
+      "F": [
+       71,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "M23",
+     "council": "Manchester",
+     "council_share": 0.987,
+     "other_councils": [
+      "Trafford"
+     ],
+     "latest": {
+      "n": 239,
+      "all": 265000,
+      "D": [
+       29,
+       435000
+      ],
+      "S": [
+       90,
+       281500
+      ],
+      "T": [
+       84,
+       257250
+      ],
+      "F": [
+       36,
+       166750
+      ]
+     },
+     "prior": {
+      "n": 375,
+      "all": 275000,
+      "D": [
+       47,
+       460746
+      ],
+      "S": [
+       170,
+       312100
+      ],
+      "T": [
+       107,
+       248750
+      ],
+      "F": [
+       51,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "M24",
+     "council": "Rochdale",
+     "council_share": 0.974,
+     "other_councils": [
+      "Bury",
+      "Oldham"
+     ],
+     "latest": {
+      "n": 458,
+      "all": 224000,
+      "D": [
+       66,
+       370000
+      ],
+      "S": [
+       207,
+       253000
+      ],
+      "T": [
+       156,
+       180000
+      ],
+      "F": [
+       29,
+       116000
+      ]
+     },
+     "prior": {
+      "n": 693,
+      "all": 240000,
+      "D": [
+       136,
+       360000
+      ],
+      "S": [
+       312,
+       253500
+      ],
+      "T": [
+       195,
+       175000
+      ],
+      "F": [
+       50,
+       109750
+      ]
+     }
+    },
+    {
+     "district": "M25",
+     "council": "Bury",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 289,
+      "all": 300000,
+      "D": [
+       27,
+       520000
+      ],
+      "S": [
+       151,
+       320000
+      ],
+      "T": [
+       73,
+       283000
+      ],
+      "F": [
+       38,
+       170000
+      ]
+     },
+     "prior": {
+      "n": 405,
+      "all": 300000,
+      "D": [
+       58,
+       416500
+      ],
+      "S": [
+       196,
+       311750
+      ],
+      "T": [
+       103,
+       277000
+      ],
+      "F": [
+       48,
+       175125
+      ]
+     }
+    },
+    {
+     "district": "M26",
+     "council": "Bury",
+     "council_share": 0.859,
+     "other_councils": [
+      "Bolton"
+     ],
+     "latest": {
+      "n": 365,
+      "all": 205000,
+      "D": [
+       62,
+       342500
+      ],
+      "S": [
+       131,
+       230000
+      ],
+      "T": [
+       131,
+       170000
+      ],
+      "F": [
+       41,
+       122000
+      ]
+     },
+     "prior": {
+      "n": 440,
+      "all": 200000,
+      "D": [
+       95,
+       325000
+      ],
+      "S": [
+       154,
+       220000
+      ],
+      "T": [
+       142,
+       162625
+      ],
+      "F": [
+       49,
+       121500
+      ]
+     }
+    },
+    {
+     "district": "M27",
+     "council": "Salford",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 437,
+      "all": 242500,
+      "D": [
+       47,
+       375000
+      ],
+      "S": [
+       218,
+       268750
+      ],
+      "T": [
+       135,
+       210000
+      ],
+      "F": [
+       37,
+       130000
+      ]
+     },
+     "prior": {
+      "n": 541,
+      "all": 235000,
+      "D": [
+       49,
+       342500
+      ],
+      "S": [
+       277,
+       255000
+      ],
+      "T": [
+       165,
+       200000
+      ],
+      "F": [
+       50,
+       130000
+      ]
+     }
+    },
+    {
+     "district": "M28",
+     "council": "Salford",
+     "council_share": 0.859,
+     "other_councils": [
+      "Wigan"
+     ],
+     "latest": {
+      "n": 468,
+      "all": 285000,
+      "D": [
+       127,
+       405000
+      ],
+      "S": [
+       193,
+       285000
+      ],
+      "T": [
+       113,
+       230000
+      ],
+      "F": [
+       35,
+       147000
+      ]
+     },
+     "prior": {
+      "n": 751,
+      "all": 290000,
+      "D": [
+       181,
+       420000
+      ],
+      "S": [
+       341,
+       290000
+      ],
+      "T": [
+       178,
+       221000
+      ],
+      "F": [
+       51,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "M29",
+     "council": "Wigan",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 266,
+      "all": 247750,
+      "D": [
+       83,
+       390000
+      ],
+      "S": [
+       112,
+       236000
+      ],
+      "T": [
+       59,
+       157000
+      ],
+      "F": [
+       12,
+       110000
+      ]
+     },
+     "prior": {
+      "n": 388,
+      "all": 250000,
+      "D": [
+       104,
+       365000
+      ],
+      "S": [
+       176,
+       240500
+      ],
+      "T": [
+       100,
+       169975
+      ],
+      "F": [
+       8,
+       120250
+      ]
+     }
+    },
+    {
+     "district": "M30",
+     "council": "Salford",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 389,
+      "all": 240000,
+      "D": [
+       26,
+       374000
+      ],
+      "S": [
+       138,
+       271000
+      ],
+      "T": [
+       157,
+       230000
+      ],
+      "F": [
+       68,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 479,
+      "all": 240000,
+      "D": [
+       51,
+       410000
+      ],
+      "S": [
+       184,
+       278500
+      ],
+      "T": [
+       175,
+       210000
+      ],
+      "F": [
+       69,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "M31",
+     "council": "Trafford",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 73,
+      "all": 275000,
+      "D": [
+       10,
+       382495
+      ],
+      "S": [
+       38,
+       290000
+      ],
+      "T": [
+       22,
+       198500
+      ],
+      "F": [
+       3,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 181,
+      "all": 256000,
+      "D": [
+       29,
+       354495
+      ],
+      "S": [
+       105,
+       260000
+      ],
+      "T": [
+       45,
+       205000
+      ],
+      "F": [
+       2,
+       121500
+      ]
+     }
+    },
+    {
+     "district": "M32",
+     "council": "Trafford",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 239,
+      "all": 291000,
+      "D": [
+       8,
+       480000
+      ],
+      "S": [
+       108,
+       316500
+      ],
+      "T": [
+       86,
+       282475
+      ],
+      "F": [
+       37,
+       165000
+      ]
+     },
+     "prior": {
+      "n": 341,
+      "all": 290000,
+      "D": [
+       18,
+       484500
+      ],
+      "S": [
+       160,
+       313500
+      ],
+      "T": [
+       115,
+       272000
+      ],
+      "F": [
+       48,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "M33",
+     "council": "Trafford",
+     "council_share": 0.979,
+     "other_councils": [
+      "Manchester"
+     ],
+     "latest": {
+      "n": 701,
+      "all": 400000,
+      "D": [
+       95,
+       660000
+      ],
+      "S": [
+       301,
+       460000
+      ],
+      "T": [
+       168,
+       340000
+      ],
+      "F": [
+       137,
+       200000
+      ]
+     },
+     "prior": {
+      "n": 852,
+      "all": 380700,
+      "D": [
+       111,
+       612500
+      ],
+      "S": [
+       354,
+       426750
+      ],
+      "T": [
+       213,
+       330000
+      ],
+      "F": [
+       174,
+       197000
+      ]
+     }
+    },
+    {
+     "district": "M34",
+     "council": "Tameside",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 443,
+      "all": 227500,
+      "D": [
+       45,
+       330000
+      ],
+      "S": [
+       206,
+       250000
+      ],
+      "T": [
+       173,
+       190000
+      ],
+      "F": [
+       19,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 689,
+      "all": 225000,
+      "D": [
+       68,
+       337500
+      ],
+      "S": [
+       335,
+       250000
+      ],
+      "T": [
+       245,
+       186000
+      ],
+      "F": [
+       41,
+       128400
+      ]
+     }
+    },
+    {
+     "district": "M35",
+     "council": "Oldham",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 203,
+      "all": 227900,
+      "D": [
+       29,
+       380000
+      ],
+      "S": [
+       98,
+       250000
+      ],
+      "T": [
+       74,
+       185000
+      ],
+      "F": [
+       2,
+       152375
+      ]
+     },
+     "prior": {
+      "n": 265,
+      "all": 217000,
+      "D": [
+       22,
+       400000
+      ],
+      "S": [
+       124,
+       245000
+      ],
+      "T": [
+       110,
+       180000
+      ],
+      "F": [
+       9,
+       127000
+      ]
+     }
+    },
+    {
+     "district": "M38",
+     "council": "Salford",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 58,
+      "all": 188500,
+      "D": [
+       4,
+       242500
+      ],
+      "S": [
+       23,
+       200000
+      ],
+      "T": [
+       28,
+       174500
+      ],
+      "F": [
+       3,
+       91500
+      ]
+     },
+     "prior": {
+      "n": 130,
+      "all": 180000,
+      "D": [
+       13,
+       355995
+      ],
+      "S": [
+       54,
+       190000
+      ],
+      "T": [
+       57,
+       160000
+      ],
+      "F": [
+       6,
+       75000
+      ]
+     }
+    },
+    {
+     "district": "M40",
+     "council": "Manchester",
+     "council_share": 0.994,
+     "other_councils": [
+      "Oldham"
+     ],
+     "latest": {
+      "n": 256,
+      "all": 228750,
+      "D": [
+       19,
+       300000
+      ],
+      "S": [
+       118,
+       241200
+      ],
+      "T": [
+       99,
+       195000
+      ],
+      "F": [
+       20,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 362,
+      "all": 205000,
+      "D": [
+       15,
+       295000
+      ],
+      "S": [
+       159,
+       225000
+      ],
+      "T": [
+       144,
+       190250
+      ],
+      "F": [
+       44,
+       150975
+      ]
+     }
+    },
+    {
+     "district": "M41",
+     "council": "Trafford",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 462,
+      "all": 353000,
+      "D": [
+       65,
+       540000
+      ],
+      "S": [
+       255,
+       356500
+      ],
+      "T": [
+       96,
+       322500
+      ],
+      "F": [
+       46,
+       169975
+      ]
+     },
+     "prior": {
+      "n": 564,
+      "all": 340000,
+      "D": [
+       76,
+       465000
+      ],
+      "S": [
+       310,
+       350000
+      ],
+      "T": [
+       128,
+       317000
+      ],
+      "F": [
+       50,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "M43",
+     "council": "Tameside",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 205,
+      "all": 225000,
+      "D": [
+       24,
+       370000
+      ],
+      "S": [
+       110,
+       232750
+      ],
+      "T": [
+       61,
+       203000
+      ],
+      "F": [
+       10,
+       193500
+      ]
+     },
+     "prior": {
+      "n": 263,
+      "all": 220000,
+      "D": [
+       23,
+       300000
+      ],
+      "S": [
+       141,
+       235000
+      ],
+      "T": [
+       88,
+       190000
+      ],
+      "F": [
+       11,
+       125000
+      ]
+     }
+    },
+    {
+     "district": "M44",
+     "council": "Salford",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 200,
+      "all": 232250,
+      "D": [
+       29,
+       347500
+      ],
+      "S": [
+       91,
+       247500
+      ],
+      "T": [
+       60,
+       210000
+      ],
+      "F": [
+       20,
+       128075
+      ]
+     },
+     "prior": {
+      "n": 299,
+      "all": 230000,
+      "D": [
+       36,
+       332500
+      ],
+      "S": [
+       167,
+       235000
+      ],
+      "T": [
+       71,
+       189995
+      ],
+      "F": [
+       25,
+       134500
+      ]
+     }
+    },
+    {
+     "district": "M45",
+     "council": "Bury",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 216,
+      "all": 271000,
+      "D": [
+       47,
+       550000
+      ],
+      "S": [
+       77,
+       280000
+      ],
+      "T": [
+       72,
+       221750
+      ],
+      "F": [
+       20,
+       172000
+      ]
+     },
+     "prior": {
+      "n": 291,
+      "all": 275000,
+      "D": [
+       53,
+       467500
+      ],
+      "S": [
+       131,
+       286000
+      ],
+      "T": [
+       82,
+       222000
+      ],
+      "F": [
+       25,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "M46",
+     "council": "Wigan",
+     "council_share": 0.962,
+     "other_councils": [
+      "Bolton"
+     ],
+     "latest": {
+      "n": 238,
+      "all": 195000,
+      "D": [
+       38,
+       357000
+      ],
+      "S": [
+       94,
+       225000
+      ],
+      "T": [
+       87,
+       170000
+      ],
+      "F": [
+       19,
+       126000
+      ]
+     },
+     "prior": {
+      "n": 388,
+      "all": 190000,
+      "D": [
+       83,
+       355000
+      ],
+      "S": [
+       148,
+       209850
+      ],
+      "T": [
+       124,
+       157500
+      ],
+      "F": [
+       33,
+       122500
+      ]
+     }
+    },
+    {
+     "district": "M50",
+     "council": "Salford",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 104,
+      "all": 187500,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       1,
+       430000
+      ],
+      "F": [
+       103,
+       185000
+      ]
+     },
+     "prior": {
+      "n": 181,
+      "all": 204950,
+      "D": [
+       2,
+       508900
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       4,
+       433500
+      ],
+      "F": [
+       175,
+       203000
+      ]
+     }
+    },
+    {
+     "district": "OL1",
+     "council": "Oldham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 143,
+      "all": 182000,
+      "D": [
+       23,
+       340000
+      ],
+      "S": [
+       48,
+       207500
+      ],
+      "T": [
+       64,
+       154000
+      ],
+      "F": [
+       8,
+       95000
+      ]
+     },
+     "prior": {
+      "n": 168,
+      "all": 168000,
+      "D": [
+       21,
+       360000
+      ],
+      "S": [
+       58,
+       200000
+      ],
+      "T": [
+       83,
+       142000
+      ],
+      "F": [
+       6,
+       87500
+      ]
+     }
+    },
+    {
+     "district": "OL2",
+     "council": "Oldham",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 461,
+      "all": 225000,
+      "D": [
+       77,
+       370000
+      ],
+      "S": [
+       192,
+       244500
+      ],
+      "T": [
+       174,
+       180000
+      ],
+      "F": [
+       18,
+       150000
+      ]
+     },
+     "prior": {
+      "n": 658,
+      "all": 220000,
+      "D": [
+       123,
+       385000
+      ],
+      "S": [
+       271,
+       235000
+      ],
+      "T": [
+       236,
+       173000
+      ],
+      "F": [
+       28,
+       138000
+      ]
+     }
+    },
+    {
+     "district": "OL3",
+     "council": "Oldham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 178,
+      "all": 325000,
+      "D": [
+       45,
+       545000
+      ],
+      "S": [
+       41,
+       357500
+      ],
+      "T": [
+       69,
+       270000
+      ],
+      "F": [
+       23,
+       182000
+      ]
+     },
+     "prior": {
+      "n": 288,
+      "all": 338540,
+      "D": [
+       86,
+       550000
+      ],
+      "S": [
+       61,
+       359950
+      ],
+      "T": [
+       100,
+       274000
+      ],
+      "F": [
+       41,
+       190000
+      ]
+     }
+    },
+    {
+     "district": "OL4",
+     "council": "Oldham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 378,
+      "all": 205000,
+      "D": [
+       67,
+       373000
+      ],
+      "S": [
+       102,
+       250000
+      ],
+      "T": [
+       201,
+       170000
+      ],
+      "F": [
+       8,
+       165475
+      ]
+     },
+     "prior": {
+      "n": 446,
+      "all": 208000,
+      "D": [
+       77,
+       367500
+      ],
+      "S": [
+       147,
+       238000
+      ],
+      "T": [
+       205,
+       160000
+      ],
+      "F": [
+       17,
+       148000
+      ]
+     }
+    },
+    {
+     "district": "OL5",
+     "council": "Tameside",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 142,
+      "all": 199500,
+      "D": [
+       8,
+       365500
+      ],
+      "S": [
+       33,
+       283200
+      ],
+      "T": [
+       90,
+       191783
+      ],
+      "F": [
+       11,
+       151000
+      ]
+     },
+     "prior": {
+      "n": 210,
+      "all": 200000,
+      "D": [
+       19,
+       340000
+      ],
+      "S": [
+       48,
+       269250
+      ],
+      "T": [
+       129,
+       182500
+      ],
+      "F": [
+       14,
+       141500
+      ]
+     }
+    },
+    {
+     "district": "OL6",
+     "council": "Tameside",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 219,
+      "all": 200000,
+      "D": [
+       29,
+       360000
+      ],
+      "S": [
+       90,
+       230000
+      ],
+      "T": [
+       91,
+       165000
+      ],
+      "F": [
+       9,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 356,
+      "all": 231000,
+      "D": [
+       63,
+       340000
+      ],
+      "S": [
+       139,
+       260000
+      ],
+      "T": [
+       140,
+       167500
+      ],
+      "F": [
+       14,
+       97500
+      ]
+     }
+    },
+    {
+     "district": "OL7",
+     "council": "Tameside",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 109,
+      "all": 195000,
+      "D": [
+       12,
+       306000
+      ],
+      "S": [
+       34,
+       237500
+      ],
+      "T": [
+       57,
+       175000
+      ],
+      "F": [
+       6,
+       117500
+      ]
+     },
+     "prior": {
+      "n": 153,
+      "all": 197000,
+      "D": [
+       17,
+       310000
+      ],
+      "S": [
+       59,
+       216000
+      ],
+      "T": [
+       73,
+       170000
+      ],
+      "F": [
+       4,
+       105500
+      ]
+     }
+    },
+    {
+     "district": "OL8",
+     "council": "Oldham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 207,
+      "all": 183500,
+      "D": [
+       24,
+       307748
+      ],
+      "S": [
+       66,
+       235000
+      ],
+      "T": [
+       116,
+       155000
+      ],
+      "F": [
+       1,
+       101000
+      ]
+     },
+     "prior": {
+      "n": 334,
+      "all": 185000,
+      "D": [
+       56,
+       309995
+      ],
+      "S": [
+       98,
+       221000
+      ],
+      "T": [
+       176,
+       155000
+      ],
+      "F": [
+       4,
+       101000
+      ]
+     }
+    },
+    {
+     "district": "OL9",
+     "council": "Oldham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 355,
+      "all": 215000,
+      "D": [
+       47,
+       360000
+      ],
+      "S": [
+       146,
+       236500
+      ],
+      "T": [
+       152,
+       167000
+      ],
+      "F": [
+       10,
+       117500
+      ]
+     },
+     "prior": {
+      "n": 416,
+      "all": 193050,
+      "D": [
+       50,
+       317500
+      ],
+      "S": [
+       164,
+       230000
+      ],
+      "T": [
+       188,
+       163750
+      ],
+      "F": [
+       14,
+       120000
+      ]
+     }
+    },
+    {
+     "district": "OL10",
+     "council": "Rochdale",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 296,
+      "all": 200000,
+      "D": [
+       52,
+       350000
+      ],
+      "S": [
+       95,
+       225000
+      ],
+      "T": [
+       136,
+       162750
+      ],
+      "F": [
+       13,
+       117000
+      ]
+     },
+     "prior": {
+      "n": 441,
+      "all": 210000,
+      "D": [
+       102,
+       362371
+      ],
+      "S": [
+       138,
+       235000
+      ],
+      "T": [
+       189,
+       158000
+      ],
+      "F": [
+       12,
+       126250
+      ]
+     }
+    },
+    {
+     "district": "OL11",
+     "council": "Rochdale",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 391,
+      "all": 212000,
+      "D": [
+       113,
+       362000
+      ],
+      "S": [
+       128,
+       211000
+      ],
+      "T": [
+       124,
+       165000
+      ],
+      "F": [
+       26,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 551,
+      "all": 200000,
+      "D": [
+       150,
+       348250
+      ],
+      "S": [
+       168,
+       207000
+      ],
+      "T": [
+       195,
+       145000
+      ],
+      "F": [
+       38,
+       115000
+      ]
+     }
+    },
+    {
+     "district": "OL12",
+     "council": "Rochdale",
+     "council_share": 0.766,
+     "other_councils": [
+      "Rossendale"
+     ],
+     "latest": {
+      "n": 429,
+      "all": 203000,
+      "D": [
+       105,
+       325000
+      ],
+      "S": [
+       131,
+       215000
+      ],
+      "T": [
+       173,
+       158000
+      ],
+      "F": [
+       20,
+       132000
+      ]
+     },
+     "prior": {
+      "n": 527,
+      "all": 196250,
+      "D": [
+       125,
+       297000
+      ],
+      "S": [
+       172,
+       210000
+      ],
+      "T": [
+       203,
+       152000
+      ],
+      "F": [
+       27,
+       105000
+      ]
+     }
+    },
+    {
+     "district": "OL15",
+     "council": "Rochdale",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 194,
+      "all": 226875,
+      "D": [
+       30,
+       375000
+      ],
+      "S": [
+       76,
+       251000
+      ],
+      "T": [
+       75,
+       180000
+      ],
+      "F": [
+       13,
+       137000
+      ]
+     },
+     "prior": {
+      "n": 256,
+      "all": 225000,
+      "D": [
+       54,
+       357500
+      ],
+      "S": [
+       74,
+       252000
+      ],
+      "T": [
+       114,
+       173000
+      ],
+      "F": [
+       14,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "OL16",
+     "council": "Rochdale",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 331,
+      "all": 207000,
+      "D": [
+       61,
+       340000
+      ],
+      "S": [
+       121,
+       220000
+      ],
+      "T": [
+       138,
+       165000
+      ],
+      "F": [
+       11,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 377,
+      "all": 190000,
+      "D": [
+       71,
+       370000
+      ],
+      "S": [
+       156,
+       200000
+      ],
+      "T": [
+       138,
+       160000
+      ],
+      "F": [
+       12,
+       125000
+      ]
+     }
+    },
+    {
+     "district": "SK1",
+     "council": "Stockport",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 154,
+      "all": 217500,
+      "D": [
+       3,
+       285000
+      ],
+      "S": [
+       56,
+       256750
+      ],
+      "T": [
+       72,
+       210000
+      ],
+      "F": [
+       23,
+       157000
+      ]
+     },
+     "prior": {
+      "n": 192,
+      "all": 205000,
+      "D": [
+       3,
+       286000
+      ],
+      "S": [
+       39,
+       235000
+      ],
+      "T": [
+       106,
+       207250
+      ],
+      "F": [
+       44,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "SK2",
+     "council": "Stockport",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 367,
+      "all": 280000,
+      "D": [
+       47,
+       380000
+      ],
+      "S": [
+       176,
+       302800
+      ],
+      "T": [
+       106,
+       234000
+      ],
+      "F": [
+       38,
+       144500
+      ]
+     },
+     "prior": {
+      "n": 472,
+      "all": 282263,
+      "D": [
+       62,
+       400000
+      ],
+      "S": [
+       242,
+       305750
+      ],
+      "T": [
+       131,
+       227500
+      ],
+      "F": [
+       37,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "SK3",
+     "council": "Stockport",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 315,
+      "all": 265000,
+      "D": [
+       19,
+       395000
+      ],
+      "S": [
+       127,
+       295000
+      ],
+      "T": [
+       158,
+       235000
+      ],
+      "F": [
+       11,
+       147500
+      ]
+     },
+     "prior": {
+      "n": 424,
+      "all": 259750,
+      "D": [
+       44,
+       372500
+      ],
+      "S": [
+       175,
+       285000
+      ],
+      "T": [
+       184,
+       235000
+      ],
+      "F": [
+       21,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "SK4",
+     "council": "Stockport",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 416,
+      "all": 331500,
+      "D": [
+       46,
+       595000
+      ],
+      "S": [
+       157,
+       405000
+      ],
+      "T": [
+       123,
+       293770
+      ],
+      "F": [
+       90,
+       194500
+      ]
+     },
+     "prior": {
+      "n": 542,
+      "all": 350500,
+      "D": [
+       81,
+       550000
+      ],
+      "S": [
+       213,
+       397000
+      ],
+      "T": [
+       146,
+       305000
+      ],
+      "F": [
+       102,
+       199975
+      ]
+     }
+    },
+    {
+     "district": "SK5",
+     "council": "Stockport",
+     "council_share": 0.977,
+     "other_councils": [
+      "Tameside"
+     ],
+     "latest": {
+      "n": 302,
+      "all": 232250,
+      "D": [
+       18,
+       316500
+      ],
+      "S": [
+       135,
+       255000
+      ],
+      "T": [
+       126,
+       210500
+      ],
+      "F": [
+       23,
+       145000
+      ]
+     },
+     "prior": {
+      "n": 437,
+      "all": 220000,
+      "D": [
+       22,
+       327500
+      ],
+      "S": [
+       173,
+       248000
+      ],
+      "T": [
+       201,
+       200000
+      ],
+      "F": [
+       41,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "SK6",
+     "council": "Stockport",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 677,
+      "all": 310000,
+      "D": [
+       161,
+       475000
+      ],
+      "S": [
+       285,
+       310000
+      ],
+      "T": [
+       167,
+       262500
+      ],
+      "F": [
+       64,
+       160000
+      ]
+     },
+     "prior": {
+      "n": 884,
+      "all": 315500,
+      "D": [
+       229,
+       450000
+      ],
+      "S": [
+       401,
+       315000
+      ],
+      "T": [
+       183,
+       250000
+      ],
+      "F": [
+       71,
+       150000
+      ]
+     }
+    },
+    {
+     "district": "SK7",
+     "council": "Stockport",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 576,
+      "all": 408000,
+      "D": [
+       214,
+       624500
+      ],
+      "S": [
+       219,
+       370000
+      ],
+      "T": [
+       84,
+       275000
+      ],
+      "F": [
+       59,
+       185000
+      ]
+     },
+     "prior": {
+      "n": 843,
+      "all": 415000,
+      "D": [
+       350,
+       615000
+      ],
+      "S": [
+       284,
+       365000
+      ],
+      "T": [
+       112,
+       260000
+      ],
+      "F": [
+       97,
+       187500
+      ]
+     }
+    },
+    {
+     "district": "SK8",
+     "council": "Stockport",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 740,
+      "all": 377750,
+      "D": [
+       208,
+       523500
+      ],
+      "S": [
+       336,
+       373750
+      ],
+      "T": [
+       106,
+       300000
+      ],
+      "F": [
+       90,
+       176250
+      ]
+     },
+     "prior": {
+      "n": 1004,
+      "all": 370000,
+      "D": [
+       272,
+       481000
+      ],
+      "S": [
+       437,
+       375000
+      ],
+      "T": [
+       176,
+       290000
+      ],
+      "F": [
+       119,
+       171000
+      ]
+     }
+    },
+    {
+     "district": "SK14",
+     "council": "Tameside",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 545,
+      "all": 220000,
+      "D": [
+       88,
+       386500
+      ],
+      "S": [
+       159,
+       260000
+      ],
+      "T": [
+       249,
+       192500
+      ],
+      "F": [
+       49,
+       130000
+      ]
+     },
+     "prior": {
+      "n": 764,
+      "all": 230000,
+      "D": [
+       126,
+       395000
+      ],
+      "S": [
+       265,
+       260000
+      ],
+      "T": [
+       315,
+       190000
+      ],
+      "F": [
+       58,
+       127750
+      ]
+     }
+    },
+    {
+     "district": "SK15",
+     "council": "Tameside",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 258,
+      "all": 226500,
+      "D": [
+       50,
+       418750
+      ],
+      "S": [
+       84,
+       260000
+      ],
+      "T": [
+       103,
+       195000
+      ],
+      "F": [
+       21,
+       138750
+      ]
+     },
+     "prior": {
+      "n": 345,
+      "all": 215000,
+      "D": [
+       63,
+       430000
+      ],
+      "S": [
+       109,
+       250000
+      ],
+      "T": [
+       129,
+       178000
+      ],
+      "F": [
+       44,
+       136000
+      ]
+     }
+    },
+    {
+     "district": "SK16",
+     "council": "Tameside",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 176,
+      "all": 226000,
+      "D": [
+       28,
+       352500
+      ],
+      "S": [
+       70,
+       245000
+      ],
+      "T": [
+       72,
+       188025
+      ],
+      "F": [
+       6,
+       136000
+      ]
+     },
+     "prior": {
+      "n": 221,
+      "all": 210000,
+      "D": [
+       30,
+       335000
+      ],
+      "S": [
+       78,
+       243500
+      ],
+      "T": [
+       110,
+       170000
+      ],
+      "F": [
+       3,
+       85000
+      ]
+     }
+    },
+    {
+     "district": "WA3",
+     "council": "Wigan",
+     "council_share": 0.585,
+     "other_councils": [
+      "Warrington"
+     ],
+     "latest": {
+      "n": 534,
+      "all": 255000,
+      "D": [
+       179,
+       380000
+      ],
+      "S": [
+       228,
+       240000
+      ],
+      "T": [
+       103,
+       179950
+      ],
+      "F": [
+       24,
+       120500
+      ]
+     },
+     "prior": {
+      "n": 809,
+      "all": 255995,
+      "D": [
+       293,
+       372500
+      ],
+      "S": [
+       332,
+       240000
+      ],
+      "T": [
+       148,
+       175000
+      ],
+      "F": [
+       36,
+       105000
+      ]
+     }
+    },
+    {
+     "district": "WA14",
+     "council": "Trafford",
+     "council_share": 0.994,
+     "other_councils": [
+      "Cheshire East"
+     ],
+     "latest": {
+      "n": 413,
+      "all": 428000,
+      "D": [
+       65,
+       1115000
+      ],
+      "S": [
+       117,
+       492000
+      ],
+      "T": [
+       125,
+       406000
+      ],
+      "F": [
+       106,
+       232500
+      ]
+     },
+     "prior": {
+      "n": 535,
+      "all": 410000,
+      "D": [
+       89,
+       910000
+      ],
+      "S": [
+       127,
+       430000
+      ],
+      "T": [
+       138,
+       418000
+      ],
+      "F": [
+       181,
+       250000
+      ]
+     }
+    },
+    {
+     "district": "WA15",
+     "council": "Trafford",
+     "council_share": 0.992,
+     "other_councils": [
+      "Manchester",
+      "Cheshire East"
+     ],
+     "latest": {
+      "n": 494,
+      "all": 515000,
+      "D": [
+       120,
+       832500
+      ],
+      "S": [
+       213,
+       499000
+      ],
+      "T": [
+       106,
+       450000
+      ],
+      "F": [
+       55,
+       200100
+      ]
+     },
+     "prior": {
+      "n": 692,
+      "all": 490000,
+      "D": [
+       154,
+       832750
+      ],
+      "S": [
+       307,
+       472000
+      ],
+      "T": [
+       147,
+       431000
+      ],
+      "F": [
+       84,
+       199000
+      ]
+     }
+    },
+    {
+     "district": "WN1",
+     "council": "Wigan",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 212,
+      "all": 191300,
+      "D": [
+       34,
+       360000
+      ],
+      "S": [
+       88,
+       215000
+      ],
+      "T": [
+       69,
+       145000
+      ],
+      "F": [
+       21,
+       122000
+      ]
+     },
+     "prior": {
+      "n": 282,
+      "all": 206250,
+      "D": [
+       54,
+       336250
+      ],
+      "S": [
+       123,
+       217000
+      ],
+      "T": [
+       78,
+       143250
+      ],
+      "F": [
+       27,
+       128000
+      ]
+     }
+    },
+    {
+     "district": "WN2",
+     "council": "Wigan",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 483,
+      "all": 192000,
+      "D": [
+       94,
+       297475
+      ],
+      "S": [
+       218,
+       200000
+      ],
+      "T": [
+       154,
+       143250
+      ],
+      "F": [
+       17,
+       91000
+      ]
+     },
+     "prior": {
+      "n": 740,
+      "all": 190000,
+      "D": [
+       168,
+       294500
+      ],
+      "S": [
+       315,
+       193000
+      ],
+      "T": [
+       238,
+       145000
+      ],
+      "F": [
+       19,
+       96000
+      ]
+     }
+    },
+    {
+     "district": "WN3",
+     "council": "Wigan",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 276,
+      "all": 186000,
+      "D": [
+       47,
+       292500
+      ],
+      "S": [
+       141,
+       195000
+      ],
+      "T": [
+       81,
+       143000
+      ],
+      "F": [
+       7,
+       100000
+      ]
+     },
+     "prior": {
+      "n": 430,
+      "all": 195000,
+      "D": [
+       102,
+       277225
+      ],
+      "S": [
+       217,
+       190000
+      ],
+      "T": [
+       101,
+       145000
+      ],
+      "F": [
+       10,
+       78500
+      ]
+     }
+    },
+    {
+     "district": "WN4",
+     "council": "Wigan",
+     "council_share": 0.84,
+     "other_councils": [
+      "St Helens"
+     ],
+     "latest": {
+      "n": 300,
+      "all": 200000,
+      "D": [
+       59,
+       315000
+      ],
+      "S": [
+       169,
+       200000
+      ],
+      "T": [
+       70,
+       155000
+      ],
+      "F": [
+       2,
+       72423
+      ]
+     },
+     "prior": {
+      "n": 370,
+      "all": 190000,
+      "D": [
+       87,
+       300000
+      ],
+      "S": [
+       175,
+       190000
+      ],
+      "T": [
+       100,
+       150000
+      ],
+      "F": [
+       8,
+       95250
+      ]
+     }
+    },
+    {
+     "district": "WN5",
+     "council": "Wigan",
+     "council_share": 0.846,
+     "other_councils": [
+      "St Helens",
+      "West Lancashire"
+     ],
+     "latest": {
+      "n": 413,
+      "all": 193000,
+      "D": [
+       72,
+       331500
+      ],
+      "S": [
+       207,
+       207000
+      ],
+      "T": [
+       117,
+       145000
+      ],
+      "F": [
+       17,
+       100000
+      ]
+     },
+     "prior": {
+      "n": 591,
+      "all": 195000,
+      "D": [
+       96,
+       338750
+      ],
+      "S": [
+       298,
+       200000
+      ],
+      "T": [
+       181,
+       155000
+      ],
+      "F": [
+       16,
+       99000
+      ]
+     }
+    },
+    {
+     "district": "WN6",
+     "council": "Wigan",
+     "council_share": 0.944,
+     "other_councils": [
+      "West Lancashire"
+     ],
+     "latest": {
+      "n": 453,
+      "all": 220000,
+      "D": [
+       121,
+       399995
+      ],
+      "S": [
+       194,
+       221500
+      ],
+      "T": [
+       119,
+       155000
+      ],
+      "F": [
+       19,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 697,
+      "all": 215000,
+      "D": [
+       190,
+       340000
+      ],
+      "S": [
+       314,
+       215000
+      ],
+      "T": [
+       174,
+       148250
+      ],
+      "F": [
+       19,
+       147500
+      ]
+     }
+    },
+    {
+     "district": "WN7",
+     "council": "Wigan",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 508,
+      "all": 185000,
+      "D": [
+       79,
+       325000
+      ],
+      "S": [
+       185,
+       215000
+      ],
+      "T": [
+       203,
+       150000
+      ],
+      "F": [
+       41,
+       119950
+      ]
+     },
+     "prior": {
+      "n": 687,
+      "all": 183000,
+      "D": [
+       105,
+       312500
+      ],
+      "S": [
+       269,
+       210000
+      ],
+      "T": [
+       261,
+       140000
+      ],
+      "F": [
+       52,
+       115000
+      ]
+     }
+    }
+   ],
+   "note": "Districts are assigned to the council with most sales since 2021; districts whose main council is outside Greater Manchester are left out. The latest twelve months are short of late-registered sales."
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Bolton",
+     "avg_price": 202000,
+     "price_change_12m": 0.028,
+     "D": 375000,
+     "S": 222000,
+     "T": 166000,
+     "F": 116000,
+     "avg_rent": 908,
+     "rent_1b": 663,
+     "rent_2b": 828,
+     "rent_3b": 1005,
+     "rent_4b": 1472,
+     "rent_change_12m": 0.078,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000001/"
+    },
+    {
+     "council": "Bury",
+     "avg_price": 245000,
+     "price_change_12m": 0.033,
+     "D": 419000,
+     "S": 274000,
+     "T": 204000,
+     "F": 136000,
+     "avg_rent": 976,
+     "rent_1b": 690,
+     "rent_2b": 895,
+     "rent_3b": 1074,
+     "rent_4b": 1570,
+     "rent_change_12m": 0.017,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000002/"
+    },
+    {
+     "council": "Manchester",
+     "avg_price": 255000,
+     "price_change_12m": 0.014,
+     "D": 483000,
+     "S": 332000,
+     "T": 257000,
+     "F": 197000,
+     "avg_rent": 1386,
+     "rent_1b": 1010,
+     "rent_2b": 1244,
+     "rent_3b": 1448,
+     "rent_4b": 2032,
+     "rent_change_12m": 0.047,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000003/"
+    },
+    {
+     "council": "Oldham",
+     "avg_price": 216000,
+     "price_change_12m": 0.027,
+     "D": 380000,
+     "S": 247000,
+     "T": 183000,
+     "F": 132000,
+     "avg_rent": 954,
+     "rent_1b": 709,
+     "rent_2b": 890,
+     "rent_3b": 1081,
+     "rent_4b": 1470,
+     "rent_change_12m": 0.127,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000004/"
+    },
+    {
+     "council": "Rochdale",
+     "avg_price": 213000,
+     "price_change_12m": 0.041,
+     "D": 368000,
+     "S": 229000,
+     "T": 175000,
+     "F": 117000,
+     "avg_rent": 863,
+     "rent_1b": 627,
+     "rent_2b": 807,
+     "rent_3b": 970,
+     "rent_4b": 1390,
+     "rent_change_12m": 0.091,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000005/"
+    },
+    {
+     "council": "Salford",
+     "avg_price": 226000,
+     "price_change_12m": -0.016,
+     "D": 443000,
+     "S": 285000,
+     "T": 223000,
+     "F": 154000,
+     "avg_rent": 1177,
+     "rent_1b": 891,
+     "rent_2b": 1090,
+     "rent_3b": 1297,
+     "rent_4b": 1780,
+     "rent_change_12m": 0.03,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000006/"
+    },
+    {
+     "council": "Stockport",
+     "avg_price": 322000,
+     "price_change_12m": 0.052,
+     "D": 562000,
+     "S": 353000,
+     "T": 257000,
+     "F": 177000,
+     "avg_rent": 1130,
+     "rent_1b": 818,
+     "rent_2b": 1047,
+     "rent_3b": 1279,
+     "rent_4b": 1762,
+     "rent_change_12m": 0.057,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000007/"
+    },
+    {
+     "council": "Tameside",
+     "avg_price": 215000,
+     "price_change_12m": 0.024,
+     "D": 376000,
+     "S": 247000,
+     "T": 189000,
+     "F": 126000,
+     "avg_rent": 937,
+     "rent_1b": 688,
+     "rent_2b": 892,
+     "rent_3b": 1071,
+     "rent_4b": 1411,
+     "rent_change_12m": 0.045,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000008/"
+    },
+    {
+     "council": "Trafford",
+     "avg_price": 394000,
+     "price_change_12m": 0.047,
+     "D": 792000,
+     "S": 446000,
+     "T": 345000,
+     "F": 215000,
+     "avg_rent": 1378,
+     "rent_1b": 948,
+     "rent_2b": 1209,
+     "rent_3b": 1494,
+     "rent_4b": 2120,
+     "rent_change_12m": 0.033,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000009/"
+    },
+    {
+     "council": "Wigan",
+     "avg_price": 198000,
+     "price_change_12m": 0.04,
+     "D": 324000,
+     "S": 207000,
+     "T": 161000,
+     "F": 108000,
+     "avg_rent": 754,
+     "rent_1b": 547,
+     "rent_2b": 707,
+     "rent_3b": 847,
+     "rent_4b": 1154,
+     "rent_change_12m": 0.064,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000010/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "Central Greater Manchester",
+   "monthly": {
+    "shared": 411.58,
+    "1": 775.0,
+    "2": 875.0,
+    "3": 950.0,
+    "4": 1350.0
+   },
+   "frozen": "2026/27 rates equal those in force from 1 April 2024",
+   "freeze_source": "lha_freeze",
+   "other_brmas": [
+    {
+     "brma": "Bolton and Bury",
+     "monthly": {
+      "shared": 341.51,
+      "1": 475.0,
+      "2": 575.0,
+      "3": 700.0,
+      "4": 950.0
+     }
+    },
+    {
+     "brma": "Oldham and Rochdale",
+     "monthly": {
+      "shared": 344.83,
+      "1": 475.0,
+      "2": 577.5,
+      "3": 695.0,
+      "4": 950.0
+     }
+    },
+    {
+     "brma": "Southern Greater Manchester",
+     "monthly": {
+      "shared": 411.58,
+      "1": 625.0,
+      "2": 750.0,
+      "3": 900.0,
+      "4": 1400.0
+     }
+    },
+    {
+     "brma": "Tameside and Glossop",
+     "monthly": {
+      "shared": 321.08,
+      "1": 525.0,
+      "2": 600.0,
+      "3": 750.0,
+      "4": 1150.0
+     }
+    },
+    {
+     "brma": "Wigan",
+     "monthly": {
+      "shared": 339.83,
+      "1": 400.0,
+      "2": 500.0,
+      "3": 595.0,
+      "4": 775.0
+     }
+    }
+   ],
+   "note": "BRMA boundaries do not follow council boundaries. The comparison with market rents uses the Central Greater Manchester rates for every council."
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Bolton",
+     "mid2020": 295712,
+     "mid2025": 309732
+    },
+    {
+     "council": "Bury",
+     "mid2020": 193604,
+     "mid2025": 199271
+    },
+    {
+     "council": "Manchester",
+     "mid2020": 547340,
+     "mid2025": 588256
+    },
+    {
+     "council": "Oldham",
+     "mid2020": 242181,
+     "mid2025": 251915
+    },
+    {
+     "council": "Rochdale",
+     "mid2020": 223024,
+     "mid2025": 237641
+    },
+    {
+     "council": "Salford",
+     "mid2020": 266090,
+     "mid2025": 297004
+    },
+    {
+     "council": "Stockport",
+     "mid2020": 293851,
+     "mid2025": 304879
+    },
+    {
+     "council": "Tameside",
+     "mid2020": 230521,
+     "mid2025": 240822
+    },
+    {
+     "council": "Trafford",
+     "mid2020": 235937,
+     "mid2025": 240981
+    },
+    {
+     "council": "Wigan",
+     "mid2020": 327850,
+     "mid2025": 347089
+    }
+   ],
+   "region": {
+    "name": "North West",
+    "mid2020": 7380605,
+    "mid2025": 7772854
+   }
+  },
+  "deprivation": {
+   "source": "iod",
+   "of": 296,
+   "rows": [
+    {
+     "council": "Manchester",
+     "imd_rank_avg_score": 4,
+     "imd_avg_score": 38.677,
+     "share_lsoas_most_deprived_10pc": 0.4068,
+     "income_rank": 10,
+     "employment_rank": 32,
+     "health_rank": 5,
+     "crime_rank": 3
+    },
+    {
+     "council": "Oldham",
+     "imd_rank_avg_score": 11,
+     "imd_avg_score": 36.83,
+     "share_lsoas_most_deprived_10pc": 0.3732,
+     "income_rank": 13,
+     "employment_rank": 16,
+     "health_rank": 35,
+     "crime_rank": 8
+    },
+    {
+     "council": "Rochdale",
+     "imd_rank_avg_score": 17,
+     "imd_avg_score": 34.331,
+     "share_lsoas_most_deprived_10pc": 0.3111,
+     "income_rank": 22,
+     "employment_rank": 17,
+     "health_rank": 23,
+     "crime_rank": 6
+    },
+    {
+     "council": "Salford",
+     "imd_rank_avg_score": 24,
+     "imd_avg_score": 32.345,
+     "share_lsoas_most_deprived_10pc": 0.2547,
+     "income_rank": 35,
+     "employment_rank": 45,
+     "health_rank": 16,
+     "crime_rank": 10
+    },
+    {
+     "council": "Bolton",
+     "imd_rank_avg_score": 30,
+     "imd_avg_score": 31.41,
+     "share_lsoas_most_deprived_10pc": 0.2599,
+     "income_rank": 30,
+     "employment_rank": 31,
+     "health_rank": 53,
+     "crime_rank": 15
+    },
+    {
+     "council": "Tameside",
+     "imd_rank_avg_score": 44,
+     "imd_avg_score": 29.836,
+     "share_lsoas_most_deprived_10pc": 0.1761,
+     "income_rank": 45,
+     "employment_rank": 37,
+     "health_rank": 31,
+     "crime_rank": 14
+    },
+    {
+     "council": "Wigan",
+     "imd_rank_avg_score": 78,
+     "imd_avg_score": 25.206,
+     "share_lsoas_most_deprived_10pc": 0.155,
+     "income_rank": 102,
+     "employment_rank": 56,
+     "health_rank": 46,
+     "crime_rank": 51
+    },
+    {
+     "council": "Bury",
+     "imd_rank_avg_score": 90,
+     "imd_avg_score": 24.008,
+     "share_lsoas_most_deprived_10pc": 0.1083,
+     "income_rank": 88,
+     "employment_rank": 71,
+     "health_rank": 74,
+     "crime_rank": 60
+    },
+    {
+     "council": "Stockport",
+     "imd_rank_avg_score": 158,
+     "imd_avg_score": 18.404,
+     "share_lsoas_most_deprived_10pc": 0.0785,
+     "income_rank": 163,
+     "employment_rank": 124,
+     "health_rank": 103,
+     "crime_rank": 114
+    },
+    {
+     "council": "Trafford",
+     "imd_rank_avg_score": 201,
+     "imd_avg_score": 14.972,
+     "share_lsoas_most_deprived_10pc": 0.0432,
+     "income_rank": 189,
+     "employment_rank": 162,
+     "health_rank": 173,
+     "crime_rank": 139
+    }
+   ]
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Bolton",
+     "count": 10095,
+     "rate": 0.053
+    },
+    {
+     "council": "Bury",
+     "count": 5355,
+     "rate": 0.044
+    },
+    {
+     "council": "Manchester",
+     "count": 25390,
+     "rate": 0.06
+    },
+    {
+     "council": "Oldham",
+     "count": 10360,
+     "rate": 0.067
+    },
+    {
+     "council": "Rochdale",
+     "count": 8825,
+     "rate": 0.06
+    },
+    {
+     "council": "Salford",
+     "count": 10230,
+     "rate": 0.05
+    },
+    {
+     "council": "Stockport",
+     "count": 5720,
+     "rate": 0.031
+    },
+    {
+     "council": "Tameside",
+     "count": 7375,
+     "rate": 0.049
+    },
+    {
+     "council": "Trafford",
+     "count": 4515,
+     "rate": 0.03
+    },
+    {
+     "council": "Wigan",
+     "count": 7800,
+     "rate": 0.036
+    }
+   ],
+   "compare": [
+    {
+     "name": "North West",
+     "count": 202795,
+     "rate": 0.042
+    },
+    {
+     "name": "England",
+     "count": 1497710,
+     "rate": 0.04
+    }
+   ]
+  },
+  "homelessness": {
+   "source": "hclic",
+   "quarter": "Apr to Jun 2026",
+   "ta_date": "30 Jun 2026",
+   "rows": [
+    {
+     "council": "Bolton",
+     "assessments": 750,
+     "owed_duty": 669,
+     "prevention": 301,
+     "relief": 368,
+     "main_duty_acceptances": 84,
+     "ta_total": 216,
+     "ta_per_1000": 1.8,
+     "ta_with_children": 122,
+     "children_in_ta": 272,
+     "ta_bnb": 24,
+     "ta_nightly_paid": 36,
+     "ta_hostel": 9,
+     "ta_leased_psl": 95,
+     "ta_la_ha": 52,
+     "ta_other": 0,
+     "asylum_support_ended": 33
+    },
+    {
+     "council": "Bury",
+     "assessments": 280,
+     "owed_duty": 279,
+     "prevention": 107,
+     "relief": 172,
+     "main_duty_acceptances": 81,
+     "ta_total": 229,
+     "ta_per_1000": 2.8,
+     "ta_with_children": 175,
+     "children_in_ta": 383,
+     "ta_bnb": 43,
+     "ta_nightly_paid": 58,
+     "ta_hostel": 0,
+     "ta_leased_psl": 3,
+     "ta_la_ha": 125,
+     "ta_other": 0,
+     "asylum_support_ended": 30
+    },
+    {
+     "council": "Manchester",
+     "assessments": 1431,
+     "owed_duty": 1413,
+     "prevention": 535,
+     "relief": 878,
+     "main_duty_acceptances": 414,
+     "ta_total": 2783,
+     "ta_per_1000": 11.9,
+     "ta_with_children": 2172,
+     "children_in_ta": 5017,
+     "ta_bnb": 25,
+     "ta_nightly_paid": 22,
+     "ta_hostel": 350,
+     "ta_leased_psl": 2249,
+     "ta_la_ha": 136,
+     "ta_other": 1,
+     "asylum_support_ended": 90
+    },
+    {
+     "council": "Oldham",
+     "assessments": 299,
+     "owed_duty": 297,
+     "prevention": 97,
+     "relief": 200,
+     "main_duty_acceptances": 88,
+     "ta_total": 419,
+     "ta_per_1000": 4.4,
+     "ta_with_children": 252,
+     "children_in_ta": 557,
+     "ta_bnb": 45,
+     "ta_nightly_paid": 262,
+     "ta_hostel": 0,
+     "ta_leased_psl": 58,
+     "ta_la_ha": 51,
+     "ta_other": 3,
+     "asylum_support_ended": 38
+    },
+    {
+     "council": "Rochdale",
+     "assessments": 595,
+     "owed_duty": 573,
+     "prevention": 449,
+     "relief": 124,
+     "main_duty_acceptances": 111,
+     "ta_total": 346,
+     "ta_per_1000": 3.7,
+     "ta_with_children": 221,
+     "children_in_ta": 424,
+     "ta_bnb": 19,
+     "ta_nightly_paid": 85,
+     "ta_hostel": 51,
+     "ta_leased_psl": 35,
+     "ta_la_ha": 91,
+     "ta_other": 65,
+     "asylum_support_ended": 33
+    },
+    {
+     "council": "Salford",
+     "assessments": 902,
+     "owed_duty": 745,
+     "prevention": 320,
+     "relief": 425,
+     "main_duty_acceptances": 134,
+     "ta_total": 856,
+     "ta_per_1000": 6.8,
+     "ta_with_children": 616,
+     "children_in_ta": 1234,
+     "ta_bnb": 14,
+     "ta_nightly_paid": 596,
+     "ta_hostel": 34,
+     "ta_leased_psl": 48,
+     "ta_la_ha": 163,
+     "ta_other": 1,
+     "asylum_support_ended": 45
+    },
+    {
+     "council": "Stockport",
+     "assessments": 353,
+     "owed_duty": 352,
+     "prevention": 206,
+     "relief": 146,
+     "main_duty_acceptances": 58,
+     "ta_total": 190,
+     "ta_per_1000": 1.4,
+     "ta_with_children": 122,
+     "children_in_ta": 208,
+     "ta_bnb": 32,
+     "ta_nightly_paid": 28,
+     "ta_hostel": 67,
+     "ta_leased_psl": 4,
+     "ta_la_ha": 59,
+     "ta_other": 0,
+     "asylum_support_ended": 38
+    },
+    {
+     "council": "Tameside",
+     "assessments": 441,
+     "owed_duty": 433,
+     "prevention": 166,
+     "relief": 267,
+     "main_duty_acceptances": 116,
+     "ta_total": 418,
+     "ta_per_1000": 4.1,
+     "ta_with_children": 232,
+     "children_in_ta": 456,
+     "ta_bnb": 114,
+     "ta_nightly_paid": 196,
+     "ta_hostel": 29,
+     "ta_leased_psl": 2,
+     "ta_la_ha": 75,
+     "ta_other": 2,
+     "asylum_support_ended": 39
+    },
+    {
+     "council": "Trafford",
+     "assessments": 328,
+     "owed_duty": 326,
+     "prevention": 204,
+     "relief": 122,
+     "main_duty_acceptances": 91,
+     "ta_total": 280,
+     "ta_per_1000": 2.8,
+     "ta_with_children": 193,
+     "children_in_ta": 428,
+     "ta_bnb": 70,
+     "ta_nightly_paid": 4,
+     "ta_hostel": 7,
+     "ta_leased_psl": 49,
+     "ta_la_ha": 68,
+     "ta_other": 82,
+     "asylum_support_ended": 20
+    },
+    {
+     "council": "Wigan",
+     "assessments": 662,
+     "owed_duty": 645,
+     "prevention": 284,
+     "relief": 361,
+     "main_duty_acceptances": 92,
+     "ta_total": 257,
+     "ta_per_1000": 1.7,
+     "ta_with_children": 178,
+     "children_in_ta": 341,
+     "ta_bnb": 9,
+     "ta_nightly_paid": 0,
+     "ta_hostel": 5,
+     "ta_leased_psl": 162,
+     "ta_la_ha": 80,
+     "ta_other": 1,
+     "asylum_support_ended": 43
+    }
+   ],
+   "compare": [
+    {
+     "name": "North West",
+     "ta_total": 9550,
+     "ta_per_1000": 2.9
+    },
+    {
+     "name": "England",
+     "ta_total": 136280,
+     "ta_per_1000": 5.5
+    }
+   ],
+   "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Bolton",
+     "total": [
+      1055,
+      1096,
+      1085,
+      1097,
+      1060,
+      1067,
+      1059,
+      1037,
+      1019
+     ],
+     "dispersal": [
+      1055,
+      1096,
+      1069,
+      1074,
+      1037,
+      1036,
+      1029,
+      1007,
+      992
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Bury",
+     "total": [
+      464,
+      454,
+      444,
+      423,
+      391,
+      404,
+      389,
+      368,
+      375
+     ],
+     "dispersal": [
+      464,
+      454,
+      433,
+      415,
+      380,
+      392,
+      378,
+      359,
+      363
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Manchester",
+     "total": [
+      2084,
+      1985,
+      1720,
+      1997,
+      2108,
+      1846,
+      1606,
+      1509,
+      1715
+     ],
+     "dispersal": [
+      851,
+      782,
+      761,
+      757,
+      758,
+      763,
+      707,
+      675,
+      691
+     ],
+     "contingency": [
+      1233,
+      1203,
+      874,
+      1158,
+      1259,
+      979,
+      782,
+      708,
+      884
+     ]
+    },
+    {
+     "council": "Oldham",
+     "total": [
+      843,
+      841,
+      740,
+      779,
+      795,
+      796,
+      781,
+      733,
+      775
+     ],
+     "dispersal": [
+      683,
+      685,
+      648,
+      626,
+      639,
+      633,
+      640,
+      640,
+      646
+     ],
+     "contingency": [
+      160,
+      156,
+      80,
+      144,
+      149,
+      151,
+      114,
+      70,
+      109
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "total": [
+      825,
+      886,
+      833,
+      814,
+      731,
+      719,
+      715,
+      727,
+      757
+     ],
+     "dispersal": [
+      825,
+      886,
+      814,
+      798,
+      717,
+      703,
+      700,
+      708,
+      735
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Salford",
+     "total": [
+      730,
+      740,
+      752,
+      701,
+      692,
+      706,
+      681,
+      656,
+      685
+     ],
+     "dispersal": [
+      730,
+      740,
+      733,
+      675,
+      673,
+      686,
+      655,
+      632,
+      663
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Stockport",
+     "total": [
+      834,
+      847,
+      630,
+      718,
+      955,
+      834,
+      609,
+      664,
+      513
+     ],
+     "dispersal": [
+      184,
+      143,
+      157,
+      153,
+      145,
+      155,
+      154,
+      167,
+      172
+     ],
+     "contingency": [
+      650,
+      704,
+      470,
+      557,
+      805,
+      668,
+      443,
+      485,
+      328
+     ]
+    },
+    {
+     "council": "Tameside",
+     "total": [
+      528,
+      536,
+      535,
+      533,
+      515,
+      508,
+      506,
+      488,
+      519
+     ],
+     "dispersal": [
+      528,
+      536,
+      531,
+      529,
+      513,
+      505,
+      498,
+      477,
+      509
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Trafford",
+     "total": [
+      159,
+      381,
+      360,
+      419,
+      474,
+      407,
+      258,
+      165,
+      205
+     ],
+     "dispersal": [
+      83,
+      75,
+      75,
+      70,
+      70,
+      82,
+      83,
+      74,
+      80
+     ],
+     "contingency": [
+      76,
+      306,
+      282,
+      345,
+      401,
+      323,
+      167,
+      81,
+      117
+     ]
+    },
+    {
+     "council": "Wigan",
+     "total": [
+      1239,
+      1218,
+      1198,
+      1207,
+      1220,
+      1189,
+      1188,
+      1193,
+      1248
+     ],
+     "dispersal": [
+      1239,
+      1218,
+      1193,
+      1202,
+      1211,
+      1183,
+      1178,
+      1183,
+      1235
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "region": {
+    "name": "North West",
+    "dispersal": [
+     16647,
+     16534,
+     16610,
+     16820,
+     16497,
+     16614,
+     16447,
+     16349,
+     16699
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Bolton",
+     "households": 21479,
+     "b1": 10895,
+     "b2": 5766,
+     "b3": 3299,
+     "b4plus": 1519,
+     "with_children": null,
+     "reasonable_preference": 980,
+     "rp_homeless": 339
+    },
+    {
+     "council": "Bury",
+     "households": 3035,
+     "b1": 1534,
+     "b2": 799,
+     "b3": 565,
+     "b4plus": 137,
+     "with_children": null,
+     "reasonable_preference": 2174,
+     "rp_homeless": 164
+    },
+    {
+     "council": "Manchester",
+     "households": 19406,
+     "b1": 8407,
+     "b2": 5595,
+     "b3": 3855,
+     "b4plus": 1549,
+     "with_children": 10018,
+     "reasonable_preference": 11389,
+     "rp_homeless": 1419
+    },
+    {
+     "council": "Oldham",
+     "households": 7885,
+     "b1": 3067,
+     "b2": 2017,
+     "b3": 1760,
+     "b4plus": 1041,
+     "with_children": 4818,
+     "reasonable_preference": 7671,
+     "rp_homeless": 1699
+    },
+    {
+     "council": "Rochdale",
+     "households": 7892,
+     "b1": 3407,
+     "b2": 2311,
+     "b3": 1434,
+     "b4plus": 740,
+     "with_children": null,
+     "reasonable_preference": 2710,
+     "rp_homeless": 398
+    },
+    {
+     "council": "Salford",
+     "households": 4565,
+     "b1": 2224,
+     "b2": 1273,
+     "b3": 842,
+     "b4plus": 226,
+     "with_children": null,
+     "reasonable_preference": 737,
+     "rp_homeless": 218
+    },
+    {
+     "council": "Stockport",
+     "households": 8208,
+     "b1": 5094,
+     "b2": 2149,
+     "b3": 856,
+     "b4plus": 109,
+     "with_children": null,
+     "reasonable_preference": 3482,
+     "rp_homeless": 0
+    },
+    {
+     "council": "Tameside",
+     "households": 1215,
+     "b1": 505,
+     "b2": 381,
+     "b3": 241,
+     "b4plus": 88,
+     "with_children": 598,
+     "reasonable_preference": 1055,
+     "rp_homeless": 68
+    },
+    {
+     "council": "Trafford",
+     "households": 5246,
+     "b1": 3002,
+     "b2": 1223,
+     "b3": 723,
+     "b4plus": 298,
+     "with_children": 1977,
+     "reasonable_preference": 1112,
+     "rp_homeless": 80
+    },
+    {
+     "council": "Wigan",
+     "households": 10295,
+     "b1": 6049,
+     "b2": 2712,
+     "b3": 1159,
+     "b4plus": 359,
+     "with_children": 3789,
+     "reasonable_preference": 3397,
+     "rp_homeless": 692
+    }
+   ]
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Bolton",
+     "la_owned_in_area": 0,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Bury",
+     "la_owned_in_area": 7673,
+     "hra_stock": 7667,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 5,
+     "rtb_sales": 46,
+     "note": ""
+    },
+    {
+     "council": "Manchester",
+     "la_owned_in_area": 15086,
+     "hra_stock": 15098,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 41,
+     "rtb_sales": 136,
+     "note": ""
+    },
+    {
+     "council": "Oldham",
+     "la_owned_in_area": 2083,
+     "hra_stock": 2083,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 0,
+     "rtb_sales": 0,
+     "note": ""
+    },
+    {
+     "council": "Rochdale",
+     "la_owned_in_area": 64,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Salford",
+     "la_owned_in_area": 1207,
+     "hra_stock": 1207,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 0,
+     "rtb_sales": 2,
+     "note": ""
+    },
+    {
+     "council": "Stockport",
+     "la_owned_in_area": 10958,
+     "hra_stock": 10880,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 3,
+     "rtb_sales": 42,
+     "note": ""
+    },
+    {
+     "council": "Tameside",
+     "la_owned_in_area": 0,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Trafford",
+     "la_owned_in_area": 29,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Wigan",
+     "la_owned_in_area": 21318,
+     "hra_stock": 21311,
+     "hra_new_builds": 79,
+     "hra_acquisitions": 2,
+     "rtb_sales": 99,
+     "note": ""
+    }
+   ]
+  },
+  "rp_stock": {
+   "source": "prp",
+   "years": [
+    2017,
+    2025,
+    2026
+   ],
+   "rows": [
+    {
+     "council": "Bolton",
+     "rental": [
+      25606,
+      25606,
+      25734
+     ],
+     "general_needs": [
+      21117,
+      21188,
+      21305
+     ],
+     "supported": [
+      692,
+      725,
+      733
+     ],
+     "older_people": [
+      3797,
+      3693,
+      3696
+     ],
+     "avg_gn_net_rent_week": [
+      78.36,
+      96.08,
+      98.89
+     ]
+    },
+    {
+     "council": "Bury",
+     "rental": [
+      4746,
+      5121,
+      5303
+     ],
+     "general_needs": [
+      3819,
+      3962,
+      4057
+     ],
+     "supported": [
+      370,
+      530,
+      617
+     ],
+     "older_people": [
+      557,
+      629,
+      629
+     ],
+     "avg_gn_net_rent_week": [
+      82.65,
+      101.19,
+      104.21
+     ]
+    },
+    {
+     "council": "Manchester",
+     "rental": [
+      51354,
+      52114,
+      52271
+     ],
+     "general_needs": [
+      46539,
+      46731,
+      46749
+     ],
+     "supported": [
+      1551,
+      1976,
+      2114
+     ],
+     "older_people": [
+      3264,
+      3407,
+      3408
+     ],
+     "avg_gn_net_rent_week": [
+      82.54,
+      100.57,
+      103.63
+     ]
+    },
+    {
+     "council": "Oldham",
+     "rental": [
+      18714,
+      18685,
+      18636
+     ],
+     "general_needs": [
+      17518,
+      17309,
+      17189
+     ],
+     "supported": [
+      519,
+      606,
+      657
+     ],
+     "older_people": [
+      677,
+      770,
+      790
+     ],
+     "avg_gn_net_rent_week": [
+      77.95,
+      95.56,
+      98.36
+     ]
+    },
+    {
+     "council": "Rochdale",
+     "rental": [
+      20949,
+      20695,
+      20645
+     ],
+     "general_needs": [
+      18386,
+      17972,
+      17883
+     ],
+     "supported": [
+      519,
+      762,
+      766
+     ],
+     "older_people": [
+      2044,
+      1961,
+      1996
+     ],
+     "avg_gn_net_rent_week": [
+      76.53,
+      94.09,
+      96.83
+     ]
+    },
+    {
+     "council": "Salford",
+     "rental": [
+      30127,
+      30311,
+      30080
+     ],
+     "general_needs": [
+      27179,
+      27057,
+      26833
+     ],
+     "supported": [
+      1614,
+      1927,
+      1919
+     ],
+     "older_people": [
+      1334,
+      1327,
+      1328
+     ],
+     "avg_gn_net_rent_week": [
+      79.26,
+      96.61,
+      99.6
+     ]
+    },
+    {
+     "council": "Stockport",
+     "rental": [
+      6053,
+      6727,
+      7005
+     ],
+     "general_needs": [
+      4327,
+      4936,
+      5158
+     ],
+     "supported": [
+      403,
+      608,
+      621
+     ],
+     "older_people": [
+      1323,
+      1183,
+      1226
+     ],
+     "avg_gn_net_rent_week": [
+      84.42,
+      103.57,
+      107.08
+     ]
+    },
+    {
+     "council": "Tameside",
+     "rental": [
+      22221,
+      22598,
+      22754
+     ],
+     "general_needs": [
+      20105,
+      20382,
+      20374
+     ],
+     "supported": [
+      516,
+      866,
+      931
+     ],
+     "older_people": [
+      1600,
+      1350,
+      1449
+     ],
+     "avg_gn_net_rent_week": [
+      83.21,
+      100.11,
+      102.84
+     ]
+    },
+    {
+     "council": "Trafford",
+     "rental": [
+      15527,
+      15649,
+      15585
+     ],
+     "general_needs": [
+      11748,
+      11882,
+      11946
+     ],
+     "supported": [
+      430,
+      393,
+      402
+     ],
+     "older_people": [
+      3349,
+      3374,
+      3237
+     ],
+     "avg_gn_net_rent_week": [
+      89.19,
+      108.64,
+      111.94
+     ]
+    },
+    {
+     "council": "Wigan",
+     "rental": [
+      3582,
+      4912,
+      5359
+     ],
+     "general_needs": [
+      2005,
+      3163,
+      3503
+     ],
+     "supported": [
+      587,
+      794,
+      869
+     ],
+     "older_people": [
+      990,
+      955,
+      987
+     ],
+     "avg_gn_net_rent_week": [
+      80.28,
+      97.29,
+      99.9
+     ]
+    }
+   ],
+   "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "GM",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6053182045",
+     "type": "Award",
+     "title": "A Foyer Provision",
+     "buyer": "Manchester City Council",
+     "supplier": "Mosscare St Vincent'S Housing Group Limited",
+     "value": 1740000,
+     "published": "10 Dec 2026",
+     "amended": "None",
+     "start": "1 Feb 2027",
+     "end": "31 Jan 2032",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6053182045?utm_source=mcp"
+    },
+    {
+     "id": "6046636279",
+     "type": "Award",
+     "title": "GMCA1982 Safe Transitions - New Community Guidance",
+     "buyer": "Greater Manchester Combined Authority",
+     "supplier": "Refugee Action",
+     "value": 366794.26,
+     "published": "25 Nov 2026",
+     "amended": "None",
+     "start": "1 Oct 2026",
+     "end": "31 Mar 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6046636279?utm_source=mcp"
+    },
+    {
+     "id": "6045034707",
+     "type": "Award",
+     "title": "GMCA1983 Safe Transitions - Refugee Lodging Scheme",
+     "buyer": "Greater Manchester Combined Authority",
+     "supplier": "Greater Together Manchester",
+     "value": 337527.68,
+     "published": "22 Nov 2026",
+     "amended": "None",
+     "start": "14 Sep 2026",
+     "end": "31 Mar 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6045034707?utm_source=mcp"
+    },
+    {
+     "id": "6038054959",
+     "type": "Award",
+     "title": "Framework GM Empty Homes TA Leasing Programme",
+     "buyer": "Rochdale Borough Council",
+     "supplier": "CarePoint HC Ltd",
+     "value": 3500000,
+     "published": "4 Nov 2026",
+     "amended": "None",
+     "start": "8 Oct 2026",
+     "end": "4 Oct 2030",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6038054959?utm_source=mcp"
+    },
+    {
+     "id": "6038027663",
+     "type": "Award",
+     "title": "Family Dispersed Temporary Accommodation and Support Services",
+     "buyer": "Rochdale Borough Council",
+     "supplier": "Stepping Stone Projects",
+     "value": 77933,
+     "published": "4 Nov 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "31 Mar 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6038027663?utm_source=mcp"
+    },
+    {
+     "id": "6037484853",
+     "type": "Award",
+     "title": "Homeless Family Leasing Scheme (HFLS) Management and Support Services",
+     "buyer": "Rochdale Borough Council",
+     "supplier": "The Bond Board",
+     "value": 370352,
+     "published": "3 Nov 2026",
+     "amended": "None",
+     "start": "15 Jul 2026",
+     "end": "31 Mar 2028",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6037484853?utm_source=mcp"
+    },
+    {
+     "id": "6037485195",
+     "type": "Award",
+     "title": "GMCA 1981 - Restricted Eligibility Support Services",
+     "buyer": "Greater Manchester Combined Authority",
+     "supplier": "Greater Manchester Immigration Aid Unit, The Booth Centre",
+     "value": 1296229,
+     "published": "3 Nov 2026",
+     "amended": "None",
+     "start": "1 Oct 2026",
+     "end": "31 Mar 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6037485195?utm_source=mcp"
+    },
+    {
+     "id": "6037162822",
+     "type": "Award",
+     "title": "Rough Sleeping Outreach and Navigator Procurement",
+     "buyer": "Oldham Metropolitan Borough Council",
+     "supplier": "The Sanctuary Trust Limited",
+     "value": 480000,
+     "published": "2 Nov 2026",
+     "amended": "None",
+     "start": "1 Dec 2026",
+     "end": "17 Dec 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6037162822?utm_source=mcp"
+    },
+    {
+     "id": "6037135738",
+     "type": "Award",
+     "title": "A Bed for Every Night (ABEN) Dispersed Accommodation and Support Services",
+     "buyer": "Rochdale Borough Council",
+     "supplier": "Stepping Stone Projects",
+     "value": 458992,
+     "published": "2 Nov 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "31 Mar 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6037135738?utm_source=mcp"
+    },
+    {
+     "id": "6037095841",
+     "type": "Award",
+     "title": "ABEN Supported Hostel Accommodation and Services",
+     "buyer": "Rochdale Borough Council",
+     "supplier": "The Sanctuary Trust Limited",
+     "value": 350659,
+     "published": "2 Nov 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "31 Mar 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6037095841?utm_source=mcp"
+    }
+   ]
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6045702023",
+     "title": "Open Framework for Prevention Accommodation and Housing Support Services",
+     "buyer": "Rochdale Borough Council",
+     "stage": "Not stated",
+     "value": 5310000,
+     "published": "23 Nov 2026",
+     "amended": "None",
+     "deadline": "5 Jan 2027",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6045702023?utm_source=mcp"
+    },
+    {
+     "id": "6044604721",
+     "title": "Extra Care Housing Support Services",
+     "buyer": "Oldham Metropolitan Borough Council",
+     "stage": "Not stated",
+     "value": 13200000,
+     "published": "20 Nov 2026",
+     "amended": "None",
+     "deadline": "18 Dec 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6044604721?utm_source=mcp"
+    },
+    {
+     "id": "6041558835",
+     "title": "GMCA 1769:Regional Care Cooperative Supported Accommodation",
+     "buyer": "Greater Manchester Combined Authority",
+     "stage": "Not stated",
+     "value": null,
+     "published": "13 Nov 2026",
+     "amended": "None",
+     "deadline": "11 Jan 2027",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6041558835?utm_source=mcp"
+    },
+    {
+     "id": "6041062065",
+     "title": "Provision of Extra Care Housing Support Services within Oldham's Extra Care Housing Schemes",
+     "buyer": "Oldham Metropolitan Borough Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "12 Nov 2026",
+     "amended": "None",
+     "deadline": "18 Dec 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6041062065?utm_source=mcp"
+    },
+    {
+     "id": "6038083516",
+     "title": "Community Domestic Abuse Support Service",
+     "buyer": "Stockport Metropolitan Borough Council",
+     "stage": "Not stated",
+     "value": 4025000,
+     "published": "4 Nov 2026",
+     "amended": "None",
+     "deadline": "3 Dec 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6038083516?utm_source=mcp"
+    },
+    {
+     "id": "6037162523",
+     "title": "Temporary Accommodation & Homelessness Supported Housing Framework Soft Market Engagement",
+     "buyer": "Rochdale Borough Council",
+     "stage": "Preliminary market engagement",
+     "value": null,
+     "published": "2 Nov 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6037162523?utm_source=mcp"
+    },
+    {
+     "id": "6032389467",
+     "title": "Emergency Out of Hours (Housing Options)",
+     "buyer": "Oldham Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "21 Oct 2026",
+     "amended": "None",
+     "deadline": "16 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6032389467?utm_source=mcp"
+    },
+    {
+     "id": "6031021323",
+     "title": "Out of Hours emergency housing options telephone service",
+     "buyer": "Oldham Metropolitan Borough Council",
+     "stage": "Not stated",
+     "value": 625000,
+     "published": "19 Oct 2026",
+     "amended": "19 Oct 2026",
+     "deadline": "16 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6031021323?utm_source=mcp"
+    },
+    {
+     "id": "6028450457",
+     "title": "GMCA 2201: NW Regional Children's Services Contract",
+     "buyer": "Greater Manchester Combined Authority",
+     "stage": "Not stated",
+     "value": 13891659564,
+     "published": "9 Oct 2026",
+     "amended": "13 Oct 2026",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6028450457?utm_source=mcp"
+    },
+    {
+     "id": "6029218063",
+     "title": "Provision of Single Homelessness Prevention Service (Rochdale)",
+     "buyer": "Rochdale Borough Council",
+     "stage": "Not stated",
+     "value": 850000,
+     "published": "9 Oct 2026",
+     "amended": "14 Oct 2026",
+     "deadline": "5 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6029218063?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Land Registry lag",
+   "status": "Price Paid runs to 29 Oct 2026; late registrations will add to the latest twelve months."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Main BRMA by council",
+   "status": "BRMA boundaries do not follow council boundaries; the market rent comparison uses the Central Greater Manchester rates throughout."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  }
+ ]
+}

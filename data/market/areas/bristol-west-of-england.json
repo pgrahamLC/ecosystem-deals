@@ -1,0 +1,3568 @@
+{
+ "key": "bristol-west-of-england",
+ "name": "Bristol and West of England",
+ "region": "South West",
+ "postcode_area": "BS, BA",
+ "forecast_area": "BS",
+ "brma": "Bristol",
+ "districts_spec": "BS1-BS49, BA1-BA16, GL9, GL12",
+ "councils": [
+  {
+   "code": "E06000023",
+   "name": "Bristol"
+  },
+  {
+   "code": "E06000025",
+   "name": "South Gloucestershire"
+  },
+  {
+   "code": "E06000024",
+   "name": "North Somerset"
+  },
+  {
+   "code": "E06000022",
+   "name": "Bath and North East Somerset"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Bristol and West of England (Bristol, South Gloucestershire, North Somerset, Bath and North East Somerset). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ppd": {
+   "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+   "publisher": "HM Land Registry",
+   "published": null,
+   "period": "1 Jan 2021 to 30 Oct 2026 (latest registered sale)",
+   "retrieved": "2026-12-14",
+   "url": "https://landregistry.data.gov.uk/app/ppd",
+   "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+  },
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000023/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027",
+   "publisher": "DWP",
+   "published": "2026-01-30",
+   "period": "2026/27",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+  },
+  "hclic": {
+   "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+   "publisher": "MHCLG",
+   "published": "2026-11-26",
+   "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+   "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "lahs": {
+   "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+   "publisher": "MHCLG",
+   "published": "2026-06-25",
+   "period": "31 Mar 2025 and year 2024-25",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+   "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+  },
+  "prp": {
+   "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+   "publisher": "Regulator of Social Housing",
+   "published": "2026-10-27",
+   "period": "31 Mar 2017 to 31 Mar 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+   "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+  },
+  "iod": {
+   "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+   "publisher": "MHCLG",
+   "published": "2025-11-17",
+   "period": "IoD 2025",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+   "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E06000023,E06000025,E06000024,E06000022,E12000009,E92000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E06000023,E06000025,E06000024,E06000022,E12000009,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region BRS",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "year": 2021,
+     "n": 23287,
+     "all": 315000,
+     "D": [
+      4673,
+      450000
+     ],
+     "S": [
+      5858,
+      313000
+     ],
+     "T": [
+      7560,
+      300000
+     ],
+     "F": [
+      5196,
+      220000
+     ]
+    },
+    {
+     "year": 2022,
+     "n": 19086,
+     "all": 338000,
+     "D": [
+      3557,
+      495000
+     ],
+     "S": [
+      4834,
+      348000
+     ],
+     "T": [
+      5775,
+      330000
+     ],
+     "F": [
+      4920,
+      232500
+     ]
+    },
+    {
+     "year": 2023,
+     "n": 15424,
+     "all": 340000,
+     "D": [
+      2882,
+      515000
+     ],
+     "S": [
+      3915,
+      350000
+     ],
+     "T": [
+      4806,
+      330000
+     ],
+     "F": [
+      3821,
+      235000
+     ]
+    },
+    {
+     "year": 2024,
+     "n": 16382,
+     "all": 342500,
+     "D": [
+      3176,
+      500000
+     ],
+     "S": [
+      4244,
+      350000
+     ],
+     "T": [
+      5012,
+      335000
+     ],
+     "F": [
+      3950,
+      235000
+     ]
+    },
+    {
+     "year": 2025,
+     "n": 17825,
+     "all": 347000,
+     "D": [
+      3410,
+      500000
+     ],
+     "S": [
+      4765,
+      350000
+     ],
+     "T": [
+      5761,
+      333550
+     ],
+     "F": [
+      3889,
+      235000
+     ]
+    },
+    {
+     "year": "Latest 12 months",
+     "n": 13482,
+     "all": 350000,
+     "D": [
+      2445,
+      500000
+     ],
+     "S": [
+      3604,
+      356750
+     ],
+     "T": [
+      4594,
+      335000
+     ],
+     "F": [
+      2839,
+      235000
+     ]
+    }
+   ]
+  },
+  "council_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "council": "Bristol",
+     "year": 2021,
+     "n": 8487,
+     "all": 310000,
+     "D": [
+      404,
+      491000
+     ],
+     "S": [
+      1722,
+      321995
+     ],
+     "T": [
+      3635,
+      334000
+     ],
+     "F": [
+      2726,
+      245250
+     ]
+    },
+    {
+     "council": "Bristol",
+     "year": 2022,
+     "n": 7021,
+     "all": 335000,
+     "D": [
+      338,
+      520500
+     ],
+     "S": [
+      1463,
+      355000
+     ],
+     "T": [
+      2831,
+      365000
+     ],
+     "F": [
+      2389,
+      255000
+     ]
+    },
+    {
+     "council": "Bristol",
+     "year": 2023,
+     "n": 5769,
+     "all": 335000,
+     "D": [
+      286,
+      562000
+     ],
+     "S": [
+      1151,
+      354000
+     ],
+     "T": [
+      2361,
+      365000
+     ],
+     "F": [
+      1971,
+      260000
+     ]
+    },
+    {
+     "council": "Bristol",
+     "year": 2024,
+     "n": 5889,
+     "all": 340000,
+     "D": [
+      261,
+      585000
+     ],
+     "S": [
+      1198,
+      370000
+     ],
+     "T": [
+      2392,
+      375000
+     ],
+     "F": [
+      2038,
+      255000
+     ]
+    },
+    {
+     "council": "Bristol",
+     "year": 2025,
+     "n": 6360,
+     "all": 350000,
+     "D": [
+      318,
+      542165
+     ],
+     "S": [
+      1425,
+      367000
+     ],
+     "T": [
+      2658,
+      377500
+     ],
+     "F": [
+      1959,
+      265000
+     ]
+    },
+    {
+     "council": "Bristol",
+     "year": "Latest 12 months",
+     "n": 5004,
+     "all": 353800,
+     "D": [
+      260,
+      529500
+     ],
+     "S": [
+      1078,
+      370630
+     ],
+     "T": [
+      2214,
+      380250
+     ],
+     "F": [
+      1452,
+      260000
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "year": 2021,
+     "n": 5714,
+     "all": 308750,
+     "D": [
+      1529,
+      445000
+     ],
+     "S": [
+      1776,
+      312000
+     ],
+     "T": [
+      1654,
+      265000
+     ],
+     "F": [
+      755,
+      187500
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "year": 2022,
+     "n": 4774,
+     "all": 335000,
+     "D": [
+      1146,
+      495000
+     ],
+     "S": [
+      1545,
+      349995
+     ],
+     "T": [
+      1256,
+      300000
+     ],
+     "F": [
+      827,
+      213995
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "year": 2023,
+     "n": 3957,
+     "all": 339995,
+     "D": [
+      971,
+      510000
+     ],
+     "S": [
+      1293,
+      350000
+     ],
+     "T": [
+      1091,
+      296000
+     ],
+     "F": [
+      602,
+      210000
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "year": 2024,
+     "n": 4295,
+     "all": 342500,
+     "D": [
+      1158,
+      490625
+     ],
+     "S": [
+      1360,
+      350000
+     ],
+     "T": [
+      1140,
+      295000
+     ],
+     "F": [
+      637,
+      210000
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "year": 2025,
+     "n": 4572,
+     "all": 340000,
+     "D": [
+      1113,
+      500000
+     ],
+     "S": [
+      1447,
+      355000
+     ],
+     "T": [
+      1362,
+      299950
+     ],
+     "F": [
+      650,
+      206000
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "year": "Latest 12 months",
+     "n": 3449,
+     "all": 340000,
+     "D": [
+      823,
+      500000
+     ],
+     "S": [
+      1112,
+      355000
+     ],
+     "T": [
+      1067,
+      300000
+     ],
+     "F": [
+      447,
+      195500
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "year": 2021,
+     "n": 5362,
+     "all": 300000,
+     "D": [
+      1866,
+      420000
+     ],
+     "S": [
+      1472,
+      288498
+     ],
+     "T": [
+      1075,
+      247500
+     ],
+     "F": [
+      949,
+      179000
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "year": 2022,
+     "n": 4349,
+     "all": 318995,
+     "D": [
+      1388,
+      457500
+     ],
+     "S": [
+      1144,
+      320000
+     ],
+     "T": [
+      795,
+      280000
+     ],
+     "F": [
+      1022,
+      180000
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "year": 2023,
+     "n": 3257,
+     "all": 322000,
+     "D": [
+      1058,
+      468750
+     ],
+     "S": [
+      897,
+      319000
+     ],
+     "T": [
+      585,
+      270000
+     ],
+     "F": [
+      717,
+      189950
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "year": 2024,
+     "n": 3629,
+     "all": 315000,
+     "D": [
+      1202,
+      457250
+     ],
+     "S": [
+      1034,
+      310000
+     ],
+     "T": [
+      664,
+      260750
+     ],
+     "F": [
+      729,
+      188000
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "year": 2025,
+     "n": 4040,
+     "all": 320000,
+     "D": [
+      1330,
+      465000
+     ],
+     "S": [
+      1159,
+      310000
+     ],
+     "T": [
+      841,
+      265000
+     ],
+     "F": [
+      710,
+      180000
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "year": "Latest 12 months",
+     "n": 2950,
+     "all": 324750,
+     "D": [
+      911,
+      470000
+     ],
+     "S": [
+      886,
+      321750
+     ],
+     "T": [
+      632,
+      275000
+     ],
+     "F": [
+      521,
+      185000
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "year": 2021,
+     "n": 3724,
+     "all": 365750,
+     "D": [
+      874,
+      530000
+     ],
+     "S": [
+      888,
+      348500
+     ],
+     "T": [
+      1196,
+      340000
+     ],
+     "F": [
+      766,
+      280000
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "year": 2022,
+     "n": 2942,
+     "all": 386713,
+     "D": [
+      685,
+      599995
+     ],
+     "S": [
+      682,
+      375000
+     ],
+     "T": [
+      893,
+      365000
+     ],
+     "F": [
+      682,
+      290000
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "year": 2023,
+     "n": 2441,
+     "all": 394000,
+     "D": [
+      567,
+      612100
+     ],
+     "S": [
+      574,
+      399375
+     ],
+     "T": [
+      769,
+      356000
+     ],
+     "F": [
+      531,
+      270000
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "year": 2024,
+     "n": 2569,
+     "all": 400000,
+     "D": [
+      555,
+      632250
+     ],
+     "S": [
+      652,
+      387500
+     ],
+     "T": [
+      816,
+      370000
+     ],
+     "F": [
+      546,
+      281500
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "year": 2025,
+     "n": 2853,
+     "all": 400000,
+     "D": [
+      649,
+      595000
+     ],
+     "S": [
+      734,
+      394500
+     ],
+     "T": [
+      900,
+      375000
+     ],
+     "F": [
+      570,
+      275000
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "year": "Latest 12 months",
+     "n": 2079,
+     "all": 380000,
+     "D": [
+      451,
+      550000
+     ],
+     "S": [
+      528,
+      395000
+     ],
+     "T": [
+      681,
+      350000
+     ],
+     "F": [
+      419,
+      282500
+     ]
+    }
+   ]
+  },
+  "districts": {
+   "source": "ppd",
+   "latest": "1 Nov 2025 to 30 Oct 2026",
+   "prior": "1 Nov 2024 to 31 Oct 2025",
+   "rows": [
+    {
+     "district": "BA1",
+     "council": "Bath and North East Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 501,
+      "all": 450000,
+      "D": [
+       66,
+       840000
+      ],
+      "S": [
+       89,
+       535500
+      ],
+      "T": [
+       160,
+       450000
+      ],
+      "F": [
+       186,
+       314000
+      ]
+     },
+     "prior": {
+      "n": 684,
+      "all": 477500,
+      "D": [
+       102,
+       825500
+      ],
+      "S": [
+       120,
+       543500
+      ],
+      "T": [
+       217,
+       500000
+      ],
+      "F": [
+       245,
+       316500
+      ]
+     }
+    },
+    {
+     "district": "BA2",
+     "council": "Bath and North East Somerset",
+     "council_share": 0.963,
+     "other_councils": [
+      "Somerset",
+      "Wiltshire"
+     ],
+     "latest": {
+      "n": 764,
+      "all": 406250,
+      "D": [
+       153,
+       645000
+      ],
+      "S": [
+       180,
+       404375
+      ],
+      "T": [
+       281,
+       379000
+      ],
+      "F": [
+       150,
+       313750
+      ]
+     },
+     "prior": {
+      "n": 1054,
+      "all": 433000,
+      "D": [
+       213,
+       660000
+      ],
+      "S": [
+       254,
+       432500
+      ],
+      "T": [
+       406,
+       415000
+      ],
+      "F": [
+       181,
+       315000
+      ]
+     }
+    },
+    {
+     "district": "BA3",
+     "council": "Bath and North East Somerset",
+     "council_share": 0.673,
+     "other_councils": [
+      "Somerset"
+     ],
+     "latest": {
+      "n": 429,
+      "all": 302500,
+      "D": [
+       136,
+       417500
+      ],
+      "S": [
+       125,
+       310000
+      ],
+      "T": [
+       139,
+       257000
+      ],
+      "F": [
+       29,
+       157500
+      ]
+     },
+     "prior": {
+      "n": 596,
+      "all": 300000,
+      "D": [
+       189,
+       450000
+      ],
+      "S": [
+       198,
+       295000
+      ],
+      "T": [
+       163,
+       259950
+      ],
+      "F": [
+       46,
+       170000
+      ]
+     }
+    },
+    {
+     "district": "BS1",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 157,
+      "all": 300000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       1,
+       1400000
+      ],
+      "T": [
+       7,
+       695000
+      ],
+      "F": [
+       149,
+       290000
+      ]
+     },
+     "prior": {
+      "n": 216,
+      "all": 310500,
+      "D": [
+       1,
+       665000
+      ],
+      "S": [
+       1,
+       690000
+      ],
+      "T": [
+       9,
+       625000
+      ],
+      "F": [
+       205,
+       300000
+      ]
+     }
+    },
+    {
+     "district": "BS2",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 153,
+      "all": 312000,
+      "D": [
+       1,
+       557500
+      ],
+      "S": [
+       7,
+       432300
+      ],
+      "T": [
+       67,
+       412000
+      ],
+      "F": [
+       78,
+       249000
+      ]
+     },
+     "prior": {
+      "n": 214,
+      "all": 285000,
+      "D": [
+       2,
+       564000
+      ],
+      "S": [
+       4,
+       528000
+      ],
+      "T": [
+       79,
+       425000
+      ],
+      "F": [
+       129,
+       230000
+      ]
+     }
+    },
+    {
+     "district": "BS3",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 625,
+      "all": 412000,
+      "D": [
+       3,
+       470000
+      ],
+      "S": [
+       63,
+       475000
+      ],
+      "T": [
+       370,
+       445840
+      ],
+      "F": [
+       189,
+       252000
+      ]
+     },
+     "prior": {
+      "n": 831,
+      "all": 390000,
+      "D": [
+       12,
+       422750
+      ],
+      "S": [
+       91,
+       450000
+      ],
+      "T": [
+       436,
+       435000
+      ],
+      "F": [
+       292,
+       260000
+      ]
+     }
+    },
+    {
+     "district": "BS4",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 551,
+      "all": 355000,
+      "D": [
+       22,
+       455000
+      ],
+      "S": [
+       133,
+       344000
+      ],
+      "T": [
+       314,
+       385000
+      ],
+      "F": [
+       82,
+       195000
+      ]
+     },
+     "prior": {
+      "n": 719,
+      "all": 322500,
+      "D": [
+       21,
+       400000
+      ],
+      "S": [
+       185,
+       325000
+      ],
+      "T": [
+       356,
+       367250
+      ],
+      "F": [
+       157,
+       215000
+      ]
+     }
+    },
+    {
+     "district": "BS5",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 651,
+      "all": 340000,
+      "D": [
+       23,
+       375000
+      ],
+      "S": [
+       73,
+       360000
+      ],
+      "T": [
+       426,
+       355248
+      ],
+      "F": [
+       129,
+       210000
+      ]
+     },
+     "prior": {
+      "n": 763,
+      "all": 339000,
+      "D": [
+       26,
+       413500
+      ],
+      "S": [
+       81,
+       346000
+      ],
+      "T": [
+       518,
+       350000
+      ],
+      "F": [
+       138,
+       210000
+      ]
+     }
+    },
+    {
+     "district": "BS6",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 364,
+      "all": 421488,
+      "D": [
+       15,
+       812999
+      ],
+      "S": [
+       42,
+       830500
+      ],
+      "T": [
+       98,
+       708000
+      ],
+      "F": [
+       209,
+       325000
+      ]
+     },
+     "prior": {
+      "n": 525,
+      "all": 473650,
+      "D": [
+       16,
+       876500
+      ],
+      "S": [
+       88,
+       926250
+      ],
+      "T": [
+       134,
+       700000
+      ],
+      "F": [
+       287,
+       345000
+      ]
+     }
+    },
+    {
+     "district": "BS7",
+     "council": "Bristol",
+     "council_share": 0.938,
+     "other_councils": [
+      "South Gloucestershire"
+     ],
+     "latest": {
+      "n": 460,
+      "all": 425000,
+      "D": [
+       18,
+       547500
+      ],
+      "S": [
+       92,
+       418000
+      ],
+      "T": [
+       246,
+       482000
+      ],
+      "F": [
+       104,
+       259625
+      ]
+     },
+     "prior": {
+      "n": 559,
+      "all": 425000,
+      "D": [
+       18,
+       655000
+      ],
+      "S": [
+       126,
+       432750
+      ],
+      "T": [
+       293,
+       475000
+      ],
+      "F": [
+       122,
+       254500
+      ]
+     }
+    },
+    {
+     "district": "BS8",
+     "council": "Bristol",
+     "council_share": 0.884,
+     "other_councils": [
+      "North Somerset"
+     ],
+     "latest": {
+      "n": 327,
+      "all": 435000,
+      "D": [
+       18,
+       746000
+      ],
+      "S": [
+       18,
+       867500
+      ],
+      "T": [
+       41,
+       695000
+      ],
+      "F": [
+       250,
+       382500
+      ]
+     },
+     "prior": {
+      "n": 406,
+      "all": 450000,
+      "D": [
+       28,
+       902500
+      ],
+      "S": [
+       17,
+       1170000
+      ],
+      "T": [
+       64,
+       742250
+      ],
+      "F": [
+       297,
+       395000
+      ]
+     }
+    },
+    {
+     "district": "BS9",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 356,
+      "all": 565000,
+      "D": [
+       67,
+       940000
+      ],
+      "S": [
+       144,
+       682500
+      ],
+      "T": [
+       56,
+       480000
+      ],
+      "F": [
+       89,
+       290000
+      ]
+     },
+     "prior": {
+      "n": 426,
+      "all": 622668,
+      "D": [
+       98,
+       954100
+      ],
+      "S": [
+       156,
+       692500
+      ],
+      "T": [
+       69,
+       500000
+      ],
+      "F": [
+       103,
+       305000
+      ]
+     }
+    },
+    {
+     "district": "BS10",
+     "council": "Bristol",
+     "council_share": 0.773,
+     "other_councils": [
+      "South Gloucestershire"
+     ],
+     "latest": {
+      "n": 276,
+      "all": 341750,
+      "D": [
+       46,
+       490000
+      ],
+      "S": [
+       105,
+       356000
+      ],
+      "T": [
+       85,
+       310000
+      ],
+      "F": [
+       40,
+       200000
+      ]
+     },
+     "prior": {
+      "n": 495,
+      "all": 350500,
+      "D": [
+       95,
+       485000
+      ],
+      "S": [
+       196,
+       375125
+      ],
+      "T": [
+       120,
+       310500
+      ],
+      "F": [
+       84,
+       245000
+      ]
+     }
+    },
+    {
+     "district": "BS11",
+     "council": "Bristol",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 159,
+      "all": 295000,
+      "D": [
+       11,
+       440000
+      ],
+      "S": [
+       59,
+       300000
+      ],
+      "T": [
+       73,
+       310000
+      ],
+      "F": [
+       16,
+       176000
+      ]
+     },
+     "prior": {
+      "n": 169,
+      "all": 290000,
+      "D": [
+       8,
+       355000
+      ],
+      "S": [
+       70,
+       299975
+      ],
+      "T": [
+       74,
+       283500
+      ],
+      "F": [
+       17,
+       193500
+      ]
+     }
+    },
+    {
+     "district": "BS13",
+     "council": "Bristol",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 248,
+      "all": 295000,
+      "D": [
+       13,
+       415000
+      ],
+      "S": [
+       112,
+       321250
+      ],
+      "T": [
+       96,
+       275000
+      ],
+      "F": [
+       27,
+       185000
+      ]
+     },
+     "prior": {
+      "n": 319,
+      "all": 284000,
+      "D": [
+       9,
+       420000
+      ],
+      "S": [
+       131,
+       325000
+      ],
+      "T": [
+       144,
+       275300
+      ],
+      "F": [
+       35,
+       180000
+      ]
+     }
+    },
+    {
+     "district": "BS14",
+     "council": "Bristol",
+     "council_share": 0.939,
+     "other_councils": [
+      "Bath and North East Somerset"
+     ],
+     "latest": {
+      "n": 338,
+      "all": 310000,
+      "D": [
+       27,
+       455000
+      ],
+      "S": [
+       146,
+       340000
+      ],
+      "T": [
+       131,
+       290000
+      ],
+      "F": [
+       34,
+       172500
+      ]
+     },
+     "prior": {
+      "n": 389,
+      "all": 300000,
+      "D": [
+       29,
+       435000
+      ],
+      "S": [
+       192,
+       321000
+      ],
+      "T": [
+       117,
+       280000
+      ],
+      "F": [
+       51,
+       167000
+      ]
+     }
+    },
+    {
+     "district": "BS15",
+     "council": "South Gloucestershire",
+     "council_share": 0.801,
+     "other_councils": [
+      "Bristol"
+     ],
+     "latest": {
+      "n": 611,
+      "all": 305000,
+      "D": [
+       56,
+       471250
+      ],
+      "S": [
+       181,
+       342000
+      ],
+      "T": [
+       272,
+       300000
+      ],
+      "F": [
+       102,
+       187250
+      ]
+     },
+     "prior": {
+      "n": 787,
+      "all": 302000,
+      "D": [
+       67,
+       450000
+      ],
+      "S": [
+       261,
+       330000
+      ],
+      "T": [
+       321,
+       298000
+      ],
+      "F": [
+       138,
+       191250
+      ]
+     }
+    },
+    {
+     "district": "BS16",
+     "council": "South Gloucestershire",
+     "council_share": 0.699,
+     "other_councils": [
+      "Bristol"
+     ],
+     "latest": {
+      "n": 1039,
+      "all": 353000,
+      "D": [
+       179,
+       515000
+      ],
+      "S": [
+       326,
+       380000
+      ],
+      "T": [
+       348,
+       340000
+      ],
+      "F": [
+       186,
+       200000
+      ]
+     },
+     "prior": {
+      "n": 1288,
+      "all": 348250,
+      "D": [
+       219,
+       525000
+      ],
+      "S": [
+       393,
+       380000
+      ],
+      "T": [
+       387,
+       335000
+      ],
+      "F": [
+       289,
+       215000
+      ]
+     }
+    },
+    {
+     "district": "BS20",
+     "council": "North Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 467,
+      "all": 385000,
+      "D": [
+       142,
+       535750
+      ],
+      "S": [
+       112,
+       392500
+      ],
+      "T": [
+       104,
+       357250
+      ],
+      "F": [
+       109,
+       210000
+      ]
+     },
+     "prior": {
+      "n": 572,
+      "all": 383500,
+      "D": [
+       181,
+       500000
+      ],
+      "S": [
+       119,
+       385000
+      ],
+      "T": [
+       125,
+       366000
+      ],
+      "F": [
+       147,
+       218000
+      ]
+     }
+    },
+    {
+     "district": "BS21",
+     "council": "North Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 323,
+      "all": 359900,
+      "D": [
+       74,
+       649975
+      ],
+      "S": [
+       95,
+       383000
+      ],
+      "T": [
+       98,
+       298500
+      ],
+      "F": [
+       56,
+       271500
+      ]
+     },
+     "prior": {
+      "n": 390,
+      "all": 350000,
+      "D": [
+       112,
+       512500
+      ],
+      "S": [
+       113,
+       359950
+      ],
+      "T": [
+       91,
+       290000
+      ],
+      "F": [
+       74,
+       255000
+      ]
+     }
+    },
+    {
+     "district": "BS22",
+     "council": "North Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 508,
+      "all": 284000,
+      "D": [
+       147,
+       365000
+      ],
+      "S": [
+       221,
+       285000
+      ],
+      "T": [
+       114,
+       236250
+      ],
+      "F": [
+       26,
+       155000
+      ]
+     },
+     "prior": {
+      "n": 753,
+      "all": 270000,
+      "D": [
+       220,
+       365000
+      ],
+      "S": [
+       280,
+       270000
+      ],
+      "T": [
+       198,
+       238750
+      ],
+      "F": [
+       55,
+       150000
+      ]
+     }
+    },
+    {
+     "district": "BS23",
+     "council": "North Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 436,
+      "all": 215000,
+      "D": [
+       53,
+       435000
+      ],
+      "S": [
+       77,
+       300000
+      ],
+      "T": [
+       76,
+       239975
+      ],
+      "F": [
+       230,
+       169000
+      ]
+     },
+     "prior": {
+      "n": 597,
+      "all": 200000,
+      "D": [
+       52,
+       400000
+      ],
+      "S": [
+       122,
+       306250
+      ],
+      "T": [
+       103,
+       228000
+      ],
+      "F": [
+       320,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "BS24",
+     "council": "North Somerset",
+     "council_share": 0.978,
+     "other_councils": [
+      "Somerset"
+     ],
+     "latest": {
+      "n": 394,
+      "all": 280000,
+      "D": [
+       128,
+       395000
+      ],
+      "S": [
+       120,
+       284250
+      ],
+      "T": [
+       108,
+       254250
+      ],
+      "F": [
+       38,
+       163750
+      ]
+     },
+     "prior": {
+      "n": 594,
+      "all": 285750,
+      "D": [
+       200,
+       375000
+      ],
+      "S": [
+       199,
+       280000
+      ],
+      "T": [
+       141,
+       242250
+      ],
+      "F": [
+       54,
+       175000
+      ]
+     }
+    },
+    {
+     "district": "BS25",
+     "council": "North Somerset",
+     "council_share": 0.875,
+     "other_councils": [
+      "Somerset"
+     ],
+     "latest": {
+      "n": 80,
+      "all": 480000,
+      "D": [
+       55,
+       562000
+      ],
+      "S": [
+       18,
+       305000
+      ],
+      "T": [
+       1,
+       277500
+      ],
+      "F": [
+       6,
+       125500
+      ]
+     },
+     "prior": {
+      "n": 141,
+      "all": 500000,
+      "D": [
+       103,
+       570000
+      ],
+      "S": [
+       11,
+       365000
+      ],
+      "T": [
+       6,
+       267000
+      ],
+      "F": [
+       21,
+       152000
+      ]
+     }
+    },
+    {
+     "district": "BS29",
+     "council": "North Somerset",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 69,
+      "all": 345000,
+      "D": [
+       29,
+       380000
+      ],
+      "S": [
+       27,
+       305000
+      ],
+      "T": [
+       11,
+       310000
+      ],
+      "F": [
+       2,
+       196250
+      ]
+     },
+     "prior": {
+      "n": 125,
+      "all": 325000,
+      "D": [
+       61,
+       385000
+      ],
+      "S": [
+       43,
+       299950
+      ],
+      "T": [
+       7,
+       280000
+      ],
+      "F": [
+       14,
+       187250
+      ]
+     }
+    },
+    {
+     "district": "BS30",
+     "council": "South Gloucestershire",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 359,
+      "all": 325000,
+      "D": [
+       86,
+       458750
+      ],
+      "S": [
+       123,
+       340000
+      ],
+      "T": [
+       123,
+       295000
+      ],
+      "F": [
+       27,
+       176000
+      ]
+     },
+     "prior": {
+      "n": 435,
+      "all": 325000,
+      "D": [
+       107,
+       475000
+      ],
+      "S": [
+       155,
+       350000
+      ],
+      "T": [
+       134,
+       289975
+      ],
+      "F": [
+       39,
+       182850
+      ]
+     }
+    },
+    {
+     "district": "BS31",
+     "council": "Bath and North East Somerset",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 307,
+      "all": 410000,
+      "D": [
+       82,
+       607500
+      ],
+      "S": [
+       104,
+       441250
+      ],
+      "T": [
+       75,
+       340000
+      ],
+      "F": [
+       46,
+       226000
+      ]
+     },
+     "prior": {
+      "n": 401,
+      "all": 400000,
+      "D": [
+       107,
+       600000
+      ],
+      "S": [
+       115,
+       425000
+      ],
+      "T": [
+       90,
+       320000
+      ],
+      "F": [
+       89,
+       227500
+      ]
+     }
+    },
+    {
+     "district": "BS32",
+     "council": "South Gloucestershire",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 290,
+      "all": 341000,
+      "D": [
+       105,
+       500000
+      ],
+      "S": [
+       59,
+       335000
+      ],
+      "T": [
+       98,
+       280000
+      ],
+      "F": [
+       28,
+       195000
+      ]
+     },
+     "prior": {
+      "n": 318,
+      "all": 351000,
+      "D": [
+       116,
+       525000
+      ],
+      "S": [
+       59,
+       352000
+      ],
+      "T": [
+       108,
+       290000
+      ],
+      "F": [
+       35,
+       203000
+      ]
+     }
+    },
+    {
+     "district": "BS34",
+     "council": "South Gloucestershire",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 416,
+      "all": 325000,
+      "D": [
+       58,
+       467500
+      ],
+      "S": [
+       144,
+       350000
+      ],
+      "T": [
+       144,
+       314000
+      ],
+      "F": [
+       70,
+       205000
+      ]
+     },
+     "prior": {
+      "n": 608,
+      "all": 330000,
+      "D": [
+       86,
+       472500
+      ],
+      "S": [
+       199,
+       363000
+      ],
+      "T": [
+       208,
+       310000
+      ],
+      "F": [
+       115,
+       235000
+      ]
+     }
+    },
+    {
+     "district": "BS35",
+     "council": "South Gloucestershire",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 315,
+      "all": 367500,
+      "D": [
+       121,
+       500000
+      ],
+      "S": [
+       96,
+       340500
+      ],
+      "T": [
+       68,
+       281500
+      ],
+      "F": [
+       30,
+       191000
+      ]
+     },
+     "prior": {
+      "n": 377,
+      "all": 350000,
+      "D": [
+       142,
+       472500
+      ],
+      "S": [
+       115,
+       335000
+      ],
+      "T": [
+       80,
+       275000
+      ],
+      "F": [
+       40,
+       190000
+      ]
+     }
+    },
+    {
+     "district": "BS36",
+     "council": "South Gloucestershire",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 178,
+      "all": 430000,
+      "D": [
+       69,
+       595000
+      ],
+      "S": [
+       78,
+       396250
+      ],
+      "T": [
+       30,
+       396500
+      ],
+      "F": [
+       1,
+       230000
+      ]
+     },
+     "prior": {
+      "n": 224,
+      "all": 415000,
+      "D": [
+       87,
+       530000
+      ],
+      "S": [
+       94,
+       383500
+      ],
+      "T": [
+       37,
+       335000
+      ],
+      "F": [
+       6,
+       229975
+      ]
+     }
+    },
+    {
+     "district": "BS37",
+     "council": "South Gloucestershire",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 544,
+      "all": 310000,
+      "D": [
+       121,
+       490000
+      ],
+      "S": [
+       175,
+       328000
+      ],
+      "T": [
+       182,
+       275000
+      ],
+      "F": [
+       66,
+       197725
+      ]
+     },
+     "prior": {
+      "n": 811,
+      "all": 315000,
+      "D": [
+       210,
+       500000
+      ],
+      "S": [
+       235,
+       330000
+      ],
+      "T": [
+       261,
+       275000
+      ],
+      "F": [
+       105,
+       215000
+      ]
+     }
+    },
+    {
+     "district": "BS39",
+     "council": "Bath and North East Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 172,
+      "all": 322500,
+      "D": [
+       61,
+       438000
+      ],
+      "S": [
+       54,
+       318130
+      ],
+      "T": [
+       46,
+       272500
+      ],
+      "F": [
+       11,
+       189950
+      ]
+     },
+     "prior": {
+      "n": 239,
+      "all": 335000,
+      "D": [
+       90,
+       475000
+      ],
+      "S": [
+       72,
+       319000
+      ],
+      "T": [
+       63,
+       270350
+      ],
+      "F": [
+       14,
+       166250
+      ]
+     }
+    },
+    {
+     "district": "BS40",
+     "council": "North Somerset",
+     "council_share": 0.712,
+     "other_councils": [
+      "Bath and North East Somerset"
+     ],
+     "latest": {
+      "n": 132,
+      "all": 445000,
+      "D": [
+       73,
+       535000
+      ],
+      "S": [
+       31,
+       420000
+      ],
+      "T": [
+       22,
+       292500
+      ],
+      "F": [
+       6,
+       175500
+      ]
+     },
+     "prior": {
+      "n": 200,
+      "all": 485000,
+      "D": [
+       112,
+       599000
+      ],
+      "S": [
+       53,
+       388000
+      ],
+      "T": [
+       31,
+       330000
+      ],
+      "F": [
+       4,
+       113500
+      ]
+     }
+    },
+    {
+     "district": "BS41",
+     "council": "North Somerset",
+     "council_share": 0.994,
+     "other_councils": [],
+     "latest": {
+      "n": 72,
+      "all": 491250,
+      "D": [
+       27,
+       670000
+      ],
+      "S": [
+       23,
+       490000
+      ],
+      "T": [
+       19,
+       380000
+      ],
+      "F": [
+       3,
+       240000
+      ]
+     },
+     "prior": {
+      "n": 69,
+      "all": 490000,
+      "D": [
+       32,
+       685000
+      ],
+      "S": [
+       15,
+       475000
+      ],
+      "T": [
+       18,
+       420000
+      ],
+      "F": [
+       4,
+       265500
+      ]
+     }
+    },
+    {
+     "district": "BS48",
+     "council": "North Somerset",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 317,
+      "all": 405000,
+      "D": [
+       135,
+       585000
+      ],
+      "S": [
+       103,
+       369995
+      ],
+      "T": [
+       49,
+       300000
+      ],
+      "F": [
+       30,
+       175000
+      ]
+     },
+     "prior": {
+      "n": 451,
+      "all": 395000,
+      "D": [
+       198,
+       562500
+      ],
+      "S": [
+       171,
+       330000
+      ],
+      "T": [
+       58,
+       299000
+      ],
+      "F": [
+       24,
+       183750
+      ]
+     }
+    },
+    {
+     "district": "BS49",
+     "council": "North Somerset",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 172,
+      "all": 365000,
+      "D": [
+       59,
+       462000
+      ],
+      "S": [
+       66,
+       337000
+      ],
+      "T": [
+       40,
+       287500
+      ],
+      "F": [
+       7,
+       215000
+      ]
+     },
+     "prior": {
+      "n": 268,
+      "all": 371250,
+      "D": [
+       123,
+       490000
+      ],
+      "S": [
+       78,
+       348750
+      ],
+      "T": [
+       53,
+       263000
+      ],
+      "F": [
+       14,
+       175000
+      ]
+     }
+    },
+    {
+     "district": "GL9",
+     "council": "South Gloucestershire",
+     "council_share": 0.846,
+     "other_councils": [
+      "Cotswold"
+     ],
+     "latest": {
+      "n": 8,
+      "all": 616250,
+      "D": [
+       5,
+       690000
+      ],
+      "S": [
+       1,
+       231200
+      ],
+      "T": [
+       2,
+       338000
+      ],
+      "F": [
+       0,
+       null
+      ]
+     },
+     "prior": {
+      "n": 20,
+      "all": 430000,
+      "D": [
+       10,
+       520000
+      ],
+      "S": [
+       7,
+       367500
+      ],
+      "T": [
+       3,
+       375000
+      ],
+      "F": [
+       0,
+       null
+      ]
+     }
+    },
+    {
+     "district": "GL12",
+     "council": "South Gloucestershire",
+     "council_share": 0.511,
+     "other_councils": [
+      "Stroud"
+     ],
+     "latest": {
+      "n": 163,
+      "all": 395000,
+      "D": [
+       71,
+       530000
+      ],
+      "S": [
+       48,
+       346750
+      ],
+      "T": [
+       37,
+       299950
+      ],
+      "F": [
+       7,
+       220000
+      ]
+     },
+     "prior": {
+      "n": 210,
+      "all": 389975,
+      "D": [
+       96,
+       526500
+      ],
+      "S": [
+       69,
+       330000
+      ],
+      "T": [
+       35,
+       265000
+      ],
+      "F": [
+       10,
+       173975
+      ]
+     }
+    }
+   ],
+   "note": "Districts are assigned to the council with most sales since 2021; districts whose main council is outside Bristol and West of England are left out. The latest twelve months are short of late-registered sales."
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Bristol",
+     "avg_price": 350000,
+     "price_change_12m": -0.002,
+     "D": 685000,
+     "S": 445000,
+     "T": 381000,
+     "F": 240000,
+     "avg_rent": 1907,
+     "rent_1b": 1239,
+     "rent_2b": 1563,
+     "rent_3b": 1783,
+     "rent_4b": 2579,
+     "rent_change_12m": 0.045,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000023/"
+    },
+    {
+     "council": "South Gloucestershire",
+     "avg_price": 335000,
+     "price_change_12m": 0.008,
+     "D": 553000,
+     "S": 369000,
+     "T": 293000,
+     "F": 174000,
+     "avg_rent": 1484,
+     "rent_1b": 1013,
+     "rent_2b": 1292,
+     "rent_3b": 1579,
+     "rent_4b": 2259,
+     "rent_change_12m": 0.042,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000025/"
+    },
+    {
+     "council": "North Somerset",
+     "avg_price": 313000,
+     "price_change_12m": 0.038,
+     "D": 537000,
+     "S": 341000,
+     "T": 273000,
+     "F": 169000,
+     "avg_rent": 1216,
+     "rent_1b": 824,
+     "rent_2b": 1085,
+     "rent_3b": 1355,
+     "rent_4b": 1857,
+     "rent_change_12m": 0.029,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000024/"
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "avg_price": 408000,
+     "price_change_12m": -0.031,
+     "D": 714000,
+     "S": 444000,
+     "T": 388000,
+     "F": 239000,
+     "avg_rent": 1906,
+     "rent_1b": 1219,
+     "rent_2b": 1541,
+     "rent_3b": 1834,
+     "rent_4b": 2562,
+     "rent_change_12m": 0.077,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E06000022/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "Bristol",
+   "monthly": {
+    "shared": 511.33,
+    "1": 900.0,
+    "2": 1095.0,
+    "3": 1300.0,
+    "4": 1850.0
+   },
+   "frozen": "2026/27 rates equal those in force from 1 April 2024",
+   "freeze_source": "lha_freeze",
+   "other_brmas": [
+    {
+     "brma": "Bath",
+     "monthly": {
+      "shared": 540.0,
+      "1": 815.0,
+      "2": 980.0,
+      "3": 1200.0,
+      "4": 1945.0
+     }
+    },
+    {
+     "brma": "Weston-S-Mare",
+     "monthly": {
+      "shared": 451.33,
+      "1": 580.0,
+      "2": 750.0,
+      "3": 925.0,
+      "4": 1250.0
+     }
+    }
+   ],
+   "note": "BRMA boundaries do not follow council boundaries. The comparison with market rents uses the Bristol rates for every council."
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Bristol",
+     "mid2020": 471851,
+     "mid2025": 495260
+    },
+    {
+     "council": "South Gloucestershire",
+     "mid2020": 287182,
+     "mid2025": 308787
+    },
+    {
+     "council": "North Somerset",
+     "mid2020": 215850,
+     "mid2025": 227160
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "mid2020": 191974,
+     "mid2025": 200898
+    }
+   ],
+   "region": {
+    "name": "South West",
+    "mid2020": 5661990,
+    "mid2025": 5906997
+   }
+  },
+  "deprivation": {
+   "source": "iod",
+   "of": 296,
+   "rows": [
+    {
+     "council": "Bristol",
+     "imd_rank_avg_score": 110,
+     "imd_avg_score": 22.496,
+     "share_lsoas_most_deprived_10pc": 0.1119,
+     "income_rank": 125,
+     "employment_rank": 136,
+     "health_rank": 93,
+     "crime_rank": 50
+    },
+    {
+     "council": "North Somerset",
+     "imd_rank_avg_score": 192,
+     "imd_avg_score": 15.456,
+     "share_lsoas_most_deprived_10pc": 0.0652,
+     "income_rank": 194,
+     "employment_rank": 167,
+     "health_rank": 200,
+     "crime_rank": 194
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "imd_rank_avg_score": 245,
+     "imd_avg_score": 12.281,
+     "share_lsoas_most_deprived_10pc": 0.0254,
+     "income_rank": 250,
+     "employment_rank": 244,
+     "health_rank": 235,
+     "crime_rank": 226
+    },
+    {
+     "council": "South Gloucestershire",
+     "imd_rank_avg_score": 254,
+     "imd_avg_score": 11.614,
+     "share_lsoas_most_deprived_10pc": 0,
+     "income_rank": 240,
+     "employment_rank": 245,
+     "health_rank": 227,
+     "crime_rank": 222
+    }
+   ]
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Bristol",
+     "count": 12790,
+     "rate": 0.036
+    },
+    {
+     "council": "South Gloucestershire",
+     "count": 4105,
+     "rate": 0.021
+    },
+    {
+     "council": "North Somerset",
+     "count": 3210,
+     "rate": 0.024
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "count": 2415,
+     "rate": 0.019
+    }
+   ],
+   "compare": [
+    {
+     "name": "South West",
+     "count": 98895,
+     "rate": 0.028
+    },
+    {
+     "name": "England",
+     "count": 1497710,
+     "rate": 0.04
+    }
+   ]
+  },
+  "homelessness": {
+   "source": "hclic",
+   "quarter": "Apr to Jun 2026",
+   "ta_date": "30 Jun 2026",
+   "rows": [
+    {
+     "council": "Bristol",
+     "assessments": 615,
+     "owed_duty": 598,
+     "prevention": 147,
+     "relief": 451,
+     "main_duty_acceptances": 190,
+     "ta_total": null,
+     "ta_per_1000": null,
+     "ta_with_children": null,
+     "children_in_ta": null,
+     "ta_bnb": null,
+     "ta_nightly_paid": null,
+     "ta_hostel": null,
+     "ta_leased_psl": null,
+     "ta_la_ha": null,
+     "ta_other": null,
+     "asylum_support_ended": 47,
+     "note": "Temporary accommodation not submitted: the TA1 cells are [x] (missing) in the Apr to Jun 2026 tables."
+    },
+    {
+     "council": "South Gloucestershire",
+     "assessments": 264,
+     "owed_duty": 259,
+     "prevention": 160,
+     "relief": 99,
+     "main_duty_acceptances": 54,
+     "ta_total": 291,
+     "ta_per_1000": 2.3,
+     "ta_with_children": 116,
+     "children_in_ta": 237,
+     "ta_bnb": 103,
+     "ta_nightly_paid": 176,
+     "ta_hostel": 0,
+     "ta_leased_psl": 11,
+     "ta_la_ha": 1,
+     "ta_other": 0,
+     "asylum_support_ended": 8
+    },
+    {
+     "council": "North Somerset",
+     "assessments": 217,
+     "owed_duty": 216,
+     "prevention": 149,
+     "relief": 67,
+     "main_duty_acceptances": 19,
+     "ta_total": 83,
+     "ta_per_1000": 0.8,
+     "ta_with_children": 14,
+     "children_in_ta": 26,
+     "ta_bnb": 38,
+     "ta_nightly_paid": 7,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 35,
+     "ta_other": 3,
+     "asylum_support_ended": 6
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "assessments": 155,
+     "owed_duty": 152,
+     "prevention": 104,
+     "relief": 48,
+     "main_duty_acceptances": 32,
+     "ta_total": 78,
+     "ta_per_1000": 0.9,
+     "ta_with_children": 21,
+     "children_in_ta": 37,
+     "ta_bnb": 28,
+     "ta_nightly_paid": 8,
+     "ta_hostel": 15,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 26,
+     "ta_other": 1,
+     "asylum_support_ended": 0
+    }
+   ],
+   "compare": [
+    {
+     "name": "South West",
+     "ta_total": 5950,
+     "ta_per_1000": 2.3
+    },
+    {
+     "name": "England",
+     "ta_total": 136280,
+     "ta_per_1000": 5.5
+    }
+   ],
+   "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Bristol",
+     "total": [
+      1075,
+      1341,
+      1265,
+      1188,
+      1379,
+      1108,
+      879,
+      689,
+      505
+     ],
+     "dispersal": [
+      352,
+      339,
+      337,
+      353,
+      353,
+      343,
+      354,
+      319,
+      363
+     ],
+     "contingency": [
+      723,
+      1002,
+      892,
+      802,
+      982,
+      722,
+      472,
+      318,
+      87
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "total": [
+      127,
+      132,
+      132,
+      137,
+      128,
+      144,
+      165,
+      151,
+      195
+     ],
+     "dispersal": [
+      127,
+      132,
+      120,
+      129,
+      124,
+      138,
+      156,
+      142,
+      187
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "total": [
+      108,
+      95,
+      92,
+      126,
+      95,
+      83,
+      77,
+      83,
+      88
+     ],
+     "dispersal": [
+      32,
+      32,
+      47,
+      59,
+      28,
+      40,
+      42,
+      34,
+      42
+     ],
+     "contingency": [
+      76,
+      63,
+      43,
+      65,
+      64,
+      41,
+      33,
+      48,
+      46
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "total": [
+      3,
+      4,
+      4,
+      6,
+      7,
+      10,
+      8,
+      4,
+      4
+     ],
+     "dispersal": [
+      3,
+      4,
+      0,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "region": {
+    "name": "South West",
+    "dispersal": [
+     2091,
+     2106,
+     2166,
+     2262,
+     2266,
+     2459,
+     2433,
+     2431,
+     2805
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Bristol",
+     "households": 22464,
+     "b1": 13014,
+     "b2": 5324,
+     "b3": 3239,
+     "b4plus": 887,
+     "with_children": null,
+     "reasonable_preference": 11604,
+     "rp_homeless": 0
+    },
+    {
+     "council": "South Gloucestershire",
+     "households": 7360,
+     "b1": 3747,
+     "b2": 2020,
+     "b3": 1268,
+     "b4plus": 325,
+     "with_children": null,
+     "reasonable_preference": 3621,
+     "rp_homeless": 128
+    },
+    {
+     "council": "North Somerset",
+     "households": 2499,
+     "b1": 1298,
+     "b2": 736,
+     "b3": 331,
+     "b4plus": 134,
+     "with_children": 998,
+     "reasonable_preference": 1185,
+     "rp_homeless": 46
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "households": 6423,
+     "b1": 3518,
+     "b2": 1639,
+     "b3": 847,
+     "b4plus": 293,
+     "with_children": null,
+     "reasonable_preference": 1635,
+     "rp_homeless": 97
+    }
+   ]
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Bristol",
+     "la_owned_in_area": 26898,
+     "hra_stock": 26898,
+     "hra_new_builds": 158,
+     "hra_acquisitions": 61,
+     "rtb_sales": 75,
+     "note": ""
+    },
+    {
+     "council": "South Gloucestershire",
+     "la_owned_in_area": 10,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "North Somerset",
+     "la_owned_in_area": 0,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "la_owned_in_area": 37,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    }
+   ]
+  },
+  "rp_stock": {
+   "source": "prp",
+   "years": [
+    2017,
+    2025,
+    2026
+   ],
+   "rows": [
+    {
+     "council": "Bristol",
+     "rental": [
+      11987,
+      13538,
+      13716
+     ],
+     "general_needs": [
+      8445,
+      9875,
+      10004
+     ],
+     "supported": [
+      1542,
+      2586,
+      2599
+     ],
+     "older_people": [
+      2000,
+      1077,
+      1113
+     ],
+     "avg_gn_net_rent_week": [
+      97.41,
+      121.53,
+      125.38
+     ]
+    },
+    {
+     "council": "South Gloucestershire",
+     "rental": [
+      12236,
+      14992,
+      15289
+     ],
+     "general_needs": [
+      10197,
+      12831,
+      13081
+     ],
+     "supported": [
+      278,
+      351,
+      364
+     ],
+     "older_people": [
+      1761,
+      1810,
+      1844
+     ],
+     "avg_gn_net_rent_week": [
+      97.83,
+      128.87,
+      134.21
+     ]
+    },
+    {
+     "council": "North Somerset",
+     "rental": [
+      9286,
+      10317,
+      10413
+     ],
+     "general_needs": [
+      8245,
+      9204,
+      9299
+     ],
+     "supported": [
+      408,
+      440,
+      441
+     ],
+     "older_people": [
+      633,
+      673,
+      673
+     ],
+     "avg_gn_net_rent_week": [
+      95.24,
+      118.91,
+      123.26
+     ]
+    },
+    {
+     "council": "Bath and North East Somerset",
+     "rental": [
+      11347,
+      11953,
+      11924
+     ],
+     "general_needs": [
+      8878,
+      9324,
+      9304
+     ],
+     "supported": [
+      341,
+      494,
+      485
+     ],
+     "older_people": [
+      2128,
+      2135,
+      2135
+     ],
+     "avg_gn_net_rent_week": [
+      101.07,
+      124.59,
+      128.47
+     ]
+    }
+   ],
+   "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "BRS",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6038447306",
+     "type": "Award",
+     "title": "Supported Housing Needs Assessment",
+     "buyer": "South Gloucestershire Council",
+     "supplier": "Opinion Research Services Limited",
+     "value": 353268,
+     "published": "5 Nov 2026",
+     "amended": "None",
+     "start": "1 Sep 2026",
+     "end": "31 Mar 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6038447306?utm_source=mcp"
+    },
+    {
+     "id": "6038448724",
+     "type": "Award",
+     "title": "Accommodation for 18 Unaccompanied Asylum-Seeking Young People Care Leavers",
+     "buyer": "Bristol City Council",
+     "supplier": "D2 Propco Ltd",
+     "value": 289536,
+     "published": "5 Nov 2026",
+     "amended": "None",
+     "start": "5 Nov 2026",
+     "end": "4 Nov 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6038448724?utm_source=mcp"
+    },
+    {
+     "id": "6029943155",
+     "type": "Award",
+     "title": "Homelessness Prevention Pathway Services - Henrietta Street",
+     "buyer": "Bath & North East Somerset Council",
+     "supplier": "The Alongside Charity",
+     "value": 110153,
+     "published": "16 Oct 2026",
+     "amended": "None",
+     "start": "1 Oct 2026",
+     "end": "1 Jun 2028",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6029943155?utm_source=mcp"
+    },
+    {
+     "id": "6026584705",
+     "type": "Award",
+     "title": "Higher Needs Floating Support 2026-29",
+     "buyer": "Bristol City Council",
+     "supplier": "Addiction Recovery Agency Limited",
+     "value": 1737011,
+     "published": "8 Oct 2026",
+     "amended": "None",
+     "start": "1 Oct 2026",
+     "end": "31 Mar 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6026584705?utm_source=mcp"
+    }
+   ]
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6047600929",
+     "title": "Request For Information for Supported Temporary Accommodation support model",
+     "buyer": "South Gloucestershire Council",
+     "stage": "Preliminary market engagement",
+     "value": 1600000,
+     "published": "27 Nov 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6047600929?utm_source=mcp"
+    },
+    {
+     "id": "6052704368",
+     "title": "Family Temporary Accommodation - Preliminary Market Engagement",
+     "buyer": "Bristol City Council",
+     "stage": "Preliminary market engagement",
+     "value": null,
+     "published": "26 Nov 2026",
+     "amended": "9 Dec 2026",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6052704368?utm_source=mcp"
+    },
+    {
+     "id": "6043568457",
+     "title": "Bristol Respite Rooms",
+     "buyer": "Bristol City Council",
+     "stage": "Not stated",
+     "value": 707778,
+     "published": "18 Nov 2026",
+     "amended": "None",
+     "deadline": "16 Dec 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6043568457?utm_source=mcp"
+    },
+    {
+     "id": "6028737362",
+     "title": "South Gloucestershire Council Young People's Supporting Housing Services (Woodleaze and Southwold House & Andrew Millman Court)",
+     "buyer": "South Gloucestershire Council",
+     "stage": "Not stated",
+     "value": null,
+     "published": "13 Oct 2026",
+     "amended": "None",
+     "deadline": "16 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6028737362?utm_source=mcp"
+    },
+    {
+     "id": "5898579222",
+     "title": "Housing Related Support (HRS) Market Engagement Questionnaire",
+     "buyer": "North Somerset Council",
+     "stage": "Preliminary market engagement",
+     "value": null,
+     "published": "20 Jul 2026",
+     "amended": "None",
+     "deadline": "7 Aug 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5898579222?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Land Registry lag",
+   "status": "Price Paid runs to 30 Oct 2026; late registrations will add to the latest twelve months."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Main BRMA by council",
+   "status": "BRMA boundaries do not follow council boundaries; the market rent comparison uses the Bristol rates throughout."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Bristol temporary accommodation, 30 Jun 2026",
+   "status": "Not submitted to MHCLG (TA1 cells [x])."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  }
+ ]
+}

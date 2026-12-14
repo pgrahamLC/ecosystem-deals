@@ -1,0 +1,3445 @@
+{
+ "key": "gloucestershire",
+ "name": "Gloucestershire",
+ "region": "South West",
+ "postcode_area": "GL",
+ "forecast_area": "GL",
+ "brma": "Gloucester",
+ "districts_spec": "GL1-GL20, GL50-GL56, HR8, HR9, NP16, NP25, OX7, OX18, SN6, SN16, WR12",
+ "councils": [
+  {
+   "code": "E07000081",
+   "name": "Gloucester"
+  },
+  {
+   "code": "E07000078",
+   "name": "Cheltenham"
+  },
+  {
+   "code": "E07000083",
+   "name": "Tewkesbury"
+  },
+  {
+   "code": "E07000082",
+   "name": "Stroud"
+  },
+  {
+   "code": "E07000080",
+   "name": "Forest of Dean"
+  },
+  {
+   "code": "E07000079",
+   "name": "Cotswold"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Gloucestershire (Gloucester, Cheltenham, Tewkesbury, Stroud, Forest of Dean, Cotswold). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ppd": {
+   "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+   "publisher": "HM Land Registry",
+   "published": null,
+   "period": "1 Jan 2021 to 29 Oct 2026 (latest registered sale)",
+   "retrieved": "2026-12-14",
+   "url": "https://landregistry.data.gov.uk/app/ppd",
+   "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+  },
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000081/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027",
+   "publisher": "DWP",
+   "published": "2026-01-30",
+   "period": "2026/27",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+  },
+  "hclic": {
+   "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+   "publisher": "MHCLG",
+   "published": "2026-11-26",
+   "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+   "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "lahs": {
+   "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+   "publisher": "MHCLG",
+   "published": "2026-06-25",
+   "period": "31 Mar 2025 and year 2024-25",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+   "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+  },
+  "prp": {
+   "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+   "publisher": "Regulator of Social Housing",
+   "published": "2026-10-27",
+   "period": "31 Mar 2017 to 31 Mar 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+   "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+  },
+  "iod": {
+   "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+   "publisher": "MHCLG",
+   "published": "2025-11-17",
+   "period": "IoD 2025",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+   "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E07000081,E07000078,E07000083,E07000082,E07000080,E07000079,E12000009,E92000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E07000081,E07000078,E07000083,E07000082,E07000080,E07000079,E12000009,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region GLOS",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "year": 2021,
+     "n": 14271,
+     "all": 292000,
+     "D": [
+      4908,
+      425000
+     ],
+     "S": [
+      4223,
+      272500
+     ],
+     "T": [
+      3335,
+      232000
+     ],
+     "F": [
+      1805,
+      165000
+     ]
+    },
+    {
+     "year": 2022,
+     "n": 11372,
+     "all": 310000,
+     "D": [
+      3450,
+      460000
+     ],
+     "S": [
+      3433,
+      305000
+     ],
+     "T": [
+      2762,
+      255000
+     ],
+     "F": [
+      1727,
+      172500
+     ]
+    },
+    {
+     "year": 2023,
+     "n": 9064,
+     "all": 315000,
+     "D": [
+      2837,
+      475000
+     ],
+     "S": [
+      2771,
+      300000
+     ],
+     "T": [
+      2162,
+      257000
+     ],
+     "F": [
+      1294,
+      170000
+     ]
+    },
+    {
+     "year": 2024,
+     "n": 9821,
+     "all": 318000,
+     "D": [
+      3136,
+      475000
+     ],
+     "S": [
+      3047,
+      300000
+     ],
+     "T": [
+      2388,
+      257761
+     ],
+     "F": [
+      1250,
+      175000
+     ]
+    },
+    {
+     "year": 2025,
+     "n": 10988,
+     "all": 320000,
+     "D": [
+      3549,
+      475000
+     ],
+     "S": [
+      3488,
+      305000
+     ],
+     "T": [
+      2572,
+      260000
+     ],
+     "F": [
+      1379,
+      173000
+     ]
+    },
+    {
+     "year": "Latest 12 months",
+     "n": 7693,
+     "all": 320000,
+     "D": [
+      2348,
+      480000
+     ],
+     "S": [
+      2473,
+      315000
+     ],
+     "T": [
+      1910,
+      265000
+     ],
+     "F": [
+      962,
+      164988
+     ]
+    }
+   ]
+  },
+  "council_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "year": 2021,
+     "n": 2476,
+     "all": 224000,
+     "D": [
+      531,
+      340000
+     ],
+     "S": [
+      876,
+      242250
+     ],
+     "T": [
+      671,
+      183000
+     ],
+     "F": [
+      398,
+      133250
+     ]
+    },
+    {
+     "council": "Gloucester",
+     "year": 2022,
+     "n": 2111,
+     "all": 250000,
+     "D": [
+      408,
+      380000
+     ],
+     "S": [
+      727,
+      275000
+     ],
+     "T": [
+      593,
+      210000
+     ],
+     "F": [
+      383,
+      140000
+     ]
+    },
+    {
+     "council": "Gloucester",
+     "year": 2023,
+     "n": 1705,
+     "all": 245000,
+     "D": [
+      351,
+      385000
+     ],
+     "S": [
+      579,
+      270000
+     ],
+     "T": [
+      472,
+      210000
+     ],
+     "F": [
+      303,
+      142500
+     ]
+    },
+    {
+     "council": "Gloucester",
+     "year": 2024,
+     "n": 1794,
+     "all": 252000,
+     "D": [
+      367,
+      385000
+     ],
+     "S": [
+      667,
+      270000
+     ],
+     "T": [
+      524,
+      215000
+     ],
+     "F": [
+      236,
+      140000
+     ]
+    },
+    {
+     "council": "Gloucester",
+     "year": 2025,
+     "n": 2049,
+     "all": 260000,
+     "D": [
+      402,
+      380000
+     ],
+     "S": [
+      779,
+      277400
+     ],
+     "T": [
+      552,
+      220000
+     ],
+     "F": [
+      316,
+      144500
+     ]
+    },
+    {
+     "council": "Gloucester",
+     "year": "Latest 12 months",
+     "n": 1422,
+     "all": 255000,
+     "D": [
+      264,
+      391000
+     ],
+     "S": [
+      542,
+      280000
+     ],
+     "T": [
+      397,
+      220000
+     ],
+     "F": [
+      219,
+      145000
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "year": 2021,
+     "n": 2772,
+     "all": 300000,
+     "D": [
+      468,
+      515000
+     ],
+     "S": [
+      790,
+      316750
+     ],
+     "T": [
+      761,
+      280000
+     ],
+     "F": [
+      753,
+      200000
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "year": 2022,
+     "n": 2184,
+     "all": 319500,
+     "D": [
+      317,
+      625000
+     ],
+     "S": [
+      627,
+      355000
+     ],
+     "T": [
+      556,
+      299250
+     ],
+     "F": [
+      684,
+      210000
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "year": 2023,
+     "n": 1644,
+     "all": 317750,
+     "D": [
+      279,
+      595000
+     ],
+     "S": [
+      486,
+      350000
+     ],
+     "T": [
+      397,
+      299750
+     ],
+     "F": [
+      482,
+      201750
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "year": 2024,
+     "n": 1938,
+     "all": 330000,
+     "D": [
+      319,
+      626250
+     ],
+     "S": [
+      571,
+      370000
+     ],
+     "T": [
+      534,
+      294000
+     ],
+     "F": [
+      514,
+      214500
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "year": 2025,
+     "n": 2168,
+     "all": 326250,
+     "D": [
+      391,
+      615000
+     ],
+     "S": [
+      668,
+      359385
+     ],
+     "T": [
+      575,
+      300000
+     ],
+     "F": [
+      534,
+      205000
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "year": "Latest 12 months",
+     "n": 1529,
+     "all": 339000,
+     "D": [
+      251,
+      630000
+     ],
+     "S": [
+      464,
+      375000
+     ],
+     "T": [
+      440,
+      310000
+     ],
+     "F": [
+      374,
+      197750
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "year": 2021,
+     "n": 2169,
+     "all": 299995,
+     "D": [
+      892,
+      417000
+     ],
+     "S": [
+      688,
+      270000
+     ],
+     "T": [
+      444,
+      225000
+     ],
+     "F": [
+      145,
+      135000
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "year": 2022,
+     "n": 1904,
+     "all": 315250,
+     "D": [
+      674,
+      445000
+     ],
+     "S": [
+      664,
+      305000
+     ],
+     "T": [
+      403,
+      258995
+     ],
+     "F": [
+      163,
+      140000
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "year": 2023,
+     "n": 1583,
+     "all": 327995,
+     "D": [
+      604,
+      469000
+     ],
+     "S": [
+      529,
+      306000
+     ],
+     "T": [
+      328,
+      250000
+     ],
+     "F": [
+      122,
+      125000
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "year": 2024,
+     "n": 1780,
+     "all": 322634,
+     "D": [
+      722,
+      459998
+     ],
+     "S": [
+      583,
+      300000
+     ],
+     "T": [
+      356,
+      250000
+     ],
+     "F": [
+      119,
+      142500
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "year": 2025,
+     "n": 1906,
+     "all": 340000,
+     "D": [
+      815,
+      474000
+     ],
+     "S": [
+      601,
+      300000
+     ],
+     "T": [
+      366,
+      255000
+     ],
+     "F": [
+      124,
+      159000
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "year": "Latest 12 months",
+     "n": 1286,
+     "all": 327500,
+     "D": [
+      476,
+      480000
+     ],
+     "S": [
+      417,
+      309000
+     ],
+     "T": [
+      293,
+      250000
+     ],
+     "F": [
+      100,
+      150000
+     ]
+    },
+    {
+     "council": "Stroud",
+     "year": 2021,
+     "n": 2807,
+     "all": 307500,
+     "D": [
+      1120,
+      430000
+     ],
+     "S": [
+      807,
+      285000
+     ],
+     "T": [
+      637,
+      242995
+     ],
+     "F": [
+      243,
+      152500
+     ]
+    },
+    {
+     "council": "Stroud",
+     "year": 2022,
+     "n": 2144,
+     "all": 330000,
+     "D": [
+      771,
+      475000
+     ],
+     "S": [
+      629,
+      315000
+     ],
+     "T": [
+      522,
+      266250
+     ],
+     "F": [
+      222,
+      164250
+     ]
+    },
+    {
+     "council": "Stroud",
+     "year": 2023,
+     "n": 1726,
+     "all": 335000,
+     "D": [
+      625,
+      475000
+     ],
+     "S": [
+      503,
+      312000
+     ],
+     "T": [
+      402,
+      270000
+     ],
+     "F": [
+      196,
+      173500
+     ]
+    },
+    {
+     "council": "Stroud",
+     "year": 2024,
+     "n": 1850,
+     "all": 342500,
+     "D": [
+      687,
+      495000
+     ],
+     "S": [
+      549,
+      310000
+     ],
+     "T": [
+      435,
+      270000
+     ],
+     "F": [
+      179,
+      171000
+     ]
+    },
+    {
+     "council": "Stroud",
+     "year": 2025,
+     "n": 2113,
+     "all": 331000,
+     "D": [
+      772,
+      481250
+     ],
+     "S": [
+      649,
+      315000
+     ],
+     "T": [
+      484,
+      270000
+     ],
+     "F": [
+      208,
+      170250
+     ]
+    },
+    {
+     "council": "Stroud",
+     "year": "Latest 12 months",
+     "n": 1482,
+     "all": 340000,
+     "D": [
+      540,
+      486750
+     ],
+     "S": [
+      469,
+      325000
+     ],
+     "T": [
+      347,
+      270000
+     ],
+     "F": [
+      126,
+      157000
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "year": 2021,
+     "n": 1950,
+     "all": 269973,
+     "D": [
+      984,
+      354000
+     ],
+     "S": [
+      572,
+      225000
+     ],
+     "T": [
+      343,
+      192500
+     ],
+     "F": [
+      51,
+      120000
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "year": 2022,
+     "n": 1472,
+     "all": 285000,
+     "D": [
+      681,
+      370000
+     ],
+     "S": [
+      435,
+      255000
+     ],
+     "T": [
+      306,
+      218998
+     ],
+     "F": [
+      50,
+      130938
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "year": 2023,
+     "n": 1048,
+     "all": 283995,
+     "D": [
+      476,
+      379500
+     ],
+     "S": [
+      327,
+      257000
+     ],
+     "T": [
+      202,
+      221000
+     ],
+     "F": [
+      43,
+      122250
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "year": 2024,
+     "n": 1134,
+     "all": 280000,
+     "D": [
+      519,
+      377000
+     ],
+     "S": [
+      349,
+      250000
+     ],
+     "T": [
+      222,
+      200000
+     ],
+     "F": [
+      44,
+      122000
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "year": 2025,
+     "n": 1227,
+     "all": 280000,
+     "D": [
+      555,
+      389995
+     ],
+     "S": [
+      408,
+      250000
+     ],
+     "T": [
+      215,
+      210000
+     ],
+     "F": [
+      49,
+      128000
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "year": "Latest 12 months",
+     "n": 853,
+     "all": 280000,
+     "D": [
+      386,
+      375000
+     ],
+     "S": [
+      295,
+      245000
+     ],
+     "T": [
+      141,
+      205000
+     ],
+     "F": [
+      31,
+      115000
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "year": 2021,
+     "n": 2097,
+     "all": 415000,
+     "D": [
+      913,
+      575000
+     ],
+     "S": [
+      490,
+      350000
+     ],
+     "T": [
+      479,
+      315000
+     ],
+     "F": [
+      215,
+      200000
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "year": 2022,
+     "n": 1557,
+     "all": 435000,
+     "D": [
+      599,
+      655000
+     ],
+     "S": [
+      351,
+      390000
+     ],
+     "T": [
+      382,
+      345000
+     ],
+     "F": [
+      225,
+      225000
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "year": 2023,
+     "n": 1358,
+     "all": 450000,
+     "D": [
+      502,
+      682500
+     ],
+     "S": [
+      347,
+      390000
+     ],
+     "T": [
+      361,
+      350000
+     ],
+     "F": [
+      148,
+      239000
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "year": 2024,
+     "n": 1325,
+     "all": 450000,
+     "D": [
+      522,
+      680000
+     ],
+     "S": [
+      328,
+      400000
+     ],
+     "T": [
+      317,
+      345000
+     ],
+     "F": [
+      158,
+      238225
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "year": 2025,
+     "n": 1525,
+     "all": 450000,
+     "D": [
+      614,
+      672500
+     ],
+     "S": [
+      383,
+      395000
+     ],
+     "T": [
+      380,
+      347750
+     ],
+     "F": [
+      148,
+      211250
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "year": "Latest 12 months",
+     "n": 1121,
+     "all": 440000,
+     "D": [
+      431,
+      665000
+     ],
+     "S": [
+      286,
+      410000
+     ],
+     "T": [
+      292,
+      335000
+     ],
+     "F": [
+      112,
+      201250
+     ]
+    }
+   ]
+  },
+  "districts": {
+   "source": "ppd",
+   "latest": "1 Nov 2025 to 29 Oct 2026",
+   "prior": "1 Nov 2024 to 31 Oct 2025",
+   "rows": [
+    {
+     "district": "GL1",
+     "council": "Gloucester",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 367,
+      "all": 190000,
+      "D": [
+       22,
+       373500
+      ],
+      "S": [
+       100,
+       250875
+      ],
+      "T": [
+       122,
+       193000
+      ],
+      "F": [
+       123,
+       145000
+      ]
+     },
+     "prior": {
+      "n": 516,
+      "all": 190000,
+      "D": [
+       26,
+       397500
+      ],
+      "S": [
+       146,
+       255000
+      ],
+      "T": [
+       161,
+       195000
+      ],
+      "F": [
+       183,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "GL2",
+     "council": "Gloucester",
+     "council_share": 0.616,
+     "other_councils": [
+      "Stroud",
+      "Tewkesbury",
+      "Forest of Dean"
+     ],
+     "latest": {
+      "n": 780,
+      "all": 300000,
+      "D": [
+       251,
+       435000
+      ],
+      "S": [
+       268,
+       295000
+      ],
+      "T": [
+       212,
+       232500
+      ],
+      "F": [
+       49,
+       150000
+      ]
+     },
+     "prior": {
+      "n": 1211,
+      "all": 295000,
+      "D": [
+       384,
+       434650
+      ],
+      "S": [
+       394,
+       297000
+      ],
+      "T": [
+       345,
+       235000
+      ],
+      "F": [
+       88,
+       139500
+      ]
+     }
+    },
+    {
+     "district": "GL3",
+     "council": "Tewkesbury",
+     "council_share": 0.809,
+     "other_councils": [
+      "Gloucester",
+      "Stroud"
+     ],
+     "latest": {
+      "n": 509,
+      "all": 300000,
+      "D": [
+       118,
+       431250
+      ],
+      "S": [
+       231,
+       302000
+      ],
+      "T": [
+       106,
+       255000
+      ],
+      "F": [
+       54,
+       155000
+      ]
+     },
+     "prior": {
+      "n": 753,
+      "all": 307000,
+      "D": [
+       244,
+       418495
+      ],
+      "S": [
+       297,
+       300000
+      ],
+      "T": [
+       141,
+       266500
+      ],
+      "F": [
+       71,
+       160000
+      ]
+     }
+    },
+    {
+     "district": "GL4",
+     "council": "Gloucester",
+     "council_share": 0.939,
+     "other_councils": [
+      "Stroud",
+      "Cotswold"
+     ],
+     "latest": {
+      "n": 500,
+      "all": 270000,
+      "D": [
+       143,
+       410000
+      ],
+      "S": [
+       187,
+       270000
+      ],
+      "T": [
+       121,
+       222000
+      ],
+      "F": [
+       49,
+       141000
+      ]
+     },
+     "prior": {
+      "n": 775,
+      "all": 270000,
+      "D": [
+       235,
+       380000
+      ],
+      "S": [
+       303,
+       265000
+      ],
+      "T": [
+       184,
+       225000
+      ],
+      "F": [
+       53,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "GL5",
+     "council": "Stroud",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 408,
+      "all": 331250,
+      "D": [
+       115,
+       536000
+      ],
+      "S": [
+       147,
+       338500
+      ],
+      "T": [
+       87,
+       280000
+      ],
+      "F": [
+       59,
+       160000
+      ]
+     },
+     "prior": {
+      "n": 530,
+      "all": 325000,
+      "D": [
+       128,
+       525000
+      ],
+      "S": [
+       178,
+       325000
+      ],
+      "T": [
+       135,
+       295000
+      ],
+      "F": [
+       89,
+       177500
+      ]
+     }
+    },
+    {
+     "district": "GL6",
+     "council": "Stroud",
+     "council_share": 0.989,
+     "other_councils": [
+      "Cotswold"
+     ],
+     "latest": {
+      "n": 263,
+      "all": 410000,
+      "D": [
+       126,
+       598725
+      ],
+      "S": [
+       65,
+       370000
+      ],
+      "T": [
+       51,
+       295000
+      ],
+      "F": [
+       21,
+       164975
+      ]
+     },
+     "prior": {
+      "n": 375,
+      "all": 430000,
+      "D": [
+       189,
+       630000
+      ],
+      "S": [
+       70,
+       360000
+      ],
+      "T": [
+       77,
+       295000
+      ],
+      "F": [
+       39,
+       250000
+      ]
+     }
+    },
+    {
+     "district": "GL7",
+     "council": "Cotswold",
+     "council_share": 0.983,
+     "other_councils": [
+      "West Oxfordshire"
+     ],
+     "latest": {
+      "n": 524,
+      "all": 419000,
+      "D": [
+       186,
+       642500
+      ],
+      "S": [
+       116,
+       401500
+      ],
+      "T": [
+       151,
+       330000
+      ],
+      "F": [
+       71,
+       185000
+      ]
+     },
+     "prior": {
+      "n": 694,
+      "all": 417500,
+      "D": [
+       240,
+       666000
+      ],
+      "S": [
+       176,
+       395000
+      ],
+      "T": [
+       196,
+       325000
+      ],
+      "F": [
+       82,
+       206000
+      ]
+     }
+    },
+    {
+     "district": "GL8",
+     "council": "Cotswold",
+     "council_share": 0.992,
+     "other_councils": [],
+     "latest": {
+      "n": 140,
+      "all": 445000,
+      "D": [
+       42,
+       700000
+      ],
+      "S": [
+       46,
+       410000
+      ],
+      "T": [
+       38,
+       380000
+      ],
+      "F": [
+       14,
+       287500
+      ]
+     },
+     "prior": {
+      "n": 156,
+      "all": 425000,
+      "D": [
+       60,
+       630000
+      ],
+      "S": [
+       43,
+       410000
+      ],
+      "T": [
+       37,
+       350000
+      ],
+      "F": [
+       16,
+       240000
+      ]
+     }
+    },
+    {
+     "district": "GL10",
+     "council": "Stroud",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 227,
+      "all": 340000,
+      "D": [
+       79,
+       450000
+      ],
+      "S": [
+       86,
+       325000
+      ],
+      "T": [
+       53,
+       279500
+      ],
+      "F": [
+       9,
+       165000
+      ]
+     },
+     "prior": {
+      "n": 298,
+      "all": 337500,
+      "D": [
+       126,
+       456000
+      ],
+      "S": [
+       97,
+       305000
+      ],
+      "T": [
+       62,
+       269000
+      ],
+      "F": [
+       13,
+       180000
+      ]
+     }
+    },
+    {
+     "district": "GL11",
+     "council": "Stroud",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 246,
+      "all": 320000,
+      "D": [
+       92,
+       435750
+      ],
+      "S": [
+       80,
+       305750
+      ],
+      "T": [
+       53,
+       265000
+      ],
+      "F": [
+       21,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 339,
+      "all": 315000,
+      "D": [
+       114,
+       445000
+      ],
+      "S": [
+       118,
+       299500
+      ],
+      "T": [
+       69,
+       260000
+      ],
+      "F": [
+       38,
+       145000
+      ]
+     }
+    },
+    {
+     "district": "GL13",
+     "council": "Stroud",
+     "council_share": 0.986,
+     "other_councils": [],
+     "latest": {
+      "n": 66,
+      "all": 322500,
+      "D": [
+       21,
+       458000
+      ],
+      "S": [
+       21,
+       325000
+      ],
+      "T": [
+       20,
+       261250
+      ],
+      "F": [
+       4,
+       140500
+      ]
+     },
+     "prior": {
+      "n": 123,
+      "all": 352500,
+      "D": [
+       63,
+       469000
+      ],
+      "S": [
+       26,
+       300000
+      ],
+      "T": [
+       31,
+       237000
+      ],
+      "F": [
+       3,
+       135000
+      ]
+     }
+    },
+    {
+     "district": "GL14",
+     "council": "Forest of Dean",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 138,
+      "all": 243500,
+      "D": [
+       52,
+       303000
+      ],
+      "S": [
+       49,
+       235000
+      ],
+      "T": [
+       32,
+       203500
+      ],
+      "F": [
+       5,
+       118000
+      ]
+     },
+     "prior": {
+      "n": 220,
+      "all": 235000,
+      "D": [
+       66,
+       309000
+      ],
+      "S": [
+       75,
+       235000
+      ],
+      "T": [
+       67,
+       187500
+      ],
+      "F": [
+       12,
+       227500
+      ]
+     }
+    },
+    {
+     "district": "GL15",
+     "council": "Forest of Dean",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 246,
+      "all": 275000,
+      "D": [
+       111,
+       351995
+      ],
+      "S": [
+       83,
+       240000
+      ],
+      "T": [
+       44,
+       202500
+      ],
+      "F": [
+       8,
+       116000
+      ]
+     },
+     "prior": {
+      "n": 342,
+      "all": 271623,
+      "D": [
+       147,
+       375000
+      ],
+      "S": [
+       113,
+       250000
+      ],
+      "T": [
+       72,
+       213750
+      ],
+      "F": [
+       10,
+       120000
+      ]
+     }
+    },
+    {
+     "district": "GL16",
+     "council": "Forest of Dean",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 154,
+      "all": 275000,
+      "D": [
+       75,
+       375000
+      ],
+      "S": [
+       47,
+       248000
+      ],
+      "T": [
+       23,
+       197000
+      ],
+      "F": [
+       9,
+       115000
+      ]
+     },
+     "prior": {
+      "n": 226,
+      "all": 267000,
+      "D": [
+       96,
+       366250
+      ],
+      "S": [
+       80,
+       250000
+      ],
+      "T": [
+       34,
+       192500
+      ],
+      "F": [
+       16,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "GL17",
+     "council": "Forest of Dean",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 127,
+      "all": 270000,
+      "D": [
+       57,
+       385000
+      ],
+      "S": [
+       53,
+       226000
+      ],
+      "T": [
+       16,
+       189250
+      ],
+      "F": [
+       1,
+       177000
+      ]
+     },
+     "prior": {
+      "n": 157,
+      "all": 273000,
+      "D": [
+       83,
+       385000
+      ],
+      "S": [
+       56,
+       228000
+      ],
+      "T": [
+       17,
+       210000
+      ],
+      "F": [
+       1,
+       68600
+      ]
+     }
+    },
+    {
+     "district": "GL18",
+     "council": "Forest of Dean",
+     "council_share": 0.986,
+     "other_councils": [
+      "Herefordshire"
+     ],
+     "latest": {
+      "n": 88,
+      "all": 297500,
+      "D": [
+       37,
+       392000
+      ],
+      "S": [
+       28,
+       262250
+      ],
+      "T": [
+       16,
+       206500
+      ],
+      "F": [
+       7,
+       65000
+      ]
+     },
+     "prior": {
+      "n": 127,
+      "all": 280000,
+      "D": [
+       52,
+       452975
+      ],
+      "S": [
+       30,
+       260000
+      ],
+      "T": [
+       31,
+       229500
+      ],
+      "F": [
+       14,
+       118000
+      ]
+     }
+    },
+    {
+     "district": "GL19",
+     "council": "Forest of Dean",
+     "council_share": 0.618,
+     "other_councils": [
+      "Tewkesbury",
+      "Malvern Hills"
+     ],
+     "latest": {
+      "n": 65,
+      "all": 465000,
+      "D": [
+       48,
+       542500
+      ],
+      "S": [
+       13,
+       305000
+      ],
+      "T": [
+       4,
+       269750
+      ],
+      "F": [
+       0,
+       null
+      ]
+     },
+     "prior": {
+      "n": 130,
+      "all": 427750,
+      "D": [
+       95,
+       515000
+      ],
+      "S": [
+       29,
+       305000
+      ],
+      "T": [
+       6,
+       279000
+      ],
+      "F": [
+       0,
+       null
+      ]
+     }
+    },
+    {
+     "district": "GL20",
+     "council": "Tewkesbury",
+     "council_share": 0.869,
+     "other_councils": [
+      "Wychavon",
+      "Malvern Hills"
+     ],
+     "latest": {
+      "n": 345,
+      "all": 286500,
+      "D": [
+       119,
+       450000
+      ],
+      "S": [
+       97,
+       279000
+      ],
+      "T": [
+       103,
+       235000
+      ],
+      "F": [
+       26,
+       140250
+      ]
+     },
+     "prior": {
+      "n": 529,
+      "all": 300000,
+      "D": [
+       191,
+       445000
+      ],
+      "S": [
+       170,
+       282000
+      ],
+      "T": [
+       129,
+       238500
+      ],
+      "F": [
+       39,
+       160000
+      ]
+     }
+    },
+    {
+     "district": "GL50",
+     "council": "Cheltenham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 338,
+      "all": 295500,
+      "D": [
+       28,
+       665000
+      ],
+      "S": [
+       37,
+       318000
+      ],
+      "T": [
+       113,
+       325000
+      ],
+      "F": [
+       160,
+       230000
+      ]
+     },
+     "prior": {
+      "n": 469,
+      "all": 310000,
+      "D": [
+       54,
+       620000
+      ],
+      "S": [
+       70,
+       372500
+      ],
+      "T": [
+       141,
+       315000
+      ],
+      "F": [
+       204,
+       242750
+      ]
+     }
+    },
+    {
+     "district": "GL51",
+     "council": "Cheltenham",
+     "council_share": 0.919,
+     "other_councils": [
+      "Tewkesbury"
+     ],
+     "latest": {
+      "n": 562,
+      "all": 300000,
+      "D": [
+       91,
+       530000
+      ],
+      "S": [
+       232,
+       335000
+      ],
+      "T": [
+       154,
+       262750
+      ],
+      "F": [
+       85,
+       152000
+      ]
+     },
+     "prior": {
+      "n": 822,
+      "all": 300000,
+      "D": [
+       152,
+       517500
+      ],
+      "S": [
+       354,
+       315250
+      ],
+      "T": [
+       195,
+       260000
+      ],
+      "F": [
+       121,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "GL52",
+     "council": "Cheltenham",
+     "council_share": 0.595,
+     "other_councils": [
+      "Tewkesbury"
+     ],
+     "latest": {
+      "n": 667,
+      "all": 355000,
+      "D": [
+       172,
+       550000
+      ],
+      "S": [
+       195,
+       360000
+      ],
+      "T": [
+       179,
+       305000
+      ],
+      "F": [
+       121,
+       186000
+      ]
+     },
+     "prior": {
+      "n": 987,
+      "all": 350000,
+      "D": [
+       268,
+       544500
+      ],
+      "S": [
+       319,
+       356300
+      ],
+      "T": [
+       229,
+       287000
+      ],
+      "F": [
+       171,
+       195000
+      ]
+     }
+    },
+    {
+     "district": "GL53",
+     "council": "Cheltenham",
+     "council_share": 0.897,
+     "other_councils": [
+      "Tewkesbury",
+      "Cotswold"
+     ],
+     "latest": {
+      "n": 307,
+      "all": 520000,
+      "D": [
+       100,
+       750500
+      ],
+      "S": [
+       111,
+       512500
+      ],
+      "T": [
+       67,
+       390000
+      ],
+      "F": [
+       29,
+       195000
+      ]
+     },
+     "prior": {
+      "n": 357,
+      "all": 500000,
+      "D": [
+       103,
+       750000
+      ],
+      "S": [
+       105,
+       537500
+      ],
+      "T": [
+       89,
+       385000
+      ],
+      "F": [
+       60,
+       219000
+      ]
+     }
+    },
+    {
+     "district": "GL54",
+     "council": "Cotswold",
+     "council_share": 0.696,
+     "other_councils": [
+      "Tewkesbury"
+     ],
+     "latest": {
+      "n": 281,
+      "all": 447000,
+      "D": [
+       127,
+       625000
+      ],
+      "S": [
+       72,
+       390000
+      ],
+      "T": [
+       62,
+       323750
+      ],
+      "F": [
+       20,
+       290638
+      ]
+     },
+     "prior": {
+      "n": 383,
+      "all": 475000,
+      "D": [
+       179,
+       678830
+      ],
+      "S": [
+       96,
+       369250
+      ],
+      "T": [
+       79,
+       340000
+      ],
+      "F": [
+       29,
+       173500
+      ]
+     }
+    },
+    {
+     "district": "GL55",
+     "council": "Cotswold",
+     "council_share": 0.995,
+     "other_councils": [],
+     "latest": {
+      "n": 83,
+      "all": 550000,
+      "D": [
+       44,
+       845000
+      ],
+      "S": [
+       23,
+       470000
+      ],
+      "T": [
+       14,
+       369000
+      ],
+      "F": [
+       2,
+       315000
+      ]
+     },
+     "prior": {
+      "n": 98,
+      "all": 525000,
+      "D": [
+       51,
+       630000
+      ],
+      "S": [
+       22,
+       430000
+      ],
+      "T": [
+       23,
+       370000
+      ],
+      "F": [
+       2,
+       270000
+      ]
+     }
+    },
+    {
+     "district": "GL56",
+     "council": "Cotswold",
+     "council_share": 0.938,
+     "other_councils": [
+      "Stratford-On-Avon"
+     ],
+     "latest": {
+      "n": 164,
+      "all": 423500,
+      "D": [
+       65,
+       710000
+      ],
+      "S": [
+       50,
+       400000
+      ],
+      "T": [
+       40,
+       327500
+      ],
+      "F": [
+       9,
+       215000
+      ]
+     },
+     "prior": {
+      "n": 214,
+      "all": 485000,
+      "D": [
+       94,
+       673750
+      ],
+      "S": [
+       52,
+       398250
+      ],
+      "T": [
+       49,
+       380000
+      ],
+      "F": [
+       19,
+       219950
+      ]
+     }
+    }
+   ],
+   "note": "Districts are assigned to the council with most sales since 2021; districts whose main council is outside Gloucestershire are left out. The latest twelve months are short of late-registered sales."
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "avg_price": 238000,
+     "price_change_12m": 0.027,
+     "D": 413000,
+     "S": 278000,
+     "T": 209000,
+     "F": 131000,
+     "avg_rent": 1129,
+     "rent_1b": 752,
+     "rent_2b": 982,
+     "rent_3b": 1227,
+     "rent_4b": 1673,
+     "rent_change_12m": 0.066,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000081/"
+    },
+    {
+     "council": "Cheltenham",
+     "avg_price": 327000,
+     "price_change_12m": 0,
+     "D": 633000,
+     "S": 399000,
+     "T": 326000,
+     "F": 203000,
+     "avg_rent": 1282,
+     "rent_1b": 883,
+     "rent_2b": 1114,
+     "rent_3b": 1378,
+     "rent_4b": 1940,
+     "rent_change_12m": 0.069,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000078/"
+    },
+    {
+     "council": "Tewkesbury",
+     "avg_price": 322000,
+     "price_change_12m": 0.004,
+     "D": 512000,
+     "S": 317000,
+     "T": 252000,
+     "F": 142000,
+     "avg_rent": 1122,
+     "rent_1b": 766,
+     "rent_2b": 1005,
+     "rent_3b": 1277,
+     "rent_4b": 1825,
+     "rent_change_12m": 0.159,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000083/"
+    },
+    {
+     "council": "Stroud",
+     "avg_price": 351000,
+     "price_change_12m": -0.01,
+     "D": 554000,
+     "S": 337000,
+     "T": 284000,
+     "F": 164000,
+     "avg_rent": 1050,
+     "rent_1b": 748,
+     "rent_2b": 969,
+     "rent_3b": 1188,
+     "rent_4b": 1673,
+     "rent_change_12m": 0.065,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000082/"
+    },
+    {
+     "council": "Forest of Dean",
+     "avg_price": 294000,
+     "price_change_12m": -0.01,
+     "D": 400000,
+     "S": 261000,
+     "T": 219000,
+     "F": 129000,
+     "avg_rent": 829,
+     "rent_1b": 594,
+     "rent_2b": 801,
+     "rent_3b": 961,
+     "rent_4b": 1450,
+     "rent_change_12m": -0.01,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000080/"
+    },
+    {
+     "council": "Cotswold",
+     "avg_price": 425000,
+     "price_change_12m": -0.029,
+     "D": 683000,
+     "S": 405000,
+     "T": 346000,
+     "F": 207000,
+     "avg_rent": 1273,
+     "rent_1b": 883,
+     "rent_2b": 1124,
+     "rent_3b": 1367,
+     "rent_4b": 2072,
+     "rent_change_12m": 0.056,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E07000079/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "Gloucester",
+   "monthly": {
+    "shared": 406.33,
+    "1": 550.0,
+    "2": 725.0,
+    "3": 850.0,
+    "4": 1200.0
+   },
+   "frozen": "2026/27 rates equal those in force from 1 April 2024",
+   "freeze_source": "lha_freeze",
+   "other_brmas": [
+    {
+     "brma": "Cheltenham",
+     "monthly": {
+      "shared": 436.5,
+      "1": 625.0,
+      "2": 800.0,
+      "3": 1000.0,
+      "4": 1470.0
+     }
+    }
+   ],
+   "note": "BRMA boundaries do not follow council boundaries. The comparison with market rents uses the Gloucester rates for every council."
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "mid2020": 132112,
+     "mid2025": 138565
+    },
+    {
+     "council": "Cheltenham",
+     "mid2020": 118924,
+     "mid2025": 121452
+    },
+    {
+     "council": "Tewkesbury",
+     "mid2020": 93747,
+     "mid2025": 103753
+    },
+    {
+     "council": "Stroud",
+     "mid2020": 119511,
+     "mid2025": 126418
+    },
+    {
+     "council": "Forest of Dean",
+     "mid2020": 86454,
+     "mid2025": 90157
+    },
+    {
+     "council": "Cotswold",
+     "mid2020": 89824,
+     "mid2025": 91563
+    }
+   ],
+   "region": {
+    "name": "South West",
+    "mid2020": 5661990,
+    "mid2025": 5906997
+   }
+  },
+  "deprivation": {
+   "source": "iod",
+   "of": 296,
+   "rows": [
+    {
+     "council": "Gloucester",
+     "imd_rank_avg_score": 117,
+     "imd_avg_score": 21.534,
+     "share_lsoas_most_deprived_10pc": 0.1098,
+     "income_rank": 120,
+     "employment_rank": 117,
+     "health_rank": 86,
+     "crime_rank": 83
+    },
+    {
+     "council": "Forest of Dean",
+     "imd_rank_avg_score": 144,
+     "imd_avg_score": 19.129,
+     "share_lsoas_most_deprived_10pc": 0,
+     "income_rank": 177,
+     "employment_rank": 147,
+     "health_rank": 193,
+     "crime_rank": 205
+    },
+    {
+     "council": "Cheltenham",
+     "imd_rank_avg_score": 234,
+     "imd_avg_score": 12.961,
+     "share_lsoas_most_deprived_10pc": 0.026,
+     "income_rank": 214,
+     "employment_rank": 215,
+     "health_rank": 221,
+     "crime_rank": 136
+    },
+    {
+     "council": "Stroud",
+     "imd_rank_avg_score": 241,
+     "imd_avg_score": 12.629,
+     "share_lsoas_most_deprived_10pc": 0,
+     "income_rank": 251,
+     "employment_rank": 239,
+     "health_rank": 238,
+     "crime_rank": 230
+    },
+    {
+     "council": "Cotswold",
+     "imd_rank_avg_score": 249,
+     "imd_avg_score": 12.052,
+     "share_lsoas_most_deprived_10pc": 0,
+     "income_rank": 276,
+     "employment_rank": 279,
+     "health_rank": 281,
+     "crime_rank": 263
+    },
+    {
+     "council": "Tewkesbury",
+     "imd_rank_avg_score": 255,
+     "imd_avg_score": 11.549,
+     "share_lsoas_most_deprived_10pc": 0.0179,
+     "income_rank": 217,
+     "employment_rank": 237,
+     "health_rank": 242,
+     "crime_rank": 249
+    }
+   ]
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "count": 3180,
+     "rate": 0.036
+    },
+    {
+     "council": "Cheltenham",
+     "count": 2165,
+     "rate": 0.028
+    },
+    {
+     "council": "Tewkesbury",
+     "count": 1480,
+     "rate": 0.024
+    },
+    {
+     "council": "Stroud",
+     "count": 1590,
+     "rate": 0.021
+    },
+    {
+     "council": "Forest of Dean",
+     "count": 1370,
+     "rate": 0.026
+    },
+    {
+     "council": "Cotswold",
+     "count": 1075,
+     "rate": 0.021
+    }
+   ],
+   "compare": [
+    {
+     "name": "South West",
+     "count": 98895,
+     "rate": 0.028
+    },
+    {
+     "name": "England",
+     "count": 1497710,
+     "rate": 0.04
+    }
+   ]
+  },
+  "homelessness": {
+   "source": "hclic",
+   "quarter": "Apr to Jun 2026",
+   "ta_date": "30 Jun 2026",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "assessments": 277,
+     "owed_duty": 271,
+     "prevention": 150,
+     "relief": 121,
+     "main_duty_acceptances": 60,
+     "ta_total": 206,
+     "ta_per_1000": 3.6,
+     "ta_with_children": 90,
+     "children_in_ta": 210,
+     "ta_bnb": 37,
+     "ta_nightly_paid": 4,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 165,
+     "ta_other": 0,
+     "asylum_support_ended": 23
+    },
+    {
+     "council": "Cheltenham",
+     "assessments": 140,
+     "owed_duty": 140,
+     "prevention": 86,
+     "relief": 54,
+     "main_duty_acceptances": 22,
+     "ta_total": 20,
+     "ta_per_1000": 0.4,
+     "ta_with_children": 7,
+     "children_in_ta": 17,
+     "ta_bnb": 3,
+     "ta_nightly_paid": 0,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 15,
+     "ta_other": 2,
+     "asylum_support_ended": 2
+    },
+    {
+     "council": "Tewkesbury",
+     "assessments": 128,
+     "owed_duty": 126,
+     "prevention": 67,
+     "relief": 59,
+     "main_duty_acceptances": 25,
+     "ta_total": 25,
+     "ta_per_1000": 0.6,
+     "ta_with_children": 6,
+     "children_in_ta": 15,
+     "ta_bnb": 15,
+     "ta_nightly_paid": 2,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 3,
+     "ta_other": 5,
+     "asylum_support_ended": 2
+    },
+    {
+     "council": "Stroud",
+     "assessments": 139,
+     "owed_duty": 138,
+     "prevention": 63,
+     "relief": 75,
+     "main_duty_acceptances": 39,
+     "ta_total": null,
+     "ta_per_1000": null,
+     "ta_with_children": null,
+     "children_in_ta": null,
+     "ta_bnb": null,
+     "ta_nightly_paid": null,
+     "ta_hostel": null,
+     "ta_leased_psl": null,
+     "ta_la_ha": null,
+     "ta_other": null,
+     "asylum_support_ended": 2,
+     "note": "Temporary accommodation not submitted: the TA1 cells are [x] (missing) in the Apr to Jun 2026 tables."
+    },
+    {
+     "council": "Forest of Dean",
+     "assessments": 93,
+     "owed_duty": 80,
+     "prevention": 44,
+     "relief": 36,
+     "main_duty_acceptances": 12,
+     "ta_total": 40,
+     "ta_per_1000": 1,
+     "ta_with_children": 9,
+     "children_in_ta": 15,
+     "ta_bnb": 13,
+     "ta_nightly_paid": 18,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 8,
+     "ta_other": 1,
+     "asylum_support_ended": 0
+    },
+    {
+     "council": "Cotswold",
+     "assessments": 65,
+     "owed_duty": 64,
+     "prevention": 34,
+     "relief": 30,
+     "main_duty_acceptances": 20,
+     "ta_total": 37,
+     "ta_per_1000": 0.9,
+     "ta_with_children": 9,
+     "children_in_ta": 15,
+     "ta_bnb": 15,
+     "ta_nightly_paid": 3,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 19,
+     "ta_other": 0,
+     "asylum_support_ended": 0
+    }
+   ],
+   "compare": [
+    {
+     "name": "South West",
+     "ta_total": 5950,
+     "ta_per_1000": 2.3
+    },
+    {
+     "name": "England",
+     "ta_total": 136280,
+     "ta_per_1000": 5.5
+    }
+   ],
+   "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Gloucester",
+     "total": [
+      379,
+      384,
+      353,
+      336,
+      405,
+      388,
+      316,
+      290,
+      282
+     ],
+     "dispersal": [
+      234,
+      241,
+      240,
+      249,
+      251,
+      255,
+      232,
+      221,
+      226
+     ],
+     "contingency": [
+      145,
+      143,
+      103,
+      77,
+      145,
+      121,
+      73,
+      57,
+      41
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "total": [
+      51,
+      60,
+      70,
+      188,
+      174,
+      162,
+      69,
+      143,
+      176
+     ],
+     "dispersal": [
+      51,
+      60,
+      65,
+      75,
+      60,
+      66,
+      62,
+      137,
+      170
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      108,
+      106,
+      92,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "total": [
+      4,
+      4,
+      4,
+      4,
+      1,
+      0,
+      0,
+      4,
+      4
+     ],
+     "dispersal": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0,
+      0,
+      4,
+      4
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Stroud",
+     "total": [
+      6,
+      6,
+      8,
+      10,
+      8,
+      8,
+      7,
+      13,
+      8
+     ],
+     "dispersal": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      11,
+      7
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "total": [
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      11,
+      6,
+      11
+     ],
+     "dispersal": [
+      5,
+      5,
+      5,
+      6,
+      5,
+      5,
+      10,
+      5,
+      10
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "total": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "dispersal": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "contingency": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "region": {
+    "name": "South West",
+    "dispersal": [
+     2091,
+     2106,
+     2166,
+     2262,
+     2266,
+     2459,
+     2433,
+     2431,
+     2805
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "households": 4753,
+     "b1": 2501,
+     "b2": 1192,
+     "b3": 769,
+     "b4plus": 291,
+     "with_children": null,
+     "reasonable_preference": 2009,
+     "rp_homeless": 281
+    },
+    {
+     "council": "Cheltenham",
+     "households": 2670,
+     "b1": 1433,
+     "b2": 672,
+     "b3": 416,
+     "b4plus": 149,
+     "with_children": 1013,
+     "reasonable_preference": 701,
+     "rp_homeless": 139
+    },
+    {
+     "council": "Tewkesbury",
+     "households": 1780,
+     "b1": 839,
+     "b2": 514,
+     "b3": 305,
+     "b4plus": 122,
+     "with_children": null,
+     "reasonable_preference": 676,
+     "rp_homeless": 168
+    },
+    {
+     "council": "Stroud",
+     "households": 2717,
+     "b1": 1719,
+     "b2": 557,
+     "b3": 324,
+     "b4plus": 117,
+     "with_children": null,
+     "reasonable_preference": 963,
+     "rp_homeless": 265
+    },
+    {
+     "council": "Forest of Dean",
+     "households": 1686,
+     "b1": 940,
+     "b2": 447,
+     "b3": 226,
+     "b4plus": 73,
+     "with_children": 727,
+     "reasonable_preference": 433,
+     "rp_homeless": 19
+    },
+    {
+     "council": "Cotswold",
+     "households": 1775,
+     "b1": 1002,
+     "b2": 467,
+     "b3": 239,
+     "b4plus": 67,
+     "with_children": 762,
+     "reasonable_preference": 366,
+     "rp_homeless": 27
+    }
+   ]
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Gloucester",
+     "la_owned_in_area": 31,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Cheltenham",
+     "la_owned_in_area": 4551,
+     "hra_stock": 4589,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 23,
+     "rtb_sales": 20,
+     "note": ""
+    },
+    {
+     "council": "Tewkesbury",
+     "la_owned_in_area": 0,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Stroud",
+     "la_owned_in_area": 4998,
+     "hra_stock": 4989,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 8,
+     "rtb_sales": 8,
+     "note": ""
+    },
+    {
+     "council": "Forest of Dean",
+     "la_owned_in_area": 13,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Cotswold",
+     "la_owned_in_area": 0,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    }
+   ]
+  },
+  "rp_stock": {
+   "source": "prp",
+   "years": [
+    2017,
+    2025,
+    2026
+   ],
+   "rows": [
+    {
+     "council": "Gloucester",
+     "rental": [
+      8035,
+      8725,
+      8782
+     ],
+     "general_needs": [
+      6553,
+      7273,
+      7276
+     ],
+     "supported": [
+      536,
+      696,
+      751
+     ],
+     "older_people": [
+      946,
+      756,
+      755
+     ],
+     "avg_gn_net_rent_week": [
+      87.15,
+      106.15,
+      109.29
+     ]
+    },
+    {
+     "council": "Cheltenham",
+     "rental": [
+      2343,
+      2569,
+      2564
+     ],
+     "general_needs": [
+      1739,
+      1924,
+      1919
+     ],
+     "supported": [
+      389,
+      400,
+      400
+     ],
+     "older_people": [
+      215,
+      245,
+      245
+     ],
+     "avg_gn_net_rent_week": [
+      96.09,
+      121.17,
+      124.66
+     ]
+    },
+    {
+     "council": "Tewkesbury",
+     "rental": [
+      4890,
+      6171,
+      6382
+     ],
+     "general_needs": [
+      4252,
+      5506,
+      5718
+     ],
+     "supported": [
+      81,
+      85,
+      97
+     ],
+     "older_people": [
+      557,
+      580,
+      567
+     ],
+     "avg_gn_net_rent_week": [
+      96.28,
+      118.83,
+      123.53
+     ]
+    },
+    {
+     "council": "Stroud",
+     "rental": [
+      1639,
+      2254,
+      2359
+     ],
+     "general_needs": [
+      1365,
+      1971,
+      2063
+     ],
+     "supported": [
+      128,
+      143,
+      156
+     ],
+     "older_people": [
+      146,
+      140,
+      140
+     ],
+     "avg_gn_net_rent_week": [
+      99.84,
+      122.6,
+      127.57
+     ]
+    },
+    {
+     "council": "Forest of Dean",
+     "rental": [
+      5029,
+      5422,
+      5496
+     ],
+     "general_needs": [
+      4168,
+      4567,
+      4641
+     ],
+     "supported": [
+      74,
+      94,
+      93
+     ],
+     "older_people": [
+      787,
+      761,
+      762
+     ],
+     "avg_gn_net_rent_week": [
+      95.33,
+      116.4,
+      119.97
+     ]
+    },
+    {
+     "council": "Cotswold",
+     "rental": [
+      5809,
+      6267,
+      6292
+     ],
+     "general_needs": [
+      5175,
+      5712,
+      5738
+     ],
+     "supported": [
+      57,
+      53,
+      51
+     ],
+     "older_people": [
+      577,
+      502,
+      503
+     ],
+     "avg_gn_net_rent_week": [
+      105.08,
+      128.41,
+      132.12
+     ]
+    }
+   ],
+   "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "GLOS",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "5804301060",
+     "type": "Award",
+     "title": "Supported Accommodation for 16+ Young People",
+     "buyer": "Gloucestershire County Council",
+     "supplier": "16 Plus Care Support Solutions Limited, A+bility Supported Living, CRESCENT SUPPORTED LIVING LIMITED, Carbrey Housing Ltd, Caretech Community Services Limited, Caring For Communities & People, Clearsprings Ready Homes, Connections 2 Independence Ltd, Eclipse Properties Limited, FOREST YOUTH SERVICES LTD, Gloucester Family Care, JSJP PROPERTIES LIMITED, Ladders 2 Life Limited, NEW START LIVING LTD, Omegax Systems Ltd, Path4you Ltd, Shyp Limited, Step up supported living limited, Transitions Supported Living Ltd",
+     "value": 8000000,
+     "published": "4 Jun 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "30 Apr 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5804301060?utm_source=mcp"
+    },
+    {
+     "id": "5634102007",
+     "type": "Award",
+     "title": "Emergency Accommodation Property Refurbishment - AWARD",
+     "buyer": "Tewkesbury Borough Council",
+     "supplier": "Midlands Building & Maintenance Limited",
+     "value": null,
+     "published": "16 Mar 2026",
+     "amended": "None",
+     "start": "30 Mar 2026",
+     "end": "13 Apr 2026",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5634102007?utm_source=mcp"
+    },
+    {
+     "id": "5625093363",
+     "type": "Award",
+     "title": "Contract for Gloucestershire Rough Sleeper Needs Assessment",
+     "buyer": "Gloucester City Council",
+     "supplier": "Homeless Link",
+     "value": 34800,
+     "published": "12 Mar 2026",
+     "amended": "None",
+     "start": "6 Mar 2026",
+     "end": "5 Mar 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5625093363?utm_source=mcp"
+    }
+   ]
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6044478233",
+     "title": "Gloucestershire County Council Supported Accommodation at Trevone House (Updated)",
+     "buyer": "Gloucestershire County Council",
+     "stage": "Not stated",
+     "value": 7500000,
+     "published": "20 Nov 2026",
+     "amended": "None",
+     "deadline": "30 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6044478233?utm_source=mcp"
+    },
+    {
+     "id": "6038055365",
+     "title": "GCC026 - Provision of Somewhere Safe to Stay Hubs in Cheltenham and Gloucester",
+     "buyer": "Gloucester City Council",
+     "stage": "Not stated",
+     "value": 2266667,
+     "published": "4 Nov 2026",
+     "amended": "None",
+     "deadline": "30 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6038055365?utm_source=mcp"
+    },
+    {
+     "id": "6031733623",
+     "title": "The Provision of an Advice and Inclusion Service to Cheltenham Borough Council - 2026",
+     "buyer": "Cheltenham Borough Council",
+     "stage": "Not stated",
+     "value": 1520000,
+     "published": "19 Oct 2026",
+     "amended": "20 Oct 2026",
+     "deadline": "25 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6031733623?utm_source=mcp"
+    },
+    {
+     "id": "5525069224",
+     "title": "Emergency Accommodation Property Refurbishment",
+     "buyer": "Tewkesbury Borough Council",
+     "stage": "Not stated",
+     "value": 25000,
+     "published": "29 Jan 2026",
+     "amended": "None",
+     "deadline": "2 Mar 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5525069224?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Land Registry lag",
+   "status": "Price Paid runs to 29 Oct 2026; late registrations will add to the latest twelve months."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Main BRMA by council",
+   "status": "BRMA boundaries do not follow council boundaries; the market rent comparison uses the Gloucester rates throughout."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Stroud temporary accommodation, 30 Jun 2026",
+   "status": "Not submitted to MHCLG (TA1 cells [x])."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  }
+ ]
+}

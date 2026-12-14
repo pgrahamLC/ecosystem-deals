@@ -19,7 +19,10 @@ contract rent or unit mix. `AreaModel.validate` refuses deal-level keys and the 
    publisher gives none). Where a figure is not published, use `null` and add a line to `gaps`. Never estimate a missing figure.
 5. Set the area's region code in `contracts.frameworks_region` (for example `TEES`). Frameworks are read live from the
    weekly framework sweep register (Partners `frameworks.json`) and filtered by that code; do not copy them here.
-6. Run `node --test assets/area-model.test.cjs platform/areas.page.test.cjs`.
+6. Where the area's nation does not publish a block on the same basis (Land Registry, MHCLG, RSH and IoD tables cover England,
+   and Land Registry also Wales), give the block `"not_applicable": "<reason>"` and empty `rows` instead of a source, and add a line to `gaps`.
+7. Where the area spans more than one BRMA, `rents.lha` holds the main BRMA in `monthly` and the others in `other_brmas`.
+8. Run `node --test assets/area-model.test.cjs platform/areas.page.test.cjs`.
 
 ## Sources used for each block
 

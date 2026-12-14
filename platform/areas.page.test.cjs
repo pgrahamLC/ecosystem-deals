@@ -83,3 +83,29 @@ test('Area profiles render every section for Teesside with sources and no italic
     await browser.close();
   }
 });
+
+test('Every area in the index renders every section without errors', {timeout: 600000}, async (t) => {
+  if (!chromium) return t.skip('Playwright not installed');
+  const o = await open(t);
+  if (!o) return;
+  const {browser, page, errors} = o;
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market/areas/index.json'), 'utf8'));
+  try {
+    await page.goto('https://site.test/platform/#intel/areas/' + index.areas[0].key + '/prices');
+    await page.waitForSelector('.area-name', {timeout: 120000});
+    for (const m of index.areas) {
+      for (const s of ['prices', 'rents', 'yields', 'demand', 'supply', 'contracts', 'gaps']) {
+        await page.evaluate((h) => { location.hash = h; }, '#intel/areas/' + m.key + '/' + s);
+        await page.waitForFunction((n) => document.querySelector('.area-name') && document.querySelector('.area-name').textContent === n, m.name, {timeout: 30000});
+        await page.waitForSelector('.subtabs a.on[href$="/' + m.key + '/' + s + '"]');
+        const cards = await page.$$eval('.area-card', (els) => els.map((e) => ({title: e.querySelector('h2').textContent, src: !!e.querySelector('.src')})));
+        assert.ok(cards.length >= 1, m.key + ' ' + s + ' has no cards');
+        cards.forEach((c) => assert.ok(c.src, m.key + ' ' + s + ': ' + c.title + ' names no source'));
+        assert.doesNotMatch(await page.textContent('#app'), /undefined|NaN|failed its checks/, m.key + ' ' + s);
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
