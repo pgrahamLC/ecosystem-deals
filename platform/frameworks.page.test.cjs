@@ -53,6 +53,13 @@ test('Contracts and tenders tab lists every region, who is on each framework, an
     ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the most frameworks', 'Top suppliers', 'Ashley Community Housing', 'Lease terms: what is published', 'Rent indexation', 'Coventry Cyrenians'].forEach((s) => assert.match(all, new RegExp(s)));
     await page.click('[data-ff-term="indexation"]');
     await page.waitForSelector('[data-ff-term="indexation"].sel');
+    if (fs.existsSync(path.join(ROOT, 'data/tenders/history.json'))) {
+      assert.match(await text(), /history\.json/);
+      await page.click('[data-ff-period="y1"]');
+      await page.waitForSelector('[data-ff-period="y1"].on');
+      await page.click('[data-ff-period="all"]');
+      await page.waitForSelector('[data-ff-period="all"].on');
+    }
     await page.click('[data-ff-by="value"]');
     await page.waitForSelector('[data-ff-by="value"].on');
     await page.click('[data-ff-win]:nth-child(2)');
