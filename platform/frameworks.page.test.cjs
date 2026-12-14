@@ -37,7 +37,7 @@ async function open(t) {
   return {browser, page, errors};
 }
 
-test('Frameworks tab lists every region, who is on each framework, and drills down', {timeout: 180000}, async (t) => {
+test('Contracts and tenders tab lists every region, who is on each framework, and drills down', {timeout: 180000}, async (t) => {
   if (!chromium) return t.skip('Playwright not installed');
   const o = await open(t);
   if (!o) return;
@@ -45,11 +45,14 @@ test('Frameworks tab lists every region, who is on each framework, and drills do
   const text = () => page.textContent('#app');
   const italic = () => page.$$eval('#app *', (els) => els.filter((e) => getComputedStyle(e).fontStyle === 'italic' && e.textContent.trim()).map((e) => e.textContent.trim().slice(0, 60)));
   try {
-    await page.goto('https://site.test/platform/#intel/frameworks');
+    await page.goto('https://site.test/platform/#intel/contracts');
     await page.waitForSelector('.area-name', {timeout: 120000});
-    assert.equal(await page.textContent('nav.tabs a.on'), 'Frameworks');
+    assert.equal(await page.textContent('nav.tabs a.on'), 'Contracts and tenders');
+    await page.waitForFunction(() => /Who is winning contract awards/.test(document.querySelector('#app').textContent) && !/Loading the tender notices/.test(document.querySelector('#app').textContent));
     const all = await text();
-    ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the frameworks', 'Ashley Community Housing'].forEach((s) => assert.match(all, new RegExp(s)));
+    ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the frameworks', 'Ashley Community Housing', 'Lease terms: what is published', 'Rent indexation', 'Coventry Cyrenians'].forEach((s) => assert.match(all, new RegExp(s)));
+    await page.click('details.fx summary >> text=Rent indexation');
+    assert.match(await text(), /CPI uplift/);
     assert.deepEqual(await italic(), []);
     if (process.env.AREA_SHOTS) await page.screenshot({path: path.join(process.env.AREA_SHOTS, 'fw-overview.png'), fullPage: true});
     // Filter to one area.
@@ -60,23 +63,34 @@ test('Frameworks tab lists every region, who is on each framework, and drills do
     assert.match(fwCard, /Community and Accommodation Based Support/);
     // Drill into a supplier, then into one of its frameworks.
     await page.selectOption('[data-ff="region"]', '');
-    await page.click('a[href^="#intel/frameworks/supplier/ashleycommunityhousing"]');
+    await page.click('a[href^="#intel/contracts/supplier/ashleycommunityhousing"]');
     await page.waitForFunction(() => /Frameworks it is on/.test(document.querySelector('#app').textContent));
     assert.match(await page.textContent('.area-name'), /Ashley Community Housing/);
     assert.match(await text(), /Recorded as/);
     if (process.env.AREA_SHOTS) await page.screenshot({path: path.join(process.env.AREA_SHOTS, 'fw-supplier.png'), fullPage: true});
-    await page.click('.area-card a[href^="#intel/frameworks/fw/"]');
+    await page.click('.area-card a[href^="#intel/contracts/fw/"]');
     await page.waitForFunction(() => /Who is on it/.test(document.querySelector('#app').textContent));
     assert.match(await text(), /Ashley Community Housing/);
     assert.match(await text(), /Rent indexation/);
     assert.deepEqual(await italic(), []);
     if (process.env.AREA_SHOTS) await page.screenshot({path: path.join(process.env.AREA_SHOTS, 'fw-framework.png'), fullPage: true});
     // A framework with no names says so rather than inventing any.
-    await page.evaluate(() => { location.hash = '#intel/frameworks/fw/2'; });
+    await page.evaluate(() => { location.hash = '#intel/contracts/fw/2'; });
     await page.waitForFunction(() => /Who is on it/.test(document.querySelector('#app').textContent));
     assert.match(await text(), /No supplier names are recorded for this framework/);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
   }
+});
+
+test('the old #intel/frameworks link still opens Contracts and tenders', {timeout: 180000}, async (t) => {
+  if (!chromium) return t.skip('Playwright not installed');
+  const o = await open(t);
+  if (!o) return;
+  try {
+    await o.page.goto('https://site.test/platform/#intel/frameworks');
+    await o.page.waitForSelector('.area-name', {timeout: 120000});
+    assert.equal(await o.page.textContent('nav.tabs a.on'), 'Contracts and tenders');
+  } finally { await o.browser.close(); }
 });

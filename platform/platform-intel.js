@@ -40,20 +40,20 @@
   // ======================================================================
   const IF = {cls: '', cat: '', past: false, ver: ''};
   LCP.view('intel', function (args) {
-    const tab = args[0] || 'distress';
-    const tabs = [['distress', 'Distress and acquisition'], ['demand', 'Occupational demand'], ['outlook', 'Price and rent outlook'], ['areas', 'Area profiles'], ['frameworks', 'Frameworks'], ['network', 'Network sourcing'], ['sources', 'Data sources and AI controls']];
+    const tab = args[0] === 'frameworks' ? 'contracts' : args[0] || 'distress';
+    const tabs = [['distress', 'Distress and acquisition'], ['demand', 'Occupational demand'], ['outlook', 'Price and rent outlook'], ['areas', 'Area profiles'], ['contracts', 'Contracts and tenders'], ['network', 'Network sourcing'], ['sources', 'Data sources and AI controls']];
     return LCP.head('04 · Market Intelligence', 'Market intelligence', 'Distress before it reaches the open market, the occupational demand behind the rent, and the relationships that bring deals in. Each item shows its source and date; unverified items are labelled.', '')
       + '<nav class="tabs">' + tabs.map(function (t) { return '<a href="#intel/' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>'
-      + (tab === 'frameworks' && LCP.frameworksTab ? LCP.frameworksTab(args) : tab === 'areas' && LCP.areasTab ? LCP.areasTab(args) : ({distress: distressTab, demand: demandTab, outlook: outlookTab, network: networkTab, sources: sourcesTab}[tab] || distressTab)());
+      + (tab === 'contracts' && LCP.frameworksTab ? LCP.frameworksTab(args) : tab === 'areas' && LCP.areasTab ? LCP.areasTab(args) : ({distress: distressTab, demand: demandTab, outlook: outlookTab, network: networkTab, sources: sourcesTab}[tab] || distressTab)());
   });
   LCP.view('intel').after = function (args) {
-    const tab = args[0] || 'distress';
+    const tab = args[0] === 'frameworks' ? 'contracts' : args[0] || 'distress';
     document.querySelectorAll('[data-if]').forEach(function (s) { s.onchange = function () { IF[s.dataset.if] = s.type === 'checkbox' ? s.checked : s.value; LCP.route(); }; });
     document.querySelectorAll('[data-sig]').forEach(function (s) { s.onchange = function () { ST.setSignal(s.dataset.sig, 'status', s.value); LCP.route(); }; });
     document.querySelectorAll('[data-of]').forEach(function (s) { s.onchange = function () { OF[s.dataset.of] = s.value; LCP.route(); }; });
     if (tab === 'network') bindNetwork();
     if (tab === 'areas' && LCP.areasAfter) LCP.areasAfter(args);
-    if (tab === 'frameworks' && LCP.frameworksAfter) LCP.frameworksAfter(args);
+    if (tab === 'contracts' && LCP.frameworksAfter) LCP.frameworksAfter(args);
     if (tab === 'sources') { const b = document.getElementById('brief-ok'); if (b) b.onclick = function () { ST.setSignal('briefing:' + (S.files.briefing.generated || ''), 'status', 'Human reviewed'); LCP.route(); }; }
     const ex = document.getElementById('sig-csv');
     if (ex) ex.onclick = function () {
