@@ -50,8 +50,13 @@ test('Contracts and tenders tab lists every region, who is on each framework, an
     assert.equal(await page.textContent('nav.tabs a.on'), 'Contracts and tenders');
     await page.waitForFunction(() => /Who is winning contract awards/.test(document.querySelector('#app').textContent) && !/Loading the tender notices/.test(document.querySelector('#app').textContent));
     const all = await text();
-    ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the frameworks', 'Ashley Community Housing', 'Lease terms: what is published', 'Rent indexation', 'Coventry Cyrenians'].forEach((s) => assert.match(all, new RegExp(s)));
-    await page.click('details.fx summary >> text=Rent indexation');
+    ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the most frameworks', 'Top suppliers', 'Ashley Community Housing', 'Lease terms: what is published', 'Rent indexation', 'Coventry Cyrenians'].forEach((s) => assert.match(all, new RegExp(s)));
+    await page.click('[data-ff-term="indexation"]');
+    await page.waitForSelector('[data-ff-term="indexation"].sel');
+    await page.click('[data-ff-by="value"]');
+    await page.waitForSelector('[data-ff-by="value"].on');
+    await page.click('[data-ff-win]:nth-child(2)');
+    await page.waitForSelector('[data-ff-win].sel:nth-child(2)');
     assert.match(await text(), /CPI uplift/);
     assert.deepEqual(await italic(), []);
     if (process.env.AREA_SHOTS) await page.screenshot({path: path.join(process.env.AREA_SHOTS, 'fw-overview.png'), fullPage: true});
@@ -63,7 +68,9 @@ test('Contracts and tenders tab lists every region, who is on each framework, an
     assert.match(fwCard, /Community and Accommodation Based Support/);
     // Drill into a supplier, then into one of its frameworks.
     await page.selectOption('[data-ff="region"]', '');
-    await page.click('a[href^="#intel/contracts/supplier/ashleycommunityhousing"]');
+    await page.click('[data-ff-sup="ashleycommunityhousing"]');
+    await page.waitForSelector('[data-ff-sup="ashleycommunityhousing"].sel');
+    await page.click('a:visible[href="#intel/contracts/supplier/ashleycommunityhousing"]');
     await page.waitForFunction(() => /Frameworks it is on/.test(document.querySelector('#app').textContent));
     assert.match(await page.textContent('.area-name'), /Ashley Community Housing/);
     assert.match(await text(), /Recorded as/);
