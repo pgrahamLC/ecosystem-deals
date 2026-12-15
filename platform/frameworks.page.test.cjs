@@ -50,7 +50,9 @@ test('Contracts and tenders tab lists every region, who is on each framework, an
     assert.equal(await page.textContent('nav.tabs a.on'), 'Contracts and tenders');
     await page.waitForFunction(() => /Who is winning contract awards/.test(document.querySelector('#app').textContent) && !/Loading the tender notices/.test(document.querySelector('#app').textContent));
     const all = await text();
-    ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the most frameworks', 'Top suppliers', 'Ashley Community Housing', 'Lease terms: what is published', 'Rent indexation', 'Coventry Cyrenians'].forEach((s) => assert.match(all, new RegExp(s)));
+    ['Greater Manchester', 'Bristol', 'Gloucestershire', 'Suppliers on the most frameworks', 'Top suppliers', 'Ashley Community Housing', 'Lease terms: what is published', 'Lease terms by framework', 'Not stated', 'Rent indexation', 'Coventry Cyrenians'].forEach((s) => assert.match(all, new RegExp(s)));
+    const lm = await page.$$eval('table.lm tbody tr', (rows) => rows.length);
+    assert.ok(lm > 20, 'lease matrix has a row per contract');
     await page.click('[data-ff-term="indexation"]');
     await page.waitForSelector('[data-ff-term="indexation"].sel');
     if (fs.existsSync(path.join(ROOT, 'data/tenders/history.json'))) {

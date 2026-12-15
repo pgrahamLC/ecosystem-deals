@@ -159,7 +159,24 @@
     const pickT = terms.find(function (x) { return x.key === FF.term; }) || terms[0];
     const chart = rank(terms.map(function (x) { return {key: x.key, label: x.label, n: x.count, val: x.count + ' of ' + book.current}; }), 'ff-term', pickT && pickT.key);
     const panel = pickT ? card(esc(pickT.label), pickT.count + ' of ' + book.current + ' contracts state it', pickT.items.length ? '<ul class="list">' + pickT.items.map(function (it) { return '<li><div class="main"><b>' + esc(it.name) + '</b><div class="d">' + esc(it.buyer || '') + '</div></div><div class="said">' + esc(it.text) + '</div></li>'; }).join('') + '</ul>' : '<p class="gapv">No contract states it.</p>') : '';
-    return '<div class="grid g2">' + card('Lease terms: what is published', 'Of ' + book.current + ' live and upcoming contracts · click a bar', chart + '<p class="src">Source: the lease terms recorded on each framework in the weekly sweep. A term not listed was not published by the buyer.</p>') + panel + '</div>';
+    return '<div class="grid g2">' + card('Lease terms: what is published', 'Of ' + book.current + ' live and upcoming contracts · click a bar', chart + '<p class="src">Source: the lease terms recorded on each framework in the weekly sweep. A term not listed was not published by the buyer.</p>') + panel + '</div>' + leaseMatrix(book, terms);
+  }
+  // One row per live or upcoming contract, one column per term; the cell is what the contract states, or Not stated.
+  function leaseMatrix(book, all) {
+    const ORDER = ['rent_basis', 'term', 'repairs', 'indexation', 'breaks', 'voids', 'utilities_ctax', 'furnishing', 'handback', 'standards'];
+    const terms = all.slice().sort(function (a, b) { const i = ORDER.indexOf(a.key), j = ORDER.indexOf(b.key); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+    const at = {};
+    terms.forEach(function (t) { t.items.forEach(function (it) { (at[it.id] = at[it.id] || {})[t.key] = it.text; }); });
+    const rows = (S.R.contracts || []).filter(function (c) { return c.group !== 'closed'; }).map(function (c) { const m = at[c.id] || {}; return {c: c, m: m, n: Object.keys(m).length}; })
+      .sort(function (a, b) { return b.n - a.n || String(a.c.req.name).localeCompare(String(b.c.req.name)); });
+    const NS = '<span class="gapv">Not stated</span>';
+    const head = '<tr><th class="lm-fw">Framework</th><th class="n">Terms stated</th>' + terms.map(function (t) { return '<th>' + esc(t.label) + '</th>'; }).join('') + '</tr>';
+    const body = rows.map(function (r) {
+      return '<tr><td class="lm-fw"><b>' + esc(r.c.req.name) + '</b><div class="d">' + esc(r.c.req.buyer || '') + '</div></td><td class="n">' + r.n + ' of ' + terms.length + '</td>'
+        + terms.map(function (t) { const v = r.m[t.key]; return v ? '<td class="lm-on" title="' + esc(v) + '"><div class="lm-cell">' + esc(v) + '</div></td>' : '<td>' + NS + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    return card('Lease terms by framework', rows.length + ' live and upcoming contracts · ' + terms.length + ' terms · most stated first', '<div class="tw lm-wrap"><table class="tight lm"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>'
+      + '<p class="src">Source: the lease terms recorded on each framework in the weekly sweep. Hover a cell for the full text.</p>');
   }
   function lotsOf(a, key) {
     const lots = Object.keys(a.lot_suppliers || {}).filter(function (l) { return (a.lot_suppliers[l] || []).some(function (n) { return FS.keyOf(n) === key; }); });
