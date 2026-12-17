@@ -1,7 +1,7 @@
 // node --test scripts/tenders/official.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
+import { normalise, merge, collect, readWindow, detailOf, refresh, singleUrl, mergeHistory, lotSuppliersOf, readMonths, tidyHistory, isTravel, regionOfCode, regionOfPostcode, regionOfName, kindOf, matchOf, urlOf, stillUseful } from './official.mjs';
 
 const TODAY = '2026-12-07';
 // A Find a Tender release, cut down to the fields the job reads.
@@ -178,6 +178,20 @@ test('readWindow follows the next link, retries a busy answer, carries on past a
   assert.equal(got.complete, true);
   assert.match(calls[0], /ocdsReleasePackages\?limit=100&updatedFrom=2026-12-01T00%3A00%3A00&updatedTo=2026-12-07T00%3A00%3A00/);
   assert.ok(calls.some((c) => /updatedTo=2026-12-02T11%3A00%3A00/.test(c)), 'asks again up to the oldest notice it has, plus an hour');
+  // The same five notices served oldest first, two pages at a time from the window start: the job moves the start on.
+  const asc = all.slice().reverse();
+  const fakeAsc = async (url) => {
+    const u = new URL(url);
+    const from = Date.parse(u.searchParams.get('updatedFrom') + 'Z');
+    const rows = asc.filter((r) => Date.parse(r.date) >= from);
+    const page = Number(u.searchParams.get('page') || 1);
+    const body = {releases: rows.slice((page - 1) * 2, page * 2), links: {}};
+    if (page === 1 && rows.length > 2) { u.searchParams.set('page', '2'); body.links.next = u.toString(); }
+    return {ok: true, status: 200, json: async () => body};
+  };
+  const up = await readWindow('fts', '2026-12-01T00:00:00', '2026-12-07T00:00:00', {fetch: fakeAsc, pause: 0});
+  assert.deepEqual(up.releases.map((r) => r.id).sort(), ['a', 'b', 'c', 'd', 'e'], 'oldest-first pages reach the end of the window too');
+  assert.equal(up.complete, true);
   await assert.rejects(readWindow('cf', 'a', 'b', {fetch: async () => ({ok: false, status: 403, headers: {get: () => null}}), pause: 0}), /Contracts Finder answered 403/);
 });
 
@@ -232,4 +246,76 @@ test('a re-read fills in the detail and keeps a notice it cannot reach', async (
   assert.equal(out.notices[0].detail.procedure, 'Open procedure');
   assert.equal(out.notices[0].first_seen, '2026-11-01', 'the first sighting is kept');
   assert.equal(out.notices[1].title, 'Gone');
+});
+
+test('Teesside is in: a TS postcode or a North East code counts', () => {
+  assert.equal(regionOfPostcode('TS1 2AA'), 'UKC');
+  assert.equal(regionOfCode('UKC11'), 'UKC');
+  assert.equal(regionOfName('North East'), 'UKC');
+});
+
+test('every supplier is kept, with who won which lot', () => {
+  const r = fts({tag: ['award'], awards: [
+    {id: 'a1', status: 'active', relatedLots: ['1'], suppliers: [{name: 'Alpha Homes'}, {name: 'Beta Living'}]},
+    {id: 'a2', status: 'active', relatedLots: ['2'], suppliers: [{name: 'Beta Living'}, {name: 'C1'}, {name: 'C2'}, {name: 'C3'}, {name: 'C4'}, {name: 'C5'}, {name: 'C6'}, {name: 'C7'}]}
+  ]});
+  r.tender = Object.assign({}, r.tender, {lots: [{id: '1', title: 'Families'}, {id: '2', title: 'Lot 2'}]});
+  const n = normalise(r, 'fts', TODAY).notice;
+  assert.equal(n.suppliers.length, 9);
+  assert.deepEqual(n.lot_suppliers['Lot 1: Families'], ['Alpha Homes', 'Beta Living']);
+  assert.equal(n.lot_suppliers['Lot 2'].length, 8);
+  assert.equal(lotSuppliersOf({tender: {lots: [{id: '1'}]}}, []), null);
+});
+
+test('the wider words catch hostels, refuges, leasing and community accommodation', () => {
+  assert.deepEqual(matchOf('Provision of Community Accommodation Services'), ['community accommodation']);
+  assert.ok(matchOf('Lease and repair scheme').includes('leased accommodation'));
+  assert.ok(matchOf('Domestic abuse refuge').includes('refuge'));
+  assert.ok(matchOf('Young persons hostel').includes('hostel'));
+});
+
+test('the archive keeps every procurement whatever its age, and the newest notice fills in on top of the tender', () => {
+  const tender = {id: 't1', ocid: 'o1', source: 'Find a Tender', kind: 'open', title: 'TA framework', published: '2021-03-01', updated: '2021-03-01T00:00:00Z', deadline: '2021-04-01', value: 5000000, detail: {lots: 3}};
+  const award = {id: 'a1', ocid: 'o1', source: 'Find a Tender', kind: 'award', title: 'TA framework', published: '2021-09-01', updated: '2021-09-01T00:00:00Z', suppliers: ['X'], value: null, detail: {starts: '2021-10-01'}};
+  const old = {id: 'z', ocid: 'o2', source: 'Contracts Finder', kind: 'award', title: 'Hostel', published: '2021-01-05'};
+  const rows = mergeHistory([tender, old], [award]);
+  assert.equal(rows.length, 2);
+  const row = rows.find((r) => r.ocid === 'o1');
+  assert.equal(row.kind, 'award');
+  assert.equal(row.value, 5000000);
+  assert.equal(row.deadline, '2021-04-01');
+  assert.equal(row.first_published, '2021-03-01');
+  assert.deepEqual(row.detail, {lots: 3, starts: '2021-10-01'});
+  assert.deepEqual(row.kinds.sort(), ['award', 'open']);
+});
+
+test('Public Contracts Scotland is read a month and a notice type at a time, and a month that fails is noted', async () => {
+  const calls = [];
+  const fake = async (url) => {
+    calls.push(url);
+    if (/dateFrom=02-2025&noticeType=3&/.test(url)) return {ok: false, status: 404, headers: {get: () => null}};
+    const m = /dateFrom=(\d\d-\d{4})&noticeType=(\d+)/.exec(url);
+    return {ok: true, status: 200, json: async () => ({releases: m[2] === '2' ? [{id: 'p-' + m[1], date: '2025-01-10T00:00:00Z'}] : []})};
+  };
+  const got = await readMonths('pcs', '2025-01-01', '2025-02-28', {fetch: fake, pause: 0});
+  assert.equal(calls.length, 14);
+  assert.deepEqual(got.releases.map((r) => r.id), ['p-01-2025', 'p-02-2025']);
+  assert.equal(got.complete, false);
+  assert.deepEqual(got.missed, ['02-2025 type 3']);
+  const n = normalise({id: 'JAN123', ocid: 'ocds-r6ebe6-1', date: '2025-01-10T00:00:00Z', tag: ['award'], parties: [{name: 'Fife Council', roles: ['buyer'], address: {postalCode: 'KY7 5LT'}}],
+    tender: {title: 'Temporary accommodation framework', description: ''}, awards: [{status: 'active', suppliers: [{name: 'Guest House Ltd'}]}]}, 'pcs', TODAY).notice;
+  assert.equal(n.source, 'Public Contracts Scotland');
+  assert.equal(n.region, 'UKM');
+  assert.match(n.url, /publiccontractsscotland\.gov\.uk/);
+});
+
+test('business travel is left out, hotel rooms for homeless households stay, and placeholder suppliers go', () => {
+  assert.equal(isTravel('NEPO507 - Travel Management Services'), true);
+  assert.equal(isTravel('Travel, Transport, Accommodation & Venue Solutions'), true);
+  assert.equal(isTravel('First Stage Emergency Accommodation including a Travel Managed Service'), false);
+  assert.equal(isTravel('GR/HLN Click Travel new contract for Temporary Accommodation 2024'), false);
+  const r = fts({tag: ['award'], awards: [{status: 'active', suppliers: [{name: 'None awarded due to discontinuation of procedure'}, {name: 'Real Homes Ltd'}, {name: 'N/A'}]}]});
+  assert.deepEqual(normalise(r, 'fts', TODAY).notice.suppliers, ['Real Homes Ltd']);
+  const rows = tidyHistory([{id: '1', title: 'Corporate Travel Booking Services'}, {id: '2', title: 'TA', suppliers: ['Not awarded'], lot_suppliers: {'Lot 1': ['NO AWARD']}}]);
+  assert.deepEqual(rows, [{id: '2', title: 'TA'}]);
 });

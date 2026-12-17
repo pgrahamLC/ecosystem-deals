@@ -1,0 +1,6981 @@
+{
+ "key": "birmingham-west-midlands",
+ "name": "Birmingham and West Midlands",
+ "region": "West Midlands",
+ "postcode_area": "B, CV, DY, WS, WV",
+ "forecast_area": "B",
+ "brma": "Birmingham",
+ "districts_spec": "B1-B99, CV1-CV12, DY1-DY14, WS1-WS15, WV1-WV16",
+ "councils": [
+  {
+   "code": "E08000025",
+   "name": "Birmingham"
+  },
+  {
+   "code": "E08000026",
+   "name": "Coventry"
+  },
+  {
+   "code": "E08000027",
+   "name": "Dudley"
+  },
+  {
+   "code": "E08000028",
+   "name": "Sandwell"
+  },
+  {
+   "code": "E08000029",
+   "name": "Solihull"
+  },
+  {
+   "code": "E08000030",
+   "name": "Walsall"
+  },
+  {
+   "code": "E08000031",
+   "name": "Wolverhampton"
+  }
+ ],
+ "updated": "2026-12-14",
+ "scope": "Area-level market intelligence for Birmingham and West Midlands (Birmingham, Coventry, Dudley, Sandwell, Solihull, Walsall, Wolverhampton). No deal, address, asking price or contract rent is held here.",
+ "sources": {
+  "ppd": {
+   "title": "HM Land Registry Price Paid Data, standard residential sales (category A)",
+   "publisher": "HM Land Registry",
+   "published": null,
+   "period": "1 Jan 2021 to 30 Oct 2026 (latest registered sale)",
+   "retrieved": "2026-12-14",
+   "url": "https://landregistry.data.gov.uk/app/ppd",
+   "query": "https://landregistry.data.gov.uk/app/ppd/ppd_data.csv?postcode={district}&min_date=1+January+2021&limit=all"
+  },
+  "ons_local": {
+   "title": "Housing prices and private rents in your local area",
+   "publisher": "ONS",
+   "published": "2026-11-18",
+   "period": "Prices Sep 2026 (provisional), rents Oct 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/"
+  },
+  "lha": {
+   "title": "Universal Credit Local Housing Allowance rates 2026 to 2027",
+   "publisher": "DWP / VOA",
+   "published": null,
+   "period": "1 Apr 2026 to 31 Mar 2027",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  },
+  "lha_freeze": {
+   "title": "Local Housing Allowance (LHA) rates applicable from April 2026 to March 2027",
+   "publisher": "DWP",
+   "published": "2026-01-30",
+   "period": "2026/27",
+   "retrieved": "2026-12-14",
+   "url": "https://www.gov.uk/government/publications/local-housing-allowance-lha-rates-applicable-from-april-2026-to-march-2027"
+  },
+  "hclic": {
+   "title": "Statutory homelessness in England: April to June 2026, detailed local authority tables (A1, TA1, A2P, A2R)",
+   "publisher": "MHCLG",
+   "published": "2026-11-26",
+   "period": "Apr to Jun 2026; TA at 30 Jun 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0589623b5f368fc2e13b1f/StatutoryHomelessness_Apr-Jun2026_DetailedLocalAuthorityData.ods",
+   "page": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2026"
+  },
+  "asylum": {
+   "title": "Immigration system statistics, year ending September 2026: Asy_D11 asylum seekers in receipt of support by local authority",
+   "publisher": "Home Office",
+   "published": "2026-11-26",
+   "period": "30 Sep 2024 to 30 Sep 2026, quarterly",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+   "page": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026"
+  },
+  "lahs": {
+   "title": "Local Authority Housing Statistics 2024 to 2025 (sections A, B, C)",
+   "publisher": "MHCLG",
+   "published": "2026-06-25",
+   "period": "31 Mar 2025 and year 2024-25",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6a2bdf0315f2a70fac7e5e6b/LAHS_accessible_2024-25_tables.ods",
+   "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-data-returns-for-2024-to-2025"
+  },
+  "prp": {
+   "title": "Private registered provider local authority trend tool 2017-2026 (Statistical Data Return)",
+   "publisher": "Regulator of Social Housing",
+   "published": "2026-10-27",
+   "period": "31 Mar 2017 to 31 Mar 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6ad5f80a0f7b53973e0268d8/PRP_LA_TREND_TOOL_2017-26_FINAL_V1.0.xlsx",
+   "page": "https://www.gov.uk/government/statistics/private-registered-provider-social-housing-stock-and-rents-in-england-2025-to-2026"
+  },
+  "iod": {
+   "title": "English indices of deprivation 2025, File 10: local authority district summaries",
+   "publisher": "MHCLG",
+   "published": "2025-11-17",
+   "period": "IoD 2025",
+   "retrieved": "2026-12-14",
+   "url": "https://assets.publishing.service.gov.uk/media/6917412ebc34c86ce4e6e7fc/File_10_-_IoD2025_Local_Authority_District_Summaries__lower-tier__v2.xlsx",
+   "page": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"
+  },
+  "pop": {
+   "title": "Population estimates, local authority based (mid-2020 and mid-2025)",
+   "publisher": "ONS via Nomis (NM_2002_1)",
+   "published": "2026-07-29",
+   "period": "Mid-2020 and mid-2025",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=E08000025,E08000026,E08000027,E08000028,E08000029,E08000030,E08000031,E12000005,E92000001&date=latestMINUS5,latest&gender=0&c_age=200&measures=20100"
+  },
+  "claimant": {
+   "title": "Claimant count by local authority",
+   "publisher": "ONS via Nomis (NM_162_1)",
+   "published": "2026-11-17",
+   "period": "October 2026",
+   "retrieved": "2026-12-14",
+   "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_162_1.data.csv?geography=E08000025,E08000026,E08000027,E08000028,E08000029,E08000030,E08000031,E12000005,E92000001&date=latest&gender=0&age=0&measure=1,2&measures=20100"
+  },
+  "bip": {
+   "title": "Contract notices and awards, BIP Tracker (Find a Tender and Contracts Finder data)",
+   "publisher": "BIP Solutions",
+   "published": null,
+   "period": "Searched notices published 1 Jun 2025 to 14 Dec 2026 and awards from 1 Jan 2023, accommodation and homelessness keywords, area councils as buyers",
+   "retrieved": "2026-12-14",
+   "url": "https://app.bipintelligence.com/"
+  },
+  "frameworks": {
+   "title": "Accommodation frameworks register (weekly framework sweep), region BIR",
+   "publisher": "Ecosystem Partners site",
+   "published": null,
+   "period": "Live",
+   "retrieved": "2026-12-14",
+   "url": "https://pgraham974.github.io/ecosystem-partners/frameworks.json"
+  },
+  "forecasts": {
+   "title": "Published house price and rent forecasts (data/market/forecasts.json)",
+   "publisher": "Savills, Knight Frank, JLL, OBR",
+   "published": "2026-11-23",
+   "period": "2027 to 2031",
+   "retrieved": "2026-12-14",
+   "url": "https://pdf.savills.com/HMU+-+November+2026.pdf"
+  }
+ },
+ "prices": {
+  "area_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "year": 2021,
+     "n": 37832,
+     "all": 208500,
+     "D": [
+      6622,
+      360000
+     ],
+     "S": [
+      14258,
+      216000
+     ],
+     "T": [
+      11676,
+      178000
+     ],
+     "F": [
+      5276,
+      140000
+     ]
+    },
+    {
+     "year": 2022,
+     "n": 32720,
+     "all": 220000,
+     "D": [
+      4864,
+      389973
+     ],
+     "S": [
+      11630,
+      236000
+     ],
+     "T": [
+      10301,
+      193500
+     ],
+     "F": [
+      5925,
+      145000
+     ]
+    },
+    {
+     "year": 2023,
+     "n": 25355,
+     "all": 224000,
+     "D": [
+      3805,
+      395000
+     ],
+     "S": [
+      9404,
+      240000
+     ],
+     "T": [
+      8046,
+      195000
+     ],
+     "F": [
+      4100,
+      140000
+     ]
+    },
+    {
+     "year": 2024,
+     "n": 27129,
+     "all": 230000,
+     "D": [
+      4300,
+      385000
+     ],
+     "S": [
+      10225,
+      245000
+     ],
+     "T": [
+      8453,
+      200000
+     ],
+     "F": [
+      4151,
+      140000
+     ]
+    },
+    {
+     "year": 2025,
+     "n": 29294,
+     "all": 240000,
+     "D": [
+      4790,
+      395000
+     ],
+     "S": [
+      11466,
+      253000
+     ],
+     "T": [
+      9058,
+      210000
+     ],
+     "F": [
+      3980,
+      145000
+     ]
+    },
+    {
+     "year": "Latest 12 months",
+     "n": 20488,
+     "all": 240000,
+     "D": [
+      3411,
+      407500
+     ],
+     "S": [
+      7939,
+      258000
+     ],
+     "T": [
+      6574,
+      215000
+     ],
+     "F": [
+      2564,
+      135000
+     ]
+    }
+   ]
+  },
+  "council_by_year": {
+   "source": "ppd",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "year": 2021,
+     "n": 13153,
+     "all": 210000,
+     "D": [
+      1512,
+      412250
+     ],
+     "S": [
+      4530,
+      228000
+     ],
+     "T": [
+      4530,
+      182000
+     ],
+     "F": [
+      2581,
+      165000
+     ]
+    },
+    {
+     "council": "Birmingham",
+     "year": 2022,
+     "n": 11844,
+     "all": 225000,
+     "D": [
+      1147,
+      430000
+     ],
+     "S": [
+      3774,
+      250000
+     ],
+     "T": [
+      3965,
+      200000
+     ],
+     "F": [
+      2958,
+      175000
+     ]
+    },
+    {
+     "council": "Birmingham",
+     "year": 2023,
+     "n": 8969,
+     "all": 225000,
+     "D": [
+      937,
+      450000
+     ],
+     "S": [
+      2973,
+      254000
+     ],
+     "T": [
+      3176,
+      203250
+     ],
+     "F": [
+      1883,
+      157000
+     ]
+    },
+    {
+     "council": "Birmingham",
+     "year": 2024,
+     "n": 9488,
+     "all": 230000,
+     "D": [
+      1041,
+      450000
+     ],
+     "S": [
+      3293,
+      257000
+     ],
+     "T": [
+      3264,
+      210000
+     ],
+     "F": [
+      1890,
+      158998
+     ]
+    },
+    {
+     "council": "Birmingham",
+     "year": 2025,
+     "n": 10208,
+     "all": 240000,
+     "D": [
+      1136,
+      450000
+     ],
+     "S": [
+      3696,
+      265000
+     ],
+     "T": [
+      3471,
+      215000
+     ],
+     "F": [
+      1905,
+      159995
+     ]
+    },
+    {
+     "council": "Birmingham",
+     "year": "Latest 12 months",
+     "n": 7082,
+     "all": 240000,
+     "D": [
+      856,
+      459000
+     ],
+     "S": [
+      2568,
+      267500
+     ],
+     "T": [
+      2525,
+      220000
+     ],
+     "F": [
+      1133,
+      142000
+     ]
+    },
+    {
+     "council": "Coventry",
+     "year": 2021,
+     "n": 4769,
+     "all": 205000,
+     "D": [
+      622,
+      350000
+     ],
+     "S": [
+      1422,
+      230000
+     ],
+     "T": [
+      2226,
+      187250
+     ],
+     "F": [
+      499,
+      128000
+     ]
+    },
+    {
+     "council": "Coventry",
+     "year": 2022,
+     "n": 4329,
+     "all": 220000,
+     "D": [
+      577,
+      392500
+     ],
+     "S": [
+      1142,
+      251000
+     ],
+     "T": [
+      2002,
+      205000
+     ],
+     "F": [
+      608,
+      135000
+     ]
+    },
+    {
+     "council": "Coventry",
+     "year": 2023,
+     "n": 3151,
+     "all": 220000,
+     "D": [
+      404,
+      370000
+     ],
+     "S": [
+      950,
+      252000
+     ],
+     "T": [
+      1450,
+      200000
+     ],
+     "F": [
+      347,
+      132000
+     ]
+    },
+    {
+     "council": "Coventry",
+     "year": 2024,
+     "n": 3599,
+     "all": 223000,
+     "D": [
+      438,
+      375000
+     ],
+     "S": [
+      1030,
+      258000
+     ],
+     "T": [
+      1656,
+      205000
+     ],
+     "F": [
+      475,
+      134500
+     ]
+    },
+    {
+     "council": "Coventry",
+     "year": 2025,
+     "n": 3858,
+     "all": 234000,
+     "D": [
+      535,
+      393000
+     ],
+     "S": [
+      1147,
+      265000
+     ],
+     "T": [
+      1794,
+      211500
+     ],
+     "F": [
+      382,
+      133000
+     ]
+    },
+    {
+     "council": "Coventry",
+     "year": "Latest 12 months",
+     "n": 2637,
+     "all": 232000,
+     "D": [
+      297,
+      395000
+     ],
+     "S": [
+      756,
+      266500
+     ],
+     "T": [
+      1339,
+      215000
+     ],
+     "F": [
+      245,
+      127000
+     ]
+    },
+    {
+     "council": "Dudley",
+     "year": 2021,
+     "n": 5122,
+     "all": 200000,
+     "D": [
+      1163,
+      310000
+     ],
+     "S": [
+      2287,
+      200000
+     ],
+     "T": [
+      1218,
+      170000
+     ],
+     "F": [
+      454,
+      115000
+     ]
+    },
+    {
+     "council": "Dudley",
+     "year": 2022,
+     "n": 4078,
+     "all": 215000,
+     "D": [
+      813,
+      342500
+     ],
+     "S": [
+      1782,
+      220000
+     ],
+     "T": [
+      1026,
+      190000
+     ],
+     "F": [
+      457,
+      115000
+     ]
+    },
+    {
+     "council": "Dudley",
+     "year": 2023,
+     "n": 3201,
+     "all": 218000,
+     "D": [
+      600,
+      339725
+     ],
+     "S": [
+      1368,
+      225000
+     ],
+     "T": [
+      832,
+      190000
+     ],
+     "F": [
+      401,
+      130000
+     ]
+    },
+    {
+     "council": "Dudley",
+     "year": 2024,
+     "n": 3648,
+     "all": 230000,
+     "D": [
+      800,
+      340000
+     ],
+     "S": [
+      1589,
+      232000
+     ],
+     "T": [
+      910,
+      197750
+     ],
+     "F": [
+      349,
+      130000
+     ]
+    },
+    {
+     "council": "Dudley",
+     "year": 2025,
+     "n": 4021,
+     "all": 245000,
+     "D": [
+      962,
+      355000
+     ],
+     "S": [
+      1816,
+      242750
+     ],
+     "T": [
+      926,
+      207500
+     ],
+     "F": [
+      317,
+      129000
+     ]
+    },
+    {
+     "council": "Dudley",
+     "year": "Latest 12 months",
+     "n": 2806,
+     "all": 242500,
+     "D": [
+      614,
+      365000
+     ],
+     "S": [
+      1265,
+      245000
+     ],
+     "T": [
+      690,
+      210000
+     ],
+     "F": [
+      237,
+      135000
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "year": 2021,
+     "n": 3604,
+     "all": 176000,
+     "D": [
+      465,
+      275000
+     ],
+     "S": [
+      1567,
+      185000
+     ],
+     "T": [
+      1170,
+      162750
+     ],
+     "F": [
+      402,
+      102500
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "year": 2022,
+     "n": 3253,
+     "all": 195000,
+     "D": [
+      388,
+      300000
+     ],
+     "S": [
+      1394,
+      212000
+     ],
+     "T": [
+      1064,
+      180000
+     ],
+     "F": [
+      407,
+      105000
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "year": 2023,
+     "n": 2530,
+     "all": 205000,
+     "D": [
+      280,
+      319995
+     ],
+     "S": [
+      1172,
+      222000
+     ],
+     "T": [
+      806,
+      187000
+     ],
+     "F": [
+      272,
+      109975
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "year": 2024,
+     "n": 2586,
+     "all": 210000,
+     "D": [
+      330,
+      324998
+     ],
+     "S": [
+      1122,
+      225000
+     ],
+     "T": [
+      803,
+      190000
+     ],
+     "F": [
+      331,
+      105000
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "year": 2025,
+     "n": 2824,
+     "all": 220000,
+     "D": [
+      316,
+      325500
+     ],
+     "S": [
+      1299,
+      232000
+     ],
+     "T": [
+      933,
+      203950
+     ],
+     "F": [
+      276,
+      115000
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "year": "Latest 12 months",
+     "n": 1933,
+     "all": 225000,
+     "D": [
+      247,
+      322500
+     ],
+     "S": [
+      878,
+      240000
+     ],
+     "T": [
+      603,
+      205000
+     ],
+     "F": [
+      205,
+      115000
+     ]
+    },
+    {
+     "council": "Solihull",
+     "year": 2021,
+     "n": 4411,
+     "all": 320000,
+     "D": [
+      1338,
+      535000
+     ],
+     "S": [
+      1561,
+      300000
+     ],
+     "T": [
+      740,
+      257500
+     ],
+     "F": [
+      772,
+      189950
+     ]
+    },
+    {
+     "council": "Solihull",
+     "year": 2022,
+     "n": 3487,
+     "all": 325000,
+     "D": [
+      914,
+      593500
+     ],
+     "S": [
+      1125,
+      339500
+     ],
+     "T": [
+      657,
+      251000
+     ],
+     "F": [
+      791,
+      195000
+     ]
+    },
+    {
+     "council": "Solihull",
+     "year": 2023,
+     "n": 2751,
+     "all": 325000,
+     "D": [
+      694,
+      600000
+     ],
+     "S": [
+      920,
+      335000
+     ],
+     "T": [
+      497,
+      257000
+     ],
+     "F": [
+      640,
+      188250
+     ]
+    },
+    {
+     "council": "Solihull",
+     "year": 2024,
+     "n": 2943,
+     "all": 325000,
+     "D": [
+      738,
+      574000
+     ],
+     "S": [
+      1031,
+      340000
+     ],
+     "T": [
+      565,
+      246000
+     ],
+     "F": [
+      609,
+      180000
+     ]
+    },
+    {
+     "council": "Solihull",
+     "year": 2025,
+     "n": 3024,
+     "all": 330000,
+     "D": [
+      762,
+      589748
+     ],
+     "S": [
+      1113,
+      337000
+     ],
+     "T": [
+      579,
+      260000
+     ],
+     "F": [
+      570,
+      182000
+     ]
+    },
+    {
+     "council": "Solihull",
+     "year": "Latest 12 months",
+     "n": 2305,
+     "all": 337500,
+     "D": [
+      611,
+      585000
+     ],
+     "S": [
+      864,
+      340000
+     ],
+     "T": [
+      444,
+      260000
+     ],
+     "F": [
+      386,
+      170000
+     ]
+    },
+    {
+     "council": "Walsall",
+     "year": 2021,
+     "n": 3577,
+     "all": 189950,
+     "D": [
+      803,
+      320000
+     ],
+     "S": [
+      1465,
+      190000
+     ],
+     "T": [
+      1001,
+      154000
+     ],
+     "F": [
+      308,
+      104000
+     ]
+    },
+    {
+     "council": "Walsall",
+     "year": 2022,
+     "n": 3108,
+     "all": 200000,
+     "D": [
+      580,
+      337500
+     ],
+     "S": [
+      1276,
+      215000
+     ],
+     "T": [
+      887,
+      168000
+     ],
+     "F": [
+      365,
+      110000
+     ]
+    },
+    {
+     "council": "Walsall",
+     "year": 2023,
+     "n": 2603,
+     "all": 209950,
+     "D": [
+      504,
+      341000
+     ],
+     "S": [
+      1040,
+      220000
+     ],
+     "T": [
+      763,
+      175000
+     ],
+     "F": [
+      296,
+      110000
+     ]
+    },
+    {
+     "council": "Walsall",
+     "year": 2024,
+     "n": 2635,
+     "all": 215000,
+     "D": [
+      538,
+      334500
+     ],
+     "S": [
+      1116,
+      220000
+     ],
+     "T": [
+      707,
+      178000
+     ],
+     "F": [
+      274,
+      113500
+     ]
+    },
+    {
+     "council": "Walsall",
+     "year": 2025,
+     "n": 2970,
+     "all": 230000,
+     "D": [
+      615,
+      345000
+     ],
+     "S": [
+      1257,
+      236000
+     ],
+     "T": [
+      805,
+      185000
+     ],
+     "F": [
+      293,
+      122000
+     ]
+    },
+    {
+     "council": "Walsall",
+     "year": "Latest 12 months",
+     "n": 2047,
+     "all": 225000,
+     "D": [
+      451,
+      372500
+     ],
+     "S": [
+      824,
+      235000
+     ],
+     "T": [
+      571,
+      190000
+     ],
+     "F": [
+      201,
+      120000
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "year": 2021,
+     "n": 3196,
+     "all": 180998,
+     "D": [
+      719,
+      289995
+     ],
+     "S": [
+      1426,
+      181000
+     ],
+     "T": [
+      791,
+      150000
+     ],
+     "F": [
+      260,
+      96000
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "year": 2022,
+     "n": 2621,
+     "all": 190000,
+     "D": [
+      445,
+      310000
+     ],
+     "S": [
+      1137,
+      205000
+     ],
+     "T": [
+      700,
+      165750
+     ],
+     "F": [
+      339,
+      108000
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "year": 2023,
+     "n": 2150,
+     "all": 200000,
+     "D": [
+      386,
+      315500
+     ],
+     "S": [
+      981,
+      215000
+     ],
+     "T": [
+      522,
+      170000
+     ],
+     "F": [
+      261,
+      105000
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "year": 2024,
+     "n": 2230,
+     "all": 210000,
+     "D": [
+      415,
+      322000
+     ],
+     "S": [
+      1044,
+      220000
+     ],
+     "T": [
+      548,
+      180000
+     ],
+     "F": [
+      223,
+      105000
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "year": 2025,
+     "n": 2389,
+     "all": 222000,
+     "D": [
+      464,
+      330000
+     ],
+     "S": [
+      1138,
+      228000
+     ],
+     "T": [
+      550,
+      190000
+     ],
+     "F": [
+      237,
+      110000
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "year": "Latest 12 months",
+     "n": 1678,
+     "all": 226000,
+     "D": [
+      335,
+      335000
+     ],
+     "S": [
+      784,
+      230000
+     ],
+     "T": [
+      402,
+      191000
+     ],
+     "F": [
+      157,
+      110000
+     ]
+    }
+   ]
+  },
+  "districts": {
+   "source": "ppd",
+   "latest": "1 Nov 2025 to 30 Oct 2026",
+   "prior": "1 Nov 2024 to 31 Oct 2025",
+   "rows": [
+    {
+     "district": "B1",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 70,
+      "all": 163750,
+      "D": [
+       1,
+       350000
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       5,
+       210000
+      ],
+      "F": [
+       64,
+       160000
+      ]
+     },
+     "prior": {
+      "n": 200,
+      "all": 237498,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       1,
+       425000
+      ],
+      "F": [
+       199,
+       235000
+      ]
+     }
+    },
+    {
+     "district": "B3",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 32,
+      "all": 212500,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       0,
+       null
+      ],
+      "F": [
+       32,
+       212500
+      ]
+     },
+     "prior": {
+      "n": 81,
+      "all": 200000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       1,
+       930000
+      ],
+      "F": [
+       80,
+       199975
+      ]
+     }
+    },
+    {
+     "district": "B4",
+     "council": "Birmingham",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 23,
+      "all": 249600,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       0,
+       null
+      ],
+      "F": [
+       23,
+       249600
+      ]
+     },
+     "prior": {
+      "n": 80,
+      "all": 297583,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       0,
+       null
+      ],
+      "T": [
+       0,
+       null
+      ],
+      "F": [
+       80,
+       297583
+      ]
+     }
+    },
+    {
+     "district": "B5",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 54,
+      "all": 180000,
+      "D": [
+       3,
+       370000
+      ],
+      "S": [
+       1,
+       265500
+      ],
+      "T": [
+       7,
+       305000
+      ],
+      "F": [
+       43,
+       160000
+      ]
+     },
+     "prior": {
+      "n": 143,
+      "all": 245000,
+      "D": [
+       3,
+       705000
+      ],
+      "S": [
+       6,
+       395000
+      ],
+      "T": [
+       7,
+       280000
+      ],
+      "F": [
+       127,
+       237000
+      ]
+     }
+    },
+    {
+     "district": "B6",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 42,
+      "all": 170000,
+      "D": [
+       1,
+       290000
+      ],
+      "S": [
+       4,
+       176500
+      ],
+      "T": [
+       34,
+       170000
+      ],
+      "F": [
+       3,
+       97000
+      ]
+     },
+     "prior": {
+      "n": 53,
+      "all": 170000,
+      "D": [
+       1,
+       310000
+      ],
+      "S": [
+       8,
+       188750
+      ],
+      "T": [
+       40,
+       167500
+      ],
+      "F": [
+       4,
+       85250
+      ]
+     }
+    },
+    {
+     "district": "B7",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 12,
+      "all": 187500,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       1,
+       315000
+      ],
+      "T": [
+       10,
+       187500
+      ],
+      "F": [
+       1,
+       110000
+      ]
+     },
+     "prior": {
+      "n": 16,
+      "all": 188500,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       1,
+       220000
+      ],
+      "T": [
+       12,
+       195000
+      ],
+      "F": [
+       3,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "B8",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 100,
+      "all": 186750,
+      "D": [
+       2,
+       343750
+      ],
+      "S": [
+       29,
+       214000
+      ],
+      "T": [
+       65,
+       182000
+      ],
+      "F": [
+       4,
+       101000
+      ]
+     },
+     "prior": {
+      "n": 136,
+      "all": 189500,
+      "D": [
+       2,
+       252500
+      ],
+      "S": [
+       32,
+       223500
+      ],
+      "T": [
+       97,
+       180000
+      ],
+      "F": [
+       5,
+       60000
+      ]
+     }
+    },
+    {
+     "district": "B9",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 51,
+      "all": 176000,
+      "D": [
+       1,
+       242500
+      ],
+      "S": [
+       11,
+       225000
+      ],
+      "T": [
+       33,
+       175000
+      ],
+      "F": [
+       6,
+       117400
+      ]
+     },
+     "prior": {
+      "n": 112,
+      "all": 190000,
+      "D": [
+       1,
+       190000
+      ],
+      "S": [
+       30,
+       227500
+      ],
+      "T": [
+       70,
+       188500
+      ],
+      "F": [
+       11,
+       114000
+      ]
+     }
+    },
+    {
+     "district": "B10",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 38,
+      "all": 205000,
+      "D": [
+       1,
+       200000
+      ],
+      "S": [
+       8,
+       245500
+      ],
+      "T": [
+       27,
+       200000
+      ],
+      "F": [
+       2,
+       74000
+      ]
+     },
+     "prior": {
+      "n": 79,
+      "all": 200000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       9,
+       210000
+      ],
+      "T": [
+       67,
+       200000
+      ],
+      "F": [
+       3,
+       95000
+      ]
+     }
+    },
+    {
+     "district": "B11",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 153,
+      "all": 200000,
+      "D": [
+       4,
+       360500
+      ],
+      "S": [
+       24,
+       260000
+      ],
+      "T": [
+       119,
+       190000
+      ],
+      "F": [
+       6,
+       118250
+      ]
+     },
+     "prior": {
+      "n": 206,
+      "all": 186500,
+      "D": [
+       4,
+       300000
+      ],
+      "S": [
+       41,
+       240000
+      ],
+      "T": [
+       149,
+       181000
+      ],
+      "F": [
+       12,
+       133000
+      ]
+     }
+    },
+    {
+     "district": "B12",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 41,
+      "all": 187500,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       3,
+       210000
+      ],
+      "T": [
+       27,
+       220000
+      ],
+      "F": [
+       11,
+       129000
+      ]
+     },
+     "prior": {
+      "n": 229,
+      "all": 217000,
+      "D": [
+       1,
+       250000
+      ],
+      "S": [
+       6,
+       300000
+      ],
+      "T": [
+       53,
+       210000
+      ],
+      "F": [
+       169,
+       220000
+      ]
+     }
+    },
+    {
+     "district": "B13",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 260,
+      "all": 277500,
+      "D": [
+       43,
+       635000
+      ],
+      "S": [
+       60,
+       393500
+      ],
+      "T": [
+       77,
+       250000
+      ],
+      "F": [
+       80,
+       159475
+      ]
+     },
+     "prior": {
+      "n": 366,
+      "all": 255000,
+      "D": [
+       62,
+       550000
+      ],
+      "S": [
+       88,
+       335500
+      ],
+      "T": [
+       100,
+       265000
+      ],
+      "F": [
+       116,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "B14",
+     "council": "Birmingham",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 370,
+      "all": 252500,
+      "D": [
+       13,
+       385000
+      ],
+      "S": [
+       158,
+       263800
+      ],
+      "T": [
+       167,
+       250000
+      ],
+      "F": [
+       32,
+       142500
+      ]
+     },
+     "prior": {
+      "n": 504,
+      "all": 259580,
+      "D": [
+       36,
+       383750
+      ],
+      "S": [
+       206,
+       268750
+      ],
+      "T": [
+       211,
+       250000
+      ],
+      "F": [
+       51,
+       146000
+      ]
+     }
+    },
+    {
+     "district": "B15",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 99,
+      "all": 340000,
+      "D": [
+       26,
+       950000
+      ],
+      "S": [
+       8,
+       685000
+      ],
+      "T": [
+       13,
+       345000
+      ],
+      "F": [
+       52,
+       195000
+      ]
+     },
+     "prior": {
+      "n": 140,
+      "all": 273500,
+      "D": [
+       29,
+       867500
+      ],
+      "S": [
+       11,
+       690000
+      ],
+      "T": [
+       17,
+       395000
+      ],
+      "F": [
+       83,
+       185000
+      ]
+     }
+    },
+    {
+     "district": "B16",
+     "council": "Birmingham",
+     "council_share": 0.981,
+     "other_councils": [
+      "Sandwell"
+     ],
+     "latest": {
+      "n": 102,
+      "all": 234500,
+      "D": [
+       8,
+       382000
+      ],
+      "S": [
+       19,
+       375000
+      ],
+      "T": [
+       31,
+       265000
+      ],
+      "F": [
+       44,
+       127500
+      ]
+     },
+     "prior": {
+      "n": 123,
+      "all": 237500,
+      "D": [
+       10,
+       407500
+      ],
+      "S": [
+       23,
+       365000
+      ],
+      "T": [
+       39,
+       240000
+      ],
+      "F": [
+       51,
+       170000
+      ]
+     }
+    },
+    {
+     "district": "B17",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 207,
+      "all": 350000,
+      "D": [
+       25,
+       525000
+      ],
+      "S": [
+       50,
+       431000
+      ],
+      "T": [
+       85,
+       347000
+      ],
+      "F": [
+       47,
+       155000
+      ]
+     },
+     "prior": {
+      "n": 300,
+      "all": 330000,
+      "D": [
+       34,
+       585000
+      ],
+      "S": [
+       79,
+       425000
+      ],
+      "T": [
+       117,
+       341000
+      ],
+      "F": [
+       70,
+       155000
+      ]
+     }
+    },
+    {
+     "district": "B18",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 58,
+      "all": 185000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       2,
+       257500
+      ],
+      "T": [
+       35,
+       170000
+      ],
+      "F": [
+       21,
+       195000
+      ]
+     },
+     "prior": {
+      "n": 81,
+      "all": 180000,
+      "D": [
+       1,
+       250000
+      ],
+      "S": [
+       5,
+       197000
+      ],
+      "T": [
+       43,
+       170500
+      ],
+      "F": [
+       32,
+       193750
+      ]
+     }
+    },
+    {
+     "district": "B19",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 26,
+      "all": 177000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       2,
+       132500
+      ],
+      "T": [
+       22,
+       182500
+      ],
+      "F": [
+       2,
+       150000
+      ]
+     },
+     "prior": {
+      "n": 31,
+      "all": 170000,
+      "D": [
+       2,
+       182500
+      ],
+      "S": [
+       4,
+       221000
+      ],
+      "T": [
+       19,
+       170000
+      ],
+      "F": [
+       6,
+       100000
+      ]
+     }
+    },
+    {
+     "district": "B20",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 135,
+      "all": 260000,
+      "D": [
+       26,
+       380000
+      ],
+      "S": [
+       54,
+       280000
+      ],
+      "T": [
+       45,
+       205000
+      ],
+      "F": [
+       10,
+       104750
+      ]
+     },
+     "prior": {
+      "n": 155,
+      "all": 235000,
+      "D": [
+       30,
+       351250
+      ],
+      "S": [
+       52,
+       280000
+      ],
+      "T": [
+       61,
+       200000
+      ],
+      "F": [
+       12,
+       104500
+      ]
+     }
+    },
+    {
+     "district": "B21",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 78,
+      "all": 185000,
+      "D": [
+       2,
+       212500
+      ],
+      "S": [
+       21,
+       220000
+      ],
+      "T": [
+       55,
+       175000
+      ],
+      "F": [
+       0,
+       null
+      ]
+     },
+     "prior": {
+      "n": 116,
+      "all": 179000,
+      "D": [
+       4,
+       252500
+      ],
+      "S": [
+       33,
+       215000
+      ],
+      "T": [
+       77,
+       165000
+      ],
+      "F": [
+       2,
+       171750
+      ]
+     }
+    },
+    {
+     "district": "B23",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 314,
+      "all": 205000,
+      "D": [
+       16,
+       290875
+      ],
+      "S": [
+       99,
+       232500
+      ],
+      "T": [
+       141,
+       201000
+      ],
+      "F": [
+       58,
+       116725
+      ]
+     },
+     "prior": {
+      "n": 450,
+      "all": 199500,
+      "D": [
+       23,
+       310000
+      ],
+      "S": [
+       155,
+       230000
+      ],
+      "T": [
+       190,
+       197000
+      ],
+      "F": [
+       82,
+       114000
+      ]
+     }
+    },
+    {
+     "district": "B24",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 203,
+      "all": 230000,
+      "D": [
+       24,
+       340000
+      ],
+      "S": [
+       85,
+       247000
+      ],
+      "T": [
+       65,
+       223000
+      ],
+      "F": [
+       29,
+       105500
+      ]
+     },
+     "prior": {
+      "n": 350,
+      "all": 249450,
+      "D": [
+       49,
+       342500
+      ],
+      "S": [
+       161,
+       267500
+      ],
+      "T": [
+       92,
+       215000
+      ],
+      "F": [
+       48,
+       118750
+      ]
+     }
+    },
+    {
+     "district": "B25",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 76,
+      "all": 196500,
+      "D": [
+       3,
+       343000
+      ],
+      "S": [
+       22,
+       214000
+      ],
+      "T": [
+       42,
+       200500
+      ],
+      "F": [
+       9,
+       109000
+      ]
+     },
+     "prior": {
+      "n": 122,
+      "all": 210000,
+      "D": [
+       3,
+       365000
+      ],
+      "S": [
+       42,
+       250500
+      ],
+      "T": [
+       63,
+       207500
+      ],
+      "F": [
+       14,
+       122000
+      ]
+     }
+    },
+    {
+     "district": "B26",
+     "council": "Birmingham",
+     "council_share": 0.991,
+     "other_councils": [
+      "Solihull"
+     ],
+     "latest": {
+      "n": 332,
+      "all": 250000,
+      "D": [
+       27,
+       340000
+      ],
+      "S": [
+       216,
+       255000
+      ],
+      "T": [
+       58,
+       233500
+      ],
+      "F": [
+       31,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 542,
+      "all": 240000,
+      "D": [
+       27,
+       330000
+      ],
+      "S": [
+       325,
+       250100
+      ],
+      "T": [
+       118,
+       232500
+      ],
+      "F": [
+       72,
+       160450
+      ]
+     }
+    },
+    {
+     "district": "B27",
+     "council": "Birmingham",
+     "council_share": 0.956,
+     "other_councils": [
+      "Solihull"
+     ],
+     "latest": {
+      "n": 190,
+      "all": 231000,
+      "D": [
+       12,
+       395000
+      ],
+      "S": [
+       76,
+       253500
+      ],
+      "T": [
+       83,
+       225000
+      ],
+      "F": [
+       19,
+       117500
+      ]
+     },
+     "prior": {
+      "n": 228,
+      "all": 218000,
+      "D": [
+       10,
+       245000
+      ],
+      "S": [
+       70,
+       246550
+      ],
+      "T": [
+       118,
+       216000
+      ],
+      "F": [
+       30,
+       129750
+      ]
+     }
+    },
+    {
+     "district": "B28",
+     "council": "Birmingham",
+     "council_share": 0.986,
+     "other_councils": [
+      "Solihull"
+     ],
+     "latest": {
+      "n": 279,
+      "all": 300000,
+      "D": [
+       32,
+       382500
+      ],
+      "S": [
+       153,
+       321000
+      ],
+      "T": [
+       60,
+       260000
+      ],
+      "F": [
+       34,
+       128750
+      ]
+     },
+     "prior": {
+      "n": 412,
+      "all": 315000,
+      "D": [
+       45,
+       385000
+      ],
+      "S": [
+       241,
+       320000
+      ],
+      "T": [
+       97,
+       285000
+      ],
+      "F": [
+       29,
+       117000
+      ]
+     }
+    },
+    {
+     "district": "B29",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 207,
+      "all": 250000,
+      "D": [
+       16,
+       521500
+      ],
+      "S": [
+       89,
+       280000
+      ],
+      "T": [
+       81,
+       235000
+      ],
+      "F": [
+       21,
+       145000
+      ]
+     },
+     "prior": {
+      "n": 320,
+      "all": 246500,
+      "D": [
+       27,
+       510000
+      ],
+      "S": [
+       125,
+       270000
+      ],
+      "T": [
+       143,
+       234000
+      ],
+      "F": [
+       25,
+       165000
+      ]
+     }
+    },
+    {
+     "district": "B30",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 307,
+      "all": 277000,
+      "D": [
+       23,
+       460000
+      ],
+      "S": [
+       98,
+       323000
+      ],
+      "T": [
+       150,
+       270000
+      ],
+      "F": [
+       36,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 390,
+      "all": 275938,
+      "D": [
+       14,
+       472500
+      ],
+      "S": [
+       128,
+       310000
+      ],
+      "T": [
+       186,
+       275625
+      ],
+      "F": [
+       62,
+       136000
+      ]
+     }
+    },
+    {
+     "district": "B31",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 519,
+      "all": 235000,
+      "D": [
+       61,
+       351000
+      ],
+      "S": [
+       225,
+       260000
+      ],
+      "T": [
+       155,
+       221000
+      ],
+      "F": [
+       78,
+       139500
+      ]
+     },
+     "prior": {
+      "n": 772,
+      "all": 240000,
+      "D": [
+       113,
+       360000
+      ],
+      "S": [
+       331,
+       250000
+      ],
+      "T": [
+       220,
+       210000
+      ],
+      "F": [
+       108,
+       149250
+      ]
+     }
+    },
+    {
+     "district": "B32",
+     "council": "Birmingham",
+     "council_share": 0.995,
+     "other_councils": [],
+     "latest": {
+      "n": 227,
+      "all": 242500,
+      "D": [
+       20,
+       345500
+      ],
+      "S": [
+       93,
+       272500
+      ],
+      "T": [
+       97,
+       210000
+      ],
+      "F": [
+       17,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 359,
+      "all": 230000,
+      "D": [
+       26,
+       346000
+      ],
+      "S": [
+       153,
+       261000
+      ],
+      "T": [
+       149,
+       205000
+      ],
+      "F": [
+       31,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "B33",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 195,
+      "all": 215000,
+      "D": [
+       12,
+       327000
+      ],
+      "S": [
+       83,
+       230000
+      ],
+      "T": [
+       87,
+       207000
+      ],
+      "F": [
+       13,
+       100000
+      ]
+     },
+     "prior": {
+      "n": 280,
+      "all": 205500,
+      "D": [
+       7,
+       293000
+      ],
+      "S": [
+       128,
+       226750
+      ],
+      "T": [
+       128,
+       195000
+      ],
+      "F": [
+       17,
+       118000
+      ]
+     }
+    },
+    {
+     "district": "B34",
+     "council": "Birmingham",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 160,
+      "all": 214500,
+      "D": [
+       7,
+       245000
+      ],
+      "S": [
+       55,
+       230000
+      ],
+      "T": [
+       83,
+       212500
+      ],
+      "F": [
+       15,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 197,
+      "all": 215000,
+      "D": [
+       8,
+       252500
+      ],
+      "S": [
+       82,
+       230000
+      ],
+      "T": [
+       98,
+       210000
+      ],
+      "F": [
+       9,
+       80000
+      ]
+     }
+    },
+    {
+     "district": "B35",
+     "council": "Birmingham",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 42,
+      "all": 200000,
+      "D": [
+       0,
+       null
+      ],
+      "S": [
+       4,
+       233000
+      ],
+      "T": [
+       27,
+       210000
+      ],
+      "F": [
+       11,
+       85000
+      ]
+     },
+     "prior": {
+      "n": 70,
+      "all": 198750,
+      "D": [
+       1,
+       260000
+      ],
+      "S": [
+       11,
+       240000
+      ],
+      "T": [
+       47,
+       197500
+      ],
+      "F": [
+       11,
+       115000
+      ]
+     }
+    },
+    {
+     "district": "B36",
+     "council": "Solihull",
+     "council_share": 0.74,
+     "other_councils": [
+      "Birmingham"
+     ],
+     "latest": {
+      "n": 277,
+      "all": 260000,
+      "D": [
+       43,
+       385000
+      ],
+      "S": [
+       123,
+       295000
+      ],
+      "T": [
+       80,
+       201500
+      ],
+      "F": [
+       31,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 352,
+      "all": 250000,
+      "D": [
+       26,
+       357500
+      ],
+      "S": [
+       182,
+       282750
+      ],
+      "T": [
+       114,
+       200000
+      ],
+      "F": [
+       30,
+       120000
+      ]
+     }
+    },
+    {
+     "district": "B37",
+     "council": "Solihull",
+     "council_share": 0.99,
+     "other_councils": [
+      "Birmingham"
+     ],
+     "latest": {
+      "n": 246,
+      "all": 219000,
+      "D": [
+       24,
+       387250
+      ],
+      "S": [
+       74,
+       253253
+      ],
+      "T": [
+       118,
+       194850
+      ],
+      "F": [
+       30,
+       119000
+      ]
+     },
+     "prior": {
+      "n": 328,
+      "all": 210000,
+      "D": [
+       39,
+       400000
+      ],
+      "S": [
+       91,
+       265000
+      ],
+      "T": [
+       158,
+       191750
+      ],
+      "F": [
+       40,
+       116000
+      ]
+     }
+    },
+    {
+     "district": "B38",
+     "council": "Birmingham",
+     "council_share": 0.957,
+     "other_councils": [
+      "Bromsgrove"
+     ],
+     "latest": {
+      "n": 195,
+      "all": 241250,
+      "D": [
+       21,
+       490000
+      ],
+      "S": [
+       78,
+       267500
+      ],
+      "T": [
+       80,
+       209500
+      ],
+      "F": [
+       16,
+       136500
+      ]
+     },
+     "prior": {
+      "n": 257,
+      "all": 240000,
+      "D": [
+       31,
+       452000
+      ],
+      "S": [
+       96,
+       268500
+      ],
+      "T": [
+       99,
+       196000
+      ],
+      "F": [
+       31,
+       125000
+      ]
+     }
+    },
+    {
+     "district": "B42",
+     "council": "Birmingham",
+     "council_share": 0.981,
+     "other_councils": [
+      "Sandwell"
+     ],
+     "latest": {
+      "n": 216,
+      "all": 225000,
+      "D": [
+       9,
+       350000
+      ],
+      "S": [
+       120,
+       227500
+      ],
+      "T": [
+       73,
+       220000
+      ],
+      "F": [
+       14,
+       109975
+      ]
+     },
+     "prior": {
+      "n": 312,
+      "all": 221000,
+      "D": [
+       13,
+       312000
+      ],
+      "S": [
+       189,
+       225000
+      ],
+      "T": [
+       94,
+       214000
+      ],
+      "F": [
+       16,
+       95500
+      ]
+     }
+    },
+    {
+     "district": "B43",
+     "council": "Sandwell",
+     "council_share": 0.573,
+     "other_councils": [
+      "Walsall",
+      "Birmingham"
+     ],
+     "latest": {
+      "n": 262,
+      "all": 260000,
+      "D": [
+       35,
+       330000
+      ],
+      "S": [
+       136,
+       270000
+      ],
+      "T": [
+       53,
+       235000
+      ],
+      "F": [
+       38,
+       160000
+      ]
+     },
+     "prior": {
+      "n": 424,
+      "all": 255000,
+      "D": [
+       47,
+       345000
+      ],
+      "S": [
+       248,
+       260000
+      ],
+      "T": [
+       89,
+       245000
+      ],
+      "F": [
+       40,
+       141000
+      ]
+     }
+    },
+    {
+     "district": "B44",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 285,
+      "all": 212500,
+      "D": [
+       8,
+       277500
+      ],
+      "S": [
+       152,
+       225000
+      ],
+      "T": [
+       109,
+       200000
+      ],
+      "F": [
+       16,
+       110750
+      ]
+     },
+     "prior": {
+      "n": 447,
+      "all": 205000,
+      "D": [
+       6,
+       247500
+      ],
+      "S": [
+       246,
+       213500
+      ],
+      "T": [
+       174,
+       200000
+      ],
+      "F": [
+       21,
+       105000
+      ]
+     }
+    },
+    {
+     "district": "B45",
+     "council": "Birmingham",
+     "council_share": 0.519,
+     "other_councils": [
+      "Bromsgrove"
+     ],
+     "latest": {
+      "n": 342,
+      "all": 252500,
+      "D": [
+       72,
+       474475
+      ],
+      "S": [
+       134,
+       276250
+      ],
+      "T": [
+       107,
+       211000
+      ],
+      "F": [
+       29,
+       146000
+      ]
+     },
+     "prior": {
+      "n": 437,
+      "all": 264000,
+      "D": [
+       84,
+       525375
+      ],
+      "S": [
+       183,
+       275000
+      ],
+      "T": [
+       132,
+       203000
+      ],
+      "F": [
+       38,
+       108750
+      ]
+     }
+    },
+    {
+     "district": "B62",
+     "council": "Dudley",
+     "council_share": 0.853,
+     "other_councils": [
+      "Bromsgrove",
+      "Sandwell",
+      "Birmingham"
+     ],
+     "latest": {
+      "n": 233,
+      "all": 282500,
+      "D": [
+       60,
+       415000
+      ],
+      "S": [
+       92,
+       281000
+      ],
+      "T": [
+       65,
+       240000
+      ],
+      "F": [
+       16,
+       123500
+      ]
+     },
+     "prior": {
+      "n": 360,
+      "all": 292000,
+      "D": [
+       93,
+       410000
+      ],
+      "S": [
+       159,
+       283000
+      ],
+      "T": [
+       92,
+       228750
+      ],
+      "F": [
+       16,
+       137000
+      ]
+     }
+    },
+    {
+     "district": "B63",
+     "council": "Dudley",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 368,
+      "all": 245000,
+      "D": [
+       50,
+       401000
+      ],
+      "S": [
+       176,
+       265000
+      ],
+      "T": [
+       106,
+       211500
+      ],
+      "F": [
+       36,
+       135000
+      ]
+     },
+     "prior": {
+      "n": 561,
+      "all": 244000,
+      "D": [
+       87,
+       365000
+      ],
+      "S": [
+       262,
+       259575
+      ],
+      "T": [
+       143,
+       210000
+      ],
+      "F": [
+       69,
+       130000
+      ]
+     }
+    },
+    {
+     "district": "B64",
+     "council": "Sandwell",
+     "council_share": 0.98,
+     "other_councils": [
+      "Dudley"
+     ],
+     "latest": {
+      "n": 151,
+      "all": 217000,
+      "D": [
+       27,
+       322000
+      ],
+      "S": [
+       60,
+       225500
+      ],
+      "T": [
+       48,
+       190175
+      ],
+      "F": [
+       16,
+       115000
+      ]
+     },
+     "prior": {
+      "n": 198,
+      "all": 216000,
+      "D": [
+       45,
+       340000
+      ],
+      "S": [
+       81,
+       217000
+      ],
+      "T": [
+       57,
+       180000
+      ],
+      "F": [
+       15,
+       117000
+      ]
+     }
+    },
+    {
+     "district": "B65",
+     "council": "Sandwell",
+     "council_share": 0.988,
+     "other_councils": [
+      "Dudley"
+     ],
+     "latest": {
+      "n": 174,
+      "all": 215000,
+      "D": [
+       28,
+       330000
+      ],
+      "S": [
+       71,
+       220000
+      ],
+      "T": [
+       59,
+       192000
+      ],
+      "F": [
+       16,
+       129000
+      ]
+     },
+     "prior": {
+      "n": 257,
+      "all": 210000,
+      "D": [
+       40,
+       307500
+      ],
+      "S": [
+       117,
+       215000
+      ],
+      "T": [
+       81,
+       190000
+      ],
+      "F": [
+       19,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "B66",
+     "council": "Sandwell",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 80,
+      "all": 180000,
+      "D": [
+       4,
+       334500
+      ],
+      "S": [
+       14,
+       249500
+      ],
+      "T": [
+       47,
+       180000
+      ],
+      "F": [
+       15,
+       97000
+      ]
+     },
+     "prior": {
+      "n": 106,
+      "all": 185000,
+      "D": [
+       7,
+       395000
+      ],
+      "S": [
+       22,
+       251250
+      ],
+      "T": [
+       65,
+       180000
+      ],
+      "F": [
+       12,
+       118500
+      ]
+     }
+    },
+    {
+     "district": "B67",
+     "council": "Sandwell",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 171,
+      "all": 217000,
+      "D": [
+       3,
+       300000
+      ],
+      "S": [
+       53,
+       241000
+      ],
+      "T": [
+       113,
+       206000
+      ],
+      "F": [
+       2,
+       128500
+      ]
+     },
+     "prior": {
+      "n": 258,
+      "all": 225000,
+      "D": [
+       6,
+       310000
+      ],
+      "S": [
+       71,
+       249950
+      ],
+      "T": [
+       175,
+       216000
+      ],
+      "F": [
+       6,
+       105750
+      ]
+     }
+    },
+    {
+     "district": "B68",
+     "council": "Sandwell",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 214,
+      "all": 245000,
+      "D": [
+       19,
+       300000
+      ],
+      "S": [
+       119,
+       258000
+      ],
+      "T": [
+       62,
+       214000
+      ],
+      "F": [
+       14,
+       97500
+      ]
+     },
+     "prior": {
+      "n": 333,
+      "all": 235000,
+      "D": [
+       28,
+       294000
+      ],
+      "S": [
+       183,
+       245000
+      ],
+      "T": [
+       90,
+       207500
+      ],
+      "F": [
+       32,
+       120500
+      ]
+     }
+    },
+    {
+     "district": "B69",
+     "council": "Sandwell",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 195,
+      "all": 225000,
+      "D": [
+       41,
+       307500
+      ],
+      "S": [
+       92,
+       222500
+      ],
+      "T": [
+       39,
+       210000
+      ],
+      "F": [
+       23,
+       105500
+      ]
+     },
+     "prior": {
+      "n": 291,
+      "all": 212000,
+      "D": [
+       47,
+       340000
+      ],
+      "S": [
+       145,
+       218000
+      ],
+      "T": [
+       54,
+       196500
+      ],
+      "F": [
+       45,
+       135000
+      ]
+     }
+    },
+    {
+     "district": "B70",
+     "council": "Sandwell",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 126,
+      "all": 215500,
+      "D": [
+       15,
+       270000
+      ],
+      "S": [
+       49,
+       243000
+      ],
+      "T": [
+       48,
+       198000
+      ],
+      "F": [
+       14,
+       102500
+      ]
+     },
+     "prior": {
+      "n": 164,
+      "all": 205000,
+      "D": [
+       11,
+       295000
+      ],
+      "S": [
+       44,
+       228500
+      ],
+      "T": [
+       89,
+       201500
+      ],
+      "F": [
+       20,
+       101400
+      ]
+     }
+    },
+    {
+     "district": "B71",
+     "council": "Sandwell",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 199,
+      "all": 230000,
+      "D": [
+       23,
+       360000
+      ],
+      "S": [
+       111,
+       240000
+      ],
+      "T": [
+       46,
+       210000
+      ],
+      "F": [
+       19,
+       110000
+      ]
+     },
+     "prior": {
+      "n": 287,
+      "all": 235000,
+      "D": [
+       47,
+       342000
+      ],
+      "S": [
+       145,
+       245500
+      ],
+      "T": [
+       67,
+       202000
+      ],
+      "F": [
+       28,
+       100000
+      ]
+     }
+    },
+    {
+     "district": "B72",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 117,
+      "all": 385000,
+      "D": [
+       37,
+       497000
+      ],
+      "S": [
+       32,
+       406250
+      ],
+      "T": [
+       15,
+       287500
+      ],
+      "F": [
+       33,
+       181500
+      ]
+     },
+     "prior": {
+      "n": 175,
+      "all": 379000,
+      "D": [
+       55,
+       565000
+      ],
+      "S": [
+       34,
+       412500
+      ],
+      "T": [
+       25,
+       290000
+      ],
+      "F": [
+       61,
+       229950
+      ]
+     }
+    },
+    {
+     "district": "B73",
+     "council": "Birmingham",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 280,
+      "all": 358750,
+      "D": [
+       73,
+       529000
+      ],
+      "S": [
+       95,
+       372000
+      ],
+      "T": [
+       58,
+       314000
+      ],
+      "F": [
+       54,
+       167000
+      ]
+     },
+     "prior": {
+      "n": 362,
+      "all": 355000,
+      "D": [
+       98,
+       477500
+      ],
+      "S": [
+       122,
+       405000
+      ],
+      "T": [
+       72,
+       304050
+      ],
+      "F": [
+       70,
+       160000
+      ]
+     }
+    },
+    {
+     "district": "B74",
+     "council": "Birmingham",
+     "council_share": 0.526,
+     "other_councils": [
+      "Walsall",
+      "Lichfield"
+     ],
+     "latest": {
+      "n": 372,
+      "all": 409000,
+      "D": [
+       154,
+       602500
+      ],
+      "S": [
+       109,
+       369000
+      ],
+      "T": [
+       28,
+       335000
+      ],
+      "F": [
+       81,
+       185000
+      ]
+     },
+     "prior": {
+      "n": 525,
+      "all": 377500,
+      "D": [
+       199,
+       635000
+      ],
+      "S": [
+       174,
+       350000
+      ],
+      "T": [
+       42,
+       310500
+      ],
+      "F": [
+       110,
+       185000
+      ]
+     }
+    },
+    {
+     "district": "B75",
+     "council": "Birmingham",
+     "council_share": 0.967,
+     "other_councils": [
+      "North Warwickshire",
+      "Lichfield"
+     ],
+     "latest": {
+      "n": 325,
+      "all": 400000,
+      "D": [
+       116,
+       550000
+      ],
+      "S": [
+       125,
+       365000
+      ],
+      "T": [
+       54,
+       285000
+      ],
+      "F": [
+       30,
+       154000
+      ]
+     },
+     "prior": {
+      "n": 449,
+      "all": 392000,
+      "D": [
+       188,
+       524495
+      ],
+      "S": [
+       164,
+       350250
+      ],
+      "T": [
+       53,
+       280250
+      ],
+      "F": [
+       44,
+       135000
+      ]
+     }
+    },
+    {
+     "district": "B76",
+     "council": "Birmingham",
+     "council_share": 0.931,
+     "other_councils": [
+      "North Warwickshire"
+     ],
+     "latest": {
+      "n": 243,
+      "all": 350000,
+      "D": [
+       96,
+       460000
+      ],
+      "S": [
+       78,
+       335000
+      ],
+      "T": [
+       37,
+       276000
+      ],
+      "F": [
+       32,
+       150000
+      ]
+     },
+     "prior": {
+      "n": 316,
+      "all": 333500,
+      "D": [
+       109,
+       440000
+      ],
+      "S": [
+       112,
+       315000
+      ],
+      "T": [
+       55,
+       265000
+      ],
+      "F": [
+       40,
+       157000
+      ]
+     }
+    },
+    {
+     "district": "B90",
+     "council": "Solihull",
+     "council_share": 0.984,
+     "other_councils": [
+      "Bromsgrove"
+     ],
+     "latest": {
+      "n": 635,
+      "all": 340000,
+      "D": [
+       130,
+       507500
+      ],
+      "S": [
+       277,
+       352500
+      ],
+      "T": [
+       100,
+       319000
+      ],
+      "F": [
+       128,
+       170000
+      ]
+     },
+     "prior": {
+      "n": 898,
+      "all": 345000,
+      "D": [
+       196,
+       516000
+      ],
+      "S": [
+       381,
+       352000
+      ],
+      "T": [
+       145,
+       316000
+      ],
+      "F": [
+       176,
+       186500
+      ]
+     }
+    },
+    {
+     "district": "B91",
+     "council": "Solihull",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 381,
+      "all": 500000,
+      "D": [
+       167,
+       675000
+      ],
+      "S": [
+       84,
+       481500
+      ],
+      "T": [
+       28,
+       345500
+      ],
+      "F": [
+       102,
+       205000
+      ]
+     },
+     "prior": {
+      "n": 476,
+      "all": 435000,
+      "D": [
+       186,
+       657500
+      ],
+      "S": [
+       96,
+       439000
+      ],
+      "T": [
+       38,
+       367500
+      ],
+      "F": [
+       156,
+       192750
+      ]
+     }
+    },
+    {
+     "district": "B92",
+     "council": "Solihull",
+     "council_share": 0.998,
+     "other_councils": [],
+     "latest": {
+      "n": 452,
+      "all": 312250,
+      "D": [
+       44,
+       576750
+      ],
+      "S": [
+       253,
+       332000
+      ],
+      "T": [
+       102,
+       280000
+      ],
+      "F": [
+       53,
+       154000
+      ]
+     },
+     "prior": {
+      "n": 548,
+      "all": 310000,
+      "D": [
+       84,
+       550750
+      ],
+      "S": [
+       272,
+       320000
+      ],
+      "T": [
+       93,
+       300000
+      ],
+      "F": [
+       99,
+       175000
+      ]
+     }
+    },
+    {
+     "district": "B93",
+     "council": "Solihull",
+     "council_share": 0.987,
+     "other_councils": [
+      "Warwick"
+     ],
+     "latest": {
+      "n": 215,
+      "all": 570000,
+      "D": [
+       114,
+       712500
+      ],
+      "S": [
+       43,
+       490000
+      ],
+      "T": [
+       25,
+       337500
+      ],
+      "F": [
+       33,
+       245000
+      ]
+     },
+     "prior": {
+      "n": 307,
+      "all": 540000,
+      "D": [
+       144,
+       711500
+      ],
+      "S": [
+       75,
+       465000
+      ],
+      "T": [
+       35,
+       340000
+      ],
+      "F": [
+       53,
+       235000
+      ]
+     }
+    },
+    {
+     "district": "CV1",
+     "council": "Coventry",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 86,
+      "all": 155500,
+      "D": [
+       1,
+       300000
+      ],
+      "S": [
+       4,
+       305000
+      ],
+      "T": [
+       60,
+       168000
+      ],
+      "F": [
+       21,
+       124000
+      ]
+     },
+     "prior": {
+      "n": 154,
+      "all": 156000,
+      "D": [
+       1,
+       315000
+      ],
+      "S": [
+       11,
+       200000
+      ],
+      "T": [
+       91,
+       169000
+      ],
+      "F": [
+       51,
+       135000
+      ]
+     }
+    },
+    {
+     "district": "CV2",
+     "council": "Coventry",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 453,
+      "all": 220000,
+      "D": [
+       27,
+       330000
+      ],
+      "S": [
+       129,
+       245000
+      ],
+      "T": [
+       269,
+       212000
+      ],
+      "F": [
+       28,
+       114000
+      ]
+     },
+     "prior": {
+      "n": 637,
+      "all": 220000,
+      "D": [
+       53,
+       310000
+      ],
+      "S": [
+       181,
+       240000
+      ],
+      "T": [
+       364,
+       214000
+      ],
+      "F": [
+       39,
+       115000
+      ]
+     }
+    },
+    {
+     "district": "CV3",
+     "council": "Coventry",
+     "council_share": 0.931,
+     "other_councils": [
+      "Rugby",
+      "Warwick"
+     ],
+     "latest": {
+      "n": 605,
+      "all": 258000,
+      "D": [
+       80,
+       406000
+      ],
+      "S": [
+       245,
+       287500
+      ],
+      "T": [
+       220,
+       222500
+      ],
+      "F": [
+       60,
+       135000
+      ]
+     },
+     "prior": {
+      "n": 822,
+      "all": 260000,
+      "D": [
+       139,
+       395000
+      ],
+      "S": [
+       295,
+       302500
+      ],
+      "T": [
+       305,
+       216000
+      ],
+      "F": [
+       83,
+       134500
+      ]
+     }
+    },
+    {
+     "district": "CV4",
+     "council": "Coventry",
+     "council_share": 0.957,
+     "other_councils": [
+      "Warwick",
+      "Solihull"
+     ],
+     "latest": {
+      "n": 266,
+      "all": 226500,
+      "D": [
+       53,
+       480000
+      ],
+      "S": [
+       80,
+       254000
+      ],
+      "T": [
+       96,
+       210000
+      ],
+      "F": [
+       37,
+       140000
+      ]
+     },
+     "prior": {
+      "n": 382,
+      "all": 240000,
+      "D": [
+       88,
+       450000
+      ],
+      "S": [
+       133,
+       255000
+      ],
+      "T": [
+       120,
+       212000
+      ],
+      "F": [
+       41,
+       120000
+      ]
+     }
+    },
+    {
+     "district": "CV5",
+     "council": "Coventry",
+     "council_share": 0.99,
+     "other_councils": [
+      "Solihull"
+     ],
+     "latest": {
+      "n": 558,
+      "all": 255500,
+      "D": [
+       69,
+       465000
+      ],
+      "S": [
+       147,
+       297500
+      ],
+      "T": [
+       278,
+       239000
+      ],
+      "F": [
+       64,
+       137500
+      ]
+     },
+     "prior": {
+      "n": 836,
+      "all": 254500,
+      "D": [
+       116,
+       431000
+      ],
+      "S": [
+       215,
+       302000
+      ],
+      "T": [
+       372,
+       231750
+      ],
+      "F": [
+       133,
+       152500
+      ]
+     }
+    },
+    {
+     "district": "CV6",
+     "council": "Coventry",
+     "council_share": 0.947,
+     "other_councils": [
+      "Nuneaton and Bedworth"
+     ],
+     "latest": {
+      "n": 675,
+      "all": 214000,
+      "D": [
+       54,
+       330000
+      ],
+      "S": [
+       162,
+       238250
+      ],
+      "T": [
+       423,
+       205000
+      ],
+      "F": [
+       36,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 1100,
+      "all": 215000,
+      "D": [
+       116,
+       339746
+      ],
+      "S": [
+       347,
+       240000
+      ],
+      "T": [
+       554,
+       198000
+      ],
+      "F": [
+       83,
+       133000
+      ]
+     }
+    },
+    {
+     "district": "CV7",
+     "council": "Solihull",
+     "council_share": 0.332,
+     "other_councils": [
+      "Nuneaton and Bedworth",
+      "Coventry",
+      "North Warwickshire",
+      "Rugby"
+     ],
+     "latest": {
+      "n": 341,
+      "all": 322250,
+      "D": [
+       149,
+       500000
+      ],
+      "S": [
+       117,
+       250000
+      ],
+      "T": [
+       53,
+       232000
+      ],
+      "F": [
+       22,
+       158500
+      ]
+     },
+     "prior": {
+      "n": 550,
+      "all": 315000,
+      "D": [
+       237,
+       446000
+      ],
+      "S": [
+       175,
+       273125
+      ],
+      "T": [
+       95,
+       223500
+      ],
+      "F": [
+       43,
+       140000
+      ]
+     }
+    },
+    {
+     "district": "DY1",
+     "council": "Dudley",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 219,
+      "all": 220000,
+      "D": [
+       46,
+       351000
+      ],
+      "S": [
+       108,
+       210000
+      ],
+      "T": [
+       41,
+       205000
+      ],
+      "F": [
+       24,
+       132500
+      ]
+     },
+     "prior": {
+      "n": 290,
+      "all": 205000,
+      "D": [
+       57,
+       310000
+      ],
+      "S": [
+       152,
+       203500
+      ],
+      "T": [
+       59,
+       180000
+      ],
+      "F": [
+       22,
+       119500
+      ]
+     }
+    },
+    {
+     "district": "DY2",
+     "council": "Dudley",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 221,
+      "all": 205000,
+      "D": [
+       34,
+       290000
+      ],
+      "S": [
+       87,
+       215000
+      ],
+      "T": [
+       87,
+       180000
+      ],
+      "F": [
+       13,
+       120000
+      ]
+     },
+     "prior": {
+      "n": 319,
+      "all": 192000,
+      "D": [
+       50,
+       280000
+      ],
+      "S": [
+       134,
+       200000
+      ],
+      "T": [
+       115,
+       177000
+      ],
+      "F": [
+       20,
+       116500
+      ]
+     }
+    },
+    {
+     "district": "DY3",
+     "council": "Dudley",
+     "council_share": 0.895,
+     "other_councils": [
+      "South Staffordshire"
+     ],
+     "latest": {
+      "n": 311,
+      "all": 250000,
+      "D": [
+       71,
+       345000
+      ],
+      "S": [
+       134,
+       250000
+      ],
+      "T": [
+       92,
+       210000
+      ],
+      "F": [
+       14,
+       127500
+      ]
+     },
+     "prior": {
+      "n": 459,
+      "all": 254000,
+      "D": [
+       140,
+       347500
+      ],
+      "S": [
+       203,
+       249950
+      ],
+      "T": [
+       85,
+       209000
+      ],
+      "F": [
+       31,
+       119950
+      ]
+     }
+    },
+    {
+     "district": "DY4",
+     "council": "Sandwell",
+     "council_share": 0.896,
+     "other_councils": [
+      "Dudley"
+     ],
+     "latest": {
+      "n": 265,
+      "all": 215000,
+      "D": [
+       29,
+       315000
+      ],
+      "S": [
+       122,
+       228000
+      ],
+      "T": [
+       69,
+       207000
+      ],
+      "F": [
+       45,
+       94750
+      ]
+     },
+     "prior": {
+      "n": 448,
+      "all": 215000,
+      "D": [
+       73,
+       330000
+      ],
+      "S": [
+       187,
+       220000
+      ],
+      "T": [
+       137,
+       200000
+      ],
+      "F": [
+       51,
+       103000
+      ]
+     }
+    },
+    {
+     "district": "DY5",
+     "council": "Dudley",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 340,
+      "all": 209250,
+      "D": [
+       69,
+       320000
+      ],
+      "S": [
+       164,
+       210000
+      ],
+      "T": [
+       73,
+       183000
+      ],
+      "F": [
+       34,
+       113500
+      ]
+     },
+     "prior": {
+      "n": 464,
+      "all": 200000,
+      "D": [
+       97,
+       310050
+      ],
+      "S": [
+       212,
+       200000
+      ],
+      "T": [
+       119,
+       180000
+      ],
+      "F": [
+       36,
+       96000
+      ]
+     }
+    },
+    {
+     "district": "DY6",
+     "council": "Dudley",
+     "council_share": 0.997,
+     "other_councils": [],
+     "latest": {
+      "n": 316,
+      "all": 280500,
+      "D": [
+       106,
+       376250
+      ],
+      "S": [
+       152,
+       266300
+      ],
+      "T": [
+       43,
+       227500
+      ],
+      "F": [
+       15,
+       127500
+      ]
+     },
+     "prior": {
+      "n": 476,
+      "all": 280000,
+      "D": [
+       155,
+       360000
+      ],
+      "S": [
+       217,
+       262000
+      ],
+      "T": [
+       88,
+       233500
+      ],
+      "F": [
+       16,
+       139998
+      ]
+     }
+    },
+    {
+     "district": "DY8",
+     "council": "Dudley",
+     "council_share": 0.99,
+     "other_councils": [
+      "Bromsgrove"
+     ],
+     "latest": {
+      "n": 579,
+      "all": 255500,
+      "D": [
+       135,
+       410000
+      ],
+      "S": [
+       235,
+       260000
+      ],
+      "T": [
+       134,
+       230000
+      ],
+      "F": [
+       75,
+       153000
+      ]
+     },
+     "prior": {
+      "n": 859,
+      "all": 267500,
+      "D": [
+       220,
+       380000
+      ],
+      "S": [
+       344,
+       260000
+      ],
+      "T": [
+       185,
+       245000
+      ],
+      "F": [
+       110,
+       150000
+      ]
+     }
+    },
+    {
+     "district": "DY9",
+     "council": "Dudley",
+     "council_share": 0.613,
+     "other_councils": [
+      "Bromsgrove",
+      "Wyre Forest"
+     ],
+     "latest": {
+      "n": 254,
+      "all": 330000,
+      "D": [
+       92,
+       537500
+      ],
+      "S": [
+       91,
+       295000
+      ],
+      "T": [
+       49,
+       220000
+      ],
+      "F": [
+       22,
+       183500
+      ]
+     },
+     "prior": {
+      "n": 377,
+      "all": 345000,
+      "D": [
+       158,
+       550000
+      ],
+      "S": [
+       124,
+       291000
+      ],
+      "T": [
+       61,
+       221500
+      ],
+      "F": [
+       34,
+       187500
+      ]
+     }
+    },
+    {
+     "district": "WS1",
+     "council": "Walsall",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 127,
+      "all": 175000,
+      "D": [
+       15,
+       352000
+      ],
+      "S": [
+       32,
+       253500
+      ],
+      "T": [
+       57,
+       165000
+      ],
+      "F": [
+       23,
+       95000
+      ]
+     },
+     "prior": {
+      "n": 175,
+      "all": 170000,
+      "D": [
+       26,
+       444000
+      ],
+      "S": [
+       30,
+       229500
+      ],
+      "T": [
+       77,
+       165000
+      ],
+      "F": [
+       42,
+       110000
+      ]
+     }
+    },
+    {
+     "district": "WS2",
+     "council": "Walsall",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 184,
+      "all": 171000,
+      "D": [
+       5,
+       305000
+      ],
+      "S": [
+       79,
+       193000
+      ],
+      "T": [
+       86,
+       162500
+      ],
+      "F": [
+       14,
+       102000
+      ]
+     },
+     "prior": {
+      "n": 284,
+      "all": 175000,
+      "D": [
+       29,
+       280000
+      ],
+      "S": [
+       106,
+       199000
+      ],
+      "T": [
+       128,
+       154250
+      ],
+      "F": [
+       21,
+       92000
+      ]
+     }
+    },
+    {
+     "district": "WS3",
+     "council": "Walsall",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 396,
+      "all": 207750,
+      "D": [
+       79,
+       345000
+      ],
+      "S": [
+       164,
+       208000
+      ],
+      "T": [
+       132,
+       188750
+      ],
+      "F": [
+       21,
+       101000
+      ]
+     },
+     "prior": {
+      "n": 600,
+      "all": 220000,
+      "D": [
+       160,
+       301000
+      ],
+      "S": [
+       244,
+       215000
+      ],
+      "T": [
+       174,
+       180000
+      ],
+      "F": [
+       22,
+       105500
+      ]
+     }
+    },
+    {
+     "district": "WS4",
+     "council": "Walsall",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 174,
+      "all": 226063,
+      "D": [
+       38,
+       365000
+      ],
+      "S": [
+       73,
+       231000
+      ],
+      "T": [
+       43,
+       200000
+      ],
+      "F": [
+       20,
+       106500
+      ]
+     },
+     "prior": {
+      "n": 223,
+      "all": 228500,
+      "D": [
+       48,
+       372500
+      ],
+      "S": [
+       96,
+       230000
+      ],
+      "T": [
+       58,
+       210000
+      ],
+      "F": [
+       21,
+       112000
+      ]
+     }
+    },
+    {
+     "district": "WS5",
+     "council": "Walsall",
+     "council_share": 0.757,
+     "other_councils": [
+      "Sandwell"
+     ],
+     "latest": {
+      "n": 156,
+      "all": 322500,
+      "D": [
+       73,
+       430000
+      ],
+      "S": [
+       59,
+       270000
+      ],
+      "T": [
+       19,
+       230000
+      ],
+      "F": [
+       5,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 200,
+      "all": 300000,
+      "D": [
+       70,
+       421750
+      ],
+      "S": [
+       84,
+       264750
+      ],
+      "T": [
+       34,
+       230000
+      ],
+      "F": [
+       12,
+       134250
+      ]
+     }
+    },
+    {
+     "district": "WS8",
+     "council": "Walsall",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 145,
+      "all": 215000,
+      "D": [
+       31,
+       295000
+      ],
+      "S": [
+       80,
+       216500
+      ],
+      "T": [
+       22,
+       204000
+      ],
+      "F": [
+       12,
+       132000
+      ]
+     },
+     "prior": {
+      "n": 199,
+      "all": 220000,
+      "D": [
+       43,
+       290000
+      ],
+      "S": [
+       103,
+       217000
+      ],
+      "T": [
+       40,
+       200000
+      ],
+      "F": [
+       13,
+       123000
+      ]
+     }
+    },
+    {
+     "district": "WS9",
+     "council": "Walsall",
+     "council_share": 0.933,
+     "other_councils": [
+      "Lichfield"
+     ],
+     "latest": {
+      "n": 272,
+      "all": 291250,
+      "D": [
+       77,
+       410000
+      ],
+      "S": [
+       97,
+       303000
+      ],
+      "T": [
+       55,
+       240000
+      ],
+      "F": [
+       43,
+       147500
+      ]
+     },
+     "prior": {
+      "n": 425,
+      "all": 298000,
+      "D": [
+       113,
+       395000
+      ],
+      "S": [
+       179,
+       301000
+      ],
+      "T": [
+       59,
+       243000
+      ],
+      "F": [
+       74,
+       162500
+      ]
+     }
+    },
+    {
+     "district": "WS10",
+     "council": "Sandwell",
+     "council_share": 0.63,
+     "other_councils": [
+      "Walsall"
+     ],
+     "latest": {
+      "n": 270,
+      "all": 220000,
+      "D": [
+       36,
+       302500
+      ],
+      "S": [
+       127,
+       230000
+      ],
+      "T": [
+       81,
+       200000
+      ],
+      "F": [
+       26,
+       115000
+      ]
+     },
+     "prior": {
+      "n": 389,
+      "all": 205000,
+      "D": [
+       36,
+       288500
+      ],
+      "S": [
+       200,
+       217250
+      ],
+      "T": [
+       114,
+       190000
+      ],
+      "F": [
+       39,
+       119000
+      ]
+     }
+    },
+    {
+     "district": "WV1",
+     "council": "Wolverhampton",
+     "council_share": 1,
+     "other_councils": [],
+     "latest": {
+      "n": 73,
+      "all": 175000,
+      "D": [
+       2,
+       245000
+      ],
+      "S": [
+       34,
+       195500
+      ],
+      "T": [
+       22,
+       171500
+      ],
+      "F": [
+       15,
+       100000
+      ]
+     },
+     "prior": {
+      "n": 73,
+      "all": 186000,
+      "D": [
+       7,
+       250000
+      ],
+      "S": [
+       31,
+       210000
+      ],
+      "T": [
+       19,
+       175000
+      ],
+      "F": [
+       16,
+       116750
+      ]
+     }
+    },
+    {
+     "district": "WV2",
+     "council": "Wolverhampton",
+     "council_share": 0.999,
+     "other_councils": [],
+     "latest": {
+      "n": 75,
+      "all": 191000,
+      "D": [
+       10,
+       324000
+      ],
+      "S": [
+       30,
+       212500
+      ],
+      "T": [
+       28,
+       172000
+      ],
+      "F": [
+       7,
+       98000
+      ]
+     },
+     "prior": {
+      "n": 98,
+      "all": 180750,
+      "D": [
+       12,
+       292500
+      ],
+      "S": [
+       35,
+       210000
+      ],
+      "T": [
+       43,
+       163000
+      ],
+      "F": [
+       8,
+       89800
+      ]
+     }
+    },
+    {
+     "district": "WV3",
+     "council": "Wolverhampton",
+     "council_share": 0.986,
+     "other_councils": [
+      "South Staffordshire"
+     ],
+     "latest": {
+      "n": 226,
+      "all": 262000,
+      "D": [
+       63,
+       365000
+      ],
+      "S": [
+       84,
+       278500
+      ],
+      "T": [
+       58,
+       186500
+      ],
+      "F": [
+       21,
+       105000
+      ]
+     },
+     "prior": {
+      "n": 326,
+      "all": 245000,
+      "D": [
+       81,
+       340000
+      ],
+      "S": [
+       130,
+       255000
+      ],
+      "T": [
+       83,
+       195000
+      ],
+      "F": [
+       32,
+       104000
+      ]
+     }
+    },
+    {
+     "district": "WV4",
+     "council": "Wolverhampton",
+     "council_share": 0.926,
+     "other_councils": [
+      "South Staffordshire",
+      "Dudley"
+     ],
+     "latest": {
+      "n": 239,
+      "all": 258000,
+      "D": [
+       69,
+       358000
+      ],
+      "S": [
+       119,
+       250000
+      ],
+      "T": [
+       27,
+       210000
+      ],
+      "F": [
+       24,
+       116000
+      ]
+     },
+     "prior": {
+      "n": 360,
+      "all": 251000,
+      "D": [
+       79,
+       335000
+      ],
+      "S": [
+       194,
+       255000
+      ],
+      "T": [
+       50,
+       219000
+      ],
+      "F": [
+       37,
+       105000
+      ]
+     }
+    },
+    {
+     "district": "WV6",
+     "council": "Wolverhampton",
+     "council_share": 0.666,
+     "other_councils": [
+      "South Staffordshire",
+      "Shropshire"
+     ],
+     "latest": {
+      "n": 403,
+      "all": 265000,
+      "D": [
+       148,
+       380000
+      ],
+      "S": [
+       142,
+       246113
+      ],
+      "T": [
+       63,
+       205000
+      ],
+      "F": [
+       50,
+       125000
+      ]
+     },
+     "prior": {
+      "n": 639,
+      "all": 265000,
+      "D": [
+       233,
+       405000
+      ],
+      "S": [
+       229,
+       247000
+      ],
+      "T": [
+       91,
+       204000
+      ],
+      "F": [
+       86,
+       119000
+      ]
+     }
+    },
+    {
+     "district": "WV9",
+     "council": "Wolverhampton",
+     "council_share": 0.568,
+     "other_councils": [
+      "South Staffordshire"
+     ],
+     "latest": {
+      "n": 58,
+      "all": 232500,
+      "D": [
+       18,
+       290000
+      ],
+      "S": [
+       24,
+       221750
+      ],
+      "T": [
+       10,
+       184000
+      ],
+      "F": [
+       6,
+       105500
+      ]
+     },
+     "prior": {
+      "n": 100,
+      "all": 248750,
+      "D": [
+       41,
+       322000
+      ],
+      "S": [
+       41,
+       228000
+      ],
+      "T": [
+       10,
+       188875
+      ],
+      "F": [
+       8,
+       113475
+      ]
+     }
+    },
+    {
+     "district": "WV10",
+     "council": "Wolverhampton",
+     "council_share": 0.826,
+     "other_councils": [
+      "South Staffordshire"
+     ],
+     "latest": {
+      "n": 385,
+      "all": 230000,
+      "D": [
+       71,
+       310000
+      ],
+      "S": [
+       204,
+       229975
+      ],
+      "T": [
+       90,
+       195000
+      ],
+      "F": [
+       20,
+       123750
+      ]
+     },
+     "prior": {
+      "n": 510,
+      "all": 215000,
+      "D": [
+       89,
+       309995
+      ],
+      "S": [
+       292,
+       220000
+      ],
+      "T": [
+       113,
+       185000
+      ],
+      "F": [
+       16,
+       118975
+      ]
+     }
+    },
+    {
+     "district": "WV11",
+     "council": "Wolverhampton",
+     "council_share": 0.843,
+     "other_councils": [
+      "South Staffordshire",
+      "Walsall"
+     ],
+     "latest": {
+      "n": 309,
+      "all": 230000,
+      "D": [
+       46,
+       360525
+      ],
+      "S": [
+       189,
+       232000
+      ],
+      "T": [
+       59,
+       200000
+      ],
+      "F": [
+       15,
+       104000
+      ]
+     },
+     "prior": {
+      "n": 366,
+      "all": 223500,
+      "D": [
+       62,
+       332500
+      ],
+      "S": [
+       209,
+       225000
+      ],
+      "T": [
+       75,
+       195000
+      ],
+      "F": [
+       20,
+       94500
+      ]
+     }
+    },
+    {
+     "district": "WV12",
+     "council": "Walsall",
+     "council_share": 0.924,
+     "other_councils": [
+      "Wolverhampton"
+     ],
+     "latest": {
+      "n": 206,
+      "all": 222000,
+      "D": [
+       36,
+       270000
+      ],
+      "S": [
+       95,
+       235000
+      ],
+      "T": [
+       60,
+       195000
+      ],
+      "F": [
+       15,
+       115000
+      ]
+     },
+     "prior": {
+      "n": 283,
+      "all": 215000,
+      "D": [
+       53,
+       270000
+      ],
+      "S": [
+       144,
+       219000
+      ],
+      "T": [
+       67,
+       173000
+      ],
+      "F": [
+       19,
+       118000
+      ]
+     }
+    },
+    {
+     "district": "WV13",
+     "council": "Walsall",
+     "council_share": 0.715,
+     "other_councils": [
+      "Wolverhampton"
+     ],
+     "latest": {
+      "n": 125,
+      "all": 200000,
+      "D": [
+       38,
+       276500
+      ],
+      "S": [
+       44,
+       197000
+      ],
+      "T": [
+       32,
+       162500
+      ],
+      "F": [
+       11,
+       90000
+      ]
+     },
+     "prior": {
+      "n": 198,
+      "all": 195000,
+      "D": [
+       32,
+       261250
+      ],
+      "S": [
+       90,
+       208750
+      ],
+      "T": [
+       59,
+       165000
+      ],
+      "F": [
+       17,
+       90000
+      ]
+     }
+    },
+    {
+     "district": "WV14",
+     "council": "Wolverhampton",
+     "council_share": 0.604,
+     "other_councils": [
+      "Dudley",
+      "Walsall",
+      "Sandwell"
+     ],
+     "latest": {
+      "n": 274,
+      "all": 205000,
+      "D": [
+       47,
+       300000
+      ],
+      "S": [
+       130,
+       210000
+      ],
+      "T": [
+       71,
+       190000
+      ],
+      "F": [
+       26,
+       102250
+      ]
+     },
+     "prior": {
+      "n": 426,
+      "all": 200000,
+      "D": [
+       65,
+       295000
+      ],
+      "S": [
+       207,
+       205000
+      ],
+      "T": [
+       117,
+       190000
+      ],
+      "F": [
+       37,
+       102000
+      ]
+     }
+    }
+   ],
+   "note": "Districts are assigned to the council with most sales since 2021; districts whose main council is outside Birmingham and West Midlands are left out. The latest twelve months are short of late-registered sales."
+  },
+  "ons": {
+   "source": "ons_local",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "avg_price": 235000,
+     "price_change_12m": 0.005,
+     "D": 445000,
+     "S": 276000,
+     "T": 223000,
+     "F": 145000,
+     "avg_rent": 1112,
+     "rent_1b": 838,
+     "rent_2b": 1015,
+     "rent_3b": 1148,
+     "rent_4b": 1596,
+     "rent_change_12m": 0.034,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000025/"
+    },
+    {
+     "council": "Coventry",
+     "avg_price": 227000,
+     "price_change_12m": 0.035,
+     "D": 409000,
+     "S": 268000,
+     "T": 211000,
+     "F": 129000,
+     "avg_rent": 1023,
+     "rent_1b": 760,
+     "rent_2b": 916,
+     "rent_3b": 1071,
+     "rent_4b": 1456,
+     "rent_change_12m": 0.02,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000026/"
+    },
+    {
+     "council": "Dudley",
+     "avg_price": 234000,
+     "price_change_12m": 0.028,
+     "D": 364000,
+     "S": 244000,
+     "T": 204000,
+     "F": 120000,
+     "avg_rent": 853,
+     "rent_1b": 607,
+     "rent_2b": 777,
+     "rent_3b": 938,
+     "rent_4b": 1242,
+     "rent_change_12m": 0.022,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000027/"
+    },
+    {
+     "council": "Sandwell",
+     "avg_price": 212000,
+     "price_change_12m": 0.018,
+     "D": 339000,
+     "S": 234000,
+     "T": 198000,
+     "F": 114000,
+     "avg_rent": 952,
+     "rent_1b": 679,
+     "rent_2b": 850,
+     "rent_3b": 1014,
+     "rent_4b": 1403,
+     "rent_change_12m": 0.061,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000028/"
+    },
+    {
+     "council": "Solihull",
+     "avg_price": 332000,
+     "price_change_12m": -0.008,
+     "D": 592000,
+     "S": 347000,
+     "T": 265000,
+     "F": 181000,
+     "avg_rent": 1289,
+     "rent_1b": 863,
+     "rent_2b": 1073,
+     "rent_3b": 1274,
+     "rent_4b": 1893,
+     "rent_change_12m": 0.035,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000029/"
+    },
+    {
+     "council": "Walsall",
+     "avg_price": 221000,
+     "price_change_12m": 0.056,
+     "D": 364000,
+     "S": 236000,
+     "T": 195000,
+     "F": 124000,
+     "avg_rent": 933,
+     "rent_1b": 659,
+     "rent_2b": 805,
+     "rent_3b": 964,
+     "rent_4b": 1339,
+     "rent_change_12m": 0.083,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000030/"
+    },
+    {
+     "council": "Wolverhampton",
+     "avg_price": 216000,
+     "price_change_12m": 0.023,
+     "D": 345000,
+     "S": 231000,
+     "T": 186000,
+     "F": 113000,
+     "avg_rent": 950,
+     "rent_1b": 675,
+     "rent_2b": 846,
+     "rent_3b": 1016,
+     "rent_4b": 1449,
+     "rent_change_12m": 0.094,
+     "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/E08000031/"
+    }
+   ]
+  }
+ },
+ "rents": {
+  "ons": {
+   "source": "ons_local"
+  },
+  "lha": {
+   "source": "lha",
+   "brma": "Birmingham",
+   "monthly": {
+    "shared": 341.58,
+    "1": 695.0,
+    "2": 750.0,
+    "3": 825.0,
+    "4": 1100.0
+   },
+   "frozen": "2026/27 rates equal those in force from 1 April 2024",
+   "freeze_source": "lha_freeze",
+   "other_brmas": [
+    {
+     "brma": "Black Country",
+     "monthly": {
+      "shared": 320.0,
+      "1": 495.0,
+      "2": 625.0,
+      "3": 750.0,
+      "4": 925.0
+     }
+    },
+    {
+     "brma": "Coventry",
+     "monthly": {
+      "shared": 432.35,
+      "1": 575.0,
+      "2": 675.0,
+      "3": 775.0,
+      "4": 1000.0
+     }
+    },
+    {
+     "brma": "Solihull",
+     "monthly": {
+      "shared": 412.5,
+      "1": 700.0,
+      "2": 825.0,
+      "3": 1000.0,
+      "4": 1375.0
+     }
+    }
+   ],
+   "note": "BRMA boundaries do not follow council boundaries. The comparison with market rents uses the Birmingham rates for every council."
+  },
+  "listings": {
+   "source": "ons_local",
+   "rows": [],
+   "note": "Asking rents by postcode district not read for this area yet."
+  }
+ },
+ "yields": {
+  "evidence": {
+   "source": "bip",
+   "rows": [
+    {
+     "source": "Knight Frank",
+     "metric": "Prime regional single family housing (BTR SFH), NIY",
+     "value": "4.50% - 4.75%",
+     "basis": "Prime, stabilised institutional stock",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Knight Frank",
+     "metric": "Prime build to rent, tier 2 regional cities, NIY",
+     "value": "5.25%",
+     "basis": "Prime, stabilised",
+     "published": "19 Nov 2026",
+     "url": "https://www.knightfrank.co.uk/site-assets/research/report-pdfs/uk-living-sectors-yield-guide/kf-november-2026-prime-yield-guide.pdf"
+    },
+    {
+     "source": "Living REIT (formerly Social Housing REIT)",
+     "metric": "Specialised supported housing portfolio, NIY",
+     "value": "6.54% (from 6.42%)",
+     "basis": "Inflation-linked leases to approved providers; 30 Jun 2026 valuation",
+     "published": "24 Sep 2026 (press report)",
+     "url": "https://ph.investing.com/news/stock-market-news/living-reit-h1-2026-slides-strategic-shift-delivers-steady-growth-93CH-2599677"
+    },
+    {
+     "source": "Savills",
+     "metric": "Affordable housing investment market (Market in Minutes)",
+     "value": "Not stated",
+     "basis": "No yield figures published",
+     "published": "Jul 2026",
+     "url": "https://pdf.savills.com/Savills+Affordable+Housing+Investment+Market+in+Minutes+Q2+2026.pdf"
+    }
+   ]
+  }
+ },
+ "demand": {
+  "population": {
+   "source": "pop",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "mid2020": 1148692,
+     "mid2025": 1176960
+    },
+    {
+     "council": "Coventry",
+     "mid2020": 344702,
+     "mid2025": 364766
+    },
+    {
+     "council": "Dudley",
+     "mid2020": 322513,
+     "mid2025": 333941
+    },
+    {
+     "council": "Sandwell",
+     "mid2020": 341436,
+     "mid2025": 352918
+    },
+    {
+     "council": "Solihull",
+     "mid2020": 216432,
+     "mid2025": 221449
+    },
+    {
+     "council": "Walsall",
+     "mid2020": 284578,
+     "mid2025": 295722
+    },
+    {
+     "council": "Wolverhampton",
+     "mid2020": 263123,
+     "mid2025": 281434
+    }
+   ],
+   "region": {
+    "name": "West Midlands",
+    "mid2020": 5931924,
+    "mid2025": 6205854
+   }
+  },
+  "deprivation": {
+   "source": "iod",
+   "of": 296,
+   "rows": [
+    {
+     "council": "Birmingham",
+     "imd_rank_avg_score": 5,
+     "imd_avg_score": 38.115,
+     "share_lsoas_most_deprived_10pc": 0.4279,
+     "income_rank": 1,
+     "employment_rank": 8,
+     "health_rank": 30,
+     "crime_rank": 22
+    },
+    {
+     "council": "Sandwell",
+     "imd_rank_avg_score": 19,
+     "imd_avg_score": 33.772,
+     "share_lsoas_most_deprived_10pc": 0.1632,
+     "income_rank": 9,
+     "employment_rank": 23,
+     "health_rank": 34,
+     "crime_rank": 39
+    },
+    {
+     "council": "Wolverhampton",
+     "imd_rank_avg_score": 23,
+     "imd_avg_score": 32.552,
+     "share_lsoas_most_deprived_10pc": 0.2174,
+     "income_rank": 16,
+     "employment_rank": 14,
+     "health_rank": 37,
+     "crime_rank": 34
+    },
+    {
+     "council": "Walsall",
+     "imd_rank_avg_score": 28,
+     "imd_avg_score": 31.732,
+     "share_lsoas_most_deprived_10pc": 0.2485,
+     "income_rank": 19,
+     "employment_rank": 20,
+     "health_rank": 49,
+     "crime_rank": 62
+    },
+    {
+     "council": "Coventry",
+     "imd_rank_avg_score": 57,
+     "imd_avg_score": 27.528,
+     "share_lsoas_most_deprived_10pc": 0.1773,
+     "income_rank": 48,
+     "employment_rank": 70,
+     "health_rank": 45,
+     "crime_rank": 71
+    },
+    {
+     "council": "Dudley",
+     "imd_rank_avg_score": 103,
+     "imd_avg_score": 23.174,
+     "share_lsoas_most_deprived_10pc": 0.1084,
+     "income_rank": 67,
+     "employment_rank": 57,
+     "health_rank": 102,
+     "crime_rank": 122
+    },
+    {
+     "council": "Solihull",
+     "imd_rank_avg_score": 173,
+     "imd_avg_score": 17.04,
+     "share_lsoas_most_deprived_10pc": 0.1343,
+     "income_rank": 156,
+     "employment_rank": 130,
+     "health_rank": 154,
+     "crime_rank": 176
+    }
+   ]
+  },
+  "claimant": {
+   "source": "claimant",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "count": 78785,
+     "rate": 0.102
+    },
+    {
+     "council": "Coventry",
+     "count": 14125,
+     "rate": 0.058
+    },
+    {
+     "council": "Dudley",
+     "count": 9560,
+     "rate": 0.047
+    },
+    {
+     "council": "Sandwell",
+     "count": 15245,
+     "rate": 0.068
+    },
+    {
+     "council": "Solihull",
+     "count": 4860,
+     "rate": 0.037
+    },
+    {
+     "council": "Walsall",
+     "count": 10850,
+     "rate": 0.06
+    },
+    {
+     "council": "Wolverhampton",
+     "count": 11915,
+     "rate": 0.068
+    }
+   ],
+   "compare": [
+    {
+     "name": "West Midlands",
+     "count": 205210,
+     "rate": 0.053
+    },
+    {
+     "name": "England",
+     "count": 1497710,
+     "rate": 0.04
+    }
+   ]
+  },
+  "homelessness": {
+   "source": "hclic",
+   "quarter": "Apr to Jun 2026",
+   "ta_date": "30 Jun 2026",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "assessments": 1268,
+     "owed_duty": 1229,
+     "prevention": 538,
+     "relief": 691,
+     "main_duty_acceptances": 550,
+     "ta_total": 5346,
+     "ta_per_1000": 12.2,
+     "ta_with_children": 4904,
+     "children_in_ta": 11889,
+     "ta_bnb": 634,
+     "ta_nightly_paid": 786,
+     "ta_hostel": 592,
+     "ta_leased_psl": 2,
+     "ta_la_ha": 2225,
+     "ta_other": 1107,
+     "asylum_support_ended": 36
+    },
+    {
+     "council": "Coventry",
+     "assessments": 752,
+     "owed_duty": 679,
+     "prevention": 307,
+     "relief": 372,
+     "main_duty_acceptances": 154,
+     "ta_total": 953,
+     "ta_per_1000": 6.5,
+     "ta_with_children": 713,
+     "children_in_ta": 1661,
+     "ta_bnb": 25,
+     "ta_nightly_paid": 72,
+     "ta_hostel": 0,
+     "ta_leased_psl": 682,
+     "ta_la_ha": 174,
+     "ta_other": 0,
+     "asylum_support_ended": 49
+    },
+    {
+     "council": "Dudley",
+     "assessments": 837,
+     "owed_duty": 412,
+     "prevention": 65,
+     "relief": 347,
+     "main_duty_acceptances": 5,
+     "ta_total": null,
+     "ta_per_1000": null,
+     "ta_with_children": null,
+     "children_in_ta": null,
+     "ta_bnb": null,
+     "ta_nightly_paid": null,
+     "ta_hostel": null,
+     "ta_leased_psl": null,
+     "ta_la_ha": null,
+     "ta_other": null,
+     "asylum_support_ended": 26,
+     "note": "Temporary accommodation not submitted: the TA1 cells are [x] (missing) in the Apr to Jun 2026 tables."
+    },
+    {
+     "council": "Sandwell",
+     "assessments": 332,
+     "owed_duty": 319,
+     "prevention": 187,
+     "relief": 132,
+     "main_duty_acceptances": 85,
+     "ta_total": 228,
+     "ta_per_1000": 1.7,
+     "ta_with_children": 220,
+     "children_in_ta": 589,
+     "ta_bnb": 70,
+     "ta_nightly_paid": 2,
+     "ta_hostel": 0,
+     "ta_leased_psl": 63,
+     "ta_la_ha": 90,
+     "ta_other": 3,
+     "asylum_support_ended": 31
+    },
+    {
+     "council": "Solihull",
+     "assessments": 281,
+     "owed_duty": 271,
+     "prevention": 134,
+     "relief": 137,
+     "main_duty_acceptances": 80,
+     "ta_total": 201,
+     "ta_per_1000": 2.2,
+     "ta_with_children": 173,
+     "children_in_ta": 405,
+     "ta_bnb": 0,
+     "ta_nightly_paid": 39,
+     "ta_hostel": 0,
+     "ta_leased_psl": 28,
+     "ta_la_ha": 125,
+     "ta_other": 9,
+     "asylum_support_ended": 11
+    },
+    {
+     "council": "Walsall",
+     "assessments": 149,
+     "owed_duty": 137,
+     "prevention": 51,
+     "relief": 86,
+     "main_duty_acceptances": 49,
+     "ta_total": 114,
+     "ta_per_1000": 1,
+     "ta_with_children": 81,
+     "children_in_ta": 191,
+     "ta_bnb": 2,
+     "ta_nightly_paid": 0,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 7,
+     "ta_other": 105,
+     "asylum_support_ended": 10
+    },
+    {
+     "council": "Wolverhampton",
+     "assessments": 737,
+     "owed_duty": 506,
+     "prevention": 188,
+     "relief": 318,
+     "main_duty_acceptances": 131,
+     "ta_total": 239,
+     "ta_per_1000": 2.2,
+     "ta_with_children": 192,
+     "children_in_ta": 458,
+     "ta_bnb": 16,
+     "ta_nightly_paid": 88,
+     "ta_hostel": 0,
+     "ta_leased_psl": 0,
+     "ta_la_ha": 132,
+     "ta_other": 3,
+     "asylum_support_ended": 43
+    }
+   ],
+   "compare": [
+    {
+     "name": "West Midlands",
+     "ta_total": 8430,
+     "ta_per_1000": 3.3
+    },
+    {
+     "name": "England",
+     "ta_total": 136280,
+     "ta_per_1000": 5.5
+    }
+   ],
+   "note": "Asylum support ended = households owed a prevention or relief duty whose reason was the end of Home Office asylum support (A2P plus A2R)."
+  },
+  "asylum": {
+   "source": "asylum",
+   "quarters": [
+    "30 Sep 2024",
+    "31 Dec 2024",
+    "31 Mar 2025",
+    "30 Jun 2025",
+    "30 Sep 2025",
+    "31 Dec 2025",
+    "31 Mar 2026",
+    "30 Jun 2026",
+    "30 Sep 2026"
+   ],
+   "rows": [
+    {
+     "council": "Birmingham",
+     "total": [
+      2476,
+      2402,
+      2504,
+      2755,
+      2832,
+      2637,
+      2142,
+      2136,
+      2158
+     ],
+     "dispersal": [
+      1294,
+      1268,
+      1354,
+      1389,
+      1374,
+      1387,
+      1380,
+      1345,
+      1461
+     ],
+     "contingency": [
+      1182,
+      1134,
+      1018,
+      1226,
+      1292,
+      1087,
+      589,
+      589,
+      492
+     ]
+    },
+    {
+     "council": "Coventry",
+     "total": [
+      2017,
+      2144,
+      2001,
+      1733,
+      1747,
+      1719,
+      1712,
+      1700,
+      1677
+     ],
+     "dispersal": [
+      1512,
+      1546,
+      1554,
+      1524,
+      1444,
+      1448,
+      1444,
+      1459,
+      1497
+     ],
+     "contingency": [
+      422,
+      507,
+      329,
+      64,
+      149,
+      147,
+      128,
+      97,
+      20
+     ]
+    },
+    {
+     "council": "Dudley",
+     "total": [
+      659,
+      634,
+      676,
+      669,
+      722,
+      713,
+      663,
+      611,
+      618
+     ],
+     "dispersal": [
+      597,
+      593,
+      630,
+      607,
+      617,
+      621,
+      607,
+      592,
+      607
+     ],
+     "contingency": [
+      62,
+      41,
+      35,
+      51,
+      86,
+      76,
+      41,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "total": [
+      1631,
+      1646,
+      1678,
+      1671,
+      1679,
+      1595,
+      1500,
+      1467,
+      1514
+     ],
+     "dispersal": [
+      1342,
+      1310,
+      1367,
+      1343,
+      1301,
+      1323,
+      1328,
+      1318,
+      1334
+     ],
+     "contingency": [
+      289,
+      336,
+      277,
+      297,
+      336,
+      233,
+      136,
+      115,
+      143
+     ]
+    },
+    {
+     "council": "Solihull",
+     "total": [
+      303,
+      293,
+      259,
+      303,
+      321,
+      300,
+      207,
+      205,
+      266
+     ],
+     "dispersal": [
+      41,
+      36,
+      43,
+      45,
+      55,
+      64,
+      80,
+      80,
+      134
+     ],
+     "contingency": [
+      262,
+      257,
+      211,
+      253,
+      260,
+      233,
+      123,
+      121,
+      128
+     ]
+    },
+    {
+     "council": "Walsall",
+     "total": [
+      895,
+      698,
+      696,
+      697,
+      701,
+      691,
+      650,
+      663,
+      668
+     ],
+     "dispersal": [
+      671,
+      698,
+      687,
+      685,
+      688,
+      679,
+      638,
+      649,
+      654
+     ],
+     "contingency": [
+      224,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "total": [
+      1184,
+      1338,
+      1248,
+      1323,
+      1344,
+      1318,
+      1094,
+      1018,
+      989
+     ],
+     "dispersal": [
+      977,
+      1023,
+      1013,
+      1032,
+      1006,
+      1025,
+      1025,
+      1002,
+      973
+     ],
+     "contingency": [
+      207,
+      315,
+      227,
+      279,
+      328,
+      285,
+      59,
+      0,
+      0
+     ]
+    }
+   ],
+   "region": {
+    "name": "West Midlands",
+    "dispersal": [
+     8061,
+     8280,
+     8802,
+     8930,
+     8962,
+     9112,
+     9213,
+     9362,
+     9805
+    ]
+   },
+   "note": "People in receipt of Section 95, Section 4 and Section 98 support. Total includes subsistence-only support."
+  },
+  "waiting_list": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "households": 25996,
+     "b1": 6756,
+     "b2": 7858,
+     "b3": 7213,
+     "b4plus": 4169,
+     "with_children": 17758,
+     "reasonable_preference": 19770,
+     "rp_homeless": 6922
+    },
+    {
+     "council": "Coventry",
+     "households": 10056,
+     "b1": 5313,
+     "b2": 2190,
+     "b3": 1880,
+     "b4plus": 673,
+     "with_children": 4223,
+     "reasonable_preference": 10056,
+     "rp_homeless": 1340
+    },
+    {
+     "council": "Dudley",
+     "households": 3852,
+     "b1": 1488,
+     "b2": 1543,
+     "b3": 647,
+     "b4plus": 174,
+     "with_children": 2178,
+     "reasonable_preference": 1751,
+     "rp_homeless": 62
+    },
+    {
+     "council": "Sandwell",
+     "households": 19108,
+     "b1": 10310,
+     "b2": 4742,
+     "b3": 2650,
+     "b4plus": 1363,
+     "with_children": 8764,
+     "reasonable_preference": 2921,
+     "rp_homeless": 412
+    },
+    {
+     "council": "Solihull",
+     "households": 3293,
+     "b1": 1181,
+     "b2": 1064,
+     "b3": 768,
+     "b4plus": 280,
+     "with_children": 2133,
+     "reasonable_preference": 1612,
+     "rp_homeless": 231
+    },
+    {
+     "council": "Walsall",
+     "households": 3012,
+     "b1": 989,
+     "b2": 1132,
+     "b3": 712,
+     "b4plus": 179,
+     "with_children": null,
+     "reasonable_preference": 1023,
+     "rp_homeless": 195
+    },
+    {
+     "council": "Wolverhampton",
+     "households": 8260,
+     "b1": 3512,
+     "b2": 2491,
+     "b3": 1614,
+     "b4plus": 634,
+     "with_children": null,
+     "reasonable_preference": 6826,
+     "rp_homeless": 0
+    }
+   ]
+  }
+ },
+ "supply": {
+  "council_stock": {
+   "source": "lahs",
+   "date": "31 Mar 2025",
+   "rows": [
+    {
+     "council": "Birmingham",
+     "la_owned_in_area": 57869,
+     "hra_stock": 57869,
+     "hra_new_builds": 32,
+     "hra_acquisitions": 335,
+     "rtb_sales": 508,
+     "note": ""
+    },
+    {
+     "council": "Coventry",
+     "la_owned_in_area": 191,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Dudley",
+     "la_owned_in_area": 20780,
+     "hra_stock": 20731,
+     "hra_new_builds": 0,
+     "hra_acquisitions": 8,
+     "rtb_sales": 133,
+     "note": ""
+    },
+    {
+     "council": "Sandwell",
+     "la_owned_in_area": 27717,
+     "hra_stock": 27717,
+     "hra_new_builds": 14,
+     "hra_acquisitions": 23,
+     "rtb_sales": 174,
+     "note": ""
+    },
+    {
+     "council": "Solihull",
+     "la_owned_in_area": 9978,
+     "hra_stock": 9825,
+     "hra_new_builds": 25,
+     "hra_acquisitions": 16,
+     "rtb_sales": 31,
+     "note": ""
+    },
+    {
+     "council": "Walsall",
+     "la_owned_in_area": 115,
+     "hra_stock": null,
+     "hra_new_builds": null,
+     "hra_acquisitions": null,
+     "rtb_sales": 0,
+     "note": "No Housing Revenue Account reported."
+    },
+    {
+     "council": "Wolverhampton",
+     "la_owned_in_area": 21302,
+     "hra_stock": 21302,
+     "hra_new_builds": 6,
+     "hra_acquisitions": 12,
+     "rtb_sales": 184,
+     "note": ""
+    }
+   ]
+  },
+  "rp_stock": {
+   "source": "prp",
+   "years": [
+    2017,
+    2025,
+    2026
+   ],
+   "rows": [
+    {
+     "council": "Birmingham",
+     "rental": [
+      45792,
+      45774,
+      46408
+     ],
+     "general_needs": [
+      33693,
+      34980,
+      34587
+     ],
+     "supported": [
+      7456,
+      5840,
+      6812
+     ],
+     "older_people": [
+      4643,
+      4954,
+      5009
+     ],
+     "avg_gn_net_rent_week": [
+      94.34,
+      113.91,
+      117.38
+     ]
+    },
+    {
+     "council": "Coventry",
+     "rental": [
+      24786,
+      24913,
+      25231
+     ],
+     "general_needs": [
+      22231,
+      22346,
+      22424
+     ],
+     "supported": [
+      704,
+      864,
+      1104
+     ],
+     "older_people": [
+      1851,
+      1703,
+      1703
+     ],
+     "avg_gn_net_rent_week": [
+      86.35,
+      104.85,
+      107.87
+     ]
+    },
+    {
+     "council": "Dudley",
+     "rental": [
+      4787,
+      5523,
+      5580
+     ],
+     "general_needs": [
+      3551,
+      4412,
+      4493
+     ],
+     "supported": [
+      417,
+      419,
+      395
+     ],
+     "older_people": [
+      819,
+      692,
+      692
+     ],
+     "avg_gn_net_rent_week": [
+      94.87,
+      114.36,
+      117.63
+     ]
+    },
+    {
+     "council": "Sandwell",
+     "rental": [
+      7185,
+      7781,
+      7762
+     ],
+     "general_needs": [
+      5634,
+      6373,
+      6394
+     ],
+     "supported": [
+      448,
+      416,
+      386
+     ],
+     "older_people": [
+      1103,
+      992,
+      982
+     ],
+     "avg_gn_net_rent_week": [
+      90.61,
+      109.44,
+      112.47
+     ]
+    },
+    {
+     "council": "Solihull",
+     "rental": [
+      2983,
+      3610,
+      3649
+     ],
+     "general_needs": [
+      2248,
+      2866,
+      2898
+     ],
+     "supported": [
+      260,
+      175,
+      180
+     ],
+     "older_people": [
+      475,
+      569,
+      571
+     ],
+     "avg_gn_net_rent_week": [
+      102.8,
+      129.08,
+      133.31
+     ]
+    },
+    {
+     "council": "Walsall",
+     "rental": [
+      28025,
+      27873,
+      27639
+     ],
+     "general_needs": [
+      26896,
+      26580,
+      26349
+     ],
+     "supported": [
+      331,
+      557,
+      546
+     ],
+     "older_people": [
+      798,
+      736,
+      744
+     ],
+     "avg_gn_net_rent_week": [
+      86.48,
+      105.04,
+      107.98
+     ]
+    },
+    {
+     "council": "Wolverhampton",
+     "rental": [
+      6228,
+      7178,
+      7292
+     ],
+     "general_needs": [
+      4188,
+      5459,
+      5479
+     ],
+     "supported": [
+      547,
+      435,
+      529
+     ],
+     "older_people": [
+      1493,
+      1284,
+      1284
+     ],
+     "avg_gn_net_rent_week": [
+      89.31,
+      108.19,
+      111.25
+     ]
+    }
+   ],
+   "note": "Units owned by private registered providers at 31 March, all PRPs. General needs includes bedspaces."
+  },
+  "programmes": []
+ },
+ "contracts": {
+  "frameworks_region": "BIR",
+  "frameworks_source": "frameworks",
+  "awards": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6053182328",
+     "type": "Award",
+     "title": "Temporary Accommodation Framework",
+     "buyer": "Wolverhampton City Council",
+     "supplier": "Centennial Property Limited, Exclusive Housing Solutions Ltd, MARSTON & HEATH LIMITED, Rent Connect Housing Ltd, Rneyz Housing Limited, UNITY HOUSING GROUP LTD",
+     "value": 25000000,
+     "published": "10 Dec 2026",
+     "amended": "None",
+     "start": "10 Dec 2026",
+     "end": "30 Nov 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6053182328?utm_source=mcp"
+    },
+    {
+     "id": "6052572916",
+     "type": "Award",
+     "title": "WP4181 Contract for the delivery of Domestic Abuse Safe Accommodation",
+     "buyer": "Walsall Council",
+     "supplier": "Greensquareaccord Limited",
+     "value": 1680000,
+     "published": "9 Dec 2026",
+     "amended": "None",
+     "start": "1 Jan 2027",
+     "end": "31 Dec 2028",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6052572916?utm_source=mcp"
+    },
+    {
+     "id": "6050618201",
+     "type": "Award",
+     "title": "COV - Supported Accommodation as part of the Homelessness Pathway for Survivors of Domestic Abuse",
+     "buyer": "Coventry City Council",
+     "supplier": "Coventry Cyrenians Ltd",
+     "value": 720000,
+     "published": "4 Dec 2026",
+     "amended": "None",
+     "start": "1 Feb 2027",
+     "end": "31 Jan 2030",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6050618201?utm_source=mcp"
+    },
+    {
+     "id": "6031703779",
+     "type": "Award",
+     "title": "COV - Provision of Supported Accommodation and Floating Support Services for Young People aged 16 and above (2026)",
+     "buyer": "Coventry City Council",
+     "supplier": "Horizon Supported Accommodation, KATECARES.CONSULTANCY LIMITED, Majestic Healthcare Ltd, Starlight Support Services Ltd",
+     "value": 13314000,
+     "published": "20 Oct 2026",
+     "amended": "None",
+     "start": "1 Apr 2027",
+     "end": "31 Mar 2030",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6031703779?utm_source=mcp"
+    },
+    {
+     "id": "6000645325",
+     "type": "Award",
+     "title": "Young People's Supported Accommodation",
+     "buyer": "Wolverhampton City Council",
+     "supplier": "People Potential Possibilities",
+     "value": 960000,
+     "published": "15 Sep 2026",
+     "amended": "None",
+     "start": "1 Jul 2026",
+     "end": "30 Jun 2028",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/6000645325?utm_source=mcp"
+    },
+    {
+     "id": "5985915821",
+     "type": "Award",
+     "title": "CWC24119 - Specialist Domestic Abuse Services - Lot 1: Domestic abuse specialist support in safe accommodation",
+     "buyer": "Wolverhampton City Council",
+     "supplier": "The Haven Wolverhampton",
+     "value": 3670583.94,
+     "published": "4 Sep 2026",
+     "amended": "None",
+     "start": "2 Jul 2026",
+     "end": "1 Jul 2029",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5985915821?utm_source=mcp"
+    },
+    {
+     "id": "5941405221",
+     "type": "Award",
+     "title": "PQ0685 - Supported Housing Needs Assessment and Local Supported Housing Strategy",
+     "buyer": "Birmingham City Council",
+     "supplier": "Housing Lin Enterprises Limited",
+     "value": 186600,
+     "published": "10 Aug 2026",
+     "amended": "None",
+     "start": "12 Aug 2026",
+     "end": "11 Apr 2027",
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/5941405221?utm_source=mcp"
+    }
+   ]
+  },
+  "notices": {
+   "source": "bip",
+   "rows": [
+    {
+     "id": "6041472725",
+     "title": "Provision of Supported Accommodation and Floating Support Services for Young People aged 16 and above",
+     "buyer": "Coventry City Council",
+     "stage": "Not stated",
+     "value": 11286000,
+     "published": "13 Nov 2026",
+     "amended": "None",
+     "deadline": "Not stated",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6041472725?utm_source=mcp"
+    },
+    {
+     "id": "6034706225",
+     "title": "COV - Supported Accommodation as part of the Homelessness Pathway for Survivors of Domestic Abuse",
+     "buyer": "Coventry City Council",
+     "stage": "Not stated",
+     "value": 600000,
+     "published": "27 Oct 2026",
+     "amended": "None",
+     "deadline": "26 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6034706225?utm_source=mcp"
+    },
+    {
+     "id": "6026391772",
+     "title": "Domestic Abuse Needs Assessment",
+     "buyer": "Birmingham City Council",
+     "stage": "Not stated",
+     "value": 90000,
+     "published": "8 Oct 2026",
+     "amended": "None",
+     "deadline": "2 Nov 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/6026391772?utm_source=mcp"
+    },
+    {
+     "id": "5773161676",
+     "title": "Landlord - Temporary Accommodation - Ground Floor Singles Accommodation",
+     "buyer": "Coventry City Council",
+     "stage": "Not stated",
+     "value": 700762,
+     "published": "21 May 2026",
+     "amended": "None",
+     "deadline": "19 Jun 2026",
+     "contract": "Not stated",
+     "url": "https://app.bipintelligence.com/ui/opportunities/notice/5773161676?utm_source=mcp"
+    }
+   ]
+  },
+  "evidence": {
+   "source": "bip",
+   "rows": []
+  }
+ },
+ "outlook": {
+  "source": "forecasts",
+  "price_start": "prices.area_by_year latest 12 months median",
+  "rent_start": "ONS average private rent, 2-bed"
+ },
+ "gaps": [
+  {
+   "item": "Land Registry lag",
+   "status": "Price Paid runs to 30 Oct 2026; late registrations will add to the latest twelve months."
+  },
+  {
+   "item": "Asking rents by postcode district",
+   "status": "Not read for this area yet."
+  },
+  {
+   "item": "Main BRMA by council",
+   "status": "BRMA boundaries do not follow council boundaries; the market rent comparison uses the Birmingham rates throughout."
+  },
+  {
+   "item": "Regional yields for affordable, supported or council-leased housing",
+   "status": "Not read for this area yet; the evidence shown is national."
+  },
+  {
+   "item": "Dudley temporary accommodation, 30 Jun 2026",
+   "status": "Not submitted to MHCLG (TA1 cells [x])."
+  },
+  {
+   "item": "Council purchase and supply programmes",
+   "status": "Council committee papers not read for this area yet."
+  },
+  {
+   "item": "Council TA lease or nightly rates",
+   "status": "Not read for this area yet."
+  }
+ ]
+}

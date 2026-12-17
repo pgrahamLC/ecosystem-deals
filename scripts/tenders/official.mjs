@@ -7,7 +7,7 @@
    feed can be searched by keyword, so the job reads every notice published in the window and keeps
    the ones that are about housing people: temporary, emergency, supported or asylum accommodation,
    supported housing, leasing schemes and housing related support, in the regions we work in (North
-   West, South West, West Midlands, Scotland) or from a national buyer.
+   East, North West, South West, West Midlands, Scotland) or from a national buyer.
 
    These are the same notices sites such as BidStats republish. BiP Tracker stays as the manual cross-check.
 
@@ -28,8 +28,12 @@ export const OUT = 'data/tenders/official.json';
 export const REVIEWED = 'data/tenders/reviewed.json';
 export const SOURCES = {
   fts: {name: 'Find a Tender', short: 'FTS', api: 'https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages', from: 'updatedFrom', to: 'updatedTo'},
-  cf: {name: 'Contracts Finder', short: 'CF', api: 'https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search', from: 'publishedFrom', to: 'publishedTo'}
+  cf: {name: 'Contracts Finder', short: 'CF', api: 'https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search', from: 'publishedFrom', to: 'publishedTo'},
+  // Scottish notices, including the lower-value ones that never reach Find a Tender. Read a month and a notice type at a time.
+  pcs: {name: 'Public Contracts Scotland', short: 'PCS', api: 'https://api.publiccontractsscotland.gov.uk/v1/Notices', monthly: true}
 };
+// PCS notice types: 1 prior information, 2 contract notice, 3 award, 101-104 the website-only (lower value) notices and awards.
+export const PCS_TYPES = [1, 2, 3, 101, 102, 103, 104];
 
 // What we are looking for. Each entry is [label shown to the reviewer, pattern].
 export const TERMS = [
@@ -45,18 +49,45 @@ export const TERMS = [
   ['move-on accommodation', /\bmove[\s-]+on\s+accommodation\b/],
   ['private sector leasing', /\bprivate\s+sector\s+leas(?:ing|ed)\b|\bleasing\s+scheme\b/],
   ['housing related support', /\bhousing[\s-]+related\s+support\b/],
-  ['accommodation based support', /\baccommodation[\s-]+based\s+support\b/]
+  ['accommodation based support', /\baccommodation[\s-]+based\s+support\b/],
+  ['community accommodation', /\bcommunity\s+accommodation\b/],
+  ['approved premises', /\bapproved\s+premises\b/],
+  ['hostel', /\bhostels?\b/],
+  ['refuge', /\brefuges?\b|\bdomestic\s+abuse\s+(?:safe\s+)?accommodation\b/],
+  ['housing first', /\bhousing\s+first\b/],
+  ['bed and breakfast', /\bbed\s+(?:and|&)\s+breakfast\b/],
+  ['hotel accommodation', /\bhotel\s+accommodation\b/],
+  ['supported living', /\bsupported\s+living\b/],
+  ['leased accommodation', /\blease\s+and\s+repair\b|\bleased\s+(?:accommodation|properties|homes)\b|\bguaranteed\s+rent\b/],
+  ['accommodation for young people', /\baccommodation\s+(?:and\s+support\s+)?for\s+(?:young\s+people|care\s+leavers|16)/]
 ];
 // Works, repairs, vehicles, transport, food and goods are not housing supply, whatever words they use.
 export const SKIP_CPV = ['03', '09', '14', '15', '16', '18', '30', '31', '32', '33', '34', '35', '37', '38', '39', '42', '43', '44', '45', '48', '50', '51', '60', '63', '64', '65', '71', '72', '90'];
 export const SKIP_TITLE = /\b(?:repairs?|maintenance\s+(?:works|and\s+repairs?)|refurbishment|cleaning|furniture|furnishings?|white\s+goods|security\s+services|target\s+hardening|sanctuary\s+scheme|catering|laundry|removals?|storage|pest\s+control|scaffold\w*|asbestos|demolition|modular\s+(?:buildings?|units?)|cabins?|classrooms?|decant|software|insurance)\b/i;
+// Business travel and event buying uses hotel words too. Left out unless the title is about housing people.
+export const TRAVEL = /\btravel\s+(?:management|booking|provider|services|solutions)\b|\bcorporate\s+travel\b|\bvenue\s+(?:management|solutions|hire)\b|\bconferences?\b/i;
+export const HOUSING_TITLE = /\b(?:temporary|emergency|asylum|homeless\w*|supported)\s+(?:\w+\s+)?accommodation\b/i;
+// Award rows that name no real supplier.
+export const NO_SUPPLIER = /^(?:n\/?a|none|tbc|no award|not awarded|none awarded\b.*|contract not awarded\b.*|the contract\/lot is not awarded|not applicable)$/i;
+export const isTravel = (title) => TRAVEL.test(String(title || '')) && !HOUSING_TITLE.test(String(title || ''));
+// Applied to rows already in the archive, so a rule added later also clears what came in before it.
+export function tidyHistory(rows) {
+  return list(rows).filter((n) => n && !isTravel(n.title)).map((n) => {
+    if (!n.suppliers && !n.lot_suppliers) return n;
+    const out = Object.assign({}, n);
+    if (out.suppliers) { out.suppliers = out.suppliers.filter((x) => !NO_SUPPLIER.test(clean(x))); if (!out.suppliers.length) delete out.suppliers; }
+    if (out.lot_suppliers) { const m = {}; Object.keys(out.lot_suppliers).forEach((k) => { const v = out.lot_suppliers[k].filter((x) => !NO_SUPPLIER.test(clean(x))); if (v.length) m[k] = v; }); if (Object.keys(m).length) out.lot_suppliers = m; else delete out.lot_suppliers; }
+    return out;
+  });
+}
 export const NATIONAL = /\bhome\s+office\b|\bministry\s+of\s+justice\b|\bprison\s+and\s+probation\b|\bhmpps\b|\bhousing,\s+communities\b|\bhomes\s+england\b/i;
 
-// Our four regions, by statistical region code (the old UK* and the newer TL* letters are the same places).
-const REGION_NAME = {UKD: 'North West', UKK: 'South West', UKG: 'West Midlands', UKM: 'Scotland', UK: 'National'};
-const NAME_TO_CODE = [[/north\s*west/i, 'UKD'], [/south\s*west/i, 'UKK'], [/west\s+midlands/i, 'UKG'], [/scotland|scottish/i, 'UKM']];
+// Our five regions (Teesside sits in the North East), by statistical region code (the old UK* and the newer TL* letters are the same places).
+const REGION_NAME = {UKC: 'North East', UKD: 'North West', UKK: 'South West', UKG: 'West Midlands', UKM: 'Scotland', UK: 'National'};
+const NAME_TO_CODE = [[/north\s*east/i, 'UKC'], [/north\s*west/i, 'UKD'], [/south\s*west/i, 'UKK'], [/west\s+midlands/i, 'UKG'], [/scotland|scottish/i, 'UKM']];
 // Postcode areas, for notices that only give the buyer's address.
 const POSTCODE = {
+  UKC: ['TS', 'DL', 'NE', 'SR', 'DH'],
   UKD: ['M', 'L', 'BL', 'OL', 'SK', 'WA', 'WN', 'CH', 'CW', 'PR', 'BB', 'FY', 'LA', 'CA'],
   UKK: ['BS', 'GL', 'BA', 'SN', 'TA', 'EX', 'PL', 'TQ', 'TR', 'DT', 'BH'],
   UKG: ['B', 'CV', 'WV', 'WS', 'DY', 'ST', 'WR', 'HR', 'TF'],
@@ -156,6 +187,10 @@ export function matchOf(text) {
 export function urlOf(release, source) {
   const doc = list((release.tender || {}).documents).find((d) => d && /find-tender\.service\.gov\.uk\/Notice\//i.test(String(d.url || '')));
   if (doc) return doc.url;
+  if (source === 'pcs') {
+    const page = list((release.tender || {}).documents).concat(list(release.awards).flatMap((a) => list(a.documents))).find((d) => d && /publiccontractsscotland\.gov\.uk/i.test(String(d.url || '')));
+    return page ? page.url : 'https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=' + encodeURIComponent(String(release.id || ''));
+  }
   if (source === 'fts') return 'https://www.find-tender.service.gov.uk/Notice/' + encodeURIComponent(String(release.id || ''));
   // Contracts Finder: the notice page is keyed by the id at the start of the release id.
   const guid = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i.exec(String(release.id || ''));
@@ -197,6 +232,19 @@ export function detailOf(release) {
   return out;
 }
 
+// Who won which lot, when the notice has more than one lot: {"Lot 1: title": [names]}.
+export function lotSuppliersOf(release, awards) {
+  const lots = list((release.tender || {}).lots);
+  if (lots.length < 2) return null;
+  const label = (id) => { const lot = lots.find((l) => String(l.id) === String(id)); const t = clean(lot && lot.title); return 'Lot ' + id + (t && !/^lot\s*\d+$/i.test(t) ? ': ' + t : ''); };
+  const out = {};
+  list(awards).forEach((a) => {
+    const names = list(a.suppliers).map((s) => clean(s && s.name)).filter((x) => x && !NO_SUPPLIER.test(x));
+    list(a.relatedLots).forEach((id) => { const k = label(id); out[k] = [...new Set((out[k] || []).concat(names))]; });
+  });
+  return Object.keys(out).length ? out : null;
+}
+
 // One release from either service, in the shape the site reads. Returns null when it is not for us, with the reason.
 export function normalise(release, source, today) {
   const tender = release.tender || {};
@@ -204,17 +252,21 @@ export function normalise(release, source, today) {
   if (!title) return {skip: 'no title'};
   const matched = matchOf(textOf(release));
   if (!matched.length) return {skip: 'no keyword'};
-  const kind = kindOf(release);
+  let kind = kindOf(release);
+  // Scottish notices: an award with suppliers counts as an award even when the tag is missing.
+  if (kind === 'other' && list(release.awards).some((a) => list(a.suppliers).length)) kind = 'award';
   if (kind === 'other') return {skip: 'not a tender or award'};
   const cpv = cpvOf(release);
   if (cpv.length && cpv.every((code) => SKIP_CPV.indexOf(code.slice(0, 2)) >= 0)) return {skip: 'works or goods'};
   if (SKIP_TITLE.test(title)) return {skip: 'works or goods'};
+  if (isTravel(title)) return {skip: 'business travel or events'};
   const buyer = buyerOf(release) || {};
   let regions = regionsOf(release);
   if (NATIONAL.test(String(buyer.name || ''))) regions = ['UK'];
+  if (!regions.length && source === 'pcs') regions = ['UKM'];
   if (!regions.length) return {skip: 'outside our regions'};
   const awards = list(release.awards).filter((a) => a && !/cancel|unsuccessful/i.test(String(a.status || '')));
-  const suppliers = [...new Set(awards.flatMap((a) => list(a.suppliers).map((s) => clean(s && s.name))).filter(Boolean))];
+  const suppliers = [...new Set(awards.flatMap((a) => list(a.suppliers).map((s) => clean(s && s.name))).filter((x) => x && !NO_SUPPLIER.test(x)))];
   // Before VAT where the notice gives both, which is how BiP Tracker shows it.
   const amount = (v) => { const x = v ? (v.amount != null ? v.amount : v.amountGross) : null; return x != null && Number.isFinite(Number(x)) ? Number(x) : null; };
   let value = amount(tender.value);
@@ -244,7 +296,9 @@ export function normalise(release, source, today) {
     cpv: cpv.slice(0, 4)
   };
   if (doc.noticeType) out.notice_type = String(doc.noticeType);
-  if (suppliers.length) out.suppliers = suppliers.slice(0, 8);
+  if (suppliers.length) out.suppliers = suppliers;
+  const lotSuppliers = lotSuppliersOf(release, awards);
+  if (lotSuppliers) out.lot_suppliers = lotSuppliers;
   if (awards[0] && day(awards[0].date)) out.awarded = day(awards[0].date);
   const detail = detailOf(release);
   if (Object.keys(detail).length) out.detail = detail;
@@ -294,12 +348,75 @@ export function merge(stored, fresh, today, skipIds) {
     .sort((a, b) => (order[a.kind] - order[b.kind]) || String(a.deadline || '9').localeCompare(String(b.deadline || '9')) || String(b.published || '').localeCompare(String(a.published || '')));
 }
 
+// The full archive (data/tenders/history.json): nothing ages out and nothing is ruled out by age. Each procurement
+// keeps one row: the newest notice wins, and anything only an older notice stated (the tender's deadline or value,
+// the first publication date) is kept.
+export function mergeHistory(stored, fresh) {
+  const byKey = new Map();
+  const stamp = (n) => String(n.updated || n.published || '');
+  list(stored).concat(list(fresh)).forEach((n) => {
+    if (!n || !n.id) return;
+    const key = n.source + '|' + (n.ocid || n.id);
+    const had = byKey.get(key);
+    if (!had) { byKey.set(key, Object.assign({first_published: n.first_published || n.published}, n)); return; }
+    const newer = stamp(n) >= stamp(had) ? n : had, older = newer === n ? had : n;
+    const row = Object.assign({}, older, newer);
+    Object.keys(older).forEach((k) => { if (row[k] == null || row[k] === '') row[k] = older[k]; });
+    row.detail = Object.assign({}, older.detail || {}, newer.detail || {});
+    if (!Object.keys(row.detail).length) delete row.detail;
+    const firsts = [had.first_published, n.first_published, had.published, n.published].filter(Boolean).sort();
+    row.first_published = firsts[0] || null;
+    const kinds = new Set([].concat(had.kinds || [had.kind], n.kinds || [n.kind]).filter(Boolean));
+    row.kinds = [...kinds];
+    byKey.set(key, row);
+  });
+  return [...byKey.values()].sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')) || String(a.id).localeCompare(String(b.id)));
+}
+
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 // Every release a service published in the window, newest first, 100 at a time, following its "next" link.
 // Contracts Finder stops handing out pages after about 1,900 notices, so when a run of pages ends the job asks
 // again for everything up to the oldest notice it has, and stops only when that brings nothing new.
+// Public Contracts Scotland: every month in the window, every notice type. A month that will not load is noted, not fatal.
+export async function readMonths(source, from, to, opts) {
+  const o = opts || {};
+  const get = o.fetch || fetch;
+  const s = SOURCES[source];
+  const releases = [], seen = new Set(), missed = [];
+  let pages = 0;
+  const start = new Date(String(from).slice(0, 7) + '-01T00:00:00Z'), end = new Date(String(to).slice(0, 10) + 'T00:00:00Z');
+  for (let m = new Date(start); m <= end; m.setUTCMonth(m.getUTCMonth() + 1)) {
+    const mm = String(m.getUTCMonth() + 1).padStart(2, '0') + '-' + m.getUTCFullYear();
+    for (const type of PCS_TYPES) {
+      const url = s.api + '?dateFrom=' + mm + '&noticeType=' + type + '&outputType=0';
+      let body = null;
+      for (let attempt = 0; attempt < 3 && !body; attempt++) {
+        let response;
+        try { response = await get(url, {headers: {accept: 'application/json', 'user-agent': 'ecosystem-deals tender feed (weekly open data pull)'}, signal: AbortSignal.timeout(o.timeoutMs || 60000)}); } catch (error) { if (o.log) o.log(s.name + ' ' + mm + ' type ' + type + ': ' + (error && error.name || 'error') + (error && error.cause ? ' (' + (error.cause.code || error.cause.message || error.cause) + ')' : '')); response = {ok: false, status: 599, headers: {get: () => null}}; }
+        if (response.ok) { body = await response.json(); break; }
+        if (o.log && response.status !== 599) o.log(s.name + ' ' + mm + ' type ' + type + ' answered ' + response.status);
+        if (response.status !== 429 && response.status < 500) break;
+        await sleep(Math.min(60, 5 * (attempt + 1)) * (o.pause === 0 ? 0 : 1000));
+      }
+      pages++;
+      if (!body) {
+        missed.push(mm + ' type ' + type);
+        // If the service has not answered once in the first few tries, it is not reachable from here: say so and stop.
+        if (!releases.length && missed.length >= 3 && missed.length === pages) { if (o.log) o.log(s.name + ' is not answering; stopping'); return {releases: releases, pages: pages, complete: false, missed: missed, unreachable: true}; }
+        continue;
+      }
+      const rows = list(body.releases).length ? list(body.releases) : list(body.records).map((r) => r.compiledRelease).filter(Boolean);
+      rows.forEach((r) => { const key = String(r.id || '') + '|' + String(r.date || ''); if (!seen.has(key)) { seen.add(key); releases.push(r); } });
+      await sleep(o.pause == null ? 300 : o.pause);
+    }
+    if (o.log) o.log(s.name + ': ' + mm + ' read, ' + releases.length + ' notices so far');
+  }
+  return {releases: releases, pages: pages, complete: missed.length === 0, missed: missed};
+}
+
 export async function readWindow(source, from, to, opts) {
+  if (SOURCES[source] && SOURCES[source].monthly) return readMonths(source, from, to, opts);
   const o = opts || {};
   const get = o.fetch || fetch;
   const s = SOURCES[source];
@@ -317,14 +434,23 @@ export async function readWindow(source, from, to, opts) {
     }
     throw new Error(s.name + ' did not answer after 8 tries');
   };
-  for (let round = 0; round < 200 && !complete; round++) {
-    let url = s.api + '?limit=100&' + s.from + '=' + encodeURIComponent(from) + '&' + s.to + '=' + encodeURIComponent(upTo);
-    let added = 0, oldest = null;
+  // A service may stop handing out pages partway through a long window. Each round notes the dates it reached, then
+  // asks again for the part of the window it has not reached: up to the oldest notice when the pages run newest
+  // first, from the newest notice when they run oldest first. It stops when a round brings nothing new.
+  let fromNow = from;
+  for (let round = 0; round < 2000 && !complete; round++) {
+    let url = s.api + '?limit=100&' + s.from + '=' + encodeURIComponent(fromNow) + '&' + s.to + '=' + encodeURIComponent(upTo);
+    let added = 0, oldest = null, newest = null, firstSeen = null, lastSeen = null;
     while (url && pages < (o.maxPages || 3000)) {
       const body = await getPage(url);
       list(body.releases).forEach((r) => {
         const when = Date.parse(r.date);
-        if (Number.isFinite(when) && (oldest == null || when < oldest)) oldest = when;
+        if (Number.isFinite(when)) {
+          if (oldest == null || when < oldest) oldest = when;
+          if (newest == null || when > newest) newest = when;
+          if (firstSeen == null) firstSeen = when;
+          lastSeen = when;
+        }
         const key = String(r.id || '') + '|' + String(r.date || '');
         if (seen.has(key)) return;
         seen.add(key);
@@ -339,7 +465,9 @@ export async function readWindow(source, from, to, opts) {
     if (url) break;
     if (!added || oldest == null) { complete = true; break; }
     // An hour's overlap, in case the two ends of the service disagree about time zones; repeats are skipped.
-    upTo = new Date(oldest + 3600000).toISOString().slice(0, 19);
+    if (firstSeen != null && lastSeen != null && lastSeen > firstSeen) fromNow = new Date(newest - 3600000).toISOString().slice(0, 19);
+    else upTo = new Date(oldest + 3600000).toISOString().slice(0, 19);
+    if (o.log) o.log(s.name + ': round ' + (round + 1) + ' reached ' + new Date(oldest).toISOString().slice(0, 16) + ' to ' + new Date(newest).toISOString().slice(0, 16) + ', ' + releases.length + ' notices so far');
     await sleep(o.pause == null ? 500 : o.pause);
   }
   return {releases: releases, pages: pages, complete: complete};
@@ -415,6 +543,47 @@ async function main() {
     fs.writeFileSync(path.join(root, OUT), JSON.stringify(stored, null, 1) + '\n');
     return;
   }
+  if (args.indexOf('--history-merge') >= 0) {
+    // node official.mjs --history-merge part1.json part2.json ...  folds backfill parts into data/tenders/history.json.
+    const parts = args.filter((a) => /\.json$/.test(a));
+    const HISTORY = 'data/tenders/history.json';
+    const had = read(HISTORY, null);
+    let rows = had ? had.notices : [];
+    const reads = Object.assign({}, had && had.read);
+    let from = had && had.window ? had.window.from : null, to = had && had.window ? had.window.to : null;
+    parts.forEach((file) => {
+      const part = JSON.parse(fs.readFileSync(file, 'utf8'));
+      rows = mergeHistory(rows, part.notices);
+      reads[part.source + ' ' + part.from + ' to ' + part.to] = part.read;
+      if (!from || part.from < from) from = part.from;
+      if (!to || part.to > to) to = part.to;
+    });
+    const skip = new Set(list(reviewed.not_relevant).map(String));
+    rows = tidyHistory(rows).filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
+    const out = {
+      source: 'Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)',
+      built: today,
+      window: {from: from, to: to},
+      search: 'Every notice published or updated in the window, kept when its title or description mentions: ' + TERMS.map((t) => t[0]).join(', ')
+        + '. Regions: North East, North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. Nothing is dropped for age.',
+      read: reads,
+      notices: rows
+    };
+    fs.writeFileSync(path.join(root, HISTORY), JSON.stringify(out, null, 1) + '\n');
+    console.log('History: ' + rows.length + ' procurements, ' + from + ' to ' + to);
+    return;
+  }
+  if (args.indexOf('--history-part') >= 0) {
+    // node official.mjs --history-part --source fts --from 2021-01-01 --to 2021-12-31 --out part.json
+    const source = arg('--source'), pFrom = arg('--from'), pTo = arg('--to');
+    if (!SOURCES[source] || !pFrom || !pTo) throw new Error('--history-part needs --source fts|cf, --from and --to');
+    const got = await readWindow(source, pFrom + 'T00:00:00', pTo + 'T23:59:59', {log: (line) => console.log(line), maxPages: 100000});
+    const found = collect({[source]: got.releases}, today);
+    const part = {source: SOURCES[source].name, from: pFrom, to: pTo, read: Object.assign({notices: found.stats[source].read, matched: found.stats[source].kept, left_out: found.stats[source].skipped}, {pages: got.pages, complete: got.complete, missed: (got.missed || []).length}), notices: mergeHistory([], found.notices)};
+    fs.writeFileSync(arg('--out') || 'part.json', JSON.stringify(part) + '\n');
+    console.log(SOURCES[source].name + ' ' + pFrom + ' to ' + pTo + ': ' + got.releases.length + ' read, ' + part.notices.length + ' kept, complete ' + got.complete + (got.missed ? ', missed ' + got.missed.length + ' month-types' + (got.unreachable ? ', not answering' : '') : ''));
+    return;
+  }
   // Start two days before the last pull, so nothing published late is missed. First run: 60 days.
   let from = arg('--from');
   if (!from) {
@@ -432,11 +601,11 @@ async function main() {
   const found = collect(bySource, today);
   const notices = merge(stored && stored.notices, found.notices, today, reviewed.not_relevant);
   const out = {
-    source: 'Find a Tender and Contracts Finder, official open data (Open Government Licence v3.0)',
+    source: 'Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)',
     fetched: today,
     window: {from: from, to: today},
     search: 'Every notice published in the window, kept when its title or description mentions: ' + TERMS.map((t) => t[0]).join(', ')
-      + '. Regions: North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. A match is a lead to review, not a confirmed contract.',
+      + '. Regions: North East, North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. A match is a lead to review, not a confirmed contract.',
     read: Object.fromEntries(Object.keys(found.stats).map((k) => [SOURCES[k].name, Object.assign({notices: found.stats[k].read, matched: found.stats[k].kept, left_out: found.stats[k].skipped}, read_[k])])),
     notices: notices
   };
@@ -444,6 +613,15 @@ async function main() {
   if (args.indexOf('--dry') >= 0) { console.log(JSON.stringify(out.read)); return; }
   fs.mkdirSync(path.dirname(path.join(root, OUT)), {recursive: true});
   fs.writeFileSync(path.join(root, OUT), JSON.stringify(out, null, 1) + '\n');
+  // The archive takes this week's notices too, so it stays complete between backfills.
+  const history = read('data/tenders/history.json', null);
+  if (history) {
+    const skip = new Set(list(reviewed.not_relevant).map(String));
+    history.notices = tidyHistory(mergeHistory(history.notices, found.notices)).filter((n) => !skip.has(n.id) && !skip.has(n.ocid));
+    if (!history.window.to || today > history.window.to) history.window.to = today;
+    history.built = today;
+    fs.writeFileSync(path.join(root, 'data/tenders/history.json'), JSON.stringify(history, null, 1) + '\n');
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

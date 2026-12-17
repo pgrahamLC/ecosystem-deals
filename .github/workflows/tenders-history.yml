@@ -1,0 +1,111 @@
+name: Tender history backfill
+
+# Reads every notice Find a Tender (from its start in January 2021), Contracts Finder and Public Contracts Scotland
+# (from 2019) published or
+# updated, keeps the ones about housing people in our regions, and writes data/tenders/history.json: the full
+# archive behind Contracts and tenders. Nothing ages out of it. Each slice of time runs as its own job, so one
+# slow year does not hold up the rest, and the last job folds them together and commits the file.
+# Run it by hand (Actions > Tender history backfill > Run workflow) or by pushing a change to this file on a
+# claude/ branch, which commits the result to that branch for review. scripts/tenders/backfill-sources.txt names the
+# sources to read (fts, cf, pcs); the others are skipped and the archive keeps what it already has for them.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/tenders-history.yml', 'scripts/tenders/backfill-sources.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tenders-history-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {source: fts, from: '2021-01-01', to: '2021-06-30'}
+          - {source: fts, from: '2021-07-01', to: '2021-12-31'}
+          - {source: fts, from: '2022-01-01', to: '2022-06-30'}
+          - {source: fts, from: '2022-07-01', to: '2022-12-31'}
+          - {source: fts, from: '2023-01-01', to: '2023-06-30'}
+          - {source: fts, from: '2023-07-01', to: '2023-12-31'}
+          - {source: fts, from: '2024-01-01', to: '2024-06-30'}
+          - {source: fts, from: '2024-07-01', to: '2024-12-31'}
+          - {source: fts, from: '2025-01-01', to: '2025-06-30'}
+          - {source: fts, from: '2025-07-01', to: '2025-12-31'}
+          - {source: fts, from: '2026-01-01', to: '2026-06-30'}
+          - {source: fts, from: '2026-07-01', to: '2026-12-31'}
+          - {source: cf, from: '2019-01-01', to: '2019-12-31'}
+          - {source: cf, from: '2020-01-01', to: '2020-12-31'}
+          - {source: cf, from: '2021-01-01', to: '2021-12-31'}
+          - {source: cf, from: '2022-01-01', to: '2022-12-31'}
+          - {source: cf, from: '2023-01-01', to: '2023-12-31'}
+          - {source: cf, from: '2024-01-01', to: '2024-12-31'}
+          - {source: cf, from: '2025-01-01', to: '2025-12-31'}
+          - {source: cf, from: '2026-01-01', to: '2026-12-31'}
+          - {source: pcs, from: '2019-01-01', to: '2019-12-31'}
+          - {source: pcs, from: '2020-01-01', to: '2020-12-31'}
+          - {source: pcs, from: '2021-01-01', to: '2021-12-31'}
+          - {source: pcs, from: '2022-01-01', to: '2022-12-31'}
+          - {source: pcs, from: '2023-01-01', to: '2023-12-31'}
+          - {source: pcs, from: '2024-01-01', to: '2024-12-31'}
+          - {source: pcs, from: '2025-01-01', to: '2025-12-31'}
+          - {source: pcs, from: '2026-01-01', to: '2026-12-31'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Skip a source not listed for this run
+        id: want
+        run: if grep -v '^#' scripts/tenders/backfill-sources.txt | grep -qw '${{ matrix.source }}'; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Trust the certificate Public Contracts Scotland leaves out
+        if: steps.want.outputs.run == 'true' && matrix.source == 'pcs'
+        run: bash scripts/tenders/pcs-cert.sh
+      - name: Read ${{ matrix.source }} ${{ matrix.from }} to ${{ matrix.to }}
+        if: steps.want.outputs.run == 'true'
+        run: node scripts/tenders/official.mjs --history-part --source ${{ matrix.source }} --from ${{ matrix.from }} --to ${{ matrix.to }} --out part-${{ matrix.source }}-${{ matrix.from }}.json
+      - uses: actions/upload-artifact@v4
+        if: steps.want.outputs.run == 'true'
+        with:
+          name: part-${{ matrix.source }}-${{ matrix.from }}
+          path: part-${{ matrix.source }}-${{ matrix.from }}.json
+          retention-days: 7
+
+  fold:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - name: Test the collector
+        run: node --test scripts/tenders/official.test.mjs
+      - name: Fold the parts into the archive
+        run: node scripts/tenders/official.mjs --history-merge parts/*.json
+      - name: Commit the archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tenders/history.json
+          if git diff --cached --quiet; then echo 'No change'; exit 0; fi
+          git commit -m 'data: tender history backfill'
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

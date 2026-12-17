@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-14",
  "note": "Coverage added in this repository on top of the contract list from the Partners site: extra regions for national contracts, and council contracts for areas the Partners list does not cover. Applied by the engine after it picks the newer contract list, so a Partners-site update does not remove it. A contract here is skipped if the Partners list already has one with the same name.",
  "regions": {
   "NW": "Liverpool and Cheshire",
@@ -331,6 +331,152 @@
    "notes": "From notice titles, values and dates only; the notices were not read in full. This is a care-led service, so an owner would lease to a support provider. No general temporary accommodation tender for Cheshire East or Cheshire West and Chester was found in the search on 2 Dec 2026.",
    "route_detail": "Monitor: lease to a support provider if one is identified.",
    "contacts": []
+  },
+  {
+   "extensions": "Not published",
+   "next_window": "Not published",
+   "investor_route": "Partner-led",
+   "lease_terms": {
+    "term": null,
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": null
+   },
+   "confidence": "H",
+   "route_detail": "Partner-led: supply homes to Mears, the contract holder.",
+   "contacts": [],
+   "contact_gap": "Not researched",
+   "contacts_checked": null,
+   "name": "CAS3 Tier 3: North East and Yorkshire and the Humber regional contracts (Mears)",
+   "buyer": "Ministry of Justice",
+   "accom_type": "Temporary accommodation for people leaving prison (Community Accommodation Service Tier 3)",
+   "geography": "North East (includes Teesside); Yorkshire and the Humber",
+   "regions": [
+    "TEES"
+   ],
+   "route": "Regional call-off contracts awarded by the Ministry of Justice",
+   "status": "Live. North East awarded to Mears 2023 (3 May 2023 to 3 May 2028, £13.0m). Yorkshire and the Humber Lot 2 awarded to Mears 2024 (24 Jun 2024 to 23 Dec 2029, £30.8m).",
+   "start": "2023-05-03",
+   "end": "2029-12-23 (Yorkshire); 2028-05-03 (North East)",
+   "value_gbp": 43798805,
+   "value_text": "£13.0m North East + £30.8m Yorkshire and the Humber, as published",
+   "suppliers": [
+    "Mears Limited"
+   ],
+   "status_n": "Live, closed to new",
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/3905065572",
+     "date": "2023-06-15",
+     "title": "CAS3 National Roll Out - North East, award to Mears Limited (BiP Tracker)"
+    },
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/4412458944",
+     "date": "2024-06-21",
+     "title": "CAS3 Tier 3 Yorkshire and the Humber Lot 2, award to Mears Limited (BiP Tracker)"
+    }
+   ],
+   "notes": "Added 14 Dec 2026 from BiP Tracker award records at Patrick's request, because the CAS3 register entry did not name the North East and Yorkshire lots."
+  },
+  {
+   "extensions": "Not published",
+   "next_window": "Not published",
+   "investor_route": "Partner-led",
+   "lease_terms": {
+    "term": null,
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": null
+   },
+   "confidence": "H",
+   "route_detail": "Partner-led: supply homes to Mears, the contract holder.",
+   "contacts": [],
+   "contact_gap": "Not researched",
+   "contacts_checked": null,
+   "name": "AASC: Asylum Accommodation and Support Services Contract, North East, Yorkshire and Humber (Mears)",
+   "buyer": "Home Office",
+   "accom_type": "Dispersed asylum accommodation and support",
+   "geography": "North East (includes Teesside), Yorkshire and the Humber",
+   "regions": [
+    "TEES"
+   ],
+   "route": "Regional Home Office contract",
+   "status": "Live. Awarded to Mears; runs 1 Mar 2019 to 31 Aug 2029.",
+   "start": "2019-03-01",
+   "end": "2029-08-31",
+   "value_gbp": 821000000,
+   "value_text": "£821m as published",
+   "suppliers": [
+    "Mears Limited"
+   ],
+   "status_n": "Live, closed to new",
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/2733049565",
+     "date": "2021-04-11",
+     "title": "AASC North East, Yorkshire and Humber, award to Mears Limited (BiP Tracker)"
+    }
+   ],
+   "notes": "Added 14 Dec 2026 from BiP Tracker at Patrick's request. The national AASC entry lists Mears but is not tagged to Teesside."
+  },
+  {
+   "extensions": "Not published",
+   "next_window": "Not published",
+   "investor_route": "Partner-led",
+   "lease_terms": {
+    "term": null,
+    "rent_basis": null,
+    "indexation": null,
+    "repairs": null,
+    "voids": null,
+    "utilities_ctax": null,
+    "furnishing": null,
+    "breaks": null,
+    "handback": null,
+    "standards": null
+   },
+   "confidence": "H",
+   "route_detail": "Partner-led: supply homes to Mears, the contract holder.",
+   "contacts": [],
+   "contact_gap": "Not researched",
+   "contacts_checked": null,
+   "name": "MoD Rented Living Accommodation Project (RLAP) (Mears)",
+   "buyer": "Ministry of Defence",
+   "accom_type": "Private rented homes leased for service personnel and families",
+   "geography": "UK-wide",
+   "regions": [
+    "National"
+   ],
+   "route": "Single-supplier contract",
+   "status": "Live. Awarded to Mears; runs 1 Apr 2022 to 31 Mar 2027.",
+   "start": "2022-04-01",
+   "end": "2027-03-31",
+   "value_gbp": 283398103,
+   "value_text": "£283.4m as published",
+   "suppliers": [
+    "Mears Limited"
+   ],
+   "status_n": "Live, closed to new",
+   "sources": [
+    {
+     "url": "https://app.bipintelligence.com/ui/opportunities/award/3506525906",
+     "date": "2022-10-11",
+     "title": "Rented Living Accommodation Project, award to Mears Limited (BiP Tracker)"
+    }
+   ],
+   "notes": "Added 14 Dec 2026 from BiP Tracker at Patrick's request. Ends Mar 2027, so a re-procurement may follow."
   }
  ]
 }

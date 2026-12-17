@@ -16,87 +16,87 @@
   },
   "constant_m2_to_sqft": 10.7639,
   "sales": 142408,
-  "matched": 111612,
+  "matched": 111309,
   "areas": {
     "Manchester": {
       "all": {
         "sales": 53450,
-        "matched": 42518,
-        "median_gbp_per_sqft": 244.7
+        "matched": 42398,
+        "median_gbp_per_sqft": 244.76
       },
       "D": {
         "sales": 2216,
-        "matched": 2086,
-        "median_gbp_per_sqft": 283.58
+        "matched": 2075,
+        "median_gbp_per_sqft": 283.59
       },
       "F": {
         "sales": 18158,
-        "matched": 8713,
-        "median_gbp_per_sqft": 278.7
+        "matched": 8707,
+        "median_gbp_per_sqft": 278.71
       },
       "S": {
         "sales": 15511,
-        "matched": 14980,
-        "median_gbp_per_sqft": 256.0
+        "matched": 14922,
+        "median_gbp_per_sqft": 256.19
       },
       "T": {
         "sales": 17565,
-        "matched": 16739,
-        "median_gbp_per_sqft": 207.43
+        "matched": 16694,
+        "median_gbp_per_sqft": 207.39
       }
     },
     "Bristol": {
       "all": {
         "sales": 67348,
-        "matched": 52289,
+        "matched": 52149,
         "median_gbp_per_sqft": 343.03
       },
       "D": {
         "sales": 3272,
-        "matched": 2946,
-        "median_gbp_per_sqft": 399.63
+        "matched": 2929,
+        "median_gbp_per_sqft": 400.87
       },
       "F": {
         "sales": 20828,
-        "matched": 7591,
-        "median_gbp_per_sqft": 362.47
+        "matched": 7563,
+        "median_gbp_per_sqft": 362.9
       },
       "S": {
         "sales": 14401,
-        "matched": 13910,
-        "median_gbp_per_sqft": 335.68
+        "matched": 13889,
+        "median_gbp_per_sqft": 335.66
       },
       "T": {
         "sales": 28847,
-        "matched": 27842,
-        "median_gbp_per_sqft": 337.72
+        "matched": 27768,
+        "median_gbp_per_sqft": 337.6
       }
     },
     "Cheltenham": {
       "all": {
         "sales": 21610,
-        "matched": 16805,
-        "median_gbp_per_sqft": 335.46
+        "matched": 16762,
+        "median_gbp_per_sqft": 335.21
       },
       "D": {
         "sales": 3476,
-        "matched": 2876,
-        "median_gbp_per_sqft": 399.65
+        "matched": 2864,
+        "median_gbp_per_sqft": 399.35
       },
       "F": {
         "sales": 5671,
-        "matched": 2312,
-        "median_gbp_per_sqft": 281.43
+        "matched": 2306,
+        "median_gbp_per_sqft": 281.92
       },
       "S": {
         "sales": 6535,
-        "matched": 6127,
-        "median_gbp_per_sqft": 338.23
+        "matched": 6112,
+        "median_gbp_per_sqft": 338.19
       },
       "T": {
         "sales": 5928,
-        "matched": 5490,
-        "median_gbp_per_sqft": 322.75
+        "matched": 5480,
+        "median_gbp_per_sqft": 322.66
       }
     }
   },
@@ -501,9 +501,9 @@
       "epc_date": "2015-06-03"
     },
     "39140479-E3C1-3206-E050-A8C063057647": {
-      "floor_area_m2": 39.0,
-      "floor_area_sqft": 419.8,
-      "price_per_sqft": 426.39,
+      "floor_area_m2": 77.0,
+      "floor_area_sqft": 828.8,
+      "price_per_sqft": 215.97,
       "epc_match": "exact",
       "epc_date": "2015-11-25"
     },
@@ -3335,13 +3335,6 @@
       "epc_match": "exact",
       "epc_date": "2016-02-17"
     },
-    "3B7E0B90-1DFC-EA99-E050-A8C062057E77": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 180.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-02-16"
-    },
     "3B7E0B90-1E01-EA99-E050-A8C062057E77": {
       "floor_area_m2": 76.0,
       "floor_area_sqft": 818.1,
@@ -3867,13 +3860,6 @@
       "epc_match": "exact",
       "epc_date": "2016-06-16"
     },
-    "3B7E0B90-1E61-EA99-E050-A8C062057E77": {
-      "floor_area_m2": 67.0,
-      "floor_area_sqft": 721.2,
-      "price_per_sqft": 214.92,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-04-28"
-    },
     "3B7E0B90-04EA-EA99-E050-A8C062057E77": {
       "floor_area_m2": 68.0,
       "floor_area_sqft": 731.9,
@@ -4202,27 +4188,6 @@
       "price_per_sqft": 305.24,
       "epc_match": "exact",
       "epc_date": "2016-02-17"
-    },
-    "453D27A3-4181-EF91-E050-A8C0630574D7": {
-      "floor_area_m2": 103.0,
-      "floor_area_sqft": 1108.7,
-      "price_per_sqft": 67.65,
-      "epc_match": "exact",
-      "epc_date": "2016-08-18"
-    },
-    "453D27A3-4193-EF91-E050-A8C0630574D7": {
-      "floor_area_m2": 91.0,
-      "floor_area_sqft": 979.5,
-      "price_per_sqft": 183.77,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-08-22"
-    },
-    "453D27A3-419A-EF91-E050-A8C0630574D7": {
-      "floor_area_m2": 85.0,
-      "floor_area_sqft": 914.9,
-      "price_per_sqft": 159.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-08-03"
     },
     "453D27A3-3F88-EF91-E050-A8C0630574D7": {
       "floor_area_m2": 43.0,
@@ -5007,13 +4972,6 @@
       "price_per_sqft": 236.7,
       "epc_match": "exact",
       "epc_date": "2016-07-06"
-    },
-    "34428D7E-2AC4-B86C-E050-A8C06205059C": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 173.47,
-      "epc_match": "exact",
-      "epc_date": "2008-10-16"
     },
     "34428D7E-2AC9-B86C-E050-A8C06205059C": {
       "floor_area_m2": 120.0,
@@ -6150,9 +6108,9 @@
       "epc_date": "2014-05-01"
     },
     "34428D7E-4102-B86C-E050-A8C06205059C": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 226.57,
+      "floor_area_m2": 51.0,
+      "floor_area_sqft": 549.0,
+      "price_per_sqft": 253.19,
       "epc_match": "exact",
       "epc_date": "2012-05-21"
     },
@@ -6555,13 +6513,6 @@
       "epc_match": "exact",
       "epc_date": "2010-12-02"
     },
-    "47844C80-0482-8986-E050-A8C063056488": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 132.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-09-30"
-    },
     "47844C80-0281-8986-E050-A8C063056488": {
       "floor_area_m2": 105.0,
       "floor_area_sqft": 1130.2,
@@ -6575,13 +6526,6 @@
       "price_per_sqft": 152.1,
       "epc_match": "exact",
       "epc_date": "2016-09-01"
-    },
-    "47844C80-048E-8986-E050-A8C063056488": {
-      "floor_area_m2": 86.0,
-      "floor_area_sqft": 925.7,
-      "price_per_sqft": 229.02,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-11-23"
     },
     "34428D7E-3FB2-B86C-E050-A8C06205059C": {
       "floor_area_m2": 70.0,
@@ -8885,13 +8829,6 @@
       "price_per_sqft": 189.39,
       "epc_match": "exact",
       "epc_date": "2008-09-25"
-    },
-    "2FD36065-C0B7-4BF8-E050-A8C0620562B1": {
-      "floor_area_m2": 73.0,
-      "floor_area_sqft": 785.8,
-      "price_per_sqft": 127.26,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-01-25"
     },
     "2FD36065-C0D6-4BF8-E050-A8C0620562B1": {
       "floor_area_m2": 144.0,
@@ -15088,13 +15025,6 @@
       "epc_match": "exact",
       "epc_date": "2011-05-03"
     },
-    "369DFB15-EE25-3A19-E050-A8C0620518C6": {
-      "floor_area_m2": 59.0,
-      "floor_area_sqft": 635.1,
-      "price_per_sqft": 98.41,
-      "epc_match": "fuzzy",
-      "epc_date": "2014-11-20"
-    },
     "47844C7F-C1E9-8986-E050-A8C063056488": {
       "floor_area_m2": 89.0,
       "floor_area_sqft": 958.0,
@@ -15395,13 +15325,6 @@
       "price_per_sqft": 350.45,
       "epc_match": "exact",
       "epc_date": "2015-10-20"
-    },
-    "369DFB15-EEB8-3A19-E050-A8C0620518C6": {
-      "floor_area_m2": 154.0,
-      "floor_area_sqft": 1657.6,
-      "price_per_sqft": 223.52,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-11-17"
     },
     "369DFB15-EEC6-3A19-E050-A8C0620518C6": {
       "floor_area_m2": 62.0,
@@ -16061,13 +15984,6 @@
       "epc_match": "exact",
       "epc_date": "2016-09-01"
     },
-    "49B7852A-3768-7921-E050-A8C063056E8D": {
-      "floor_area_m2": 87.0,
-      "floor_area_sqft": 936.5,
-      "price_per_sqft": 144.15,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-12-10"
-    },
     "47844C7F-EAC2-8986-E050-A8C063056488": {
       "floor_area_m2": 82.0,
       "floor_area_sqft": 882.6,
@@ -16501,13 +16417,6 @@
       "price_per_sqft": 122.24,
       "epc_match": "exact",
       "epc_date": "2015-12-07"
-    },
-    "49B7852A-37B2-7921-E050-A8C063056E8D": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 248.84,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-09-08"
     },
     "31FB4C17-7D8C-57B9-E050-A8C063053436": {
       "floor_area_m2": 106.0,
@@ -18001,9 +17910,9 @@
       "epc_date": "2008-10-16"
     },
     "31FB4C17-9B9F-57B9-E050-A8C063053436": {
-      "floor_area_m2": 82.0,
-      "floor_area_sqft": 882.6,
-      "price_per_sqft": 390.89,
+      "floor_area_m2": 74.0,
+      "floor_area_sqft": 796.5,
+      "price_per_sqft": 433.15,
       "epc_match": "exact",
       "epc_date": "2009-04-27"
     },
@@ -22767,13 +22676,6 @@
       "epc_match": "exact",
       "epc_date": "2015-12-18"
     },
-    "404A5AF3-B6AD-CD2B-E050-A8C063055C7B": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 94.96,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-06-30"
-    },
     "4C4EDFFF-94CE-1854-E050-A8C063054F34": {
       "floor_area_m2": 105.0,
       "floor_area_sqft": 1130.2,
@@ -24237,13 +24139,6 @@
       "epc_match": "exact",
       "epc_date": "2011-11-23"
     },
-    "404A5AF3-B585-CD2B-E050-A8C063055C7B": {
-      "floor_area_m2": 71.0,
-      "floor_area_sqft": 764.2,
-      "price_per_sqft": 111.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-03-25"
-    },
     "404A5AF3-B595-CD2B-E050-A8C063055C7B": {
       "floor_area_m2": 88.0,
       "floor_area_sqft": 947.2,
@@ -25581,20 +25476,6 @@
       "epc_match": "exact",
       "epc_date": "2016-01-13"
     },
-    "404A5AF3-B681-CD2B-E050-A8C063055C7B": {
-      "floor_area_m2": 70.0,
-      "floor_area_sqft": 753.5,
-      "price_per_sqft": 129.4,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-04-19"
-    },
-    "404A5AF3-B682-CD2B-E050-A8C063055C7B": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 122.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-07-18"
-    },
     "2FD36065-7E7C-4BF8-E050-A8C0620562B1": {
       "floor_area_m2": 71.0,
       "floor_area_sqft": 764.2,
@@ -25825,13 +25706,6 @@
       "price_per_sqft": 136.66,
       "epc_match": "exact",
       "epc_date": "2015-10-10"
-    },
-    "4E95D757-97F4-EDA1-E050-A8C0630539E2": {
-      "floor_area_m2": 81.0,
-      "floor_area_sqft": 871.9,
-      "price_per_sqft": 86.02,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-09-10"
     },
     "4E95D757-97FC-EDA1-E050-A8C0630539E2": {
       "floor_area_m2": 62.0,
@@ -26443,9 +26317,9 @@
       "epc_date": "2008-12-11"
     },
     "2FD36065-83C2-4BF8-E050-A8C0620562B1": {
-      "floor_area_m2": 131.0,
-      "floor_area_sqft": 1410.1,
-      "price_per_sqft": 319.13,
+      "floor_area_m2": 113.0,
+      "floor_area_sqft": 1216.3,
+      "price_per_sqft": 369.97,
       "epc_match": "exact",
       "epc_date": "2011-03-29"
     },
@@ -32274,9 +32148,9 @@
       "epc_date": "2016-03-15"
     },
     "39140479-E41B-3206-E050-A8C063057647": {
-      "floor_area_m2": 82.0,
-      "floor_area_sqft": 882.6,
-      "price_per_sqft": 311.52,
+      "floor_area_m2": 74.0,
+      "floor_area_sqft": 796.5,
+      "price_per_sqft": 345.2,
       "epc_match": "exact",
       "epc_date": "2009-04-27"
     },
@@ -32405,13 +32279,6 @@
       "price_per_sqft": 207.79,
       "epc_match": "exact",
       "epc_date": "2015-09-15"
-    },
-    "39140479-E228-3206-E050-A8C063057647": {
-      "floor_area_m2": 100.0,
-      "floor_area_sqft": 1076.4,
-      "price_per_sqft": 139.35,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-11-04"
     },
     "39140479-E43C-3206-E050-A8C063057647": {
       "floor_area_m2": 71.0,
@@ -32706,13 +32573,6 @@
       "price_per_sqft": 159.07,
       "epc_match": "exact",
       "epc_date": "2015-03-30"
-    },
-    "39140479-E290-3206-E050-A8C063057647": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 161.29,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-01-11"
     },
     "34428D7E-0356-B86C-E050-A8C06205059C": {
       "floor_area_m2": 114.0,
@@ -36214,13 +36074,6 @@
       "epc_match": "exact",
       "epc_date": "2017-01-25"
     },
-    "55BDCAE6-3016-521D-E053-6B04A8C0DD7A": {
-      "floor_area_m2": 62.0,
-      "floor_area_sqft": 667.4,
-      "price_per_sqft": 91.11,
-      "epc_match": "exact",
-      "epc_date": "2017-02-17"
-    },
     "55BDCAE6-3019-521D-E053-6B04A8C0DD7A": {
       "floor_area_m2": 105.0,
       "floor_area_sqft": 1130.2,
@@ -37139,9 +36992,9 @@
       "epc_date": "2009-06-25"
     },
     "55BDCAE5-EF27-521D-E053-6B04A8C0DD7A": {
-      "floor_area_m2": 114.0,
-      "floor_area_sqft": 1227.1,
-      "price_per_sqft": 134.42,
+      "floor_area_m2": 113.0,
+      "floor_area_sqft": 1216.3,
+      "price_per_sqft": 135.62,
       "epc_match": "exact",
       "epc_date": "2016-02-09"
     },
@@ -39580,13 +39433,6 @@
       "price_per_sqft": 421.73,
       "epc_match": "exact",
       "epc_date": "2010-06-17"
-    },
-    "5F54B81D-1011-2B45-E053-6B04A8C01FB0": {
-      "floor_area_m2": 87.0,
-      "floor_area_sqft": 936.5,
-      "price_per_sqft": 304.32,
-      "epc_match": "exact",
-      "epc_date": "2013-02-06"
     },
     "5F54B81D-121A-2B45-E053-6B04A8C01FB0": {
       "floor_area_m2": 83.0,
@@ -42591,13 +42437,6 @@
       "epc_match": "exact",
       "epc_date": "2009-06-29"
     },
-    "5A9D8B55-6276-68EB-E053-6B04A8C0D293": {
-      "floor_area_m2": 105.0,
-      "floor_area_sqft": 1130.2,
-      "price_per_sqft": 205.72,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-11-28"
-    },
     "5A9D8B55-6286-68EB-E053-6B04A8C0D293": {
       "floor_area_m2": 258.0,
       "floor_area_sqft": 2777.1,
@@ -43655,13 +43494,6 @@
       "epc_match": "exact",
       "epc_date": "2012-11-02"
     },
-    "582D0637-3693-8F22-E053-6C04A8C01BAC": {
-      "floor_area_m2": 113.0,
-      "floor_area_sqft": 1216.3,
-      "price_per_sqft": 194.85,
-      "epc_match": "exact",
-      "epc_date": "2014-03-18"
-    },
     "582D0637-3694-8F22-E053-6C04A8C01BAC": {
       "floor_area_m2": 67.0,
       "floor_area_sqft": 721.2,
@@ -43941,13 +43773,6 @@
       "price_per_sqft": 306.9,
       "epc_match": "exact",
       "epc_date": "2017-06-07"
-    },
-    "5F54B81D-6244-2B45-E053-6B04A8C01FB0": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 279.83,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-07-10"
     },
     "5F54B81D-6248-2B45-E053-6B04A8C01FB0": {
       "floor_area_m2": 85.0,
@@ -46335,13 +46160,6 @@
       "price_per_sqft": 285.34,
       "epc_match": "exact",
       "epc_date": "2017-01-23"
-    },
-    "5376B385-A6F3-34C1-E053-6B04A8C09FF6": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 130.4,
-      "epc_match": "exact",
-      "epc_date": "2016-12-05"
     },
     "55BDCAE6-18E1-521D-E053-6B04A8C0DD7A": {
       "floor_area_m2": 151.0,
@@ -51881,9 +51699,9 @@
       "epc_date": "2014-04-09"
     },
     "4E95D757-8561-EDA1-E050-A8C0630539E2": {
-      "floor_area_m2": 498.0,
-      "floor_area_sqft": 5360.4,
-      "price_per_sqft": 279.83,
+      "floor_area_m2": 81.0,
+      "floor_area_sqft": 871.9,
+      "price_per_sqft": 1720.38,
       "epc_match": "exact",
       "epc_date": "2014-03-20"
     },
@@ -54295,13 +54113,6 @@
       "epc_match": "exact",
       "epc_date": "2009-03-26"
     },
-    "4C4EDFFF-97B7-1854-E050-A8C063054F34": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 193.54,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-10-17"
-    },
     "4C4EDFFF-97B9-1854-E050-A8C063054F34": {
       "floor_area_m2": 69.0,
       "floor_area_sqft": 742.7,
@@ -54358,13 +54169,6 @@
       "epc_match": "exact",
       "epc_date": "2011-04-11"
     },
-    "4C4EDFFF-97F2-1854-E050-A8C063054F34": {
-      "floor_area_m2": 115.0,
-      "floor_area_sqft": 1237.8,
-      "price_per_sqft": 64.63,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-10-31"
-    },
     "4C4EDFFF-92F7-1854-E050-A8C063054F34": {
       "floor_area_m2": 54.0,
       "floor_area_sqft": 581.3,
@@ -54392,20 +54196,6 @@
       "price_per_sqft": 209.61,
       "epc_match": "exact",
       "epc_date": "2009-04-03"
-    },
-    "4C4EDFFF-9826-1854-E050-A8C063054F34": {
-      "floor_area_m2": 73.0,
-      "floor_area_sqft": 785.8,
-      "price_per_sqft": 134.89,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-11-12"
-    },
-    "4C4EDFFF-9830-1854-E050-A8C063054F34": {
-      "floor_area_m2": 81.0,
-      "floor_area_sqft": 871.9,
-      "price_per_sqft": 240.85,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-10-11"
     },
     "4C4EDFFF-931F-1854-E050-A8C063054F34": {
       "floor_area_m2": 68.0,
@@ -60841,9 +60631,9 @@
       "epc_date": "2017-07-11"
     },
     "64342BFE-62C5-422C-E053-6C04A8C0FB8A": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 95.02,
+      "floor_area_m2": 60.0,
+      "floor_area_sqft": 645.8,
+      "price_per_sqft": 139.36,
       "epc_match": "exact",
       "epc_date": "2016-04-12"
     },
@@ -62156,26 +61946,12 @@
       "epc_match": "exact",
       "epc_date": "2010-11-11"
     },
-    "4E95D757-9917-EDA1-E050-A8C0630539E2": {
-      "floor_area_m2": 66.0,
-      "floor_area_sqft": 710.4,
-      "price_per_sqft": 126.69,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-02-07"
-    },
     "4E95D757-9918-EDA1-E050-A8C0630539E2": {
       "floor_area_m2": 133.0,
       "floor_area_sqft": 1431.6,
       "price_per_sqft": 193.49,
       "epc_match": "exact",
       "epc_date": "2016-11-21"
-    },
-    "4E95D757-9923-EDA1-E050-A8C0630539E2": {
-      "floor_area_m2": 91.0,
-      "floor_area_sqft": 979.5,
-      "price_per_sqft": 150.08,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-11-28"
     },
     "4E95D757-9927-EDA1-E050-A8C0630539E2": {
       "floor_area_m2": 106.0,
@@ -64284,13 +64060,6 @@
       "epc_match": "exact",
       "epc_date": "2009-04-27"
     },
-    "49B7852A-3A9D-7921-E050-A8C063056E8D": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 107.57,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-07-27"
-    },
     "49B7852A-35BC-7921-E050-A8C063056E8D": {
       "floor_area_m2": 121.0,
       "floor_area_sqft": 1302.4,
@@ -64325,13 +64094,6 @@
       "price_per_sqft": 320.6,
       "epc_match": "exact",
       "epc_date": "2015-08-25"
-    },
-    "49B7852A-3AD0-7921-E050-A8C063056E8D": {
-      "floor_area_m2": 80.0,
-      "floor_area_sqft": 861.1,
-      "price_per_sqft": 121.94,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-09-21"
     },
     "49B7852A-360C-7921-E050-A8C063056E8D": {
       "floor_area_m2": 121.0,
@@ -65438,13 +65200,6 @@
       "price_per_sqft": 188.95,
       "epc_match": "exact",
       "epc_date": "2011-09-06"
-    },
-    "79A74E21-D124-1289-E053-6B04A8C01627": {
-      "floor_area_m2": 136.0,
-      "floor_area_sqft": 1463.9,
-      "price_per_sqft": 258.21,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-02-28"
     },
     "79A74E21-D12A-1289-E053-6B04A8C01627": {
       "floor_area_m2": 69.0,
@@ -67245,13 +67000,6 @@
       "epc_match": "exact",
       "epc_date": "2018-01-25"
     },
-    "8355F008-F38D-55C5-E053-6B04A8C0D090": {
-      "floor_area_m2": 51.0,
-      "floor_area_sqft": 549.0,
-      "price_per_sqft": 112.23,
-      "epc_match": "exact",
-      "epc_date": "2018-07-09"
-    },
     "8A78B2AF-C485-5CB0-E053-6B04A8C0F504": {
       "floor_area_m2": 53.0,
       "floor_area_sqft": 570.5,
@@ -67925,9 +67673,9 @@
       "epc_date": "2012-09-28"
     },
     "773788C2-DB04-2CE4-E053-6C04A8C05E57": {
-      "floor_area_m2": 47.0,
-      "floor_area_sqft": 505.9,
-      "price_per_sqft": 365.68,
+      "floor_area_m2": 81.0,
+      "floor_area_sqft": 871.9,
+      "price_per_sqft": 212.18,
       "epc_match": "exact",
       "epc_date": "2011-07-08"
     },
@@ -73482,13 +73230,6 @@
       "epc_match": "exact",
       "epc_date": "2017-07-04"
     },
-    "6B32222C-6B58-01F1-E053-6C04A8C0D2C8": {
-      "floor_area_m2": 133.0,
-      "floor_area_sqft": 1431.6,
-      "price_per_sqft": 254.96,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-01-02"
-    },
     "6B32222C-6B59-01F1-E053-6C04A8C0D2C8": {
       "floor_area_m2": 90.0,
       "floor_area_sqft": 968.8,
@@ -73574,9 +73315,9 @@
       "epc_date": "2017-04-13"
     },
     "6B32222C-6C1C-01F1-E053-6C04A8C0D2C8": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 293.32,
+      "floor_area_m2": 51.0,
+      "floor_area_sqft": 549.0,
+      "price_per_sqft": 327.78,
       "epc_match": "exact",
       "epc_date": "2012-05-21"
     },
@@ -73642,13 +73383,6 @@
       "price_per_sqft": 215.18,
       "epc_match": "exact",
       "epc_date": "2017-05-04"
-    },
-    "7011B109-54AB-8ED6-E053-6B04A8C075C1": {
-      "floor_area_m2": 309.0,
-      "floor_area_sqft": 3326.0,
-      "price_per_sqft": 267.59,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-09-22"
     },
     "7011B109-56BE-8ED6-E053-6B04A8C075C1": {
       "floor_area_m2": 56.0,
@@ -74890,9 +74624,9 @@
       "epc_date": "2018-04-26"
     },
     "75050A85-5B84-9A88-E053-6B04A8C02390": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 252.65,
+      "floor_area_m2": 51.0,
+      "floor_area_sqft": 549.0,
+      "price_per_sqft": 282.33,
       "epc_match": "exact",
       "epc_date": "2012-05-21"
     },
@@ -80300,13 +80034,6 @@
       "epc_match": "exact",
       "epc_date": "2013-08-15"
     },
-    "80E1AA98-0DE4-7BF8-E053-6C04A8C00BF2": {
-      "floor_area_m2": 86.0,
-      "floor_area_sqft": 925.7,
-      "price_per_sqft": 151.24,
-      "epc_match": "exact",
-      "epc_date": "2010-03-04"
-    },
     "80E1AA98-10DE-7BF8-E053-6C04A8C00BF2": {
       "floor_area_m2": 55.0,
       "floor_area_sqft": 592.0,
@@ -81790,13 +81517,6 @@
       "price_per_sqft": 354.84,
       "epc_match": "exact",
       "epc_date": "2018-04-26"
-    },
-    "80E1AA98-53C0-7BF8-E053-6C04A8C00BF2": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 130.98,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-06-06"
     },
     "80E1AA98-399B-7BF8-E053-6C04A8C00BF2": {
       "floor_area_m2": 95.0,
@@ -84296,13 +84016,6 @@
       "price_per_sqft": 178.22,
       "epc_match": "exact",
       "epc_date": "2017-07-24"
-    },
-    "68FEB20B-99EB-38DA-E053-6C04A8C051AE": {
-      "floor_area_m2": 108.0,
-      "floor_area_sqft": 1162.5,
-      "price_per_sqft": 151.01,
-      "epc_match": "exact",
-      "epc_date": "2012-06-17"
     },
     "68FEB20B-9C1A-38DA-E053-6C04A8C051AE": {
       "floor_area_m2": 129.0,
@@ -87819,9 +87532,9 @@
       "epc_date": "2018-10-15"
     },
     "7E86B6FA-CCF1-458C-E053-6B04A8C0C84C": {
-      "floor_area_m2": 70.0,
-      "floor_area_sqft": 753.5,
-      "price_per_sqft": 192.44,
+      "floor_area_m2": 64.0,
+      "floor_area_sqft": 688.9,
+      "price_per_sqft": 210.48,
       "epc_match": "exact",
       "epc_date": "2010-02-15"
     },
@@ -91024,13 +90737,6 @@
       "epc_match": "exact",
       "epc_date": "2017-05-04"
     },
-    "68FEB20B-AEB3-38DA-E053-6C04A8C051AE": {
-      "floor_area_m2": 69.0,
-      "floor_area_sqft": 742.7,
-      "price_per_sqft": 225.53,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-08-03"
-    },
     "68FEB20B-AEE7-38DA-E053-6C04A8C051AE": {
       "floor_area_m2": 101.0,
       "floor_area_sqft": 1087.2,
@@ -92171,13 +91877,6 @@
       "price_per_sqft": 325.64,
       "epc_match": "exact",
       "epc_date": "2016-04-04"
-    },
-    "6B32222C-6913-01F1-E053-6C04A8C0D2C8": {
-      "floor_area_m2": 86.0,
-      "floor_area_sqft": 925.7,
-      "price_per_sqft": 185.81,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-11-06"
     },
     "6B32222C-6925-01F1-E053-6C04A8C0D2C8": {
       "floor_area_m2": 143.0,
@@ -93930,9 +93629,9 @@
       "epc_date": "2016-02-24"
     },
     "7C2D0700-55CE-4963-E053-6B04A8C07B97": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 261.12,
+      "floor_area_m2": 51.0,
+      "floor_area_sqft": 549.0,
+      "price_per_sqft": 291.8,
       "epc_match": "exact",
       "epc_date": "2012-05-21"
     },
@@ -94117,13 +93816,6 @@
       "price_per_sqft": 315.98,
       "epc_match": "exact",
       "epc_date": "2012-10-18"
-    },
-    "7C2D0700-5494-4963-E053-6B04A8C07B97": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 169.18,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-05-23"
     },
     "7C2D0700-5273-4963-E053-6B04A8C07B97": {
       "floor_area_m2": 55.0,
@@ -101215,13 +100907,6 @@
       "price_per_sqft": 181.11,
       "epc_match": "exact",
       "epc_date": "2016-01-22"
-    },
-    "9B361206-753E-1904-E053-6B04A8C0EEB5": {
-      "floor_area_m2": 78.0,
-      "floor_area_sqft": 839.6,
-      "price_per_sqft": 189.38,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-02-14"
     },
     "9B361206-7349-1904-E053-6B04A8C0EEB5": {
       "floor_area_m2": 103.0,
@@ -115650,13 +115335,6 @@
       "epc_match": "exact",
       "epc_date": "2015-03-16"
     },
-    "98C75472-0D62-72E9-E053-6B04A8C042F0": {
-      "floor_area_m2": 130.0,
-      "floor_area_sqft": 1399.3,
-      "price_per_sqft": 228.69,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-05-11"
-    },
     "8CAC1318-6F92-0253-E053-6B04A8C08E51": {
       "floor_area_m2": 37.0,
       "floor_area_sqft": 398.3,
@@ -122278,13 +121956,6 @@
       "price_per_sqft": 232.27,
       "epc_match": "exact",
       "epc_date": "2012-12-20"
-    },
-    "8CAC1318-3908-0253-E053-6B04A8C08E51": {
-      "floor_area_m2": 74.0,
-      "floor_area_sqft": 796.5,
-      "price_per_sqft": 119.21,
-      "epc_match": "exact",
-      "epc_date": "2010-11-10"
     },
     "8CAC1318-3909-0253-E053-6B04A8C08E51": {
       "floor_area_m2": 78.0,
@@ -129258,13 +128929,6 @@
       "epc_match": "exact",
       "epc_date": "2020-03-04"
     },
-    "D93B27B1-0254-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 96.0,
-      "floor_area_sqft": 1033.3,
-      "price_per_sqft": 175.17,
-      "epc_match": "fuzzy",
-      "epc_date": "2012-04-05"
-    },
     "D22473F5-9FE9-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 91.0,
       "floor_area_sqft": 979.5,
@@ -129336,9 +129000,9 @@
       "epc_date": "2018-12-14"
     },
     "E2D14905-B619-4C2D-E053-6B04A8C0422B": {
-      "floor_area_m2": 54.0,
-      "floor_area_sqft": 581.3,
-      "price_per_sqft": 240.84,
+      "floor_area_m2": 53.0,
+      "floor_area_sqft": 570.5,
+      "price_per_sqft": 245.4,
       "epc_match": "exact",
       "epc_date": "2010-03-25"
     },
@@ -129714,9 +129378,9 @@
       "epc_date": "2019-10-10"
     },
     "CD5A9DCC-1399-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 77.0,
-      "floor_area_sqft": 828.8,
-      "price_per_sqft": 195.46,
+      "floor_area_m2": 71.0,
+      "floor_area_sqft": 764.2,
+      "price_per_sqft": 211.99,
       "epc_match": "exact",
       "epc_date": "2020-06-17"
     },
@@ -130503,13 +130167,6 @@
       "price_per_sqft": 198.51,
       "epc_match": "exact",
       "epc_date": "2019-12-17"
-    },
-    "D4D42645-FC91-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 97.0,
-      "floor_area_sqft": 1044.1,
-      "price_per_sqft": 128.1,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-06-17"
     },
     "DE2D0CDF-E489-51EE-E053-6C04A8C00671": {
       "floor_area_m2": 106.0,
@@ -133920,13 +133577,6 @@
       "epc_match": "exact",
       "epc_date": "2017-07-11"
     },
-    "B5755FFE-2A51-7D01-E053-6C04A8C036B6": {
-      "floor_area_m2": 70.0,
-      "floor_area_sqft": 753.5,
-      "price_per_sqft": 321.83,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-03-31"
-    },
     "B5755FFE-2A52-7D01-E053-6C04A8C036B6": {
       "floor_area_m2": 77.0,
       "floor_area_sqft": 828.8,
@@ -134920,13 +134570,6 @@
       "price_per_sqft": 287.46,
       "epc_match": "exact",
       "epc_date": "2020-06-25"
-    },
-    "B5755FFE-2BC4-7D01-E053-6C04A8C036B6": {
-      "floor_area_m2": 121.0,
-      "floor_area_sqft": 1302.4,
-      "price_per_sqft": 207.31,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-04-08"
     },
     "B5755FFE-299B-7D01-E053-6C04A8C036B6": {
       "floor_area_m2": 66.0,
@@ -136161,9 +135804,9 @@
       "epc_date": "2012-11-12"
     },
     "A2479555-6F84-74C7-E053-6B04A8C0887D": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 200.0,
+      "floor_area_m2": 71.0,
+      "floor_area_sqft": 764.2,
+      "price_per_sqft": 202.83,
       "epc_match": "exact",
       "epc_date": "2012-09-11"
     },
@@ -139288,13 +138931,6 @@
       "price_per_sqft": 281.79,
       "epc_match": "exact",
       "epc_date": "2020-05-23"
-    },
-    "CB0035E5-FBC5-58AE-E053-6B04A8C091AF": {
-      "floor_area_m2": 89.0,
-      "floor_area_sqft": 958.0,
-      "price_per_sqft": 104.38,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-05-04"
     },
     "CB0035E5-FBC9-58AE-E053-6B04A8C091AF": {
       "floor_area_m2": 97.0,
@@ -142482,11 +142118,11 @@
       "epc_date": "2020-06-19"
     },
     "BA558B32-8537-76EF-E053-6B04A8C0B4B7": {
-      "floor_area_m2": 55.0,
-      "floor_area_sqft": 592.0,
-      "price_per_sqft": 141.89,
+      "floor_area_m2": 53.0,
+      "floor_area_sqft": 570.5,
+      "price_per_sqft": 147.24,
       "epc_match": "exact",
-      "epc_date": "2009-01-02"
+      "epc_date": "2016-07-09"
     },
     "BA558B32-853F-76EF-E053-6B04A8C0B4B7": {
       "floor_area_m2": 93.0,
@@ -144813,9 +144449,9 @@
       "epc_date": "2020-08-19"
     },
     "BA558B32-B09E-76EF-E053-6B04A8C0B4B7": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 124.52,
+      "floor_area_m2": 388.0,
+      "floor_area_sqft": 4176.4,
+      "price_per_sqft": 28.24,
       "epc_match": "exact",
       "epc_date": "2020-09-09"
     },
@@ -147339,13 +146975,6 @@
       "epc_match": "exact",
       "epc_date": "2020-07-28"
     },
-    "BEF7EBBF-0E49-7A76-E053-6B04A8C092F7": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 217.57,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-12-18"
-    },
     "BEF7EBBF-0E51-7A76-E053-6B04A8C092F7": {
       "floor_area_m2": 67.0,
       "floor_area_sqft": 721.2,
@@ -149061,13 +148690,6 @@
       "epc_match": "exact",
       "epc_date": "2021-06-03"
     },
-    "D22473F5-472A-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 94.0,
-      "floor_area_sqft": 1011.8,
-      "price_per_sqft": 390.39,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-27"
-    },
     "D22473F5-495A-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 51.0,
       "floor_area_sqft": 549.0,
@@ -149207,13 +148829,6 @@
       "price_per_sqft": 239.99,
       "epc_match": "exact",
       "epc_date": "2015-07-08"
-    },
-    "D22473F5-4759-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 164.52,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-08"
     },
     "D22473F5-475B-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 71.0,
@@ -151224,13 +150839,6 @@
       "epc_match": "exact",
       "epc_date": "2013-01-31"
     },
-    "D707E535-3B44-0AD9-E053-6B04A8C067CC": {
-      "floor_area_m2": 56.0,
-      "floor_area_sqft": 602.8,
-      "price_per_sqft": 207.37,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-27"
-    },
     "D707E535-3B4C-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 120.0,
       "floor_area_sqft": 1291.7,
@@ -151328,13 +150936,6 @@
       "price_per_sqft": 364.59,
       "epc_match": "exact",
       "epc_date": "2020-09-09"
-    },
-    "E7B085FC-2A78-7E31-E053-6C04A8C0E67F": {
-      "floor_area_m2": 59.0,
-      "floor_area_sqft": 635.1,
-      "price_per_sqft": 228.31,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-18"
     },
     "D707E535-3508-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 58.0,
@@ -152302,13 +151903,6 @@
       "epc_match": "exact",
       "epc_date": "2021-06-21"
     },
-    "EA3278AA-2B07-2676-E053-6B04A8C015F8": {
-      "floor_area_m2": 80.0,
-      "floor_area_sqft": 861.1,
-      "price_per_sqft": 314.71,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-02"
-    },
     "EA3278AA-2B2A-2676-E053-6B04A8C015F8": {
       "floor_area_m2": 142.0,
       "floor_area_sqft": 1528.5,
@@ -152329,13 +151923,6 @@
       "price_per_sqft": 348.41,
       "epc_match": "exact",
       "epc_date": "2020-02-17"
-    },
-    "EA3278A9-E0C1-2676-E053-6B04A8C015F8": {
-      "floor_area_m2": 93.0,
-      "floor_area_sqft": 1001.0,
-      "price_per_sqft": 222.78,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-11"
     },
     "EA3278A9-E0E4-2676-E053-6B04A8C015F8": {
       "floor_area_m2": 76.0,
@@ -152777,13 +152364,6 @@
       "price_per_sqft": 298.15,
       "epc_match": "fuzzy",
       "epc_date": "2021-04-22"
-    },
-    "EED73E75-D37C-6AF3-E053-6C04A8C08ABA": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 285.84,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-06-15"
     },
     "C8A3A576-609D-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 58.0,
@@ -154367,13 +153947,6 @@
       "epc_match": "exact",
       "epc_date": "2009-02-10"
     },
-    "F16F63C5-DF0F-0491-E053-6C04A8C032ED": {
-      "floor_area_m2": 68.0,
-      "floor_area_sqft": 731.9,
-      "price_per_sqft": 315.62,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-24"
-    },
     "D22473F5-81FB-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 117.0,
       "floor_area_sqft": 1259.4,
@@ -155164,13 +154737,6 @@
       "price_per_sqft": 250.48,
       "epc_match": "exact",
       "epc_date": "2021-07-15"
-    },
-    "D22473F5-A22A-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 130.0,
-      "floor_area_sqft": 1399.3,
-      "price_per_sqft": 500.25,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-05-11"
     },
     "DBA933F9-A53B-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 119.0,
@@ -161255,13 +160821,6 @@
       "epc_match": "exact",
       "epc_date": "2020-07-07"
     },
-    "D707E535-8F1A-0AD9-E053-6B04A8C067CC": {
-      "floor_area_m2": 82.0,
-      "floor_area_sqft": 882.6,
-      "price_per_sqft": 254.93,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-26"
-    },
     "D707E535-8F29-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 66.0,
       "floor_area_sqft": 710.4,
@@ -162284,13 +161843,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2016-06-26"
     },
-    "CD5A9DCB-FC44-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 147.0,
-      "floor_area_sqft": 1582.3,
-      "price_per_sqft": 379.19,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-09"
-    },
     "D707E535-8E84-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 67.0,
       "floor_area_sqft": 721.2,
@@ -162640,13 +162192,6 @@
       "price_per_sqft": 74.75,
       "epc_match": "exact",
       "epc_date": "2016-11-23"
-    },
-    "D93B27B0-FEF2-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 106.0,
-      "floor_area_sqft": 1141.0,
-      "price_per_sqft": 197.2,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-27"
     },
     "D93B27B0-FEFE-3100-E053-6C04A8C08887": {
       "floor_area_m2": 104.0,
@@ -163257,13 +162802,6 @@
       "epc_match": "exact",
       "epc_date": "2020-07-20"
     },
-    "CFC9085C-BBEB-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 151.0,
-      "floor_area_sqft": 1625.3,
-      "price_per_sqft": 335.32,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-20"
-    },
     "CFC9085C-BE23-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 73.0,
       "floor_area_sqft": 785.8,
@@ -163411,13 +162949,6 @@
       "epc_match": "exact",
       "epc_date": "2009-08-23"
     },
-    "CFC9085C-B892-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 149.67,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-13"
-    },
     "CFC9085C-B893-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 85.0,
       "floor_area_sqft": 914.9,
@@ -163438,13 +162969,6 @@
       "price_per_sqft": 298.62,
       "epc_match": "exact",
       "epc_date": "2014-10-09"
-    },
-    "CFC9085C-BAD1-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 103.0,
-      "floor_area_sqft": 1108.7,
-      "price_per_sqft": 441.96,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-22"
     },
     "CFC9085C-B8A3-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 98.0,
@@ -164524,20 +164048,6 @@
       "epc_match": "exact",
       "epc_date": "2021-08-31"
     },
-    "D4D42645-F9A0-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 108.0,
-      "floor_area_sqft": 1162.5,
-      "price_per_sqft": 176.34,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-23"
-    },
-    "D4D42645-F9AA-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 58.0,
-      "floor_area_sqft": 624.3,
-      "price_per_sqft": 256.21,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-11"
-    },
     "D4D42645-F9AC-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 69.0,
       "floor_area_sqft": 742.7,
@@ -165126,13 +164636,6 @@
       "epc_match": "exact",
       "epc_date": "2021-07-29"
     },
-    "DE2D0CDF-A07F-51EE-E053-6C04A8C00671": {
-      "floor_area_m2": 56.0,
-      "floor_area_sqft": 602.8,
-      "price_per_sqft": 272.69,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-21"
-    },
     "DE2D0CDF-A0A6-51EE-E053-6C04A8C00671": {
       "floor_area_m2": 75.0,
       "floor_area_sqft": 807.3,
@@ -165300,13 +164803,6 @@
       "price_per_sqft": 161.03,
       "epc_match": "exact",
       "epc_date": "2021-08-24"
-    },
-    "DE2D0CDF-CD14-51EE-E053-6C04A8C00671": {
-      "floor_area_m2": 76.0,
-      "floor_area_sqft": 818.1,
-      "price_per_sqft": 513.38,
-      "epc_match": "exact",
-      "epc_date": "2021-07-22"
     },
     "DE2D0CDF-CD16-51EE-E053-6C04A8C00671": {
       "floor_area_m2": 82.0,
@@ -167128,13 +166624,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2021-03-10"
     },
-    "D4D42645-A713-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 91.0,
-      "floor_area_sqft": 979.5,
-      "price_per_sqft": 356.3,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-08"
-    },
     "D4D42645-A716-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 83.0,
       "floor_area_sqft": 893.4,
@@ -167548,13 +167037,6 @@
       "epc_match": "exact",
       "epc_date": "2016-04-08"
     },
-    "D4D42645-ABD6-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 223.31,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-28"
-    },
     "D4D42645-ABE3-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 90.0,
       "floor_area_sqft": 968.8,
@@ -167568,13 +167050,6 @@
       "price_per_sqft": 332.71,
       "epc_match": "exact",
       "epc_date": "2019-10-29"
-    },
-    "FAC30767-46FA-5E20-E053-4704A8C004EE": {
-      "floor_area_m2": 76.0,
-      "floor_area_sqft": 818.1,
-      "price_per_sqft": 259.14,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-06-18"
     },
     "FD226035-CB70-4CB7-E053-4804A8C00430": {
       "floor_area_m2": 104.0,
@@ -167632,13 +167107,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2015-05-21"
     },
-    "F5E8B081-7D1B-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 189.67,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-06-08"
-    },
     "F5E8B081-7D80-3A13-E053-6C04A8C060B7": {
       "floor_area_m2": 76.0,
       "floor_area_sqft": 818.1,
@@ -167666,13 +167134,6 @@
       "price_per_sqft": 193.24,
       "epc_match": "exact",
       "epc_date": "2021-07-27"
-    },
-    "F5E8B081-7EA9-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 63.0,
-      "floor_area_sqft": 678.1,
-      "price_per_sqft": 169.59,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-25"
     },
     "F5E8B081-7EE3-3A13-E053-6C04A8C060B7": {
       "floor_area_m2": 65.0,
@@ -167779,13 +167240,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2020-06-17"
     },
-    "F3B6C198-68D6-6E40-E053-6C04A8C0B3B4": {
-      "floor_area_m2": 92.0,
-      "floor_area_sqft": 990.3,
-      "price_per_sqft": 318.09,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-07-07"
-    },
     "F3B6C198-4DFA-6E40-E053-6C04A8C0B3B4": {
       "floor_area_m2": 87.0,
       "floor_area_sqft": 936.5,
@@ -167890,13 +167344,6 @@
       "price_per_sqft": 283.68,
       "epc_match": "exact",
       "epc_date": "2016-05-05"
-    },
-    "F3B6C198-6636-6E40-E053-6C04A8C0B3B4": {
-      "floor_area_m2": 73.0,
-      "floor_area_sqft": 785.8,
-      "price_per_sqft": 290.15,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-13"
     },
     "F3B6C198-66C8-6E40-E053-6C04A8C0B3B4": {
       "floor_area_m2": 61.0,
@@ -168115,13 +167562,6 @@
       "epc_match": "exact",
       "epc_date": "2016-06-20"
     },
-    "C3C3F9B5-E6A2-362B-E053-6B04A8C03ACC": {
-      "floor_area_m2": 92.0,
-      "floor_area_sqft": 990.3,
-      "price_per_sqft": 232.25,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-02"
-    },
     "C3C3F9B5-E6A4-362B-E053-6B04A8C03ACC": {
       "floor_area_m2": 58.0,
       "floor_area_sqft": 624.3,
@@ -168247,13 +167687,6 @@
       "price_per_sqft": 105.22,
       "epc_match": "exact",
       "epc_date": "2013-07-14"
-    },
-    "C3C3F9B5-E726-362B-E053-6B04A8C03ACC": {
-      "floor_area_m2": 158.0,
-      "floor_area_sqft": 1700.7,
-      "price_per_sqft": 564.47,
-      "epc_match": "exact",
-      "epc_date": "2020-08-19"
     },
     "C3C3F9B5-E747-362B-E053-6B04A8C03ACC": {
       "floor_area_m2": 69.0,
@@ -171846,13 +171279,6 @@
       "epc_match": "exact",
       "epc_date": "2019-11-18"
     },
-    "D93B27B0-AFEC-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 68.0,
-      "floor_area_sqft": 731.9,
-      "price_per_sqft": 304.69,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-18"
-    },
     "D93B27B0-AFFA-3100-E053-6C04A8C08887": {
       "floor_area_m2": 74.0,
       "floor_area_sqft": 796.5,
@@ -173834,13 +173260,6 @@
       "epc_match": "exact",
       "epc_date": "2021-09-17"
     },
-    "DBA933F9-5663-669D-E053-6B04A8C0AD56": {
-      "floor_area_m2": 118.0,
-      "floor_area_sqft": 1270.1,
-      "price_per_sqft": 405.48,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-28"
-    },
     "DBA933F9-5968-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 50.0,
       "floor_area_sqft": 538.2,
@@ -174470,13 +173889,6 @@
       "price_per_sqft": 221.0,
       "epc_match": "exact",
       "epc_date": "2014-07-04"
-    },
-    "CFC9085C-CB7E-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 219.92,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-16"
     },
     "CFC9085C-CB98-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 90.0,
@@ -175352,13 +174764,6 @@
       "price_per_sqft": 264.61,
       "epc_match": "exact",
       "epc_date": "2021-06-20"
-    },
-    "E073986B-6D7B-2134-E053-6C04A8C0233B": {
-      "floor_area_m2": 74.0,
-      "floor_area_sqft": 796.5,
-      "price_per_sqft": 263.65,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-30"
     },
     "E073986B-6D7D-2134-E053-6C04A8C0233B": {
       "floor_area_m2": 76.0,
@@ -176515,13 +175920,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2013-05-30"
     },
-    "C6209F5F-6C38-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 130.0,
-      "floor_area_sqft": 1399.3,
-      "price_per_sqft": 368.04,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-03"
-    },
     "C6209F5F-6C3A-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 73.0,
       "floor_area_sqft": 785.8,
@@ -177047,13 +176445,6 @@
       "epc_match": "exact",
       "epc_date": "2020-05-19"
     },
-    "C6209F5F-3991-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 51.0,
-      "floor_area_sqft": 549.0,
-      "price_per_sqft": 234.97,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-25"
-    },
     "C6209F5F-3992-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 76.0,
       "floor_area_sqft": 818.1,
@@ -177327,13 +176718,6 @@
       "epc_match": "exact",
       "epc_date": "2021-08-05"
     },
-    "CD5A9DCB-D0E9-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 353.9,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-23"
-    },
     "CD5A9DCB-D30D-310A-E053-6C04A8C00A1F": {
       "floor_area_m2": 65.0,
       "floor_area_sqft": 699.7,
@@ -177508,13 +176892,6 @@
       "price_per_sqft": 247.74,
       "epc_match": "fuzzy",
       "epc_date": "2021-04-04"
-    },
-    "E53EDD2D-F1E8-83EC-E053-6B04A8C03A59": {
-      "floor_area_m2": 78.0,
-      "floor_area_sqft": 839.6,
-      "price_per_sqft": 160.79,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-23"
     },
     "DBA933F9-5486-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 86.0,
@@ -179253,9 +178630,9 @@
       "epc_date": "2017-07-07"
     },
     "C6209F5F-84C3-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 53.0,
-      "floor_area_sqft": 570.5,
-      "price_per_sqft": 460.88,
+      "floor_area_m2": 64.0,
+      "floor_area_sqft": 688.9,
+      "price_per_sqft": 381.67,
       "epc_match": "exact",
       "epc_date": "2017-07-07"
     },
@@ -179791,13 +179168,6 @@
       "epc_match": "exact",
       "epc_date": "2014-01-06"
     },
-    "CB0035E5-F9D9-58AE-E053-6B04A8C091AF": {
-      "floor_area_m2": 64.0,
-      "floor_area_sqft": 688.9,
-      "price_per_sqft": 258.38,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-29"
-    },
     "CB0035E5-F9DA-58AE-E053-6B04A8C091AF": {
       "floor_area_m2": 128.0,
       "floor_area_sqft": 1377.8,
@@ -180120,13 +179490,6 @@
       "epc_match": "exact",
       "epc_date": "2021-06-10"
     },
-    "CB0035E5-E825-58AE-E053-6B04A8C091AF": {
-      "floor_area_m2": 122.0,
-      "floor_area_sqft": 1313.2,
-      "price_per_sqft": 276.2,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-05"
-    },
     "CB0035E5-E826-58AE-E053-6B04A8C091AF": {
       "floor_area_m2": 76.0,
       "floor_area_sqft": 818.1,
@@ -180238,13 +179601,6 @@
       "price_per_sqft": 204.84,
       "epc_match": "exact",
       "epc_date": "2016-03-15"
-    },
-    "045A1898-C5F6-9A24-E063-4804A8C048EA": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 345.79,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-08-15"
     },
     "045A1898-C623-9A24-E063-4804A8C048EA": {
       "floor_area_m2": 44.0,
@@ -180532,13 +179888,6 @@
       "price_per_sqft": 232.27,
       "epc_match": "exact",
       "epc_date": "2014-04-16"
-    },
-    "DBA933F9-A450-669D-E053-6B04A8C0AD56": {
-      "floor_area_m2": 75.0,
-      "floor_area_sqft": 807.3,
-      "price_per_sqft": 235.29,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-14"
     },
     "DBA933F9-A46E-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 103.0,
@@ -183983,13 +183332,6 @@
       "price_per_sqft": 353.03,
       "epc_match": "exact",
       "epc_date": "2022-09-27"
-    },
-    "06C9F487-8B97-9388-E063-4804A8C0BD98": {
-      "floor_area_m2": 91.0,
-      "floor_area_sqft": 979.5,
-      "price_per_sqft": 204.19,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-06"
     },
     "06C9F487-8B9E-9388-E063-4804A8C0BD98": {
       "floor_area_m2": 183.0,
@@ -191999,13 +191341,6 @@
       "epc_match": "exact",
       "epc_date": "2021-09-07"
     },
-    "F3B6C198-4BA6-6E40-E053-6C04A8C0B3B4": {
-      "floor_area_m2": 108.0,
-      "floor_area_sqft": 1162.5,
-      "price_per_sqft": 361.29,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-01"
-    },
     "F3B6C198-4BA8-6E40-E053-6C04A8C0B3B4": {
       "floor_area_m2": 133.0,
       "floor_area_sqft": 1431.6,
@@ -192342,13 +191677,6 @@
       "epc_match": "exact",
       "epc_date": "2014-06-18"
     },
-    "25E9DA81-0DE8-555E-E063-4704A8C066F2": {
-      "floor_area_m2": 94.0,
-      "floor_area_sqft": 1011.8,
-      "price_per_sqft": 254.5,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-09-28"
-    },
     "1A0C5C63-71A1-7CBE-E063-4804A8C06C96": {
       "floor_area_m2": 43.0,
       "floor_area_sqft": 462.8,
@@ -192439,13 +191767,6 @@
       "price_per_sqft": 277.75,
       "epc_match": "exact",
       "epc_date": "2012-09-03"
-    },
-    "EC7AD099-A36E-9200-E053-6C04A8C0E306": {
-      "floor_area_m2": 143.0,
-      "floor_area_sqft": 1539.2,
-      "price_per_sqft": 337.84,
-      "epc_match": "exact",
-      "epc_date": "2021-11-13"
     },
     "EC7AD099-A372-9200-E053-6C04A8C0E306": {
       "floor_area_m2": 64.0,
@@ -192621,13 +191942,6 @@
       "price_per_sqft": 171.67,
       "epc_match": "exact",
       "epc_date": "2022-10-07"
-    },
-    "1A0C5C63-7387-7CBE-E063-4804A8C06C96": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 129.84,
-      "epc_match": "fuzzy",
-      "epc_date": "2013-04-28"
     },
     "1A0C5C63-738A-7CBE-E063-4804A8C06C96": {
       "floor_area_m2": 72.0,
@@ -193118,13 +192432,6 @@
       "price_per_sqft": 276.37,
       "epc_match": "exact",
       "epc_date": "2022-05-13"
-    },
-    "EC7AD099-E4D9-9200-E053-6C04A8C0E306": {
-      "floor_area_m2": 110.0,
-      "floor_area_sqft": 1184.0,
-      "price_per_sqft": 167.23,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-26"
     },
     "EC7AD099-E4DC-9200-E053-6C04A8C0E306": {
       "floor_area_m2": 72.0,
@@ -194994,13 +194301,6 @@
       "price_per_sqft": 214.38,
       "epc_match": "exact",
       "epc_date": "2018-01-31"
-    },
-    "09266DDB-E63E-AF90-E063-4704A8C02087": {
-      "floor_area_m2": 74.0,
-      "floor_area_sqft": 796.5,
-      "price_per_sqft": 259.89,
-      "epc_match": "fuzzy",
-      "epc_date": "2022-02-16"
     },
     "E2D14905-99B4-4C2D-E053-6B04A8C0422B": {
       "floor_area_m2": 140.0,
@@ -199929,13 +199229,6 @@
       "price_per_sqft": 449.79,
       "epc_match": "exact",
       "epc_date": "2017-01-11"
-    },
-    "D93B27B0-AE29-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 76.0,
-      "floor_area_sqft": 818.1,
-      "price_per_sqft": 268.92,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-16"
     },
     "D93B27B0-AE2D-3100-E053-6C04A8C08887": {
       "floor_area_m2": 51.0,
@@ -205061,13 +204354,6 @@
       "epc_match": "exact",
       "epc_date": "2021-07-30"
     },
-    "EA3278AA-0F38-2676-E053-6B04A8C015F8": {
-      "floor_area_m2": 102.0,
-      "floor_area_sqft": 1097.9,
-      "price_per_sqft": 496.4,
-      "epc_match": "exact",
-      "epc_date": "2022-04-15"
-    },
     "EA3278AA-0F3A-2676-E053-6B04A8C015F8": {
       "floor_area_m2": 70.0,
       "floor_area_sqft": 753.5,
@@ -209282,13 +208568,6 @@
       "epc_match": "exact",
       "epc_date": "2021-11-29"
     },
-    "0E082197-0AC8-5C09-E063-4704A8C0A10E": {
-      "floor_area_m2": 113.0,
-      "floor_area_sqft": 1216.3,
-      "price_per_sqft": 170.19,
-      "epc_match": "exact",
-      "epc_date": "2022-08-27"
-    },
     "01EB45EF-EECD-40F3-E063-4704A8C05FDE": {
       "floor_area_m2": 96.0,
       "floor_area_sqft": 1033.3,
@@ -212278,13 +211557,6 @@
       "epc_match": "exact",
       "epc_date": "2023-06-05"
     },
-    "12A8BAB6-4CCC-2125-E063-4804A8C08CC1": {
-      "floor_area_m2": 89.0,
-      "floor_area_sqft": 958.0,
-      "price_per_sqft": 276.62,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-02-16"
-    },
     "045A1898-C4C7-9A24-E063-4804A8C048EA": {
       "floor_area_m2": 80.0,
       "floor_area_sqft": 861.1,
@@ -215093,9 +214365,9 @@
       "epc_date": "2014-03-17"
     },
     "09266DDB-BC19-AF90-E063-4704A8C02087": {
-      "floor_area_m2": 93.0,
-      "floor_area_sqft": 1001.0,
-      "price_per_sqft": 218.28,
+      "floor_area_m2": 119.0,
+      "floor_area_sqft": 1280.9,
+      "price_per_sqft": 170.58,
       "epc_match": "exact",
       "epc_date": "2015-10-21"
     },
@@ -215567,13 +214839,6 @@
       "price_per_sqft": 391.76,
       "epc_match": "exact",
       "epc_date": "2022-10-20"
-    },
-    "FD226035-E91C-4CB7-E053-4804A8C00430": {
-      "floor_area_m2": 130.0,
-      "floor_area_sqft": 1399.3,
-      "price_per_sqft": 446.65,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-03"
     },
     "FD226035-E923-4CB7-E053-4804A8C00430": {
       "floor_area_m2": 180.0,
@@ -217997,13 +217262,6 @@
       "epc_match": "exact",
       "epc_date": "2017-10-20"
     },
-    "2ACACE8D-03DB-295E-E063-4804A8C0B0EB": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 263.94,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-08-24"
-    },
     "152AB733-E271-E651-E063-4704A8C061D9": {
       "floor_area_m2": 126.0,
       "floor_area_sqft": 1356.3,
@@ -218381,13 +217639,6 @@
       "price_per_sqft": 220.49,
       "epc_match": "exact",
       "epc_date": "2022-08-27"
-    },
-    "01EB45EF-EDD8-40F3-E063-4704A8C05FDE": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 209.34,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-09"
     },
     "01EB45EF-EDEC-40F3-E063-4704A8C05FDE": {
       "floor_area_m2": 53.0,
@@ -227643,13 +226894,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2022-09-23"
     },
-    "045A1898-92ED-9A24-E063-4804A8C048EA": {
-      "floor_area_m2": 102.0,
-      "floor_area_sqft": 1097.9,
-      "price_per_sqft": 116.13,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-27"
-    },
     "045A1898-9304-9A24-E063-4804A8C048EA": {
       "floor_area_m2": 75.0,
       "floor_area_sqft": 807.3,
@@ -230514,9 +229758,9 @@
       "epc_date": "2016-08-18"
     },
     "2131FCF5-FCB6-86E8-E063-4804A8C0372B": {
-      "floor_area_m2": 94.0,
-      "floor_area_sqft": 1011.8,
-      "price_per_sqft": 345.92,
+      "floor_area_m2": 122.0,
+      "floor_area_sqft": 1313.2,
+      "price_per_sqft": 266.52,
       "epc_match": "exact",
       "epc_date": "2022-09-26"
     },
@@ -238010,13 +237254,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2024-02-20"
     },
-    "402A3A66-1588-A7DF-E063-4804A8C0B80D": {
-      "floor_area_m2": 76.0,
-      "floor_area_sqft": 818.1,
-      "price_per_sqft": 196.55,
-      "epc_match": "exact",
-      "epc_date": "2023-12-19"
-    },
     "2D4D7608-EC73-BDF9-E063-4804A8C0672F": {
       "floor_area_m2": 114.0,
       "floor_area_sqft": 1227.1,
@@ -238471,13 +237708,6 @@
       "price_per_sqft": 300.73,
       "epc_match": "exact",
       "epc_date": "2015-11-03"
-    },
-    "3B5CE841-F39E-EE3A-E063-4804A8C0D6F1": {
-      "floor_area_m2": 81.0,
-      "floor_area_sqft": 871.9,
-      "price_per_sqft": 305.08,
-      "epc_match": "fuzzy",
-      "epc_date": "2024-07-03"
     },
     "3B5CE841-F3A6-EE3A-E063-4804A8C0D6F1": {
       "floor_area_m2": 102.0,
@@ -245912,13 +245142,6 @@
       "price_per_sqft": 263.74,
       "epc_match": "exact",
       "epc_date": "2019-07-03"
-    },
-    "34222872-8188-4D2B-E063-4704A8C07853": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 237.41,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-12-08"
     },
     "237B17FE-2CD8-22AC-E063-4804A8C0EA3A": {
       "floor_area_m2": 76.0,
@@ -254859,13 +254082,6 @@
       "epc_match": "exact",
       "epc_date": "2018-08-02"
     },
-    "42C129E4-CB5B-60A9-E063-4804A8C0C25D": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 277.1,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-17"
-    },
     "42C129E4-CB5E-60A9-E063-4804A8C0C25D": {
       "floor_area_m2": 122.0,
       "floor_area_sqft": 1313.2,
@@ -255909,13 +255125,6 @@
       "epc_match": "exact",
       "epc_date": "2024-10-03"
     },
-    "42C129E4-8B6A-60A9-E063-4804A8C0C25D": {
-      "floor_area_m2": 78.0,
-      "floor_area_sqft": 839.6,
-      "price_per_sqft": 262.03,
-      "epc_match": "exact",
-      "epc_date": "2024-08-28"
-    },
     "42C129E4-8B7F-60A9-E063-4804A8C0C25D": {
       "floor_area_m2": 73.0,
       "floor_area_sqft": 785.8,
@@ -256307,13 +255516,6 @@
       "price_per_sqft": 311.98,
       "epc_match": "exact",
       "epc_date": "2025-02-11"
-    },
-    "42C129E4-8BE2-60A9-E063-4804A8C0C25D": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 332.52,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-28"
     },
     "42C129E4-8639-60A9-E063-4804A8C0C25D": {
       "floor_area_m2": 102.0,
@@ -257238,13 +256440,6 @@
       "price_per_sqft": 176.95,
       "epc_match": "exact",
       "epc_date": "2025-09-18"
-    },
-    "50D10B84-3012-B8D0-E063-4704A8C08D98": {
-      "floor_area_m2": 67.0,
-      "floor_area_sqft": 721.2,
-      "price_per_sqft": 374.31,
-      "epc_match": "fuzzy",
-      "epc_date": "2025-02-23"
     },
     "5340B1C5-93DC-8052-E063-4804A8C06EE4": {
       "floor_area_m2": 53.0,
@@ -259632,13 +258827,6 @@
       "price_per_sqft": 296.5,
       "epc_match": "exact",
       "epc_date": "2025-03-08"
-    },
-    "4E75C29D-67B0-8922-E063-4804A8C094D0": {
-      "floor_area_m2": 117.0,
-      "floor_area_sqft": 1259.4,
-      "price_per_sqft": 414.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2024-07-26"
     },
     "44F406B6-8A89-1095-E063-4704A8C048D4": {
       "floor_area_m2": 67.0,
@@ -267250,11 +266438,11 @@
       "epc_date": "2022-09-28"
     },
     "5F5A685F-C03C-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 78.0,
-      "floor_area_sqft": 839.6,
-      "price_per_sqft": 238.21,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-22"
+      "floor_area_m2": 83.0,
+      "floor_area_sqft": 893.4,
+      "price_per_sqft": 223.86,
+      "epc_match": "exact",
+      "epc_date": "2014-12-11"
     },
     "3B5CE841-DE1F-EE3A-E063-4804A8C0D6F1": {
       "floor_area_m2": 139.0,
@@ -267361,6 +266549,13 @@
       "epc_match": "exact",
       "epc_date": "2024-07-18"
     },
+    "5F5A685F-C0D1-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 62.0,
+      "floor_area_sqft": 667.4,
+      "price_per_sqft": 239.74,
+      "epc_match": "exact",
+      "epc_date": "2015-11-03"
+    },
     "3B5CE841-DE72-EE3A-E063-4804A8C0D6F1": {
       "floor_area_m2": 75.0,
       "floor_area_sqft": 807.3,
@@ -267425,11 +266620,11 @@
       "epc_date": "2016-10-17"
     },
     "5F5A685F-C0EE-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 136.0,
-      "floor_area_sqft": 1463.9,
-      "price_per_sqft": 163.95,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-14"
+      "floor_area_m2": 118.0,
+      "floor_area_sqft": 1270.1,
+      "price_per_sqft": 188.96,
+      "epc_match": "exact",
+      "epc_date": "2014-02-11"
     },
     "3B5CE841-DEA9-EE3A-E063-4804A8C0D6F1": {
       "floor_area_m2": 67.0,
@@ -270105,13 +269300,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2019-06-18"
     },
-    "38EDC0C3-157B-0F63-E063-4704A8C00424": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 419.35,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-04-16"
-    },
     "38EDC0C3-1582-0F63-E063-4704A8C00424": {
       "floor_area_m2": 69.0,
       "floor_area_sqft": 742.7,
@@ -271133,13 +270321,6 @@
       "price_per_sqft": 241.55,
       "epc_match": "exact",
       "epc_date": "2016-09-08"
-    },
-    "34222872-7ED5-4D2B-E063-4704A8C07853": {
-      "floor_area_m2": 100.0,
-      "floor_area_sqft": 1076.4,
-      "price_per_sqft": 301.93,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-29"
     },
     "34222872-7ED7-4D2B-E063-4704A8C07853": {
       "floor_area_m2": 81.0,
@@ -274605,13 +273786,6 @@
       "price_per_sqft": 277.51,
       "epc_match": "exact",
       "epc_date": "2024-09-23"
-    },
-    "31C68072-0AEB-FEE3-E063-4804A8C04F37": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 225.81,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-08"
     },
     "31C68072-0AFC-FEE3-E063-4804A8C04F37": {
       "floor_area_m2": 71.0,
@@ -293675,11 +292849,11 @@
       "epc_date": "2026-06-12"
     },
     "5F5A685F-BFE8-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 69.0,
-      "floor_area_sqft": 742.7,
-      "price_per_sqft": 437.59,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-23"
+      "floor_area_m2": 77.0,
+      "floor_area_sqft": 828.8,
+      "price_per_sqft": 392.13,
+      "epc_match": "exact",
+      "epc_date": "2013-09-10"
     },
     "5F5A685F-BFF5-6453-E063-4804A8C065F1": {
       "floor_area_m2": 69.0,
@@ -293717,11 +292891,11 @@
       "epc_date": "2026-02-10"
     },
     "5F5A685F-A9FD-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 77.0,
-      "floor_area_sqft": 828.8,
-      "price_per_sqft": 283.54,
+      "floor_area_m2": 83.0,
+      "floor_area_sqft": 893.4,
+      "price_per_sqft": 263.04,
       "epc_match": "exact",
-      "epc_date": "2026-03-09"
+      "epc_date": "2014-07-08"
     },
     "5F5A685F-AC21-6453-E063-4804A8C065F1": {
       "floor_area_m2": 162.0,
@@ -293864,11 +293038,11 @@
       "epc_date": "2022-12-09"
     },
     "559C5AD5-14D8-AFE3-E063-4804A8C004A4": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 416.24,
+      "floor_area_m2": 59.0,
+      "floor_area_sqft": 635.1,
+      "price_per_sqft": 430.33,
       "epc_match": "exact",
-      "epc_date": "2010-09-26"
+      "epc_date": "2026-01-18"
     },
     "559C5AD5-14DD-AFE3-E063-4804A8C004A4": {
       "floor_area_m2": 92.0,
@@ -295158,13 +294332,6 @@
       "epc_match": "exact",
       "epc_date": "2025-02-28"
     },
-    "5F5A685F-BEFC-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 282.25,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-16"
-    },
     "5F5A685F-BF01-6453-E063-4804A8C065F1": {
       "floor_area_m2": 58.0,
       "floor_area_sqft": 624.3,
@@ -295215,11 +294382,11 @@
       "epc_date": "2022-04-14"
     },
     "5F5A685F-AB25-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 59.0,
-      "floor_area_sqft": 635.1,
-      "price_per_sqft": 289.48,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-29"
+      "floor_area_m2": 80.0,
+      "floor_area_sqft": 861.1,
+      "price_per_sqft": 213.51,
+      "epc_match": "exact",
+      "epc_date": "2010-09-09"
     },
     "5F5A685F-AB41-6453-E063-4804A8C065F1": {
       "floor_area_m2": 66.0,
@@ -295229,11 +294396,11 @@
       "epc_date": "2026-04-29"
     },
     "5F5A685F-AD66-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 59.0,
-      "floor_area_sqft": 635.1,
-      "price_per_sqft": 228.31,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-25"
+      "floor_area_m2": 77.0,
+      "floor_area_sqft": 828.8,
+      "price_per_sqft": 174.95,
+      "epc_match": "exact",
+      "epc_date": "2010-04-22"
     },
     "5F5A685F-AD6D-6453-E063-4804A8C065F1": {
       "floor_area_m2": 72.0,
@@ -295275,7 +294442,7 @@
       "floor_area_sqft": 925.7,
       "price_per_sqft": 270.07,
       "epc_match": "exact",
-      "epc_date": "2026-09-13"
+      "epc_date": "2016-09-12"
     },
     "5F5A685F-BF23-6453-E063-4804A8C065F1": {
       "floor_area_m2": 96.0,
@@ -295705,9 +294872,9 @@
       "epc_date": "2018-12-13"
     },
     "5F5A685F-BF8F-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 47.0,
-      "floor_area_sqft": 505.9,
-      "price_per_sqft": 632.54,
+      "floor_area_m2": 86.0,
+      "floor_area_sqft": 925.7,
+      "price_per_sqft": 345.68,
       "epc_match": "exact",
       "epc_date": "2026-05-04"
     },
@@ -296453,13 +295620,6 @@
       "epc_match": "exact",
       "epc_date": "2025-03-05"
     },
-    "4C1B673F-5B50-D8EA-E063-4704A8C0BF7D": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 300.79,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-06"
-    },
     "4C1B673F-5B5B-D8EA-E063-4704A8C0BF7D": {
       "floor_area_m2": 70.0,
       "floor_area_sqft": 753.5,
@@ -296538,11 +295698,11 @@
       "epc_date": "2025-10-19"
     },
     "5F5A685F-85B1-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 99.0,
-      "floor_area_sqft": 1065.6,
-      "price_per_sqft": 301.24,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-21"
+      "floor_area_m2": 103.0,
+      "floor_area_sqft": 1108.7,
+      "price_per_sqft": 289.53,
+      "epc_match": "exact",
+      "epc_date": "2008-11-17"
     },
     "5F5A685F-85B6-6453-E063-4804A8C065F1": {
       "floor_area_m2": 60.0,
@@ -296814,8 +295974,8 @@
       "floor_area_m2": 71.0,
       "floor_area_sqft": 764.2,
       "price_per_sqft": 235.54,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-10"
+      "epc_match": "exact",
+      "epc_date": "2020-07-03"
     },
     "5F5A685F-81D7-6453-E063-4804A8C065F1": {
       "floor_area_m2": 68.0,
@@ -296881,11 +296041,11 @@
       "epc_date": "2018-02-12"
     },
     "5F5A685F-8643-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 140.0,
-      "floor_area_sqft": 1506.9,
-      "price_per_sqft": 241.22,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-10"
+      "floor_area_m2": 131.0,
+      "floor_area_sqft": 1410.1,
+      "price_per_sqft": 257.78,
+      "epc_match": "exact",
+      "epc_date": "2010-07-27"
     },
     "5F5A685F-8646-6453-E063-4804A8C065F1": {
       "floor_area_m2": 90.0,
@@ -302361,13 +301521,6 @@
       "epc_match": "exact",
       "epc_date": "2010-12-03"
     },
-    "49B78529-B4EB-7921-E050-A8C063056E8D": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 290.33,
-      "epc_match": "exact",
-      "epc_date": "2016-12-15"
-    },
     "49B78529-B4ED-7921-E050-A8C063056E8D": {
       "floor_area_m2": 110.0,
       "floor_area_sqft": 1184.0,
@@ -302962,13 +302115,6 @@
       "price_per_sqft": 239.98,
       "epc_match": "fuzzy",
       "epc_date": "2008-12-02"
-    },
-    "3E0330EF-C3B6-8D89-E050-A8C062052140": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 224.51,
-      "epc_match": "exact",
-      "epc_date": "2016-05-20"
     },
     "2FD36065-321C-4BF8-E050-A8C0620562B1": {
       "floor_area_m2": 29.0,
@@ -319805,13 +318951,6 @@
       "epc_match": "exact",
       "epc_date": "2012-05-16"
     },
-    "453D27A2-B1E6-EF91-E050-A8C0630574D7": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 380.65,
-      "epc_match": "exact",
-      "epc_date": "2016-07-12"
-    },
     "453D27A2-B1E9-EF91-E050-A8C0630574D7": {
       "floor_area_m2": 47.0,
       "floor_area_sqft": 505.9,
@@ -319825,13 +318964,6 @@
       "price_per_sqft": 121.65,
       "epc_match": "exact",
       "epc_date": "2016-01-05"
-    },
-    "453D27A2-B1F2-EF91-E050-A8C0630574D7": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 380.65,
-      "epc_match": "exact",
-      "epc_date": "2016-07-12"
     },
     "453D27A2-B1F7-EF91-E050-A8C0630574D7": {
       "floor_area_m2": 49.0,
@@ -326329,13 +325461,6 @@
       "epc_match": "exact",
       "epc_date": "2016-04-28"
     },
-    "47844C7F-69F8-8986-E050-A8C063056488": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 290.33,
-      "epc_match": "exact",
-      "epc_date": "2016-07-12"
-    },
     "369DFB15-55A8-3A19-E050-A8C0620518C6": {
       "floor_area_m2": 95.0,
       "floor_area_sqft": 1022.6,
@@ -330129,13 +329254,6 @@
       "price_per_sqft": 266.85,
       "epc_match": "exact",
       "epc_date": "2013-04-25"
-    },
-    "369DFB15-5513-3A19-E050-A8C0620518C6": {
-      "floor_area_m2": 49.0,
-      "floor_area_sqft": 527.4,
-      "price_per_sqft": 240.8,
-      "epc_match": "exact",
-      "epc_date": "2009-05-07"
     },
     "369DFB15-5514-3A19-E050-A8C0620518C6": {
       "floor_area_m2": 99.0,
@@ -337164,13 +336282,6 @@
       "price_per_sqft": 329.17,
       "epc_match": "exact",
       "epc_date": "2017-01-05"
-    },
-    "50F18102-B754-9FD5-E050-A8C063054923": {
-      "floor_area_m2": 154.0,
-      "floor_area_sqft": 1657.6,
-      "price_per_sqft": 226.23,
-      "epc_match": "exact",
-      "epc_date": "2017-02-07"
     },
     "50F18102-B755-9FD5-E050-A8C063054923": {
       "floor_area_m2": 47.0,
@@ -345830,13 +344941,6 @@
       "price_per_sqft": 263.94,
       "epc_match": "fuzzy",
       "epc_date": "2016-10-13"
-    },
-    "61D8894D-9412-3DE6-E053-6C04A8C01207": {
-      "floor_area_m2": 49.0,
-      "floor_area_sqft": 527.4,
-      "price_per_sqft": 307.17,
-      "epc_match": "exact",
-      "epc_date": "2009-05-07"
     },
     "61D8894D-9413-3DE6-E053-6C04A8C01207": {
       "floor_area_m2": 108.0,
@@ -366587,9 +365691,9 @@
       "epc_date": "2017-05-25"
     },
     "5CF9903B-7D51-7F13-E053-6C04A8C074B1": {
-      "floor_area_m2": 142.0,
-      "floor_area_sqft": 1528.5,
-      "price_per_sqft": 235.53,
+      "floor_area_m2": 143.0,
+      "floor_area_sqft": 1539.2,
+      "price_per_sqft": 233.89,
       "epc_match": "exact",
       "epc_date": "2014-11-10"
     },
@@ -367159,13 +366263,6 @@
       "price_per_sqft": 180.92,
       "epc_match": "exact",
       "epc_date": "2016-10-05"
-    },
-    "50F18102-B787-9FD5-E050-A8C063054923": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 390.34,
-      "epc_match": "exact",
-      "epc_date": "2016-07-12"
     },
     "50F18102-B789-9FD5-E050-A8C063054923": {
       "floor_area_m2": 80.0,
@@ -369674,9 +368771,9 @@
       "epc_date": "2017-07-03"
     },
     "5F54B81C-B67B-2B45-E053-6B04A8C01FB0": {
-      "floor_area_m2": 174.0,
-      "floor_area_sqft": 1872.9,
-      "price_per_sqft": 98.78,
+      "floor_area_m2": 43.0,
+      "floor_area_sqft": 462.8,
+      "price_per_sqft": 399.74,
       "epc_match": "exact",
       "epc_date": "2012-01-17"
     },
@@ -370338,13 +369435,6 @@
       "epc_match": "exact",
       "epc_date": "2018-02-08"
     },
-    "726BF13A-5901-0A46-E053-6C04A8C01D0D": {
-      "floor_area_m2": 71.0,
-      "floor_area_sqft": 764.2,
-      "price_per_sqft": 307.51,
-      "epc_match": "exact",
-      "epc_date": "2013-09-06"
-    },
     "726BF13A-5AED-0A46-E053-6C04A8C01D0D": {
       "floor_area_m2": 63.0,
       "floor_area_sqft": 678.1,
@@ -370687,13 +369777,6 @@
       "price_per_sqft": 234.92,
       "epc_match": "fuzzy",
       "epc_date": "2009-12-03"
-    },
-    "726BF13A-592F-0A46-E053-6C04A8C01D0D": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 265.43,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-02-27"
     },
     "726BF13A-5941-0A46-E053-6C04A8C01D0D": {
       "floor_area_m2": 55.0,
@@ -372332,13 +371415,6 @@
       "price_per_sqft": 406.86,
       "epc_match": "exact",
       "epc_date": "2012-05-02"
-    },
-    "666758D6-8209-3363-E053-6B04A8C0D74E": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 226.98,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-10-16"
     },
     "666758D6-820C-3363-E053-6B04A8C0D74E": {
       "floor_area_m2": 80.0,
@@ -380544,13 +379620,6 @@
       "epc_match": "exact",
       "epc_date": "2012-11-06"
     },
-    "6DA08449-92AD-30F2-E053-6B04A8C05F3B": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 223.33,
-      "epc_match": "exact",
-      "epc_date": "2017-11-01"
-    },
     "6DA08449-92AE-30F2-E053-6B04A8C05F3B": {
       "floor_area_m2": 170.0,
       "floor_area_sqft": 1829.9,
@@ -383625,9 +382694,9 @@
       "epc_date": "2018-02-12"
     },
     "7011B109-0D39-8ED6-E053-6B04A8C075C1": {
-      "floor_area_m2": 40.0,
-      "floor_area_sqft": 430.6,
-      "price_per_sqft": 418.02,
+      "floor_area_m2": 35.0,
+      "floor_area_sqft": 376.7,
+      "price_per_sqft": 477.83,
       "epc_match": "exact",
       "epc_date": "2011-03-31"
     },
@@ -391058,13 +390127,6 @@
       "epc_match": "exact",
       "epc_date": "2012-08-14"
     },
-    "75050A84-B9A4-9A88-E053-6B04A8C02390": {
-      "floor_area_m2": 54.0,
-      "floor_area_sqft": 581.3,
-      "price_per_sqft": 390.07,
-      "epc_match": "exact",
-      "epc_date": "2015-04-17"
-    },
     "75050A84-B9A5-9A88-E053-6B04A8C02390": {
       "floor_area_m2": 73.0,
       "floor_area_sqft": 785.8,
@@ -391428,13 +390490,6 @@
       "price_per_sqft": 253.7,
       "epc_match": "exact",
       "epc_date": "2018-03-27"
-    },
-    "75050A84-BA03-9A88-E053-6B04A8C02390": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 308.2,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-05-27"
     },
     "75050A84-BA08-9A88-E053-6B04A8C02390": {
       "floor_area_m2": 87.0,
@@ -397380,9 +396435,9 @@
       "epc_date": "2012-11-18"
     },
     "80E1AA97-AD3C-7BF8-E053-6C04A8C00BF2": {
-      "floor_area_m2": 75.0,
-      "floor_area_sqft": 807.3,
-      "price_per_sqft": 241.55,
+      "floor_area_m2": 76.0,
+      "floor_area_sqft": 818.1,
+      "price_per_sqft": 238.36,
       "epc_match": "fuzzy",
       "epc_date": "2016-10-17"
     },
@@ -404560,13 +403615,6 @@
       "price_per_sqft": 260.63,
       "epc_match": "exact",
       "epc_date": "2018-02-20"
-    },
-    "85866A64-6234-143F-E053-6B04A8C06A15": {
-      "floor_area_m2": 71.0,
-      "floor_area_sqft": 764.2,
-      "price_per_sqft": 153.76,
-      "epc_match": "exact",
-      "epc_date": "2018-11-19"
     },
     "85866A64-627B-143F-E053-6B04A8C06A15": {
       "floor_area_m2": 90.0,
@@ -418120,13 +417168,6 @@
       "epc_match": "exact",
       "epc_date": "2011-03-07"
     },
-    "93E6821D-F76D-40FD-E053-6B04A8C0C1DF": {
-      "floor_area_m2": 102.0,
-      "floor_area_sqft": 1097.9,
-      "price_per_sqft": 270.97,
-      "epc_match": "exact",
-      "epc_date": "2019-01-03"
-    },
     "93E6821D-F76E-40FD-E053-6B04A8C0C1DF": {
       "floor_area_m2": 47.0,
       "floor_area_sqft": 505.9,
@@ -420058,13 +419099,6 @@
       "price_per_sqft": 407.36,
       "epc_match": "exact",
       "epc_date": "2011-02-03"
-    },
-    "8355F008-B1EE-55C5-E053-6B04A8C0D090": {
-      "floor_area_m2": 64.0,
-      "floor_area_sqft": 688.9,
-      "price_per_sqft": 348.38,
-      "epc_match": "exact",
-      "epc_date": "2010-09-15"
     },
     "8355F008-B1F0-55C5-E053-6B04A8C0D090": {
       "floor_area_m2": 61.0,
@@ -423964,13 +422998,6 @@
       "price_per_sqft": 418.82,
       "epc_match": "exact",
       "epc_date": "2019-07-30"
-    },
-    "9DBAD221-5F2D-6EB3-E053-6B04A8C0F257": {
-      "floor_area_m2": 64.0,
-      "floor_area_sqft": 688.9,
-      "price_per_sqft": 355.64,
-      "epc_match": "exact",
-      "epc_date": "2019-09-26"
     },
     "9DBAD221-5F2F-6EB3-E053-6B04A8C0F257": {
       "floor_area_m2": 119.0,
@@ -439442,13 +438469,6 @@
       "epc_match": "exact",
       "epc_date": "2010-07-05"
     },
-    "AC07BBCF-D8DD-0445-E053-6C04A8C01E31": {
-      "floor_area_m2": 62.0,
-      "floor_area_sqft": 667.4,
-      "price_per_sqft": 359.6,
-      "epc_match": "exact",
-      "epc_date": "2010-06-22"
-    },
     "AC07BBCF-D8DE-0445-E053-6C04A8C01E31": {
       "floor_area_m2": 78.0,
       "floor_area_sqft": 839.6,
@@ -442179,13 +441199,6 @@
       "epc_match": "exact",
       "epc_date": "2020-03-13"
     },
-    "B32EBB13-3F05-3C99-E053-6C04A8C09CA1": {
-      "floor_area_m2": 124.0,
-      "floor_area_sqft": 1334.7,
-      "price_per_sqft": 198.55,
-      "epc_match": "exact",
-      "epc_date": "2017-08-02"
-    },
     "B32EBB13-3F09-3C99-E053-6C04A8C09CA1": {
       "floor_area_m2": 93.0,
       "floor_area_sqft": 1001.0,
@@ -444614,13 +443627,6 @@
       "price_per_sqft": 320.95,
       "epc_match": "exact",
       "epc_date": "2019-11-14"
-    },
-    "A71375FD-A6D2-7576-E053-6C04A8C0462F": {
-      "floor_area_m2": 120.0,
-      "floor_area_sqft": 1291.7,
-      "price_per_sqft": 294.19,
-      "epc_match": "exact",
-      "epc_date": "2019-07-29"
     },
     "A71375FD-A6D3-7576-E053-6C04A8C0462F": {
       "floor_area_m2": 148.0,
@@ -449291,13 +448297,6 @@
       "epc_match": "exact",
       "epc_date": "2014-04-22"
     },
-    "A2479555-1CD8-74C7-E053-6B04A8C0887D": {
-      "floor_area_m2": 177.0,
-      "floor_area_sqft": 1905.2,
-      "price_per_sqft": 251.94,
-      "epc_match": "fuzzy",
-      "epc_date": "2016-05-16"
-    },
     "A2479555-1CD9-74C7-E053-6B04A8C0887D": {
       "floor_area_m2": 46.0,
       "floor_area_sqft": 495.1,
@@ -449481,9 +448480,9 @@
       "epc_date": "2017-05-31"
     },
     "A2479555-1D32-74C7-E053-6B04A8C0887D": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 335.47,
+      "floor_area_m2": 62.0,
+      "floor_area_sqft": 667.4,
+      "price_per_sqft": 486.96,
       "epc_match": "exact",
       "epc_date": "2019-06-19"
     },
@@ -456789,9 +455788,9 @@
       "epc_date": "2020-01-29"
     },
     "B82222EC-7FD5-6691-E053-6B04A8C02FB2": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 350.29,
+      "floor_area_m2": 53.0,
+      "floor_area_sqft": 570.5,
+      "price_per_sqft": 403.16,
       "epc_match": "exact",
       "epc_date": "2019-10-18"
     },
@@ -461499,13 +460498,6 @@
       "epc_match": "exact",
       "epc_date": "2017-06-07"
     },
-    "BA558B32-2CF5-76EF-E053-6B04A8C0B4B7": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 325.14,
-      "epc_match": "exact",
-      "epc_date": "2019-09-16"
-    },
     "BA558B32-2CF7-76EF-E053-6B04A8C0B4B7": {
       "floor_area_m2": 65.0,
       "floor_area_sqft": 699.7,
@@ -461624,13 +460616,6 @@
       "price_per_sqft": 269.04,
       "epc_match": "exact",
       "epc_date": "2018-02-06"
-    },
-    "BA558B32-2D29-76EF-E053-6B04A8C0B4B7": {
-      "floor_area_m2": 142.0,
-      "floor_area_sqft": 1528.5,
-      "price_per_sqft": 408.9,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-25"
     },
     "BA558B32-2D2A-76EF-E053-6B04A8C0B4B7": {
       "floor_area_m2": 175.0,
@@ -468415,13 +467400,6 @@
       "epc_match": "exact",
       "epc_date": "2015-04-14"
     },
-    "D93B27B0-4A92-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 67.0,
-      "floor_area_sqft": 721.2,
-      "price_per_sqft": 415.97,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-09"
-    },
     "D93B27B0-4A94-3100-E053-6C04A8C08887": {
       "floor_area_m2": 101.0,
       "floor_area_sqft": 1087.2,
@@ -469354,9 +468332,9 @@
       "epc_date": "2015-02-03"
     },
     "D93B27B0-4B44-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 93.0,
-      "floor_area_sqft": 1001.0,
-      "price_per_sqft": 284.72,
+      "floor_area_m2": 59.0,
+      "floor_area_sqft": 635.1,
+      "price_per_sqft": 448.75,
       "epc_match": "exact",
       "epc_date": "2011-05-12"
     },
@@ -469527,13 +468505,6 @@
       "price_per_sqft": 270.0,
       "epc_match": "fuzzy",
       "epc_date": "2021-07-07"
-    },
-    "D93B27B0-3B26-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 42.0,
-      "floor_area_sqft": 452.1,
-      "price_per_sqft": 334.0,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-21"
     },
     "D93B27B0-3B2C-3100-E053-6C04A8C08887": {
       "floor_area_m2": 105.0,
@@ -470619,13 +469590,6 @@
       "price_per_sqft": 401.51,
       "epc_match": "exact",
       "epc_date": "2021-04-15"
-    },
-    "D93B27B0-49D8-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 54.0,
-      "floor_area_sqft": 581.3,
-      "price_per_sqft": 360.4,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-04"
     },
     "D93B27B0-49DB-3100-E053-6C04A8C08887": {
       "floor_area_m2": 72.0,
@@ -474085,13 +473049,6 @@
       "epc_match": "exact",
       "epc_date": "2020-07-07"
     },
-    "CB0035E5-85BD-58AE-E053-6B04A8C091AF": {
-      "floor_area_m2": 46.0,
-      "floor_area_sqft": 495.1,
-      "price_per_sqft": 313.07,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-26"
-    },
     "CB0035E5-85BE-58AE-E053-6B04A8C091AF": {
       "floor_area_m2": 112.0,
       "floor_area_sqft": 1205.6,
@@ -474925,13 +473882,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2020-09-26"
     },
-    "1EAE3DF6-34CE-9EB1-E063-4704A8C09D02": {
-      "floor_area_m2": 73.0,
-      "floor_area_sqft": 785.8,
-      "price_per_sqft": 414.86,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-12"
-    },
     "CB0035E5-7A79-58AE-E053-6B04A8C091AF": {
       "floor_area_m2": 64.0,
       "floor_area_sqft": 688.9,
@@ -475415,13 +474365,6 @@
       "epc_match": "exact",
       "epc_date": "2019-02-20"
     },
-    "C8A3A575-DF43-0425-E053-6C04A8C0947B": {
-      "floor_area_m2": 68.0,
-      "floor_area_sqft": 731.9,
-      "price_per_sqft": 419.8,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-05"
-    },
     "C8A3A575-DF46-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 92.0,
       "floor_area_sqft": 990.3,
@@ -475632,13 +474575,6 @@
       "epc_match": "exact",
       "epc_date": "2019-02-15"
     },
-    "C8A3A575-D3D7-0425-E053-6C04A8C0947B": {
-      "floor_area_m2": 48.0,
-      "floor_area_sqft": 516.7,
-      "price_per_sqft": 396.75,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-05"
-    },
     "C8A3A575-D3DA-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 95.0,
       "floor_area_sqft": 1022.6,
@@ -475687,13 +474623,6 @@
       "price_per_sqft": 552.23,
       "epc_match": "fuzzy",
       "epc_date": "2021-03-09"
-    },
-    "C8A3A575-D3EE-0425-E053-6C04A8C0947B": {
-      "floor_area_m2": 108.0,
-      "floor_area_sqft": 1162.5,
-      "price_per_sqft": 251.18,
-      "epc_match": "exact",
-      "epc_date": "2019-07-18"
     },
     "C8A3A575-D3F6-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 114.0,
@@ -475862,13 +474791,6 @@
       "price_per_sqft": 334.45,
       "epc_match": "exact",
       "epc_date": "2020-07-20"
-    },
-    "C8A3A575-D432-0425-E053-6C04A8C0947B": {
-      "floor_area_m2": 92.0,
-      "floor_area_sqft": 990.3,
-      "price_per_sqft": 272.64,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-28"
     },
     "C8A3A575-D434-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 103.0,
@@ -477865,13 +476787,6 @@
       "epc_match": "exact",
       "epc_date": "2020-07-17"
     },
-    "C18F412A-8324-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 137.0,
-      "floor_area_sqft": 1474.7,
-      "price_per_sqft": 294.98,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-10"
-    },
     "C18F412A-8325-81A6-E053-6B04A8C0AD18": {
       "floor_area_m2": 61.0,
       "floor_area_sqft": 656.6,
@@ -478144,13 +477059,6 @@
       "price_per_sqft": 393.82,
       "epc_match": "exact",
       "epc_date": "2020-09-18"
-    },
-    "C18F412A-8369-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 67.0,
-      "floor_area_sqft": 721.2,
-      "price_per_sqft": 356.35,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-08"
     },
     "C8A3A575-D2DF-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 89.0,
@@ -478929,13 +477837,6 @@
       "epc_match": "exact",
       "epc_date": "2017-08-11"
     },
-    "C8A3A575-DEE4-0425-E053-6C04A8C0947B": {
-      "floor_area_m2": 120.0,
-      "floor_area_sqft": 1291.7,
-      "price_per_sqft": 362.6,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-02"
-    },
     "C8A3A575-DEE5-0425-E053-6C04A8C0947B": {
       "floor_area_m2": 95.0,
       "floor_area_sqft": 1022.6,
@@ -479559,13 +478460,6 @@
       "epc_match": "exact",
       "epc_date": "2020-09-16"
     },
-    "BC8936BB-3506-0E2C-E053-6C04A8C0DBF4": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 330.86,
-      "epc_match": "exact",
-      "epc_date": "2020-06-26"
-    },
     "BC8936BB-3532-0E2C-E053-6C04A8C0DBF4": {
       "floor_area_m2": 89.0,
       "floor_area_sqft": 958.0,
@@ -479621,13 +478515,6 @@
       "price_per_sqft": 404.6,
       "epc_match": "exact",
       "epc_date": "2013-09-06"
-    },
-    "BC8936BB-35BC-0E2C-E053-6C04A8C0DBF4": {
-      "floor_area_m2": 93.0,
-      "floor_area_sqft": 1001.0,
-      "price_per_sqft": 336.66,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-07"
     },
     "BC8936BB-35E9-0E2C-E053-6C04A8C0DBF4": {
       "floor_area_m2": 71.0,
@@ -481260,13 +480147,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2021-04-30"
     },
-    "D707E534-CE74-0AD9-E053-6B04A8C067CC": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 369.51,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-02"
-    },
     "D707E534-CE75-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 72.0,
       "floor_area_sqft": 775.0,
@@ -481764,13 +480644,6 @@
       "epc_match": "exact",
       "epc_date": "2020-11-09"
     },
-    "DE2D0CDF-554C-51EE-E053-6C04A8C00671": {
-      "floor_area_m2": 30.0,
-      "floor_area_sqft": 322.9,
-      "price_per_sqft": 557.45,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-14"
-    },
     "DE2D0CDF-5551-51EE-E053-6C04A8C00671": {
       "floor_area_m2": 62.0,
       "floor_area_sqft": 667.4,
@@ -481994,13 +480867,6 @@
       "price_per_sqft": 405.77,
       "epc_match": "exact",
       "epc_date": "2021-07-07"
-    },
-    "D707E534-BC9B-0AD9-E053-6B04A8C067CC": {
-      "floor_area_m2": 145.0,
-      "floor_area_sqft": 1560.8,
-      "price_per_sqft": 512.56,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-06"
     },
     "D707E534-BC9D-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 73.0,
@@ -484753,13 +483619,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2014-05-09"
     },
-    "D707E534-CD9C-0AD9-E053-6B04A8C067CC": {
-      "floor_area_m2": 80.0,
-      "floor_area_sqft": 861.1,
-      "price_per_sqft": 249.68,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-05"
-    },
     "D707E534-CD9D-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 110.0,
       "floor_area_sqft": 1184.0,
@@ -486818,13 +485677,6 @@
       "epc_match": "exact",
       "epc_date": "2020-02-27"
     },
-    "C3C3F9B5-56BC-362B-E053-6B04A8C03ACC": {
-      "floor_area_m2": 148.0,
-      "floor_area_sqft": 1593.1,
-      "price_per_sqft": 499.09,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-25"
-    },
     "C3C3F9B5-56C5-362B-E053-6B04A8C03ACC": {
       "floor_area_m2": 84.0,
       "floor_area_sqft": 904.2,
@@ -488211,13 +487063,6 @@
       "epc_match": "exact",
       "epc_date": "2021-03-22"
     },
-    "E073986A-D18C-2134-E053-6C04A8C0233B": {
-      "floor_area_m2": 115.0,
-      "floor_area_sqft": 1237.8,
-      "price_per_sqft": 290.84,
-      "epc_match": "exact",
-      "epc_date": "2020-09-19"
-    },
     "E073986A-D18E-2134-E053-6C04A8C0233B": {
       "floor_area_m2": 92.0,
       "floor_area_sqft": 990.3,
@@ -488659,13 +487504,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2019-06-15"
     },
-    "BEF7EBBE-9267-7A76-E053-6B04A8C092F7": {
-      "floor_area_m2": 121.0,
-      "floor_area_sqft": 1302.4,
-      "price_per_sqft": 253.38,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-10"
-    },
     "BEF7EBBE-9268-7A76-E053-6B04A8C092F7": {
       "floor_area_m2": 125.0,
       "floor_area_sqft": 1345.5,
@@ -488791,13 +487629,6 @@
       "price_per_sqft": 368.0,
       "epc_match": "exact",
       "epc_date": "2016-05-06"
-    },
-    "BEF7EBBE-9296-7A76-E053-6B04A8C092F7": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 445.16,
-      "epc_match": "exact",
-      "epc_date": "2016-07-12"
     },
     "BEF7EBBE-92A1-7A76-E053-6B04A8C092F7": {
       "floor_area_m2": 47.0,
@@ -490479,13 +489310,6 @@
       "epc_match": "exact",
       "epc_date": "2015-12-28"
     },
-    "CFC9085C-5147-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 89.0,
-      "floor_area_sqft": 958.0,
-      "price_per_sqft": 306.32,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-29"
-    },
     "CFC9085C-5148-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 99.0,
       "floor_area_sqft": 1065.6,
@@ -490541,13 +489365,6 @@
       "price_per_sqft": 309.36,
       "epc_match": "fuzzy",
       "epc_date": "2021-05-12"
-    },
-    "CFC9085C-5152-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 76.0,
-      "floor_area_sqft": 818.1,
-      "price_per_sqft": 409.49,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-07"
     },
     "CFC9085C-5154-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 89.0,
@@ -490618,13 +489435,6 @@
       "price_per_sqft": 334.67,
       "epc_match": "exact",
       "epc_date": "2013-09-11"
-    },
-    "CFC9085C-45FC-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 97.0,
-      "floor_area_sqft": 1044.1,
-      "price_per_sqft": 282.54,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-05"
     },
     "CFC9085C-4600-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 55.0,
@@ -490737,13 +489547,6 @@
       "price_per_sqft": 399.44,
       "epc_match": "exact",
       "epc_date": "2018-08-27"
-    },
-    "CFC9085C-516C-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 353.67,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-06"
     },
     "CFC9085C-516E-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 79.0,
@@ -490877,13 +489680,6 @@
       "price_per_sqft": 351.97,
       "epc_match": "fuzzy",
       "epc_date": "2016-08-24"
-    },
-    "CFC9085C-4628-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 123.0,
-      "floor_area_sqft": 1324.0,
-      "price_per_sqft": 296.45,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-10"
     },
     "CFC9085C-462F-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 71.0,
@@ -491192,13 +489988,6 @@
       "price_per_sqft": 497.66,
       "epc_match": "exact",
       "epc_date": "2014-04-10"
-    },
-    "CFC9085C-46A5-9A70-E053-6B04A8C09D6A": {
-      "floor_area_m2": 75.0,
-      "floor_area_sqft": 807.3,
-      "price_per_sqft": 291.09,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-11"
     },
     "CFC9085C-46A6-9A70-E053-6B04A8C09D6A": {
       "floor_area_m2": 62.0,
@@ -492383,13 +491172,6 @@
       "epc_match": "exact",
       "epc_date": "2020-09-17"
     },
-    "C3C3F9B5-6338-362B-E053-6B04A8C03ACC": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 295.78,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-10"
-    },
     "C3C3F9B5-633A-362B-E053-6B04A8C03ACC": {
       "floor_area_m2": 102.0,
       "floor_area_sqft": 1097.9,
@@ -493208,13 +491990,6 @@
       "price_per_sqft": 336.61,
       "epc_match": "exact",
       "epc_date": "2012-08-02"
-    },
-    "D4D42645-435E-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 399.86,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-10"
     },
     "D4D42645-435F-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 46.0,
@@ -496499,13 +495274,6 @@
       "epc_match": "exact",
       "epc_date": "2013-11-14"
     },
-    "C6209F5E-D68A-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 263.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-10"
-    },
     "C6209F5E-D68D-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 67.0,
       "floor_area_sqft": 721.2,
@@ -496996,13 +495764,6 @@
       "epc_match": "exact",
       "epc_date": "2013-10-12"
     },
-    "C6209F5E-D710-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 73.0,
-      "floor_area_sqft": 785.8,
-      "price_per_sqft": 318.15,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-23"
-    },
     "C6209F5E-D715-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 85.0,
       "floor_area_sqft": 914.9,
@@ -497093,13 +495854,6 @@
       "price_per_sqft": 558.06,
       "epc_match": "exact",
       "epc_date": "2018-07-30"
-    },
-    "D4D42645-3360-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 58.0,
-      "floor_area_sqft": 624.3,
-      "price_per_sqft": 360.67,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-05"
     },
     "D4D42645-3361-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 105.0,
@@ -497310,13 +496064,6 @@
       "price_per_sqft": 265.73,
       "epc_match": "fuzzy",
       "epc_date": "2020-06-01"
-    },
-    "C6209F5E-D758-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 124.0,
-      "floor_area_sqft": 1334.7,
-      "price_per_sqft": 445.79,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-15"
     },
     "C6209F5E-D759-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 90.0,
@@ -498396,13 +497143,6 @@
       "epc_match": "exact",
       "epc_date": "2018-11-13"
     },
-    "C6209F5E-E457-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 125.0,
-      "floor_area_sqft": 1345.5,
-      "price_per_sqft": 319.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-11"
-    },
     "D4D42645-430C-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 79.0,
       "floor_area_sqft": 850.3,
@@ -498584,13 +497324,6 @@
       "price_per_sqft": 615.56,
       "epc_match": "exact",
       "epc_date": "2021-06-29"
-    },
-    "D4D42645-4329-27F6-E053-6C04A8C0A572": {
-      "floor_area_m2": 100.0,
-      "floor_area_sqft": 1076.4,
-      "price_per_sqft": 260.22,
-      "epc_match": "exact",
-      "epc_date": "2013-07-18"
     },
     "D4D42645-432A-27F6-E053-6C04A8C0A572": {
       "floor_area_m2": 97.0,
@@ -499649,20 +498382,6 @@
       "epc_match": "exact",
       "epc_date": "2019-08-12"
     },
-    "C6209F5E-E508-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 364.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-19"
-    },
-    "C6209F5E-E509-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 146.0,
-      "floor_area_sqft": 1571.5,
-      "price_per_sqft": 367.8,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-06"
-    },
     "C6209F5E-E50A-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 86.0,
       "floor_area_sqft": 925.7,
@@ -499928,13 +498647,6 @@
       "price_per_sqft": 362.91,
       "epc_match": "exact",
       "epc_date": "2020-07-08"
-    },
-    "C6209F5E-E541-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 85.0,
-      "floor_area_sqft": 914.9,
-      "price_per_sqft": 278.72,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-22"
     },
     "C6209F5E-E542-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 124.0,
@@ -500902,13 +499614,6 @@
       "epc_match": "exact",
       "epc_date": "2016-04-12"
     },
-    "DBA933F8-F9EC-669D-E053-6B04A8C0AD56": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 346.17,
-      "epc_match": "exact",
-      "epc_date": "2016-07-12"
-    },
     "DBA933F8-F9EF-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 117.0,
       "floor_area_sqft": 1259.4,
@@ -501664,13 +500369,6 @@
       "price_per_sqft": 402.26,
       "epc_match": "exact",
       "epc_date": "2013-05-30"
-    },
-    "DBA933F8-FAD0-669D-E053-6B04A8C0AD56": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 438.62,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-08"
     },
     "DBA933F8-FAD1-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 87.0,
@@ -502904,13 +501602,6 @@
       "epc_match": "exact",
       "epc_date": "2010-10-25"
     },
-    "D22473F4-DC23-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 66.0,
-      "floor_area_sqft": 710.4,
-      "price_per_sqft": 365.99,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-27"
-    },
     "D22473F4-DC26-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 77.0,
       "floor_area_sqft": 828.8,
@@ -503155,13 +501846,6 @@
       "price_per_sqft": 457.4,
       "epc_match": "exact",
       "epc_date": "2016-06-13"
-    },
-    "D22473F4-DC36-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 82.0,
-      "floor_area_sqft": 882.6,
-      "price_per_sqft": 246.43,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-11"
     },
     "D22473F4-DC37-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 167.0,
@@ -503780,9 +502464,9 @@
       "epc_date": "2021-05-28"
     },
     "D22473F4-DC82-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 276.49,
+      "floor_area_m2": 87.0,
+      "floor_area_sqft": 936.5,
+      "price_per_sqft": 266.95,
       "epc_match": "exact",
       "epc_date": "2013-11-03"
     },
@@ -505074,13 +503758,6 @@
       "epc_match": "exact",
       "epc_date": "2013-04-24"
     },
-    "D22473F4-CB4B-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 394.14,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-12"
-    },
     "D22473F4-CB4D-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 103.0,
       "floor_area_sqft": 1108.7,
@@ -505206,13 +503883,6 @@
       "price_per_sqft": 209.49,
       "epc_match": "exact",
       "epc_date": "2016-10-09"
-    },
-    "D22473F4-DB20-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 293.37,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-22"
     },
     "D22473F4-DB21-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 52.0,
@@ -505878,13 +504548,6 @@
       "price_per_sqft": 342.67,
       "epc_match": "fuzzy",
       "epc_date": "2020-09-22"
-    },
-    "D22473F4-CBC2-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 74.0,
-      "floor_area_sqft": 796.5,
-      "price_per_sqft": 364.09,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-15"
     },
     "D22473F4-CBC4-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 88.0,
@@ -507223,13 +505886,6 @@
       "epc_match": "exact",
       "epc_date": "2020-07-10"
     },
-    "CD5A9DCB-7F53-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 296.62,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-19"
-    },
     "CD5A9DCB-7F55-310A-E053-6C04A8C00A1F": {
       "floor_area_m2": 49.0,
       "floor_area_sqft": 527.4,
@@ -507257,13 +505913,6 @@
       "price_per_sqft": 357.52,
       "epc_match": "exact",
       "epc_date": "2020-06-21"
-    },
-    "CD5A9DCB-8A77-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 98.0,
-      "floor_area_sqft": 1054.9,
-      "price_per_sqft": 233.2,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-13"
     },
     "CD5A9DCB-8A78-310A-E053-6C04A8C00A1F": {
       "floor_area_m2": 139.0,
@@ -507558,13 +506207,6 @@
       "price_per_sqft": 218.45,
       "epc_match": "exact",
       "epc_date": "2008-11-11"
-    },
-    "CD5A9DCB-8AA7-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 366.93,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-29"
     },
     "CD5A9DCB-8AA8-310A-E053-6C04A8C00A1F": {
       "floor_area_m2": 82.0,
@@ -508322,13 +506964,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2019-04-30"
     },
-    "CD5A9DCB-7E6E-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 247.56,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-09"
-    },
     "CD5A9DCB-7E6F-310A-E053-6C04A8C00A1F": {
       "floor_area_m2": 41.0,
       "floor_area_sqft": 441.3,
@@ -508853,13 +507488,6 @@
       "price_per_sqft": 213.99,
       "epc_match": "fuzzy",
       "epc_date": "2020-08-10"
-    },
-    "CD5A9DCB-7ED7-310A-E053-6C04A8C00A1F": {
-      "floor_area_m2": 52.0,
-      "floor_area_sqft": 559.7,
-      "price_per_sqft": 355.55,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-08"
     },
     "CD5A9DCB-7ED9-310A-E053-6C04A8C00A1F": {
       "floor_area_m2": 56.0,
@@ -510905,13 +509533,6 @@
       "epc_match": "exact",
       "epc_date": "2014-05-06"
     },
-    "C18F412A-763A-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 81.0,
-      "floor_area_sqft": 871.9,
-      "price_per_sqft": 286.73,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-29"
-    },
     "C18F412A-763E-81A6-E053-6B04A8C0AD18": {
       "floor_area_m2": 48.0,
       "floor_area_sqft": 516.7,
@@ -511360,13 +509981,6 @@
       "epc_match": "exact",
       "epc_date": "2011-12-15"
     },
-    "C18F412A-773A-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 191.0,
-      "floor_area_sqft": 2055.9,
-      "price_per_sqft": 491.27,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-03"
-    },
     "C18F412A-773E-81A6-E053-6B04A8C0AD18": {
       "floor_area_m2": 84.0,
       "floor_area_sqft": 904.2,
@@ -511527,13 +510141,6 @@
       "price_per_sqft": 426.33,
       "epc_match": "exact",
       "epc_date": "2020-09-14"
-    },
-    "C18F412A-7771-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 86.0,
-      "floor_area_sqft": 925.7,
-      "price_per_sqft": 734.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-27"
     },
     "C18F412A-7773-81A6-E053-6B04A8C0AD18": {
       "floor_area_m2": 87.0,
@@ -511912,13 +510519,6 @@
       "price_per_sqft": 316.97,
       "epc_match": "fuzzy",
       "epc_date": "2011-08-12"
-    },
-    "C18F412A-77CB-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 63.0,
-      "floor_area_sqft": 678.1,
-      "price_per_sqft": 457.16,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-25"
     },
     "D22473F4-DCA8-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 184.0,
@@ -513760,13 +512360,6 @@
       "price_per_sqft": 220.94,
       "epc_match": "fuzzy",
       "epc_date": "2021-04-04"
-    },
-    "E073986A-D1F9-2134-E053-6C04A8C0233B": {
-      "floor_area_m2": 73.0,
-      "floor_area_sqft": 785.8,
-      "price_per_sqft": 552.3,
-      "epc_match": "exact",
-      "epc_date": "2015-07-22"
     },
     "E073986A-D1FA-2134-E053-6C04A8C0233B": {
       "floor_area_m2": 79.0,
@@ -517975,13 +516568,6 @@
       "epc_match": "exact",
       "epc_date": "2015-04-27"
     },
-    "E2D14905-0317-4C2D-E053-6B04A8C0422B": {
-      "floor_area_m2": 78.0,
-      "floor_area_sqft": 839.6,
-      "price_per_sqft": 371.61,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-27"
-    },
     "E2D14905-0319-4C2D-E053-6B04A8C0422B": {
       "floor_area_m2": 87.0,
       "floor_area_sqft": 936.5,
@@ -518450,13 +517036,6 @@
       "price_per_sqft": 329.73,
       "epc_match": "exact",
       "epc_date": "2021-07-28"
-    },
-    "E2D14905-0124-4C2D-E053-6B04A8C0422B": {
-      "floor_area_m2": 148.0,
-      "floor_area_sqft": 1593.1,
-      "price_per_sqft": 455.09,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-18"
     },
     "E2D14905-0127-4C2D-E053-6B04A8C0422B": {
       "floor_area_m2": 89.0,
@@ -521503,13 +520082,6 @@
       "epc_match": "exact",
       "epc_date": "2014-11-04"
     },
-    "EED73E75-2F58-6AF3-E053-6C04A8C08ABA": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 411.91,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-20"
-    },
     "E53EDD2D-4F18-83EC-E053-6B04A8C03A59": {
       "floor_area_m2": 83.0,
       "floor_area_sqft": 893.4,
@@ -522090,13 +520662,6 @@
       "price_per_sqft": 304.47,
       "epc_match": "exact",
       "epc_date": "2016-04-27"
-    },
-    "E53EDD2D-5B78-83EC-E053-6B04A8C03A59": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 329.55,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-31"
     },
     "E53EDD2D-5B7A-83EC-E053-6B04A8C03A59": {
       "floor_area_m2": 89.0,
@@ -522995,9 +521560,9 @@
       "epc_date": "2019-11-14"
     },
     "EED73E75-2FE2-6AF3-E053-6C04A8C08ABA": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 475.18,
+      "floor_area_m2": 53.0,
+      "floor_area_sqft": 570.5,
+      "price_per_sqft": 546.89,
       "epc_match": "exact",
       "epc_date": "2019-10-18"
     },
@@ -526130,13 +524695,6 @@
       "epc_match": "exact",
       "epc_date": "2020-06-16"
     },
-    "EC7AD099-4BB9-9200-E053-6C04A8C0E306": {
-      "floor_area_m2": 93.0,
-      "floor_area_sqft": 1001.0,
-      "price_per_sqft": 574.43,
-      "epc_match": "fuzzy",
-      "epc_date": "2022-04-29"
-    },
     "EC7AD099-4BC0-9200-E053-6C04A8C0E306": {
       "floor_area_m2": 55.0,
       "floor_area_sqft": 592.0,
@@ -528341,13 +526899,6 @@
       "price_per_sqft": 362.55,
       "epc_match": "fuzzy",
       "epc_date": "2022-08-17"
-    },
-    "F3B6C197-C126-6E40-E053-6C04A8C0B3B4": {
-      "floor_area_m2": 154.0,
-      "floor_area_sqft": 1657.6,
-      "price_per_sqft": 325.77,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-01"
     },
     "F3B6C197-C127-6E40-E053-6C04A8C0B3B4": {
       "floor_area_m2": 37.0,
@@ -531114,13 +529665,6 @@
       "epc_match": "exact",
       "epc_date": "2016-01-28"
     },
-    "F3B6C197-C0E1-6E40-E053-6C04A8C0B3B4": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 283.87,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-18"
-    },
     "F3B6C197-C0E3-6E40-E053-6C04A8C0B3B4": {
       "floor_area_m2": 73.0,
       "floor_area_sqft": 785.8,
@@ -531330,13 +529874,6 @@
       "price_per_sqft": 345.98,
       "epc_match": "exact",
       "epc_date": "2015-04-15"
-    },
-    "F3B6C197-C0F8-6E40-E053-6C04A8C0B3B4": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 325.7,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-22"
     },
     "F3B6C197-C0FA-6E40-E053-6C04A8C0B3B4": {
       "floor_area_m2": 132.0,
@@ -533663,9 +532200,9 @@
       "epc_date": "2017-03-06"
     },
     "E2D14905-101D-4C2D-E053-6B04A8C0422B": {
-      "floor_area_m2": 174.0,
-      "floor_area_sqft": 1872.9,
-      "price_per_sqft": 128.12,
+      "floor_area_m2": 43.0,
+      "floor_area_sqft": 462.8,
+      "price_per_sqft": 518.47,
       "epc_match": "exact",
       "epc_date": "2012-01-17"
     },
@@ -536245,13 +534782,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2015-07-07"
     },
-    "E7B085FB-D005-7E31-E053-6C04A8C0E67F": {
-      "floor_area_m2": 96.0,
-      "floor_area_sqft": 1033.3,
-      "price_per_sqft": 438.4,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-12"
-    },
     "E7B085FB-D006-7E31-E053-6C04A8C0E67F": {
       "floor_area_m2": 124.0,
       "floor_area_sqft": 1334.7,
@@ -536456,9 +534986,9 @@
       "epc_date": "2012-04-04"
     },
     "E7B085FB-C33A-7E31-E053-6C04A8C0E67F": {
-      "floor_area_m2": 91.0,
-      "floor_area_sqft": 979.5,
-      "price_per_sqft": 419.09,
+      "floor_area_m2": 90.0,
+      "floor_area_sqft": 968.8,
+      "price_per_sqft": 423.72,
       "epc_match": "exact",
       "epc_date": "2022-05-17"
     },
@@ -537112,13 +535642,6 @@
       "price_per_sqft": 394.3,
       "epc_match": "exact",
       "epc_date": "2022-02-18"
-    },
-    "E7B085FB-D074-7E31-E053-6C04A8C0E67F": {
-      "floor_area_m2": 49.0,
-      "floor_area_sqft": 527.4,
-      "price_per_sqft": 456.96,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-26"
     },
     "E7B085FB-D078-7E31-E053-6C04A8C0E67F": {
       "floor_area_m2": 84.0,
@@ -539227,13 +537750,6 @@
       "epc_match": "exact",
       "epc_date": "2019-10-24"
     },
-    "D93B27B0-4B54-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 87.0,
-      "floor_area_sqft": 936.5,
-      "price_per_sqft": 245.6,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-06-14"
-    },
     "D93B27B0-4B5B-3100-E053-6C04A8C08887": {
       "floor_area_m2": 52.0,
       "floor_area_sqft": 559.7,
@@ -540039,13 +538555,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2021-02-21"
     },
-    "D93B27B0-3BCE-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 74.0,
-      "floor_area_sqft": 796.5,
-      "price_per_sqft": 326.43,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-08-12"
-    },
     "D93B27B0-3BD3-3100-E053-6C04A8C08887": {
       "floor_area_m2": 57.0,
       "floor_area_sqft": 613.5,
@@ -540403,13 +538912,6 @@
       "epc_match": "exact",
       "epc_date": "2022-07-11"
     },
-    "F16F63C5-AB16-0491-E053-6C04A8C032ED": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 301.37,
-      "epc_match": "exact",
-      "epc_date": "2016-05-20"
-    },
     "F16F63C5-A9EC-0491-E053-6C04A8C032ED": {
       "floor_area_m2": 105.0,
       "floor_area_sqft": 1130.2,
@@ -540572,9 +539074,9 @@
       "epc_date": "2021-09-10"
     },
     "E2D14905-113D-4C2D-E053-6B04A8C0422B": {
-      "floor_area_m2": 69.0,
-      "floor_area_sqft": 742.7,
-      "price_per_sqft": 353.44,
+      "floor_area_m2": 78.0,
+      "floor_area_sqft": 839.6,
+      "price_per_sqft": 312.65,
       "epc_match": "exact",
       "epc_date": "2013-12-09"
     },
@@ -541487,13 +539989,6 @@
       "price_per_sqft": 311.7,
       "epc_match": "fuzzy",
       "epc_date": "2021-05-12"
-    },
-    "E2D14905-110B-4C2D-E053-6B04A8C0422B": {
-      "floor_area_m2": 118.0,
-      "floor_area_sqft": 1270.1,
-      "price_per_sqft": 196.83,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-14"
     },
     "E2D14905-110C-4C2D-E053-6B04A8C0422B": {
       "floor_area_m2": 46.0,
@@ -543217,13 +541712,6 @@
       "epc_match": "exact",
       "epc_date": "2021-12-06"
     },
-    "EA3278A9-88A2-2676-E053-6B04A8C015F8": {
-      "floor_area_m2": 97.0,
-      "floor_area_sqft": 1044.1,
-      "price_per_sqft": 333.3,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-16"
-    },
     "EA3278A9-88A3-2676-E053-6B04A8C015F8": {
       "floor_area_m2": 84.0,
       "floor_area_sqft": 904.2,
@@ -544378,13 +542866,6 @@
       "price_per_sqft": 287.55,
       "epc_match": "exact",
       "epc_date": "2012-08-22"
-    },
-    "DE2D0CDF-5638-51EE-E053-6C04A8C00671": {
-      "floor_area_m2": 60.0,
-      "floor_area_sqft": 645.8,
-      "price_per_sqft": 303.5,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-06"
     },
     "DE2D0CDF-563E-51EE-E053-6C04A8C00671": {
       "floor_area_m2": 108.0,
@@ -545548,13 +544029,6 @@
       "epc_match": "exact",
       "epc_date": "2022-07-27"
     },
-    "F5E8B080-D870-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 100.0,
-      "floor_area_sqft": 1076.4,
-      "price_per_sqft": 413.42,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-11-22"
-    },
     "F5E8B080-D871-3A13-E053-6C04A8C060B7": {
       "floor_area_m2": 121.0,
       "floor_area_sqft": 1302.4,
@@ -545806,13 +544280,6 @@
       "price_per_sqft": 595.52,
       "epc_match": "fuzzy",
       "epc_date": "2017-03-01"
-    },
-    "F5E8B080-E577-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 115.0,
-      "floor_area_sqft": 1237.8,
-      "price_per_sqft": 424.95,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-08"
     },
     "F5E8B080-E578-3A13-E053-6C04A8C060B7": {
       "floor_area_m2": 77.0,
@@ -546765,13 +545232,6 @@
       "price_per_sqft": 596.84,
       "epc_match": "exact",
       "epc_date": "2015-01-05"
-    },
-    "F5E8B080-D79A-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 46.0,
-      "floor_area_sqft": 495.1,
-      "price_per_sqft": 403.96,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-10"
     },
     "F5E8B080-D7A1-3A13-E053-6C04A8C060B7": {
       "floor_area_m2": 41.0,
@@ -550952,13 +549412,6 @@
       "epc_match": "exact",
       "epc_date": "2023-03-04"
     },
-    "1061746D-A39E-3C34-E063-4804A8C0F9E7": {
-      "floor_area_m2": 121.0,
-      "floor_area_sqft": 1302.4,
-      "price_per_sqft": 427.1,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-13"
-    },
     "1061746D-A39F-3C34-E063-4804A8C0F9E7": {
       "floor_area_m2": 72.0,
       "floor_area_sqft": 775.0,
@@ -552163,13 +550616,6 @@
       "epc_match": "exact",
       "epc_date": "2014-10-13"
     },
-    "12A8BAB5-E885-2125-E063-4804A8C08CC1": {
-      "floor_area_m2": 115.0,
-      "floor_area_sqft": 1237.8,
-      "price_per_sqft": 343.35,
-      "epc_match": "exact",
-      "epc_date": "2023-05-18"
-    },
     "12A8BAB5-E886-2125-E063-4804A8C08CC1": {
       "floor_area_m2": 93.0,
       "floor_area_sqft": 1001.0,
@@ -552400,13 +550846,6 @@
       "price_per_sqft": 285.74,
       "epc_match": "exact",
       "epc_date": "2023-02-24"
-    },
-    "12A8BAB5-DD9D-2125-E063-4804A8C08CC1": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 366.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-19"
     },
     "12A8BAB5-DD9E-2125-E063-4804A8C08CC1": {
       "floor_area_m2": 143.0,
@@ -555208,13 +553647,6 @@
       "epc_match": "exact",
       "epc_date": "2013-10-04"
     },
-    "FFA361DA-8BB3-8A03-E053-4804A8C01F61": {
-      "floor_area_m2": 49.0,
-      "floor_area_sqft": 527.4,
-      "price_per_sqft": 407.66,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-24"
-    },
     "FFA361DA-8BB4-8A03-E053-4804A8C01F61": {
       "floor_area_m2": 57.0,
       "floor_area_sqft": 613.5,
@@ -557797,13 +556229,6 @@
       "price_per_sqft": 399.6,
       "epc_match": "exact",
       "epc_date": "2014-10-09"
-    },
-    "FD226035-897B-4CB7-E053-4804A8C00430": {
-      "floor_area_m2": 58.0,
-      "floor_area_sqft": 624.3,
-      "price_per_sqft": 320.36,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-18"
     },
     "FD226035-897E-4CB7-E053-4804A8C00430": {
       "floor_area_m2": 90.0,
@@ -561669,13 +560094,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2014-10-30"
     },
-    "045A1898-52E5-9A24-E063-4804A8C048EA": {
-      "floor_area_m2": 82.0,
-      "floor_area_sqft": 882.6,
-      "price_per_sqft": 294.58,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-22"
-    },
     "045A1898-52E6-9A24-E063-4804A8C048EA": {
       "floor_area_m2": 92.0,
       "floor_area_sqft": 990.3,
@@ -562452,13 +560870,6 @@
       "price_per_sqft": 441.75,
       "epc_match": "fuzzy",
       "epc_date": "2023-04-06"
-    },
-    "045A1898-534F-9A24-E063-4804A8C048EA": {
-      "floor_area_m2": 64.0,
-      "floor_area_sqft": 688.9,
-      "price_per_sqft": 449.99,
-      "epc_match": "exact",
-      "epc_date": "2019-09-26"
     },
     "045A1898-5350-9A24-E063-4804A8C048EA": {
       "floor_area_m2": 67.0,
@@ -568683,13 +567094,6 @@
       "epc_match": "exact",
       "epc_date": "2023-02-20"
     },
-    "01EB45EF-6B11-40F3-E063-4704A8C05FDE": {
-      "floor_area_m2": 55.0,
-      "floor_area_sqft": 592.0,
-      "price_per_sqft": 388.51,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-21"
-    },
     "01EB45EF-6B18-40F3-E063-4704A8C05FDE": {
       "floor_area_m2": 146.0,
       "floor_area_sqft": 1571.5,
@@ -570867,13 +569271,6 @@
       "epc_match": "exact",
       "epc_date": "2022-10-13"
     },
-    "01EB45EF-7616-40F3-E063-4704A8C05FDE": {
-      "floor_area_m2": 133.0,
-      "floor_area_sqft": 1431.6,
-      "price_per_sqft": 394.66,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-01"
-    },
     "01EB45EF-7618-40F3-E063-4704A8C05FDE": {
       "floor_area_m2": 118.0,
       "floor_area_sqft": 1270.1,
@@ -571517,13 +569914,6 @@
       "price_per_sqft": 405.1,
       "epc_match": "exact",
       "epc_date": "2023-08-02"
-    },
-    "09266DDB-86A5-AF90-E063-4704A8C02087": {
-      "floor_area_m2": 81.0,
-      "floor_area_sqft": 871.9,
-      "price_per_sqft": 453.03,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-29"
     },
     "09266DDB-86C7-AF90-E063-4704A8C02087": {
       "floor_area_m2": 90.0,
@@ -574374,13 +572764,6 @@
       "epc_match": "exact",
       "epc_date": "2011-03-15"
     },
-    "1775CCF6-DE71-38BA-E063-4704A8C05A7C": {
-      "floor_area_m2": 56.0,
-      "floor_area_sqft": 602.8,
-      "price_per_sqft": 447.83,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-17"
-    },
     "1775CCF6-DE76-38BA-E063-4704A8C05A7C": {
       "floor_area_m2": 71.0,
       "floor_area_sqft": 764.2,
@@ -574457,13 +572840,6 @@
       "price_per_sqft": 390.04,
       "epc_match": "exact",
       "epc_date": "2023-02-15"
-    },
-    "1775CCF6-DEA6-38BA-E063-4704A8C05A7C": {
-      "floor_area_m2": 49.0,
-      "floor_area_sqft": 527.4,
-      "price_per_sqft": 369.74,
-      "epc_match": "exact",
-      "epc_date": "2009-05-07"
     },
     "1775CCF6-DEB2-38BA-E063-4704A8C05A7C": {
       "floor_area_m2": 86.0,
@@ -575437,13 +573813,6 @@
       "price_per_sqft": 440.88,
       "epc_match": "fuzzy",
       "epc_date": "2016-06-21"
-    },
-    "06C9F487-269F-9388-E063-4804A8C0BD98": {
-      "floor_area_m2": 59.0,
-      "floor_area_sqft": 635.1,
-      "price_per_sqft": 464.49,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-02-23"
     },
     "06C9F487-26A0-9388-E063-4804A8C0BD98": {
       "floor_area_m2": 105.0,
@@ -577103,13 +575472,6 @@
       "price_per_sqft": 300.01,
       "epc_match": "exact",
       "epc_date": "2018-04-11"
-    },
-    "2131FCF5-AC8B-86E8-E063-4804A8C0372B": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 240.1,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-10-05"
     },
     "2131FCF5-AC8D-86E8-E063-4804A8C0372B": {
       "floor_area_m2": 86.0,
@@ -581206,13 +579568,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2021-03-30"
     },
-    "34222871-EDDC-4D2B-E063-4704A8C07853": {
-      "floor_area_m2": 99.0,
-      "floor_area_sqft": 1065.6,
-      "price_per_sqft": 330.33,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-12-22"
-    },
     "34222871-FA6B-4D2B-E063-4704A8C07853": {
       "floor_area_m2": 42.0,
       "floor_area_sqft": 452.1,
@@ -581506,13 +579861,6 @@
       "price_per_sqft": 510.28,
       "epc_match": "exact",
       "epc_date": "2024-04-22"
-    },
-    "34222871-FB26-4D2B-E063-4704A8C07853": {
-      "floor_area_m2": 48.0,
-      "floor_area_sqft": 516.7,
-      "price_per_sqft": 377.4,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-03-23"
     },
     "34222871-FB28-4D2B-E063-4704A8C07853": {
       "floor_area_m2": 95.0,
@@ -587205,13 +585553,6 @@
       "epc_match": "exact",
       "epc_date": "2017-01-23"
     },
-    "1EAE3DF6-33B3-9EB1-E063-4704A8C09D02": {
-      "floor_area_m2": 48.0,
-      "floor_area_sqft": 516.7,
-      "price_per_sqft": 367.72,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-09-13"
-    },
     "1EAE3DF6-33B4-9EB1-E063-4704A8C09D02": {
       "floor_area_m2": 105.0,
       "floor_area_sqft": 1130.2,
@@ -589725,13 +588066,6 @@
       "epc_match": "exact",
       "epc_date": "2015-06-10"
     },
-    "12A8BAB5-E896-2125-E063-4804A8C08CC1": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 486.62,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-04-19"
-    },
     "12A8BAB5-E898-2125-E063-4804A8C08CC1": {
       "floor_area_m2": 65.0,
       "floor_area_sqft": 699.7,
@@ -591797,13 +590131,6 @@
       "epc_match": "exact",
       "epc_date": "2014-11-20"
     },
-    "25E9DA80-6DB6-555E-E063-4704A8C066F2": {
-      "floor_area_m2": 54.0,
-      "floor_area_sqft": 581.3,
-      "price_per_sqft": 510.15,
-      "epc_match": "exact",
-      "epc_date": "2015-04-17"
-    },
     "25E9DA80-6DB7-555E-E063-4704A8C066F2": {
       "floor_area_m2": 78.0,
       "floor_area_sqft": 839.6,
@@ -591852,13 +590179,6 @@
       "price_per_sqft": 313.47,
       "epc_match": "exact",
       "epc_date": "2019-04-10"
-    },
-    "25E9DA80-6DC5-555E-E063-4704A8C066F2": {
-      "floor_area_m2": 102.0,
-      "floor_area_sqft": 1097.9,
-      "price_per_sqft": 343.38,
-      "epc_match": "exact",
-      "epc_date": "2019-01-03"
     },
     "25E9DA80-6DC6-555E-E063-4704A8C066F2": {
       "floor_area_m2": 63.0,
@@ -593392,13 +591712,6 @@
       "price_per_sqft": 197.42,
       "epc_match": "exact",
       "epc_date": "2024-02-16"
-    },
-    "2D4D7608-95F4-BDF9-E063-4804A8C0672F": {
-      "floor_area_m2": 42.0,
-      "floor_area_sqft": 452.1,
-      "price_per_sqft": 381.55,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-24"
     },
     "2D4D7608-95F7-BDF9-E063-4804A8C0672F": {
       "floor_area_m2": 55.0,
@@ -596766,13 +595079,6 @@
       "price_per_sqft": 297.85,
       "epc_match": "exact",
       "epc_date": "2023-03-03"
-    },
-    "1C3E72FD-D5D7-F410-E063-4804A8C0DFA6": {
-      "floor_area_m2": 64.0,
-      "floor_area_sqft": 688.9,
-      "price_per_sqft": 434.75,
-      "epc_match": "exact",
-      "epc_date": "2023-08-18"
     },
     "1C3E72FD-D5D8-F410-E063-4804A8C0DFA6": {
       "floor_area_m2": 60.0,
@@ -600742,13 +599048,6 @@
       "price_per_sqft": 948.24,
       "epc_match": "exact",
       "epc_date": "2024-05-23"
-    },
-    "2ACACE8C-9508-295E-E063-4804A8C0B0EB": {
-      "floor_area_m2": 80.0,
-      "floor_area_sqft": 861.1,
-      "price_per_sqft": 267.1,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-05"
     },
     "2ACACE8C-9509-295E-E063-4804A8C0B0EB": {
       "floor_area_m2": 97.0,
@@ -607267,13 +605566,6 @@
       "epc_match": "exact",
       "epc_date": "2025-03-21"
     },
-    "3DCCB7C9-9894-5B9D-E063-4704A8C0331E": {
-      "floor_area_m2": 104.0,
-      "floor_area_sqft": 1119.4,
-      "price_per_sqft": 281.4,
-      "epc_match": "exact",
-      "epc_date": "2017-11-01"
-    },
     "3DCCB7C9-9897-5B9D-E063-4704A8C0331E": {
       "floor_area_m2": 75.0,
       "floor_area_sqft": 807.3,
@@ -610235,13 +608527,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2025-07-24"
     },
-    "4777E0AE-5928-5D59-E063-4804A8C09F8E": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 346.94,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-10"
-    },
     "4777E0AE-5929-5D59-E063-4804A8C09F8E": {
       "floor_area_m2": 109.0,
       "floor_area_sqft": 1173.3,
@@ -610605,13 +608890,6 @@
       "price_per_sqft": 447.64,
       "epc_match": "exact",
       "epc_date": "2021-05-06"
-    },
-    "49E87C31-9705-591C-E063-4704A8C00C31": {
-      "floor_area_m2": 77.0,
-      "floor_area_sqft": 828.8,
-      "price_per_sqft": 411.14,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-12-21"
     },
     "49E87C31-9706-591C-E063-4704A8C00C31": {
       "floor_area_m2": 87.0,
@@ -615793,13 +614071,6 @@
       "epc_match": "exact",
       "epc_date": "2025-06-24"
     },
-    "44F406B6-18AA-1095-E063-4704A8C048D4": {
-      "floor_area_m2": 125.0,
-      "floor_area_sqft": 1345.5,
-      "price_per_sqft": 256.41,
-      "epc_match": "exact",
-      "epc_date": "2024-05-29"
-    },
     "44F406B6-18AC-1095-E063-4704A8C048D4": {
       "floor_area_m2": 96.0,
       "floor_area_sqft": 1033.3,
@@ -619952,9 +618223,9 @@
       "epc_date": "2024-04-05"
     },
     "402A3A65-8656-A7DF-E063-4804A8C0B80D": {
-      "floor_area_m2": 90.0,
-      "floor_area_sqft": 968.8,
-      "price_per_sqft": 404.19,
+      "floor_area_m2": 62.0,
+      "floor_area_sqft": 667.4,
+      "price_per_sqft": 586.73,
       "epc_match": "exact",
       "epc_date": "2019-06-19"
     },
@@ -620615,13 +618886,6 @@
       "price_per_sqft": 371.61,
       "epc_match": "exact",
       "epc_date": "2024-10-03"
-    },
-    "402A3A65-7881-A7DF-E063-4804A8C0B80D": {
-      "floor_area_m2": 33.0,
-      "floor_area_sqft": 355.2,
-      "price_per_sqft": 605.29,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-01-24"
     },
     "402A3A65-86D1-A7DF-E063-4804A8C0B80D": {
       "floor_area_m2": 86.0,
@@ -624459,13 +622723,6 @@
       "epc_match": "exact",
       "epc_date": "2020-03-19"
     },
-    "31C68071-C03B-FEE3-E063-4804A8C04F37": {
-      "floor_area_m2": 121.0,
-      "floor_area_sqft": 1302.4,
-      "price_per_sqft": 278.72,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-10"
-    },
     "31C68071-C03F-FEE3-E063-4804A8C04F37": {
       "floor_area_m2": 88.0,
       "floor_area_sqft": 947.2,
@@ -625607,13 +623864,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2022-12-19"
     },
-    "34222871-EEB2-4D2B-E063-4704A8C07853": {
-      "floor_area_m2": 86.0,
-      "floor_area_sqft": 925.7,
-      "price_per_sqft": 329.48,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-20"
-    },
     "34222871-EEB3-4D2B-E063-4704A8C07853": {
       "floor_area_m2": 136.0,
       "floor_area_sqft": 1463.9,
@@ -625949,13 +624199,6 @@
       "price_per_sqft": 279.57,
       "epc_match": "fuzzy",
       "epc_date": "2023-06-13"
-    },
-    "3B5CE841-65EF-EE3A-E063-4804A8C0D6F1": {
-      "floor_area_m2": 67.0,
-      "floor_area_sqft": 721.2,
-      "price_per_sqft": 388.24,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-01"
     },
     "3B5CE841-65F6-EE3A-E063-4804A8C0D6F1": {
       "floor_area_m2": 90.0,
@@ -635232,13 +633475,6 @@
       "epc_match": "exact",
       "epc_date": "2016-11-01"
     },
-    "42C129E4-2C80-60A9-E063-4804A8C0C25D": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 400.94,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-18"
-    },
     "42C129E4-2C88-60A9-E063-4804A8C0C25D": {
       "floor_area_m2": 96.0,
       "floor_area_sqft": 1033.3,
@@ -636120,13 +634356,6 @@
       "price_per_sqft": 398.17,
       "epc_match": "exact",
       "epc_date": "2020-08-16"
-    },
-    "42C129E4-2D50-60A9-E063-4804A8C0C25D": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 438.77,
-      "epc_match": "fuzzy",
-      "epc_date": "2025-02-13"
     },
     "42C129E4-2D59-60A9-E063-4804A8C0C25D": {
       "floor_area_m2": 178.0,
@@ -639390,13 +637619,6 @@
       "epc_match": "exact",
       "epc_date": "2023-06-02"
     },
-    "38EDC0C2-A3D6-0F63-E063-4704A8C00424": {
-      "floor_area_m2": 66.0,
-      "floor_area_sqft": 710.4,
-      "price_per_sqft": 394.14,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-27"
-    },
     "38EDC0C2-A3D7-0F63-E063-4704A8C00424": {
       "floor_area_m2": 167.0,
       "floor_area_sqft": 1797.6,
@@ -639459,13 +637681,6 @@
       "price_per_sqft": 448.55,
       "epc_match": "fuzzy",
       "epc_date": "2024-12-19"
-    },
-    "38EDC0C2-A3E0-0F63-E063-4704A8C00424": {
-      "floor_area_m2": 77.0,
-      "floor_area_sqft": 828.8,
-      "price_per_sqft": 325.77,
-      "epc_match": "fuzzy",
-      "epc_date": "2024-08-27"
     },
     "38EDC0C2-A3E1-0F63-E063-4704A8C00424": {
       "floor_area_m2": 64.0,
@@ -641693,13 +639908,6 @@
       "epc_match": "exact",
       "epc_date": "2015-12-21"
     },
-    "36A61A94-4CD7-DEF2-E063-4704A8C046AE": {
-      "floor_area_m2": 85.0,
-      "floor_area_sqft": 914.9,
-      "price_per_sqft": 338.83,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-22"
-    },
     "36A61A94-4CD8-DEF2-E063-4704A8C046AE": {
       "floor_area_m2": 79.0,
       "floor_area_sqft": 850.3,
@@ -642456,13 +640664,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2024-10-22"
     },
-    "5834E4E8-6E92-29C7-E063-4804A8C015BC": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 395.9,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-02"
-    },
     "5834E4E8-6E94-29C7-E063-4804A8C015BC": {
       "floor_area_m2": 33.0,
       "floor_area_sqft": 355.2,
@@ -642714,13 +640915,6 @@
       "price_per_sqft": 554.29,
       "epc_match": "exact",
       "epc_date": "2020-02-13"
-    },
-    "5834E4E8-6248-29C7-E063-4804A8C015BC": {
-      "floor_area_m2": 86.0,
-      "floor_area_sqft": 925.7,
-      "price_per_sqft": 685.97,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-27"
     },
     "5834E4E8-624A-29C7-E063-4804A8C015BC": {
       "floor_area_m2": 176.0,
@@ -645290,13 +643484,6 @@
       "price_per_sqft": 343.74,
       "epc_match": "exact",
       "epc_date": "2025-10-15"
-    },
-    "5CD70F5C-D23E-FB1F-E063-4704A8C08825": {
-      "floor_area_m2": 42.0,
-      "floor_area_sqft": 452.1,
-      "price_per_sqft": 425.79,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-21"
     },
     "5CD70F5C-D240-FB1F-E063-4704A8C08825": {
       "floor_area_m2": 86.0,
@@ -648375,8 +646562,8 @@
       "floor_area_m2": 111.0,
       "floor_area_sqft": 1194.8,
       "price_per_sqft": 238.53,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-21"
+      "epc_match": "exact",
+      "epc_date": "2010-08-12"
     },
     "5F5A685F-3F4D-6453-E063-4804A8C065F1": {
       "floor_area_m2": 91.0,
@@ -648609,6 +646796,13 @@
       "epc_match": "exact",
       "epc_date": "2025-10-31"
     },
+    "5F5A685F-3388-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 77.0,
+      "floor_area_sqft": 828.8,
+      "price_per_sqft": 488.66,
+      "epc_match": "exact",
+      "epc_date": "2009-06-26"
+    },
     "5F5A685F-3394-6453-E063-4804A8C065F1": {
       "floor_area_m2": 103.0,
       "floor_area_sqft": 1108.7,
@@ -648666,11 +646860,11 @@
       "epc_date": "2026-03-16"
     },
     "5F5A685F-33A5-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 93.0,
-      "floor_area_sqft": 1001.0,
-      "price_per_sqft": 294.71,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-20"
+      "floor_area_m2": 91.0,
+      "floor_area_sqft": 979.5,
+      "price_per_sqft": 301.17,
+      "epc_match": "exact",
+      "epc_date": "2009-08-26"
     },
     "5F5A685F-33A8-6453-E063-4804A8C065F1": {
       "floor_area_m2": 71.0,
@@ -648792,11 +646986,11 @@
       "epc_date": "2026-02-13"
     },
     "5F5A685F-33DA-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 436.53,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-26"
+      "floor_area_m2": 85.0,
+      "floor_area_sqft": 914.9,
+      "price_per_sqft": 426.28,
+      "epc_match": "exact",
+      "epc_date": "2010-10-27"
     },
     "5F5A685F-33DB-6453-E063-4804A8C065F1": {
       "floor_area_m2": 93.0,
@@ -648967,11 +647161,11 @@
       "epc_date": "2025-10-13"
     },
     "5F5A685F-3E0E-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 75.0,
-      "floor_area_sqft": 807.3,
-      "price_per_sqft": 389.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-04"
+      "floor_area_m2": 77.0,
+      "floor_area_sqft": 828.8,
+      "price_per_sqft": 379.77,
+      "epc_match": "exact",
+      "epc_date": "2010-03-18"
     },
     "5F5A685F-3E0F-6453-E063-4804A8C065F1": {
       "floor_area_m2": 71.0,
@@ -649042,6 +647236,13 @@
       "price_per_sqft": 467.48,
       "epc_match": "fuzzy",
       "epc_date": "2021-01-24"
+    },
+    "5F5A685F-3E21-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 50.0,
+      "floor_area_sqft": 538.2,
+      "price_per_sqft": 447.79,
+      "epc_match": "exact",
+      "epc_date": "2011-04-21"
     },
     "5F5A685F-3404-6453-E063-4804A8C065F1": {
       "floor_area_m2": 70.0,
@@ -649261,11 +647462,11 @@
       "epc_date": "2026-04-22"
     },
     "5F5A685F-3E38-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 46.0,
-      "floor_area_sqft": 495.1,
-      "price_per_sqft": 424.16,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-03-07"
+      "floor_area_m2": 42.0,
+      "floor_area_sqft": 452.1,
+      "price_per_sqft": 464.5,
+      "epc_match": "exact",
+      "epc_date": "2008-11-19"
     },
     "5F5A685F-3E3A-6453-E063-4804A8C065F1": {
       "floor_area_m2": 57.0,
@@ -649442,6 +647643,13 @@
       "epc_match": "exact",
       "epc_date": "2008-11-15"
     },
+    "5F5A685F-343C-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 141.0,
+      "floor_area_sqft": 1517.7,
+      "price_per_sqft": 424.99,
+      "epc_match": "exact",
+      "epc_date": "2018-02-19"
+    },
     "5F5A685F-343E-6453-E063-4804A8C065F1": {
       "floor_area_m2": 103.0,
       "floor_area_sqft": 1108.7,
@@ -649476,6 +647684,13 @@
       "price_per_sqft": 473.59,
       "epc_match": "exact",
       "epc_date": "2017-08-14"
+    },
+    "5F5A685F-3E4D-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 38.0,
+      "floor_area_sqft": 409.0,
+      "price_per_sqft": 611.25,
+      "epc_match": "exact",
+      "epc_date": "2010-01-29"
     },
     "5F5A685F-3E4F-6453-E063-4804A8C065F1": {
       "floor_area_m2": 82.0,
@@ -650164,18 +648379,18 @@
       "epc_date": "2021-02-17"
     },
     "5F5A685F-3EB9-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 85.0,
-      "floor_area_sqft": 914.9,
-      "price_per_sqft": 393.49,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-19"
+      "floor_area_m2": 102.0,
+      "floor_area_sqft": 1097.9,
+      "price_per_sqft": 327.9,
+      "epc_match": "exact",
+      "epc_date": "2009-08-06"
     },
     "5F5A685F-3EBA-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 56.0,
-      "floor_area_sqft": 602.8,
-      "price_per_sqft": 489.38,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-06"
+      "floor_area_m2": 55.0,
+      "floor_area_sqft": 592.0,
+      "price_per_sqft": 498.31,
+      "epc_match": "exact",
+      "epc_date": "2010-12-01"
     },
     "5F5A685F-3EBB-6453-E063-4804A8C065F1": {
       "floor_area_m2": 154.0,
@@ -650197,13 +648412,6 @@
       "price_per_sqft": 342.16,
       "epc_match": "fuzzy",
       "epc_date": "2020-08-14"
-    },
-    "5F5A685F-3EBE-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 82.0,
-      "floor_area_sqft": 882.6,
-      "price_per_sqft": 240.77,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-11"
     },
     "5F5A685F-3EBF-6453-E063-4804A8C065F1": {
       "floor_area_m2": 92.0,
@@ -650423,11 +648631,11 @@
       "epc_date": "2024-03-14"
     },
     "5F5A685F-3EDB-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 80.0,
-      "floor_area_sqft": 861.1,
-      "price_per_sqft": 319.36,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-25"
+      "floor_area_m2": 69.0,
+      "floor_area_sqft": 742.7,
+      "price_per_sqft": 370.27,
+      "epc_match": "exact",
+      "epc_date": "2010-02-26"
     },
     "5F5A685F-3EDD-6453-E063-4804A8C065F1": {
       "floor_area_m2": 72.0,
@@ -654387,7 +652595,7 @@
     "50D10B83-BF83-B8D0-E063-4704A8C08D98": {
       "floor_area_m2": 86.0,
       "floor_area_sqft": 925.7,
-      "price_per_sqft": 442.91,
+      "price_per_sqft": 486.12,
       "epc_match": "exact",
       "epc_date": "2018-04-05"
     },
@@ -657639,13 +655847,6 @@
       "epc_match": "exact",
       "epc_date": "2017-07-03"
     },
-    "4C1B673E-DD0B-D8EA-E063-4704A8C0BF7D": {
-      "floor_area_m2": 63.0,
-      "floor_area_sqft": 678.1,
-      "price_per_sqft": 449.79,
-      "epc_match": "exact",
-      "epc_date": "2025-08-04"
-    },
     "4C1B673E-DD0C-D8EA-E063-4704A8C0BF7D": {
       "floor_area_m2": 109.0,
       "floor_area_sqft": 1173.3,
@@ -657954,6 +656155,13 @@
       "epc_match": "exact",
       "epc_date": "2025-03-12"
     },
+    "5F5A685F-32BE-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 125.0,
+      "floor_area_sqft": 1345.5,
+      "price_per_sqft": 416.54,
+      "epc_match": "exact",
+      "epc_date": "2017-06-14"
+    },
     "5F5A685F-32C1-6453-E063-4804A8C065F1": {
       "floor_area_m2": 89.0,
       "floor_area_sqft": 958.0,
@@ -657995,13 +656203,6 @@
       "price_per_sqft": 381.13,
       "epc_match": "exact",
       "epc_date": "2025-03-15"
-    },
-    "5F5A685F-3EFF-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 356.93,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-31"
     },
     "5F5A685F-3F00-6453-E063-4804A8C065F1": {
       "floor_area_m2": 80.0,
@@ -658140,8 +656341,8 @@
       "floor_area_m2": 62.0,
       "floor_area_sqft": 667.4,
       "price_per_sqft": 543.9,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-09-20"
+      "epc_match": "exact",
+      "epc_date": "2011-01-27"
     },
     "5F5A685F-3F17-6453-E063-4804A8C065F1": {
       "floor_area_m2": 89.0,
@@ -658151,11 +656352,11 @@
       "epc_date": "2024-11-05"
     },
     "5F5A685F-3F18-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 99.0,
-      "floor_area_sqft": 1065.6,
-      "price_per_sqft": 347.22,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-23"
+      "floor_area_m2": 100.0,
+      "floor_area_sqft": 1076.4,
+      "price_per_sqft": 343.74,
+      "epc_match": "exact",
+      "epc_date": "2009-11-12"
     },
     "5F5A685F-3F1A-6453-E063-4804A8C065F1": {
       "floor_area_m2": 84.0,
@@ -658191,13 +656392,6 @@
       "price_per_sqft": 318.37,
       "epc_match": "exact",
       "epc_date": "2026-01-08"
-    },
-    "4E75C29D-2C18-8922-E063-4804A8C094D0": {
-      "floor_area_m2": 84.0,
-      "floor_area_sqft": 904.2,
-      "price_per_sqft": 119.32,
-      "epc_match": "exact",
-      "epc_date": "2016-05-20"
     },
     "4E75C29C-DB62-8922-E063-4804A8C094D0": {
       "floor_area_m2": 90.0,
@@ -659256,13 +657450,6 @@
       "epc_match": "exact",
       "epc_date": "2018-01-29"
     },
-    "4E75C29C-DB2D-8922-E063-4804A8C094D0": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 468.07,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-10"
-    },
     "4E75C29C-DB2E-8922-E063-4804A8C094D0": {
       "floor_area_m2": 85.0,
       "floor_area_sqft": 914.9,
@@ -660162,7 +658349,7 @@
     "5A7B802C-5A60-1886-E063-4704A8C021AE": {
       "floor_area_m2": 232.0,
       "floor_area_sqft": 2497.2,
-      "price_per_sqft": 466.72,
+      "price_per_sqft": 465.92,
       "epc_match": "exact",
       "epc_date": "2009-06-10"
     },
@@ -661887,13 +660074,6 @@
       "price_per_sqft": 440.8,
       "epc_match": "fuzzy",
       "epc_date": "2020-11-09"
-    },
-    "5A7B802C-5993-1886-E063-4704A8C021AE": {
-      "floor_area_m2": 112.0,
-      "floor_area_sqft": 1205.6,
-      "price_per_sqft": 262.94,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-12"
     },
     "5A7B802C-5998-1886-E063-4704A8C021AE": {
       "floor_area_m2": 114.0,
@@ -666887,9 +665067,9 @@
       "epc_date": "2008-11-13"
     },
     "39140479-A5BF-3206-E050-A8C063057647": {
-      "floor_area_m2": 94.0,
-      "floor_area_sqft": 1011.8,
-      "price_per_sqft": 215.46,
+      "floor_area_m2": 91.0,
+      "floor_area_sqft": 979.5,
+      "price_per_sqft": 222.56,
       "epc_match": "exact",
       "epc_date": "2015-12-10"
     },
@@ -671352,13 +669532,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2016-07-12"
     },
-    "404A5AF3-7C8E-CD2B-E050-A8C063055C7B": {
-      "floor_area_m2": 66.0,
-      "floor_area_sqft": 710.4,
-      "price_per_sqft": 144.99,
-      "epc_match": "exact",
-      "epc_date": "2015-02-22"
-    },
     "404A5AF3-7C8F-CD2B-E050-A8C063055C7B": {
       "floor_area_m2": 56.0,
       "floor_area_sqft": 602.8,
@@ -672452,9 +670625,9 @@
       "epc_date": "2015-10-06"
     },
     "404A5AF3-776B-CD2B-E050-A8C063055C7B": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 225.81,
+      "floor_area_m2": 70.0,
+      "floor_area_sqft": 753.5,
+      "price_per_sqft": 232.25,
       "epc_match": "exact",
       "epc_date": "2010-02-08"
     },
@@ -675188,13 +673361,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2016-02-03"
     },
-    "34428D7E-0D98-B86C-E050-A8C06205059C": {
-      "floor_area_m2": 55.0,
-      "floor_area_sqft": 592.0,
-      "price_per_sqft": 388.51,
-      "epc_match": "fuzzy",
-      "epc_date": "2015-11-14"
-    },
     "34428D7E-0D9F-B86C-E050-A8C06205059C": {
       "floor_area_m2": 50.0,
       "floor_area_sqft": 538.2,
@@ -676601,13 +674767,6 @@
       "price_per_sqft": 264.85,
       "epc_match": "exact",
       "epc_date": "2016-09-06"
-    },
-    "50F18103-0AA5-9FD5-E050-A8C063054923": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 434.05,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-05-03"
     },
     "50F18103-0895-9FD5-E050-A8C063054923": {
       "floor_area_m2": 89.0,
@@ -678365,13 +676524,6 @@
       "price_per_sqft": 232.24,
       "epc_match": "exact",
       "epc_date": "2017-08-17"
-    },
-    "5F54B81D-1C51-2B45-E053-6B04A8C01FB0": {
-      "floor_area_m2": 111.0,
-      "floor_area_sqft": 1194.8,
-      "price_per_sqft": 309.68,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-06-20"
     },
     "5F54B81D-1E6E-2B45-E053-6B04A8C01FB0": {
       "floor_area_m2": 163.0,
@@ -691645,20 +689797,6 @@
       "epc_match": "exact",
       "epc_date": "2009-08-03"
     },
-    "80E1AA98-160C-7BF8-E053-6C04A8C00BF2": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 343.0,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-11-14"
-    },
-    "80E1AA98-161B-7BF8-E053-6C04A8C00BF2": {
-      "floor_area_m2": 111.0,
-      "floor_area_sqft": 1194.8,
-      "price_per_sqft": 284.52,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-08-16"
-    },
     "80E1AA98-161E-7BF8-E053-6C04A8C00BF2": {
       "floor_area_m2": 94.0,
       "floor_area_sqft": 1011.8,
@@ -704693,13 +702831,6 @@
       "epc_match": "exact",
       "epc_date": "2019-02-01"
     },
-    "A2479555-4D0A-74C7-E053-6B04A8C0887D": {
-      "floor_area_m2": 96.0,
-      "floor_area_sqft": 1033.3,
-      "price_per_sqft": 106.46,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-07-05"
-    },
     "A2479555-4D0B-74C7-E053-6B04A8C0887D": {
       "floor_area_m2": 67.0,
       "floor_area_sqft": 721.2,
@@ -705084,13 +703215,6 @@
       "price_per_sqft": 402.58,
       "epc_match": "fuzzy",
       "epc_date": "2019-02-26"
-    },
-    "8CAC1318-3EBB-0253-E053-6B04A8C08E51": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 368.01,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-07-19"
     },
     "8CAC1318-3EC1-0253-E053-6B04A8C08E51": {
       "floor_area_m2": 88.0,
@@ -710110,13 +708234,6 @@
       "price_per_sqft": 409.57,
       "epc_match": "exact",
       "epc_date": "2020-05-14"
-    },
-    "D707E535-42CF-0AD9-E053-6B04A8C067CC": {
-      "floor_area_m2": 111.0,
-      "floor_area_sqft": 1194.8,
-      "price_per_sqft": 272.01,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-07-03"
     },
     "D707E535-42D0-0AD9-E053-6B04A8C067CC": {
       "floor_area_m2": 93.0,
@@ -719365,13 +717482,6 @@
       "epc_match": "exact",
       "epc_date": "2019-10-09"
     },
-    "D22473F5-5366-7B40-E053-6C04A8C0A630": {
-      "floor_area_m2": 52.0,
-      "floor_area_sqft": 559.7,
-      "price_per_sqft": 357.33,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-19"
-    },
     "D22473F5-5367-7B40-E053-6C04A8C0A630": {
       "floor_area_m2": 56.0,
       "floor_area_sqft": 602.8,
@@ -721038,13 +719148,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2015-04-14"
     },
-    "C18F412A-D0CF-81A6-E053-6B04A8C0AD18": {
-      "floor_area_m2": 134.0,
-      "floor_area_sqft": 1442.4,
-      "price_per_sqft": 606.63,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-11-05"
-    },
     "C18F412A-D0D2-81A6-E053-6B04A8C0AD18": {
       "floor_area_m2": 77.0,
       "floor_area_sqft": 828.8,
@@ -721975,13 +720078,6 @@
       "price_per_sqft": 242.57,
       "epc_match": "fuzzy",
       "epc_date": "2020-12-03"
-    },
-    "CB0035E5-CCB3-58AE-E053-6B04A8C091AF": {
-      "floor_area_m2": 37.0,
-      "floor_area_sqft": 398.3,
-      "price_per_sqft": 343.08,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-12"
     },
     "01EB45EF-BFCB-40F3-E063-4704A8C05FDE": {
       "floor_area_m2": 60.0,
@@ -723159,13 +721255,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2021-06-24"
     },
-    "D93B27B0-B8F3-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 87.0,
-      "floor_area_sqft": 936.5,
-      "price_per_sqft": 300.05,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-04"
-    },
     "D93B27B0-B8F8-3100-E053-6C04A8C08887": {
       "floor_area_m2": 73.0,
       "floor_area_sqft": 785.8,
@@ -723522,13 +721611,6 @@
       "price_per_sqft": 261.14,
       "epc_match": "fuzzy",
       "epc_date": "2017-07-28"
-    },
-    "F16F63C5-ABD4-0491-E053-6C04A8C032ED": {
-      "floor_area_m2": 181.0,
-      "floor_area_sqft": 1948.3,
-      "price_per_sqft": 248.93,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-29"
     },
     "DE2D0CDF-A805-51EE-E053-6C04A8C00671": {
       "floor_area_m2": 80.0,
@@ -725133,13 +723215,6 @@
       "epc_match": "exact",
       "epc_date": "2013-03-06"
     },
-    "FD226035-CEFA-4CB7-E053-4804A8C00430": {
-      "floor_area_m2": 76.0,
-      "floor_area_sqft": 818.1,
-      "price_per_sqft": 366.7,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-07"
-    },
     "FD226035-CF07-4CB7-E053-4804A8C00430": {
       "floor_area_m2": 108.0,
       "floor_area_sqft": 1162.5,
@@ -725644,13 +723719,6 @@
       "epc_match": "exact",
       "epc_date": "2012-03-08"
     },
-    "C3C3F9B5-BAB3-362B-E053-6B04A8C03ACC": {
-      "floor_area_m2": 145.0,
-      "floor_area_sqft": 1560.8,
-      "price_per_sqft": 352.38,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-21"
-    },
     "C3C3F9B5-BAB8-362B-E053-6B04A8C03ACC": {
       "floor_area_m2": 85.0,
       "floor_area_sqft": 914.9,
@@ -725692,13 +723760,6 @@
       "price_per_sqft": 359.63,
       "epc_match": "exact",
       "epc_date": "2014-05-14"
-    },
-    "C3C3F9B5-BAD2-362B-E053-6B04A8C03ACC": {
-      "floor_area_m2": 157.0,
-      "floor_area_sqft": 1689.9,
-      "price_per_sqft": 266.29,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-12-18"
     },
     "C3C3F9B5-BCD0-362B-E053-6B04A8C03ACC": {
       "floor_area_m2": 111.0,
@@ -727303,13 +725364,6 @@
       "epc_match": "exact",
       "epc_date": "2019-08-23"
     },
-    "E073986B-2BF5-2134-E053-6C04A8C0233B": {
-      "floor_area_m2": 74.0,
-      "floor_area_sqft": 796.5,
-      "price_per_sqft": 253.61,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-08"
-    },
     "E073986B-2C0F-2134-E053-6C04A8C0233B": {
       "floor_area_m2": 83.0,
       "floor_area_sqft": 893.4,
@@ -727778,13 +725832,6 @@
       "price_per_sqft": 247.75,
       "epc_match": "exact",
       "epc_date": "2020-07-22"
-    },
-    "D93B27B0-B46B-3100-E053-6C04A8C08887": {
-      "floor_area_m2": 160.0,
-      "floor_area_sqft": 1722.2,
-      "price_per_sqft": 412.26,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-13"
     },
     "D93B27B0-B473-3100-E053-6C04A8C08887": {
       "floor_area_m2": 87.0,
@@ -728927,13 +726974,6 @@
       "epc_match": "exact",
       "epc_date": "2015-07-06"
     },
-    "DBA933F9-5FA4-669D-E053-6B04A8C0AD56": {
-      "floor_area_m2": 70.0,
-      "floor_area_sqft": 753.5,
-      "price_per_sqft": 188.45,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-13"
-    },
     "DBA933F9-5FAB-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 180.0,
       "floor_area_sqft": 1937.5,
@@ -729017,13 +727057,6 @@
       "price_per_sqft": 252.32,
       "epc_match": "exact",
       "epc_date": "2015-05-05"
-    },
-    "DBA933F9-62F6-669D-E053-6B04A8C0AD56": {
-      "floor_area_m2": 88.0,
-      "floor_area_sqft": 947.2,
-      "price_per_sqft": 267.74,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-16"
     },
     "DBA933F9-6301-669D-E053-6B04A8C0AD56": {
       "floor_area_m2": 94.0,
@@ -731636,13 +729669,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2018-05-24"
     },
-    "C6209F5F-412E-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 161.0,
-      "floor_area_sqft": 1733.0,
-      "price_per_sqft": 490.48,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-02-01"
-    },
     "C6209F5F-412F-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 101.0,
       "floor_area_sqft": 1087.2,
@@ -731670,13 +729696,6 @@
       "price_per_sqft": 346.53,
       "epc_match": "exact",
       "epc_date": "2019-09-02"
-    },
-    "C6209F5F-3F30-295E-E053-6C04A8C0DDCC": {
-      "floor_area_m2": 95.0,
-      "floor_area_sqft": 1022.6,
-      "price_per_sqft": 366.71,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-10-27"
     },
     "C6209F5F-3F3A-295E-E053-6C04A8C0DDCC": {
       "floor_area_m2": 94.0,
@@ -732839,13 +730858,6 @@
       "price_per_sqft": 339.45,
       "epc_match": "exact",
       "epc_date": "2019-04-18"
-    },
-    "E073986B-2EE8-2134-E053-6C04A8C0233B": {
-      "floor_area_m2": 130.0,
-      "floor_area_sqft": 1399.3,
-      "price_per_sqft": 393.05,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-04-13"
     },
     "E073986B-2EEA-2134-E053-6C04A8C0233B": {
       "floor_area_m2": 81.0,
@@ -734849,13 +732861,6 @@
       "epc_match": "exact",
       "epc_date": "2021-08-24"
     },
-    "E53EDD2D-B0F8-83EC-E053-6B04A8C03A59": {
-      "floor_area_m2": 54.0,
-      "floor_area_sqft": 581.3,
-      "price_per_sqft": 568.55,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-27"
-    },
     "E53EDD2D-B106-83EC-E053-6B04A8C03A59": {
       "floor_area_m2": 58.0,
       "floor_area_sqft": 624.3,
@@ -735072,13 +733077,6 @@
       "price_per_sqft": 333.12,
       "epc_match": "exact",
       "epc_date": "2010-05-19"
-    },
-    "E53EDD2D-B401-83EC-E053-6B04A8C03A59": {
-      "floor_area_m2": 83.0,
-      "floor_area_sqft": 893.4,
-      "price_per_sqft": 447.39,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-04-08"
     },
     "E53EDD2D-B408-83EC-E053-6B04A8C03A59": {
       "floor_area_m2": 73.0,
@@ -738958,13 +736956,6 @@
       "epc_match": "exact",
       "epc_date": "2021-09-13"
     },
-    "F5E8B081-3ED3-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 236.35,
-      "epc_match": "fuzzy",
-      "epc_date": "2020-09-29"
-    },
     "152AB733-C7CC-E651-E063-4704A8C061D9": {
       "floor_area_m2": 92.0,
       "floor_area_sqft": 990.3,
@@ -739419,13 +737410,6 @@
       "price_per_sqft": 478.6,
       "epc_match": "exact",
       "epc_date": "2016-07-04"
-    },
-    "F5E8B081-3DC9-3A13-E053-6C04A8C060B7": {
-      "floor_area_m2": 292.0,
-      "floor_area_sqft": 3143.1,
-      "price_per_sqft": 419.97,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-12"
     },
     "F5E8B081-3DDD-3A13-E053-6C04A8C060B7": {
       "floor_area_m2": 222.0,
@@ -740574,13 +738558,6 @@
       "price_per_sqft": 351.91,
       "epc_match": "fuzzy",
       "epc_date": "2021-02-16"
-    },
-    "E7B085FC-30F0-7E31-E053-6C04A8C0E67F": {
-      "floor_area_m2": 177.0,
-      "floor_area_sqft": 1905.2,
-      "price_per_sqft": 472.39,
-      "epc_match": "exact",
-      "epc_date": "2019-07-11"
     },
     "F16F63C5-AA70-0491-E053-6C04A8C032ED": {
       "floor_area_m2": 93.0,
@@ -744075,13 +742052,6 @@
       "epc_match": "exact",
       "epc_date": "2018-03-08"
     },
-    "1061746D-FA92-3C34-E063-4804A8C0F9E7": {
-      "floor_area_m2": 79.0,
-      "floor_area_sqft": 850.3,
-      "price_per_sqft": 470.42,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-04-11"
-    },
     "1061746D-FA9B-3C34-E063-4804A8C0F9E7": {
       "floor_area_m2": 234.0,
       "floor_area_sqft": 2518.8,
@@ -744138,13 +742108,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2023-01-31"
     },
-    "1061746D-FAB4-3C34-E063-4804A8C0F9E7": {
-      "floor_area_m2": 65.0,
-      "floor_area_sqft": 699.7,
-      "price_per_sqft": 385.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-05-01"
-    },
     "1061746D-F851-3C34-E063-4804A8C0F9E7": {
       "floor_area_m2": 95.0,
       "floor_area_sqft": 1022.6,
@@ -744172,13 +742135,6 @@
       "price_per_sqft": 385.9,
       "epc_match": "fuzzy",
       "epc_date": "2023-02-24"
-    },
-    "1061746D-F876-3C34-E063-4804A8C0F9E7": {
-      "floor_area_m2": 89.0,
-      "floor_area_sqft": 958.0,
-      "price_per_sqft": 417.54,
-      "epc_match": "fuzzy",
-      "epc_date": "2022-07-22"
     },
     "1061746D-FAF3-3C34-E063-4804A8C0F9E7": {
       "floor_area_m2": 98.0,
@@ -745923,13 +743879,6 @@
       "epc_match": "exact",
       "epc_date": "2019-05-15"
     },
-    "09266DDB-BFA8-AF90-E063-4704A8C02087": {
-      "floor_area_m2": 61.0,
-      "floor_area_sqft": 656.6,
-      "price_per_sqft": 232.26,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-30"
-    },
     "09266DDB-BFA9-AF90-E063-4704A8C02087": {
       "floor_area_m2": 137.0,
       "floor_area_sqft": 1474.7,
@@ -746015,9 +743964,9 @@
       "epc_date": "2019-03-20"
     },
     "09266DDB-C016-AF90-E063-4704A8C02087": {
-      "floor_area_m2": 89.0,
-      "floor_area_sqft": 958.0,
-      "price_per_sqft": 250.52,
+      "floor_area_m2": 77.0,
+      "floor_area_sqft": 828.8,
+      "price_per_sqft": 289.58,
       "epc_match": "exact",
       "epc_date": "2014-02-04"
     },
@@ -746897,9 +744846,9 @@
       "epc_date": "2018-07-31"
     },
     "152AB733-C963-E651-E063-4704A8C061D9": {
-      "floor_area_m2": 97.0,
-      "floor_area_sqft": 1044.1,
-      "price_per_sqft": 234.65,
+      "floor_area_m2": 99.0,
+      "floor_area_sqft": 1065.6,
+      "price_per_sqft": 229.92,
       "epc_match": "exact",
       "epc_date": "2023-01-04"
     },
@@ -752062,13 +750011,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2022-09-08"
     },
-    "06C9F487-6472-9388-E063-4804A8C0BD98": {
-      "floor_area_m2": 52.0,
-      "floor_area_sqft": 559.7,
-      "price_per_sqft": 375.2,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-19"
-    },
     "06C9F487-6476-9388-E063-4804A8C0BD98": {
       "floor_area_m2": 104.0,
       "floor_area_sqft": 1119.4,
@@ -752482,13 +750424,6 @@
       "epc_match": "exact",
       "epc_date": "2023-08-23"
     },
-    "2131FCF6-014F-86E8-E063-4804A8C0372B": {
-      "floor_area_m2": 137.0,
-      "floor_area_sqft": 1474.7,
-      "price_per_sqft": 486.88,
-      "epc_match": "fuzzy",
-      "epc_date": "2023-11-07"
-    },
     "2131FCF6-037C-86E8-E063-4804A8C0372B": {
       "floor_area_m2": 96.0,
       "floor_area_sqft": 1033.3,
@@ -752663,13 +750598,6 @@
       "price_per_sqft": 163.19,
       "epc_match": "fuzzy",
       "epc_date": "2021-11-18"
-    },
-    "2131FCF6-03AC-86E8-E063-4804A8C0372B": {
-      "floor_area_m2": 69.0,
-      "floor_area_sqft": 742.7,
-      "price_per_sqft": 383.74,
-      "epc_match": "fuzzy",
-      "epc_date": "2018-11-16"
     },
     "2ACACE8C-D556-295E-E063-4804A8C0B0EB": {
       "floor_area_m2": 69.0,
@@ -754448,13 +752376,6 @@
       "price_per_sqft": 521.32,
       "epc_match": "exact",
       "epc_date": "2024-06-28"
-    },
-    "25E9DA80-CD57-555E-E063-4704A8C066F2": {
-      "floor_area_m2": 158.0,
-      "floor_area_sqft": 1700.7,
-      "price_per_sqft": 420.42,
-      "epc_match": "fuzzy",
-      "epc_date": "2017-09-15"
     },
     "25E9DA80-CD61-555E-E063-4704A8C066F2": {
       "floor_area_m2": 167.0,
@@ -759874,13 +757795,6 @@
       "epc_match": "exact",
       "epc_date": "2024-02-12"
     },
-    "237B17FD-F5E2-22AC-E063-4804A8C0EA3A": {
-      "floor_area_m2": 139.0,
-      "floor_area_sqft": 1496.2,
-      "price_per_sqft": 374.28,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-22"
-    },
     "237B17FD-F903-22AC-E063-4804A8C0EA3A": {
       "floor_area_m2": 94.0,
       "floor_area_sqft": 1011.8,
@@ -763535,13 +761449,6 @@
       "epc_match": "exact",
       "epc_date": "2025-06-27"
     },
-    "42C129E4-8ED5-60A9-E063-4804A8C0C25D": {
-      "floor_area_m2": 181.0,
-      "floor_area_sqft": 1948.3,
-      "price_per_sqft": 302.31,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-03-29"
-    },
     "42C129E4-8EDD-60A9-E063-4804A8C0C25D": {
       "floor_area_m2": 35.0,
       "floor_area_sqft": 376.7,
@@ -764313,9 +762220,9 @@
       "epc_date": "2024-05-10"
     },
     "44F406B6-6A96-1095-E063-4704A8C048D4": {
-      "floor_area_m2": 94.0,
-      "floor_area_sqft": 1011.8,
-      "price_per_sqft": 286.57,
+      "floor_area_m2": 91.0,
+      "floor_area_sqft": 979.5,
+      "price_per_sqft": 296.02,
       "epc_match": "exact",
       "epc_date": "2015-12-10"
     },
@@ -765431,13 +763338,6 @@
       "price_per_sqft": 384.76,
       "epc_match": "exact",
       "epc_date": "2020-03-23"
-    },
-    "3DCCB7C9-EFAF-5B9D-E063-4704A8C0331E": {
-      "floor_area_m2": 113.0,
-      "floor_area_sqft": 1216.3,
-      "price_per_sqft": 939.74,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-04-05"
     },
     "3DCCB7C9-EFB7-5B9D-E063-4704A8C0331E": {
       "floor_area_m2": 100.0,
@@ -767617,9 +765517,9 @@
       "epc_date": "2019-09-23"
     },
     "34222872-488C-4D2B-E063-4704A8C07853": {
-      "floor_area_m2": 85.0,
-      "floor_area_sqft": 914.9,
-      "price_per_sqft": 1311.62,
+      "floor_area_m2": 261.0,
+      "floor_area_sqft": 2809.4,
+      "price_per_sqft": 427.14,
       "epc_match": "exact",
       "epc_date": "2024-07-01"
     },
@@ -772305,13 +770205,6 @@
       "price_per_sqft": 602.1,
       "epc_match": "exact",
       "epc_date": "2021-06-22"
-    },
-    "5CD70F5D-2C6A-FB1F-E063-4704A8C08825": {
-      "floor_area_m2": 72.0,
-      "floor_area_sqft": 775.0,
-      "price_per_sqft": 348.39,
-      "epc_match": "fuzzy",
-      "epc_date": "2025-05-08"
     },
     "5CD70F5D-2CFB-FB1F-E063-4704A8C08825": {
       "floor_area_m2": 94.0,
@@ -777129,13 +775022,6 @@
       "epc_match": "fuzzy",
       "epc_date": "2022-11-23"
     },
-    "5CD70F5D-30D3-FB1F-E063-4704A8C08825": {
-      "floor_area_m2": 52.0,
-      "floor_area_sqft": 559.7,
-      "price_per_sqft": 416.29,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-27"
-    },
     "5CD70F5D-30D7-FB1F-E063-4704A8C08825": {
       "floor_area_m2": 91.0,
       "floor_area_sqft": 979.5,
@@ -778262,13 +776148,6 @@
       "price_per_sqft": 517.46,
       "epc_match": "exact",
       "epc_date": "2018-05-23"
-    },
-    "4E75C29D-2D9A-8922-E063-4804A8C094D0": {
-      "floor_area_m2": 68.0,
-      "floor_area_sqft": 731.9,
-      "price_per_sqft": 320.4,
-      "epc_match": "fuzzy",
-      "epc_date": "2019-01-10"
     },
     "4E75C29D-2D9E-8922-E063-4804A8C094D0": {
       "floor_area_m2": 66.0,
@@ -780699,6 +778578,13 @@
       "epc_match": "exact",
       "epc_date": "2025-11-20"
     },
+    "5F5A685F-882F-6453-E063-4804A8C065F1": {
+      "floor_area_m2": 56.0,
+      "floor_area_sqft": 602.8,
+      "price_per_sqft": 539.15,
+      "epc_match": "exact",
+      "epc_date": "2009-03-10"
+    },
     "50D10B83-FFB7-B8D0-E063-4704A8C08D98": {
       "floor_area_m2": 110.0,
       "floor_area_sqft": 1184.0,
@@ -780707,11 +778593,11 @@
       "epc_date": "2025-09-26"
     },
     "5F5A685F-8A2D-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 57.0,
-      "floor_area_sqft": 613.5,
-      "price_per_sqft": 326.0,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-05-05"
+      "floor_area_m2": 54.0,
+      "floor_area_sqft": 581.3,
+      "price_per_sqft": 344.06,
+      "epc_match": "exact",
+      "epc_date": "2011-03-18"
     },
     "5F5A685F-8A2F-6453-E063-4804A8C065F1": {
       "floor_area_m2": 75.0,
@@ -781174,13 +779060,6 @@
       "price_per_sqft": 442.13,
       "epc_match": "exact",
       "epc_date": "2025-03-07"
-    },
-    "5F5A685F-8B77-6453-E063-4804A8C065F1": {
-      "floor_area_m2": 42.0,
-      "floor_area_sqft": 452.1,
-      "price_per_sqft": 276.49,
-      "epc_match": "fuzzy",
-      "epc_date": "2021-01-28"
     },
     "5F5A685F-8B7F-6453-E063-4804A8C065F1": {
       "floor_area_m2": 86.0,

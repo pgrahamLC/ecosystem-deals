@@ -31,6 +31,8 @@ jobs:
           node-version: '22'
       - name: Test the collector
         run: node --test scripts/tenders/official.test.mjs
+      - name: Trust the certificate Public Contracts Scotland leaves out
+        run: bash scripts/tenders/pcs-cert.sh || echo 'Could not fetch it; Scottish notices may be missed this week'
       - name: Read the official notices
         run: node scripts/tenders/official.mjs
       - name: Commit the notices
@@ -39,6 +41,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/tenders/official.json
+          if [ -f data/tenders/history.json ]; then git add data/tenders/history.json; fi
           if git diff --cached --quiet; then echo 'No change'; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m 'data: refresh official tender notices'
           git pull --rebase origin "${GITHUB_REF_NAME}"

@@ -10,7 +10,7 @@
 
   const MAX_STEPS = 25;         // model calls per question: enough for a multi-step job (shortlist, simulate, compare, act)
   const MAX_MESSAGES = 100;     // start a fresh conversation after this many entries
-  const MAX_RESULT_CHARS = 24000;
+  const MAX_RESULT_CHARS = 32000;
   const MAX_CONVERSATION_CHARS = 900000;   // above this, older tool results are shortened before the next call
 
   const AREAS = {

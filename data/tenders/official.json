@@ -1,72 +1,41 @@
 {
- "source": "Find a Tender and Contracts Finder, official open data (Open Government Licence v3.0)",
- "fetched": "2026-12-07",
+ "source": "Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)",
+ "fetched": "2026-12-14",
  "window": {
-  "from": "2026-12-04",
-  "to": "2026-12-07"
+  "from": "2026-12-05",
+  "to": "2026-12-14"
  },
- "search": "Every notice published in the window, kept when its title or description mentions: temporary accommodation, emergency accommodation, supported accommodation, supported housing, supported lodgings, asylum accommodation, homeless accommodation, nightly paid accommodation, safe accommodation, move-on accommodation, private sector leasing, housing related support, accommodation based support. Regions: North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. A match is a lead to review, not a confirmed contract.",
+ "search": "Every notice published in the window, kept when its title or description mentions: temporary accommodation, emergency accommodation, supported accommodation, supported housing, supported lodgings, asylum accommodation, homeless accommodation, nightly paid accommodation, safe accommodation, move-on accommodation, private sector leasing, housing related support, accommodation based support, community accommodation, approved premises, hostel, refuge, housing first, bed and breakfast, hotel accommodation, supported living, leased accommodation, accommodation for young people. Regions: North East, North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. A match is a lead to review, not a confirmed contract.",
  "read": {
   "Find a Tender": {
-   "notices": 670,
-   "matched": 1,
+   "notices": 3002,
+   "matched": 17,
    "left_out": {
-    "outside our regions": 7,
-    "works or goods": 5,
-    "not a tender or award": 1
+    "works or goods": 15,
+    "outside our regions": 61
    },
-   "pages": 8,
+   "pages": 32,
    "complete": true
   },
   "Contracts Finder": {
-   "notices": 230,
-   "matched": 0,
+   "notices": 896,
+   "matched": 2,
    "left_out": {
-    "outside our regions": 1
+    "outside our regions": 3,
+    "business travel or events": 1
    },
-   "pages": 4,
+   "pages": 10,
    "complete": true
+  },
+  "Public Contracts Scotland": {
+   "notices": 0,
+   "matched": 0,
+   "left_out": {},
+   "pages": 3,
+   "complete": false
   }
  },
  "notices": [
-  {
-   "id": "108710-2026",
-   "ocid": "ocds-h6vhtk-07bd25",
-   "source": "Find a Tender",
-   "title": "Housing Related to Short Term Accommodation and Emergency Temporary Accommodation Barrow in furness",
-   "buyer": "Westmorland and Furness Council",
-   "value": 250264,
-   "published": "2026-11-16",
-   "updated": "2026-11-16T22:51:06Z",
-   "deadline": "2026-12-09",
-   "kind": "open",
-   "url": "https://www.find-tender.service.gov.uk/Notice/108710-2026",
-   "area": "Kendal",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "temporary accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85000000"
-   ],
-   "notice_type": "UK4",
-   "detail": {
-    "starts": "2027-04-01",
-    "ends": "2028-03-31",
-    "term_years": 1,
-    "max_end": "2029-03-31",
-    "max_term_years": 2,
-    "renewal": "one 12 month extension",
-    "procedure": "Below threshold - open competition",
-    "sme": true,
-    "summary": "The Key Service Aim is to support young people in need and reduce inequality, supporting the Council's priority for People as identified in the Council Plan; we will support everyone to start well, live well and age well."
-   },
-   "first_seen": "2026-12-07"
-  },
   {
    "id": "110142-2026",
    "ocid": "ocds-h6vhtk-07c04f",
@@ -107,47 +76,6 @@
     "vcse": true,
     "bid_via": "in-tendhost.co.uk",
     "summary": "The Council is seeking to procure Therapeutic Support Services for Child Victims of Domestic Abuse Residing in Safe Accommodation."
-   },
-   "first_seen": "2026-12-07"
-  },
-  {
-   "id": "112240-2026",
-   "ocid": "ocds-h6vhtk-077801",
-   "source": "Find a Tender",
-   "title": "Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service",
-   "buyer": "Knowsley Council",
-   "value": 2540000,
-   "published": "2026-11-26",
-   "updated": "2026-11-26T15:31:45Z",
-   "deadline": "2026-12-21",
-   "kind": "open",
-   "url": "https://www.find-tender.service.gov.uk/Notice/112240-2026",
-   "area": "Huyton",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "supported lodgings"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85311000"
-   ],
-   "detail": {
-    "starts": "2027-04-01",
-    "ends": "2032-03-31",
-    "term_years": 5,
-    "max_end": "2037-03-31",
-    "max_term_years": 10,
-    "renewal": "The Council may extend following the Contract Period for further periods of time of 12 months each up to a maximum of 60 months in aggregate (the \"Extension Per",
-    "award_due": "2027-01-25",
-    "procedure": "Open procedure",
-    "sme": true,
-    "vcse": true,
-    "bid_via": "the-chest.org.uk",
-    "next_tender": "2036-08-01",
-    "summary": "To provide suitable, safe and well supported live-in accommodation for young people aged 16-24 that enables focused recovery, reablement and progression to independence through the recruitment, training and support of appropriate Lodging Providers, referred to as Householders."
    },
    "first_seen": "2026-12-07"
   },
@@ -230,6 +158,48 @@
     "bid_via": "the-chest.org.uk",
     "next_tender": "2032-04-01",
     "summary": "Rochdale Borough Council, acting on behalf of itself and its partners, is seeking to establish an Open Framework for Prevention Accommodation and Housing Support Services aimed at preventing homelessness, promoting independence and improving housing outcomes for vulnerable residents."
+   },
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "116246-2026",
+   "ocid": "ocds-h6vhtk-077801",
+   "source": "Find a Tender",
+   "title": "Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service",
+   "buyer": "Knowsley Council",
+   "value": 2540000,
+   "published": "2026-12-08",
+   "updated": "2026-12-08T15:47:09Z",
+   "deadline": "2027-01-06",
+   "kind": "open",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116246-2026",
+   "area": "Huyton",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported lodgings",
+    "accommodation for young people"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85311000"
+   ],
+   "detail": {
+    "starts": "2027-04-01",
+    "ends": "2032-03-31",
+    "term_years": 5,
+    "max_end": "2037-03-31",
+    "max_term_years": 10,
+    "renewal": "The Council may extend following the Contract Period for further periods of time of 12 months each up to a maximum of 60 months in aggregate (the \"Extension Per",
+    "award_due": "2027-01-25",
+    "procedure": "Open procedure",
+    "sme": true,
+    "vcse": true,
+    "bid_via": "the-chest.org.uk",
+    "next_tender": "2036-08-01",
+    "summary": "To provide suitable, safe and well supported live-in accommodation for young people aged 16-24 that enables focused recovery, reablement and progression to independence through the recruitment, training and support of appropriate Lodging Providers, referred to as Householders."
    },
    "first_seen": "2026-12-07"
   },
@@ -379,6 +349,223 @@
    "first_seen": "2026-12-07"
   },
   {
+   "id": "117809-2026",
+   "ocid": "ocds-h6vhtk-07d0ff",
+   "source": "Find a Tender",
+   "title": "SOL30515 Younger Adult Residential and Nursing Care Framework",
+   "buyer": "Solihull Metropolitan Borough Council",
+   "value": 16000000,
+   "published": "2026-12-11",
+   "updated": "2026-12-11T15:55:33Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117809-2026",
+   "area": "Solihull",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85320000"
+   ],
+   "detail": {
+    "starts": "2028-04-01",
+    "ends": "2033-03-31",
+    "term_years": 5,
+    "max_end": "2036-03-31",
+    "max_term_years": 8,
+    "sme": true,
+    "vcse": true,
+    "summary": "This service provides residential and nursing care placements for adults aged 18-64 who have assessed eligible care and support needs that cannot be appropriately met through supported living, community-based services, or remaining in their own home and supports individuals with a range of complex…"
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "117021-2026",
+   "ocid": "ocds-h6vhtk-07cf4b",
+   "source": "Find a Tender",
+   "title": "Housing First - Expression of Interest",
+   "buyer": "Bristol City Council",
+   "value": null,
+   "published": "2026-12-10",
+   "updated": "2026-12-10T11:59:15Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117021-2026",
+   "area": "Bristol",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "housing first"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85310000",
+    "85320000"
+   ],
+   "detail": {
+    "starts": "2027-07-01",
+    "ends": "2029-03-31",
+    "term_years": 1.7,
+    "summary": "Expression of Interest event for Housing First support service – July 2027 to March 2029. Bristol City Council (BCC) wishes to test the level of market interest in providing a specialist Housing First (HF) service, which could support 55 individuals."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "116498-2026",
+   "ocid": "ocds-h6vhtk-07c4d9",
+   "source": "Find a Tender",
+   "title": "Family Temporary Accommodation - Preliminary Market Engagement",
+   "buyer": "Bristol City Council",
+   "value": null,
+   "published": "2026-12-09",
+   "updated": "2026-12-09T11:29:43Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116498-2026",
+   "area": "Bristol",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "70333000"
+   ],
+   "detail": {
+    "starts": "2027-04-30",
+    "ends": "2037-05-01",
+    "term_years": 10,
+    "sme": true,
+    "vcse": true,
+    "summary": "Bristol City Council is seeking views from the market on how it could secure around 250 self-contained family homes in Bristol for use as temporary accommodation, on terms that give the Council secured access for more than ten years."
+   },
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "115775-2026",
+   "ocid": "ocds-h6vhtk-07cca6",
+   "source": "Find a Tender",
+   "title": "First Step from the Street",
+   "buyer": "Liverpool City Council",
+   "value": null,
+   "published": "2026-12-07",
+   "updated": "2026-12-07T16:18:18Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115775-2026",
+   "area": "Liverpool",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "70333000",
+    "85320000"
+   ],
+   "detail": {
+    "starts": "2027-10-01",
+    "ends": "2029-09-30",
+    "term_years": 2,
+    "max_end": "2032-09-30",
+    "max_term_years": 5,
+    "sme": true,
+    "vcse": true,
+    "summary": "First Step from the Street will provide direct-access supported accommodation for single people who are rough sleeping or at immediate risk of rough sleeping. The service will comprise three distinct provisions: a male-only service, a female-only service, and a mixed-gender service."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "115622-2026",
+   "ocid": "ocds-h6vhtk-07cc51",
+   "source": "Find a Tender",
+   "title": "Nightly Paid Accommodation (NPA) and Longer-Term Housing Solutions",
+   "buyer": "Cornwall Council",
+   "value": 80000000,
+   "published": "2026-12-07",
+   "updated": "2026-12-07T13:32:55Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115622-2026",
+   "area": "Truro",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "emergency accommodation",
+    "nightly paid accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "55250000",
+    "55270000",
+    "55110000",
+    "70210000"
+   ],
+   "detail": {
+    "starts": "2028-04-01",
+    "ends": "2036-03-31",
+    "term_years": 8,
+    "sme": true,
+    "vcse": true,
+    "summary": "Project to develop and procure future arrangements for Nightly Paid Accommodation (NPA) and improve longer-term housing solutions for households to whom Cornwall Council owes a housing duty."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "115515-2026",
+   "ocid": "ocds-h6vhtk-07cc0f",
+   "source": "Find a Tender",
+   "title": "Supported Living & Residential Framework",
+   "buyer": "London Borough of Hackney",
+   "value": 3400000000,
+   "published": "2026-12-07",
+   "updated": "2026-12-07T11:35:53Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115515-2026",
+   "area": "London",
+   "region": "UKC",
+   "regions": [
+    "UKC",
+    "UKD",
+    "UKG",
+    "UKK"
+   ],
+   "matched": [
+    "supported living"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "detail": {
+    "starts": "2027-09-01",
+    "ends": "2030-09-30",
+    "term_years": 3.1,
+    "max_end": "2033-09-30",
+    "max_term_years": 6.1,
+    "sme": true,
+    "vcse": true,
+    "summary": "Hackney Council plan to tender for a social care framework. A social care framework is usually a large contract in the care sector, open to more than one supplier. They’re often split into smaller, more manageable categories called lots – another term for services."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
    "id": "112997-2026",
    "ocid": "ocds-h6vhtk-07c692",
    "source": "Find a Tender",
@@ -449,40 +636,6 @@
     "sme": true,
     "vcse": true,
     "summary": "This Request for Information (RFI) seeks evidence on the market’s ability to source, lease, manage and maintain suitable homes and deliver genuine, need led accommodation linked care, support or supervision."
-   },
-   "first_seen": "2026-12-07"
-  },
-  {
-   "id": "112212-2026",
-   "ocid": "ocds-h6vhtk-07c4d9",
-   "source": "Find a Tender",
-   "title": "Family Temporary Accommodation - Preliminary Market Engagement",
-   "buyer": "Bristol City Council",
-   "value": null,
-   "published": "2026-11-26",
-   "updated": "2026-11-26T15:07:04Z",
-   "deadline": null,
-   "kind": "pre-market",
-   "url": "https://www.find-tender.service.gov.uk/Notice/112212-2026",
-   "area": "Bristol",
-   "region": "UKK",
-   "regions": [
-    "UKK"
-   ],
-   "matched": [
-    "temporary accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "70333000"
-   ],
-   "detail": {
-    "starts": "2027-04-30",
-    "ends": "2037-05-01",
-    "term_years": 10,
-    "sme": true,
-    "vcse": true,
-    "summary": "Bristol City Council is seeking views from the market on how it could secure around 250 self-contained family homes in Bristol for use as temporary accommodation, on terms that give the Council secured access for more than ten years."
    },
    "first_seen": "2026-12-07"
   },
@@ -928,6 +1081,387 @@
     "summary": "Westmorland and Furness Council are seeking to commission a high-quality Domestic Abuse Supported Accommodation Service that provides safe, secure, and supportive accommodation-based services for individuals and families affected by domestic abuse."
    },
    "first_seen": "2026-12-07"
+  },
+  {
+   "id": "108710-2026",
+   "ocid": "ocds-h6vhtk-07bd25",
+   "source": "Find a Tender",
+   "title": "Housing Related to Short Term Accommodation and Emergency Temporary Accommodation Barrow in furness",
+   "buyer": "Westmorland and Furness Council",
+   "value": 250264,
+   "published": "2026-11-16",
+   "updated": "2026-11-16T22:51:06Z",
+   "deadline": "2026-12-09",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/108710-2026",
+   "area": "Kendal",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "notice_type": "UK4",
+   "detail": {
+    "starts": "2027-04-01",
+    "ends": "2028-03-31",
+    "term_years": 1,
+    "max_end": "2029-03-31",
+    "max_term_years": 2,
+    "renewal": "one 12 month extension",
+    "procedure": "Below threshold - open competition",
+    "sme": true,
+    "summary": "The Key Service Aim is to support young people in need and reduce inequality, supporting the Council's priority for People as identified in the Council Plan; we will support everyone to start well, live well and age well."
+   },
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "f9483c6c-2675-40be-a14e-935adf2a7f7c-923955",
+   "ocid": "ocds-b5fd17-826db082-242e-4266-b541-7087c0612f10",
+   "source": "Contracts Finder",
+   "title": "Portal Access Self Booking",
+   "buyer": "HOUSING OMBUDSMAN",
+   "value": 350000,
+   "published": "2026-12-08",
+   "updated": "2026-12-08T17:23:12Z",
+   "deadline": "2026-05-13",
+   "kind": "award",
+   "url": "https://www.contractsfinder.service.gov.uk/Notice/f9483c6c-2675-40be-a14e-935adf2a7f7c",
+   "area": "Preston",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "hotel accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "63512000",
+    "63516000",
+    "79997000"
+   ],
+   "suppliers": [
+    "Clarity Travel Limited"
+   ],
+   "awarded": "2026-05-14",
+   "detail": {
+    "starts": "2026-05-14",
+    "ends": "2029-05-13",
+    "term_years": 3,
+    "procedure": "Call-off from a framework agreement",
+    "summary": "Provision of comprehensive business travel management services, including transport booking and management (air, rail and taxis), hotel accommodation, group travel arrangements, traveller support and associated travel administration services."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "118373-2026",
+   "ocid": "ocds-h6vhtk-07d239",
+   "source": "Find a Tender",
+   "title": "NCC2066 Rough Sleepers Accommodation",
+   "buyer": "Northumberland County Council",
+   "value": null,
+   "published": "2026-12-14",
+   "updated": "2026-12-14T18:44:44Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118373-2026",
+   "area": "Morpeth",
+   "region": "UKC",
+   "regions": [
+    "UKC"
+   ],
+   "matched": [
+    "supported accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85000000"
+   ],
+   "suppliers": [
+    "THE CYRENIANS LTD"
+   ],
+   "detail": {
+    "procedure": "Below threshold - without competition",
+    "summary": "To commission the above provider to provide housing support workers in their accommodation to rough sleepers by offering supported accommodation."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "118177-2026",
+   "ocid": "ocds-h6vhtk-05439e",
+   "source": "Find a Tender",
+   "title": "Support for Victims of Modern Slavery (SVMS) Contract",
+   "buyer": "Home Office",
+   "value": null,
+   "published": "2026-12-14",
+   "updated": "2026-12-14T14:38:11Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118177-2026",
+   "area": "London",
+   "region": "UK",
+   "regions": [
+    "UK"
+   ],
+   "matched": [
+    "safe accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85312400",
+    "55250000",
+    "60140000",
+    "79111000"
+   ],
+   "suppliers": [
+    "THE SALVATION ARMY TRUSTEE COMPANY"
+   ],
+   "detail": {
+    "procedure": "Competitive flexible procedure",
+    "summary": "Modern Slavery is an umbrella term that encompasses human trafficking, slavery, servitude and forced or compulsory labour. It cruelly destroys the lives of victims who are exploited by criminals for profit, often in seemingly legitimate businesses."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "117765-2026",
+   "ocid": "ocds-h6vhtk-077cca",
+   "source": "Find a Tender",
+   "title": "Customer Care (Security) Services with Emergency Housing and Resettlement Service",
+   "buyer": "BLACKPOOL COASTAL HOUSING LIMITED",
+   "value": 1500000,
+   "published": "2026-12-11",
+   "updated": "2026-12-11T15:26:47Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117765-2026",
+   "area": "Blackpool",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "emergency accommodation",
+    "supported accommodation",
+    "homeless accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "79342300",
+    "79713000",
+    "79715000"
+   ],
+   "suppliers": [
+    "MPD FM LIMITED"
+   ],
+   "awarded": "2026-12-09",
+   "detail": {
+    "starts": "2027-03-13",
+    "ends": "2029-03-12",
+    "term_years": 2,
+    "max_end": "2032-03-12",
+    "max_term_years": 5,
+    "procedure": "Open procedure",
+    "summary": "This contract is not a security contract; it has a much wider scope. The Service Provider must have experience in dealing with vulnerable adults, families and young people with multi disadvantage and complex needs."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "117214-2026",
+   "ocid": "ocds-h6vhtk-06d51e",
+   "source": "Find a Tender",
+   "title": "A Foyer Provision",
+   "buyer": "Manchester City Council",
+   "value": 1450000,
+   "published": "2026-12-10",
+   "updated": "2026-12-10T15:08:51Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117214-2026",
+   "area": "Manchester",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85311000"
+   ],
+   "suppliers": [
+    "MOSSCARE ST. VINCENT'S HOUSING GROUP LIMITED"
+   ],
+   "awarded": "2026-12-09",
+   "detail": {
+    "starts": "2027-02-01",
+    "ends": "2032-01-31",
+    "term_years": 5,
+    "procedure": "Open procedure",
+    "summary": "Manchester City Council is commissioning a short-term supported accommodation service for young people aged 16-25 who are homeless, at risk of homelessness, or transitioning from care."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "117100-2026",
+   "ocid": "ocds-h6vhtk-04f82e",
+   "source": "Find a Tender",
+   "title": "Temporary Accommodation Framework",
+   "buyer": "Wolverhampton City Council",
+   "value": null,
+   "published": "2026-12-10",
+   "updated": "2026-12-10T13:24:44Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117100-2026",
+   "area": "Wolverhampton",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "suppliers": [
+    "CENTENNIAL PROPERTY LIMITED",
+    "EXCLUSIVE HOUSING SOLUTIONS LIMITED",
+    "MARSTON & HEATH LIMITED",
+    "RENT CONNECT HOUSING LIMITED",
+    "RNEYZ HOUSING LIMITED",
+    "UNITY HOUSING GROUP LTD"
+   ],
+   "detail": {
+    "procedure": "Open procedure",
+    "summary": "The Housing Act 1996 part VII (as amended by the 2002 Homelessness Act) requires all councils to ensure that interim accommodation is available to homeless households seeking assistance under the homeless legislation and, if a statutory homeless duty is accepted, that provision of temporary…"
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "116937-2026",
+   "ocid": "ocds-h6vhtk-068aaa",
+   "source": "Find a Tender",
+   "title": "Refugee Accommodation Based Support",
+   "buyer": "Gloucestershire County Council",
+   "value": null,
+   "published": "2026-12-10",
+   "updated": "2026-12-10T10:35:08Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116937-2026",
+   "area": "Gloucester",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "housing related support",
+    "accommodation based support"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85311000"
+   ],
+   "suppliers": [
+    "CARING FOR COMMUNITIES AND PEOPLE"
+   ],
+   "detail": {
+    "procedure": "Below threshold - unknown",
+    "summary": "The service is to deliver good quality, short-term accommodation-based housing related support to refugees granted Leave to Remain (formal Home Office permission to live and work in the UK)."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "116290-2026",
+   "ocid": "ocds-h6vhtk-066960",
+   "source": "Find a Tender",
+   "title": "WP4181 Contract for the delivery of Domestic Abuse Safe Accommodation",
+   "buyer": "Walsall Council",
+   "value": 1400000,
+   "published": "2026-12-08",
+   "updated": "2026-12-08T16:18:45Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116290-2026",
+   "area": "Walsall",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "safe accommodation",
+    "refuge"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85000000"
+   ],
+   "suppliers": [
+    "GreenSquareAccord Limited"
+   ],
+   "awarded": "2026-12-08",
+   "detail": {
+    "starts": "2027-01-01",
+    "ends": "2028-12-31",
+    "term_years": 2,
+    "max_end": "2030-12-31",
+    "max_term_years": 4,
+    "procedure": "Direct award",
+    "summary": "The contract provides safe accommodation and specialist support for victims of domestic abuse and their children, enabling the Council to meet its statutory duties under the Domestic Abuse Act 2021."
+   },
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "115852-2026",
+   "ocid": "ocds-h6vhtk-06b233",
+   "source": "Find a Tender",
+   "title": "Community Drug and Alcohol Services",
+   "buyer": "Cornwall Council",
+   "value": null,
+   "published": "2026-12-08",
+   "updated": "2026-12-08T07:48:21Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115852-2026",
+   "area": "Truro",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "housing related support"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85100000"
+   ],
+   "suppliers": [
+    "Via Community Ltd",
+    "We are with you"
+   ],
+   "lot_suppliers": {
+    "Lot 1": [
+     "Via Community Ltd"
+    ],
+    "Lot 2": [
+     "We are with you"
+    ]
+   },
+   "detail": {
+    "lots": 2,
+    "procedure": "Open procedure",
+    "summary": "Cornwall Council is procuring community drug and alcohol services across Cornwall and the Isles of Scilly in accordance with the Health Care Services (Provider Selection Regime) Regulations 2023, using the Competitive Process."
+   },
+   "first_seen": "2026-12-14"
   },
   {
    "id": "115269-2026",
