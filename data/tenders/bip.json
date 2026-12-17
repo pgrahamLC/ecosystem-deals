@@ -1,23 +1,8 @@
 {
  "source": "BiP Tracker (BI Platform), indexed notices",
- "fetched": "2026-12-14",
- "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 14 Dec 2026, plus notices published or amended 10 to 14 Dec 2026, on top of the 10 Dec 2026 pull, which read 10 Sep to 10 Dec 2026; three older notices are carried over from earlier checks. Awards were checked for every closed tender. Unrelated hits (fleet, highways, catering, works, security, care-only and support-only services), buyers outside our regions and buyers far from our eight areas (for example Cumbria, Cornwall and Shropshire) removed by hand. One UK-wide notice (the Home Office asylum accommodation market engagement) is not placed in an area and is left out.",
+ "fetched": "2026-12-17",
+ "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 17 Dec 2026, plus notices published or amended 14 to 17 Dec 2026, on top of the 10 and 14 Dec 2026 pulls, which read 10 Sep to 14 Dec 2026; three older notices are carried over from earlier checks. Awards were checked for every closed tender. Unrelated hits (fleet, highways, catering, works, security, care-only and support-only services), buyers outside our regions and buyers far from our eight areas (for example Cumbria, Cornwall and Shropshire) removed by hand. One UK-wide notice (the Home Office asylum accommodation market engagement) is not placed in an area and is left out.",
  "notices": [
-  {
-   "id": 6041258648,
-   "title": "Year-round Welcome Centre",
-   "buyer": "City Of Edinburgh Council",
-   "value": null,
-   "published": "2026-11-13",
-   "amended": null,
-   "deadline": "2026-12-14",
-   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6041258648?utm_source=mcp",
-   "area": "Edinburgh",
-   "region": "UKM",
-   "kind": "open",
-   "framework": null,
-   "note": "Short-stay accommodation and support for people sleeping rough. One provider, three years from 1 Apr 2027."
-  },
   {
    "id": 6045034102,
    "title": "High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
@@ -362,6 +347,21 @@
    "kind": "pre-market",
    "framework": null,
    "note": ""
+  },
+  {
+   "id": 6041258648,
+   "title": "Year-round Welcome Centre",
+   "buyer": "City Of Edinburgh Council",
+   "value": null,
+   "published": "2026-11-13",
+   "amended": null,
+   "deadline": "2026-12-14",
+   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6041258648?utm_source=mcp",
+   "area": "Edinburgh",
+   "region": "UKM",
+   "kind": "closed",
+   "framework": null,
+   "note": "Short-stay accommodation and support for people sleeping rough. One provider, three years from 1 Apr 2027."
   },
   {
    "id": 6044478233,
