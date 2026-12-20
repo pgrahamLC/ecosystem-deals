@@ -1,16 +1,16 @@
 # Auction collection
 
-Checked: 2026-12-19T21:25:46.912Z
+Checked: 2026-12-20T05:11:46.173Z
 
-Fresh: 821; stale: 650; commercial lots are kept and tagged, not dropped.
+Fresh: 796; stale: 675; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
 - Manchester: 258
-- Glasgow: 109
+- Glasgow: 107
 - Edinburgh: 25
 - Bristol: 61
 - Cheltenham: 41
-- Liverpool: 160
+- Liverpool: 137
 - Cheshire: 85
 - Birmingham: 82
 
@@ -22,7 +22,7 @@ Fresh: 821; stale: 650; commercial lots are kept and tagged, not dropped.
 - **Auction House Cheshire, Staffordshire and Shropshire**: live; 72 lots (Cheshire 44, Liverpool 23, Manchester 5); tags Auction 72. Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/336246: HTTP 404: https://online.auctionhouse.co.uk/lot/details/efc2b6a5-e7e4-4113-a69a-5d59fd9a1e6e; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335984: HTTP 404: https://online.auctionhouse.co.uk/lot/details/c0dd8c9a-6132-4233-bc25-a725899cd74f; Detail failed https://online.auctionhouse.co.uk/lot/redirect/335370: HTTP 404: https://online.auctionhouse.co.uk/lot/details/ac536e87-aaa8-4795-b64f-672d76c1bc74; Detail failed https://online.auctionhouse.co.uk/lot/redirect/313399: HTTP 404: https://online.auctionhouse.co.uk/lot/details/862e1cae-4853-41c2-b70f-4b3ea17e4b89; Detail failed https://online.auctionhouse.co.uk/lot/redirect/296991: HTTP 404: https://online.auctionhouse.co.uk/lot/details/188c7f61-f3bc-435e-9eb8-2653a7986d21; Detail failed https://online.auctionhouse.co.uk/lot/redirect/297899: HTTP 404: https://online.auctionhouse.co.uk/lot/details/9fa49f01-5f39-4227-8c69-377b391e37a7; Detail failed https://online.auctionhouse.co.uk/lot/redirect/295594: HTTP 404: https://online.auctionhouse.co.uk/lot/details/22269e3e-d032-41d7-a294-1467b5bc07cd; Detail failed https://online.auctionhouse.co.uk/lot/redirect/285504: HTTP 404: https://online.auctionhouse.co.uk/lot/details/b694fe02-1053-4d12-8d66-50a58b109421; Detail failed https://online.auctionhouse.co.uk/lot/redirect/283013: HTTP 404: https://online.auctionhouse.co.uk/lot/details/cb0f2e6e-9470-4719-a6ef-5bd0bfa6f9fb; Detail failed https://online.auctionhouse.co.uk/lot/redirect/281639: HTTP 404: https://online.auctionhouse.co.uk/lot/details/74197b3c-936c-44b2-82fc-3ef0de1eddd4
 - **Auction House Birmingham and Black Country**: live; 64 lots (Birmingham 64); tags Auction 64. Public catalogue pages read. Commercial lots are included and tagged. Detail failed https://online.auctionhouse.co.uk/lot/redirect/95573: HTTP 404: https://online.auctionhouse.co.uk/lot/details/2c905ce6-0716-401d-9671-4ab6701178bc
 - **Future Property Auctions**: live; 93 lots (Glasgow 70, Manchester 6, Edinburgh 15, Bristol 2); tags Auction 93. Public catalogue pages read. Commercial lots are included and tagged. https://www.futurepropertyauctions.co.uk/auctions.asp: no server-rendered detail links found; JS-only catalogues require a discovered HTML alternative, no AJAX endpoints guessed.; https://www.futurepropertyauctions.co.uk/catalogue_viewall_auction_map.asp?id=10696&: no server-rendered detail links found; JS-only catalogues require a discovered HTML alternative, no AJAX endpoints guessed.; Catalogue page limit reached; collection incomplete.
-- **Braveheart Auctions (Edinburgh and Glasgow)**: live; 2 lots (Glasgow 2); tags Auction 2. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "G2 1HY" on https://braveheartauctions.co.uk/product/13-bath-street-full-first-floor-glasgow-city-centre-g2-1hy/
+- **Braveheart Auctions (Edinburgh and Glasgow)**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Robots unavailable: 403
 - **Allsop**: live; 17 lots (Cheltenham 3, Birmingham 1, Manchester 9, Liverpool 2, Cheshire 2); tags Receiver 3, Auction 14. Public catalogue pages read. Commercial lots are included and tagged. Spot-check: Flats 2, 3, 5 & 6, Lansdown Lawn, 62 Lansdown Road, Cheltenham, Gloucestershire, from the public Allsop catalogue, page https://www.allsop.co.uk/lot-overview/e971f2a6-fb08-11f1-9a31-0242ac110002
 - **Savills auctions**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "Flats 1 - 10, 316 Queensbrid" on https://auctions.savills.co.uk/auctions/9-february-2027-257/flats-1-10-316-queensbridge-road-london-e8-3nh-25350 Spot-check found "Old Fire Station Apartments," on https://auctions.savills.co.uk/auctions/9-february-2027-257/old-fire-station-apartments-2-tunnel-avenue-london-se10-0us-25351
 - **Clive Emson**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
@@ -35,7 +35,7 @@ Fresh: 821; stale: 650; commercial lots are kept and tagged, not dropped.
 - **Network Auctions**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Login or bot challenge refused
 - **iamsold**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **EIG**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
-- **Countrywide Property Auctions**: live; 23 lots (Liverpool 23); tags Auction 23. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "L15 2HS" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378006
+- **Countrywide Property Auctions**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Robots unavailable: 403; Robots unavailable: 403
 - **Town And Country**: live; 19 lots (Glasgow 8, Cheshire 5, Manchester 4, Edinburgh 2); tags Auction 19. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CH4 8EB" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
 - **Bradleys**: failed; 0 lots (none); tags none. Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)
 - **Bruton Knowles**: live; 26 lots (Cheltenham 22, Bristol 2, Birmingham 2); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. 
