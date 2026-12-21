@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "window": {
-    "grantedFrom": "2024-12-15",
-    "fetchedFrom": "2023-12-15",
-    "to": "2026-12-15",
-    "stalledBefore": "2025-06-15",
-    "expiryFrom": "2023-12-15",
-    "expiryTo": "2024-06-15"
+    "grantedFrom": "2024-12-21",
+    "fetchedFrom": "2023-12-21",
+    "to": "2026-12-21",
+    "stalledBefore": "2025-06-21",
+    "expiryFrom": "2023-12-21",
+    "expiryTo": "2024-06-21"
   },
   "howToUpdate": "Run node scripts/refresh-pipeline.mjs. It reads PlanIt large permitted applications and the current auction file. It does not invent a start, a developer, or a works cost. Unknowns stay not yet recorded.",
   "score": "Distress adds 3 for receivership, 2 for administration or repossession, 2 for a stall, 2 for a permission near expiry, and 3 for a Gazette notice. Value-add adds 2 for refurbishment, change of use, an HMO conversion or an adapted home, and 1 when the guide is below the district median. Stage adds 1 for grant, 2 for reserved matters, 3 for a later variation or conditions, and 4 for construction. Gazette notices are not yet recorded.",
@@ -14,8 +14,8 @@
     {
       "area": "Manchester",
       "authority": "Manchester",
-      "total": 69,
-      "kept": 25,
+      "total": 73,
+      "kept": 27,
       "error": "",
       "truncated": false
     },
@@ -46,7 +46,7 @@
     {
       "area": "Manchester",
       "authority": "Tameside",
-      "total": 13,
+      "total": 14,
       "kept": 11,
       "error": "",
       "truncated": false
@@ -246,15 +246,15 @@
   ],
   "counts": {
     "Manchester": {
-      "schemes": 110,
-      "granted": 90,
-      "grantedUnits": 17985,
+      "schemes": 111,
+      "granted": 91,
+      "grantedUnits": 17998,
       "building": 0,
       "buildingUnits": 0,
       "reserved": 5,
       "distress": 0,
-      "value": 12,
-      "advancing": 25
+      "value": 11,
+      "advancing": 26
     },
     "Glasgow": {
       "schemes": 2,
@@ -290,17 +290,6 @@
       "advancing": 0
     },
     "Cheltenham": {
-      "schemes": 2,
-      "granted": 0,
-      "grantedUnits": 0,
-      "building": 0,
-      "buildingUnits": 0,
-      "reserved": 0,
-      "distress": 2,
-      "value": 0,
-      "advancing": 0
-    },
-    "Liverpool": {
       "schemes": 1,
       "granted": 0,
       "grantedUnits": 0,
@@ -308,7 +297,18 @@
       "buildingUnits": 0,
       "reserved": 0,
       "distress": 1,
-      "value": 1,
+      "value": 0,
+      "advancing": 0
+    },
+    "Liverpool": {
+      "schemes": 0,
+      "granted": 0,
+      "grantedUnits": 0,
+      "building": 0,
+      "buildingUnits": 0,
+      "reserved": 0,
+      "distress": 0,
+      "value": 0,
       "advancing": 0
     },
     "Cheshire": {
@@ -323,14 +323,14 @@
       "advancing": 0
     },
     "Birmingham": {
-      "schemes": 6,
+      "schemes": 4,
       "granted": 4,
       "grantedUnits": 2800,
       "building": 0,
       "buildingUnits": 0,
       "reserved": 0,
-      "distress": 2,
-      "value": 2,
+      "distress": 0,
+      "value": 0,
       "advancing": 0
     }
   },
@@ -344,82 +344,6 @@
     }
   ],
   "items": [
-    {
-      "id": "lot:lot-5c79b7c5a7db2111",
-      "kind": "lot",
-      "area": "Birmingham",
-      "name": "77-79, Yardley Road, BIRMINGHAM, West Midlands, B27 6LL",
-      "council": "Birmingham",
-      "units": null,
-      "approvalDate": null,
-      "status": "not yet recorded",
-      "stage": "granted",
-      "stageRank": 1,
-      "developer": "not yet recorded",
-      "source": "https://www.barnardmarcusauctions.co.uk/auctions/15-december-2026/741724/",
-      "planit": "",
-      "postcode": "B27 6LL",
-      "reference": "Barnard Marcus",
-      "description": "77-79, Yardley Road, BIRMINGHAM, West Midlands, B27 6LL 77-79, Yardley Road, BIRMINGHAM, West Midlands, B27 6LL Commercial Commercial Commercial Receiver d as ground floor shop premises and two self-contained flats above, Investment, By ord",
-      "newSupply": false,
-      "distress": [
-        "receivership"
-      ],
-      "value": [
-        "below median"
-      ],
-      "history": "not yet recorded",
-      "gazette": "not yet recorded",
-      "gap": "Guide 230000. District median 232250 in 2026. Difference 2250. The gap after works is not yet recorded.",
-      "lenses": [
-        "distress",
-        "value"
-      ],
-      "score": {
-        "distress": 3,
-        "value": 1,
-        "stage": 1,
-        "total": 5
-      }
-    },
-    {
-      "id": "lot:lot-cf91998a2c7b81a5",
-      "kind": "lot",
-      "area": "Birmingham",
-      "name": "Apt 214 Copperbox, 66 High Street, Harborne, Birmingham, West Midlands, B17 9BF",
-      "council": "Birmingham",
-      "units": null,
-      "approvalDate": null,
-      "status": "not yet recorded",
-      "stage": "granted",
-      "stageRank": 1,
-      "developer": "not yet recorded",
-      "source": "https://www.allsop.co.uk/lot-overview/9e1c760c-f7b4-11f1-8027-0242ac110002",
-      "planit": "",
-      "postcode": "B17 9BF",
-      "reference": "Allsop",
-      "description": "Apt 214 Copperbox, 66 High Street, Harborne, Birmingham, West Midlands, B17 9BF Apt 214 Copperbox, 66 High Street, Harborne, Birmingham, West Midlands, B17 9BF Flat / Block Blocks Blocks Receiver By order of LPA Receivers VACANT - Leasehold",
-      "newSupply": false,
-      "distress": [
-        "receivership"
-      ],
-      "value": [
-        "below median"
-      ],
-      "history": "not yet recorded",
-      "gazette": "not yet recorded",
-      "gap": "Guide 105000. District median 345000 in 2026. Difference 240000. The gap after works is not yet recorded.",
-      "lenses": [
-        "distress",
-        "value"
-      ],
-      "score": {
-        "distress": 3,
-        "value": 1,
-        "stage": 1,
-        "total": 5
-      }
-    },
     {
       "id": "planit:Walsall/26/1148",
       "kind": "planning",
@@ -545,10 +469,10 @@
       }
     },
     {
-      "id": "lot:lot-0138bbec7ace0829",
+      "id": "lot:lot-5174b2b75ca60740",
       "kind": "lot",
       "area": "Cheltenham",
-      "name": "10 Lansdown Place, Cheltenham, Gloucestershire, GL50 2HU",
+      "name": "Flats 2, 3, 5 & 6, Lansdown Lawn, 62 Lansdown Road, Cheltenham, Gloucestershire, GL51 6QB",
       "council": "Cheltenham",
       "units": null,
       "approvalDate": null,
@@ -556,11 +480,11 @@
       "stage": "granted",
       "stageRank": 1,
       "developer": "not yet recorded",
-      "source": "https://www.allsop.co.uk/lot-overview/719d0c14-f7b3-11f1-8ebb-0242ac110002",
+      "source": "https://www.allsop.co.uk/lot-overview/e971f2a6-fb08-11f1-9a31-0242ac110002",
       "planit": "",
-      "postcode": "GL50 2HU",
+      "postcode": "GL51 6QB",
       "reference": "Allsop",
-      "description": "10 Lansdown Place, Cheltenham, Gloucestershire, GL50 2HU 10 Lansdown Place, Cheltenham, Gloucestershire, GL50 2HU investment Unclassified Unclassified Receiver By order of Receivers INVESTMENT/VACANT - Freehold Grade II\\* Listed Mid Terrace",
+      "description": "Flats 2, 3, 5 & 6, Lansdown Lawn, 62 Lansdown Road, Cheltenham, Gloucestershire, GL51 6QB Flats 2, 3, 5 & 6, Lansdown Lawn, 62 Lansdown Road, Cheltenham, Gloucestershire, GL51 6QB investment Flats Flats Receiver By order of Receivers INVEST",
       "newSupply": false,
       "distress": [
         "receivership"
@@ -568,42 +492,7 @@
       "value": [],
       "history": "not yet recorded",
       "gazette": "not yet recorded",
-      "gap": "Guide 725000. District median 295500 in 2026. Difference -429500. The gap after works is not yet recorded.",
-      "lenses": [
-        "distress"
-      ],
-      "score": {
-        "distress": 3,
-        "value": 0,
-        "stage": 1,
-        "total": 4
-      }
-    },
-    {
-      "id": "lot:lot-ecdb008becd0a965",
-      "kind": "lot",
-      "area": "Cheltenham",
-      "name": "40 St. Lukes Road, Cheltenham, Gloucestershire, GL53 7JJ",
-      "council": "Cheltenham",
-      "units": null,
-      "approvalDate": null,
-      "status": "not yet recorded",
-      "stage": "granted",
-      "stageRank": 1,
-      "developer": "not yet recorded",
-      "source": "https://www.allsop.co.uk/lot-overview/9537eaa4-f7b3-11f1-91ed-0242ac110002",
-      "planit": "",
-      "postcode": "GL53 7JJ",
-      "reference": "Allsop",
-      "description": "40 St. Lukes Road, Cheltenham, Gloucestershire, GL53 7JJ 40 St. Lukes Road, Cheltenham, Gloucestershire, GL53 7JJ investment Unclassified Unclassified Receiver By order of Receivers INVESTMENT - Freehold Mid Terrace Building The deposit wil",
-      "newSupply": false,
-      "distress": [
-        "receivership"
-      ],
-      "value": [],
-      "history": "not yet recorded",
-      "gazette": "not yet recorded",
-      "gap": "Guide 525000. District median 501000 in 2026. Difference -24000. The gap after works is not yet recorded.",
+      "gap": "Guide 525000. District median 295000 in 2026. Difference -230000. The gap after works is not yet recorded.",
       "lenses": [
         "distress"
       ],
@@ -648,7 +537,7 @@
       }
     },
     {
-      "id": "lot:lot-6eaf70e41daf9293",
+      "id": "lot:lot-ec8285fe211bd859",
       "kind": "lot",
       "area": "Glasgow",
       "name": "605 Great Western Road, Flat 2-1, Glasgow , G12 8HX",
@@ -680,44 +569,6 @@
         "value": 2,
         "stage": 1,
         "total": 3
-      }
-    },
-    {
-      "id": "lot:lot-2980b44ec25fe102",
-      "kind": "lot",
-      "area": "Liverpool",
-      "name": "Apartment 1, 12 New Hall, Liverpool, Merseyside, L10 1LD",
-      "council": "Liverpool",
-      "units": null,
-      "approvalDate": null,
-      "status": "not yet recorded",
-      "stage": "granted",
-      "stageRank": 1,
-      "developer": "not yet recorded",
-      "source": "https://www.allsop.co.uk/lot-overview/4b55208e-f7a7-11f1-b8c3-0242ac110002",
-      "planit": "",
-      "postcode": "L10 1LD",
-      "reference": "Allsop",
-      "description": "Apartment 1, 12 New Hall, Liverpool, Merseyside, L10 1LD Apartment 1, 12 New Hall, Liverpool, Merseyside, L10 1LD investment Flats Flats Receiver By order of Receivers INVESTMENT - Leasehold Self Contained Ground Floor Flat",
-      "newSupply": false,
-      "distress": [
-        "receivership"
-      ],
-      "value": [
-        "below median"
-      ],
-      "history": "not yet recorded",
-      "gazette": "not yet recorded",
-      "gap": "Guide 85000. District median 202500 in 2026. Difference 117500. The gap after works is not yet recorded.",
-      "lenses": [
-        "distress",
-        "value"
-      ],
-      "score": {
-        "distress": 3,
-        "value": 1,
-        "stage": 1,
-        "total": 5
       }
     },
     {
@@ -829,39 +680,36 @@
       }
     },
     {
-      "id": "lot:lot-34c52b0236ff5e55",
-      "kind": "lot",
+      "id": "planit:Manchester/OTH-2026-002364",
+      "kind": "planning",
       "area": "Manchester",
-      "name": "Flat 65 Southmoor, Manchester, Lancashire, M23 1HR",
+      "name": "Chorlton Baths Manchester Road Manchester M21 9PQ",
       "council": "Manchester",
-      "units": null,
+      "units": 50,
       "approvalDate": null,
-      "status": "not yet recorded",
-      "stage": "granted",
-      "stageRank": 1,
+      "status": "granted",
+      "stage": "conditions or variation",
+      "stageRank": 3,
       "developer": "not yet recorded",
-      "source": "https://online.auctionhouse.co.uk/lot/redirect/379079",
-      "planit": "",
-      "postcode": "M23 1HR",
-      "reference": "Auction House North West",
-      "description": "Flat 65 Southmoor, Manchester, Lancashire, M23 1HR Flat 65 Southmoor, Manchester, Lancashire, M23 1HR 1 Bed Apartment 1 bedroom flat HMO Auction",
-      "newSupply": false,
+      "source": "https://arcusbe.manchester.gov.uk/pr/s/detail/a1DSl00000Av5oPMAR",
+      "planit": "https://www.planit.org.uk/planapplic/Manchester/OTH-2026-002364/",
+      "postcode": "M21 9PQ",
+      "reference": "OTH-2026-002364",
+      "description": "Non-material amendment to planning approval reference 136791/FO/2023 for the Erection of 2 no. 5 storey residential buildings comprising 50 no. dwellings (Class C3) with ancillary communal facilities, and, associated access, car parking, bi",
+      "newSupply": true,
       "distress": [],
-      "value": [
-        "hmo conversion",
-        "below median"
-      ],
+      "value": [],
       "history": "not yet recorded",
       "gazette": "not yet recorded",
-      "gap": "Guide 60000. District median 265000 in 2026. Difference 205000. The gap after works is not yet recorded.",
+      "gap": "not yet recorded",
       "lenses": [
-        "value"
+        "advancing"
       ],
       "score": {
         "distress": 0,
-        "value": 3,
-        "stage": 1,
-        "total": 4
+        "value": 0,
+        "stage": 3,
+        "total": 3
       }
     },
     {
@@ -2354,6 +2202,37 @@
       "postcode": "",
       "reference": "140867/FO/2024",
       "description": "Erection of 70no. two and three storey dwellings (consisting of 44 no. houses and 26 no. apartments) together with associated landscaping, boundary treatments, car parking and highway works.",
+      "newSupply": true,
+      "distress": [],
+      "value": [],
+      "history": "not yet recorded",
+      "gazette": "not yet recorded",
+      "gap": "not yet recorded",
+      "lenses": [],
+      "score": {
+        "distress": 0,
+        "value": 0,
+        "stage": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "planit:Manchester/140700/FO/2024",
+      "kind": "planning",
+      "area": "Manchester",
+      "name": "816 Stockport Road Manchester M19 3AW",
+      "council": "Manchester",
+      "units": 13,
+      "approvalDate": "2025-03-14",
+      "status": "granted",
+      "stage": "granted",
+      "stageRank": 1,
+      "developer": "not yet recorded",
+      "source": "https://arcusbe.manchester.gov.uk/pr/s/detail/a1DSl000007GQByMAO",
+      "planit": "https://www.planit.org.uk/planapplic/Manchester/140700/FO/2024/",
+      "postcode": "M19 3AW",
+      "reference": "140700/FO/2024",
+      "description": "Demolition of the existing buildings and construction of a mixed-use development comprising a maximum of four storeys with 3 no commercial units (Class E) at ground floor level and 13 no apartments (Class C3), together with associated cycle",
       "newSupply": true,
       "distress": [],
       "value": [],
