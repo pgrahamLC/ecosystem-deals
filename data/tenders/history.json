@@ -1,6 +1,6 @@
 {
  "source": "Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)",
- "built": "2026-12-17",
+ "built": "2026-12-14",
  "window": {
   "from": "2019-01-01",
   "to": "2026-12-31"
@@ -241,14 +241,14 @@
    "missed": 0
   },
   "Public Contracts Scotland 2022-01-01 to 2022-12-31": {
-   "notices": 10309,
-   "matched": 72,
+   "notices": 10045,
+   "matched": 69,
    "left_out": {
-    "works or goods": 39
+    "works or goods": 38
    },
    "pages": 84,
-   "complete": true,
-   "missed": 0
+   "complete": false,
+   "missed": 1
   },
   "Public Contracts Scotland 2023-01-01 to 2023-12-31": {
    "notices": 9875,
@@ -281,7 +281,7 @@
    "missed": 0
   },
   "Public Contracts Scotland 2026-01-01 to 2026-12-31": {
-   "notices": 9247,
+   "notices": 9156,
    "matched": 35,
    "left_out": {
     "works or goods": 43
@@ -545,7 +545,6 @@
    ]
   },
   {
-   "first_published": "2025-03-25",
    "id": "117100-2026",
    "ocid": "ocds-h6vhtk-04f82e",
    "source": "Find a Tender",
@@ -592,6 +591,7 @@
     "award_due": "2025-12-08",
     "next_tender": "2030-03-01"
    },
+   "first_published": "2025-03-25",
    "kinds": [
     "pre-market",
     "closed",
@@ -779,7 +779,6 @@
    ]
   },
   {
-   "first_published": "2026-03-13",
    "id": "116290-2026",
    "ocid": "ocds-h6vhtk-066960",
    "source": "Find a Tender",
@@ -818,6 +817,7 @@
     "sme": true,
     "vcse": true
    },
+   "first_published": "2026-03-13",
    "awarded": "2026-12-08",
    "kinds": [
     "pre-market",
@@ -825,7 +825,6 @@
    ]
   },
   {
-   "first_published": "2026-12-08",
    "id": "f9483c6c-2675-40be-a14e-935adf2a7f7c-923955",
    "ocid": "ocds-b5fd17-826db082-242e-4266-b541-7087c0612f10",
    "source": "Contracts Finder",
@@ -862,6 +861,7 @@
     "procedure": "Call-off from a framework agreement",
     "summary": "Provision of comprehensive business travel management services, including transport booking and management (air, rail and taxis), hotel accommodation, group travel arrangements, traveller support and associated travel administration services."
    },
+   "first_published": "2026-12-08",
    "kinds": [
     "award"
    ]
@@ -1309,7 +1309,7 @@
   },
   {
    "first_published": "2026-07-21",
-   "id": "rls-55-DEC569855",
+   "id": "rls-44-DEC569855",
    "ocid": "ocds-r6ebe6-0000823640",
    "source": "Public Contracts Scotland",
    "title": "Oakley Core and Cluster 1",
@@ -1897,10 +1897,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "South Lanarkshire Council require a Provider to provide a range of homelessness services across South Lanarkshire. This includes provision of: - Homelessness First Stop Emergency Access Temporary Accommodation - Homelessness Supported Temporary Accommodation - Outreach Housing Support - Out of…"
-   },
-   "kinds": [
-    "open"
-   ]
+   }
   },
   {
    "first_published": "2026-11-20",
@@ -2061,10 +2058,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The contract provides 24/7 care and support to two adults who have complex needs to enable them to live as independently as possible within their own tenancies in the community."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-08-24",
@@ -4199,10 +4193,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "East Renfrewshire Council on behalf of the Health & Social Care Partnership is inviting tenders, from suitably qualified providers for the Provision of Supported Living Services."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2025-08-14",
@@ -4584,10 +4575,7 @@
    ],
    "detail": {
     "summary": "The Scottish Courts and Tribunals Service (SCTS) is seeking employee relocation services to support staff relocating throughout Scotland, including the Highlands and Islands, for business and operational requirements."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2026-06-18",
@@ -4757,10 +4745,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "Glasgow City Council invites tender bids for the provision of private rented sector accommodation, together with all associated housing management services, for use as temporary furnished accommodation for individuals and families experiencing homelessness."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2026-10-20",
@@ -5798,7 +5783,7 @@
   },
   {
    "first_published": "2026-10-06",
-   "id": "rls-72-OCT566095",
+   "id": "rls-94-OCT566095",
    "ocid": "ocds-r6ebe6-0000844903",
    "source": "Public Contracts Scotland",
    "title": "Provision of Social Care Workers",
@@ -5830,14 +5815,11 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of social care workers via agency provision to work within the Homecare, Care Homes, Supported Accommodation and Sheltered Housing within Orkney"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-10-06",
-   "id": "rls-73-OCT566094",
+   "id": "rls-95-OCT566094",
    "ocid": "ocds-r6ebe6-0000829920",
    "source": "Public Contracts Scotland",
    "title": "Provision of Social Care Workers",
@@ -5869,10 +5851,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of social care workers via agency provision to work within the Homecare, Care Homes, Supported Accommodation and Sheltered Housing within Orkney"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-10-05",
@@ -6700,10 +6679,7 @@
     "procedure": "Open procedure",
     "bid_via": "publiccontractsscotland.gov.uk",
     "summary": "East Lothian Council wishes to establish a flexible purchasing system for the Provision of Temporary Emergency Accommodation for individuals and households experiencing homelessness within East Lothian Geographical area."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2026-09-25",
@@ -7205,10 +7181,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Stirling Council has a requirement for services for women and children who have previously, or are currently, experiencing domestic abuse.The provision of support to women and children affected by domestic abuse is a statutory duty."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-08-26",
@@ -7957,10 +7930,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "open"
-   ]
+   }
   },
   {
    "first_published": "2026-05-18",
@@ -10345,10 +10315,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This procurement exercise has been conducted in accordance with Section 12 of the Procurement Reform (Scotland) Act 2014 (as amended)"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-07-24",
@@ -12308,10 +12275,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Eva Burrows is the only independent homelessness service in the Rutherglen/Cambuslang area and provides a 32 bedded First Stop Emergency Accommodation which assists the Council to meet their statutory accommodation duty to homeless households providing emergency accommodation and support needs of…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-06-18",
@@ -12345,10 +12309,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "South Lanarkshire Council has a track record of successfully assisting humanitarian programmes resulting from conflict abroad. As a result of the conflict in Ukraine, demand for refuge accommodation and support across the United Kingdom has significantly increased."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-06-17",
@@ -13091,10 +13052,7 @@
    "detail": {
     "procedure": "The contract is awarded to a single supplier without competition.",
     "summary": "North Lanarkshire Council (NLC) is seeking to appoint a suitably qualified Fire Engineer/Fire Safety Designer to undertake the production of full design documentation to assist NLC in procuring a Contractor to complete fireproofing works within retirement housing and temporary accommodation sites."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-02-05",
@@ -13721,10 +13679,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "West Dunbartonshire Health and Social Care Partnership (“HSCP”) Community Mental Health Team is looking for a Provider who is experienced in supporting adults with severe, enduring and complex mental health needs in a supported living environment using a rehabilitation model to provide care and…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-05-28",
@@ -14449,10 +14404,7 @@
    ],
    "detail": {
     "summary": "Glasgow City Council and Glasgow City Health and Social Care Partnership are hosting a market engagement event to discuss plans for a future procurement for Private Rented Sector accommodation."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2026-05-19",
@@ -14830,10 +14782,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "Flexible Framework Agreement for Supported Living and Personal Care for Adults with Learning Disabilities (1st Reopening)"
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2026-05-13",
@@ -15772,10 +15721,7 @@
    "detail": {
     "procedure": "The contract is awarded to a single supplier without competition.",
     "summary": "Provision of a Temporary Accommodation and Support Service"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-04-22",
@@ -16690,10 +16636,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The Service provides kennelling accommodation to a range of pets for individuals in temporary accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2026-03-27",
@@ -18681,10 +18624,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2026-03-04",
@@ -18778,7 +18718,7 @@
   },
   {
    "first_published": "2025-11-14",
-   "id": "rls-142-MAR550835",
+   "id": "rls-148-MAR550835",
    "ocid": "ocds-r6ebe6-0000815917",
    "source": "Public Contracts Scotland",
    "title": "CE-203-25 Housing Support Services Framework Agreement",
@@ -19980,10 +19920,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The Contract is to appoint a supplier to provide Supported housing services at 2 locations in the West Dunbartonshire are for services users with complex needs and requirements."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-10-30",
@@ -20615,10 +20552,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "ELSS have been providing Supported Living services to the Supported Person since 2018 in their home. The care package has been 266 hours per week for 24/7 support with all aspects of daily living, including assistance of 2:1 at set times for personal care and a waking sleepover each night."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-11-05",
@@ -22515,10 +22449,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Stirling Council has a requirement for services for women and children who have previously, or are currently, experiencing domestic abuse. The provision of support to women and children affected by domestic abuse is a statutory duty."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-12-12",
@@ -22854,10 +22785,7 @@
     "lots": 5,
     "procedure": "Open procedure",
     "summary": "Tenancy Support Services"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-06-30",
@@ -23195,10 +23123,7 @@
    ],
    "detail": {
     "summary": "The City of Edinburgh Council is seeking to appoint a single suitably licensed/qualified Service Provider to deliver a pet kennelling service. The Service Provider will be required to accommodate a range of animals including, but not limited to, dogs, cats and small animals (e.g."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-12-03",
@@ -23530,10 +23455,7 @@
    ],
    "detail": {
     "summary": "South Lanarkshire Council are committed to developing and implementing an additional First Stop Emergency Access Accommodation Service in Hamilton, South Lanarkshire."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-07-03",
@@ -23688,10 +23610,7 @@
    ],
    "detail": {
     "summary": "Falkirk Council wishes to establish a framework for the Provision of Temporary Emergency Accommodation for individuals and households experiencing homelessness, including customers with complex needs in the area, ideally within Falkirk but are open to businesses within 28 miles radius of West…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-11-21",
@@ -25868,10 +25787,7 @@
    ],
    "detail": {
     "summary": "Perth and Kinross Council are exploring the potential opportunity to provide a specialised learning disability/autism social care and housing support service to those identified as requiring support within the Crieff area of Perth and Kinross."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-09-29",
@@ -27365,10 +27281,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2025-09-01",
@@ -28100,10 +28013,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "South Lanarkshire Council have a requirement to undertake a Negotiated Procedure under Standing Order 9 of the Council's Standing Orders on Contracts for the provision of domestic abuse and refuge services for women, children and young people."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-08-15",
@@ -28571,10 +28481,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "a Housing Support/Care at Home services to homeless people across three individual hostels in Dundee"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-08-05",
@@ -28607,10 +28514,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "housing support services to homeless people across two individual hostels in Dundee"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-08-04",
@@ -29320,10 +29224,7 @@
    "detail": {
     "procedure": "The contract is awarded to a single supplier without competition.",
     "summary": "The aim of this project is to assist the Building and Fire Safety Expert Group to arrive at a consensus view on the evidence base to mandate a requirement to extend the ban on combustible external wall cladding systems to hotels, boarding houses and hostels."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-07-11",
@@ -29537,10 +29438,7 @@
    ],
    "detail": {
     "summary": "Introduction North Ayrshire Council (“NAC”) are looking to notify the market about this potential future contract opportunity. NAC welcomes expressions of interest from providers, by completing the below questionnaire and returning to  before close of business Tuesday 22nd July 2025."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-07-07",
@@ -30213,10 +30111,7 @@
    ],
    "detail": {
     "summary": "The purpose of this market research questionnaire is to gather information which will be used to engage and understand the marketplace while informing the procurement strategy for the commissioning of an out of hours homelessness service."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-06-13",
@@ -31018,10 +30913,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-30",
@@ -31055,10 +30947,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-30",
@@ -31091,10 +30980,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-30",
@@ -31127,10 +31013,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-11-28",
@@ -32155,10 +32038,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Housing First provides a settled home with flexible, responsive support and recognises this as the best foundation to build and live our life’s."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-19",
@@ -32440,10 +32320,7 @@
    "detail": {
     "lots": 2,
     "summary": "North Ayrshire Council (“NAC”) are looking to notify the market of a potential future contract opportunity for a provider(s) to deliver care and support for Adults with a Learning Disability, Mental Health and Physical & Sensory Disability within 2 established North Ayrshire Council owned supported…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-05-19",
@@ -32663,10 +32540,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Visiting Housing Support for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-08-15",
@@ -33581,10 +33455,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "1b HomeShare This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-02-11",
@@ -33731,10 +33602,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-05",
@@ -33767,10 +33635,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-05",
@@ -33803,10 +33668,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-05",
@@ -33839,10 +33701,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-05",
@@ -33875,10 +33734,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "1c Shared Home This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-05",
@@ -33911,10 +33767,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "1c Shared Home This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-05-05",
@@ -33947,10 +33800,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "1c Shared Home This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-05-09",
@@ -34599,10 +34449,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Accommodation with Support for Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-04-29",
@@ -34756,14 +34603,11 @@
    "detail": {
     "lots": 5,
     "summary": "Tenancy Support Services across Argyll and Bute"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2025-04-15",
-   "id": "rls-24-APR528442",
+   "id": "rls-180-APR528442",
    "ocid": "ocds-r6ebe6-0000796287",
    "source": "Public Contracts Scotland",
    "title": "CT0627-266 - Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -34793,14 +34637,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Independent Living Accommodation for Unaccompanied Asylum Seeking Children 16+. This contract is for two years with a possible extension of 1 additional year."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-04-15",
-   "id": "rls-26-APR528439",
+   "id": "rls-182-APR528439",
    "ocid": "ocds-r6ebe6-0000796294",
    "source": "Public Contracts Scotland",
    "title": "CT0627-267 - Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -34830,14 +34671,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Independent Living Accommodation for Unaccompanied Asylum Seeking Children 16+. This contract is for two years with a possible extension of 1 additional year."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-04-15",
-   "id": "rls-27-APR528436",
+   "id": "rls-183-APR528436",
    "ocid": "ocds-r6ebe6-0000796300",
    "source": "Public Contracts Scotland",
    "title": "CT0627-270 - Supply of Visiting Housing Support - Call-off from the Council's Temporary Accommodation Flexible Purchasing System",
@@ -34866,14 +34704,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Visiting Housing Support for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-04-15",
-   "id": "rls-28-APR528435",
+   "id": "rls-184-APR528435",
    "ocid": "ocds-r6ebe6-0000796296",
    "source": "Public Contracts Scotland",
    "title": "CT0627-268 - Supply of Visiting Housing Support - Call-off from the Council's Temporary Accommodation Flexible Purchasing System",
@@ -34902,10 +34737,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Visiting Housing Support for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-04-30",
@@ -35194,7 +35026,7 @@
   },
   {
    "first_published": "2025-04-09",
-   "id": "rls-123-APR527963",
+   "id": "rls-279-APR527963",
    "ocid": "ocds-r6ebe6-0000795843",
    "source": "Public Contracts Scotland",
    "title": "CT0627-265 - Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -35224,14 +35056,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Independent Living Accommodation for Unaccompanied Asylum Seeking Children 16+. This contract is for two years with a possible extension of 1 additional year."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-04-09",
-   "id": "rls-2-APR527958",
+   "id": "rls-284-APR527958",
    "ocid": "ocds-r6ebe6-0000795851",
    "source": "Public Contracts Scotland",
    "title": "CT0627-278 - Supply of Visiting Housing Support - Call-off from the Council's Temporary Accommodation Flexible Purchasing System",
@@ -35260,10 +35089,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Visiting Housing Support for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-04-08",
@@ -36188,10 +36014,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The aims of the service at Clydesdale Street are to provide a flexible, holistic and client centred approach to service provision, for service users assessed as requiring accommodation in a Supported Accommodation environment."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-03-18",
@@ -36228,10 +36051,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The key objectives at Family First Stop - Charles Brownlee is to provide a flexible, holistic and client centred approach to service provision, for service users assessed as requiring accommodation in a Supported Accommodation environment."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-03-18",
@@ -36268,10 +36088,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of homelessness services and Supported and First Stop Emergency Accommodation which included Intensive Support and Prevent & Sustain"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-03-17",
@@ -36504,10 +36321,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Award Notice - this is a call-off contract from CCS RM6268, Lot 4."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2025-03-10",
@@ -36846,10 +36660,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2025-02-27",
@@ -37813,10 +37624,7 @@
    ],
    "detail": {
     "summary": "The Council are looking to notify the market of a future contract opportunity for the provision of Support within a Supported Accommodation Service for South Lanarkshire Council (the Council)."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-01-12",
@@ -37949,10 +37757,7 @@
    "detail": {
     "procedure": "The contract is awarded to a single supplier without competition.",
     "summary": "Provision of a Temporary Accommodation and Support Service"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-05-01",
@@ -39549,10 +39354,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "This ITT is to appoint a minimum of two and maximum of three consultant firms to a Fixed Term Framework to provide NHS Tayside with advice and assistance within the multi discipline services related to the management of properties held by NHS Tayside."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-11-04",
@@ -39595,7 +39397,7 @@
   },
   {
    "first_published": "2024-11-04",
-   "id": "rls-277-NOV517484",
+   "id": "rls-263-NOV517484",
    "ocid": "ocds-r6ebe6-0000782259",
    "source": "Public Contracts Scotland",
    "title": "CC13828 - Housing First for Youth Intensive Housing Support Model",
@@ -39624,10 +39426,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "To provide intensive support for young people with multiple and complex needs which include those with addictions and/or poor mental health."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-05-21",
@@ -40676,10 +40475,7 @@
    "detail": {
     "lots": 3,
     "summary": "Dumfries and Galloway Council has a legal statutory duty under Part II of the Housing (Scotland) Act 1987 – Homelessness Provisions (as amended, substituted or supplemented from time to time) to provide temporary accommodation to people who are homeless."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-10-02",
@@ -41229,10 +41025,7 @@
     "lots": 3,
     "procedure": "Open procedure",
     "summary": "The City of Edinburgh Council established a flexible purchasing system for temporary accommodation in March 2022. This was a long-term opportunity with the aim to increase Edinburgh’s capacity for temporary accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-09-11",
@@ -41524,10 +41317,7 @@
    "detail": {
     "lots": 4,
     "summary": "Dumfries and Galloway Council are looking for interested organisations to provide a high-quality housing and support service for women and children who are or have been subject to domestic abuse and/or coercive control."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-09-02",
@@ -41597,10 +41387,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "NOW AWARDED This service will support East Renfrewshire by delivering a service focused on stabilising and preparing young people (16-25) to successfully move on from emergency/temporary accommodation to sustainable, independent living in the community."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-08-30",
@@ -41633,10 +41420,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-08-29",
@@ -42128,10 +41912,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The council required a suitably sized HMO property to deliver Temporary Accommodation for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-08-02",
@@ -42240,10 +42021,7 @@
    "detail": {
     "procedure": "The contract is awarded to a single supplier without competition.",
     "summary": "Direct Award forHomeless Accommodation with Support for Women and children who have experienced Domestic Abuse, tendered via the Temporary Accommodation Dynamic Purchasing System CT0627 (Category 4)Contract Reference: CT1412"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-07-30",
@@ -42430,10 +42208,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "There is a statutory requirement for the Council to deliver a range of temporary supported accommodation across the local authority area that will appropriately meet service user need and demand."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-07-23",
@@ -42613,10 +42388,7 @@
    ],
    "detail": {
     "summary": "This notice is to establish the interest in the market place for East Renfrewshire Council to establish a framework for the provision of temporary Bed and Breakfast accommodation for clients who are deemed homeless and require temporary bed & breakfast service in the area."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-07-17",
@@ -43031,10 +42803,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "PPE Ref 9593 Direct Award for the Provision of Student Accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-07-09",
@@ -43147,10 +42916,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "To provide a high quality, flexible, Care and Support Service that enables, empowers, and encourages people with Autism Spectrum Disorder / Learning Disabilities and associated complexities that have been identified by the Council as requiring support, to live as independently as possible within…"
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-07-08",
@@ -43434,10 +43200,7 @@
    ],
    "detail": {
     "summary": "The aim of this project is to assist the Building and Fire Safety Expert Group to arrive at a consensus view on the evidence base to mandate a requirement to extend the ban on combustible external wall cladding systems to hotels, boarding houses and hostels."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-06-28",
@@ -44256,10 +44019,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The council required a suitably sized HMO property to deliver Temporary Accommodation for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-03-08",
@@ -44365,10 +44125,7 @@
    ],
    "detail": {
     "summary": "West Lothian Health and Social Care Partnership are holding a Supplier Engagement Event for Social Care Providers on Thursday 20th June 2024 from 2pm to 3pm. The aim of the event is to inform providers of the forthcoming Supported Living opportunity within Livingston."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-06-06",
@@ -44597,7 +44354,7 @@
   },
   {
    "first_published": "2023-07-21",
-   "id": "rls-112-JUN506482",
+   "id": "rls-113-JUN506482",
    "ocid": "ocds-r6ebe6-0000739548",
    "source": "Public Contracts Scotland",
    "title": "CE-163-22 - Proposed Flexible Framework Agreement for Supported Living and Personal Care for Adults with Learning Disabilities",
@@ -44943,10 +44700,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "West Dunbartonshire Health and Social Care Partnership (“HSCP”) Community Mental Health Team is looking for a Provider who is experienced in supporting adults with severe, enduring and complex mental health needs in a supported living environment using a rehabilitation model to provide care and…"
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-05-14",
@@ -45658,10 +45412,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The City of Edinburgh Council established a flexible purchasing system for temporary accommodation in March 2022. This was a long-term opportunity with the aim to increase Edinburgh’s capacity for temporary accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-04-26",
@@ -45713,10 +45464,7 @@
     "lots": 3,
     "procedure": "Open procedure",
     "summary": "The City of Edinburgh Council established a flexible purchasing system for temporary accommodation in March 2022. This was a long-term opportunity with the aim to increase Edinburgh’s capacity for temporary accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-04-25",
@@ -45839,7 +45587,7 @@
   },
   {
    "first_published": "2024-02-01",
-   "id": "rls-59-APR503325",
+   "id": "rls-120-APR503325",
    "ocid": "ocds-r6ebe6-0000756174",
    "source": "Public Contracts Scotland",
    "title": "Lammermuir Supported Living Service",
@@ -46665,10 +46413,7 @@
     "renewal": "The contract can be extend by a further 4 years on an annual basis, strictly at the sole discretion of Mid Lothian Council",
     "procedure": "Open procedure",
     "summary": "The purpose of this specification is to set out the service required for meeting the needs of people with, profound and multiple learning disability. There will be six units of accommodation located in Edgefield Road, Loanhead."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-04-04",
@@ -47026,10 +46771,7 @@
     "procedure": "Open procedure",
     "bid_via": "publiccontractsscotland.gov.uk",
     "summary": "Provision of a 24 hour community or telecare alarm monitoring and an out of hour call response service"
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-03-27",
@@ -47645,10 +47387,7 @@
     "lots": 4,
     "procedure": "Open procedure",
     "summary": "The City of Edinburgh Council established a flexible purchasing system for temporary accommodation in March 2022. This was a long-term opportunity with the aim to increase Edinburgh’s capacity for temporary accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-03-13",
@@ -47725,10 +47464,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The council required a suitably sized HMO property to deliver Temporary Accommodation for Asylum Seeking Children / Young People who are aged 16 plus and moving towards Independent Living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-02-19",
@@ -47875,10 +47611,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2024-03-05",
@@ -47987,10 +47720,7 @@
    ],
    "detail": {
     "summary": "The purpose of this Prior Information Notice (PIN) is to initiate market engagement aimed at gauging the market's interest and capacity to deliver the level of service required."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-02-26",
@@ -48700,10 +48430,7 @@
    ],
    "detail": {
     "summary": "The Council are looking to notify the market of a future contract opportunity to deliver a Homelessness Services Provision in the South Lanarkshire area."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-02-06",
@@ -49027,10 +48754,7 @@
     "lots": 2,
     "procedure": "Open procedure",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-08-24",
@@ -49128,10 +48852,7 @@
     "lots": 2,
     "procedure": "Open procedure",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-02-02",
@@ -49683,10 +49404,7 @@
    ],
    "detail": {
     "summary": "Aberdeen City Health and Social Care Partnership will be holding a Commissioning Opportunities Engagement Event for Adult Social Care Providers on Thursday 15th February 2024 at the Town House, Castle Street, Aberdeen from 9.30am to 4.00pm."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2024-01-22",
@@ -50022,10 +49740,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The National Transfer Scheme (NTS) protocol for Unaccompanied Asylum-Seeking Children (UASC) has been established to enable the safe transfer of unaccompanied children in the UK. A direct award to the Rock Trust to allow West Lothian Council to participate in scheme"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2024-01-10",
@@ -51036,10 +50751,7 @@
    ],
    "detail": {
     "summary": "South Ayrshire Council on behalf of South Ayrshire Health and Social Care Partnership (SAHSCP) is undertaking a market scoping exercise, under Regulation 41 of the Public Contracts (Scotland) Regulations 2015, seeking notes of interest from experienced Providers (with at least 5 years’ experience…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-09-26",
@@ -51186,10 +50898,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-11-28",
@@ -51222,10 +50931,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-11-17",
@@ -52029,10 +51735,7 @@
    ],
    "detail": {
     "summary": "Renfrewshire Council is seeking to establish a Flexible Framework for the provision of Supported Living services for Adults with support needs relating to Mental Health, Learning Disabilities, Autism, Physical Disabilities, complex needs or other care and support issues inclusive of personal care,…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-10-09",
@@ -53040,10 +52743,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Services include: Identify and recruit Trainees to the Saudi Tourism Programmes on behalf of COGC Identify and through screening allocate the most appropriate training pathway for each Trainee Manage all in country communications with UAU Co-ordinate and manage all Trainees group communications…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-09-14",
@@ -53229,10 +52929,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-09-12",
@@ -55028,7 +54725,7 @@
   },
   {
    "first_published": "2023-07-19",
-   "id": "rls-112-JUL484118",
+   "id": "rls-113-JUL484118",
    "ocid": "ocds-r6ebe6-0000738397",
    "source": "Public Contracts Scotland",
    "title": "Category 1 A - Private Rented Accommodation",
@@ -55057,14 +54754,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-07-19",
-   "id": "rls-113-JUL484117",
+   "id": "rls-114-JUL484117",
    "ocid": "ocds-r6ebe6-0000738400",
    "source": "Public Contracts Scotland",
    "title": "CT0627-249 Temporary Accommodation Flexible Purchasing System - PRA",
@@ -55093,10 +54787,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-28",
@@ -55608,10 +55299,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-06-26",
@@ -55644,10 +55332,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-03-13",
@@ -55728,10 +55413,7 @@
    ],
    "detail": {
     "summary": "East Renfrewshire Council is looking to secure contractual agreements with bed & breakfast / hotels in the East Renfrewshire, Renfrewshire & Glasgow boundary areas."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-04-26",
@@ -55946,10 +55628,7 @@
    ],
    "detail": {
     "summary": "The purpose of this market research questionnaire is to gather information which will be used to engage and understand the marketplace while informing the procurement strategy which will allow West Dunbartonshire Council to appoint a supplier to provide Housing First Support."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-05-05",
@@ -56889,10 +56568,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of care and support in supported accommodation"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-04-14",
@@ -57301,10 +56977,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of care and support in supported accommodation"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-05-15",
@@ -57337,10 +57010,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of care and support in supported accommodation"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-05-12",
@@ -57695,7 +57365,7 @@
   },
   {
    "first_published": "2023-05-10",
-   "id": "rls-7-MAY478126",
+   "id": "rls-255-MAY478126",
    "ocid": "ocds-r6ebe6-0000731667",
    "source": "Public Contracts Scotland",
    "title": "Provision of a Care and Support Service (Scotland Excel Flexible Framework 1318",
@@ -57724,10 +57394,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Provision of care and support in supported accommodation"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-05-03",
@@ -57834,10 +57501,7 @@
    ],
    "detail": {
     "summary": "Employability Support Service Children's Supported Accommodation Slip Resistant Flooring & Shower Trays to Falkirk Council Housing Properties (Supply and Installation) Supplementary Skip Hire, Skip Transfer and Recycling Service"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-05-02",
@@ -58490,10 +58154,7 @@
    "detail": {
     "lots": 6,
     "summary": "This is an existing flexible six (6) year framework, now open to invitation for further providers. The contract term will be a total of two (2) years. Providers are invited to join the Flexible Framework at the two year break periods through this formal tender process."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-04-04",
@@ -58710,10 +58371,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Direct award to Newton Dee Camphill Community Ltd for the delivery of Supported Living Services at Newton Dee Community for five years from 1 April 2023 to 31 March 2028"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-03-24",
@@ -58868,10 +58526,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-03-16",
@@ -59063,10 +58718,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-03-10",
@@ -60300,10 +59952,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Supported living service for adults with learning disabilities."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-01-30",
@@ -60668,10 +60317,7 @@
     "renewal": "The Contract will be for a period of 3 years with the option to extend for up to another 12 months if required.",
     "bid_via": "publiccontractsscotland.gov.uk",
     "summary": "This requirement is for the Provision of Supported Living and Housing Support Services for vulnerable young people, adults and older people by providing high quality, personalised, outcome-based services for individuals through the delivery of a range of identified support needs."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2023-01-17",
@@ -60704,10 +60350,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-01-17",
@@ -60740,10 +60383,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-01-13",
@@ -61865,10 +61505,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2023-01-04",
@@ -62483,10 +62120,7 @@
    ],
    "detail": {
     "summary": "This requirement is for the provision of Supported Living and Housing Support Services for vulnerable Adults and Older People by providing high quality, personalised, outcome-based services for individuals through the delivery of a range of identified support needs."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2022-12-07",
@@ -62559,10 +62193,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-12-07",
@@ -62595,10 +62226,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-12-06",
@@ -62967,10 +62595,7 @@
    ],
    "detail": {
     "summary": "The Council has a requirement to enhance the provision of Enhanced Aftercare. It has been identified that a number of Young People who wish to leave fostering or residential care are not able to live independently due to the lack of a targeted bespoke service which provides community based…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2022-11-14",
@@ -63487,10 +63112,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-11-07",
@@ -63523,10 +63145,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-11-07",
@@ -63559,10 +63178,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-11-04",
@@ -63783,10 +63399,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-31",
@@ -63819,10 +63432,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-27",
@@ -64139,7 +63749,7 @@
   },
   {
    "first_published": "2022-10-18",
-   "id": "rls-39-OCT462043",
+   "id": "rls-86-OCT462043",
    "ocid": "ocds-r6ebe6-0000710420",
    "source": "Public Contracts Scotland",
    "title": "CT0627-232 - Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -64168,10 +63778,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-14",
@@ -64232,7 +63839,7 @@
   },
   {
    "first_published": "2022-10-14",
-   "id": "rls-64-OCT461810",
+   "id": "rls-111-OCT461810",
    "ocid": "ocds-r6ebe6-0000709966",
    "source": "Public Contracts Scotland",
    "title": "CT0627-223 Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -64261,14 +63868,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-14",
-   "id": "rls-65-OCT461803",
+   "id": "rls-112-OCT461803",
    "ocid": "ocds-r6ebe6-0000710350",
    "source": "Public Contracts Scotland",
    "title": "CT0627-231 - Category 1 A - Private Rented Accommodation",
@@ -64297,14 +63901,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-14",
-   "id": "rls-66-OCT461802",
+   "id": "rls-113-OCT461802",
    "ocid": "ocds-r6ebe6-0000710333",
    "source": "Public Contracts Scotland",
    "title": "CT0627-230 - Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -64333,14 +63934,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-13",
-   "id": "rls-85-OCT461573",
+   "id": "rls-132-OCT461573",
    "ocid": "ocds-r6ebe6-0000710052",
    "source": "Public Contracts Scotland",
    "title": "CT0627-229 Temporary Accommodation Flexible Purchasing System - Home Share",
@@ -64369,50 +63967,11 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-10-12",
-   "id": "rls-101-OCT461490",
-   "ocid": "ocds-r6ebe6-0000709936",
-   "source": "Public Contracts Scotland",
-   "title": "CT0627-224 Category 1 A - Private Rented Accommodation",
-   "buyer": "The City of Edinburgh Council",
-   "value": null,
-   "published": "2022-10-12",
-   "updated": "2022-10-12T00:00:00Z",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=OCT461490",
-   "area": "Edinburgh",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "temporary accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "85300000"
-   ],
-   "suppliers": [
-    "Dalkeith House"
-   ],
-   "detail": {
-    "procedure": "Restricted procedure",
-    "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
-  },
-  {
-   "first_published": "2022-10-12",
-   "id": "rls-89-OCT461553",
+   "id": "rls-136-OCT461553",
    "ocid": "ocds-r6ebe6-0000710041",
    "source": "Public Contracts Scotland",
    "title": "CT0627-228 - Category 1 A - Private Rented Accommodation",
@@ -64441,10 +64000,40 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
+  },
+  {
+   "first_published": "2022-10-12",
+   "id": "rls-148-OCT461490",
+   "ocid": "ocds-r6ebe6-0000709936",
+   "source": "Public Contracts Scotland",
+   "title": "CT0627-224 Category 1 A - Private Rented Accommodation",
+   "buyer": "The City of Edinburgh Council",
+   "value": null,
+   "published": "2022-10-12",
+   "updated": "2022-10-12T00:00:00Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=OCT461490",
+   "area": "Edinburgh",
+   "region": "UKM",
+   "regions": [
+    "UKM"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85300000"
+   ],
+   "suppliers": [
+    "Dalkeith House"
+   ],
+   "detail": {
+    "procedure": "Restricted procedure",
+    "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
+   }
   },
   {
    "first_published": "2022-10-11",
@@ -65214,10 +64803,7 @@
    "detail": {
     "procedure": "The contract is awarded to a single supplier without competition.",
     "summary": "Scottish Government have appointed a service provider to deliver a 6 month short term crisis response programme in relation to management of Ukrainian displaced persons arriving to Scotland.The outline scope of the contract includes:1."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-09-07",
@@ -65566,10 +65152,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2022-08-30",
@@ -66289,10 +65872,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-08-02",
@@ -66551,10 +66131,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-07-19",
@@ -66690,9 +66267,9 @@
     "03325000"
    ],
    "detail": {
+    "summary": "The City of Edinburgh Council has a statutory duty to look after a client’s personal belongings whilst they take temporary accommodation due to homelessness. This extends to an individual’s pet.",
     "procedure": "Open procedure",
-    "bid_via": "publiccontractsscotland.gov.uk",
-    "summary": "The City of Edinburgh Council has a statutory duty to look after a client’s personal belongings whilst they take temporary accommodation due to homelessness. This extends to an individual’s pet."
+    "bid_via": "publiccontractsscotland.gov.uk"
    },
    "kinds": [
     "pre-market",
@@ -66803,10 +66380,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-07-11",
@@ -66839,10 +66413,7 @@
    ],
    "detail": {
     "summary": "Emergency accommodation services."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-07-06",
@@ -67323,10 +66894,7 @@
    ],
    "detail": {
     "summary": "The Purchaser is seeking to appoint a Supplier to deliver commercial property advisory services, including acquisition and building advice for additional office premises.Additional advice may be sought as the business develops its new models of working and advice on terminal dilapidations as it…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-28",
@@ -67359,10 +66927,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-28",
@@ -67395,10 +66960,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-28",
@@ -67431,10 +66993,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-28",
@@ -67467,10 +67026,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-28",
@@ -67503,10 +67059,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-27",
@@ -67536,10 +67089,7 @@
    ],
    "detail": {
     "summary": "Under the Housing Support Duty to Homeless Households local authorities have a duty to provide Housing Support to those that they assess to be in need of it."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2021-09-30",
@@ -67665,10 +67215,7 @@
    ],
    "detail": {
     "summary": "The Council has a requirement to provide Enhanced Aftercare for care experienced young people. It has been identified that a number of young people who wish to leave fostering or residential care are not able to live independently due to the lack of a targeted bespoke service which provides…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2022-06-22",
@@ -67701,10 +67248,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-21",
@@ -67737,10 +67281,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-21",
@@ -67773,10 +67314,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-08",
@@ -67809,10 +67347,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-08",
@@ -67845,10 +67380,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-07",
@@ -67881,10 +67413,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-07",
@@ -67917,10 +67446,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-07",
@@ -67953,10 +67479,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Shared House. A Shared House is accommodation with up to forty-five bedrooms (any properties with more rooms must have prior agreement with the Council)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-07",
@@ -67989,10 +67512,7 @@
    ],
    "detail": {
     "summary": "Emergency accommodation services."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-02",
@@ -68025,10 +67545,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-02",
@@ -68061,10 +67578,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-06-02",
@@ -68093,75 +67607,6 @@
    ],
    "suppliers": [
     "Josephs Accommodations Ltd"
-   ],
-   "detail": {
-    "procedure": "Restricted procedure",
-    "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
-  },
-  {
-   "first_published": "2022-05-27",
-   "id": "rls-20-MAY449759",
-   "ocid": "ocds-r6ebe6-0000694665",
-   "source": "Public Contracts Scotland",
-   "title": "CT1061D Emergency Temporary Accommodation",
-   "buyer": "The City of Edinburgh Council",
-   "value": null,
-   "published": "2022-05-27",
-   "updated": "2022-05-27T00:00:00Z",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAY449759",
-   "area": "Edinburgh",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "temporary accommodation",
-    "emergency accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "55110000"
-   ],
-   "suppliers": [
-    "Minto House"
-   ],
-   "detail": {
-    "summary": "Emergency accommodation services."
-   }
-  },
-  {
-   "first_published": "2022-05-27",
-   "id": "rls-22-MAY449750",
-   "ocid": "ocds-r6ebe6-0000695000",
-   "source": "Public Contracts Scotland",
-   "title": "Category 1 A - Private Rented Accommodation",
-   "buyer": "The City of Edinburgh Council",
-   "value": null,
-   "published": "2022-05-27",
-   "updated": "2022-05-27T00:00:00Z",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAY449750",
-   "area": "Edinburgh",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "temporary accommodation"
-   ],
-   "in_title": false,
-   "cpv": [
-    "85300000"
-   ],
-   "suppliers": [
-    "Easylet Scotland LTD"
    ],
    "detail": {
     "procedure": "Restricted procedure",
@@ -68195,42 +67640,6 @@
    ],
    "detail": {
     "summary": "Provision of Temporary Bed & Breakfast Accommodation."
-   },
-   "kinds": [
-    "pre-market"
-   ]
-  },
-  {
-   "first_published": "2022-05-18",
-   "id": "rls-88-MAY448781",
-   "ocid": "ocds-r6ebe6-0000690016",
-   "source": "Public Contracts Scotland",
-   "title": "CT1061B Emergency Temporary Accommodation",
-   "buyer": "The City of Edinburgh Council",
-   "value": null,
-   "published": "2022-05-18",
-   "updated": "2022-05-18T00:00:00Z",
-   "deadline": null,
-   "kind": "award",
-   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=MAY448781",
-   "area": "Edinburgh",
-   "region": "UKM",
-   "regions": [
-    "UKM"
-   ],
-   "matched": [
-    "temporary accommodation",
-    "emergency accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "55110000"
-   ],
-   "suppliers": [
-    "Queensgate Hotel Edinburgh Ltd"
-   ],
-   "detail": {
-    "summary": "Emergency accommodation services."
    }
   },
   {
@@ -68264,10 +67673,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "The provision of boarding kennels, cattery services and accommodation of other pets for the Council."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-05-09",
@@ -68300,10 +67706,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2022-04-25",
@@ -68337,10 +67740,7 @@
    ],
    "detail": {
     "summary": "Stirling Council has a requirement for services for women and children who have previously, or are currently, experiencing domestic abuse.The provision of support to women and children affected by domestic abuse is a statutory duty."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-04-21",
@@ -68373,10 +67773,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The provision of Supported Accommodation for the Adults Mental Health and Substance Misuse Care Groups within West Lothian."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-04-21",
@@ -68409,10 +67806,7 @@
    ],
    "detail": {
     "summary": "Emergency accommodation services."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-04-21",
@@ -68445,10 +67839,7 @@
    ],
    "detail": {
     "summary": "Emergency accommodation services."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-04-21",
@@ -68481,10 +67872,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-04-21",
@@ -68517,10 +67905,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Private Rented Accommodation. The contract provides self-contained accommodation within Edinburgh for single households / individuals, couples and households with children experiencing homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-04-20",
@@ -68553,10 +67938,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This contract is for the provision of Home Share. Home Share is accommodation with up to five bedrooms for five different households/individuals to share. Each person must have their own bedroom and can share bathroom, living room and kitchen."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2022-03-29",
@@ -68627,10 +68009,7 @@
    ],
    "detail": {
     "summary": "East Ayrshire Council has an ongoing requirement for an Intensive Housing Support Service for young persons aged 16 to 25 years old experiencing homelessness."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2022-03-24",
@@ -68662,10 +68041,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "Aberdeenshire Council requires the provision of suitable and adequate outreach support services to women or trans-gender women who have experienced Domestic Abuse."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2022-03-10",
@@ -68694,10 +68070,7 @@
    ],
    "detail": {
     "summary": "Nethermains Support Service is a semi-independent living environment based in North Ayrshire which provides accommodation for adults who have enduring mental health problems. The Service is delivered in 2 adjacent properties linked by an internal door for staff use."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2021-12-21",
@@ -68850,10 +68223,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2021-12-23",
@@ -69621,7 +68991,7 @@
   },
   {
    "first_published": "2021-11-30",
-   "id": "rls-66-NOV434356",
+   "id": "rls-3-NOV434356",
    "ocid": "ocds-r6ebe6-0000675288",
    "source": "Public Contracts Scotland",
    "title": "Provision of Learning Disability Services: Supported Living Service",
@@ -69650,14 +69020,11 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Provision of Learning Disability Services: Supported Living Service"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-11-30",
-   "id": "rls-67-NOV434355",
+   "id": "rls-4-NOV434355",
    "ocid": "ocds-r6ebe6-0000675291",
    "source": "Public Contracts Scotland",
    "title": "Provision of Learning Disability Services: Supported Living Service",
@@ -69686,14 +69053,11 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Provision of Learning Disability Services: Supported Living Service"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-11-30",
-   "id": "rls-70-NOV434352",
+   "id": "rls-6-NOV434352",
    "ocid": "ocds-r6ebe6-0000670622",
    "source": "Public Contracts Scotland",
    "title": "Provision of Learning Disability Services: Supported Living Service",
@@ -69722,10 +69086,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Provision of Learning Disability Services: Supported Living Service"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-11-25",
@@ -70433,10 +69794,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This is a notice for the award of hotel accommodation services for apprentices attending Forth Valley College."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-10-28",
@@ -71355,10 +70713,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract award is to implement a Housing First pilot for 2 years duration. This is to provide a general settled housing as a first response for people with complex needs, with a safe and secure home a best base for recovery, and offers personalised, open-ended, flexible support for people to…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-04-01",
@@ -72752,10 +72107,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "The contract will provide housing support services for people who are unintentionally homeless or threatened with homelessness through the provision of a housing first service. Service users accessing the service may have a variety of support and health needs."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-08-11",
@@ -72790,10 +72142,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "The contract will provide housing support services for people who are unintentionally homeless or threatened with homelessness through the provision of a housing first service. Service users accessing the service may have a variety of support and health needs."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-04-07",
@@ -73425,10 +72774,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Falkirk Council Children’s Service is seeking a provider to deliver after care in individual properties. The provider will assist young people to gain the knowledge and skills necessary, and support them to make a successful transition to more independent living."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-07-28",
@@ -74399,10 +73745,7 @@
    ],
    "detail": {
     "summary": "Dundee City Council are progressing with a proposal to engage with local Hoteliers, Bed & Breakfast Establishments and Boarding Houses for the provision of accommodation in the event of a Civil Emergency."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2021-06-18",
@@ -75388,10 +74731,7 @@
    "detail": {
     "lots": 6,
     "summary": "This is an existing flexible six (6) year framework, now open to invitation for further providers. The contract term will be a total of four (4) years, an initial two (2) year period, followed by a further extension period of two (2) years."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2021-05-12",
@@ -75623,10 +74963,7 @@
    "detail": {
     "procedure": "Restricted procedure",
     "summary": "This Service Specification describes the requirements for a Safety and Security Service to be provided at DGHP’s temporary supported accommodation projects at Springbells, Annan (6 properties) and Lewars Avenue, Dumfries (15 properties)."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2021-04-27",
@@ -75971,10 +75308,7 @@
    ],
    "detail": {
     "summary": "The Council has a requirement to develop the provision of Enhanced Aftercare for Care Experienced Young People. It has been identified that a number of young people who wish to leave fostering or residential care are not able to live independently due to the lack of a targeted bespoke service which…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2021-04-09",
@@ -76684,10 +76018,7 @@
    ],
    "detail": {
     "summary": "Dumfries & Galloway Council are seeking interest from organisations who are able to provide a temporary accommodation with support service for young people who are homeless or threatened with homeless and care leavers leaving care in a planned transition."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2021-03-16",
@@ -79042,10 +78373,7 @@
    ],
    "detail": {
     "summary": "Scottish Borders Council wishes to run a 2 year Housing First pilot project and is seeking expressions of interest from providers with operational experience in delivering support services to households with multiple and complex needs."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-11-17",
@@ -79113,10 +78441,7 @@
    ],
    "detail": {
     "summary": "The Council has a requirement to enhance the provision of Continuing Care and Aftercare for Care Experienced Young People."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-08-13",
@@ -79275,10 +78600,7 @@
    ],
    "detail": {
     "summary": "The City of Edinburgh Council wishes to increase capacity within the market for Temporary Accommodation through various models of accommodation, such as; Shared House, Home Share and Supported Lodgings – which notably includes Community Hosting."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-11-04",
@@ -79487,10 +78809,7 @@
    ],
    "detail": {
     "summary": "Temporary Accommodation Framework"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-10-12",
@@ -79598,10 +78917,7 @@
    ],
    "detail": {
     "summary": "We are asking for you to make an offer to take on a supported living project specialised social care and housing support service for an individual with a range of needs associated with Autistic Spectrum Condition and Learning Disabilities and mental health issue, who is vulnerable and may present…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-09-25",
@@ -79745,10 +79061,7 @@
    ],
    "detail": {
     "summary": "We are seeking interest from organisations who are able to provide a supported housing service (including accommodation) for care leavers normally aged primarily between age 18 and 26 but with the ability to house those between 16 and 18 should the need arise."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-09-08",
@@ -79780,10 +79093,7 @@
    ],
    "detail": {
     "summary": "Supported living project specialised social care and housing support service to individuals with a range of needs associated with Autistic Spectrum Condition and Learning Disabilities"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-09-04",
@@ -79968,10 +79278,7 @@
    ],
    "detail": {
     "summary": "This Prior Information Notice (PIN) is being published by Scotland Excel for the purposes of informing potential service providers of the upcoming opportunity to join the National Flexible Framework for Care and Support Services (1318)."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-08-24",
@@ -80087,10 +79394,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Renfrewshire Council is seeking to negotiate with current Providers who deliver a Care at Home and / or Housing Support Service within a Supported Living Model in Renfrewshire."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-08-20",
@@ -80502,7 +79806,7 @@
   },
   {
    "first_published": "2020-01-31",
-   "id": "rls-10-AUG391840",
+   "id": "rls-177-AUG391840",
    "ocid": "ocds-r6ebe6-0000612331",
    "source": "Public Contracts Scotland",
    "title": "Provision of Gardening Services at Temporary Accommodation",
@@ -81403,10 +80707,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "A direct award to the incumbent provider in light of the present Covid 19 pandemic to ensure that the Council has Supported Living Services to tenants in separate properties at Bathgate and Uphall Station."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-06-23",
@@ -81443,10 +80744,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "In light of present Covid 19 situation a direct award of 12 months to the current incumbent providers to facilitate the completion of the service redesign, its associated service specification and consultation with customers and partners is required."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-06-16",
@@ -81964,10 +81262,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The Partnerships require the provision of specialist accommodation-based support services in purpose-built supported accommodation for individuals with complex needs and behaviours that can challenge services."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-05-22",
@@ -82266,10 +81561,7 @@
    ],
    "detail": {
     "summary": "We are seeking interest from organisations and private landlords who are able to assist us in providing contingency arrangements for extra furnished accommodation for temporary accommodation during the COVID-19 Coronavirus response."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2020-04-29",
@@ -82424,10 +81716,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Service provision in refuge accommodation for those affected by domestic abuse. A direct award to West Lothian Womens Aid"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-11-01",
@@ -82507,10 +81796,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Award of contract for three properties containing self-contained bedsits to be used as temporary accommodation for unaccompanied asylum seeking children."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-03-27",
@@ -82714,10 +82000,7 @@
     "lots": 3,
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Interim contracts (up to 12 months) for Domestic Abuse Service, as a continuation of an existing Service while a new longer term arrangement is prepared. Note that the new longer term arrangement will be subject to a future tendering exercise."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-03-11",
@@ -83313,10 +82596,7 @@
    ],
    "detail": {
     "summary": "Supported Living and Personal Care in the Community; Adult Mental Health Services"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-02-11",
@@ -83610,10 +82890,7 @@
    ],
    "detail": {
     "summary": "Supported Living and Personal Care in the Community; Adult Mental Health Services"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-02-03",
@@ -83645,10 +82922,7 @@
    ],
    "detail": {
     "summary": "Supported Living and Personal Care in the Community; Adult Mental Health Services"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-01-31",
@@ -83797,10 +83071,7 @@
    ],
    "detail": {
     "summary": "To provide transition accommodation for care experienced young people moving into adulthood"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-09-09",
@@ -84077,10 +83348,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The provision of a young persons supported accommodation service for homeless young people between the ages of 16 to 25 at two locations within the main towns of Orkney, one in Kirkwall and one in Stromness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2020-01-14",
@@ -84829,10 +84097,7 @@
    ],
    "detail": {
     "summary": "Invitation to Provider Engagement Event to be held on 13th January 2020 from 2.00 to 5.00pm, Marischal College, Broad Street, Aberdeen, AB10 1AB."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-12-03",
@@ -85367,10 +84632,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Supported housing service"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-11-20",
@@ -85477,10 +84739,7 @@
    ],
    "detail": {
     "summary": "The Aberdeen City and Aberdeenshire Health and Social Care Partnerships require to carry out a tender for the provision of specialist accommodation-based services for adults with complex needs."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-11-14",
@@ -86146,10 +85405,7 @@
    ],
    "detail": {
     "summary": "Perth & Kinross Council is seeking interest from organisations who can deliver a salary sacrifice car leasing scheme."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-10-16",
@@ -87672,10 +86928,7 @@
    ],
    "detail": {
     "summary": "Contract to provide two packages of care in a supported living project for two young men with Learning Disabilities."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-08-13",
@@ -88098,10 +87351,7 @@
    ],
    "detail": {
     "summary": "Perth and Kinross seek to engage an organisation who can support a young person with additional support needs and identified risks of sexual offending to live independently within their identified accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-08-05",
@@ -88201,10 +87451,7 @@
     "lots": 5,
     "procedure": "Open procedure",
     "summary": "The City of Edinburgh Council has a statutory duty to provide temporary accommodation for households who have been assessed as homeless, or who are at risk of homelessness."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-08-02",
@@ -88848,10 +88095,7 @@
    ],
    "detail": {
     "summary": "The aim of this Prior Information Notice (PIN) is to identify potential Service Providers who have the skills, capability, knowledge and capacity to meet the Council's future requirements in respect of external commissioned Supported Living and Personal Care Services in the Community for Adult…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-07-15",
@@ -88887,10 +88131,7 @@
    "detail": {
     "procedure": "Award procedure without prior publication of a call for competition",
     "summary": "Supported Accommodation with associated Outreach provision for Adult's Mental Health and Substance Misuse care groups in West Lothian"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-07-10",
@@ -88929,7 +88170,7 @@
   },
   {
    "first_published": "2019-07-10",
-   "id": "rls-50-JUL360194",
+   "id": "rls-171-JUL360194",
    "ocid": "ocds-r6ebe6-0000561107",
    "source": "Public Contracts Scotland",
    "title": "Adult Supported Living - Procured Service Arrangement (PSA)",
@@ -88958,10 +88199,7 @@
     "procedure": "Open procedure",
     "bid_via": "publictendersscotland.publiccontractsscotland.gov.uk",
     "summary": "The Council has an on-going requirement to procure Adult Supported Living Services. The Services will support vulnerable adults to live in their own homes and to play an active part in their communities as much as they are able."
-   },
-   "kinds": [
-    "closed"
-   ]
+   }
   },
   {
    "first_published": "2019-04-18",
@@ -89490,10 +88728,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The provision of a temporary accommodation unit for unaccompanied asylum seeking children."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-06-18",
@@ -89522,10 +88757,7 @@
    ],
    "detail": {
     "summary": "The Aberdeen City Health & Social Care Partnership are embarking upon the process to re-commission the current care at home and supported living frameworks."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-06-17",
@@ -89766,10 +88998,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "Installation of new sprinkler system to existing high school hostel"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-06-06",
@@ -90062,25 +89291,22 @@
    ],
    "detail": {
     "summary": "We are looking for a provider to support two young men A and B (school leavers) with Learning Disabilities in a planned shared supported tenancy. Both require 24/7 support."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-06-04",
-   "id": "rls-77-JUN355951",
+   "id": "rls-75-JUN355951",
    "ocid": "ocds-r6ebe6-0000568738",
    "source": "Public Contracts Scotland",
    "title": "Award of GIS Services",
-   "buyer": "Scottish Government",
+   "buyer": "Fife Council",
    "value": 147095,
    "published": "2019-06-04",
    "updated": "2019-06-04T11:22:25Z",
    "deadline": null,
    "kind": "award",
-   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=rls-77-JUN355951",
-   "area": "Glasgow",
+   "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=rls-75-JUN355951",
+   "area": "Glenrothes",
    "region": "UKM",
    "regions": [
     "UKM"
@@ -90095,10 +89321,7 @@
    ],
    "detail": {
     "summary": "Clackmannanshire Council (CC) are currently using a GIS Solution provided by thinkWhere. This has been a combination of desktop and web GIS, with it being used across multiple Council service areas.The Council’s plans for GIS include the following priorities:Adoption of an end to end GIS platform…"
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-06-03",
@@ -90433,10 +89656,7 @@
    ],
    "detail": {
     "summary": "The City of Edinburgh Council requires providers to fulfil Residential, Special Schools & Supported Accommodation provision for children. The Council currently purchases approximately 25 placements per annum in independent and residential schools"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-05-23",
@@ -90731,10 +89951,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "The aim of this contract is to provide an authority wide crisis service for young people aged 16 and 17 who present as homeless and who have no other current Social Work (SW) or TcAc involvement."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   },
   {
    "first_published": "2019-05-03",
@@ -91102,10 +90319,7 @@
    ],
    "detail": {
     "summary": "We are looking for a provider to support two young men (school leavers) with Learning Disabilities in a planned shared supported tenancy. Both require 24/7 support. One will be attending Perth College on a full time basis, 4 days per week during term time and Corbenic for the 5th day per week."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-04-24",
@@ -91450,10 +90664,7 @@
    ],
    "detail": {
     "summary": "Aberdeen City Health and Social Care Partnership has identified the need for a specialist support service for between four and six individuals with acquired brain injuries (ABI)."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-02-07",
@@ -91557,10 +90768,7 @@
    ],
    "detail": {
     "summary": "As part of UWS plans to grow UK-based Chinese overseas training & education, and host delegations and students from all over China, we are seeking feedback from potential partners who have experience with Chinese Business delegations to assist with Hotel accommodation and Catering,Transportation,…"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-04-10",
@@ -91633,10 +90841,7 @@
    ],
    "detail": {
     "summary": "The City of Edinburgh Council has a requirement for temporary accommodation for households experiencing or threatened with homelessness."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-04-03",
@@ -92567,10 +91772,7 @@
    "detail": {
     "lots": 2,
     "summary": "Argyll and Bute Council has a requirement to enter into a Framework Contract(s) for the Provision of Serviced Accommodation in Helensburgh and Dunoon"
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-01-25",
@@ -92975,10 +92177,7 @@
    "detail": {
     "lots": 6,
     "summary": "The procurement will deliver an Adult Community Support Service to Learning Disability, Physical Disability and Mental Health client groups. The procurement scope will encompass services currently known as Community Supports, 24Hr Support, Housing Support and Supported living services."
-   },
-   "kinds": [
-    "pre-market"
-   ]
+   }
   },
   {
    "first_published": "2019-01-31",
@@ -93359,10 +92558,7 @@
    "detail": {
     "procedure": "Open procedure",
     "summary": "This contract opportunity is to provide a Rent Deposit Guarantee Service to the City of Edinburgh. The Service will assist households assessed a homeless by the Council to enter the Private Rented Sector as a form of settled accommodation."
-   },
-   "kinds": [
-    "award"
-   ]
+   }
   }
  ]
 }
