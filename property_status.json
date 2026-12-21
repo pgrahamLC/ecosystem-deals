@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "coverage_note": "42 checked property records (29 open records rechecked 14 Dec 2026 against official lot, agent or portal pages; 2 new multi-home sites added from the 14 Dec 2026 portal discovery pass: Rake Lane Clifton Swinton M27 (15 apartments in two blocks, Bridgfords, offers over £1.3m) and Flat A & B 98 Whaddon Road Cheltenham GL52 (2 maisonettes, online auction 16 Dec 2026, guide £185,000)). Closed or changed: 319 Lower Broughton Road M7 sold at the 9 Dec auction (£195,000 hammer), Wrotham Court DA11 post-auction offer withdrawn, 206 Yorkshire Street OL16 auction passed with result unverified, three Edward Mellor October/November lots now marked no longer available. Record-level source dates retained; a 404 or no-longer-available lot page is recorded as result unverified, not sold. Serviced/short-stay units are separate from demonstrated ordinary residential sites. Not an exhaustive or real-time feed; 10 records are currently advertised or available single-site 5-30 home offers (22 advertised or available in total).",
   "properties": [
     {
@@ -55,8 +55,8 @@
       "seller_type": "Not disclosed",
       "url": "https://www.philipjames.co.uk/property-for-sale/didsbury/an-ideal-investment-opportunity-in-prime-didsbury-village-location/",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 88866648 decoded 14 Dec 2026: published, no Sold STC tag, Offers Over £1,400,000, Reduced on 23/09/2026 (Philip James).",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 88866648 decoded 14 Dec 2026: published, no Sold STC tag, Offers Over £1,400,000, Reduced on 23/09/2026 (Philip James). Rechecked 21 Dec 2026: listing rm88866648 still published at £1,400,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "url": "https://www.philipjames.co.uk/property-for-sale/didsbury/an-ideal-investment-opportunity-in-prime-didsbury-village-location/",
@@ -398,13 +398,13 @@
       "existing_units": 4,
       "guide": "£185,000 +++",
       "asking_price_gbp": null,
-      "auction_date": "2026-12-16",
+      "auction_date": "2027-02-10",
       "auctioneer": "Hollis Morgan",
       "seller_type": "Not disclosed on inspected official lot page",
       "url": "https://www.hollismorgan.co.uk/property-details/34987048/wiltshire/swindon/crombey-street-1?page=1&bid=11&showstc=on&orderby=lot_no+asc&extra_2%21=501%2C502",
       "status": "Advertised for sale",
-      "status_evidence": "Hollis Morgan lot 37 page 14 Dec 2026: for sale by live online auction 16 Dec 2026 12:00, guide £185,000 +++, registration deadline 11 Dec 2026.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Hollis Morgan page read 21 Dec 2026: re-offered in the 10 February 2027 live online auction, lot TBC, guide £185,000 +++, 4 self-contained studio flats. 16 Dec 2026 outcome not published.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "url": "https://www.hollismorgan.co.uk/property-details/34987048/wiltshire/swindon/crombey-street-1?page=1&bid=11&showstc=on&orderby=lot_no+asc&extra_2%21=501%2C502",
@@ -983,8 +983,8 @@
       "seller_type": "Seller type not disclosed; no distress inferred",
       "url": "https://www.jackson-stops.co.uk/properties/22151803/sales/cheltenham",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 93741468 decoded 14 Dec 2026: published, not archived, no Sold STC tag, Guide Price £850,000, Added on 30/09/2026 (Jackson Stops). Agent site not re-read (Cloudflare check).",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 93741468 decoded 14 Dec 2026: published, not archived, no Sold STC tag, Guide Price £850,000, Added on 30/09/2026 (Jackson Stops). Agent site not re-read (Cloudflare check). Rechecked 21 Dec 2026: listing rm93741468 still published at £850,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "source_id": "jackson_stops",
       "source_kind": "agent",
       "notes": "Grade II listed. Seller-reported £65,640 annual rent is not an institutional lease offer. Planning/listed-building consents not independently checked. Agent availability confirmation required. 3 Dec 2026: verified via Rightmove 93741468, agent site blocked.",
@@ -1031,8 +1031,8 @@
       "seller_type": "Seller type not disclosed; no distress inferred",
       "url": "https://hmt.co.uk/properties/sale/uncategorized/cheltenham/clarence-square-cheltenham-2/",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 173813585 decoded 14 Dec 2026: published, not archived, no Sold STC tag, £1,250,000, Reduced on 26/05/2026 (HMT).",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 173813585 decoded 14 Dec 2026: published, not archived, no Sold STC tag, £1,250,000, Reduced on 26/05/2026 (HMT). Rechecked 21 Dec 2026: listing rm173813585 still published at £1,250,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "source_id": "hmt",
       "source_kind": "agent",
       "notes": "Modernisation required per brochure. Bedroom total conflicts between headline and flat descriptions; do not infer bed mix. Passing rent/occupancy not verified. Ordinary apartment configuration advertised; legal use/title boundaries require diligence.",
@@ -1152,8 +1152,8 @@
       "seller_type": "Seller type not disclosed; no distress inferred",
       "url": "https://surecheltenham.co.uk/property/19413373/",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 173804549 decoded 14 Dec 2026: published, not archived, no Sold STC tag, £800,000, Added on 27/03/2026 (Sure Property Group).",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 173804549 decoded 14 Dec 2026: published, not archived, no Sold STC tag, £800,000, Added on 27/03/2026 (Sure Property Group). Rechecked 21 Dec 2026: listing rm173804549 still published at £800,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "source_id": "sure_cheltenham",
       "source_kind": "agent",
       "notes": "Grade II listed. Advertised £48,540 pa includes a studio new tenancy starting; verify execution and actual passing rent. Agent flat-breakup values are not independent OMV. Four homes, not headline five bedrooms.",
@@ -1198,9 +1198,9 @@
       "price_input_note": "Single auction guide copied as an editable price assumption, not a fixed asking price, reserve or agreed purchase price. Buyer fees/VAT/legal-pack charges are not inferred. Rent, OPEX margin and BRMA are not prefilled.",
       "auction_date": "2026-12-16",
       "seller_type": "Not disclosed; no distress inferred",
-      "status": "Advertised for sale",
-      "status_evidence": "Hollis Morgan lot 21 page 14 Dec 2026: live online auction Wednesday 16 Dec 2026 12:00, guide £450,000 +++, legal pack complete, registration deadline 11 Dec 2026.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Sold at auction",
+      "status_evidence": "Hollis Morgan lot 21 page read 21 Dec 2026: \"Sold @ Auction £485,000 +++\", December live online auction 16 Dec 2026 (guide £450,000 +++).",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 3,
       "site_count": 1,
@@ -1220,7 +1220,8 @@
       "legacy_urls": [],
       "contact": {
         "url": "https://www.hollismorgan.co.uk/property-details/35047367/bristol-city/bristol/fitzroy-street"
-      }
+      },
+      "sold_price_gbp": 485000
     },
     {
       "key": "site-3-coronation-road-bs3",
@@ -1243,9 +1244,9 @@
       "price_input_note": "Single auction guide copied as an editable price assumption, not a fixed asking price, reserve or agreed purchase price. Buyer fees/VAT/legal-pack charges are not inferred. Rent, OPEX margin and BRMA are not prefilled.",
       "auction_date": "2026-12-17",
       "seller_type": "Not disclosed; no distress inferred",
-      "status": "Advertised for sale",
-      "status_evidence": "Maggs & Allen lot page 14 Dec 2026: 17 Dec 2026 live online auction, guide £450,000, block of 3 self-contained flats (ground floor due vacant 29 Dec 2026). Also in the GitHub auctions feed (upcoming) and Rightmove 95741175 published.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Sold at auction",
+      "status_evidence": "Maggs & Allen lot page read 21 Dec 2026: \"SOLD FOR £476,500 - 17 December Auction\" (guide £450,000).",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 3,
       "site_count": 1,
@@ -1269,7 +1270,8 @@
       "legacy_urls": [],
       "contact": {
         "url": "https://www.maggsandallen.co.uk/property-details/35071841/-/bristol/coronation-road"
-      }
+      },
+      "sold_price_gbp": 476500
     },
     {
       "key": "site-7-stackpool-road-bs3",
@@ -1290,11 +1292,11 @@
       "asking_price_gbp": null,
       "price_input_gbp": 575000,
       "price_input_note": "Single auction guide copied as an editable price assumption, not a fixed asking price, reserve or agreed purchase price. Buyer fees/VAT/legal-pack charges are not inferred. Rent, OPEX margin and BRMA are not prefilled.",
-      "auction_date": "2026-12-17",
+      "auction_date": "2027-02-11",
       "seller_type": "Not disclosed; no distress inferred",
       "status": "Advertised for sale",
-      "status_evidence": "Maggs & Allen lot page 14 Dec 2026: 17 Dec 2026 live online auction 6.00pm, guide £575,000, 7 units. Also in the auctions feed and Rightmove 95395104 published.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Maggs & Allen lot page read 21 Dec 2026: now offered in the 11 February 2027 live online auction, guide £575,000, 7 self-contained flats (6 studios, 1 x 1-bed), vacant. Not sold on 17 Dec 2026 (re-offered). Actions feed agrees (upcoming, 2027-02-11).",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 7,
       "site_count": 1,
@@ -1387,8 +1389,8 @@
       "auction_date": null,
       "seller_type": "Not disclosed; no distress inferred",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 161228489 decoded 14 Dec 2026: published, no Sold STC tag, Offers Over £645,000, Reduced on 05/01/2026.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 161228489 decoded 14 Dec 2026: published, no Sold STC tag, Offers Over £645,000, Reduced on 05/01/2026. Rechecked 21 Dec 2026: listing rm161228489 still published at £645,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 5,
       "site_count": 1,
@@ -1432,8 +1434,8 @@
       "auction_date": null,
       "seller_type": "Not disclosed; no distress inferred",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 90481860 decoded 14 Dec 2026: published, no Sold STC tag, £895,000, Reduced on 27/07/2026.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 90481860 decoded 14 Dec 2026: published, no Sold STC tag, £895,000, Reduced on 27/07/2026. Rechecked 21 Dec 2026: listing rm90481860 still published at £895,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 3,
       "site_count": 1,
@@ -1465,19 +1467,19 @@
       "auctioneer": "Allsop (Residential auction R261217, lot 88)",
       "seller_type": "unstated",
       "url": "https://www.allsop.co.uk/lot-overview/8bca3a98-e1c5-11f1-8248-0242ac110002",
-      "status": "Advertised for sale",
-      "status_evidence": "Allsop record R261217 118 (lot 88) 14 Dec 2026: 17 Dec 2026 residential auction, guide £725,000+, status Available. Rightmove 95841852 published. Also in the auctions feed.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Unsold at auction (feed), current availability unverified",
+      "status_evidence": "Actions auctions feed (scraped 20 Dec 2026 21:42Z) shows Allsop lot status unsold for the 17 Dec 2026 auction, guide £725,000+. Allsop lot page did not render in the browser on 21 Dec 2026 (spinner only), so post-auction availability is unverified.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "name": "Allsop lot overview",
           "url": "https://www.allsop.co.uk/lot-overview/8bca3a98-e1c5-11f1-8248-0242ac110002",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         },
         {
           "name": "Rightmove mirror",
           "url": "https://www.rightmove.co.uk/properties/95841852",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         }
       ],
       "notes": "Freehold Grade II* listed mid-terrace building, 6 self-contained flats; 5 let on assured periodic tenancies (from May-Sep 2026), 1 courtyard flat vacant. Agent-stated rent £73,700 p.a. equivalent with one flat vacant (marketing figure, not a provider rent). GIA of flats approx 273.78 sqm. EPC D x4, E x2. Parking for 6. Guide is a + figure, not a single price.",
@@ -1507,19 +1509,19 @@
       "auctioneer": "Allsop (Residential auction R261217, lot 101)",
       "seller_type": "unstated",
       "url": "https://www.allsop.co.uk/lot-overview/6ff9c6d6-ddc3-11f1-9d66-0242ac110002",
-      "status": "Advertised for sale",
-      "status_evidence": "Allsop record R261217 075 (lot 101) 14 Dec 2026: 17 Dec 2026 residential auction, guide £525,000+, status Available. Rightmove 95841882 published. Also in the auctions feed.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Unsold at auction (feed), current availability unverified",
+      "status_evidence": "Actions auctions feed (scraped 18 Dec 2026 05:30Z) shows Allsop lot status unsold for the 17 Dec 2026 auction, guide £525,000+. Allsop lot page not rendered 21 Dec 2026; post-auction availability unverified.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "name": "Allsop lot overview",
           "url": "https://www.allsop.co.uk/lot-overview/6ff9c6d6-ddc3-11f1-9d66-0242ac110002",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         },
         {
           "name": "Rightmove mirror",
           "url": "https://www.rightmove.co.uk/properties/95841882",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         }
       ],
       "notes": "Freehold mid-terrace building, 4 x 1-bed flats; 2 let on assured periodic tenancies, 1 new tenancy agreed from 11 Dec 2026, 1 vacant and being marketed. Agent-stated £23,520 p.a. equivalent from two flats (marketing figure). GIA approx 188 sqm (from EPCs). EPC C/D/D/F; all Council Tax band A. Guide is a + figure.",
@@ -1549,14 +1551,14 @@
       "auctioneer": "Hollis Morgan (lot 47)",
       "seller_type": "unstated",
       "url": "https://www.hollismorgan.co.uk/property-details/34834722/herefordshire/herefordshire/flats-1-25",
-      "status": "Advertised for sale",
-      "status_evidence": "Hollis Morgan lot 47 page 14 Dec 2026: live online auction 16 Dec 2026, scheme of 26 self contained flats plus a small retail unit, freehold, sold subject to existing tenancies.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Sale agreed prior to auction",
+      "status_evidence": "Hollis Morgan lot 47 page read 21 Dec 2026: \"Sale Agreed £1,450,000 +++\", \"SALE AGREED PRIOR TO AUCTION\" for the 16 Dec 2026 auction. Price agreed not published.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "name": "Hollis Morgan lot page",
           "url": "https://www.hollismorgan.co.uk/property-details/34834722/herefordshire/herefordshire/flats-1-25",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         }
       ],
       "notes": "Freehold investment block, 26 flats + 1 retail, marketed as fully let at £183,240 p.a. (agent figure). Herefordshire, outside the three target cities. Page header says 27 bedrooms / 26 / 26.",
@@ -1586,14 +1588,14 @@
       "auctioneer": "Auction House Manchester (lot 31)",
       "seller_type": "unstated",
       "url": "https://www.auctionhouse.co.uk/manchester/auction/lot/154499",
-      "status": "Advertised for sale",
-      "status_evidence": "Auction House Manchester lot 31 page 14 Dec 2026: For Sale By Auction 12:00, 15 Dec 2026, guide £190,000+ (plus fees), Block of Apartments, Freehold.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Sold at auction",
+      "status_evidence": "Auction House Manchester lot 31 page read 21 Dec 2026: \"Sold £205,000\", auction 15 Dec 2026 (guide £190,000+).",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "name": "Auction House Manchester lot page",
           "url": "https://www.auctionhouse.co.uk/manchester/auction/lot/154499",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         }
       ],
       "notes": "Fully let detached building of 4 apartments, combined income £23,222.40 p.a. (agent figure). Kirklees, outside target cities.",
@@ -1611,7 +1613,8 @@
       "site_evidence": "Lot description: detached building comprising 4 individual apartments",
       "whole_site_or_part": "whole",
       "agent_rent_pa_stated": 23222,
-      "in_band_5_30": false
+      "in_band_5_30": false,
+      "sold_price_gbp": 205000
     },
     {
       "address": "3 Flats at Bathrook House, 5 Bath Street, Huddersfield, HD1 5BQ",
@@ -1623,14 +1626,14 @@
       "auctioneer": "Auction House Manchester (lot 32)",
       "seller_type": "unstated",
       "url": "https://www.auctionhouse.co.uk/manchester/auction/lot/154519",
-      "status": "Advertised for sale",
-      "status_evidence": "Auction House Manchester lot 32 page 14 Dec 2026: For Sale By Auction 12:00, 15 Dec 2026, guide £150,000+ (plus fees), Block of Apartments, Leasehold.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Past auction, result unverified",
+      "status_evidence": "Auction House Manchester lot 32 page read 21 Dec 2026: still shows guide £150,000+ for the 15 Dec 2026 auction, no result. Green status expired.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "sources": [
         {
           "name": "Auction House Manchester lot page",
           "url": "https://www.auctionhouse.co.uk/manchester/auction/lot/154519",
-          "checked_at": "2026-12-07T09:20:32.717Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         }
       ],
       "notes": "Leasehold; 3 let apartments, combined income £21,000 p.a. (agent figure); one bedroom has no window. Kirklees, outside target cities. Whether the lot is the whole building is not stated.",
@@ -1756,8 +1759,8 @@
       "auction_date": null,
       "seller_type": "unstated",
       "status": "Advertised for sale",
-      "status_evidence": "Zoopla 74869757 read in browser 14 Dec 2026: still for sale, £825,000, Added on 27/11/2026, not Sold STC.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Zoopla 74869757 read in browser 14 Dec 2026: still for sale, £825,000, Added on 27/11/2026, not Sold STC. Rechecked 21 Dec 2026: listing zp74869757 still published at £825,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 2,
       "site_count": 1,
@@ -1847,8 +1850,8 @@
       "auction_date": null,
       "seller_type": "unstated",
       "status": "Advertised for sale",
-      "status_evidence": "Rightmove 96358041 decoded 14 Dec 2026: published, Offers Over £1,300,000, Added on 11/12/2026, Bridgfords Swinton. Listing text: \"portfolio comprises fifteen self-contained apartments arranged across two purpose-built blocks, benefiting from communal parking\", tenants in situ. Tenure not stated.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status_evidence": "Rightmove 96358041 decoded 14 Dec 2026: published, Offers Over £1,300,000, Added on 11/12/2026, Bridgfords Swinton. Listing text: \"portfolio comprises fifteen self-contained apartments arranged across two purpose-built blocks, benefiting from communal parking\", tenants in situ. Tenure not stated. Rechecked 21 Dec 2026: listing rm96358041 still published at £1,300,000, no sold/under-offer tag.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 15,
       "site_count": 1,
@@ -1897,9 +1900,9 @@
       "price_input_note": "Auction guide copied as an editable price assumption, not a reserve or agreed price. Rent, OPEX margin and BRMA are not prefilled.",
       "auction_date": "2026-12-16",
       "seller_type": "unstated",
-      "status": "Advertised for sale",
-      "status_evidence": "Rightmove 96191037 decoded 14 Dec 2026: published, Guide Price £185,000, Reduced on 10/12/2026, \"For sale by Online Auction 16th of December 2026\", unbroken freehold block, tenure FREEHOLD, unconditional lot, pre-auction offers considered. Auctioneer site (tcpa.co.uk) not read.",
-      "checked_at": "2026-12-14T08:10:00Z",
+      "status": "Sold STC after auction",
+      "status_evidence": "Rightmove 96191037 read 21 Dec 2026: tag SOLD STC, guide £185,000, online auction 16 Dec 2026. Actions feed status sold. Price not published.",
+      "checked_at": "2026-12-21T07:15:00Z",
       "site_scope": "single_site",
       "site_homes": 2,
       "site_count": 1,
@@ -1914,12 +1917,67 @@
         {
           "name": "Rightmove listing 96191037 (Town & Country North West)",
           "url": "https://www.rightmove.co.uk/properties/96191037",
-          "checked_at": "2026-12-14T08:10:00Z"
+          "checked_at": "2026-12-21T07:15:00Z"
         }
       ],
       "legacy_urls": [
         "https://www.rightmove.co.uk/properties/94297227"
       ],
+      "contact": null,
+      "in_band_5_30": false
+    },
+    {
+      "key": "site-lansdown-lawn-62-lansdown-road-gl51",
+      "city": "Cheltenham",
+      "postcode": "GL51 6QB",
+      "location_label": "Lansdown, Cheltenham",
+      "source_kind": "auction",
+      "source_id": "allsop",
+      "auctioneer": "Allsop (Residential auction 27-28 Jan 2027)",
+      "address": "Flats 2, 3, 5 & 6, Lansdown Lawn, 62 Lansdown Road, Cheltenham, Gloucestershire, GL51 6QB",
+      "url": "https://www.allsop.co.uk/lot-overview/e971f2a6-fb08-11f1-9a31-0242ac110002",
+      "units": "Four leasehold (share of freehold) self-contained flats within Lansdown Lawn, two ground floor and two second floor. Three let on assured periodic tenancies, one vacant.",
+      "units_n": 4,
+      "existing_units": 4,
+      "units_label": "4 existing homes offered at one site (part of a larger building)",
+      "guide": "Guide £525,000+",
+      "guide_price_gbp": 525000,
+      "asking_price_gbp": null,
+      "price_input_gbp": 525000,
+      "price_input_note": "Auction guide copied as an editable price assumption, not a reserve or agreed price. Rent, OPEX margin and BRMA are not prefilled.",
+      "auction_date": "2027-01-27",
+      "auction_window": {
+        "start": "2027-01-27",
+        "end": "2027-01-28"
+      },
+      "seller_type": "Receivers",
+      "status": "Advertised for sale",
+      "status_evidence": "Actions auctions feed (Allsop, scraped 20 Dec 2026 21:42Z): upcoming, 27 Jan 2027, £525,000+, \"By order of Receivers INVESTMENT/VACANT - Four Leasehold (Share of Freehold) Self Contained Flats\". Rightmove 96601041 (added 18/12/2026) read 21 Dec 2026: auction 27/01/2027 and 28/01/2027, three flats on assured periodic tenancies, one vacant. Allsop lot page did not render in the browser.",
+      "checked_at": "2026-12-21T07:15:00Z",
+      "site_scope": "single_site",
+      "site_homes": 4,
+      "site_count": 1,
+      "site_evidence": "Allsop/Rightmove: flats 2, 3, 5 and 6 of Lansdown Lawn, one building at 62 Lansdown Road.",
+      "whole_site_or_part": "part",
+      "total_homes_at_site": null,
+      "site_checked_at": "2026-12-21T07:15:00Z",
+      "site_boundary_verified": false,
+      "residential_use_demonstrated": true,
+      "scope_note": "Selected flats in a larger building. Total flats in Lansdown Lawn and the share-of-freehold structure not verified. Legal pack not read.",
+      "notes": "NEW 21 Dec 2026. Receiver sale. Passing rents on the tenancies are not an institutional tenant rent. Green status expires once the 27-28 Jan 2027 auction window is underway.",
+      "sources": [
+        {
+          "name": "Allsop lot overview (via Actions auctions feed)",
+          "url": "https://www.allsop.co.uk/lot-overview/e971f2a6-fb08-11f1-9a31-0242ac110002",
+          "checked_at": "2026-12-21T07:15:00Z"
+        },
+        {
+          "name": "Rightmove listing 96601041",
+          "url": "https://www.rightmove.co.uk/properties/96601041",
+          "checked_at": "2026-12-21T07:15:00Z"
+        }
+      ],
+      "legacy_urls": [],
       "contact": null,
       "in_band_5_30": false
     }
