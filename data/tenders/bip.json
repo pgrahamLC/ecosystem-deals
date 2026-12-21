@@ -1,7 +1,7 @@
 {
  "source": "BiP Tracker (BI Platform), indexed notices",
- "fetched": "2026-12-17",
- "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 17 Dec 2026, plus notices published or amended 14 to 17 Dec 2026, on top of the 10 and 14 Dec 2026 pulls, which read 10 Sep to 14 Dec 2026; three older notices are carried over from earlier checks. Awards were checked for every closed tender. Unrelated hits (fleet, highways, catering, works, security, care-only and support-only services), buyers outside our regions and buyers far from our eight areas (for example Cumbria, Cornwall and Shropshire) removed by hand. One UK-wide notice (the Home Office asylum accommodation market engagement) is not placed in an area and is left out.",
+ "fetched": "2026-12-21",
+ "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 21 Dec 2026, plus notices published or amended 17 to 21 Dec 2026, on top of the 10, 14 and 17 Dec 2026 pulls, which read 10 Sep to 17 Dec 2026; three older notices are carried over from earlier checks. Awards were checked for every closed tender. Unrelated hits (fleet, highways, catering, works, security, care-only and support-only services), buyers outside our regions and buyers far from our eight areas (for example Cumbria, Cornwall, Plymouth and Shropshire) removed by hand. One UK-wide notice (the Home Office asylum accommodation market engagement) is not placed in an area and is left out.",
  "notices": [
   {
    "id": 6045034102,
@@ -45,7 +45,7 @@
    "area": "Liverpool",
    "region": "UKD",
    "kind": "open",
-   "framework": null,
+   "framework": "Knowsley Supported Lodgings",
    "note": "An amended notice on 9 Dec 2026 moved the deadline from 21 Dec 2026 to 6 Jan 2027. The first notice is 6047505228."
   },
   {
@@ -92,6 +92,21 @@
    "kind": "open",
    "framework": null,
    "note": ""
+  },
+  {
+   "id": 6056878763,
+   "title": "Alt Bank House Homeless Prevention and Accommodation Service",
+   "buyer": "Knowsley Council",
+   "value": 3829000,
+   "published": "2026-12-20",
+   "amended": null,
+   "deadline": "2027-01-22",
+   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6056878763?utm_source=mcp",
+   "area": "Liverpool",
+   "region": "UKD",
+   "kind": "open",
+   "framework": null,
+   "note": null
   },
   {
    "id": 4315770067,
@@ -225,7 +240,7 @@
    "area": "Birmingham",
    "region": "UKG",
    "kind": "pre-market",
-   "framework": null,
+   "framework": "Coventry Supported Accommodation and Floating Support",
    "note": "Coventry, next to the Birmingham area."
   },
   {
@@ -240,7 +255,7 @@
    "area": "Manchester",
    "region": "UKD",
    "kind": "pre-market",
-   "framework": null,
+   "framework": "Rochdale Temporary Accommodation and Homelessness Supported Housing Framework",
    "note": "A new temporary accommodation framework for Rochdale, separate from the prevention framework."
   },
   {
@@ -300,7 +315,7 @@
    "area": "Cheshire",
    "region": "UKD",
    "kind": "pre-market",
-   "framework": null,
+   "framework": "Cheshire East Supported Accommodation and HMO Provision",
    "note": "HMOs are named, which fits shared-house stock."
   },
   {
@@ -330,7 +345,7 @@
    "area": "Liverpool",
    "region": "UKD",
    "kind": "pre-market",
-   "framework": null,
+   "framework": "Knowsley Open Framework for Temporary Hotel",
    "note": "Hotel rooms rather than leased homes."
   },
   {
@@ -375,7 +390,7 @@
    "area": "Cheltenham",
    "region": "UKK",
    "kind": "closed",
-   "framework": null,
+   "framework": "Trevone House",
    "note": "Closed 30 Nov 2026."
   },
   {
@@ -495,7 +510,7 @@
    "area": "Manchester",
    "region": "UKD",
    "kind": "closed",
-   "framework": null,
+   "framework": "Manchester Targeted Supported Housing Support Services",
    "note": "Accommodation with housing-related, care and mental health support for adults with complex needs, in two lots. Closed 26 Oct 2026."
   },
   {
