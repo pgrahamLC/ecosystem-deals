@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-21",
   "sources": [
     {
       "name": "Land Registry company ownership (CCOD)",
@@ -44,8 +44,8 @@
     {
       "name": "Companies House",
       "gives": "Charges, lenders, insolvency filings, overdue accounts",
-      "period": "Filings, charges and status as at 14 Dec 2026 (weekly rescan of 959 owners: all distressed, strained and pre-distress B/C/D owners plus 100 target-city landlords newly added to the watch, distressed 92, strained 378), pre-distress watchlist rebuilt 14 Dec 2026 (505 owners, B 39 / C 59 / D 407, 2,010 sites)",
-      "refreshed": "2026-12-14",
+      "period": "Filings, charges and status as at 21 Dec 2026 (weekly rescan of 1,003 owners: all distressed, strained and pre-distress B/C/D owners plus 100 target-city landlords newly added to the watch, distressed 93, strained 382), pre-distress watchlist rebuilt 21 Dec 2026 (530 owners, B 43 / C 58 / D 429, 2,126 sites)",
+      "refreshed": "2026-12-21",
       "cadence_days": 7,
       "routine": "Weekly run (Mon 7am) + monthly full rescan (8th)",
       "url": "https://find-and-update.company-information.service.gov.uk/"
@@ -53,8 +53,8 @@
     {
       "name": "Gazette insolvency notices",
       "gives": "New winding-up petitions and administrations",
-      "period": "Corporate insolvency notices 13 Oct to 14 Dec 2026 mentioning Manchester, Salford, Trafford, Stockport, Oldham, Bristol, Cheltenham, Gloucester or nearby towns (315 notices 7-14 Dec, 140 companies resolved at Companies House, 0 residential landlords with target titles)",
-      "refreshed": "2026-12-14",
+      "period": "Corporate insolvency notices 13 Oct to 21 Dec 2026 mentioning Manchester, Salford, Trafford, Stockport, Oldham, Bristol, Cheltenham, Gloucester or nearby towns (310 notices 14-21 Dec, 145 companies resolved at Companies House, 0 residential landlords with target titles)",
+      "refreshed": "2026-12-21",
       "cadence_days": 7,
       "routine": "Weekly run (Mon 7am)",
       "url": "https://www.thegazette.co.uk/insolvency"
@@ -62,12 +62,12 @@
     {
       "name": "ONS private rents",
       "gives": "2-bed market rent per council",
-      "period": "October 2026 (ONS PIPR released 18 November 2026; next 16 Dec 2026)",
-      "refreshed": "2026-11-30",
+      "period": "November 2026 (ONS PIPR released 16 December 2026; next 20 Jan 2027)",
+      "refreshed": "2026-12-21",
       "cadence_days": 31,
       "routine": "Weekly run (mid-month)",
       "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "name": "LHA monthly rates (DWP)",
@@ -193,8 +193,8 @@
     {
       "name": "Current property sale-status sample",
       "gives": "31 checked lots;25advertised records;23auction lots;18multi-home auction sites;11in5–30homes/site band. No landlord-level unit totals used.",
-      "period": "Record-specific official checks 14 Dec 2026 (42 records: 29 open records rechecked, 2 new multi-home sites, 319 Lower Broughton Road sold 9 Dec at £195,000, Wrotham Court withdrawn after auction, 10 currently advertised single-site 5-30 home offers)",
-      "refreshed": "2026-12-14",
+      "period": "Record-specific official checks 21 Dec 2026 (43 records: 18 open records rechecked, 1 new multi-home site Lansdown Lawn GL51 4 flats receiver sale 27 Jan 2027, sold 17 Fitzroy St £485,000, 139 Coronation Rd £476,500, Church Apartments £205,000, Palma Court sale agreed, 37 Stackpool Rd and 54 Crombey St re-offered Feb 2027, 7 currently advertised single-site 5-30 home offers)",
+      "refreshed": "2026-12-21",
       "cadence_days": 7,
       "routine": "Manual check required; UI green expires after 48h / auction cutoff on reload",
       "url": ""
@@ -202,8 +202,8 @@
     {
       "name": "Expanded auction catalogue connections",
       "gives": "14 auction catalogue sources, including10additional; source filter, catalogues/results and weekly review workflow",
-      "period": "14 of 22 registry sources checked 14 Dec 2026 plus the Actions auctions feed (13 Dec 21:48Z, 1,456 lots), Jackson-Stops Cloudflare-blocked, others keep earlier dates",
-      "refreshed": "2026-12-14",
+      "period": "5 of 22 registry sources read 21 Dec 2026 (Hollis Morgan, Maggs & Allen, Auction House Manchester/NW lot pages, Rightmove, Allsop via feed only) plus the Actions auctions feed (20 Dec 21:42Z, 1,466 lots). Allsop lot pages did not render, others keep earlier dates",
+      "refreshed": "2026-12-21",
       "cadence_days": 7,
       "routine": "Weekly run (Mon 7am, routine VNVqgwuHOL07QUa2), not a continuous API",
       "url": ""
@@ -221,8 +221,8 @@
     {
       "name": "Cheltenham multi-unit agent stock",
       "gives": "Five sourced building leads; four official adverts, one availability unverified; serviced use separated",
-      "period": "Official listings checked 14 Dec 2026 (53 London Road £850k, 47 Clarence Square £1.25m and 103 London Road £800k unchanged on Rightmove, Jackson-Stops blocked, 98 Whaddon Road GL52 2 maisonettes re-offered at auction 16 Dec, guide £185k)",
-      "refreshed": "2026-12-14",
+      "period": "Official listings checked 21 Dec 2026 (53 London Road £850k, 47 Clarence Square £1.25m, 103 London Road £800k, Arkle House £2.25m, Longford House £2.25m unchanged on Rightmove, Berkeley Street and Bennington Street live on Zoopla, Jackson-Stops and CGT not re-read, 98 Whaddon Road Sold STC after 16 Dec auction)",
+      "refreshed": "2026-12-21",
       "cadence_days": 7,
       "routine": "Existing Monday agent / auction review",
       "url": "https://hmt.co.uk/properties/sale/uncategorized/cheltenham/clarence-square-cheltenham-2/"
@@ -230,8 +230,8 @@
     {
       "name": "Whole-scheme (60+) channels",
       "gives": "Completed 60+ home blocks for sale, separated from land, forward funding and historic deals",
-      "period": "14 Dec 2026: Allsop Residential Investment, Savills residential investment and development land, Knight Frank commercial for sale (Manchester, Bristol, Cheltenham), JLL and PlanIt status of tracked leads checked, CBRE (Dealflow registration) and Homes England Land Hub not rechecked. No available completed 60+ home block in the three cities. 63 tracked leads (2 new planning-stage: Ryebank Fields M21 120, former GMP HQ Old Trafford up to 1,400)",
-      "refreshed": "2026-12-14",
+      "period": "21 Dec 2026: Allsop Residential Investment, Savills residential investment and development land, Knight Frank commercial for sale (Manchester, Bristol, Cheltenham), Homes England Land Hub default list, CBRE page and PlanIt status of tracked leads checked. CBRE Dealflow (registration) not used, JLL count unreadable. No available completed 60+ home block in the three cities. 68 tracked leads (5 new Manchester planning-stage rows, Ryebank Fields now resolution subject to S106)",
+      "refreshed": "2026-12-21",
       "cadence_days": 31,
       "routine": "Monthly deep refresh",
       "url": "https://www.allsop.co.uk/investment-development/residential-investment"
@@ -331,5 +331,5 @@
       "refreshed": "2026-12-03"
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-21"
 }
