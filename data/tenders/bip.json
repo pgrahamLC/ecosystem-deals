@@ -1,23 +1,8 @@
 {
  "source": "BiP Tracker (BI Platform), indexed notices",
- "fetched": "2026-12-21",
- "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 21 Dec 2026, plus notices published or amended 17 to 21 Dec 2026, on top of the 10, 14 and 17 Dec 2026 pulls, which read 10 Sep to 17 Dec 2026; three older notices are carried over from earlier checks. Awards were checked for every closed tender. Unrelated hits (fleet, highways, catering, works, security, care-only and support-only services), buyers outside our regions and buyers far from our eight areas (for example Cumbria, Cornwall, Plymouth and Shropshire) removed by hand. One UK-wide notice (the Home Office asylum accommodation market engagement) is not placed in an area and is left out.",
+ "fetched": "2026-12-24",
+ "search": "Keywords: temporary, emergency, supported, family, asylum, homeless or safe accommodation, supported housing, supported lodgings, private sector leasing, housing related support, move-on accommodation. Regions: North West, South West, West Midlands, Scotland. Open notices with a deadline from 24 Dec 2026, plus notices published or amended 21 to 24 Dec 2026, on top of the 10, 14, 17 and 21 Dec 2026 pulls, which read 10 Sep to 21 Dec 2026; three older notices are carried over from earlier checks. Awards were checked for every closed tender. Unrelated hits (fleet, highways, catering, works, security, care-only and support-only services), buyers outside our regions and buyers far from our eight areas (for example Cumbria, Cornwall, Plymouth and Shropshire) removed by hand. One UK-wide notice (the Home Office asylum accommodation market engagement) is not placed in an area and is left out.",
  "notices": [
-  {
-   "id": 6045034102,
-   "title": "High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
-   "buyer": "Metropolitan Borough Of Bury",
-   "value": 13000000,
-   "published": "2026-11-22",
-   "amended": null,
-   "deadline": "2026-12-21",
-   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6045034102?utm_source=mcp",
-   "area": "Manchester",
-   "region": "UKD",
-   "kind": "open",
-   "framework": "Bury High Needs Supported Accommodation",
-   "note": ""
-  },
   {
    "id": 6045702023,
    "title": "Open Framework for Prevention Accommodation and Housing Support Services",
@@ -167,6 +152,21 @@
    "kind": "open",
    "framework": null,
    "note": "Flexible contracting arrangement published in 2023 and open to 31 Mar 2028. Hotel and nightly paid rooms."
+  },
+  {
+   "id": 6058553841,
+   "title": "Supported Housing for Families with Children",
+   "buyer": "Wolverhampton City Council",
+   "value": null,
+   "published": "2026-12-23",
+   "amended": null,
+   "deadline": null,
+   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6058553841?utm_source=mcp",
+   "area": "Birmingham",
+   "region": "UKG",
+   "kind": "pre-market",
+   "framework": null,
+   "note": "Market engagement: questionnaire responses are due 5 Feb 2027. The notice estimates a contract start of 1 Sep 2027."
   },
   {
    "id": 6051875392,
@@ -364,6 +364,21 @@
    "note": ""
   },
   {
+   "id": 6045034102,
+   "title": "High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
+   "buyer": "Metropolitan Borough Of Bury",
+   "value": 13000000,
+   "published": "2026-11-22",
+   "amended": null,
+   "deadline": "2026-12-21",
+   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6045034102?utm_source=mcp",
+   "area": "Manchester",
+   "region": "UKD",
+   "kind": "closed",
+   "framework": "Bury High Needs Supported Accommodation",
+   "note": ""
+  },
+  {
    "id": 6041258648,
    "title": "Year-round Welcome Centre",
    "buyer": "City Of Edinburgh Council",
@@ -497,21 +512,6 @@
    "kind": "closed",
    "framework": null,
    "note": "Closed 28 Oct 2026."
-  },
-  {
-   "id": 6032360625,
-   "title": "Targeted Supported Housing Support Services",
-   "buyer": "Manchester City Council",
-   "value": 7425000,
-   "published": "2026-10-07",
-   "amended": "2026-10-21",
-   "deadline": "2026-10-26",
-   "url": "https://app.bipintelligence.com/ui/opportunities/notice/6032360625?utm_source=mcp",
-   "area": "Manchester",
-   "region": "UKD",
-   "kind": "closed",
-   "framework": "Manchester Targeted Supported Housing Support Services",
-   "note": "Accommodation with housing-related, care and mental health support for adults with complex needs, in two lots. Closed 26 Oct 2026."
   },
   {
    "id": 5985342189,
