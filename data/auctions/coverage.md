@@ -1,8 +1,8 @@
 # Auction collection
 
-Checked: 2026-12-24T06:16:19.468Z
+Checked: 2026-12-24T13:59:52.688Z
 
-Fresh: 784; stale: 704; commercial lots are kept and tagged, not dropped.
+Fresh: 784; stale: 692; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
 - Manchester: 249
@@ -33,10 +33,10 @@ Fresh: 784; stale: 704; commercial lots are kept and tagged, not dropped.
 - **Mark Jenkinson**: live; 5 lots (Liverpool 2, Manchester 3); tags Auction 5. Public catalogue pages read. Commercial lots are included and tagged. 
 - **Strettons**: live; 1 lots (Birmingham 1); tags Auction 1. Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find "339 Brandwood Park Road, Kin" on https://www.strettons.co.uk/auctions/current-catalogue/ Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (page 1); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Manchester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Glasgow); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Edinburgh); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Bristol); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Cheltenham); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Gloucester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Liverpool); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Cheshire); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Chester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Wirral)
 - **Network Auctions**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Login or bot challenge refused
-- **iamsold**: live; 1 lots (Manchester 1); tags Auction 1. Public catalogue pages read. Commercial lots are included and tagged. 
+- **iamsold**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **EIG**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **Countrywide Property Auctions**: live; 26 lots (Liverpool 26); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "L15 2HS" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378006
-- **Town And Country**: live; 20 lots (Glasgow 8, Cheshire 6, Manchester 4, Edinburgh 2); tags Auction 20. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CH4 8EB" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
+- **Town And Country**: live; 21 lots (Glasgow 8, Cheshire 6, Manchester 5, Edinburgh 2); tags Auction 21. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CH4 8EB" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
 - **Bradleys**: failed; 0 lots (none); tags none. Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)
 - **Bruton Knowles**: live; 26 lots (Cheltenham 22, Bristol 2, Birmingham 2); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. 
 - **Moore Allen Innocent**: failed; 0 lots (none); tags none. HTTP 403: https://www.mooreallen.co.uk/property-auctions; Login or captcha at https://www.mooreallen.co.uk/property-auctions (page 1)
