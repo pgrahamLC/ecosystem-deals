@@ -1,6 +1,6 @@
 # Auction collection
 
-Checked: 2026-12-26T13:17:35.341Z
+Checked: 2026-12-26T21:57:28.662Z
 
 Fresh: 785; stale: 646; commercial lots are kept and tagged, not dropped.
 
