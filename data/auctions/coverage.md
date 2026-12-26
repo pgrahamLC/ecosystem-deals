@@ -1,12 +1,12 @@
 # Auction collection
 
-Checked: 2026-12-26T06:03:22.354Z
+Checked: 2026-12-26T13:17:35.341Z
 
-Fresh: 784; stale: 653; commercial lots are kept and tagged, not dropped.
+Fresh: 785; stale: 646; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
 - Manchester: 249
-- Glasgow: 96
+- Glasgow: 97
 - Edinburgh: 26
 - Bristol: 52
 - Cheltenham: 38
@@ -36,14 +36,14 @@ Fresh: 784; stale: 653; commercial lots are kept and tagged, not dropped.
 - **iamsold**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **EIG**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **Countrywide Property Auctions**: live; 26 lots (Liverpool 26); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "L15 2HS" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378006
-- **Town And Country**: live; 21 lots (Glasgow 8, Cheshire 6, Manchester 5, Edinburgh 2); tags Auction 21. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CH4 8EB" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
+- **Town And Country**: live; 21 lots (Glasgow 8, Cheshire 6, Manchester 5, Edinburgh 2); tags Auction 21. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CW9 7SN" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
 - **Bradleys**: failed; 0 lots (none); tags none. Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)
 - **Bruton Knowles**: live; 26 lots (Cheltenham 22, Bristol 2, Birmingham 2); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. 
 - **Moore Allen Innocent**: failed; 0 lots (none); tags none. HTTP 403: https://www.mooreallen.co.uk/property-auctions; Login or captcha at https://www.mooreallen.co.uk/property-auctions (page 1)
 - **Hollis Morgan**: live; 8 lots (Bristol 8); tags Auction 8. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "BS41 9EY" on https://www.hollismorgan.co.uk/property-details/35102453/north-somerset/north-somerset/ridgeway-road?bid=11&showstc=on&orderby=lot_no+asc&extra_2%21=501%2C502
 - **Maggs And Allen**: live; 14 lots (Bristol 14); tags Auction 14. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "BS6 7JP" on https://www.maggsandallen.co.uk/property-details/35115799/-/bristol/blenheim-road
 - **Bristol Property Auctions Identity Unresolved**: failed; 0 lots (none); tags none. No distinct official domain established from searches; no invented URL or block bypass.
-- **Online Property Auction Group / OPA Scotland**: live; 11 lots (Glasgow 10, Manchester 1); tags Auction 11. Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find "G20 9DQ" on https://www.opagroup.co.uk/lot/details/8f11b4d6-604e-4750-aed2-77c4025976d3
+- **Online Property Auction Group / OPA Scotland**: live; 12 lots (Glasgow 11, Manchester 1); tags Auction 12. Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find "G20 9DQ" on https://www.opagroup.co.uk/lot/details/8f11b4d6-604e-4750-aed2-77c4025976d3
 - **Scotland Property Auction**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **Scottish Property Auctions (name unresolved)**: failed; 0 lots (none); tags none. No distinct official operator verified; Auction House Scotland, Future and OPA are tracked separately.
 - **SVA Property Auctions**: failed; 0 lots (none); tags none. Auction business ceased February 2023. The old website is not linked.
