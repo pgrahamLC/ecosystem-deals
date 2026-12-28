@@ -1,34 +1,33 @@
 {
  "schema": 1,
- "generated": "2026-12-21",
+ "generated": "2026-12-28",
  "by": "claude",
  "note": "Written by Claude (claude-opus-5-5) from the facts below.",
- "headline": "No property is ready to recommend this week: of 263 lots screened, none passed clean, and the top-scoring lots all have figures that need checking before the 14 January 2027 auction.",
+ "headline": "No property is ready to recommend this week: of 278 lots screened, none passed cleanly, 26 are clear but need their price checked, and two contract frameworks close within nine days.",
  "points": [
-  "Screening: 263 lots screened, 0 passed clean and 0 passed at a lower bid. 29 cleared but need their price checked. Sold-price data runs only to 30 October 2026.",
-  "To check, not leads: all three top-scoring lots fail on price. 27 Allison Street, Flat 1-1, Glasgow (guide £96,000, max bid £442,500) and 34 Garturk Street, Flat 0-2, Glasgow (guide £135,000, max bid £380,500) have no sold prices to compare, and their max bids are over twice the guide. 230 Montgomery House, Demesne Road, Manchester (guide £6,000, max bid £29,000) has a guide far below local sold prices. All three go to auction on 14 January 2027.",
-  "New on the shortlist since last week: 5 lots, all needing checks. Besides the three above, two are Glasgow land lots with bedrooms guessed and no sold prices: Area at Dalmellington Road, Crookston (guide £14,000, max bid £44,000) and 3 Plots at Parkhouse, Darnley (guide £16,000, max bid £44,000). Four of the five map to Glasgow's homelessness private rented contract (GCC006634SW).",
-  "Contracts closing: Bury High Needs Supported Accommodation closes today, Rochdale Prevention Accommodation on 5 January (15 days) and Knowsley Supported Lodgings on 6 January (16 days). Official notices to review include Knowsley's Alt Bank House (£3,829,000, closes 22 January) and Plymouth's 16+ Supported Accommodation (£56,874,711, closes 26 January). The Home Office FACT and MoD RLAP contracts are overdue, so check for a notice. 23 new tenders are not yet on file.",
-  "Distress and coverage: no new insolvency events, but the insolvency check is not running yet because it needs the Companies House key. 26 auction houses were read. SDL, Bradleys and Moore Allen Innocent were blocked or failed."
+  "Nothing to bid on yet: there are no checked properties this week. The three highest-scoring lots are all things to check, not leads, and all are new to the shortlist. 27 Allison Street, Flat 1-1, Glasgow has a £96,000 guide and a £442,500 screening max bid, but there are no sold prices to compare. Flat 73 Southmoor, Manchester has a £45,000 guide and a £147,000 max bid, but the guide is far below local sold prices and the bedrooms are guessed. 230 Montgomery House, Manchester has a £6,000 guide and a £29,000 max bid, and its guide is also far below local sold prices. In every case the max bid is more than twice the guide.",
+  "Two contracts close soon: Rochdale Borough Council's Open Framework for Prevention Accommodation and Housing Support Services closes on 5 January 2027 (8 days), and Knowsley Council's Supported Lodgings and Emergency Bedspaces service closes on 6 January 2027 (9 days).",
+  "There are 9 new official notices to review. Knowsley's Alt Bank House Homeless Prevention and Accommodation Service (£3,829,000) closes on 22 January, and Plymouth City Council's 16+ Supported Accommodation framework (£56,874,711) closes on 26 January. Three notices we watched have been awarded: Manchester's £3,300,000 contract to Turning Point, Walsall's £1,400,000 contract to GreenSquareAccord, and Shropshire's £2,696,415 contract to West Mercia Women's Aid.",
+  "Several gaps in the data: no new distress is visible because the insolvency check is not running yet and needs the Companies House key. Sold prices date from 30 October 2026, and four auction houses (Allsop, SDL, Bradleys, Moore Allen Innocent) could not be read."
  ],
- "action": "Before the 14 January auction, check the prices on the Glasgow and Manchester lots: find local sold prices for 27 Allison Street and 34 Garturk Street, and confirm why Montgomery House is guided far below local sales. Until those figures are checked, none of them can be recommended, and there is no clean lead this week.",
+ "action": "Check the figures behind the Glasgow and Manchester lots in the 14 January 2027 auction, starting with 27 Allison Street, where the max bid is more than four times the guide and there are no sold prices to compare. The auction is 17 days away and these are the only lots that could become recommendations in time.",
  "facts": {
-  "today": "2026-12-21",
+  "today": "2026-12-28",
   "data_dates": {
-   "auction_lots": "2026-12-21",
+   "auction_lots": "2026-12-28",
    "sold_prices": "2026-10-30",
    "tenders": "2026-12-17",
    "insolvency_check": "not running yet (needs the Companies House key)"
   },
   "buy": {
-   "underwritten": 263,
+   "underwritten": 278,
    "pass_clean": 0,
-   "clear_but_check_price": 29,
+   "clear_but_check_price": 26,
    "pass_at_lower_bid": 0,
    "top_pass": [],
    "top_check": [
     {
-     "id": "lot:412:lot-bc15a4c4bcd91ea2",
+     "id": "lot:393:lot-bc15a4c4bcd91ea2",
      "address": "27 Allison Street, Flat 1-1",
      "town": "Glasgow",
      "guide": 96000,
@@ -41,7 +40,20 @@
      "passes_in_pct": 100
     },
     {
-     "id": "lot:372:lot-069583eec6a7dff0",
+     "id": "lot:1208:lot-f019c6c6c10c8489",
+     "address": "Flat 73 Southmoor, Manchester",
+     "town": "Manchester",
+     "guide": 45000,
+     "max_bid": 147000,
+     "yield_on_cost_pct": 20.9,
+     "contract": "North West Supported Accommodation (Young People) Flexible Purchasing System (TC160, Round 4)",
+     "auction_date": null,
+     "listing": "https://online.auctionhouse.co.uk/lot/redirect/385469",
+     "why_check": "guide far below local sold prices; bedrooms guessed; max bid over twice the guide",
+     "passes_in_pct": 100
+    },
+    {
+     "id": "lot:359:lot-069583eec6a7dff0",
      "address": "230 Montgomery House, Demesne Road",
      "town": "Manchester",
      "guide": 6000,
@@ -52,25 +64,12 @@
      "listing": "https://www.futurepropertyauctions.co.uk/property_details.asp?id=14494336",
      "why_check": "guide far below local sold prices; max bid over twice the guide",
      "passes_in_pct": 100
-    },
-    {
-     "id": "lot:545:lot-f8daffaafcb876aa",
-     "address": "34 Garturk Street, Flat 0-2",
-     "town": "Glasgow",
-     "guide": 135000,
-     "max_bid": 380500,
-     "yield_on_cost_pct": 18.5,
-     "contract": "Glasgow: Accommodation Only Services for People Experiencing Homelessness, Private Rented Sector Accommodation (GCC006634SW)",
-     "auction_date": "2027-01-14",
-     "listing": "https://www.futurepropertyauctions.co.uk/property_details.asp?id=14525769",
-     "why_check": "no sold prices to compare; max bid over twice the guide",
-     "passes_in_pct": 100
     }
    ],
    "top_lower": [],
    "new_on_shortlist_since_last_week": [
     {
-     "id": "lot:412:lot-bc15a4c4bcd91ea2",
+     "id": "lot:393:lot-bc15a4c4bcd91ea2",
      "address": "27 Allison Street, Flat 1-1",
      "town": "Glasgow",
      "guide": 96000,
@@ -82,7 +81,19 @@
      "why_check": "no sold prices to compare; max bid over twice the guide"
     },
     {
-     "id": "lot:372:lot-069583eec6a7dff0",
+     "id": "lot:1208:lot-f019c6c6c10c8489",
+     "address": "Flat 73 Southmoor, Manchester",
+     "town": "Manchester",
+     "guide": 45000,
+     "max_bid": 147000,
+     "yield_on_cost_pct": 20.9,
+     "contract": "North West Supported Accommodation (Young People) Flexible Purchasing System (TC160, Round 4)",
+     "auction_date": null,
+     "listing": "https://online.auctionhouse.co.uk/lot/redirect/385469",
+     "why_check": "guide far below local sold prices; bedrooms guessed; max bid over twice the guide"
+    },
+    {
+     "id": "lot:359:lot-069583eec6a7dff0",
      "address": "230 Montgomery House, Demesne Road",
      "town": "Manchester",
      "guide": 6000,
@@ -94,7 +105,7 @@
      "why_check": "guide far below local sold prices; max bid over twice the guide"
     },
     {
-     "id": "lot:545:lot-f8daffaafcb876aa",
+     "id": "lot:530:lot-f8daffaafcb876aa",
      "address": "34 Garturk Street, Flat 0-2",
      "town": "Glasgow",
      "guide": 135000,
@@ -106,7 +117,7 @@
      "why_check": "no sold prices to compare; max bid over twice the guide"
     },
     {
-     "id": "lot:1115:lot-9d54b560adfe88d4",
+     "id": "lot:1071:lot-9d54b560adfe88d4",
      "address": "Area at Dalmellington Road, Crookston",
      "town": "Glasgow",
      "guide": 14000,
@@ -116,43 +127,24 @@
      "auction_date": "2027-01-14",
      "listing": "https://www.futurepropertyauctions.co.uk/property_details.asp?id=14506644",
      "why_check": "bedrooms guessed; no sold prices to compare; max bid over twice the guide"
-    },
-    {
-     "id": "lot:464:lot-a2c6666008d66ff0",
-     "address": "3 Plots at Parkhouse, Darnley",
-     "town": "Glasgow",
-     "guide": 16000,
-     "max_bid": 44000,
-     "yield_on_cost_pct": 17.1,
-     "contract": "Glasgow: Accommodation Only Services for People Experiencing Homelessness, Private Rented Sector Accommodation (GCC006634SW)",
-     "auction_date": "2027-01-14",
-     "listing": "https://www.futurepropertyauctions.co.uk/property_details.asp?id=13883832",
-     "why_check": "bedrooms guessed; no sold prices to compare; max bid over twice the guide"
     }
    ]
   },
   "contracts": {
    "closing_within_45_days": [
     {
-     "name": "Bury High Needs Supported Accommodation for Young People 16+ (Strategic Partner)",
-     "buyer": "Bury Council",
-     "when": "Closes 2026-12-21",
-     "closes": "2026-12-21",
-     "days_left": 0
-    },
-    {
      "name": "Rochdale Open Framework for Prevention Accommodation and Housing Support Services",
      "buyer": "Rochdale Borough Council (with partners)",
      "when": "Closes 2027-01-05",
      "closes": "2027-01-05",
-     "days_left": 15
+     "days_left": 8
     },
     {
      "name": "Knowsley Supported Lodgings and Emergency Bedspaces (Crash Bed) Enhanced Service",
      "buyer": "Knowsley Council",
      "when": "Closes 2027-01-06",
      "closes": "2027-01-06",
-     "days_left": 16
+     "days_left": 9
     }
    ],
    "opening_next_6_months": [
@@ -201,8 +193,8 @@
    ],
    "new_tenders_not_on_file": 23,
    "official_notices_to_review": {
-    "checked": "2026-12-21",
-    "count": 8,
+    "checked": "2026-12-28",
+    "count": 9,
     "closing_first": [
      {
       "title": "Alt Bank House Homeless Prevention and Accommodation Service",
@@ -248,12 +240,12 @@
     ]
    },
    "tender_market": {
-    "open_for_bids": 12,
-    "open_stated_value": 1065279547,
-    "closing_within_30_days": 5,
-    "next_deadline": "2026-12-21",
-    "before_the_tender": 19,
-    "awards_last_four_months": 50,
+    "open_for_bids": 11,
+    "open_stated_value": 1052279547,
+    "closing_within_30_days": 7,
+    "next_deadline": "2027-01-05",
+    "before_the_tender": 20,
+    "awards_last_four_months": 53,
     "typical_term_years": 3,
     "most_awards": [
      {
@@ -273,11 +265,11 @@
      }
     ],
     "what_it_says": [
-     "12 tenders are open for bids, worth £1.1bn in stated value (1 give no value). The largest is Strategic Partnership Framework for Commissioning of Children's Services: Cluster 1 (Liverpool City Council, £800.6m).",
-     "5 close within 30 days; the next deadline is 21 Dec 2026.",
-     "19 more are at market engagement, before a tender: the point at which a buyer can still be influenced.",
-     "North West has the most live activity: 7 open and 8 before the tender.",
-     "Contracts run a typical 3 years, or 6 with extensions (44 notices state a term)."
+     "11 tenders are open for bids, worth £1.1bn in stated value (1 give no value). The largest is Strategic Partnership Framework for Commissioning of Children's Services: Cluster 1 (Liverpool City Council, £800.6m).",
+     "7 close within 30 days; the next deadline is 5 Jan 2027.",
+     "20 more are at market engagement, before a tender: the point at which a buyer can still be influenced.",
+     "North West has the most live activity: 6 open and 8 before the tender.",
+     "Contracts run a typical 3 years, or 6 with extensions (46 notices state a term)."
     ]
    }
   },
@@ -291,56 +283,53 @@
    }
   },
   "auction_coverage": {
-   "houses_read": 26,
+   "houses_read": 25,
    "blocked_or_failed": [
+    "Allsop",
     "SDL",
     "Bradleys",
     "Moore Allen Innocent"
    ],
    "no_lots_in_our_areas": [
-    "Braveheart Auctions (Edinburgh and Glasgow)",
     "Savills auctions",
     "Clive Emson",
+    "Bond Wolfe",
     "Barnard Marcus",
     "Network Auctions",
     "iamsold",
     "EIG",
-    "Countrywide Property Auctions",
     "Scotland Property Auction"
    ]
   }
  },
  "seen": {
   "shortlist": [
-   "lot:412:lot-bc15a4c4bcd91ea2",
-   "lot:372:lot-069583eec6a7dff0",
-   "lot:545:lot-f8daffaafcb876aa",
-   "lot:1115:lot-9d54b560adfe88d4",
-   "lot:464:lot-a2c6666008d66ff0",
-   "lot:1407:lot-da83e34476f49530",
-   "lot:1320:lot-c65b3ea47cb6b250",
-   "lot:677:lot-6f801e3e11a1a8b7",
-   "lot:1251:lot-abdb25e9678d3686",
-   "lot:629:lot-15ae0b6d77f8d0bc",
-   "lot:1405:lot-cf447587be024c0f",
-   "lot:131:lot-a013049455f33841",
-   "lot:534:lot-2e20cca94c4f59d0",
-   "lot:299:lot-da2a58d01998a122",
-   "lot:714:lot-eeda23705e4a5050",
-   "lot:453:lot-6e3125177c59044b",
-   "lot:96:lot-aca12a8c65c9941a",
-   "lot:159:lot-f638d564f7548a89",
-   "lot:205:lot-363cc9ce11f06283",
-   "lot:1398:lot-0f1e9384f83477ff",
-   "lot:4:lot-8ba94d613415710c",
-   "lot:495:lot-8609a3d126f26f1b",
-   "lot:573:lot-9291c1d3766f4468",
-   "lot:1401:lot-76a4b5b6bd8fb4b2",
-   "lot:1361:lot-a094a6a3ddc39718",
-   "lot:704:lot-25684830d462cefa",
-   "lot:718:lot-fe3e6faac5eb4fa8",
-   "lot:892:lot-01b7f1b86a4cb8a5",
-   "lot:1234:lot-daa2358a1c5b4de5"
+   "lot:393:lot-bc15a4c4bcd91ea2",
+   "lot:1208:lot-f019c6c6c10c8489",
+   "lot:359:lot-069583eec6a7dff0",
+   "lot:530:lot-f8daffaafcb876aa",
+   "lot:1071:lot-9d54b560adfe88d4",
+   "lot:1360:lot-da83e34476f49530",
+   "lot:1205:lot-abdb25e9678d3686",
+   "lot:611:lot-15ae0b6d77f8d0bc",
+   "lot:1358:lot-cf447587be024c0f",
+   "lot:130:lot-a013049455f33841",
+   "lot:519:lot-2e20cca94c4f59d0",
+   "lot:288:lot-da2a58d01998a122",
+   "lot:689:lot-eeda23705e4a5050",
+   "lot:436:lot-6e3125177c59044b",
+   "lot:292:lot-4bc0d1b629e106dd",
+   "lot:158:lot-f638d564f7548a89",
+   "lot:200:lot-363cc9ce11f06283",
+   "lot:1351:lot-0f1e9384f83477ff",
+   "lot:6:lot-8ba94d613415710c",
+   "lot:557:lot-9291c1d3766f4468",
+   "lot:1354:lot-76a4b5b6bd8fb4b2",
+   "lot:1314:lot-a094a6a3ddc39718",
+   "lot:680:lot-25684830d462cefa",
+   "lot:692:lot-fe3e6faac5eb4fa8",
+   "lot:861:lot-01b7f1b86a4cb8a5",
+   "lot:1188:lot-daa2358a1c5b4de5"
   ]
  }
 }
