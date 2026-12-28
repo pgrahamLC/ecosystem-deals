@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "method": "Rightmove (flats 4+ beds, all 5+ bed listings, all commercial for sale in the Manchester, Cheltenham and Bristol search regions), Zoopla (self-contained / block of flats / investment keyword searches, Cheltenham limited to GL50-GL53), Kept: 2+ existing self-contained homes at one site, currently advertised. Excluded: HMO rooms, development sites/planning only, land, single flats in large new-build schemes, multi-site portfolios, holiday lets, past auctions.",
-  "note": "Agent listings are not evidence of distress. Unit counts and income are as stated by the agent; verify with the sales pack. Point-in-time check on 22 Oct 2026, not a live feed. Rechecked 23 Nov 2026: Rightmove region scans (flats 4+ beds, all 5+ beds) re-run for the three regions; the commercial-property channel no longer returns server-side search data and was checked by opening each previously known commercial listing instead. Zoopla detail pages blocked automated checks (403). Closed listings moved to retired[] with the reason.",
+  "note": "Agent listings are not evidence of distress. Unit counts and income are as stated by the agent; verify with the sales pack. Point-in-time check on 22 Oct 2026, not a live feed. Rechecked 23 Nov 2026: Rightmove region scans (flats 4+ beds, all 5+ beds) re-run for the three regions; the commercial-property channel no longer returns server-side search data and was checked by opening each previously known commercial listing instead. Zoopla detail pages blocked automated checks (403). Closed listings moved to retired[] with the reason. Rechecked 28 Dec 2026: Rightmove listings re-read (Arkle House GL53 removed, HTTP 410), Zoopla listings blocked direct checks (HTTP 403) and carried, Rightmove 7-day region scan added Coronation Road BS3 block (6) and Central Road M20 (3), Gloucester Road GL51 (2) relisted.",
   "listings": [
     {
       "id": "rm152063375",
@@ -21,9 +21,9 @@
       "listed": "Reduced on 20/05/2026",
       "sale_method": "private treaty",
       "notes": "New-build block of 12 two- and three-bed apartments over three floors, Monton. First listed Sep 2024 and reduced May 2026 (long time on market). Eccles is Salford council, not Manchester city.",
-      "checked_at": "2026-12-21T07:04:05Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £2,999,950, Reduced on 20/05/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £2,999,950)"
     },
     {
       "id": "rm749890196666817",
@@ -43,9 +43,9 @@
       "listed": "",
       "sale_method": "private treaty",
       "notes": "Completed residential investment of 7 self-contained apartments (commercial agent listing, POA). 23 Nov 2026: still POA; the £110,000 figure on the page is the agent ERV per annum, not a price.",
-      "checked_at": "2026-12-21T07:04:06Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "page returns HTTP 200 on 14 Dec 2026 (long-ID commercial listing, page model not decodable, status taken from page load only)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £110,000)"
     },
     {
       "id": "rm89243241",
@@ -65,9 +65,9 @@
       "listed": "Added on 03/06/2026",
       "sale_method": "private treaty",
       "notes": "13 Corkland Road: four self-contained flats and one studio; Zoopla notes full planning for five further flats.",
-      "checked_at": "2026-12-21T07:04:07Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £1,300,000, Added on 03/06/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,300,000)"
     },
     {
       "id": "rm88866648",
@@ -88,9 +88,9 @@
       "sale_method": "private treaty",
       "income_pa": 69120,
       "notes": "41-43 Moorland Road: two interlocking semis converted to five apartments, £69,120 pa, unconverted cellars.",
-      "checked_at": "2026-12-21T07:04:08Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £1,400,000, Reduced on 23/09/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,400,000)"
     },
     {
       "id": "zp72735702",
@@ -111,7 +111,7 @@
       "notes": "End terrace converted to four flats (1 x 2-bed duplex, 2 x 1-bed, 1 studio) plus unconverted basement. Freehold. Zoopla only. 23 Nov 2026: Zoopla detail page blocked for automated check (HTTP 403); current availability unverified.",
       "checked_at": "2026-12-21T07:04:42Z",
       "distress_evidence": false,
-      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £550,000, Reduced on 22/07/2026)"
+      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £550,000, Reduced on 22/07/2026); 28 Dec 2026 direct check blocked (HTTP 403), not reverified"
     },
     {
       "id": "rm141872783",
@@ -132,9 +132,9 @@
       "sale_method": "private treaty",
       "income_pa": 43320,
       "notes": "City Gate: four leasehold apartments (3 x 2-bed, 1 x 1-bed) within a purpose-built complex; 124 years unexpired; £43,320 pa. Not the whole building.",
-      "checked_at": "2026-12-21T07:04:10Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £780,000, Reduced on 17/06/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £780,000)"
     },
     {
       "id": "rm91517148",
@@ -155,9 +155,9 @@
       "sale_method": "auction",
       "income_pa": 86400,
       "notes": "197-201 Clarendon Road: ground-floor shop with three self-contained maisonettes above, fully let £86,400 pa. Sale by auction (price shown is the listing figure).",
-      "checked_at": "2026-12-21T07:04:11Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £1,000,000)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,000,000)"
     },
     {
       "id": "rm92127828",
@@ -178,32 +178,9 @@
       "sale_method": "private treaty",
       "income_pa": 36600,
       "notes": "Period semi split into three apartments, £36,600 pa.",
-      "checked_at": "2026-12-21T07:04:12Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £800,000, Added on 20/06/2026)"
-    },
-    {
-      "id": "rm88106670",
-      "source": "Rightmove",
-      "url": "https://www.rightmove.co.uk/properties/88106670",
-      "city": "Cheltenham",
-      "address": "Arkle House, Moorend Park Road, Cheltenham GL53 0GB",
-      "postcode": "GL53 0GB",
-      "lat": 51.884705,
-      "lng": -2.086836,
-      "loc_precision": "agent map pin",
-      "homes": 11,
-      "scope": "whole building",
-      "price_text": "£2,250,000",
-      "price_gbp": 2250000,
-      "agent": "Elliot Oliver Sales, Cheltenham",
-      "listed": "Reduced on 30/10/2026",
-      "sale_method": "private treaty",
-      "income_pa": 142500,
-      "notes": "Arkle House: detached Regency villa converted into 11 self-contained one-bed flats, council-tax separated, £142,500 pa. 23 Nov 2026: price changed £2,350,000 -> £2,250,000.",
-      "checked_at": "2026-12-21T07:04:13Z",
-      "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £2,250,000, Reduced on 30/10/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £800,000)"
     },
     {
       "id": "rm93741468",
@@ -224,9 +201,9 @@
       "sale_method": "private treaty",
       "income_pa": 65640,
       "notes": "53 London Road, Grade II: five flats, £65,640 pa.",
-      "checked_at": "2026-12-21T07:04:13Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £850,000, Added on 30/09/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £850,000)"
     },
     {
       "id": "rm173813585",
@@ -246,9 +223,9 @@
       "listed": "Reduced on 26/05/2026",
       "sale_method": "private treaty",
       "notes": "47 Clarence Square, Regency: five self-contained apartments.",
-      "checked_at": "2026-12-21T07:04:14Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £1,250,000, Reduced on 26/05/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,250,000)"
     },
     {
       "id": "rm173804549",
@@ -269,9 +246,9 @@
       "sale_method": "private treaty",
       "income_pa": 48540,
       "notes": "103 London Road, Grade II: four apartments, £48,540 pa.",
-      "checked_at": "2026-12-21T07:04:15Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £800,000, Added on 27/03/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £800,000)"
     },
     {
       "id": "rm94141704",
@@ -291,9 +268,9 @@
       "listed": "Reduced on 23/11/2026",
       "sale_method": "private treaty",
       "notes": "Longford House, Grade II villa in The Park arranged as four apartments; marketed for reinstatement as a house too. 23 Nov 2026: price changed £2,500,000 -> £2,250,000.",
-      "checked_at": "2026-12-21T07:04:16Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £2,250,000, Reduced on 23/11/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £2,250,000)"
     },
     {
       "id": "rm174292040",
@@ -313,9 +290,9 @@
       "listed": "Reduced on 23/10/2026",
       "sale_method": "private treaty",
       "notes": "Four one-bed apartments; planning granted to reconfigure as a house. 23 Nov 2026: price changed £995,000 -> £950,000.",
-      "checked_at": "2026-12-21T07:04:17Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £950,000, Reduced on 23/10/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £950,000)"
     },
     {
       "id": "zp73102873",
@@ -336,7 +313,7 @@
       "notes": "Victorian semi arranged as four self-contained units (4 x council tax band A); planning to revert to a house. Zoopla only. 23 Nov 2026: Zoopla detail page blocked for automated check (HTTP 403); current availability unverified. 3 Dec 2026: price £535,000 -> offers over £500,000 (reduced 17/11/2026); agent states planning permission granted for conversion back to a single dwelling; 4 separate units, 4 x council tax band A.",
       "checked_at": "2026-12-21T07:04:45Z",
       "distress_evidence": false,
-      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £500,000, Reduced on 17/11/2026)"
+      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £500,000, Reduced on 17/11/2026); 28 Dec 2026 direct check blocked (HTTP 403), not reverified"
     },
     {
       "id": "rm92224713",
@@ -356,9 +333,9 @@
       "listed": "Added on 20/08/2026",
       "sale_method": "private treaty",
       "notes": "Estcourt Gardens: six single-storey 2-bed homes sold as one lot. BS16 Stapleton.",
-      "checked_at": "2026-12-21T07:04:19Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £1,950,000, Added on 20/08/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,950,000)"
     },
     {
       "id": "rm94621944",
@@ -383,9 +360,9 @@
         "https://www.rightmove.co.uk/properties/94548105"
       ],
       "notes": "211-213 North Street: retail unit plus five flats (3 x 1-bed, 1 studio, 1 x 2-bed), £98,580 pa. Also listed by Zest. 23 Nov 2026: same building also listed by Zest as 94548105 (retail unit + five apartments, £98,580 pa seller-stated).",
-      "checked_at": "2026-12-21T07:04:20Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £1,400,000)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,400,000)"
     },
     {
       "id": "rm161228489",
@@ -398,8 +375,8 @@
       "price_gbp": 645000,
       "agent": "Bricks Properties, Levenshulme",
       "listed": "Reduced on 05/01/2026",
-      "checked_at": "2026-12-21T07:04:21Z",
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £645,000, Reduced on 05/01/2026)",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "status": "live (rechecked 28 Dec 2026, listing still published, £645,000)",
       "distress_evidence": false,
       "city": "Manchester",
       "address": "Manley Road, Manchester M16",
@@ -420,8 +397,8 @@
       "price_gbp": 895000,
       "agent": "Aubrey Lee & Co, Prestwich",
       "listed": "Reduced on 27/07/2026",
-      "checked_at": "2026-12-21T07:04:22Z",
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £895,000, Reduced on 27/07/2026)",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "status": "live (rechecked 28 Dec 2026, listing still published, £895,000)",
       "distress_evidence": false,
       "city": "Manchester",
       "address": "Okeover Road, Broughton Park, Salford M7",
@@ -442,8 +419,8 @@
       "price_gbp": 575000,
       "agent": "Maggs & Allen, Auction, Commercial & Investment",
       "listed": "Added on 12/11/2026",
-      "checked_at": "2026-12-21T07:04:24Z",
-      "status": "live (Maggs & Allen lot page 21 Dec 2026: re-offered 11 Feb 2027 auction, guide £575,000)",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "status": "live (rechecked 28 Dec 2026, listing still published, £575,000)",
       "distress_evidence": false,
       "city": "City Of Bristol",
       "address": "37 Stackpool Road, Southville, Bristol BS3 1NG",
@@ -474,10 +451,10 @@
       "sale_method": "private treaty",
       "auction_date": null,
       "listed": "Reduced on 13/10/2026",
-      "checked_at": "2026-12-21T07:04:26Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "notes": "Four self-contained 2-bed apartments (A-D) with tenants in situ, gated residents parking, approx 2,924 sq ft; freehold with four separate leasehold titles; agent-stated combined rent £53,988 p.a. Offered to investors only. Rightmove lists it as an 8-bed apartment; postcode from the page postcode tag. Manchester City Council.",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £725,000, Reduced on 13/10/2026)"
+      "status": "live (rechecked 28 Dec 2026, listing still published, £725,000)"
     },
     {
       "id": "zp73906395",
@@ -502,7 +479,7 @@
       "checked_at": "2026-12-21T07:04:49Z",
       "notes": "Double-fronted detached period conversion: 4 let flats (2 x 2-bed, 2 x 1-bed) producing £31,800 p.a. (agent figure) plus a vacant ground-floor commercial unit (former doctors practice, previously £33,000 p.a.) and cellars with full planning for 5 further flats. Only the 4 existing flats are counted as homes; consented flats are not homes. Cash buyers / experienced investors only. Distinct from 13 Corkland Road (rm89243241, £1.3m). Manchester City Council.",
       "distress_evidence": false,
-      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £1,200,000, Reduced on 02/11/2026)"
+      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £1,200,000, Reduced on 02/11/2026); 28 Dec 2026 direct check blocked (HTTP 403), not reverified"
     },
     {
       "id": "zp74632799",
@@ -527,7 +504,7 @@
       "checked_at": "2026-12-21T07:04:52Z",
       "notes": "Two separate self-contained dwellings on one freehold title: 3-bed front terrace house and 1-bed rear house with its own entrance and courtyard. No onward chain, subject to vacant possession. Agent also suggests short-let or combining into one family home. Cheltenham Borough.",
       "distress_evidence": false,
-      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £280,000, Added on 29/10/2026)"
+      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £280,000, Added on 29/10/2026); 28 Dec 2026 direct check blocked (HTTP 403), not reverified"
     },
     {
       "id": "zp74869757",
@@ -549,7 +526,7 @@
       "notes": "Period terrace currently arranged as two self-contained apartments: 2-bed ground floor flat with garden and 5-bed first-floor maisonette; two rear garages. Agent also markets it as a potential single home or HMO subject to consents. Freehold, EPC C. No rent published.",
       "checked_at": "2026-12-21T07:04:56Z",
       "distress_evidence": false,
-      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £825,000, Added on 27/11/2026)"
+      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £825,000, Added on 27/11/2026); 28 Dec 2026 direct check blocked (HTTP 403), not reverified"
     },
     {
       "id": "zp74089956",
@@ -571,7 +548,7 @@
       "notes": "Grade II listed townhouse: 5-bed main house plus a self-contained 1-bed basement apartment held on a separate leasehold title (agent statement). Marketed mainly as a family home; main-house tenure not shown on the card (Zoopla tags Leasehold), confirm titles. Chain free. Counts as 2 homes only because the flat has its own title.",
       "checked_at": "2026-12-21T07:04:59Z",
       "distress_evidence": false,
-      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £625,000, Reduced on 04/11/2026)"
+      "status": "live (Zoopla detail page in browser, 14 Dec 2026; £625,000, Reduced on 04/11/2026); 28 Dec 2026 direct check blocked (HTTP 403), not reverified"
     },
     {
       "id": "rm96358041",
@@ -591,9 +568,9 @@
       "listed": "Added on 11/12/2026",
       "sale_method": "private treaty",
       "notes": "15 self-contained apartments (8 x 1-bed, 7 x 2-bed) across two purpose-built blocks with communal parking, 13 let (agent-stated £132,060 pa passing rent). Salford council. Tenure and whether the 15 are every flat in both blocks not stated: confirm with the sales pack.",
-      "checked_at": "2026-12-21T07:04:31Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove page model 14 Dec 2026: published, Offers Over £1,300,000, Added on 11/12/2026)",
+      "status": "live (rechecked 28 Dec 2026, listing still published, £1,300,000)",
       "also": [
         "https://www.zoopla.co.uk/for-sale/details/74975713/"
       ],
@@ -618,12 +595,78 @@
       "sale_method": "auction",
       "auction_date": "2027-01-27",
       "notes": "Receiver sale. Four share-of-freehold self-contained flats, three on assured periodic tenancies, one vacant. Total flats in the building not verified.",
-      "checked_at": "2026-12-21T07:15:00Z",
+      "checked_at": "2026-12-28T07:30:00Z",
       "distress_evidence": false,
-      "status": "live (Rightmove search 21 Dec 2026; Allsop feed upcoming 27 Jan 2027)",
+      "status": "live (rechecked 28 Dec 2026, listing still published, £525,000)",
       "also": [
         "https://www.allsop.co.uk/lot-overview/e971f2a6-fb08-11f1-9a31-0242ac110002"
       ]
+    },
+    {
+      "id": "rm90072318",
+      "source": "Rightmove",
+      "url": "https://www.rightmove.co.uk/properties/90072318",
+      "city": "Cheltenham",
+      "address": "Gloucester Road, Cheltenham",
+      "postcode": "GL51 8NE",
+      "lat": 51.903301,
+      "lng": -2.09096,
+      "loc_precision": "agent map pin",
+      "homes": 2,
+      "scope": "whole building",
+      "price_text": "£365,000",
+      "price_gbp": 365000,
+      "agent": "Sure Property Group, Cheltenham",
+      "listed": "Added on 22/12/2026",
+      "sale_method": "private treaty",
+      "notes": "Freehold split into two self-contained 2-bed apartments, plus converted rear garage (not a home). Previously Sold STC on 23 Nov 2026, relisted 22 Dec 2026. Agent \"potential monthly income £2,900\" is marketing, not tenant rent.",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "distress_evidence": false,
+      "status": "live (back on Rightmove 22 Dec 2026 after Sold STC on 23 Nov 2026, £365,000, rechecked 28 Dec 2026)"
+    },
+    {
+      "id": "rm96783555",
+      "source": "Rightmove",
+      "url": "https://www.rightmove.co.uk/properties/96783555",
+      "city": "Bristol",
+      "address": "Block of Apartments, Coronation Road, Southville, Bristol BS3",
+      "postcode": "BS3 1AX",
+      "lat": 51.446041,
+      "lng": -2.60384,
+      "loc_precision": "agent map pin",
+      "homes": 6,
+      "scope": "whole building",
+      "price_text": "£1,400,000",
+      "price_gbp": 1400000,
+      "agent": "Boardwalk, Bristol",
+      "listed": "Added on 26/12/2026",
+      "sale_method": "private treaty",
+      "notes": "Six self-contained flats (1-bed, 2-bed, studio) in a four-storey period building, freehold included, sold together. Agent estimated rental income £94,400 pa is a marketing estimate, not tenant rent.",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "distress_evidence": false,
+      "status": "live (Rightmove 28 Dec 2026)"
+    },
+    {
+      "id": "rm96699108",
+      "source": "Rightmove",
+      "url": "https://www.rightmove.co.uk/properties/96699108",
+      "city": "Manchester",
+      "address": "Central Road, West Didsbury, Manchester M20",
+      "postcode": "M20 4YE",
+      "lat": 53.428752,
+      "lng": -2.238644,
+      "loc_precision": "agent map pin",
+      "homes": 3,
+      "scope": "whole building",
+      "price_text": "£450,000",
+      "price_gbp": 450000,
+      "agent": "Philip James Kennedy, Didsbury",
+      "listed": "Added on 23/12/2026",
+      "sale_method": "Modern Method of Auction (iamsold)",
+      "notes": "Three self-contained apartments in a Victorian semi-detached conversion, shown as leasehold, no building regulations sign-off (sold as seen).",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "distress_evidence": false,
+      "status": "live (Rightmove 28 Dec 2026)"
     }
   ],
   "retired": [
@@ -764,29 +807,6 @@
       "sale_method": "private treaty",
       "income_pa": 40000,
       "notes": "Town-centre Regency block of four apartments, approx £40,000 pa.",
-      "checked_at": "2026-10-22",
-      "distress_evidence": false,
-      "retired_at": "2026-11-23",
-      "retired_reason": "Sold STC (Rightmove, 23 Nov 2026)"
-    },
-    {
-      "id": "rm90072318",
-      "source": "Rightmove",
-      "url": "https://www.rightmove.co.uk/properties/90072318",
-      "city": "Cheltenham",
-      "address": "Gloucester Road, Cheltenham",
-      "postcode": "GL51 8NE",
-      "lat": 51.903301,
-      "lng": -2.09096,
-      "loc_precision": "agent map pin",
-      "homes": 2,
-      "scope": "whole building",
-      "price_text": "£365,000",
-      "price_gbp": 365000,
-      "agent": "Sure Property Group, Cheltenham",
-      "listed": "Added on 24/06/2026",
-      "sale_method": "private treaty",
-      "notes": "Freehold split into two 2-bed apartments.",
       "checked_at": "2026-10-22",
       "distress_evidence": false,
       "retired_at": "2026-11-23",
@@ -1182,6 +1202,31 @@
       "status": "live (Rightmove page model 14 Dec 2026: published, Guide Price £185,000, Reduced on 10/12/2026, online auction 16 Dec 2026)",
       "retired_at": "2026-12-21",
       "retired_reason": "Rightmove tag SOLD STC after the 16 Dec 2026 online auction (read 21 Dec 2026)"
+    },
+    {
+      "id": "rm88106670",
+      "source": "Rightmove",
+      "url": "https://www.rightmove.co.uk/properties/88106670",
+      "city": "Cheltenham",
+      "address": "Arkle House, Moorend Park Road, Cheltenham GL53 0GB",
+      "postcode": "GL53 0GB",
+      "lat": 51.884705,
+      "lng": -2.086836,
+      "loc_precision": "agent map pin",
+      "homes": 11,
+      "scope": "whole building",
+      "price_text": "£2,250,000",
+      "price_gbp": 2250000,
+      "agent": "Elliot Oliver Sales, Cheltenham",
+      "listed": "Reduced on 30/10/2026",
+      "sale_method": "private treaty",
+      "income_pa": 142500,
+      "notes": "Arkle House: detached Regency villa converted into 11 self-contained one-bed flats, council-tax separated, £142,500 pa. 23 Nov 2026: price changed £2,350,000 -> £2,250,000.",
+      "checked_at": "2026-12-28T07:30:00Z",
+      "distress_evidence": false,
+      "status": "live (Rightmove page model 14 Dec 2026: published, not archived, not Sold STC; £2,250,000, Reduced on 30/10/2026)",
+      "retired_at": "2026-12-28",
+      "retired_reason": "Removed from Rightmove (HTTP 410 on 28 Dec 2026), outcome unverified"
     }
   ],
   "notes": "14 Dec 2026 recheck: all 30 listings rechecked (Rightmove page model decoded for published/archived/Sold STC, Zoopla in a browser tab). Retired 3: Norwood Road M32 £675,000 now Sold STC, 98 Whaddon Road GL52 private-treaty listing archived (HTTP 410, re-offered at auction), 206 Yorkshire Street OL16 auction passed. Added 2: Rake Lane Clifton Swinton M27 (15 apartments, offers over £1.3m), Flat A & B 98 Whaddon Road GL52 (2 maisonettes, auction 16 Dec 2026, guide £185,000). No price changes on the remaining listings. 7 Dec 2026 recheck: all 30 listings rechecked (Rightmove page model decoded for published/archived/soldSTC; Zoopla in a browser tab); 2 Rightmove listings archived (Birch Polygon M14 4 homes, Norwood Road M32 3 homes, HTTP 410, outcome unknown), no price changes, none Sold STC; 2 listings added (Bishop Road BS7 2 self-contained apartments £825k, Berkeley Street GL52 house plus separate-title basement flat £625k). 3 Dec 2026 recheck (fork C1): all 31 listings rechecked; 3 Rightmove listings archived/removed (Goulden Road M20, Barlow Moor Road M21, 742 Oldham Road), 1 Zoopla listing gone (Portland Place GL52), 1 price cut (Hales Road GL52 £535k -> £500k offers over); 3 Zoopla rows now verified in a browser tab.3 Dec 2026: all 31 listings rechecked (26 unchanged, 4 removed from portals with outcome unknown, 1 price cut Hales Road GL52 to offers over £500,000); 3 new listings added (Hart Road M14 4 flats £725k, Corkland Road M21 4 let flats + consent for 5 more £1.2m (only the 4 existing homes counted), Bennington Street GL52 house + rear house £280k). Allsop 17 Dec Cheltenham lots are recorded in property_status.json. Zoopla loads in a browser tab again; Rightmove commercial channel still returns no server-side search data."
