@@ -1,6 +1,6 @@
 {
  "source": "Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)",
- "built": "2026-12-21",
+ "built": "2026-12-28",
  "window": {
   "from": "2019-01-01",
   "to": "2026-12-31"
@@ -293,6 +293,151 @@
  },
  "notices": [
   {
+   "first_published": "2026-12-23",
+   "id": "121813-2026",
+   "ocid": "ocds-h6vhtk-07d9c4",
+   "source": "Find a Tender",
+   "title": "Support Contract",
+   "buyer": "Plymouth City Council",
+   "value": null,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T10:54:55Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121813-2026",
+   "area": "Plymouth",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85300000"
+   ],
+   "suppliers": [
+    "CITY OF EXETER Y.M.C.A."
+   ],
+   "detail": {
+    "procedure": "Below threshold - without competition",
+    "summary": "Support contract, funded through the Rough Sleeping Programme, to provide support to residents in 32 additional supported temporary accommodation bedspaces for single people moving on from rough sleeping and homelessness."
+   }
+  },
+  {
+   "first_published": "2026-12-23",
+   "id": "121838-2026",
+   "ocid": "ocds-h6vhtk-07d9d2",
+   "source": "Find a Tender",
+   "title": "Supported Housing for Families with Children",
+   "buyer": "Wolverhampton City Council",
+   "value": null,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T11:14:51Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121838-2026",
+   "area": "Wolverhampton",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "supported housing"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85300000"
+   ],
+   "detail": {
+    "starts": "2027-09-01",
+    "ends": "2030-08-31",
+    "term_years": 3,
+    "max_end": "2034-08-31",
+    "max_term_years": 7,
+    "sme": true,
+    "vcse": true,
+    "summary": "CWC26103 Supported Housing for Families with Children. The pre-market engagement will consist of an online event hosted by City of Wolverhampton Council and a questionnaire."
+   }
+  },
+  {
+   "first_published": "2026-12-23",
+   "id": "121935-2026",
+   "ocid": "ocds-h6vhtk-07da0a",
+   "source": "Find a Tender",
+   "title": "YMCA Brunel Group - Nightstop and Daystop for Young People Service.",
+   "buyer": "Bath & North East Somerset Council",
+   "value": null,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T13:04:19Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121935-2026",
+   "area": "Bath",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "emergency accommodation",
+    "hostel"
+   ],
+   "in_title": false,
+   "cpv": [
+    "98000000"
+   ],
+   "suppliers": [
+    "YMCA BRUNEL GROUP"
+   ],
+   "detail": {
+    "procedure": "Below threshold - without competition",
+    "summary": "Nightstop is short-term emergency accommodation for 18-25-year-olds. A young person who is homeless, or at risk of homelessness, is hosted in homes or in an emergency crash-pad within the YMCA hostel."
+   }
+  },
+  {
+   "first_published": "2026-12-23",
+   "id": "121991-2026",
+   "ocid": "ocds-h6vhtk-067aa5",
+   "source": "Find a Tender",
+   "title": "Provision of Housing Market Sales & Rental Data",
+   "buyer": "Home Office",
+   "value": 349428,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T14:12:04Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121991-2026",
+   "area": "London",
+   "region": "UK",
+   "regions": [
+    "UK"
+   ],
+   "matched": [
+    "asylum accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "72316000",
+    "72319000",
+    "72314000",
+    "79311400"
+   ],
+   "suppliers": [
+    "Hometrack Ltd"
+   ],
+   "awarded": "2026-12-23",
+   "detail": {
+    "starts": "2027-01-08",
+    "ends": "2030-01-07",
+    "term_years": 3,
+    "max_end": "2033-01-07",
+    "max_term_years": 6,
+    "procedure": "Open procedure",
+    "summary": "The Home Office is appointing a supplier to provide UK residential property market data on sales and rental activity. The supplier will provide relevant datasets, market intelligence and supporting services to enable robust analysis and inform evidence-based decisions on asylum accommodation…"
+   }
+  },
+  {
    "first_published": "2026-05-15",
    "id": "120768-2026",
    "ocid": "ocds-h6vhtk-0699f3",
@@ -390,7 +535,7 @@
   },
   {
    "first_published": "2026-05-15",
-   "id": "rls-1-DEC571324",
+   "id": "rls-14-DEC571324",
    "ocid": "ocds-r6ebe6-0000832096",
    "source": "Public Contracts Scotland",
    "title": "Flexible Framework Agreement for Supported Living and Personal Care for Adults with Learning Disabilities (1st Reopening)",
@@ -818,6 +963,7 @@
    "awarded": "2026-10-30"
   },
   {
+   "first_published": "2026-12-15",
    "id": "118776-2026",
    "ocid": "ocds-h6vhtk-07d312",
    "source": "Find a Tender",
@@ -852,7 +998,6 @@
     "summary": "This service provides safe, structured accommodation for unaccompanied Asylum seeking children who have arrived in the country without a parent or guardian."
    },
    "awarded": "2026-12-15",
-   "first_published": "2026-12-15",
    "kinds": [
     "award"
    ]
@@ -1836,7 +1981,7 @@
   },
   {
    "first_published": "2026-07-21",
-   "id": "rls-64-DEC569855",
+   "id": "rls-77-DEC569855",
    "ocid": "ocds-r6ebe6-0000823640",
    "source": "Public Contracts Scotland",
    "title": "Oakley Core and Cluster 1",

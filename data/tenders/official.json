@@ -1,31 +1,31 @@
 {
  "source": "Find a Tender, Contracts Finder and Public Contracts Scotland, official open data (Open Government Licence v3.0)",
- "fetched": "2026-12-21",
+ "fetched": "2026-12-28",
  "window": {
-  "from": "2026-12-12",
-  "to": "2026-12-21"
+  "from": "2026-12-19",
+  "to": "2026-12-28"
  },
  "search": "Every notice published in the window, kept when its title or description mentions: temporary accommodation, emergency accommodation, supported accommodation, supported housing, supported lodgings, asylum accommodation, homeless accommodation, nightly paid accommodation, safe accommodation, move-on accommodation, private sector leasing, housing related support, accommodation based support, community accommodation, approved premises, hostel, refuge, housing first, bed and breakfast, hotel accommodation, supported living, leased accommodation, accommodation for young people. Regions: North East, North West, South West, West Midlands, Scotland, plus national buyers. Works, repairs and goods are left out. A match is a lead to review, not a confirmed contract.",
  "read": {
   "Find a Tender": {
-   "notices": 3011,
-   "matched": 13,
+   "notices": 1780,
+   "matched": 6,
    "left_out": {
-    "outside our regions": 43,
-    "works or goods": 11
+    "works or goods": 7,
+    "outside our regions": 19
    },
-   "pages": 32,
+   "pages": 19,
    "complete": true
   },
   "Contracts Finder": {
-   "notices": 683,
-   "matched": 1,
+   "notices": 372,
+   "matched": 0,
    "left_out": {},
-   "pages": 8,
+   "pages": 5,
    "complete": true
   },
   "Public Contracts Scotland": {
-   "notices": 522,
+   "notices": 606,
    "matched": 2,
    "left_out": {
     "works or goods": 3
@@ -35,46 +35,6 @@
   }
  },
  "notices": [
-  {
-   "id": "110336-2026",
-   "ocid": "ocds-h6vhtk-07c0c6",
-   "source": "Find a Tender",
-   "title": "High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
-   "buyer": "Metropolitan borough of Bury",
-   "value": 13000000,
-   "published": "2026-11-20",
-   "updated": "2026-11-20T16:38:10Z",
-   "deadline": "2026-12-21",
-   "kind": "open",
-   "url": "https://www.find-tender.service.gov.uk/Notice/110336-2026",
-   "area": "Bury",
-   "region": "UKD",
-   "regions": [
-    "UKD"
-   ],
-   "matched": [
-    "supported accommodation"
-   ],
-   "in_title": true,
-   "cpv": [
-    "85311000"
-   ],
-   "detail": {
-    "starts": "2027-03-01",
-    "ends": "2037-03-01",
-    "term_years": 10,
-    "max_end": "2042-03-01",
-    "max_term_years": 15,
-    "renewal": "The Service Contract will run for an initial term of ten (10) years from the Service Commencement Date, with an option for the Authority to extend for up to a f",
-    "award_due": "2027-03-01",
-    "procedure": "Competitive flexible procedure",
-    "sme": true,
-    "vcse": true,
-    "bid_via": "procontract.due-north.com",
-    "summary": "Bury Council is seeking a single strategic partner to provide a complete turnkey solution for a High Needs Supported Accommodation Service for looked after and care experienced young people aged from 16 years."
-   },
-   "first_seen": "2026-12-07"
-  },
   {
    "id": "110646-2026",
    "ocid": "ocds-h6vhtk-07c16c",
@@ -391,6 +351,42 @@
     "summary": "Delivery of Assertive Outreach and Response Service for rough sleepers. • ensuring that the holistic needs and risks of people engaging in a Rough Sleeping Lifestyle are fully assessed for support needs, risks and housing needs • delivering an Assertive Outreach Response to assist the cohort away…"
    },
    "first_seen": "2026-12-07"
+  },
+  {
+   "id": "121838-2026",
+   "ocid": "ocds-h6vhtk-07d9d2",
+   "source": "Find a Tender",
+   "title": "Supported Housing for Families with Children",
+   "buyer": "Wolverhampton City Council",
+   "value": null,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T11:14:51Z",
+   "deadline": null,
+   "kind": "pre-market",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121838-2026",
+   "area": "Wolverhampton",
+   "region": "UKG",
+   "regions": [
+    "UKG"
+   ],
+   "matched": [
+    "supported housing"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85300000"
+   ],
+   "detail": {
+    "starts": "2027-09-01",
+    "ends": "2030-08-31",
+    "term_years": 3,
+    "max_end": "2034-08-31",
+    "max_term_years": 7,
+    "sme": true,
+    "vcse": true,
+    "summary": "CWC26103 Supported Housing for Families with Children. The pre-market engagement will consist of an online event hosted by City of Wolverhampton Council and a questionnaire."
+   },
+   "first_seen": "2026-12-28"
   },
   {
    "id": "119593-2026",
@@ -1166,6 +1162,46 @@
    "first_seen": "2026-12-07"
   },
   {
+   "id": "110336-2026",
+   "ocid": "ocds-h6vhtk-07c0c6",
+   "source": "Find a Tender",
+   "title": "High Needs Supported Accommodation Service for Young People Aged From 16 Years - Strategic Partner",
+   "buyer": "Metropolitan borough of Bury",
+   "value": 13000000,
+   "published": "2026-11-20",
+   "updated": "2026-11-20T16:38:10Z",
+   "deadline": "2026-12-21",
+   "kind": "closed",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110336-2026",
+   "area": "Bury",
+   "region": "UKD",
+   "regions": [
+    "UKD"
+   ],
+   "matched": [
+    "supported accommodation"
+   ],
+   "in_title": true,
+   "cpv": [
+    "85311000"
+   ],
+   "detail": {
+    "starts": "2027-03-01",
+    "ends": "2037-03-01",
+    "term_years": 10,
+    "max_end": "2042-03-01",
+    "max_term_years": 15,
+    "renewal": "The Service Contract will run for an initial term of ten (10) years from the Service Commencement Date, with an option for the Authority to extend for up to a f",
+    "award_due": "2027-03-01",
+    "procedure": "Competitive flexible procedure",
+    "sme": true,
+    "vcse": true,
+    "bid_via": "procontract.due-north.com",
+    "summary": "Bury Council is seeking a single strategic partner to provide a complete turnkey solution for a High Needs Supported Accommodation Service for looked after and care experienced young people aged from 16 years."
+   },
+   "first_seen": "2026-12-07"
+  },
+  {
    "id": "f9483c6c-2675-40be-a14e-935adf2a7f7c-923955",
    "ocid": "ocds-b5fd17-826db082-242e-4266-b541-7087c0612f10",
    "source": "Contracts Finder",
@@ -1242,6 +1278,115 @@
     "summary": "Gritting and Winter Services to Independent Living and Supported Housing Schemes Contract has been awarded as a call off via Crescent Purchasing Consortium Framework CPC/KB/02/2024"
    },
    "first_seen": "2026-12-21"
+  },
+  {
+   "id": "121991-2026",
+   "ocid": "ocds-h6vhtk-067aa5",
+   "source": "Find a Tender",
+   "title": "Provision of Housing Market Sales & Rental Data",
+   "buyer": "Home Office",
+   "value": 349428,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T14:12:04Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121991-2026",
+   "area": "London",
+   "region": "UK",
+   "regions": [
+    "UK"
+   ],
+   "matched": [
+    "asylum accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "72316000",
+    "72319000",
+    "72314000",
+    "79311400"
+   ],
+   "suppliers": [
+    "Hometrack Ltd"
+   ],
+   "awarded": "2026-12-23",
+   "detail": {
+    "starts": "2027-01-08",
+    "ends": "2030-01-07",
+    "term_years": 3,
+    "max_end": "2033-01-07",
+    "max_term_years": 6,
+    "procedure": "Open procedure",
+    "summary": "The Home Office is appointing a supplier to provide UK residential property market data on sales and rental activity. The supplier will provide relevant datasets, market intelligence and supporting services to enable robust analysis and inform evidence-based decisions on asylum accommodation…"
+   },
+   "first_seen": "2026-12-28"
+  },
+  {
+   "id": "121935-2026",
+   "ocid": "ocds-h6vhtk-07da0a",
+   "source": "Find a Tender",
+   "title": "YMCA Brunel Group - Nightstop and Daystop for Young People Service.",
+   "buyer": "Bath & North East Somerset Council",
+   "value": null,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T13:04:19Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121935-2026",
+   "area": "Bath",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "emergency accommodation",
+    "hostel"
+   ],
+   "in_title": false,
+   "cpv": [
+    "98000000"
+   ],
+   "suppliers": [
+    "YMCA BRUNEL GROUP"
+   ],
+   "detail": {
+    "procedure": "Below threshold - without competition",
+    "summary": "Nightstop is short-term emergency accommodation for 18-25-year-olds. A young person who is homeless, or at risk of homelessness, is hosted in homes or in an emergency crash-pad within the YMCA hostel."
+   },
+   "first_seen": "2026-12-28"
+  },
+  {
+   "id": "121813-2026",
+   "ocid": "ocds-h6vhtk-07d9c4",
+   "source": "Find a Tender",
+   "title": "Support Contract",
+   "buyer": "Plymouth City Council",
+   "value": null,
+   "published": "2026-12-23",
+   "updated": "2026-12-23T10:54:55Z",
+   "deadline": null,
+   "kind": "award",
+   "url": "https://www.find-tender.service.gov.uk/Notice/121813-2026",
+   "area": "Plymouth",
+   "region": "UKK",
+   "regions": [
+    "UKK"
+   ],
+   "matched": [
+    "temporary accommodation"
+   ],
+   "in_title": false,
+   "cpv": [
+    "85300000"
+   ],
+   "suppliers": [
+    "CITY OF EXETER Y.M.C.A."
+   ],
+   "detail": {
+    "procedure": "Below threshold - without competition",
+    "summary": "Support contract, funded through the Rough Sleeping Programme, to provide support to residents in 32 additional supported temporary accommodation bedspaces for single people moving on from rough sleeping and homelessness."
+   },
+   "first_seen": "2026-12-28"
   },
   {
    "id": "120799-2026",
