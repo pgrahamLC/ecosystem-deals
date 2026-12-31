@@ -1,8 +1,8 @@
 # Auction collection
 
-Checked: 2026-12-30T19:39:12.685Z
+Checked: 2026-12-31T06:36:12.978Z
 
-Fresh: 799; stale: 615; commercial lots are kept and tagged, not dropped.
+Fresh: 799; stale: 569; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
 - Manchester: 248
