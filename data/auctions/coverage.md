@@ -1,8 +1,8 @@
 # Auction collection
 
-Checked: 2026-12-31T06:36:12.978Z
+Checked: 2026-12-31T19:56:21.493Z
 
-Fresh: 799; stale: 569; commercial lots are kept and tagged, not dropped.
+Fresh: 800; stale: 565; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
 - Manchester: 248
@@ -12,7 +12,7 @@ Fresh: 799; stale: 569; commercial lots are kept and tagged, not dropped.
 - Cheltenham: 38
 - Liverpool: 159
 - Cheshire: 83
-- Birmingham: 78
+- Birmingham: 79
 
 ## Source coverage
 - **Auction House Manchester**: live; 46 lots (Cheshire 2, Manchester 44); tags Auction 46. Public catalogue pages read. Commercial lots are included and tagged. 
@@ -33,7 +33,7 @@ Fresh: 799; stale: 569; commercial lots are kept and tagged, not dropped.
 - **Mark Jenkinson**: live; 5 lots (Liverpool 2, Manchester 3); tags Auction 5. Public catalogue pages read. Commercial lots are included and tagged. 
 - **Strettons**: live; 1 lots (Birmingham 1); tags Auction 1. Public catalogue pages read. Commercial lots are included and tagged. Spot-check did not find "339 Brandwood Park Road, Kin" on https://www.strettons.co.uk/auctions/current-catalogue/ Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (page 1); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Manchester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Glasgow); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Edinburgh); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Bristol); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Cheltenham); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Gloucester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Liverpool); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Cheshire); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Chester); Login or captcha at https://www.strettons.co.uk/auctions/current-catalogue/ (search Wirral)
 - **Network Auctions**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them. Login or bot challenge refused
-- **iamsold**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
+- **iamsold**: live; 1 lots (Birmingham 1); tags Auction 1. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "B38 9EY" on https://www.iamsold.co.uk/available-properties/
 - **EIG**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **Countrywide Property Auctions**: live; 26 lots (Liverpool 26); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "L15 2HS" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378006
 - **Town And Country**: live; 19 lots (Glasgow 7, Cheshire 6, Edinburgh 2, Manchester 4); tags Auction 19. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CW9 7SN" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
