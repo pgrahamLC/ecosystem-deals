@@ -1,12 +1,12 @@
 # Auction collection
 
-Checked: 2026-12-31T19:56:21.493Z
+Checked: 2027-01-01T07:04:45.553Z
 
-Fresh: 800; stale: 565; commercial lots are kept and tagged, not dropped.
+Fresh: 801; stale: 559; commercial lots are kept and tagged, not dropped.
 
 ## Town counts (fresh, deduplicated)
 - Manchester: 248
-- Glasgow: 111
+- Glasgow: 112
 - Edinburgh: 30
 - Bristol: 52
 - Cheltenham: 38
@@ -36,7 +36,7 @@ Fresh: 800; stale: 565; commercial lots are kept and tagged, not dropped.
 - **iamsold**: live; 1 lots (Birmingham 1); tags Auction 1. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "B38 9EY" on https://www.iamsold.co.uk/available-properties/
 - **EIG**: live; 0 lots (none); tags none. Public catalogue pages read. Commercial lots are included and tagged. Public pages were read. No in-area lot with a street address or full postcode was on them.
 - **Countrywide Property Auctions**: live; 26 lots (Liverpool 26); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "L15 2HS" on https://www.countrywidepropertyauctions.co.uk/property_details.php?auction_date=current&auction_location=SK&id=378006
-- **Town And Country**: live; 19 lots (Glasgow 7, Cheshire 6, Edinburgh 2, Manchester 4); tags Auction 19. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CW9 7SN" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
+- **Town And Country**: live; 20 lots (Glasgow 8, Cheshire 6, Edinburgh 2, Manchester 4); tags Auction 20. Public catalogue pages read. Commercial lots are included and tagged. Spot-check found "CW9 7SN" on https://www.townandcountrypropertyauctions.co.uk/search?auctionOpen=true
 - **Bradleys**: failed; 0 lots (none); tags none. Robots unavailable: 403; Login or captcha at https://www.bradleys-estate-agents.co.uk/pages/auctions (page 1)
 - **Bruton Knowles**: live; 26 lots (Cheltenham 22, Bristol 2, Birmingham 2); tags Auction 26. Public catalogue pages read. Commercial lots are included and tagged. 
 - **Moore Allen Innocent**: failed; 0 lots (none); tags none. HTTP 403: https://www.mooreallen.co.uk/property-auctions; Login or captcha at https://www.mooreallen.co.uk/property-auctions (page 1)
